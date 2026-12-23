@@ -35,23 +35,16 @@ An architecture spec for SPHiros (`.scratch/sphiros-architecture/spec.md`, plus 
 - [PDI for I/O](issues/05-pdi-io.md): declarative, host-only (device Views need host mirrors; Kokkos support is an unmerged draft); parallel HDF5 needs app-computed offsets; pycall can drive meshio output but clashes with the existing interpreter; no XDMF/VTK, so the app writes a sidecar; available in Spack.
 - [Polymorphism on device](issues/03-polymorphism-on-device.md): CRTP is the only approach portable across OpenMP/CUDA/HIP/SYCL. The current kernel-per-EOS pattern is portable but limited; recommended shape is a per-point `eval()` plus a host launcher. No `std::variant` or virtuals in device code; use tag + `switch` for per-Particle mixing.
 - [Time-step pipeline and module boundaries](issues/01-time-step-pipeline.md): the Driver owns the loop and a `Leapfrog` TimeIntegrator advances one step through the Spatial solver's rate evaluation. The stages are h → EOS → ghost refresh → BVH → pass A (Ω, dρ/dt) → ghost refresh → material model → pass B (forces, energy, dissipation, CFL) → external forces and assembly. Pair passes are ArborX pure callbacks with no stored list ([ADR 0001](../../docs/adr/0001-two-pass-callback-pipeline.md)). dt is fixed or CFL, chosen in the input. Observers handle output.
+- [CRTP dispatch granularity](issues/06-crtp-dispatch-granularity.md): extension points expose only per-point or per-pair `KOKKOS_FUNCTION`s, and only the Spatial solver launches kernels. The EOS stage is one kernel over all Particles with tag + `switch` on the EOS id, and the EOS table is captured by value in per-type arrays ([ADR 0002](../../docs/adr/0002-per-point-extension-points-single-kernel.md)). It was prototyped on CUDA and OpenMP, and Particles need not be grouped by Part.
 - [ArborX neighbour search](issues/04-arborx-neighbour-search.md): v2.1, header-only, all four backends. Rebuild the BVH each step (no refit) and build a CRS neighbour list once per step for reuse (for the pair passes, ADR 0001 rejected this in favour of pure callbacks). Per-Particle h needs custom AccessTraits. `DistributedTree` creates no ghosts, so SPHiros owns the halo. Pacman shows compute-on-owner distributed callbacks.
 
 ## Not yet specified
 
 - **Input YAML schema**: the final shape of `sod.yaml`-style input. Hangs on *From input to types*.
-- **Material-model interface for solids**: stress, deviatoric rates, history variables, and how they fit alongside the EOS. Hangs on *CRTP dispatch granularity* and *Particle data model*.
+- **Material-model interface for solids**: stress, deviatoric rates, history variables, and how they fit alongside the EOS. Hangs on *Particle data model* and *From input to types* (per-point device functions are settled).
 - **Rate-evaluation interface**: the signature of the seam between `Leapfrog` and the Spatial solver: which state and rate fields cross it, and how the synchronised state is exposed to observers. Hangs on *Particle data model*.
 - **Interaction across Parts**: neighbour pairs that span two Parts (e.g. the Sod contact). The EOS side is settled, because every Particle evaluates its own Part's EOS before the pair passes. Still open: whether pair terms such as dissipation or the material interface need special treatment across a Part boundary. Hangs on *Particle data model*.
 - **Boundary conditions**: walls, symmetry, inflow/outflow. The slot is decided (a mirror provider behind the ghost-refresh seam, ahead of the MPI halo provider). Still open: which boundary types exist, and how each one sets the fields of its Ghost Particles.
-- **CRTP coding rules** (future `/code-review` standards):
-  - base forwarders marked `KOKKOS_FUNCTION`
-  - public `Impl` methods
-  - no `auto` return on methods that launch kernels
-  - `static_assert(std::is_trivially_copyable_v<…>)`
-  - `Kokkos_ENABLE_CUDA_CONSTEXPR` kept OFF
-
-  Hangs on *CRTP dispatch granularity*.
 - **SYCL commitment**: if SYCL stays a goal, virtuals, function pointers, recursion and any variant are permanently excluded from kernels. Revisit if SYCL becomes required or is dropped.
 - **Toolchain and dependency pins**: ArborX v2.1 CI tests Kokkos 4.5/4.6, while Kokkos 5 (used by pacman, and C++20-only) is untested by ArborX. Pick the Kokkos/ArborX/PDI versions and minimum NVCC/ROCm before the build spec.
 - **Unit convention**: one fixed system or unit-agnostic. The Fortran examples mix SI with g/cm³–Mbar–µs.
