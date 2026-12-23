@@ -17,3 +17,9 @@ How does SPHiros do output and restart on top of PDI? Cover:
 - **Dependency**: whether PDI is mandatory or optional (`mock_pdi`).
 
 See *PDI for I/O* for the facts.
+
+Input from *Particle data model* (ADR 0003):
+- there are no host mirrors in the core, so staging belongs to `io`;
+- a host-side field-descriptor list (name, View, class, halo point, output flag) says what to write;
+- an `int64` global id is each Particle's identity across reorders and restarts;
+- rank-2 fields are LayoutLeft on CUDA.

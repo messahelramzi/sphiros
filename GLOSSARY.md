@@ -20,6 +20,10 @@ _Avoid_: Node, point, part
 A closure relation that gives a material's pressure and speed of sound from its density and internal energy. A Simulation declares EOS instances, each Part refers to exactly one of them by id, and several Parts may share the same EOS.
 _Avoid_: Material law, state law
 
+**Owned Particle**:
+A Particle that the local process advances in time. Every Particle is owned by exactly one process at any moment.
+_Avoid_: Real particle, local particle, interior particle
+
 **Ghost Particle**:
 A read-only copy of a Particle that the local process does not own. It comes either from a mirror boundary or from another MPI rank, and it belongs to the same Part as the Particle it copies.
 _Avoid_: Halo particle, virtual particle, dummy particle
