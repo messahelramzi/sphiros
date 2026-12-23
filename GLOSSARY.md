@@ -17,12 +17,24 @@ One SPH interpolation point. It carries the field values (density, velocity, int
 _Avoid_: Node, point, part
 
 **Equation of state (EOS)**:
-A closure relation that gives a material's pressure and speed of sound from its density and internal energy. A Simulation declares EOS instances, each Part refers to exactly one of them by id, and several Parts may share the same EOS.
+A closure relation that gives a material's pressure and speed of sound from its density and internal energy. A Simulation declares named EOS instances, each Part refers to exactly one of them by name, and several Parts may share the same EOS.
 _Avoid_: Material law, state law
 
 **Owned Particle**:
 A Particle that the local process advances in time. Every Particle is owned by exactly one process at any moment.
 _Avoid_: Real particle, local particle, interior particle
+
+**Ideal gas EOS**:
+The EOS p = (γ − 1) ρ u, for a gas with a constant ratio of specific heats γ.
+_Avoid_: Linear gas, gamma-law gas, perfect gas
+
+**Stiffened gas EOS**:
+The EOS p = (γ − 1) ρ u − γ p∞. It extends the Ideal gas EOS to liquids and dense media through a stiffening pressure p∞.
+_Avoid_: Tait EOS (a different law)
+
+**Material model**:
+The constitutive relation that gives a Part its full stress. The EOS supplies the pressure, and the Material model adds any deviatoric stress from shear, elasticity or plasticity. A Simulation declares named Material model instances, and each Part refers to exactly one of them.
+_Avoid_: Constitutive law, material law, rheology
 
 **Ghost Particle**:
 A read-only copy of a Particle that the local process does not own. It comes either from a mirror boundary or from another MPI rank, and it belongs to the same Part as the Particle it copies.
