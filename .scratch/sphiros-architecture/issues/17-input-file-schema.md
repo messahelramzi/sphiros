@@ -12,6 +12,6 @@ What is the full shape of a SPHiros input file, `sod.yaml` style? *From input to
 - **Time integration**: the integrator, fixed `dt` or `cfl`, and the end time or step count.
 - **Initial Particles**: their source, which today is `mesh: "sphere"`. Is it a mesh file via meshio, a generator, or Particle files? And how are Particles assigned to Parts?
 - **Boundaries**: mirror planes.
-- **Output**: what to write and when, as *Output and restart through PDI* decides it.
+- **Output**: VTKHDF output and HDF5 checkpoints are settled (ADR 0007). Decide the keys for which fields to write, the output and checkpoint frequency (by steps or by time), file-name prefixes, and how a restart is requested.
 - **Dimension**: a mandatory `dimension: 1|2|3` key, checked against the initial Particles (ADR 0005). Decide only its placement and spelling.
 - **Units**: whether the file declares a unit system.

@@ -15,3 +15,5 @@ How are Particles owned across MPI ranks, and how does the halo work? ArborX `Di
 - **Mirror ghosts**: how Fortran-style mirror-plane boundary ghosts coexist with MPI halo ghosts.
 
 This is interface-level only; decomposition and load-balancing algorithms are out of scope.
+
+Input from *Output and restart through PDI* (ADR 0007): on restart, each rank reads a contiguous block of the flat global arrays, whatever the new rank count. The **migration step must therefore handle an arbitrary initial distribution**, not just small moves at a step boundary. The same holds for the initial Particles.
