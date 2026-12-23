@@ -32,6 +32,14 @@ _Avoid_: Linear gas, gamma-law gas, perfect gas
 The EOS p = (γ − 1) ρ u − γ p∞. It extends the Ideal gas EOS to liquids and dense media through a stiffening pressure p∞.
 _Avoid_: Tait EOS (a different law)
 
+**Kernel**:
+The weighting function that spreads a Particle's field values over its neighbours. Its reach is set by the Smoothing length.
+_Avoid_: Smoothing function, weight function, compute kernel (that means a GPU launch)
+
+**Smoothing length**:
+The length scale h of a Particle's Kernel. It varies from Particle to Particle and from one Time step to the next.
+_Avoid_: Kernel radius, support (the support is a multiple of h), resolution
+
 **Material model**:
 The constitutive relation that gives a Part its full stress. The EOS supplies the pressure, and the Material model adds any deviatoric stress from shear, elasticity or plasticity. A Simulation declares named Material model instances, and each Part refers to exactly one of them.
 _Avoid_: Constitutive law, material law, rheology

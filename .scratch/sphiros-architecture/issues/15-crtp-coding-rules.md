@@ -15,6 +15,7 @@ Which rules for CRTP extension points should `/code-review` enforce as standards
 - no kernel launch inside an extension point;
 - `create_mirror` instead of `create_mirror_view` wherever the mirror is written while the source is still needed;
 - no `std::tuple` or `std::variant` in the generated type-list dispatch (ADR 0004);
-- extension-type headers never include yaml-cpp or any `input` header (ADR 0004).
+- extension-type headers never include yaml-cpp or any `input` header (ADR 0004);
+- every kernel provides `W`, `gradWFactor` and `dWdh`, and every EOS provides `eval` and `energyFromPressure` (*Kernel and smoothing-length interface*).
 
 Which of these are rules, which are guidance, where do they live (CONTRIBUTING.md or a review standards file), and which can be checked mechanically (clang-tidy, static_assert, a CI build on CUDA)?

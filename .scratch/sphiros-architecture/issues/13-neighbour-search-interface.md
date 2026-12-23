@@ -19,3 +19,9 @@ See *ArborX neighbour search* for the facts.
 Already decided by *Time-step pipeline and module boundaries* (`docs/adr/0001-two-pass-callback-pipeline.md`): **no stored neighbour list**. Passes A and B each run an ArborX pure callback over a BVH that is rebuilt every step. A pair functor (i, j) writes only to i. So list shape, Verlet skin and CRS memory are no longer open; a CRS list stays only as the fallback if ArborX ever invokes a callback more than once per pair.
 
 Input from *Spatial dimension* (ADR 0005): the search uses native `ArborX::Point<D>`/`Sphere<D>`. A 1D BVH works on OpenMP (ArborX v2.1). The CUDA 1D check and the `Point<2>` fallback belong to this ticket's CI requirements.
+
+Input from *Kernel and smoothing-length interface*:
+- each kernel exposes a `constexpr` support factor κ (Gaussian 3, cubic 2);
+- pass A needs only ∇W(h_i), so it can gather within κh_i;
+- pass B uses ∇W(h_i) and ∇W(h_j), so its neighbour definition must cover d < max(κh_i, κh_j), the Fortran's symmetric test;
+- the density initialiser re-queries the BVH every Newton iteration with a changing h.
