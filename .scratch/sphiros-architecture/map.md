@@ -34,15 +34,16 @@ An architecture spec for SPHiros (`.scratch/sphiros-architecture/spec.md`, plus 
 - [Fortran algorithm inventory](issues/02-fortran-algorithm-inventory.md): explicit compressible grad-h SPH (continuity density, Gaussian kernel, h from ρ, Price/Zisis dissipation, fixed-dt leapfrog, mirror ghosts, hard-wired EOS); 12 defects found; validation data is in the tarball.
 - [PDI for I/O](issues/05-pdi-io.md): declarative, host-only (device Views need host mirrors; Kokkos support is an unmerged draft); parallel HDF5 needs app-computed offsets; pycall can drive meshio output but clashes with the existing interpreter; no XDMF/VTK, so the app writes a sidecar; available in Spack.
 - [Polymorphism on device](issues/03-polymorphism-on-device.md): CRTP is the only approach portable across OpenMP/CUDA/HIP/SYCL. The current kernel-per-EOS pattern is portable but limited; recommended shape is a per-point `eval()` plus a host launcher. No `std::variant` or virtuals in device code; use tag + `switch` for per-Particle mixing.
-- [ArborX neighbour search](issues/04-arborx-neighbour-search.md): v2.1, header-only, all four backends. Rebuild the BVH each step (no refit) and build a CRS neighbour list once per step for reuse. Per-Particle h needs custom AccessTraits. `DistributedTree` creates no ghosts, so SPHiros owns the halo. Pacman shows compute-on-owner distributed callbacks.
+- [Time-step pipeline and module boundaries](issues/01-time-step-pipeline.md): the Driver owns the loop and a `Leapfrog` TimeIntegrator advances one step through the Spatial solver's rate evaluation. The stages are h → EOS → ghost refresh → BVH → pass A (Ω, dρ/dt) → ghost refresh → material model → pass B (forces, energy, dissipation, CFL) → external forces and assembly. Pair passes are ArborX pure callbacks with no stored list ([ADR 0001](../../docs/adr/0001-two-pass-callback-pipeline.md)). dt is fixed or CFL, chosen in the input. Observers handle output.
+- [ArborX neighbour search](issues/04-arborx-neighbour-search.md): v2.1, header-only, all four backends. Rebuild the BVH each step (no refit) and build a CRS neighbour list once per step for reuse (for the pair passes, ADR 0001 rejected this in favour of pure callbacks). Per-Particle h needs custom AccessTraits. `DistributedTree` creates no ghosts, so SPHiros owns the halo. Pacman shows compute-on-owner distributed callbacks.
 
 ## Not yet specified
 
 - **Input YAML schema**: the final shape of `sod.yaml`-style input. Hangs on *From input to types*.
 - **Material-model interface for solids**: stress, deviatoric rates, history variables, and how they fit alongside the EOS. Hangs on *CRTP dispatch granularity* and *Particle data model*.
-- **Time integrator and spatial-solver interfaces**: hang on *Time-step pipeline and module boundaries*. This includes time-step control (fixed dt as in the Fortran, or a CFL condition) and the order of predictor and output.
-- **Interaction across Parts**: neighbour pairs that span two Parts (e.g. the Sod contact), and how each side evaluates its own EOS. Hangs on *Particle data model*.
-- **Boundary conditions**: walls, symmetry, inflow/outflow. The Fortran uses mirror-plane ghosts, so how do those coexist with MPI halo ghosts?
+- **Rate-evaluation interface**: the signature of the seam between `Leapfrog` and the Spatial solver: which state and rate fields cross it, and how the synchronised state is exposed to observers. Hangs on *Particle data model*.
+- **Interaction across Parts**: neighbour pairs that span two Parts (e.g. the Sod contact). The EOS side is settled, because every Particle evaluates its own Part's EOS before the pair passes. Still open: whether pair terms such as dissipation or the material interface need special treatment across a Part boundary. Hangs on *Particle data model*.
+- **Boundary conditions**: walls, symmetry, inflow/outflow. The slot is decided (a mirror provider behind the ghost-refresh seam, ahead of the MPI halo provider). Still open: which boundary types exist, and how each one sets the fields of its Ghost Particles.
 - **CRTP coding rules** (future `/code-review` standards):
   - base forwarders marked `KOKKOS_FUNCTION`
   - public `Impl` methods
@@ -58,5 +59,6 @@ An architecture spec for SPHiros (`.scratch/sphiros-architecture/spec.md`, plus 
 ## Out of scope
 
 - Load-balancing and domain-decomposition algorithms
+- Multi-stage time integrators (RK, predictor–corrector): only `Leapfrog` is designed for, ruled in [Time-step pipeline and module boundaries](issues/01-time-step-pipeline.md)
 - GPU performance tuning
 - Writing production code (this map produces decisions, not deliverables)

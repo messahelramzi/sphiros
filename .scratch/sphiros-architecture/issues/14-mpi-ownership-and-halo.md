@@ -10,7 +10,7 @@ How are Particles owned across MPI ranks, and how does the halo work? ArborX `Di
 
 - **Storage**: where ghost Particles live in the data model (appended after owned Particles?).
 - **Send-lists**: how they are built (with `DistributedTree` or from domain bounds).
-- **Timing**: when in the time step the halo is refreshed, and which fields travel.
+- **Timing**: the time step has two halo points, both fixed by *Time-step pipeline and module boundaries*. The first comes before the tree is built and carries ρ, u, h, p and c. The second comes between passes A and B and carries Ω (and later ∇v). What is still open: how each exchange is carried out, and whether positions move with the first one.
 - **Migration**: how Particles move between ranks.
 - **Mirror ghosts**: how Fortran-style mirror-plane boundary ghosts coexist with MPI halo ghosts.
 
