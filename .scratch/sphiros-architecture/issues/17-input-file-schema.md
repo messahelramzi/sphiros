@@ -13,5 +13,5 @@ What is the full shape of a SPHiros input file, `sod.yaml` style? *From input to
 - **Initial Particles**: their source, which today is `mesh: "sphere"`. Is it a mesh file via meshio, a generator, or Particle files? And how are Particles assigned to Parts?
 - **Boundaries**: mirror planes.
 - **Output**: what to write and when, as *Output and restart through PDI* decides it.
-- **Dimension**: whether it appears in the input at all, as *Spatial dimension* decides it.
+- **Dimension**: a mandatory `dimension: 1|2|3` key, checked against the initial Particles (ADR 0005). Decide only its placement and spelling.
 - **Units**: whether the file declares a unit system.

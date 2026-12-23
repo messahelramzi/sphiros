@@ -17,3 +17,5 @@ What is SPHiros's neighbour-search seam, and what policies sit behind it? Cover:
 See *ArborX neighbour search* for the facts.
 
 Already decided by *Time-step pipeline and module boundaries* (`docs/adr/0001-two-pass-callback-pipeline.md`): **no stored neighbour list**. Passes A and B each run an ArborX pure callback over a BVH that is rebuilt every step. A pair functor (i, j) writes only to i. So list shape, Verlet skin and CRS memory are no longer open; a CRS list stays only as the fallback if ArborX ever invokes a callback more than once per pair.
+
+Input from *Spatial dimension* (ADR 0005): the search uses native `ArborX::Point<D>`/`Sphere<D>`. A 1D BVH works on OpenMP (ArborX v2.1). The CUDA 1D check and the `Point<2>` fallback belong to this ticket's CI requirements.

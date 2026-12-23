@@ -23,3 +23,5 @@ Input from *Particle data model* (ADR 0003):
 - a host-side field-descriptor list (name, View, class, halo point, output flag) says what to write;
 - an `int64` global id is each Particle's identity across reorders and restarts;
 - rank-2 fields are LayoutLeft on CUDA.
+
+Input from *Spatial dimension* (ADR 0005): fields have D components, with D in {1, 2, 3}, and symmetric tensors have NSym(D) = 1, 3 or 6. Decide how 1D and 2D data reach ParaView: pad to 3 components on output, or write D components and let the XDMF/VTKHDF sidecar describe them.

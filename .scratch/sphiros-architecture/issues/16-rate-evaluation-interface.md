@@ -12,4 +12,4 @@ What is the signature of the seam between `Leapfrog` and the Spatial solver? Fro
 - what `Leapfrog` passes in at each sub-stage: which positions and velocities (full-step or half-step) the rate evaluation sees;
 - how observers get the synchronised state.
 
-It is blocked by *Spatial dimension*, because a compile-time D would appear in this signature.
+*Spatial dimension* (ADR 0005) is resolved: D is a template parameter of `Particles<D>`, the Spatial solver and `Leapfrog`, so it appears in this signature as a template parameter.
