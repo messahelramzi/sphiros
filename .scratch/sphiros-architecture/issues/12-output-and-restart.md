@@ -25,3 +25,5 @@ Input from *Particle data model* (ADR 0003):
 - rank-2 fields are LayoutLeft on CUDA.
 
 Input from *Spatial dimension* (ADR 0005): fields have D components, with D in {1, 2, 3}, and symmetric tensors have NSym(D) = 1, 3 or 6. Decide how 1D and 2D data reach ParaView: pad to 3 components on output, or write D components and let the XDMF/VTKHDF sidecar describe them.
+
+Input from *Reference parity and validation policy* (ADR 0006): the output format is **VTKHDF only**, written through PDI's HDF5 plugin. There is no XDMF, no d3plot and no converter. The validation tooling reads the VTKHDF with h5py. The "ParaView" item is therefore decided, apart from one fact to verify: can `decl_hdf5` write VTKHDF's required layout? That covers the `VTKHDF` group with its string attributes `Type` and `Version`, the per-rank `NumberOfPoints`/`Offsets` datasets, and the cell arrays for a point cloud. This also covers ranks with zero Particles.

@@ -7,7 +7,7 @@ Blocked by: 09, 11, 12
 ## Question
 
 What is the full shape of a SPHiros input file, `sod.yaml` style? *From input to types* (ADR 0004) has already settled the named entries `eos:`, `material_models:` and `parts:`, strict parsing, and name references. This ticket decides the remaining sections:
-- **Solver**: the formulation, density scheme and dissipation parameters.
+- **Solver**: the formulation, the momentum discretisation (`pa_sph` 1, 2 or 4) and the Price/Zisis dissipation coefficients, which default to the Fortran values (ADR 0006).
 - **Kernel and smoothing length**: the kernel choice and the h policy, as *Kernel and smoothing-length interface* decides them.
 - **Time integration**: the integrator, fixed `dt` or `cfl`, and the end time or step count.
 - **Initial Particles**: their source, which today is `mesh: "sphere"`. Is it a mesh file via meshio, a generator, or Particle files? And how are Particles assigned to Parts?
