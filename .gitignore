@@ -9,6 +9,7 @@ Makefile
 
 # IDE-specific files
 .vscode/
+comp_sph_fortran/
 .idea/
 *.iml
 
@@ -28,8 +29,9 @@ Makefile
 *.a
 *.lib
 
-# Generated documentation
-docs/
+# Generated documentation (Doxygen output under docs/; docs/adr/ is tracked)
+docs/html/
+docs/latex/
 
 # Dependency directories
 .external/
