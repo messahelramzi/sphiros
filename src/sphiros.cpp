@@ -4,8 +4,8 @@
  *
  * Parses the command line and the input (spec §10), reads the initial-Particle file if any (ADR 0010),
  * and runs the start-up dispatch to the instantiation for the input's dimension, kernel, discretisation
- * and integrator (spec §4). Rank 0 creates the initial Particles; the one-time partition (ticket 12)
- * will distribute them. The time loop is added by build ticket 09.
+ * and integrator (spec §4). Rank 0 creates the initial Particles, sorted by (Part, cell); the one-time
+ * partition (ticket 12) will distribute them. Then the time loop runs to end_time (spec §6.1).
  */
 #include <mpi.h>
 
@@ -17,13 +17,18 @@
 #include <exception>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "driver/command_line.hpp"
+#include "driver/solver_config.hpp"
 #include "driver/startup.hpp"
+#include "driver/time_loop.hpp"
 #include "input/initial_particles.hpp"
 #include "input/simulation_input.hpp"
 #include "io/vtkhdf_reader.hpp"
+#include "particles/sort_by_part_and_cell.hpp"
 #include "particles/toolchain_checks.hpp"
+#include "spatial_solvers/spatial_solver.hpp"
 
 namespace {
 
@@ -46,22 +51,47 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
     if (rank == 0 && in.file_source) cloud = io::readVTKHDF(in.file_source->path);
 
     driver::dispatch(in, [&]<int D, class K, Discretisation Disc, Integrator I>() {
-        const Particles<D> particles =
-            rank == 0 ? input::buildParticles<D>(in, cloud ? &*cloud : nullptr) : Particles<D>(0, input::particleOptions(in));
-        if (rank == 0)
-            std::printf("%s: %dD, %zu Particles in %zu Parts, kernel %s, discretisation %s, integrator %s\n",
-                        in.simulation.name.c_str(), D, particles.n_owned(), in.parts.size(), K::name,
-                        discretisationName(Disc), I == Integrator::leapfrog ? "leapfrog" : "?");
+        static_assert(I == Integrator::leapfrog, "Leapfrog is the only integrator");
+        if constexpr (Disc != Discretisation::number_density) {
+            throw input::InputError(in.file + ": solver: discretisation: " + discretisationName(Disc) +
+                                    " is not available yet (only number_density)");
+        } else {
+            Particles<D> particles = rank == 0 ? input::buildParticles<D>(in, cloud ? &*cloud : nullptr)
+                                               : Particles<D>(0, input::particleOptions(in));
+            sortByPartAndCell(particles);
+            if (rank == 0)
+                std::printf("%s: %dD, %zu Particles in %zu Parts, kernel %s, discretisation %s, integrator leapfrog\n",
+                            in.simulation.name.c_str(), D, particles.n_owned(), in.parts.size(), K::name,
+                            discretisationName(Disc));
+            SpatialSolver<D, K, Disc> solver(spatialSolverConfig<D>(in));
+            const std::vector<Observer<D>> observers = {[&](const Particles<D>&, const Clock& clock) {
+                if (rank == 0 && clock.step % 500 == 0)
+                    std::printf("  step %8lld  t = %.6e  last dt = %.3e\n", static_cast<long long>(clock.step), clock.time,
+                                clock.dt_previous);
+            }};
+            // A failure mid-run may leave other ranks in a collective, so it aborts the job.
+            Clock clock;
+            try {
+                clock = runTimeLoop<D>(particles, solver, in.time, observers, MPI_COMM_WORLD);
+            } catch (const std::exception& e) {
+                std::fprintf(stderr, "sphiros: rank %d: %s\n", rank, e.what());
+                MPI_Abort(MPI_COMM_WORLD, 1);
+            }
+            if (rank == 0)
+                std::printf("%s: reached t = %.6e after %lld steps\n", in.simulation.name.c_str(), clock.time,
+                            static_cast<long long>(clock.step));
+        }
     });
 }
 
-// Runs startUp on every rank and agrees on the outcome, so all ranks fail together (no rank waits in a
-// collective for one that stopped). The error is printed once, by the lowest failing rank.
+// Runs startUp on every rank and agrees on the outcome of the start-up, so all ranks fail together (no
+// rank waits in a collective for one that stopped). The error is printed once, by the lowest failing
+// rank. A failure inside the time loop aborts the job instead (startUp).
 int run(const sphiros::driver::CommandLine& cl, int rank) {
     std::string error;
     try {
         startUp(cl, rank);
-    } catch (const std::exception& e) {  // InputError, io::FileError, --restart
+    } catch (const std::exception& e) {  // InputError, io::FileError, --restart, an unsupported discretisation
         error = e.what();
     }
     const int mine = error.empty() ? INT_MAX : rank;

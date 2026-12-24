@@ -237,7 +237,9 @@ Sources: [01](issues/01-time-step-pipeline.md), [16](issues/16-rate-evaluation-i
 
 ### 6.1 Driver
 - The Driver owns the time loop, time, termination (`end_time`, optional `max_steps`), dt and observers.
-- **dt** is either the fixed `dt`, or `cfl` × the global minimum of h/v_sig. That global minimum is the `MPI_Allreduce` (min) of the local `RateStats` value from the previous rate evaluation.
+- **dt** is either the fixed `dt`, or `cfl` × the global minimum of h/v_sig. That global minimum is the `MPI_Allreduce` (min) of the local `RateStats` value from the previous rate evaluation: dt_n comes from the evaluation at tⁿ, the latest one before step n's update, so the cold-start evaluation gives dt₀ (user, 2026-12-24).
+- **The end of a run:** the last dt is clamped so the run lands exactly on `end_time`, and the final state is predicted, evaluated and observed there. A run of N steps makes N + 1 rate evaluations and observations (user, 2026-12-24).
+- **The run clock** `Clock{time, step, dt_previous}` is owned by the Driver and passed to the integrator; checkpoints save it with the cross-step fields (user, 2026-12-24).
 - **Cold start:**
   1. read the input;
   2. create the Particles (lattice or file, §10);

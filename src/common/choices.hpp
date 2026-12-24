@@ -12,6 +12,10 @@ enum class Discretisation { mass = 1, volume = 2, number_density = 4 };
 /// The time integrator (spec §4.5).
 enum class Integrator { leapfrog };
 
+/// When the integrator calls project(): after the predictor (clamp only), or after the update (clamp
+/// and increment history) (spec §6.2, ticket 18). Shared by `time_integrators` and `material_models`.
+enum class ProjectionMode { predict, update };
+
 /// A mirror plane's velocity rule (spec §8): slip reflects the normal velocity, stick sets v_g = −v.
 enum class MirrorType { slip, stick };
 

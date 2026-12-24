@@ -8,6 +8,7 @@
 #include <concepts>
 #include <type_traits>
 
+#include "common/choices.hpp"
 #include "common/extension_type.hpp"
 #include "common/params.hpp"
 #include "common/real.hpp"
@@ -24,9 +25,6 @@ struct MaterialState {
     SymTensor<D> s{};
 };
 
-/// When Leapfrog calls project(): after the predictor (clamp only), or after the update (clamp and
-/// increment history) (spec §6.2, ticket 18).
-enum class ProjectionMode { predict, update };
 
 /// CRTP base of every material model: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06).
 template <class Impl>
