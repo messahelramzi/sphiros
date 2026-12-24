@@ -271,7 +271,7 @@ The stages are logical. Per-Particle stages are single kernels, and pair stages 
 | 8 | **pass B** (pair) | owned i | dv/dt, du/dt, dissipation on ρ, v and u, local min of h/v_sig |
 | 9 | external forces and rate assembly | owned | rates |
 
-- Stage 7 covers ghosts too, because pass B reads σ_j. It runs on ghosts from their refreshed p, s and ∇v. This is **inferred by this spec**: no ticket stated it, but ADR 0001's "per Particle" plus pass B's need for σ_j imply it. Confirm it when slicing.
+- Stage 7 covers ghosts too, because pass B reads σ_j. It runs on ghosts from their refreshed p, s and ∇v. Confirmed by the user on 2026-12-24 when the spec was reviewed.
 - A pure-Euler run skips ∇v in pass A and the deviatoric work in stage 7.
 - There are two passes because pass B reads Ω_j.
 
@@ -414,7 +414,7 @@ checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
 **Other rules:**
 - Vectors are D-component and checked against `dimension`.
 - **Units:** SPHiros is unit-agnostic and does no conversion. `units` is a label copied into output metadata.
-- **Dissipation key names:** the coefficients and their defaults are decided ([10](issues/10-reference-parity-policy.md)). The spelling `alpha_rho`… is this spec's proposal.
+- **Dissipation key names:** `alpha_rho`, `beta_rho`, `alpha_v`, `beta_v`, `alpha_u`, `beta_u`, `conductivity_across_parts`. The user confirmed them on 2026-12-24; the defaults come from [10](issues/10-reference-parity-policy.md).
 - `examples/sod.yaml` is rewritten to this schema. Today's parallel lists (`type: [..]`, `eos_id: [..]`) go away.
 
 ---
