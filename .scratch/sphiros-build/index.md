@@ -1,0 +1,24 @@
+# SPHiros build: Sod first
+
+Build tickets sliced from §15 of the [architecture spec](../sphiros-architecture/spec.md). Tracker: local markdown; a ticket is takeable when every ticket it is blocked by is `Status: done`. Claim one by adding `Assignee:` under `Blocked by:`.
+
+| # | ticket | blocked by |
+|---|---|---|
+| 01 | [CMake skeleton, toolchain checks and CI](issues/01-build-skeleton.md) | — |
+| 02 | [`Particles<D>` store and field descriptors](issues/02-particles.md) | 01 |
+| 03 | [EOS types, dispatch, and the Inviscid material model](issues/03-eos-and-inviscid.md) | 01 |
+| 04 | [Kernel types and the kernel test](issues/04-kernels.md) | 01 |
+| 05 | [Strict YAML input, lattice generator and start-up dispatch](issues/05-input.md) | 02, 03, 04 |
+| 06 | [BVH with `SymmetricSphere` and pure callbacks](issues/06-neighbour-search.md) | 02 |
+| 07 | [Mirror-plane ghosts on one rank](issues/07-mirror-ghosts.md) | 02 |
+| 08 | [Rate evaluation for Inviscid, `number_density`](issues/08-spatial-solver.md) | 03, 04, 06, 07 |
+| 09 | [Liu leapfrog and the Driver loop](issues/09-leapfrog-and-driver.md) | 05, 08 |
+| 10 | [VTKHDF output via PDI — 1D Sod runs end to end](issues/10-vtkhdf-output.md) | 02, 09 |
+| 11 | [1D validation tooling and gates](issues/11-validation-1d.md) | 10 |
+| 12 | [Fixed ownership, `DistributedTree` send-lists and the MPI halo](issues/12-mpi-halo.md) | 06, 07, 09 |
+| 13 | [HDF5 checkpoint and exact restart](issues/13-checkpoint-restart.md) | 10, 12 |
+| 14 | [2D planar Sod and Sedov](issues/14-validation-2d.md) | 11 |
+
+**First takeable:** 01. Then 02, 03 and 04 in parallel.
+
+**After the Sod target (not yet ticketed):** density initialiser; `mass` and `volume` discretisations; material models beyond Inviscid (Newtonian, hypoelastic, J2, artificial stress); JWL, Tait and Grüneisen EOS for Fortran cases 04–06.
