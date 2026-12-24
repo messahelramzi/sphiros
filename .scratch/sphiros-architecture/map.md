@@ -51,11 +51,12 @@ An architecture spec for SPHiros (`.scratch/sphiros-architecture/spec.md`, plus 
 - [Interaction across Parts](issues/19-interaction-across-parts.md): every pair term applies unchanged across Parts, as in the Fortran, with each side's own EOS values. One switch, `conductivity_across_parts` (default `true`), can turn off the energy conductivity between Parts. v_sig uses each side's `effectiveSoundSpeed`. Fluid–solid interfaces are handled only by the SPH sums.
 - [SYCL commitment](issues/20-sycl-commitment.md): the code stays SYCL-safe but SYCL is not supported. A new rule, DEV-08, bans exceptions, RTTI, `std::cout` and `long double` in device code and requires trivially copyable captures. A nightly, non-blocking compile-only job checks it. The research covers only SYCL compile support.
 - [Toolchain and dependency compatibility](issues/21-toolchain-pins-research.md): ArborX 2.1 has no upper Kokkos bound and was verified here against Kokkos 5.1.1, 5.2.2 (CUDA, GPU) and 5.3.1. Kokkos 5.x minimums are C++20, CMake 3.25.2 (CUDA), GCC 10.4, NVCC 12.2, ROCm 6.2 and oneAPI 2024.2.1. Relaxed constexpr can stay OFF. PDI 1.13 needs HDF5 1.10.7–2.x and has no Kokkos support yet. Spack concretises set A (Kokkos 5.2.2, ArborX 2.1, PDI 1.13.0, HDF5 1.14).
+- [Toolchain and dependency pins](issues/22-toolchain-pins.md): CMake minimums (Kokkos 5.2, ArborX 2.1, PDI 1.13, HDF5 1.10.7 parallel, yaml-cpp 0.8, CLI11 2.7, CMake 3.25.2) plus one exact pinned set in CI (Kokkos 5.2.2, ArborX 2.1, PDI 1.13.0, HDF5 1.14.6). Kokkos 5's compiler floors are documented. Relaxed constexpr ON is a configure error. Every PR runs OpenMP tests and CUDA and HIP compile-only builds; SYCL is nightly. The GPU runner never runs on plain PRs. `DistributedTree` with the custom predicate is an acceptance check for the halo ticket.
 - [ArborX neighbour search](issues/04-arborx-neighbour-search.md): v2.1, header-only, all four backends. Rebuild the BVH each step (no refit) and build a CRS neighbour list once per step for reuse (for the pair passes, ADR 0001 rejected this in favour of pure callbacks). Its sphere-leaf symmetric recipe tests the sum, not the max; it is superseded by ADR 0008. Per-Particle h needs custom AccessTraits. `DistributedTree` creates no ghosts, so SPHiros owns the halo. Pacman shows compute-on-owner distributed callbacks.
 
 ## Not yet specified
 
-_Nothing left in the fog: every remaining question is a ticket. When they are closed, write `.scratch/sphiros-architecture/spec.md` (the destination) from the tickets and ADRs._
+_Nothing left in the fog, and every ticket is closed. The way is clear: the remaining step is the destination itself, writing `.scratch/sphiros-architecture/spec.md` from the tickets and ADRs._
 
 
 ## Out of scope

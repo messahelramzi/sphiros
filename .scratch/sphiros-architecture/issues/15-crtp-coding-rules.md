@@ -62,3 +62,7 @@ Resolved by grilling on 2026-12-24. No ADR was written, because these rules are 
 | DEV-08 | No exceptions, RTTI or `dynamic_cast`, no `std::cout` (use `Kokkos::printf`) and no `long double` in device code; every lambda or functor capture is trivially copyable. | Keeps the code SYCL-safe (*SYCL commitment*); also good practice on CUDA and HIP. |
 
 Enforcement: the nightly, non-blocking SYCL compile-only CI job catches what review misses.
+
+## Addendum (from *Toolchain and dependency pins*)
+
+CI also runs a **HIP compile-only** job on every PR (in a `rocm/dev-ubuntu-24.04` container). The self-hosted GPU runner is triggered only by a push to `main`, by manual dispatch, or by a PR labelled `run-gpu`, never by plain `pull_request`. It is ephemeral and holds no secrets. A configure-time `FATAL_ERROR` rejects a Kokkos built with `CUDA_CONSTEXPR` ON.
