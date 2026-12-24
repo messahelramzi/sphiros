@@ -89,7 +89,8 @@ Sources: [07](issues/07-particle-data-model.md), [ADR 0003](../../docs/adr/0003-
 **Part membership:**
 - Each Particle carries a `part_id`.
 - Its EOS and material model come from captured Part → (EOS tag, slot) and Part → (material tag, slot) tables.
-- Particles are not grouped or sorted by Part.
+- Owned Particles are sorted by the key (Part, space-filling-curve cell), so each Part is a contiguous, spatially ordered range. This keeps the per-Particle tag dispatch (ADR 0002) from diverging, except in the few warps that straddle a Part boundary.
+- The sort runs only at start-up and after a restart, right after the one-time partition. `part_id` never changes and Particles never migrate, so the Part grouping holds for the whole run. Ghost Particles are not sorted; they never evaluate an EOS.
 
 **Field classes.** Each field has exactly one class:
 
@@ -110,7 +111,7 @@ A pure-Euler run allocates neither group, and pass A then skips ∇v.
 
 **Field descriptors.** A host-side list holds, for each field, its name, View, class, halo point and output flag. It drives the halo exchange, output and restart, so none of them hard-codes field names.
 
-**Reordering.** Particles may be permuted at a step boundary, for example sorted along a space-filling curve. Every field is permuted together, including the cross-step fields. How often to do it is performance tuning.
+**Reordering.** Particles may be permuted at a step boundary, for example sorted along a space-filling curve. Every field is permuted together, including the cross-step fields. How often to do it is performance tuning. Any re-sort uses the same (Part, cell) key, so Parts stay contiguous.
 
 ---
 
