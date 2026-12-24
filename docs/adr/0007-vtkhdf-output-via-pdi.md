@@ -1,6 +1,6 @@
 # Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file
 
-Status: accepted
+Status: accepted (restart rule amended by ADR 0009)
 
 ## Output
 
@@ -28,7 +28,7 @@ PDI is kept as the long-term I/O layer, because its Kokkos support will remove t
 Checkpoints are **not** VTKHDF. Each is a separate HDF5 file written through PDI. It holds flat global arrays, ordered by rank, of every constant and evolved field (Leapfrog's half-step values included, ADR 0003), plus time, step and dt.
 
 - **Reading** is two-phase: read the global count, allocate, then read the data.
-- **Rank count.** Any rank count reads a contiguous block of the global range. The normal migration step then redistributes Particles spatially.
+- **Rank count.** Any rank count reads a contiguous block of the global range. The one-time spatial partition (ADR 0009) then assigns ownership; there is no migration.
 
 ## Considered options
 
