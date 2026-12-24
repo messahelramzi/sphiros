@@ -56,7 +56,7 @@ An architecture spec for SPHiros (`.scratch/sphiros-architecture/spec.md`, plus 
 
 ## Not yet specified
 
-_Nothing left in the fog, and every ticket is closed. The way is clear: the remaining step is the destination itself, writing `.scratch/sphiros-architecture/spec.md` from the tickets and ADRs._
+_Nothing left in the fog, and every ticket is closed. **Destination reached:** [spec.md](spec.md) was written on 2026-12-24 from the tickets and ADRs. Next, slice it with `/to-spec` → `/to-tickets`, starting with its §15 (Sod)._
 
 
 ## Out of scope

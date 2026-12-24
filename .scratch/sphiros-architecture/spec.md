@@ -1,0 +1,606 @@
+# SPHiros architecture spec
+
+Status: complete, 2026-12-24. This is the destination of the wayfinder map [map.md](map.md).
+
+It collects decisions recorded elsewhere and makes none of its own. Each section links the ticket (`issues/NN-*.md`) or ADR (`docs/adr/NNNN-*.md`) that holds the reasoning. Where a later ticket amended an earlier one, this spec states the amended form. Vocabulary follows `GLOSSARY.md`: Simulation, Part, Particle, Owned Particle, Ghost Particle, EOS, Material model, Kernel, Smoothing length, Pair interaction, Time step.
+
+The first target is the **Sod shock tube** (§15). The spec is meant to be sliced with `/to-spec` → `/to-tickets`.
+
+---
+
+## 1. Scope
+
+**In scope:**
+- An explicit, fully compressible, variable-h grad-h SPH hydrocode in C++20.
+- On-node parallelism through Kokkos on OpenMP, CUDA and HIP. The code stays SYCL-safe.
+- Distributed memory through MPI.
+- Dimensions D = 1, 2, 3, chosen at compile time and all instantiated.
+- Fluids are built first: Euler. The interfaces also fit Navier–Stokes, hypoelastic and J2 elasto-plastic solids.
+- Several Parts, each with its own EOS and material model. Parts may share an EOS instance.
+
+**Out of scope** (see the map's *Out of scope* section):
+- load balancing and migration;
+- multi-stage integrators;
+- 2D axisymmetric (r–z);
+- the weakly compressible path (`sph_sol=1`) and `pa_sph=3`;
+- phase change (Fortran case 07);
+- XSPH;
+- boundary conditions other than mirror planes;
+- contact algorithms between bodies;
+- running SYCL on Intel GPUs;
+- GPU performance tuning;
+- Fortran parity.
+
+**Reference:** `comp_sph_fortran/` serves as a reference for algorithms and validation only ([02](issues/02-fortran-algorithm-inventory.md), [ADR 0006](../../docs/adr/0006-validate-against-exact-solutions.md)).
+
+---
+
+## 2. Modules and dependencies
+
+Source: [01](issues/01-time-step-pipeline.md), [ADR 0001](../../docs/adr/0001-two-pass-callback-pipeline.md).
+
+| module | owns | depends on |
+|---|---|---|
+| `particles` | `Particles<D>`, field descriptors, capacity | Kokkos |
+| `eos` | EOS types, the EOS type list | Kokkos |
+| `material_models` | material-model types, their type list | Kokkos, `eos` (for p) |
+| `kernels` | kernel types, their type list | Kokkos |
+| `neighbour_search` | BVH, `DistributedTree`, `SymmetricSphere`, the brute-force backend | Kokkos, ArborX, `particles` |
+| `ghosts` | the ghost-refresh seam: MPI halo and mirror providers, the `Decomposition` seam | `particles`, `neighbour_search`, MPI |
+| `spatial_solvers` | rate evaluation, the formulation, the density initialiser, `project` | `eos`, `material_models`, `kernels`, `neighbour_search`, `ghosts`, `particles` |
+| `time_integrators` | the `TimeIntegrator` extension point and `Leapfrog` | `particles` and the rate-evaluation interface only |
+| `io` | VTKHDF output, HDF5 checkpoints, host staging, meshio input | `particles`, PDI, HDF5, pybind11 |
+| `input` | YAML parsing, validation, the name → (tag, slot) mapping | yaml-cpp, the type lists |
+| `driver` | the time loop, dt, observers, the CLI (CLI11), the start-up `switch` | everything |
+
+**Dependency rules:**
+- Dependencies point inward.
+- No device-side module includes `io` or `input`.
+- Extension-type headers (`eos`, `kernels`, `material_models`) never include yaml-cpp, `input` or ArborX. CMake target links enforce this (DEV-07).
+- Only `neighbour_search` includes ArborX.
+
+---
+
+## 3. Particle data model
+
+Sources: [07](issues/07-particle-data-model.md), [ADR 0003](../../docs/adr/0003-single-particle-store.md), amended by [16](issues/16-rate-evaluation-interface.md) and [18](issues/18-material-model-interface.md).
+
+**Layout:**
+- **One store, `Particles<D>`.** It's a fixed struct with one named Kokkos View per field (struct of arrays), all in the default device memory space. There is no UVM, no `SharedSpace` and no host mirror in the core.
+- **Vectors** are `View<Real*[D]>`, using each backend's default layout (LayoutLeft on GPU).
+- **Symmetric tensors** are `View<Real*[NSym(D)]>`, with NSym = 1, 3, 6 in a fixed Voigt-like order.
+- **∇v** is stored as a full `[D][D]` tensor.
+- **`using Real = double;`** is set at build time and is not a template parameter.
+
+**Slots:**
+- Owned Particles occupy `[0, n_owned)`.
+- Ghost Particles are appended after them, in `[n_owned, n_owned + n_ghost)`. MPI ghosts come first, then mirror ghosts.
+- A neighbour index ≥ n_owned identifies a Ghost Particle, so no flag is needed.
+
+**Capacity:**
+- Capacity is larger than size. `ensureCapacity(n)` grows every field together, by a factor such as 1.25×.
+- Growth happens only at the start of a ghost refresh or at a step boundary, never inside a kernel.
+
+**Identity:**
+- Each Particle has an `int64` global id. It is assigned once when the initial Particles are created (rank offset + local index) and never changes.
+- No array index survives a step.
+
+**Part membership:**
+- Each Particle carries a `part_id`.
+- Its EOS and material model come from captured Part → (EOS tag, slot) and Part → (material tag, slot) tables.
+- Particles are not grouped or sorted by Part.
+
+**Field classes.** Each field has exactly one class:
+
+| class | fields | slots | in a halo | in checkpoints |
+|---|---|---|---|---|
+| constant | m, `part_id`, global id | owned + ghost | halo point 1 | yes |
+| evolved state | x, v, ρ, u (+ s and history for solids) | owned + ghost | halo point 1 | yes |
+| leapfrog cross-step | half-step ρ, u, v (+ s); previous rates; dt_{n−1} | owned | no | yes |
+| derived per step | h, p, c, Ω (+ ∇v, σ_dev) | owned + ghost | h, p, c at point 1; Ω (and ∇v) at point 2 | no |
+| rates | dv/dt, dρ/dt, du/dt (+ ds/dt) | owned | no | yes, as the previous rates |
+| intra-step temporaries | private to `Leapfrog` | owned | no | no |
+
+**Optional field groups.** Each is allocated for every Particle or for none:
+- the **gradient group** (∇v, σ_dev), when any Part's material model is not Inviscid;
+- the **evolved-stress group** (s, ds/dt, history `View<Real**>(n, n_hist_max)`), when any model has `has_evolved_stress`.
+
+A pure-Euler run allocates neither group, and pass A then skips ∇v.
+
+**Field descriptors.** A host-side list holds, for each field, its name, View, class, halo point and output flag. It drives the halo exchange, output and restart, so none of them hard-codes field names.
+
+**Reordering.** Particles may be permuted at a step boundary, for example sorted along a space-filling curve. Every field is permuted together, including the cross-step fields. How often to do it is performance tuning.
+
+---
+
+## 4. Static polymorphism (CRTP) scheme
+
+Sources: [03](issues/03-polymorphism-on-device.md), [06](issues/06-crtp-dispatch-granularity.md), [08](issues/08-from-input-to-types.md), [15](issues/15-crtp-coding-rules.md), [ADR 0002](../../docs/adr/0002-per-point-extension-points-single-kernel.md), [ADR 0004](../../docs/adr/0004-closed-type-lists-from-input.md).
+
+**Shape of every extension point:**
+- A CRTP base `Base<Impl>` with `KOKKOS_FUNCTION` forwarders to public `Impl` methods.
+- It exposes **per-point or per-pair** device functions only. No extension point launches a kernel; only the Spatial solver does (DEV-03).
+- Types are trivially copyable and are captured by value.
+- Device code uses no virtuals, function pointers, `std::variant`, `std::tuple` or recursion (DEV-01). It also uses no exceptions, RTTI, `std::cout` or `long double` (DEV-08).
+
+**Two kinds of choice:**
+
+| kind | families | mechanism |
+|---|---|---|
+| mixed per Particle | EOS, material model | Each family has a compile-time `TypeList<…>`. The tag is the index in the list. Inside the kernel, a tag + `switch` is generated by a fold over the indices. Each type has a fixed-capacity `Kokkos::Array` parameter table (for example 8 instances), captured by value. |
+| one per Simulation | kernel, formulation/discretisation, integrator, external forces, dimension D | A host runtime `switch` at start-up calls a Spatial solver template already instantiated for that combination. All combinations are instantiated, and CMake options trim them (`SPHIROS_KERNELS`, `SPHIROS_DIMENSIONS`, …). |
+
+**Type requirements:**
+- Each type declares `static constexpr const char* name` and its scalar parameters by name, with optional defaults. It is constructible from them.
+- Types that need more than scalars get a specialised parser in `input`.
+- Large data, such as a tabulated EOS, goes in View members, so the object stays trivially copyable.
+
+**Enforcement:**
+- A C++20 concept per family (`EOSType`, `KernelType`, `MaterialModelType`, …) is required when a type is added to its list. The concept includes `static_assert(std::is_trivially_copyable_v<…>)` (DEV-02, DEV-04).
+- Compile-time traits declare the combinations a type needs, and `input` checks them at start-up.
+
+### 4.1 EOS
+- **`eval(state) → (p, c)`:** a per-point function that takes ρ, u and the type's parameters.
+- **`energyFromPressure(ρ, p) → u`:** mandatory. It's used by the input's `p` state and the density initialiser.
+- **Types:**
+  - `IdealGas`: p = (γ−1)ρu, with a `pcutoff`. It replaces the current name `EOSLinearGas`.
+  - `StiffenedGas`: with `pinf`.
+- **Later:** JWL, Tait and Grüneisen (Fortran cases 04–06).
+- **Stage:** one kernel over the Owned Particles, with mixed types dispatched per Particle. Ghost Particles never evaluate an EOS.
+
+### 4.2 Material model ([18](issues/18-material-model-interface.md))
+- `deviatoricStress(state_i, ∇v_i) → SymTensor`: always required. Inviscid returns 0, Newtonian returns τ = 2μ(D − ⅓tr D·I), and solids return their evolved s.
+- `deviatoricRate(state_i, ∇v_i) → SymTensor`: the Jaumann rate ds/dt = 2G(D − ⅓tr D·I) + s·Ωᵀ + Ω·s, where Ω is the spin (the antisymmetric part of ∇v). Required when `has_evolved_stress`.
+- `project(state_i, mode)`: for example a J2 radial return. Required when `has_projection`. History changes only in `mode = update`.
+- `effectiveSoundSpeed(c_eos, ρ)`: defaults to c_eos. A solid returns √(c² + 4G/(3ρ)). It feeds the CFL estimate and v_sig.
+- **Traits:** `has_evolved_stress`, `has_projection`, `n_hist`.
+- **Families the interface fits:** Inviscid (built first), Newtonian viscous, hypoelastic, J2 elasto-plastic.
+- **Tensile instability:** the Monaghan/Gray artificial stress is designed in as an optional pass-B pair term, off by default, and built after the first elastic case.
+
+### 4.3 Kernel ([11](issues/11-kernel-and-smoothing-length.md))
+- **Functions:** `W(r, h)`, `gradWFactor(r, h)` (∇W = F · r_ij) and `dWdh(r, h)`.
+- **Constants:** a `constexpr` support factor κ and a normalisation σ_D for each D.
+- **All three return exactly 0 for r ≥ κh** (DEV-05). Symmetric pairs reach functors with κh_i ≤ d < κh_j.
+- **Types:**
+  - Gaussian: κ = 3, renormalised over its 3h support (fixes defect #4);
+  - cubic spline: κ = 2.
+
+### 4.4 Spatial solver and formulation
+- One formulation, `compressible`, with a **discretisation** option, one per Simulation:
+
+  | option | `pa_sph` | status |
+  |---|---|---|
+  | `mass` | 1 | option |
+  | `volume` | 2 | option |
+  | `number_density` | 4 | default |
+
+  The discretisation selects the matched density equation, momentum equation and Ω mass factor together.
+- **Rate evaluation:** `RateStats SpatialSolver<D, …>::computeRates(Particles<D>&)` works in place (§6).
+- **Projection:** `project(Particles<D>&, mode)` forwards to each Part's material model.
+- **Density initialiser** (§7.5).
+
+### 4.5 Time integrator ([16](issues/16-rate-evaluation-interface.md))
+- The `TimeIntegrator` extension point has one implementation, `Leapfrog`.
+- It sees only `particles` and the rate-evaluation interface (`computeRates`, `project`). It knows nothing about SPH or plasticity.
+
+### 4.6 Other seams
+- **External forces:** a one-per-Simulation per-point term in stage 9. Gravity is the only candidate, and it's off in every example.
+- **Neighbour-search backends:** the ArborX BVH (production) and an O(N²) brute force (tests).
+- **Ghost providers:** the MPI halo and mirror planes, behind one ghost-refresh seam.
+- **`Decomposition`:** a one-time space-filling-curve partition. Load balancing comes later behind the same seam.
+
+---
+
+## 5. Neighbour search
+
+Sources: [04](issues/04-arborx-neighbour-search.md), [13](issues/13-neighbour-search-interface.md), [ADR 0008](../../docs/adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.md).
+
+**Interface:**
+- `build(Particles<D>, κ)` runs once per step.
+- `forEachPair(functor)` calls `functor(i, j, x_ij[D], r²)` for every pair, through ArborX **pure callbacks**. **No neighbour list is stored.**
+- A pair functor writes only to i (gather, no atomics).
+
+**The neighbour criterion** is the same everywhere: **d < max(κh_i, κh_j), self included.** It applies to pass A, pass B, the density initialiser and the MPI send-lists.
+
+**Implementation:**
+- Leaves are `Sphere{x_j, κh_j}`, holding only an index through an `IndexableGetter` over `Particles`.
+- The query predicate is the custom geometry `SymmetricSphere{x_i, κh_i}`:
+  - a sphere–box test at internal nodes;
+  - the exact max test at leaves;
+  - registered through `GeometryTraits` as a sphere.
+
+  Its `intersects` overloads are found by ADL. ArborX 2.1 still calls `intersects` unqualified.
+- Queries cover only `[0, n_owned)`. The coordinate type is `Real`.
+
+**Guarantees and their guards:**
+- Each match produces exactly one callback, and the self pair is delivered exactly once.
+- The guards: no `early_exit`, a pinned ArborX version, and a counting test.
+- If they ever fail, the fallback is a CRS list feeding the same functors.
+
+**Rebuilds:**
+- The BVH is built after h is updated (stage 1), so leaf radii match the queries.
+- The density initialiser rebuilds the BVH on every Newton iteration.
+
+**Tests** (`tests/neighbour_search/`, on every backend, for D = 1, 2, 3 with a jump in h):
+- each Particle's neighbour set matches brute force;
+- the self pair arrives exactly once;
+- callback calls = pairs + N;
+- a multi-rank case checks ghost sets and pair sets against a gathered brute force.
+
+---
+
+## 6. Time step pipeline
+
+Sources: [01](issues/01-time-step-pipeline.md), [16](issues/16-rate-evaluation-interface.md), [14](issues/14-mpi-ownership-and-halo.md), [18](issues/18-material-model-interface.md), [ADR 0001](../../docs/adr/0001-two-pass-callback-pipeline.md), [ADR 0009](../../docs/adr/0009-fixed-ownership-distributedtree-ghosts.md).
+
+### 6.1 Driver
+- The Driver owns the time loop, time, termination (`end_time`, optional `max_steps`), dt and observers.
+- **dt** is either the fixed `dt`, or `cfl` × the global minimum of h/v_sig. That global minimum is the `MPI_Allreduce` (min) of the local `RateStats` value from the previous rate evaluation.
+- **Cold start:**
+  1. read the input;
+  2. create the Particles (lattice or file, §10);
+  3. partition once (`Decomposition`);
+  4. run the optional density initialiser;
+  5. do **one rate evaluation at t⁰**, which gives f'⁰ and the first CFL estimate.
+- **Restart** (`--restart <file>`):
+  1. read the checkpoint as a block;
+  2. partition once;
+  3. continue exactly, with no extra rate evaluation.
+
+### 6.2 Leapfrog step (Liu's scheme, generalised to a variable dt)
+Here f stands for ρ, u, v (and s for solids). dt_{n−1} is the previous step's dt and dt_n this step's.
+1. **Predict:** fⁿ = f^{n−½} + (dt_{n−1}/2)·f'^{n−1}, then `project(predict)`, which only clamps.
+2. **Evaluate:** `computeRates` at (xⁿ, fⁿ), giving f'ⁿ and `RateStats`.
+3. **Observe:** observers (output, checkpoint, diagnostics) read `Particles` directly. At this point every field is at tⁿ.
+4. **Update:** f^{n+½} = f^{n−½} + ((dt_{n−1} + dt_n)/2)·f'ⁿ, then `project(update)`, which clamps and increments history. Then drift: x^{n+1} = xⁿ + dt_n·v^{n+½}.
+
+The first step is f^{½} = f⁰ + (dt₀/2)·f'⁰ and x¹ = x⁰ + dt₀·v^{½}. At a fixed dt the scheme is identical to the Fortran's `HALF_STEP`/`LEAP_FROG`. There is one rate evaluation per step.
+
+### 6.3 Rate evaluation (`computeRates`)
+The stages are logical. Per-Particle stages are single kernels, and pair stages are pure-callback queries.
+
+| # | stage | over | writes |
+|---|---|---|---|
+| 1 | h = η(m/ρ)^{1/D} | owned | h |
+| 2 | EOS (tag + `switch` per Particle) | owned | p, c |
+| 3 | **ghost refresh, halo point 1**: the MPI halo (DistributedTree send-lists), then mirror ghosts | ghosts | m, `part_id`, gid, x, v, ρ, u, h, p, c (+ s) |
+| 4 | build the BVH over owned + ghost | n/a | n/a |
+| 5 | **pass A** (pair) | owned i | Σ for Ω_i, dρ_i/dt (continuity), ∇v_i (if the gradient group exists) |
+| 6 | finish Ω; **halo point 2**: update Ω (and ∇v) in place on MPI ghosts, then copy them to mirror ghosts from their source index | owned, then ghosts | Ω (+ ∇v) |
+| 7 | material model: σ = −pI + s_dev and ds/dt | owned + ghost | σ_dev, ds/dt |
+| 8 | **pass B** (pair) | owned i | dv/dt, du/dt, dissipation on ρ, v and u, local min of h/v_sig |
+| 9 | external forces and rate assembly | owned | rates |
+
+- Stage 7 covers ghosts too, because pass B reads σ_j. It runs on ghosts from their refreshed p, s and ∇v. This is **inferred by this spec**: no ticket stated it, but ADR 0001's "per Particle" plus pass B's need for σ_j imply it. Confirm it when slicing.
+- A pure-Euler run skips ∇v in pass A and the deviatoric work in stage 7.
+- There are two passes because pass B reads Ω_j.
+
+---
+
+## 7. Numerical method (compressible formulation)
+
+Sources: [02](issues/02-fortran-algorithm-inventory.md), [10](issues/10-reference-parity-policy.md), [11](issues/11-kernel-and-smoothing-length.md), [18](issues/18-material-model-interface.md), [19](issues/19-interaction-across-parts.md).
+
+**Notation:** V_j = m_j/ρ_j; ∇W_ij(h) is ∇_i W(|r_ij|, h); v_ij = v_i − v_j.
+
+### 7.1 Smoothing length and Ω
+- **h:** h_i = η(m_i/ρ_i)^{1/D}, with η defaulting to 1.2. h is algebraic: no h–ρ iteration and no h policy.
+- **Ω:** Ω_i = 1 − (∂h_i/∂ρ_i) Σ_j m_* ∂W_ij(h_i)/∂h, where ∂h/∂ρ = −h/(Dρ).
+  - m_* = m_i for `number_density`, and m_j otherwise (`density.f90:48-97`).
+  - Ω is always computed; there is no `kd_coupling` switch.
+
+### 7.2 Density
+- Continuity only; there is no density extension point.
+- For `number_density`: dρ_i/dt = (m_i/Ω_i) Σ_j v_ij·∇W_ij(h_i). The `mass` and `volume` variants are the matched forms.
+- **Defect #12:** the PdV term uses dρ/dt *before* artificial diffusion is added.
+
+### 7.3 Momentum and energy
+- **Momentum.** σ replaces −PI in every discretisation. For `number_density`:
+  dv_i/dt = (1/m_i) Σ_j [σ_i V_i²/Ω_i ∇W_ij(h_i) + σ_j V_j²/Ω_j ∇W_ij(h_j)] + dissipation + external.
+  For Inviscid this is exactly the Fortran's −(1/m_i) Σ [P_i V_i²/Ω_i ∇W(h_i) + P_j V_j²/Ω_j ∇W(h_j)].
+- **Energy:** du_i/dt = (P_i/ρ_i²)(dρ_i/dt)_continuity + (1/ρ_i) s_i : D_i + dissipation. The s : D term is zero for Inviscid.
+- **Across Parts:** every term applies unchanged, and each side uses its own Part's EOS values ([19](issues/19-interaction-across-parts.md)). Fluid–solid pairs use σ_i and σ_j directly.
+
+### 7.4 Dissipation (Price/Zisis, `art_visc.f90:100-209`)
+**Per pair:**
+- r̂ = r_ij/|r_ij|, v_r = v_ij·r̂ and ρ̄ = (ρ_i + ρ_j)/2;
+- F̂ = r̂·½(∇W_ij(h_i) + ∇W_ij(h_j));
+- v_sig,k = √(c_eff,i² + β_k v_r²) + √(c_eff,j² + β_k v_r²) − v_r, for k ∈ {ρ, v, u}, with c_eff from `effectiveSoundSpeed`.
+
+**Only for approaching pairs (v_ij·r_ij < 0):**
+- density: dρ_i += Σ m_j/ρ̄ · α_ρ (P_i − P_j)/v_sig,ρ · F̂. It is driven by the pressure difference, so it vanishes at a contact in pressure equilibrium.
+- momentum: dv_i += Σ m_j/ρ̄ · α_v v_sig,v **v_ij** · F̂.
+- energy: du_i −= Σ m_j/ρ̄ · (½ α_v v_sig,v v_r² − α_u v_sig,u (u_i − u_j)) · F̂.
+
+**Parameters:**
+- Defaults are the Fortran values: α_ρ = 0.5, β_ρ = 1, α_v = 1, β_v = 2, α_u = 0.5, β_u = 1.
+- `conductivity_across_parts` (default `true`) drops the α_u term for pairs whose `part_id` differs.
+
+### 7.5 Density initialiser (start-up, optional; default `none`)
+1. For each Particle, a Newton solve for h of η^D m_i/h^D = Σ_j m_j W(r_ij, h), then ρ_i = m_i(η/h_i)^D. The BVH is rebuilt each iteration.
+2. The loop stops at the relative tolerance (default 1e-10) or after `max_iterations` (default 50). Not converging is a start-up error.
+3. An optional Shepard filter follows: ρ_i ← ρ_i / Σ_j V_j W_ij, on by default.
+- The sums run over **all** neighbours, whatever their Part, with the Simulation's kernel and the self term included.
+- The input pressure is kept: u is recomputed with `energyFromPressure`.
+
+---
+
+## 8. MPI, ghosts and boundaries
+
+Sources: [14](issues/14-mpi-ownership-and-halo.md), [ADR 0009](../../docs/adr/0009-fixed-ownership-distributedtree-ghosts.md), [17](issues/17-input-file-schema.md).
+
+### Ownership
+- **Ownership is fixed, with no migration.** Particles stay on their rank for the whole run.
+- The one-time partition sorts along a space-filling curve and splits into equal blocks. It runs at start-up and after a restart.
+
+### Send-lists, built once per step and used at both halo points
+1. Build an ArborX `DistributedTree` over Owned Particles, with leaves `Sphere{x_j, κh_j}`.
+2. Query with `SymmetricSphere{x_i, κh_i}`.
+3. Collect (owner rank, index) for each matching remote j, and remove duplicates.
+4. Send the requests to their owners with `MPI_Alltoallv`.
+
+Passes A and B stay local.
+
+### Exchange
+- Packing and unpacking happen on the device, into per-destination buffers.
+- One `MPI_Alltoall` exchanges the counts, then `MPI_Isend`/`MPI_Irecv` run between the ranks involved.
+- GPU-aware MPI is a build option; host staging is the default.
+
+### Halo points
+- **Point 1** rebuilds the ghosts from scratch.
+- **Point 2** updates Ω (and ∇v) in place, over the same list and order.
+
+### Mirror ghosts
+- Built after the MPI halo, from Owned and MPI Ghost Particles within κh_max of each plane, including corners in 2D and 3D.
+- No extra communication is needed: the MPI halo already holds every source.
+- Each mirror ghost stores its source index.
+- Plane type, set per plane:
+  - `slip`: reflects the normal velocity;
+  - `stick`: v_g = −v.
+
+### Known cost
+Rank regions drift and overlap more over a long run, until load balancing arrives. Each step builds two trees: the `DistributedTree` and the local BVH.
+
+---
+
+## 9. Dimension
+
+Source: [09](issues/09-spatial-dimension.md), [ADR 0005](../../docs/adr/0005-compile-time-dimension.md).
+- D is a template parameter of `Particles<D>`, the Spatial solver, `Leapfrog` and the ArborX geometries.
+- {1, 2, 3} are all instantiated, and `SPHIROS_DIMENSIONS` trims the list.
+- The input states `dimension`, and start-up checks it against the initial Particles. D is never inferred.
+- 1D uses native `Point<1>`/`Sphere<1>`, verified on OpenMP. If CUDA fails, 1D is padded to `Point<2>`.
+
+---
+
+## 10. Input
+
+Sources: [17](issues/17-input-file-schema.md), [08](issues/08-from-input-to-types.md), [19](issues/19-interaction-across-parts.md).
+
+**CLI** (CLI11): `sphiros <input.yaml> [--restart <checkpoint.h5>]`.
+
+**YAML.** Parsing is strict: unknown keys, missing required parameters, unknown type names and dangling references are start-up errors. Each error names the file, the entry and the key. Users refer to EOS and material-model instances by name, and `input` maps names to internal (tag, slot) and Parts to a dense `part_id`.
+
+```yaml
+simulation:       {name: sod, dimension: 1, units: "SI"}     # dimension required; units = free-text label only
+eos:              [ {name: gas, type: IdealGas, gamma: 1.4, pcutoff: 1.0e-6} ]
+material_models:  [ {name: inviscid, type: Inviscid} ]
+parts:            [ {name: left,  eos: gas, material_model: inviscid},
+                    {name: right, eos: gas, material_model: inviscid} ]
+particles:
+  lattice:                                    # and/or file:
+    - {part: left,  box: [[0.0], [0.5]], spacing: 0.00125, state: {rho: 1.0,   p: 1.0, v: [0.0]}}
+    - {part: right, box: [[0.5], [1.0]], spacing: 0.01,    state: {rho: 0.125, p: 0.1, v: [0.0]}}
+  # file: {path: examples/sphere.pvtu, part_field: partId, part_map: {0: core}, mass: mass}
+solver:
+  formulation:     compressible
+  discretisation:  number_density             # mass | volume | number_density
+  kernel:          {type: gaussian, eta: 1.2} # gaussian | cubic_spline
+  dissipation:     {alpha_rho: 0.5, beta_rho: 1.0, alpha_v: 1.0, beta_v: 2.0,
+                    alpha_u: 0.5, beta_u: 1.0, conductivity_across_parts: true}
+  initial_density: {method: none}             # summation: {shepard: true, tolerance: 1.0e-10, max_iterations: 50}
+time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.2}   # exactly one of dt | cfl; optional max_steps
+boundaries:
+  mirror_planes:  [ {point: [0.0], normal: [-1.0], type: slip}, {point: [1.0], normal: [1.0], type: slip} ]
+output:           {prefix: out/sod, every: {time: 0.01}, fields: [rho, p, u, v, h]}
+checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
+```
+
+**Initial Particles:**
+- **Lattice:** generated per region. Mass is ρ × spacing^D.
+- **File:** read through meshio on rank 0, with a single process-wide pybind11 interpreter, then distributed by the one-time partition.
+- **State:** `state: {rho, p | u, v}`, with exactly one of p or u. A given p becomes u through `energyFromPressure`. In a file, point-data arrays named `rho`, `p`/`u` and `v` override the YAML values for individual Particles. Input velocities are honoured (fixes defect #7).
+
+**Other rules:**
+- Vectors are D-component and checked against `dimension`.
+- **Units:** SPHiros is unit-agnostic and does no conversion. `units` is a label copied into output metadata.
+- **Dissipation key names:** the coefficients and their defaults are decided ([10](issues/10-reference-parity-policy.md)). The spelling `alpha_rho`… is this spec's proposal.
+- `examples/sod.yaml` is rewritten to this schema. Today's parallel lists (`type: [..]`, `eos_id: [..]`) go away.
+
+---
+
+## 11. Output and restart
+
+Sources: [05](issues/05-pdi-io.md), [12](issues/12-output-and-restart.md), [ADR 0007](../../docs/adr/0007-vtkhdf-output-via-pdi.md), amended by [ADR 0009](../../docs/adr/0009-fixed-ownership-distributedtree-ghosts.md) and [16](issues/16-rate-evaluation-interface.md).
+
+### Output
+- **Format.** VTKHDF UnstructuredGrid:
+  - one `VTK_VERTEX` cell per Particle;
+  - one piece per rank (empty pieces allowed);
+  - one file per output step, `<prefix>_NNNNNN.vtkhdf`.
+- **Content.** The selected fields, plus x, global id and `part_id`, which are always written. Output happens at the *observe* point, so every field is at tⁿ.
+- **Writers:**
+  1. Rank 0 creates the skeleton through the HDF5 C API: the `VTKHDF` group and its `Type`/`Version` string attributes. PDI 1.13 `decl_hdf5` cannot write string attributes.
+  2. PDI `decl_hdf5` then writes the datasets in parallel into that file.
+- **Offsets.** `io` computes piece sizes and offsets (`MPI_Exscan`, `MPI_Allreduce`) and passes them to PDI.
+- **Staging**, temporary until PDI supports Kokkos (PDI PR #1022 is still open). It is private to `io`:
+  - persistent host mirrors, one per field, regrown with capacity;
+  - a synchronous `deep_copy`;
+  - a host reorder from LayoutLeft to LayoutRight;
+  - vectors padded to 3 components and symmetric tensors to 6.
+
+### Checkpoint
+- A separate flat HDF5 file written through PDI, holding global arrays ordered by rank:
+  - every constant and evolved field;
+  - the half-step values and the previous rates;
+  - time, step and dt_{n−1}.
+- Reading is in two phases: the count first, then the data.
+- Any rank count reads a contiguous block, then the one-time partition redistributes it.
+- Restart is exact.
+
+### Dependencies
+- PDI is required, with `decl_hdf5` and `mpi` plugins, no `pycall` and `~python`.
+- `mock_pdi` is used only in unit-test builds.
+
+---
+
+## 12. Validation and tests
+
+Sources: [10](issues/10-reference-parity-policy.md), [ADR 0006](../../docs/adr/0006-validate-against-exact-solutions.md), [13](issues/13-neighbour-search-interface.md), [15](issues/15-crtp-coding-rules.md).
+
+### Acceptance against exact solutions
+The Fortran is only a secondary "no worse than" check.
+
+- **First suite:**
+  - 1D: Fortran cases 01 (air–air, γ = 5/3, dt = 1e-4, t_end = 0.2), 02 and 03 (stiffened gas, water–air), plus `examples/sod.yaml` (γ = 1.4);
+  - 2D: planar Sod on a 2D lattice, and Sedov–Taylor in 2D.
+- **Later:** cases 04–06 (they need JWL, Tait and Grüneisen), and the 2D Fortran cases.
+- **Gates** (all tolerances live in the tooling):
+  - L1 error of ρ, v, p and u at t_end over a resolution ladder (400/800/1600/3200 in 1D, an equivalent ladder in 2D);
+  - observed convergence order ≥ 0.5 for ρ and p;
+  - pressure L1 ≤ Fortran + 10% on cases 01–03;
+  - CI fails on an L1 regression of more than 5% against stored SPHiros values.
+- **Tooling:** `tests/validation/` in Python (numpy, h5py, pytest), with exact Riemann solvers for ideal and stiffened gas and an exact Sedov solution.
+- **Water–air cases 02–03** decide the recommended setting for `conductivity_across_parts`.
+
+### Unit and integration tests (C++)
+- EOS round-trips, including `energyFromPressure` ∘ `eval`.
+- A kernel test templated over the kernel type list for D = 1, 2, 3:
+  - W, ∇W and ∂W/∂h are 0 at and beyond κh;
+  - ∫W = 1;
+  - `dWdh` matches a finite difference.
+- The neighbour-search suite (§5).
+- Dispatch with mixed per-Particle EOS types against a host reference.
+- Exact checkpoint–restart.
+- The multi-rank ghost test.
+
+### Defects in the Fortran
+All 12 are fixed and none is reproduced (see [10](issues/10-reference-parity-policy.md)). The only fix that changes Sod results is #4, the Gaussian renormalisation.
+
+---
+
+## 13. Build, toolchain and CI
+
+Sources: [15](issues/15-crtp-coding-rules.md), [20](issues/20-sycl-commitment.md), [21](issues/21-toolchain-pins-research.md), [22](issues/22-toolchain-pins.md).
+
+### Versions
+- **CMake minimums:**
+  - Kokkos 5.2 (C++20) and ArborX 2.1;
+  - PDI 1.13 and HDF5 1.10.7 (parallel build);
+  - yaml-cpp 0.8 and CLI11 2.7;
+  - CMake 3.25.2.
+- **The CI pinned set**, in the Spack environment `config/spack-ghci.yaml`:
+  - Kokkos 5.2.2 `cxxstd=20` and ArborX 2.1;
+  - PDI 1.13.0 `~python`, with `pdiplugin-decl-hdf5 +mpi` and `pdiplugin-mpi`;
+  - HDF5 1.14.6 `+mpi +shared` and OpenMPI 5.0.x;
+  - yaml-cpp 0.8.0, CLI11 2.7.2 and pybind11 3.0.x (for meshio).
+
+  The environment gains PDI and pins Kokkos and ArborX.
+- **Compiler floors**, documented and not tested: GCC 11.1, Clang 15, NVCC 12.2, ROCm 6.2, oneAPI 2024.2.1. CI tests current compilers: GCC 13, CUDA 13.x and ROCm 6.2+.
+- **Relaxed constexpr.** Configure fails with `FATAL_ERROR` if `kokkos_check(OPTIONS CUDA_CONSTEXPR)` finds it ON. An `#ifdef KOKKOS_ENABLE_CUDA_CONSTEXPR` + `#error` is the backstop.
+- **Upgrades.** Kokkos 5.3 is adopted only once Spack packages it and CI passes. ArborX 2.1 has already been verified against it on OpenMP.
+
+### CI
+
+| when | job |
+|---|---|
+| every PR, hosted `ubuntu-24.04` | OpenMP build and all tests, CUDA compile-only, HIP compile-only (`rocm/dev-ubuntu-24.04` container) |
+| nightly, non-blocking | SYCL compile-only (oneAPI `icpx`, `spir64`) |
+| self-hosted GPU runner | GPU tests (neighbour search, 1D on CUDA, validation on GPU). Triggered only by push to `main`, manual dispatch, or a PR labelled `run-gpu`; ephemeral; no secrets. A documented script runs them by hand until the runner exists. |
+
+### Coding standards
+`docs/standards/device-code.md` is linked from `CONTRIBUTING.md`, and `/code-review` checks against it. Its content is in [15](issues/15-crtp-coding-rules.md):
+- DEV-01 … DEV-08;
+- guidance G-01: use `create_mirror`, not `create_mirror_view`, when the mirror is written while its source is in use.
+
+---
+
+## 14. Known issues in the current code (fix during the build)
+
+- `src/eos/eos_stiffened_gas.hpp` stores γ(p+p∞)/ρ as `sos`; that's c², not c (a `sqrt` is missing).
+- `EOSCRTP::PressureSoS()` passes empty Views. The whole `PressureSoSImpl` kernel-launch pattern goes away (ADR 0002).
+- `src/sphiros.cpp` builds `host_sos` as a mirror of `p`.
+- `EOSLinearGas` is renamed `IdealGas`, in `src/eos/eos_linear_gas.hpp`, `tests/eos/eos_linear_gas.cpp` and `src/sphiros.cpp`.
+- `src/io/pymeshio_wrapper.hpp` becomes the meshio reader inside `io`. Its write path isn't needed.
+
+---
+
+## 15. First target: Sod shock tube
+
+The smallest build that runs the rewritten `examples/sod.yaml` and passes its validation gates. A suggested slicing order for `/to-tickets` follows; each milestone is testable.
+
+1. **Skeleton.** CMake targets per module (§2) with the dependency rules, the toolchain checks, and CI (OpenMP tests, CUDA and HIP compile-only).
+2. **`particles`.** `Particles<D>`, the field descriptors, `ensureCapacity` and global ids.
+3. **`eos`.** The CRTP base, the `EOSType` concept, `IdealGas` and `StiffenedGas` (with the c fix), `energyFromPressure`, the type list, and tag + `switch` dispatch. Tests.
+4. **`kernels`.** The renormalised Gaussian and the cubic spline, with the templated kernel test.
+5. **`input`.** The strict YAML schema (§10), the lattice generator, name resolution, and the start-up `switch` over D and the one-per-Simulation types.
+6. **`neighbour_search`.** BVH + `SymmetricSphere` + pure callbacks, a brute-force backend, and the test suite. This promotes the prototype from `prototype/symmetric-neighbour-search`.
+7. **`ghosts`.** Slip and stick mirror planes, with the source index, on a single rank.
+8. **`spatial_solvers`.** The stages in §6.3 for Inviscid and `number_density` (Ω, continuity, momentum, energy, Price/Zisis), `RateStats`, and the trivial `project`.
+9. **`time_integrators`.** Liu's `Leapfrog` with a variable dt, plus cold start; the Driver with fixed dt and CFL.
+10. **`io`.** The VTKHDF skeleton + PDI `decl_hdf5`, host staging and observers. **This runs 1D Sod end to end on one rank.**
+11. **Validation.** `tests/validation/` with the exact Riemann solver, the ladder and the gates for `sod.yaml` and cases 01–03.
+12. **MPI.** The one-time partition, `DistributedTree` send-lists, both halo points and the multi-rank ghost test. **The acceptance check is that `DistributedTree` compiles and runs with the custom `SymmetricSphere` predicate against the pinned Kokkos**, which has never been compiled.
+13. **Checkpoint and restart.** The HDF5 checkpoint and an exact-restart test.
+14. **2D.** Planar Sod and Sedov in 2D, with mirror corners.
+
+After the Sod target: the density initialiser (optional for Sod), the `mass` and `volume` discretisations, then material models beyond Inviscid.
+
+---
+
+## 16. Open risks and acceptance checks
+
+- **`DistributedTree` with the custom predicate** is not yet compiled against Kokkos 5. It is the acceptance check for milestone 12 ([22](issues/22-toolchain-pins.md)).
+- **HIP and SYCL builds** haven't been verified locally (no ROCm or oneAPI). The first CI run checks them.
+- **CUDA with `Point<1>`** is unconfirmed. If it fails, 1D is padded to `Point<2>` ([09](issues/09-spatial-dimension.md)).
+- **The one-callback-per-match guarantee** is not documented by ArborX. The guard is a counting test, with a CRS list as the fallback ([ADR 0001](../../docs/adr/0001-two-pass-callback-pipeline.md)).
+- **Halo growth without load balancing** on long runs ([ADR 0009](../../docs/adr/0009-fixed-ownership-distributedtree-ghosts.md)).
+- **The repository's visibility** isn't known. The GPU-runner trigger rules are safe either way.
+
+---
+
+## 17. Decision index
+
+| area | ticket | ADR |
+|---|---|---|
+| time-step pipeline, modules | [01](issues/01-time-step-pipeline.md) | [0001](../../docs/adr/0001-two-pass-callback-pipeline.md) |
+| Fortran inventory | [02](issues/02-fortran-algorithm-inventory.md) | n/a |
+| polymorphism on device | [03](issues/03-polymorphism-on-device.md) | n/a |
+| ArborX research | [04](issues/04-arborx-neighbour-search.md) | n/a |
+| PDI research | [05](issues/05-pdi-io.md) | n/a |
+| CRTP dispatch granularity | [06](issues/06-crtp-dispatch-granularity.md) | [0002](../../docs/adr/0002-per-point-extension-points-single-kernel.md) |
+| Particle data model | [07](issues/07-particle-data-model.md) | [0003](../../docs/adr/0003-single-particle-store.md) |
+| from input to types | [08](issues/08-from-input-to-types.md) | [0004](../../docs/adr/0004-closed-type-lists-from-input.md) |
+| spatial dimension | [09](issues/09-spatial-dimension.md) | [0005](../../docs/adr/0005-compile-time-dimension.md) |
+| reference parity, validation | [10](issues/10-reference-parity-policy.md) | [0006](../../docs/adr/0006-validate-against-exact-solutions.md) |
+| kernel and smoothing length | [11](issues/11-kernel-and-smoothing-length.md) | n/a |
+| output and restart | [12](issues/12-output-and-restart.md) | [0007](../../docs/adr/0007-vtkhdf-output-via-pdi.md) |
+| neighbour search interface | [13](issues/13-neighbour-search-interface.md) | [0008](../../docs/adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.md) |
+| MPI ownership and halo | [14](issues/14-mpi-ownership-and-halo.md) | [0009](../../docs/adr/0009-fixed-ownership-distributedtree-ghosts.md) |
+| CRTP coding rules, CI | [15](issues/15-crtp-coding-rules.md) | n/a |
+| rate evaluation, leapfrog | [16](issues/16-rate-evaluation-interface.md) | n/a |
+| input file schema | [17](issues/17-input-file-schema.md) | n/a |
+| material-model interface | [18](issues/18-material-model-interface.md) | n/a |
+| interaction across Parts | [19](issues/19-interaction-across-parts.md) | n/a |
+| SYCL commitment | [20](issues/20-sycl-commitment.md) | n/a |
+| toolchain compatibility | [21](issues/21-toolchain-pins-research.md) | n/a |
+| toolchain pins | [22](issues/22-toolchain-pins.md) | n/a |
+
+**Throwaway branches** (never merged):
+- `prototype/crtp-dispatch-granularity`
+- `prototype/symmetric-neighbour-search`
+- `research/fortran-algorithm-inventory`
+- `research/polymorphism-on-device`
+- `research/arborx-neighbour-search`
+- `research/pdi-io`
+- `research/toolchain-compatibility`
