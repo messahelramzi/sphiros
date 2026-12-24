@@ -441,6 +441,10 @@ Sources: [05](issues/05-pdi-io.md), [12](issues/12-output-and-restart.md), [ADR 
   1. Rank 0 creates the skeleton through the HDF5 C API: the `VTKHDF` group and its `Type`/`Version` string attributes. PDI 1.13 `decl_hdf5` cannot write string attributes.
   2. PDI `decl_hdf5` then writes the datasets in parallel into that file.
 - **Offsets.** `io` computes piece sizes and offsets (`MPI_Exscan`, `MPI_Allreduce`) and passes them to PDI.
+- **Layout** (build ticket 10): VTKHDF `Version` is the integer pair (2, 0), `Type` the string `UnstructuredGrid`. Rank 0's skeleton also holds the `Units` string attribute, the per-piece `NumberOfPoints`/`NumberOfCells`/`NumberOfConnectivityIds`, and `FieldData/TimeValue` and `FieldData/Step`. PDI writes `Points`, `Connectivity`, `Offsets`, `Types` and the point data. Connectivity and Offsets are local to each piece.
+- **Empty pieces.** decl_hdf5 1.13 cannot select an empty hyperslab, so only the ranks with Particles write through PDI, on a communicator split from the others. An empty piece's single `Offsets` entry is 0, the HDF5 fill value.
+- **Output times** (user, 2026-12-24): `every: {steps: n}` writes when step % n = 0. `every: {time: τ}` writes at t = kτ, and the time loop shortens dt to land on each of those times exactly, as it does for end_time.
+- **Time series** (user, 2026-12-24): files are numbered by output, `<prefix>_NNNNNN.vtkhdf`. Rank 0 rewrites `<prefix>.vtkhdf.series`, ParaView's JSON file-series index (name and time per file), after each output.
 - **Staging**, temporary until PDI supports Kokkos (PDI PR #1022 is still open). It is private to `io`:
   - persistent host mirrors, one per field, regrown with capacity;
   - a synchronous `deep_copy`;
@@ -458,7 +462,8 @@ Sources: [05](issues/05-pdi-io.md), [12](issues/12-output-and-restart.md), [ADR 
 
 ### Dependencies
 - PDI is required, with `decl_hdf5` and `mpi` plugins, no `pycall` and `~python`.
-- `mock_pdi` is used only in unit-test builds.
+- `mock_pdi` is used only in unit-test builds. It is deferred until a PDI-less build is needed: the unit tests write through the real PDI and read the files back (user, 2026-12-24).
+- Reading the output needs a ParaView that knows `.vtkhdf` and the `.series` index: 6.1.1 opens the Sod series as 21 time steps; 5.11 has no reader for `.vtkhdf`.
 
 ---
 

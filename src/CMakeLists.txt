@@ -47,7 +47,7 @@ sphiros_add_module(spatial_solvers LINKS
 sphiros_add_module(time_integrators LINKS SPHiros::particles)
 
 # Host-side modules.
-sphiros_add_module(io SOURCES io/vtkhdf_reader.cpp LINKS
+sphiros_add_module(io SOURCES io/vtkhdf_reader.cpp io/vtkhdf_writer.cpp LINKS
   SPHiros::particles PDI::PDI_C HDF5::HDF5 MPI::MPI_CXX)
 sphiros_add_module(input SOURCES input/parse.cpp LINKS
   SPHiros::particles SPHiros::eos SPHiros::material_models SPHiros::kernels yaml-cpp::yaml-cpp)

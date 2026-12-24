@@ -10,3 +10,8 @@ gtest_discover_tests(solver_config)
 add_executable(time_loop time_loop.cpp)
 target_link_libraries(time_loop PRIVATE sphiros_mpi_gtest_main SPHiros::driver)
 gtest_discover_tests(time_loop)
+
+add_executable(output_observer output_observer.cpp)
+target_link_libraries(output_observer PRIVATE sphiros_mpi_gtest_main SPHiros::driver)
+gtest_discover_tests(output_observer)
+add_test(NAME output_observer_2_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 2 $<TARGET_FILE:output_observer>)

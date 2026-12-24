@@ -3,8 +3,9 @@
 //
 //  - dt_n is the fixed `dt`, or `cfl` × the global minimum (MPI_Allreduce) of h/v_sig from the rate
 //    evaluation at tⁿ, the latest one before the update. The cold-start evaluation gives dt₀.
-//  - The last dt is clamped so the run lands exactly on end_time; the final state is evaluated and
-//    observed there, so a run of N steps makes N + 1 rate evaluations and observations.
+//  - dt is clamped so the run lands exactly on end_time and on every time an observer asks for (the
+//    output times, user 2026-12-24); t is then set to that time, not accumulated. The final state is
+//    evaluated and observed at end_time, so a run of N steps makes N + 1 evaluations and observations.
 //  - Observers run after each evaluation: x = xⁿ, ρ, u, v are fⁿ, and h, p, c and the rates were just
 //    computed from them.
 #pragma once
@@ -12,7 +13,9 @@
 #include <mpi.h>
 
 #include <cmath>
+#include <algorithm>
 #include <functional>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <type_traits>
@@ -25,9 +28,21 @@
 
 namespace sphiros {
 
-/// Called at every tⁿ with the store and the clock (output, checkpoints, diagnostics).
+/// Called at every tⁿ with the store and the clock (output, checkpoints, diagnostics). `next_time`, when
+/// set, gives the next time after clock.time it must observe at exactly, and the loop shortens dt to
+/// land there; empty, or a time not after clock.time, asks for nothing.
 template <int D>
-using Observer = std::function<void(const Particles<D>&, const Clock&)>;
+struct Observer {
+    std::function<void(const Particles<D>&, const Clock&)> observe;
+    std::function<std::optional<Real>(const Clock&)> next_time;
+
+    template <class F>
+        requires std::is_invocable_v<F&, const Particles<D>&, const Clock&>
+    Observer(F f) : observe(std::move(f)) {}  // NOLINT: an observe-only observer from a callable
+    Observer(std::function<void(const Particles<D>&, const Clock&)> f,
+             std::function<std::optional<Real>(const Clock&)> next)
+        : observe(std::move(f)), next_time(std::move(next)) {}
+};
 
 namespace detail {
 
@@ -54,16 +69,22 @@ Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeInte
     Clock clock;
     auto stats = leapfrog.start(particles, solver, clock);
     for (;;) {
-        for (const auto& observe : observers) observe(particles, clock);
-        const Real remaining = time.end_time - clock.time;
-        if ((time.max_steps && clock.step >= *time.max_steps) || remaining <= 1e-12 * time.end_time) break;
-        Real dt = detail::chooseDt(time, stats.min_h_over_vsig, comm);
-        if (dt * (1 + 1e-9) >= remaining) dt = remaining;  // land on end_time, no sliver step
+        for (const auto& o : observers) o.observe(particles, clock);
+        if ((time.max_steps && clock.step >= *time.max_steps) || time.end_time - clock.time <= 1e-12 * time.end_time)
+            break;
+        Real target = time.end_time;
+        for (const auto& o : observers)
+            if (o.next_time)
+                if (const std::optional<Real> t = o.next_time(clock); t && *t > clock.time) target = std::min(target, *t);
+        const Real remaining = target - clock.time;
+        Real dt              = detail::chooseDt(time, stats.min_h_over_vsig, comm);
+        const bool lands     = remaining <= dt * (1 + 1e-6);  // land on the target; never leave a sliver step
+        if (lands) dt = remaining;
         if (!(clock.time + dt > clock.time))
             throw std::runtime_error("time loop: dt = " + std::to_string(dt) + " no longer advances t = " +
                                      std::to_string(clock.time));
         leapfrog.advance(particles, solver, clock, dt);
-        clock.time += dt;
+        clock.time = lands ? target : clock.time + dt;
         clock.step += 1;
         stats = leapfrog.evaluate(particles, solver, clock);
     }

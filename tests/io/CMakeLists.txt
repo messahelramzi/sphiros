@@ -1,3 +1,39 @@
 add_executable(vtkhdf_reader vtkhdf_reader.cpp)
 target_link_libraries(vtkhdf_reader PRIVATE sphiros_kokkos_gtest_main SPHiros::io SPHiros::input)
 gtest_discover_tests(vtkhdf_reader)
+
+add_executable(vtkhdf_writer vtkhdf_writer.cpp)
+target_link_libraries(vtkhdf_writer PRIVATE sphiros_mpi_gtest_main SPHiros::io)
+gtest_discover_tests(vtkhdf_writer)
+add_test(NAME vtkhdf_writer_2_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 2 $<TARGET_FILE:vtkhdf_writer>)
+
+# End to end (ticket 10 acceptance): sphiros runs small_tube.yaml and examples/sod.yaml, then h5py reads
+# the output back.
+# Needs a Python that imports h5py: set SPHIROS_TEST_PYTHON (and SPHIROS_TEST_PYTHONPATH if its
+# packages live elsewhere); without one the check is skipped.
+set(SPHIROS_TEST_PYTHON "" CACHE FILEPATH "Python with h5py and numpy for the output end-to-end test")
+set(SPHIROS_TEST_PYTHONPATH "" CACHE STRING "PYTHONPATH for SPHIROS_TEST_PYTHON")
+if(SPHIROS_TEST_PYTHON)
+  execute_process(COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+                          ${SPHIROS_TEST_PYTHON} -c "import h5py, numpy"
+                  RESULT_VARIABLE sphiros_h5py_missing OUTPUT_QUIET ERROR_QUIET)
+endif()
+if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
+  set(run_dir ${CMAKE_CURRENT_BINARY_DIR}/end_to_end)
+  file(MAKE_DIRECTORY ${run_dir})
+  add_test(NAME output_end_to_end_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false
+           $<TARGET_FILE:sphiros> ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/small_tube.yaml
+           WORKING_DIRECTORY ${run_dir})
+  set_tests_properties(output_end_to_end_run PROPERTIES FIXTURES_SETUP small_tube_output)
+  add_test(NAME output_end_to_end_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+           ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/read_output.py ${run_dir}/small_tube_out)
+  set_tests_properties(output_end_to_end_h5py PROPERTIES FIXTURES_REQUIRED small_tube_output)
+  add_test(NAME sod_example_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false
+           $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sod.yaml WORKING_DIRECTORY ${run_dir})
+  set_tests_properties(sod_example_run PROPERTIES FIXTURES_SETUP sod_output)
+  add_test(NAME sod_example_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+           ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/out)
+  set_tests_properties(sod_example_h5py PROPERTIES FIXTURES_REQUIRED sod_output)
+else()
+  message(STATUS "SPHiros: output end-to-end test skipped (set SPHIROS_TEST_PYTHON to a Python with h5py)")
+endif()

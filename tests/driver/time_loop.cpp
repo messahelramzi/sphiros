@@ -93,6 +93,22 @@ TEST(TimeLoop, MaxStepsStopsTheRunEarly) {
     expectTimes(observedTimes(fixedDt(0.1, 1.0, 3)), {0.0, 0.1, 0.2, 0.3});
 }
 
+// An observer asking for t = 0.25 k: each such time is landed on exactly, the step after it resumes the
+// fixed dt from there.
+TEST(TimeLoop, DtIsShortenedToLandOnTheTimesAnObserverAsksFor) {
+    Particles<1> p = oneParticle();
+    ConstantRates solver;
+    std::vector<Real> times;
+    const sphiros::Observer<1> output(
+        [&](const Particles<1>&, const Clock& c) { times.push_back(c.time); },
+        [](const Clock& c) -> std::optional<Real> { return 0.25 * (std::floor(c.time / 0.25 + 1e-9) + 1); });
+    sphiros::runTimeLoop<1>(p, solver, fixedDt(0.1, 0.6), {output}, MPI_COMM_WORLD);
+    expectTimes(times, {0.0, 0.1, 0.2, 0.25, 0.35, 0.45, 0.5, 0.6});
+    EXPECT_EQ(times[3], 0.25);
+    EXPECT_EQ(times[6], 0.5);
+    EXPECT_EQ(times.back(), 0.6);
+}
+
 // cfl = 0.5 and the k-th evaluation (k = 1 at t⁰) reports 0.1 k, so dt_n = 0.05 (n + 1).
 TEST(TimeLoop, WithCflEachDtFollowsTheLatestEstimate) {
     TimeIntegration t;

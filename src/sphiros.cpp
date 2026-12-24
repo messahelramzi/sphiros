@@ -5,7 +5,8 @@
  * Parses the command line and the input (spec §10), reads the initial-Particle file if any (ADR 0010),
  * and runs the start-up dispatch to the instantiation for the input's dimension, kernel, discretisation
  * and integrator (spec §4). Rank 0 creates the initial Particles, sorted by (Part, cell); the one-time
- * partition (ticket 12) will distribute them. Then the time loop runs to end_time (spec §6.1).
+ * partition (ticket 12) will distribute them. Then the time loop runs to end_time (spec §6.1), writing
+ * VTKHDF output when the input has an `output` section (spec §11).
  */
 #include <mpi.h>
 
@@ -20,12 +21,14 @@
 #include <vector>
 
 #include "driver/command_line.hpp"
+#include "driver/output_observer.hpp"
 #include "driver/solver_config.hpp"
 #include "driver/startup.hpp"
 #include "driver/time_loop.hpp"
 #include "input/initial_particles.hpp"
 #include "input/simulation_input.hpp"
 #include "io/vtkhdf_reader.hpp"
+#include "io/vtkhdf_writer.hpp"
 #include "particles/sort_by_part_and_cell.hpp"
 #include "particles/toolchain_checks.hpp"
 #include "spatial_solvers/spatial_solver.hpp"
@@ -64,14 +67,22 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
                             in.simulation.name.c_str(), D, particles.n_owned(), in.parts.size(), K::name,
                             discretisationName(Disc));
             SpatialSolver<D, K, Disc> solver(spatialSolverConfig<D>(in));
-            const std::vector<Observer<D>> observers = {[&](const Particles<D>&, const Clock& clock) {
+            std::vector<Observer<D>> observers = {[&](const Particles<D>&, const Clock& clock) {
                 if (rank == 0 && clock.step % 500 == 0)
                     std::printf("  step %8lld  t = %.6e  last dt = %.3e\n", static_cast<long long>(clock.step), clock.time,
                                 clock.dt_previous);
             }};
-            // A failure mid-run may leave other ranks in a collective, so it aborts the job.
+            // A failure from here on may leave other ranks in a collective (the output set-up's directory
+            // broadcast, the time loop), so it aborts the job.
+            std::optional<io::PdiSession> pdi;
+            std::optional<OutputWriter<D>> output;
             Clock clock;
             try {
+                if (in.output) {
+                    pdi.emplace();
+                    output.emplace(*in.output, in.simulation.units, particles, MPI_COMM_WORLD);
+                    observers.push_back(output->observer());
+                }
                 clock = runTimeLoop<D>(particles, solver, in.time, observers, MPI_COMM_WORLD);
             } catch (const std::exception& e) {
                 std::fprintf(stderr, "sphiros: rank %d: %s\n", rank, e.what());
