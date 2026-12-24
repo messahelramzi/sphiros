@@ -1,0 +1,42 @@
+// The closed list of EOS types in this build (ADR 0004). To add a type: write its class, satisfying
+// EOSType, and add it here. Its index in the list is its tag.
+#pragma once
+
+#include <Kokkos_Macros.hpp>
+
+#include <type_traits>
+
+#include "common/type_list.hpp"
+#include "common/type_table.hpp"
+#include "eos/eos_base.hpp"
+#include "eos/ideal_gas.hpp"
+#include "eos/stiffened_gas.hpp"
+
+namespace sphiros {
+
+/// A TypeList whose every entry satisfies EOSType.
+template <EOSType... Ts>
+using EOSTypeList = TypeList<Ts...>;
+
+using EOSTypes = EOSTypeList<IdealGas, StiffenedGas>;
+
+/// Every EOS instance of a Simulation, captured by value into the EOS stage.
+using EOSTable = TypeTable<EOSTypes>;
+static_assert(std::is_trivially_copyable_v<EOSTable>, "EOSTable is captured by value (DEV-02)");
+
+namespace detail {
+struct EvalEOS {
+    Real rho, u;
+    template <class EOS>
+    KOKKOS_FUNCTION PressureSound operator()(const EOS& eos) const {
+        return eos.eval(rho, u);
+    }
+};
+}  // namespace detail
+
+/// (p, c) of the EOS instance `ref` at one point; the per-Particle dispatch of the EOS stage.
+KOKKOS_INLINE_FUNCTION PressureSound evalEOS(const EOSTable& table, TypeRef ref, Real rho, Real u) {
+    return table.visit(ref, detail::EvalEOS{rho, u});
+}
+
+}  // namespace sphiros

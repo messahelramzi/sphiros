@@ -1,7 +1,7 @@
 # EOS types, dispatch, and the Inviscid material model
 
 Type: build
-Status: open
+Status: done
 Blocked by: 01
 
 ## Goal
@@ -21,8 +21,8 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §4, §4.1, §4.2, §14.
 
 ## Acceptance criteria
 
-- [ ] Tests: `energyFromPressure ∘ eval` round-trips for both EOS types; mixed per-Particle dispatch matches a host reference on OpenMP; the CUDA compile-only job builds the dispatch.
-- [ ] `eos` and `material_models` targets do not link yaml-cpp or ArborX.
+- [x] Tests: `energyFromPressure ∘ eval` round-trips for both EOS types; mixed per-Particle dispatch matches a host reference on OpenMP; the CUDA compile-only job builds the dispatch. (Verified locally with nvcc 13.1; the tests also pass on an RTX 3080. CI not yet run.)
+- [x] `eos` and `material_models` targets do not link yaml-cpp or ArborX.
 
 ## Out of scope
 

@@ -1,0 +1,3 @@
+add_executable(material_inviscid inviscid.cpp)
+target_link_libraries(material_inviscid PRIVATE sphiros_kokkos_gtest_main SPHiros::material_models)
+gtest_discover_tests(material_inviscid)

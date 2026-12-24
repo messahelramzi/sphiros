@@ -1,0 +1,22 @@
+// Small per-point tensor values for device code (spec §3): symmetric tensors in a fixed Voigt-like
+// order, and the full D×D velocity gradient stored row-major.
+#pragma once
+
+#include <Kokkos_Array.hpp>
+
+#include "common/real.hpp"
+
+namespace sphiros {
+
+/// Number of independent components of a symmetric D×D tensor: 1, 3, 6.
+constexpr int NSym(int D) { return D * (D + 1) / 2; }
+
+/// Symmetric D×D tensor, NSym(D) components: D=1 (xx); D=2 (xx, yy, xy); D=3 (xx, yy, zz, xy, xz, yz).
+template <int D>
+using SymTensor = Kokkos::Array<Real, NSym(D)>;
+
+/// Full D×D tensor, row-major: t[a * D + b] = T_ab.
+template <int D>
+using Tensor = Kokkos::Array<Real, D * D>;
+
+}  // namespace sphiros

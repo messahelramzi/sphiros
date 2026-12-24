@@ -6,10 +6,9 @@
 #include <cstddef>
 #include <string_view>
 
-namespace sphiros {
+#include "common/tensors.hpp"
 
-/// Number of independent components of a symmetric D×D tensor, in the fixed Voigt-like order.
-constexpr int NSym(int D) { return D * (D + 1) / 2; }
+namespace sphiros {
 
 /// Every field has exactly one class (spec §3).
 enum class FieldClass {

@@ -1,0 +1,57 @@
+// The closed list of material-model types in this build (ADR 0004). To add a type: write its class,
+// satisfying MaterialModelType, and add it here. Its index in the list is its tag.
+#pragma once
+
+#include <Kokkos_Macros.hpp>
+
+#include <type_traits>
+
+#include "common/type_list.hpp"
+#include "common/type_table.hpp"
+#include "material_models/inviscid.hpp"
+#include "material_models/material_model_base.hpp"
+
+namespace sphiros {
+
+/// A TypeList whose every entry satisfies MaterialModelType.
+template <MaterialModelType... Ts>
+using MaterialModelTypeList = TypeList<Ts...>;
+
+using MaterialModelTypes = MaterialModelTypeList<Inviscid>;
+
+/// Every material-model instance of a Simulation, captured by value into stage 7 and pass B.
+using MaterialModelTable = TypeTable<MaterialModelTypes>;
+static_assert(std::is_trivially_copyable_v<MaterialModelTable>, "MaterialModelTable is captured by value (DEV-02)");
+
+namespace detail {
+template <int D>
+struct DeviatoricStress {
+    const MaterialState<D>& state;
+    const Tensor<D>& grad_v;
+    template <class Model>
+    KOKKOS_FUNCTION SymTensor<D> operator()(const Model& model) const {
+        return model.template deviatoricStress<D>(state, grad_v);
+    }
+};
+struct EffectiveSoundSpeed {
+    Real c_eos, rho;
+    template <class Model>
+    KOKKOS_FUNCTION Real operator()(const Model& model) const {
+        return model.effectiveSoundSpeed(c_eos, rho);
+    }
+};
+}  // namespace detail
+
+/// σ_dev of the material-model instance `ref` at one point.
+template <int D>
+KOKKOS_INLINE_FUNCTION SymTensor<D> deviatoricStress(const MaterialModelTable& table, TypeRef ref,
+                                                     const MaterialState<D>& state, const Tensor<D>& grad_v) {
+    return table.visit(ref, detail::DeviatoricStress<D>{state, grad_v});
+}
+
+/// Signal speed of the material-model instance `ref` at one point.
+KOKKOS_INLINE_FUNCTION Real effectiveSoundSpeed(const MaterialModelTable& table, TypeRef ref, Real c_eos, Real rho) {
+    return table.visit(ref, detail::EffectiveSoundSpeed{c_eos, rho});
+}
+
+}  // namespace sphiros

@@ -20,11 +20,14 @@ function(sphiros_add_module name)
   endif()
 endfunction()
 
-# Leaves: depend only on Kokkos.
-sphiros_add_module(particles LINKS Kokkos::kokkos)
-sphiros_add_module(eos LINKS Kokkos::kokkos)
-sphiros_add_module(kernels LINKS Kokkos::kokkos)
-sphiros_add_module(material_models LINKS Kokkos::kokkos SPHiros::eos)
+# `common` is the leaf every module may use: Real, small tensor values, TypeList and TypeTable.
+sphiros_add_module(common LINKS Kokkos::kokkos)
+
+# Depend only on Kokkos and `common`.
+sphiros_add_module(particles LINKS SPHiros::common)
+sphiros_add_module(eos LINKS SPHiros::common)
+sphiros_add_module(kernels LINKS SPHiros::common)
+sphiros_add_module(material_models LINKS SPHiros::common SPHiros::eos)
 
 # Neighbour search owns ArborX (BVH and DistributedTree).
 sphiros_add_module(neighbour_search LINKS SPHiros::particles ArborX::ArborX MPI::MPI_CXX)

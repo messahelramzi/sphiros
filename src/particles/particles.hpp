@@ -11,12 +11,10 @@
 #include <type_traits>
 #include <utility>
 
+#include "common/real.hpp"
 #include "particles/field_descriptors.hpp"
 
 namespace sphiros {
-
-/// Floating-point type of every field, fixed at build time (ADR 0003).
-using Real = double;
 
 /// Which optional field groups to allocate; each is allocated for every Particle or for none.
 struct ParticleOptions {
@@ -55,6 +53,27 @@ void resizeRows(V& view, std::size_t rows) {
         Kokkos::resize(view, rows);
 }
 
+/// Kernel body of permuteRows. A functor, not a lambda: nvcc rejects an extended lambda whose first
+/// capture of a variable is inside an `if constexpr` branch.
+template <class V>
+struct PermuteRows {
+    V view;
+    V old;
+    Kokkos::View<const int*> perm;
+
+    KOKKOS_FUNCTION void operator()(const std::size_t i) const {
+        const int from = perm(i);
+        if constexpr (V::rank == 1) {
+            view(i) = old(from);
+        } else if constexpr (V::rank == 2) {
+            for (std::size_t k = 0; k < view.extent(1); ++k) view(i, k) = old(from, k);
+        } else {
+            for (std::size_t a = 0; a < view.extent(1); ++a)
+                for (std::size_t b = 0; b < view.extent(2); ++b) view(i, a, b) = old(from, a, b);
+        }
+    }
+};
+
 /// view(i, ...) = old view(perm(i), ...) for i in [0, n).
 template <class V>
 void permuteRows(const V& view, const Kokkos::View<const int*>& perm, std::size_t n) {
@@ -67,18 +86,7 @@ void permuteRows(const V& view, const Kokkos::View<const int*>& perm, std::size_
         Kokkos::deep_copy(old, Kokkos::subview(view, std::make_pair(std::size_t(0), n), Kokkos::ALL));
     else
         Kokkos::deep_copy(old, Kokkos::subview(view, std::make_pair(std::size_t(0), n), Kokkos::ALL, Kokkos::ALL));
-    Kokkos::parallel_for(
-        "sphiros::permuteRows", Kokkos::RangePolicy<>(0, n), KOKKOS_LAMBDA(const std::size_t i) {
-            const int from = perm(i);
-            if constexpr (V::rank == 1) {
-                view(i) = old(from);
-            } else if constexpr (V::rank == 2) {
-                for (std::size_t k = 0; k < view.extent(1); ++k) view(i, k) = old(from, k);
-            } else {
-                for (std::size_t a = 0; a < view.extent(1); ++a)
-                    for (std::size_t b = 0; b < view.extent(2); ++b) view(i, a, b) = old(from, a, b);
-            }
-        });
+    Kokkos::parallel_for("sphiros::permuteRows", Kokkos::RangePolicy<>(0, n), PermuteRows<V>{view, old, perm});
 }
 
 template <FieldId>

@@ -13,21 +13,23 @@ sphiros
 ├── examples/                     # An example folder: Mesh and input files
 │   ├── sod.yaml                  # Sod shock tube example
 ├── src/                          # Source code directory
-│   ├── eos/                      # Equations of states
-│   │   ├── CMakeLists.txt
-│   │   ├── eos_crtp.hpp          # CRTP base class for equation of state (EOS) implementations
-│   │   ├── eos_linear_gas.hpp    # Linear Gas EOS
-│   │   ├── eos_stiffened_gas.hpp # Stiffened Gas EOS
-│   ├── material_models/          # Material models: Naviers-Stokes, Elastic, Elasto-Plastic, *etc*.0
+│   ├── common/                   # Real, small tensors, TypeList/TypeTable, parameter declarations
+│   ├── eos/                      # Equations of state
+│   │   ├── eos_base.hpp          # CRTP base and the EOSType concept
+│   │   ├── ideal_gas.hpp         # Ideal gas EOS
+│   │   ├── stiffened_gas.hpp     # Stiffened gas EOS
+│   │   ├── eos_types.hpp         # The EOS type list and table
+│   ├── material_models/          # Material models (Inviscid now; Newtonian, elastic, elasto-plastic later)
+│   ├── particles/                # The Particles<D> store and field descriptors
 │   ├── spatial_solvers/          # SPH spatial approximations
 │   ├── time_integrators/         # Time integrators: Leap-Frog
 │   ├── CMakeLists.txt    
 │   └── sphiros.cpp               # Main application entry point
 ├── tests/                        # Unitary and regressions tests using Google Test framework
-│   ├── eos/                      # Equations of states
-│   │   ├── CMakeLists.txt
-│   │   ├── eos_linear_gas.cpp    # Linear Gas EOS
-│   │   ├── eos_stiffened_gas.cpp # Stiffened Gas EOS
+│   ├── eos/                      # EOS per point, dispatch and concept tests
+│   ├── material_models/          # Material-model tests
+│   ├── particles/                # Particle store tests
+│   ├── standards/                # Build-rule tests (DEV-07 scan, toolchain checks)
 │   └── CMakeLists.txt    
 ├── .clang-format
 ├── .clang-tidy 

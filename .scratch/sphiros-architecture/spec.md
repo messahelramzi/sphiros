@@ -41,7 +41,8 @@ Source: [01](issues/01-time-step-pipeline.md), [ADR 0001](../../docs/adr/0001-tw
 
 | module | owns | depends on |
 |---|---|---|
-| `particles` | `Particles<D>`, field descriptors, capacity | Kokkos |
+| `common` | `Real`, small tensor values (`SymTensor<D>`, `Tensor<D>`), `TypeList`, `TypeTable`, parameter declarations | Kokkos |
+| `particles` | `Particles<D>`, field descriptors, capacity | Kokkos, `common` |
 | `eos` | EOS types, the EOS type list | Kokkos |
 | `material_models` | material-model types, their type list | Kokkos, `eos` (for p) |
 | `kernels` | kernel types, their type list | Kokkos |
@@ -54,9 +55,9 @@ Source: [01](issues/01-time-step-pipeline.md), [ADR 0001](../../docs/adr/0001-tw
 | `driver` | the time loop, dt, observers, the CLI (CLI11), the start-up `switch` | everything |
 
 **Dependency rules:**
-- Dependencies point inward.
+- Dependencies point inward. Every module may use `common` (added in build ticket 03, 2026-12-24); it is listed once here, not in each row.
 - No device-side module includes `io` or `input`.
-- Extension-type headers (`eos`, `kernels`, `material_models`) never include yaml-cpp, `input` or ArborX. CMake target links enforce this (DEV-07).
+- `common` and the extension-type headers (`eos`, `kernels`, `material_models`) never include yaml-cpp, `input` or ArborX. CMake target links enforce this (DEV-07).
 - Only `neighbour_search` includes ArborX.
 
 ---

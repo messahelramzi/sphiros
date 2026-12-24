@@ -9,8 +9,8 @@ if(NOT SRC_DIR)
   message(FATAL_ERROR "check_forbidden_includes: pass -DSRC_DIR=<src>")
 endif()
 
-set(_extension_modules eos kernels material_models)
-set(_device_modules particles eos kernels material_models neighbour_search ghosts spatial_solvers time_integrators)
+set(_extension_modules common eos kernels material_models)
+set(_device_modules common particles eos kernels material_models neighbour_search ghosts spatial_solvers time_integrators)
 set(_violations "")
 
 file(GLOB_RECURSE _files RELATIVE "${SRC_DIR}" "${SRC_DIR}/*.hpp" "${SRC_DIR}/*.cpp" "${SRC_DIR}/*.h")
