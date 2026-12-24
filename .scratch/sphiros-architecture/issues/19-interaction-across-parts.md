@@ -12,3 +12,5 @@ Do any pair terms need special treatment when i and j belong to different Parts 
 - the material-model terms (fluid–solid pairs).
 
 Check the Fortran's behaviour (`art_visc.f90`, `int_force.f90`) for its itype pairs, and how the Fortran 1D cases 02–03 (water–air) behave.
+
+Input from *Material-model interface for solids*: pairs between a fluid and a solid use σ_i and σ_j directly in the momentum term (σ replaces −PI in every discretisation). The open question is whether dissipation or the deviatoric terms need treatment at the interface.

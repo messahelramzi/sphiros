@@ -24,7 +24,11 @@ All Particles of every Part live in one store, `Particles`. It is a fixed struct
 
 ## Consequences
 
-- **Mixed fluid–solid runs.** When any Part uses a solid material model, the solid field group (s, εₚ, history, ∇v, σ) is allocated for *every* Particle. History variables are `View<Real**>(n, n_hist_max)`.
+- **Mixed fluid–solid runs** (amended by *Material-model interface for solids*). Optional fields come in two groups, each allocated for *every* Particle when needed:
+  - the **gradient group** (∇v, σ_dev), when any Part's material model is not Inviscid;
+  - the **evolved-stress group** (s, ds/dt, history as `View<Real**>(n, n_hist_max)`), when any model has `has_evolved_stress`.
+
+  A pure-Euler run allocates neither.
 - **No index lasts across a step.** Anything that refers to a Particle across steps (output, restart, diagnostics) must use the global id.
 - **Layout on output.** On CUDA the rank-2 Views are LayoutLeft, so output must deal with it. That is decided in *Output and restart through PDI*.
 - **Precision.** It is a single build-time alias, `using Real = double;`, not a template parameter.

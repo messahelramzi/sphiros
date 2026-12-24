@@ -38,3 +38,7 @@ Resolved by grilling on 2026-12-24. No new ADR was written: keeping Liu's scheme
   - **Restart** restores them and continues exactly, with no extra rate evaluation.
   - **Cold start** runs one rate evaluation at t⁰ (after the optional density initialiser) for f'⁰ and the first CFL estimate.
 - **XSPH** velocity averaging (`average_velocity`, off in every example, defect #6) is out of scope.
+
+## Addendum (from *Material-model interface for solids*)
+
+The seam gains one SPH-agnostic hook, `project(Particles<D>&, mode)`. `Leapfrog` calls it after the predictor (`mode = predict`) and after the update (`mode = update`). The Spatial solver forwards it to each Part's material model, for example a J2 radial return. History variables change only in `mode = update`. The integrator still knows nothing about the physics.
