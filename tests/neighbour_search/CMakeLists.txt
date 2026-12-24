@@ -1,0 +1,3 @@
+add_executable(symmetric_search symmetric_search.cpp)
+target_link_libraries(symmetric_search PRIVATE sphiros_kokkos_gtest_main SPHiros::neighbour_search)
+gtest_discover_tests(symmetric_search)

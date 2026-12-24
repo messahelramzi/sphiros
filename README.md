@@ -23,6 +23,7 @@ sphiros
 │   ├── input/                    # Strict YAML input and the initial Particles
 │   ├── io/                       # VTKHDF reading (output and checkpoints later)
 │   ├── kernels/                  # SPH kernels: Gaussian (renormalised), cubic spline; KernelType concept
+│   ├── neighbour_search/         # Exact symmetric neighbours: ArborX BVH and brute force
 │   ├── material_models/          # Material models (Inviscid now; Newtonian, elastic, elasto-plastic later)
 │   ├── particles/                # The Particles<D> store and field descriptors
 │   ├── spatial_solvers/          # SPH spatial approximations
@@ -36,6 +37,7 @@ sphiros
 │   ├── io/                       # VTKHDF reader tests
 │   ├── kernels/                  # Kernel properties, Fortran parity and concept tests
 │   ├── material_models/          # Material-model tests
+│   ├── neighbour_search/         # Neighbour sets against brute force, D = 1, 2, 3
 │   ├── particles/                # Particle store tests
 │   ├── standards/                # Build-rule tests (DEV-07 scan, toolchain checks)
 │   └── CMakeLists.txt    

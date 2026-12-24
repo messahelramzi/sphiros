@@ -371,7 +371,7 @@ Source: [09](issues/09-spatial-dimension.md), [ADR 0005](../../docs/adr/0005-com
 - D is a template parameter of `Particles<D>`, the Spatial solver, `Leapfrog` and the ArborX geometries.
 - {1, 2, 3} are all instantiated, and `SPHIROS_DIMENSIONS` trims the list.
 - The input states `dimension`, and start-up checks it against the initial Particles. D is never inferred.
-- 1D uses native `Point<1>`/`Sphere<1>`, verified on OpenMP. If CUDA fails, 1D is padded to `Point<2>`.
+- 1D uses native `Point<1>`/`Sphere<1>`, verified on OpenMP and, with `tests/neighbour_search/`, on CUDA in a manual build (build ticket 06, 2026-12-24; ADR 0005). No padding; the GPU job repeats the check on the pinned toolchain.
 
 ---
 
@@ -564,7 +564,7 @@ After the Sod target: the density initialiser (optional for Sod), the `mass` and
 
 - **`DistributedTree` with the custom predicate** is not yet compiled against Kokkos 5. It is the acceptance check for milestone 12 ([22](issues/22-toolchain-pins.md)).
 - **HIP and SYCL builds** haven't been verified locally (no ROCm or oneAPI). The first CI run checks them.
-- **CUDA with `Point<1>`** is unconfirmed. If it fails, 1D is padded to `Point<2>` ([09](issues/09-spatial-dimension.md)).
+- **CUDA with `Point<1>`**: passed the neighbour-search suite in a manual CUDA build (build ticket 06, 2026-12-24); the GPU job repeats it on the pinned toolchain ([09](issues/09-spatial-dimension.md)).
 - **The one-callback-per-match guarantee** is not documented by ArborX. The guard is a counting test, with a CRS list as the fallback ([ADR 0001](../../docs/adr/0001-two-pass-callback-pipeline.md)).
 - **Halo growth without load balancing** on long runs ([ADR 0009](../../docs/adr/0009-fixed-ownership-distributedtree-ghosts.md)).
 - **The repository's visibility** isn't known. The GPU-runner trigger rules are safe either way.
