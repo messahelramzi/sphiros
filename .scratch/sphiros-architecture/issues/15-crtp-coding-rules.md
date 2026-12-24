@@ -54,3 +54,11 @@ Resolved by grilling on 2026-12-24. No ADR was written, because these rules are 
 **CI.**
 - GitHub-hosted runners (`ubuntu-24.04`, no GPU) run the OpenMP build and tests, plus a **CUDA compile-only** job.
 - GPU test suites (neighbour search, the CUDA 1D check, validation on GPU) run on a **self-hosted GPU runner**. Until that runner exists, a documented script runs them by hand.
+
+## Addendum (from *SYCL commitment*)
+
+| rule | statement | why |
+|---|---|---|
+| DEV-08 | No exceptions, RTTI or `dynamic_cast`, no `std::cout` (use `Kokkos::printf`) and no `long double` in device code; every lambda or functor capture is trivially copyable. | Keeps the code SYCL-safe (*SYCL commitment*); also good practice on CUDA and HIP. |
+
+Enforcement: the nightly, non-blocking SYCL compile-only CI job catches what review misses.

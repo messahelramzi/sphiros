@@ -12,7 +12,7 @@ An architecture spec for SPHiros (`.scratch/sphiros-architecture/spec.md`, plus 
 - **Skills**: every grilling ticket calls `grilling` + `domain-modeling`. Use `codebase-design` vocabulary (module, interface, seam, depth) when discussing module boundaries.
 - **Standing constraints**:
   - Static polymorphism (CRTP style) for GPU portability; no virtual dispatch in device code.
-  - Backends: OpenMP, CUDA and HIP must work; SYCL is nice to have.
+  - Backends: OpenMP, CUDA and HIP must work. SYCL is kept SYCL-safe only, checked by a nightly compile-only job ([SYCL commitment](issues/20-sycl-commitment.md)).
   - The architecture must accommodate fluids (Euler, Navier–Stokes) **and** solids (elastic, elasto-plastic), even though Euler is built first.
   - MPI is designed at interface level only (ownership, halo/ghost seam, distributed neighbour search).
   - A Simulation has several Parts, which may use different EOS types; several Parts may share one EOS instance.
@@ -49,6 +49,7 @@ An architecture spec for SPHiros (`.scratch/sphiros-architecture/spec.md`, plus 
 - [Input file schema](issues/17-input-file-schema.md): the full YAML layout (simulation, eos, material_models, parts, particles, solver, time_integration, boundaries, output, checkpoint). Initial Particles come from lattice generators or a meshio file, with `state: {rho, p | u, v}`. Either `dt` or `cfl` is given. Restart is the CLI flag `--restart`. Mirror planes have a type per plane. SPHiros is unit-agnostic, with an optional label.
 - [Material-model interface for solids](issues/18-material-model-interface.md): the interface fits Inviscid, Newtonian, hypoelastic and J2. ∇v is computed in pass A. Models provide per-point `deviatoricStress`, `deviatoricRate` (Jaumann), `project` and `effectiveSoundSpeed`. σ replaces −PI in every discretisation. A generic `project(predict|update)` hook in `Leapfrog` carries plasticity, and history changes only on update. There are two optional field groups (ADR 0003 amended). Artificial stress is designed in but off.
 - [Interaction across Parts](issues/19-interaction-across-parts.md): every pair term applies unchanged across Parts, as in the Fortran, with each side's own EOS values. One switch, `conductivity_across_parts` (default `true`), can turn off the energy conductivity between Parts. v_sig uses each side's `effectiveSoundSpeed`. Fluid–solid interfaces are handled only by the SPH sums.
+- [SYCL commitment](issues/20-sycl-commitment.md): the code stays SYCL-safe but SYCL is not supported. A new rule, DEV-08, bans exceptions, RTTI, `std::cout` and `long double` in device code and requires trivially copyable captures. A nightly, non-blocking compile-only job checks it. The research covers only SYCL compile support.
 - [ArborX neighbour search](issues/04-arborx-neighbour-search.md): v2.1, header-only, all four backends. Rebuild the BVH each step (no refit) and build a CRS neighbour list once per step for reuse (for the pair passes, ADR 0001 rejected this in favour of pure callbacks). Its sphere-leaf symmetric recipe tests the sum, not the max; it is superseded by ADR 0008. Per-Particle h needs custom AccessTraits. `DistributedTree` creates no ghosts, so SPHiros owns the halo. Pacman shows compute-on-owner distributed callbacks.
 
 ## Not yet specified
@@ -66,5 +67,6 @@ _Nothing left in the fog: every remaining question is a ticket. When they are cl
 - XSPH velocity averaging: off in every Fortran example and defective (#6). Ruled in [Rate-evaluation interface](issues/16-rate-evaluation-interface.md)
 - Boundary conditions beyond mirror planes (walls, inflow, outflow): Sod, Sedov and the Fortran validation cases need only slip and stick mirror planes. Ruled in [Input file schema](issues/17-input-file-schema.md)
 - Contact and penetration algorithms between separate bodies: fluid–solid interfaces are handled only by the SPH sums. Ruled in [Interaction across Parts](issues/19-interaction-across-parts.md)
+- SYCL runtime and Intel GPU validation, GPU-aware MPI with SYCL: SYCL is compile-checked only. Ruled in [SYCL commitment](issues/20-sycl-commitment.md)
 - GPU performance tuning
 - Writing production code (this map produces decisions, not deliverables)
