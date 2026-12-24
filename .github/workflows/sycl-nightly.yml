@@ -1,0 +1,41 @@
+# Nightly, non-blocking SYCL compile-only check (ticket *SYCL commitment*): keeps device code SYCL-safe.
+name: SYCL nightly
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sycl-compile-only:
+    runs-on: ubuntu-24.04
+    container: intel/oneapi-basekit:2025.2.0-0-devel-ubuntu24.04
+    continue-on-error: true
+    env:
+      DEPS: /opt/sphiros-deps
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install system packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+      - name: Install apt dependencies
+        run: xargs -a ci/apt-packages.txt apt-get install -y --no-install-recommends
+      - name: Cache source dependencies
+        id: deps-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.DEPS }}
+          key: deps-sycl-${{ hashFiles('ci/install-deps.sh') }}
+      - name: Build Kokkos (SYCL, spir64), ArborX, PDI, CLI11
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        run: CXX=icpx ci/install-deps.sh sycl "$DEPS"
+      - name: Configure and build (compile only)
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=icpx \
+                -DCMAKE_PREFIX_PATH="$DEPS" -DSPHIROS_ENABLE_DOCS=OFF
+          cmake --build build -j "$(nproc)"

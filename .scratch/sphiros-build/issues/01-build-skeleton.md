@@ -3,6 +3,7 @@
 Type: build
 Status: open
 Blocked by: 
+Assignee: Ramzi MESSAHEL
 
 ## Goal
 
@@ -22,9 +23,9 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §2, §13.
 
 ## Acceptance criteria
 
-- [ ] A build with an empty `src/` target tree configures and compiles on OpenMP locally.
-- [ ] A Kokkos configured with `CUDA_CONSTEXPR=ON` makes configure fail with a message naming the option.
-- [ ] A header in `eos` that includes yaml-cpp or ArborX fails to compile.
+- [x] A build with an empty `src/` target tree configures and compiles on OpenMP locally.
+- [ ] A Kokkos configured with `CUDA_CONSTEXPR=ON` makes configure fail with a message naming the option. (Failure path and `#error` backstop tested; the `kokkos_check` lookup itself is not yet run against a `CUDA_CONSTEXPR=ON` Kokkos.)
+- [x] A header in `eos` that includes yaml-cpp or ArborX fails to compile. (Fails the build through the `sphiros_check_includes` step.)
 - [ ] All three PR CI jobs are green; the nightly SYCL job exists (may be red, must not block).
 
 ## Out of scope

@@ -1,0 +1,30 @@
+# GPU test suites on the self-hosted runner (spec §13). Never triggered by a plain pull_request:
+# only a push to main, a manual dispatch, or a PR a maintainer labels `run-gpu`.
+# The runner must be registered as ephemeral (`./config.sh --ephemeral`) with labels
+# `self-hosted, linux, gpu`, hold no secrets, and provide an NVIDIA driver and CUDA >= 12.2.
+# Until that runner exists, run ci/run-gpu-tests.sh by hand on a GPU machine.
+name: GPU tests
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+  pull_request:
+    types: [ labeled ]
+
+permissions:
+  contents: read
+
+jobs:
+  cuda-tests:
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.label.name == 'run-gpu'
+    runs-on: [ self-hosted, linux, gpu ]
+    env:
+      DEPS: ${{ github.workspace }}/../sphiros-deps-cuda
+      CUDA_ARCH: ${{ vars.SPHIROS_CUDA_ARCH || 'AMPERE86' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build dependencies if missing, configure, build and test
+        run: ci/run-gpu-tests.sh "$DEPS" build

@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "eos_linear_gas.hpp"
+#include "eos/eos_linear_gas.hpp"
 #include <Kokkos_Core.hpp>
 
 // Test EOSLinearGas

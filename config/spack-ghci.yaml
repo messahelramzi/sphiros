@@ -1,22 +1,27 @@
+# Pinned set A (spec §13, ticket *Toolchain and dependency pins*). Change together with ci/install-deps.sh.
 spack:
   view: /opt/view
   specs:
   - openmpi@5.0.8 
   - spdlog 
-  - yaml-cpp 
-  - cli11 
-  - cmake 
+  - yaml-cpp@0.8.0
+  - cli11@2.7.2
+  - cmake@3.25.2:
   - ninja 
   - doxygen 
   - boost +chrono +iostreams +serialization +system +timer +date_time +signals +math +mpi +random 
-  - kokkos cxxstd=20 +compiler_warnings +debug_bounds_check +debug_dualview_modify_check +hwloc +numactl +openmp +tuning 
+  - kokkos@5.2.2 cxxstd=20 +compiler_warnings +debug_bounds_check +debug_dualview_modify_check +hwloc +numactl +openmp +tuning 
   - kokkos-kernels +openmp 
   - kokkos-tools +mpi +papi 
-  - arborx cxxstd=20 +openmp +mpi
+  - arborx@2.1 cxxstd=20 +openmp +mpi
+  - hdf5@1.14.6 +mpi +shared
+  - pdi@1.13.0 ~python
+  - pdiplugin-decl-hdf5@1.13.0 +mpi
+  - pdiplugin-mpi@1.13.0
   - googletest cxxstd=20
   - lcov@2.0
   - python
-  - py-pybind11
+  - py-pybind11@3.0
   - py-meshio
 
   config:

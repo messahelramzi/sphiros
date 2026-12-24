@@ -1,0 +1,62 @@
+# Compile-only builds for the GPU backends on every PR (spec §13). The OpenMP build, tests, docs and
+# coverage run in deploy.yml through the Spack environment config/spack-ghci.yaml.
+name: CI backends
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile-only:
+    name: ${{ matrix.backend }} compile-only
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - backend: cuda
+            image: nvidia/cuda:13.0.2-devel-ubuntu24.04
+            cxx: nvcc_wrapper
+          - backend: hip
+            image: rocm/dev-ubuntu-24.04:6.4-complete
+            cxx: hipcc
+    container: ${{ matrix.image }}
+    env:
+      DEPS: /opt/sphiros-deps
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install system packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+      - name: Install apt dependencies
+        run: xargs -a ci/apt-packages.txt apt-get install -y --no-install-recommends
+      - name: Cache source dependencies
+        id: deps-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.DEPS }}
+          key: deps-${{ matrix.backend }}-${{ matrix.image }}-${{ hashFiles('ci/install-deps.sh') }}
+      - name: Build Kokkos, ArborX, PDI, CLI11
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        run: ci/install-deps.sh ${{ matrix.backend }} "$DEPS"
+      - name: Configure
+        run: |
+          CXX=${{ matrix.cxx }}
+          [ "$CXX" = nvcc_wrapper ] && CXX="$DEPS/bin/nvcc_wrapper"
+          [ "$CXX" = hipcc ] && export PATH=/opt/rocm/bin:$PATH
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="$CXX" \
+                -DCMAKE_PREFIX_PATH="$DEPS" -DSPHIROS_ENABLE_DOCS=OFF
+      - name: Build (no tests run; hosted runners have no GPU)
+        run: cmake --build build -j "$(nproc)"

@@ -81,13 +81,16 @@ jobs:
 
         cd ..
 
+    # Publishing runs only outside pull requests: a PR (from a fork, read-only token) must not go red on it.
     - name: Copy documentation and coverage to a combined folder
+      if: github.event_name != 'pull_request'
       run: |
         mkdir -p deploy
         cp -r docs deploy/docs
         cp -r build-debug/coverage deploy/coverage
 
     - name: Deploy Coverage & Documentation
+      if: github.event_name != 'pull_request'
       uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}

@@ -9,22 +9,27 @@
  */
 
 // std includes
+#include <filesystem>
 #include <iostream>
-#include <vector>
+#include <string>
 #include <typeinfo>
+#include <variant>
+#include <vector>
 // mpi includes
 #include <mpi.h>
 // kokkos includes
 #include <Kokkos_Core.hpp>
+
+#include "particles/toolchain_checks.hpp"
 // yaml-cpp includes
 #include <yaml-cpp/yaml.h>
 // CLI includes
 #include <CLI/CLI.hpp>
 // eos includes (test-only)
-#include "eos_linear_gas.hpp"
-#include "eos_stiffened_gas.hpp"
+#include "eos/eos_linear_gas.hpp"
+#include "eos/eos_stiffened_gas.hpp"
 // io includes (test-only)
-#include "pymeshio_wrapper.hpp"
+#include "io/pymeshio_wrapper.hpp"
 
 /**
  * @brief Main function for the SPHiros application.
