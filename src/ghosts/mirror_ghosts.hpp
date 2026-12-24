@@ -288,10 +288,10 @@ class MirrorGhosts {
             Kokkos::Max<Real>(h_max));
         const Real reach = kappa * h_max;
 
-        Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), offimage_set_, n_src);
+        Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), offset_, n_src);
         const auto planes                          = planes_;
         const auto sets                            = image_sets_;
-        const auto offset                          = offimage_set_;
+        const auto offset                          = offset_;
         const Kokkos::View<const Real* [D]> x_src  = particles.x;
         std::size_t total                          = 0;
         Kokkos::parallel_scan(
@@ -364,7 +364,7 @@ class MirrorGhosts {
 
     detail::PlaneSet<D> planes_;
     Kokkos::View<std::uint32_t*> image_sets_;
-    Kokkos::View<int*> offimage_set_{"mirror_offset", 0};
+    Kokkos::View<int*> offset_{"mirror_offset", 0};
     Kokkos::View<int*> source_{"mirror_source", 0};
     Kokkos::View<std::uint32_t*> image_set_{"mirror_set", 0};
     std::size_t first_ = 0;

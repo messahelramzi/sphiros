@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "common/choices.hpp"
+#include "common/dissipation.hpp"
 #include "common/real.hpp"
 #include "common/type_table.hpp"
 #include "eos/eos_types.hpp"
@@ -61,12 +62,7 @@ struct FileSource {
     std::map<std::int64_t, FilePart> part_map;
 };
 
-struct Dissipation {  // Price/Zisis coefficients; defaults are the Fortran param.inc values (ADR 0006)
-    Real alpha_rho = 0.5, beta_rho = 1.0;
-    Real alpha_v = 1.0, beta_v = 2.0;
-    Real alpha_u = 0.5, beta_u = 1.0;
-    bool conductivity_across_parts = true;
-};
+using sphiros::Dissipation;
 
 enum class InitialDensityMethod { none, summation };
 

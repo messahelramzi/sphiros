@@ -1,0 +1,270 @@
+// The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate
+// evaluation in place on the Particle store. This build covers Inviscid Parts and the number_density
+// discretisation (`pa_sph = 4`, int_force.f90, density.f90, art_visc.f90):
+//
+//   1 h = η(m/ρ)^{1/D}                                  owned
+//   2 EOS: p, c per Particle from its Part's EOS          owned
+//   3 ghost refresh, halo point 1 (mirror ghosts)          ghosts
+//   4 neighbour search over owned + ghost
+//   5 pass A: Σ ∂W/∂h(h_i) for Ω_i, Σ v_ij·∇W(h_i)       owned i
+//   6 finish Ω_i and continuity dρ_i/dt; halo point 2     owned, then ghosts
+//   7 material model: nothing for Inviscid (σ = −pI)
+//   8 pass B: momentum, PdV energy, Price/Zisis dissipation, max v_sig    owned i
+//   9 external forces: none yet; assembly is done in place by stages 6 and 8
+//
+// Pair functors gather into i only, with no atomics (spec §5). Masks replace branches in the pair
+// terms (G-02): the dissipation applies to approaching pairs through a 0/1 factor.
+#pragma once
+
+#include <Kokkos_Core.hpp>
+#include <Kokkos_MinMax.hpp>
+
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "common/choices.hpp"
+#include "common/dissipation.hpp"
+#include "common/real.hpp"
+#include "common/tensors.hpp"
+#include "common/type_table.hpp"
+#include "eos/eos_types.hpp"
+#include "ghosts/ghost_refresh.hpp"
+#include "material_models/material_model_types.hpp"
+#include "neighbour_search/bvh_search.hpp"
+#include "particles/particles.hpp"
+
+namespace sphiros {
+
+/// Everything one Simulation's Spatial solver needs, built by the driver from the input.
+template <int D>
+struct SpatialSolverConfig {
+    EOSTable eos;
+    MaterialModelTable material_models;
+    std::vector<TypeRef> part_eos;             ///< indexed by part_id
+    std::vector<TypeRef> part_material_model;  ///< indexed by part_id
+    Real eta = 1.2;
+    Dissipation dissipation;
+    std::vector<MirrorPlane<D>> mirror_planes;
+};
+
+/// What one rate evaluation reports to the Driver.
+struct RateStats {
+    /// Local minimum over Owned i of h_i / v_sig,i, with v_sig,i the largest v_sig,v over i's pairs
+    /// (self pair included, so v_sig,i ≥ 2c_i). The Driver reduces it over ranks for the CFL dt. With no
+    /// Owned Particles (or c = 0 at rest) it is +∞.
+    Real min_h_over_vsig;
+};
+
+namespace detail {
+
+/// Stage 1 and 2: h from ρ, then p and c from each Particle's Part EOS.
+template <int D>
+struct SmoothingLengthAndEOS {
+    Kokkos::View<const Real*> mass, rho, u;
+    Kokkos::View<const int*> part_id;
+    Kokkos::View<Real*> h, p, c;
+    Kokkos::View<const TypeRef*> part_eos;
+    EOSTable eos;
+    Real eta;
+    KOKKOS_FUNCTION void operator()(const int i) const {
+        h(i)                  = eta * Kokkos::pow(mass(i) / rho(i), Real(1) / D);
+        const PressureSound s = evalEOS(eos, part_eos(part_id(i)), rho(i), u(i));
+        p(i)                  = s.p;
+        c(i)                  = s.c;
+    }
+};
+
+/// Pass A: omega(i) ← Σ_j ∂W/∂h(r_ij, h_i) and drhodt(i) ← Σ_j v_ij·∇W_ij(h_i), self pair included.
+template <int D, class K>
+struct PassA {
+    K kernel;
+    Kokkos::View<const Real* [D]> v;
+    Kokkos::View<const Real*> h;
+    Kokkos::View<Real*> omega_sum, continuity_sum;
+    KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>& x_ij, const Real r2) const {
+        const Real r = Kokkos::sqrt(r2);
+        Real vx      = 0;
+        for (int k = 0; k < D; ++k) vx += (v(i, k) - v(j, k)) * x_ij[k];
+        omega_sum(i) += kernel.template dWdh<D>(r, h(i));
+        continuity_sum(i) += vx * kernel.template gradWFactor<D>(r, h(i));
+    }
+};
+
+/// Stage 6 (owned): Ω_i = 1 − (∂h/∂ρ) m_i Σ ∂W/∂h with ∂h/∂ρ = −h/(Dρ); dρ_i/dt = (m_i/Ω_i) Σ v_ij·∇W.
+/// Also starts pass B's accumulators: du/dt with the PdV term from continuity (defect #12: before the
+/// density diffusion), dv/dt = 0 and v_sig = 0.
+template <int D>
+struct FinishPassA {
+    Kokkos::View<const Real*> mass, rho, h, p;
+    Kokkos::View<Real*> omega, drhodt, dudt, vsig;
+    Kokkos::View<Real* [D]> dvdt;
+    KOKKOS_FUNCTION void operator()(const int i) const {
+        const Real dWdh_sum       = omega(i);   // pass A's sums, finished in place
+        const Real continuity_sum = drhodt(i);
+        omega(i)  = 1 + h(i) / (D * rho(i)) * mass(i) * dWdh_sum;
+        drhodt(i) = mass(i) / omega(i) * continuity_sum;
+        dudt(i)   = p(i) / (rho(i) * rho(i)) * drhodt(i);
+        vsig(i)   = 0;
+        for (int k = 0; k < D; ++k) dvdt(i, k) = 0;
+    }
+};
+
+/// Price's signal velocity √(c_i² + β v_r²) + √(c_j² + β v_r²) − v_r.
+KOKKOS_INLINE_FUNCTION Real signalVelocity(Real c_i, Real c_j, Real v_r, Real beta) {
+    return Kokkos::sqrt(c_i * c_i + beta * v_r * v_r) + Kokkos::sqrt(c_j * c_j + beta * v_r * v_r) - v_r;
+}
+
+/// Pass B: momentum (number_density, σ = −pI), Price/Zisis dissipation on ρ, v and u for approaching
+/// pairs, and the largest v_sig,v of i.
+template <int D, class K>
+struct PassB {
+    K kernel;
+    Kokkos::View<const Real*> mass, rho, h, p, c, u, omega;
+    Kokkos::View<const Real* [D]> v;
+    Kokkos::View<const int*> part_id;
+    Kokkos::View<const TypeRef*> part_model;
+    MaterialModelTable models;
+    Dissipation diss;
+    Kokkos::View<Real* [D]> dvdt;
+    Kokkos::View<Real*> dudt, drhodt, vsig;
+
+    KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>& x_ij, const Real r2) const {
+        const Real r   = Kokkos::sqrt(r2);
+        const Real F_i = kernel.template gradWFactor<D>(r, h(i));  // ∇W_ij(h_i) = F_i x_ij
+        const Real F_j = kernel.template gradWFactor<D>(r, h(j));
+
+        // Momentum: −(1/m_i) [P_i V_i²/Ω_i ∇W(h_i) + P_j V_j²/Ω_j ∇W(h_j)].
+        const Real V_i = mass(i) / rho(i), V_j = mass(j) / rho(j);
+        const Real a_i = p(i) * V_i * V_i / omega(i), a_j = p(j) * V_j * V_j / omega(j);
+        const Real pressure = -(a_i * F_i + a_j * F_j) / mass(i);
+
+        // Dissipation. r̂ = x_ij/r (the self pair, r = 0, has x_ij = 0 and divides by 1).
+        const Real r_safe = r + static_cast<Real>(r2 == 0);
+        Vec<D> v_ij;
+        Real vx = 0;
+        for (int k = 0; k < D; ++k) {
+            v_ij[k] = v(i, k) - v(j, k);
+            vx += v_ij[k] * x_ij[k];
+        }
+        const Real v_r       = vx / r_safe;
+        const Real rho_bar   = Real(0.5) * (rho(i) + rho(j));
+        const Real F_hat     = Real(0.5) * (F_i + F_j) * r;  // r̂·½(∇W(h_i) + ∇W(h_j))
+        const Real c_i       = effectiveSoundSpeed(models, part_model(part_id(i)), c(i), rho(i));
+        const Real c_j       = effectiveSoundSpeed(models, part_model(part_id(j)), c(j), rho(j));
+        const Real vsig_rho  = signalVelocity(c_i, c_j, v_r, diss.beta_rho);
+        const Real vsig_v    = signalVelocity(c_i, c_j, v_r, diss.beta_v);
+        const Real vsig_u    = signalVelocity(c_i, c_j, v_r, diss.beta_u);
+        const Real approach  = static_cast<Real>(vx < 0);
+        const Real conducts  = static_cast<Real>(static_cast<int>(diss.conductivity_across_parts) |
+                                                  static_cast<int>(part_id(i) == part_id(j)));
+        const Real weight    = approach * mass(j) / rho_bar * F_hat;
+
+        for (int k = 0; k < D; ++k)
+            dvdt(i, k) += pressure * x_ij[k] + weight * diss.alpha_v * vsig_v * v_ij[k];
+        drhodt(i) += weight * diss.alpha_rho * (p(i) - p(j)) / (vsig_rho + static_cast<Real>(vsig_rho == 0));
+        dudt(i) -= weight * (Real(0.5) * diss.alpha_v * vsig_v * v_r * v_r -
+                             conducts * diss.alpha_u * vsig_u * (u(i) - u(j)));
+        vsig(i) = Kokkos::max(vsig(i), vsig_v);
+    }
+};
+
+/// Every Owned Particle's part_id indexes the Part tables (an out-of-range id would read past them).
+/// A free function: nvcc refuses an extended lambda in a private member function.
+inline void checkPartIds(const Kokkos::View<const int*>& part_id, std::size_t n_owned, std::size_t n_parts) {
+    const int parts = static_cast<int>(n_parts);
+    int bad         = 0;
+    Kokkos::parallel_reduce(
+        "sphiros::SpatialSolver::check_part_ids", static_cast<int>(n_owned),
+        KOKKOS_LAMBDA(const int i, int& b) { b += static_cast<int>(part_id(i) < 0) | static_cast<int>(part_id(i) >= parts); },
+        bad);
+    if (bad != 0)
+        throw std::out_of_range("SpatialSolver: " + std::to_string(bad) + " Particles have a part_id outside [0, " +
+                                std::to_string(parts) + ")");
+}
+
+}  // namespace detail
+
+template <int D, class Kernel, Discretisation Disc, template <int> class Search = BVHSearch>
+class SpatialSolver {
+    static_assert(Disc == Discretisation::number_density,
+                  "SpatialSolver: only number_density is built so far (mass and volume after Sod)");
+
+   public:
+    explicit SpatialSolver(const SpatialSolverConfig<D>& config)
+        : config_(config),
+          part_eos_(toDevice(config.part_eos, "part_eos")),
+          part_model_(toDevice(config.part_material_model, "part_material_model")),
+          ghosts_(config.mirror_planes) {
+        if (config.part_eos.size() != config.part_material_model.size())
+            throw std::invalid_argument("SpatialSolver: part_eos and part_material_model differ in size");
+        for (const TypeRef& model : config.part_material_model)
+            if (model.tag != kTagOf<MaterialModelTypes, Inviscid>)
+                throw std::logic_error("SpatialSolver: non-Inviscid material models are not built yet (after Sod)");
+    }
+
+    /// One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,
+    /// dv/dt, du/dt of the Owned Particles, and rebuilds the ghosts.
+    RateStats computeRates(Particles<D>& particles) {
+        if (particles.allocated(FieldGroup::Gradient))
+            throw std::logic_error("SpatialSolver: non-Inviscid material models are not built yet (after Sod)");
+        const int n_owned = static_cast<int>(particles.n_owned());
+        detail::checkPartIds(particles.part_id, particles.n_owned(), config_.part_eos.size());
+
+        Kokkos::parallel_for("sphiros::SpatialSolver::h_and_eos", n_owned,
+                             detail::SmoothingLengthAndEOS<D>{particles.mass, particles.rho, particles.u,
+                                                              particles.part_id, particles.h, particles.p, particles.c,
+                                                              part_eos_, config_.eos, config_.eta});
+
+        ghosts_.haloPointOne(particles, Kernel::kappa);
+        search_.build(particles, Kernel::kappa);
+
+        Kokkos::deep_copy(Kokkos::subview(particles.omega, std::make_pair(0, n_owned)), 0);
+        Kokkos::deep_copy(Kokkos::subview(particles.drhodt, std::make_pair(0, n_owned)), 0);
+        search_.forEachPair(detail::PassA<D, Kernel>{Kernel{}, particles.v, particles.h, particles.omega, particles.drhodt});
+
+        if (vsig_.extent(0) < static_cast<std::size_t>(n_owned))
+            Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), vsig_, n_owned);
+        Kokkos::parallel_for("sphiros::SpatialSolver::finish_pass_a", n_owned,
+                             detail::FinishPassA<D>{particles.mass, particles.rho, particles.h, particles.p,
+                                                    particles.omega, particles.drhodt, particles.dudt, vsig_,
+                                                    particles.dvdt});
+        ghosts_.haloPointTwo(particles);
+
+        search_.forEachPair(detail::PassB<D, Kernel>{Kernel{}, particles.mass, particles.rho, particles.h, particles.p,
+                                                     particles.c, particles.u, particles.omega, particles.v,
+                                                     particles.part_id, part_model_, config_.material_models,
+                                                     config_.dissipation, particles.dvdt, particles.dudt,
+                                                     particles.drhodt, vsig_});
+
+        Real min_ratio                      = Kokkos::reduction_identity<Real>::min();
+        const Kokkos::View<const Real*> h    = particles.h;
+        const Kokkos::View<const Real*> vsig = vsig_;
+        Kokkos::parallel_reduce(
+            "sphiros::SpatialSolver::cfl", n_owned,
+            KOKKOS_LAMBDA(const int i, Real& m) { m = Kokkos::min(m, h(i) / vsig(i)); }, Kokkos::Min<Real>(min_ratio));
+        return {min_ratio};
+    }
+
+    /// Forwards to each Part's material model (spec §4.4). Inviscid has no projection, so this does
+    /// nothing until a model with has_projection exists.
+    void project(Particles<D>&, ProjectionMode) const {}
+
+   private:
+    static Kokkos::View<const TypeRef*> toDevice(const std::vector<TypeRef>& refs, const std::string& label) {
+        Kokkos::View<TypeRef*> view(label, refs.size());
+        auto host = Kokkos::create_mirror_view(view);
+        for (std::size_t k = 0; k < refs.size(); ++k) host(k) = refs[k];
+        Kokkos::deep_copy(view, host);
+        return view;
+    }
+
+    SpatialSolverConfig<D> config_;
+    Kokkos::View<const TypeRef*> part_eos_, part_model_;
+    GhostRefresh<D> ghosts_;
+    Search<D> search_;
+    Kokkos::View<Real*> vsig_{"vsig", 0};
+};
+
+}  // namespace sphiros

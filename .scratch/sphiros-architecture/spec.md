@@ -318,6 +318,10 @@ Sources: [02](issues/02-fortran-algorithm-inventory.md), [10](issues/10-referenc
 - Defaults are the Fortran values: α_ρ = 0.5, β_ρ = 1, α_v = 1, β_v = 2, α_u = 0.5, β_u = 1.
 - `conductivity_across_parts` (default `true`) drops the α_u term for pairs whose `part_id` differs.
 
+**Conservation:** every pair term is antisymmetric, so total momentum is conserved. The momentum term uses the full v_ij (Fortran) while the energy term returns only ½ α_v v_sig v_r², so total energy is exact in 1D and, in 2D/3D, only without α_v: shear dissipates kinetic energy without heating. Kept for Fortran parity (user, 2026-12-24).
+
+**CFL estimate** (`RateStats`, not in the Fortran): the local min over Owned i of h_i / v_sig,i, with v_sig,i = max over i's pairs (self included) of v_sig,v. At rest v_sig,i = 2c_i (user, 2026-12-24).
+
 ### 7.5 Density initialiser (start-up, optional; default `none`)
 1. For each Particle, a Newton solve for h of η^D m_i/h^D = Σ_j m_j W(r_ij, h), then ρ_i = m_i(η/h_i)^D. The BVH is rebuilt each iteration.
 2. The loop stops at the relative tolerance (default 1e-10) or after `max_iterations` (default 50). Not converging is a start-up error.
