@@ -55,3 +55,7 @@ checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
   - **Restart is the CLI flag `--restart <file>`**, not a YAML key.
 - **Boundaries.** `mirror_planes: [{point, normal, type: slip | stick}]`, with the type per plane (replacing the Fortran's global `ebc`). Vectors are checked against `dimension`.
 - **Units.** SPHiros is unit-agnostic: values are in any consistent system, and there is no conversion. The optional `simulation.units` label is copied into output metadata.
+
+## Addendum (from *Interaction across Parts*)
+
+`solver.dissipation` gains `conductivity_across_parts: true | false` (default `true`), which turns off the energy-conductivity term for pairs from different Parts.
