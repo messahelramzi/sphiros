@@ -1,0 +1,3 @@
+add_executable(particles_store particles_store.cpp)
+target_link_libraries(particles_store PRIVATE sphiros_kokkos_gtest_main SPHiros::particles)
+gtest_discover_tests(particles_store)

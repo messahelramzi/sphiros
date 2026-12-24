@@ -1,0 +1,270 @@
+// The single struct-of-arrays Particle store (spec §3, ADR 0003).
+#pragma once
+
+#include <Kokkos_Core.hpp>
+
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <stdexcept>
+#include <string>
+#include <type_traits>
+#include <utility>
+
+#include "particles/field_descriptors.hpp"
+
+namespace sphiros {
+
+/// Floating-point type of every field, fixed at build time (ADR 0003).
+using Real = double;
+
+/// Which optional field groups to allocate; each is allocated for every Particle or for none.
+struct ParticleOptions {
+    bool gradient_group       = false;  ///< grad_v, sigma_dev: any Part's material model is not Inviscid.
+    bool evolved_stress_group = false;  ///< s, history, s_half, dsdt: any material model has_evolved_stress.
+    int n_hist_max            = 0;      ///< History variables per Particle: the largest count any model declares.
+};
+
+namespace detail {
+
+template <int D, FieldKind K>
+struct ViewFor;
+template <int D> struct ViewFor<D, FieldKind::Int>       { using type = Kokkos::View<int*>; };
+template <int D> struct ViewFor<D, FieldKind::GlobalId>  { using type = Kokkos::View<std::int64_t*>; };
+template <int D> struct ViewFor<D, FieldKind::Scalar>    { using type = Kokkos::View<Real*>; };
+template <int D> struct ViewFor<D, FieldKind::Vector>    { using type = Kokkos::View<Real* [D]>; };
+template <int D> struct ViewFor<D, FieldKind::SymTensor> { using type = Kokkos::View<Real* [NSym(D)]>; };
+template <int D> struct ViewFor<D, FieldKind::Tensor>    { using type = Kokkos::View<Real* [D][D]>; };
+template <int D> struct ViewFor<D, FieldKind::History>   { using type = Kokkos::View<Real**>; };
+
+/// A View of type V with `rows` rows; a rank-2 dynamic View (history) also gets `columns` columns.
+template <class V, class Alloc>
+V allocateRows(const Alloc& alloc, std::size_t rows, std::size_t columns) {
+    if constexpr (V::rank_dynamic == 2)
+        return V(alloc, rows, columns);
+    else
+        return V(alloc, rows);
+}
+
+/// Grows (or shrinks) the rows of `view` to `rows`, keeping its contents and trailing extents.
+template <class V>
+void resizeRows(V& view, std::size_t rows) {
+    if constexpr (V::rank_dynamic == 2)
+        Kokkos::resize(view, rows, view.extent(1));
+    else
+        Kokkos::resize(view, rows);
+}
+
+/// view(i, ...) = old view(perm(i), ...) for i in [0, n).
+template <class V>
+void permuteRows(const V& view, const Kokkos::View<const int*>& perm, std::size_t n) {
+    if (n == 0) return;
+    const V old = allocateRows<V>(Kokkos::view_alloc(Kokkos::WithoutInitializing, std::string(view.label()) + "_permute"),
+                                  n, view.rank_dynamic == 2 ? view.extent(1) : 0);
+    if constexpr (V::rank == 1)
+        Kokkos::deep_copy(old, Kokkos::subview(view, std::make_pair(std::size_t(0), n)));
+    else if constexpr (V::rank == 2)
+        Kokkos::deep_copy(old, Kokkos::subview(view, std::make_pair(std::size_t(0), n), Kokkos::ALL));
+    else
+        Kokkos::deep_copy(old, Kokkos::subview(view, std::make_pair(std::size_t(0), n), Kokkos::ALL, Kokkos::ALL));
+    Kokkos::parallel_for(
+        "sphiros::permuteRows", Kokkos::RangePolicy<>(0, n), KOKKOS_LAMBDA(const std::size_t i) {
+            const int from = perm(i);
+            if constexpr (V::rank == 1) {
+                view(i) = old(from);
+            } else if constexpr (V::rank == 2) {
+                for (std::size_t k = 0; k < view.extent(1); ++k) view(i, k) = old(from, k);
+            } else {
+                for (std::size_t a = 0; a < view.extent(1); ++a)
+                    for (std::size_t b = 0; b < view.extent(2); ++b) view(i, a, b) = old(from, a, b);
+            }
+        });
+}
+
+template <FieldId>
+inline constexpr bool kNoViewMember = false;
+
+inline void assignGlobalIds(const Kokkos::View<std::int64_t*>& gid, std::size_t n, std::int64_t offset) {
+    Kokkos::parallel_for(
+        "sphiros::assignGlobalIds", Kokkos::RangePolicy<>(0, n),
+        KOKKOS_LAMBDA(const std::size_t i) { gid(i) = offset + static_cast<std::int64_t>(i); });
+}
+
+}  // namespace detail
+
+/// Every field of the store, one named View each. Nothing else lives here: a static_assert in
+/// Particles<D> checks that this struct holds exactly one View per entry of kFieldDescriptors.
+template <int D>
+struct ParticleFields {
+    template <FieldKind K>
+    using ViewOf = typename detail::ViewFor<D, K>::type;
+
+    // constant
+    ViewOf<FieldKind::Scalar> mass;
+    ViewOf<FieldKind::Int> part_id;
+    ViewOf<FieldKind::GlobalId> global_id;
+    // evolved state
+    ViewOf<FieldKind::Vector> x, v;
+    ViewOf<FieldKind::Scalar> rho, u;
+    ViewOf<FieldKind::SymTensor> s;        // evolved-stress group
+    ViewOf<FieldKind::History> history;    // evolved-stress group
+    // leapfrog cross-step
+    ViewOf<FieldKind::Scalar> rho_half, u_half;
+    ViewOf<FieldKind::Vector> v_half;
+    ViewOf<FieldKind::SymTensor> s_half;   // evolved-stress group
+    // derived per step
+    ViewOf<FieldKind::Scalar> h, p, c, omega;
+    ViewOf<FieldKind::Tensor> grad_v;      // gradient group
+    ViewOf<FieldKind::SymTensor> sigma_dev;  // gradient group
+    // rates (also Liu's previous rates)
+    ViewOf<FieldKind::Vector> dvdt;
+    ViewOf<FieldKind::Scalar> drhodt, dudt;
+    ViewOf<FieldKind::SymTensor> dsdt;     // evolved-stress group
+};
+
+/// One store for every Part's Particles: Owned Particles in [0, n_owned), Ghost Particles after them
+/// (MPI ghosts, then mirror ghosts). Every field is a named View in the default device memory space,
+/// with capacity >= size. Fields of an optional group that was not requested stay unallocated.
+template <int D>
+class Particles : public ParticleFields<D> {
+    static_assert(D >= 1 && D <= 3, "Particles<D>: D must be 1, 2 or 3");
+
+   public:
+    template <FieldId Id>
+    using ViewOf = typename detail::ViewFor<D, descriptor(Id).kind>::type;
+
+    /// Growth factor applied when ensureCapacity() must reallocate.
+    static constexpr double kGrowthFactor = 1.25;
+
+    Particles(std::size_t capacity, ParticleOptions options) : options_(options), capacity_(capacity) {
+        forEachField([&](const FieldDescriptor& field, auto& view) {
+            if (!allocated(field.group)) return;
+            using V = std::remove_reference_t<decltype(view)>;
+            view    = detail::allocateRows<V>(std::string(field.name), capacity_,
+                                           static_cast<std::size_t>(options_.n_hist_max));
+        });
+    }
+
+    std::size_t n_owned() const { return n_owned_; }
+    std::size_t n_ghost() const { return n_ghost_; }
+    std::size_t size() const { return n_owned_ + n_ghost_; }
+    std::size_t capacity() const { return capacity_; }
+    const ParticleOptions& options() const { return options_; }
+
+    /// Whether the fields of `group` are allocated in this store.
+    bool allocated(FieldGroup group) const {
+        switch (group) {
+            case FieldGroup::Gradient: return options_.gradient_group;
+            case FieldGroup::EvolvedStress: return options_.evolved_stress_group;
+            default: return true;
+        }
+    }
+
+    /// Sets how many slots hold Owned and Ghost Particles. Throws if they exceed capacity.
+    void setCounts(std::size_t n_owned, std::size_t n_ghost) {
+        if (n_owned + n_ghost > capacity_)
+            throw std::length_error("Particles::setCounts: n_owned + n_ghost exceeds capacity");
+        n_owned_ = n_owned;
+        n_ghost_ = n_ghost;
+    }
+
+    /// Ensures room for n Particles, growing every allocated field together to
+    /// max(n, kGrowthFactor × capacity) and keeping their contents. Never shrinks.
+    /// Host only: call at a step boundary or the start of a ghost refresh, never inside a kernel.
+    void ensureCapacity(std::size_t n) {
+        if (n <= capacity_) return;
+        const auto grown = static_cast<std::size_t>(kGrowthFactor * static_cast<double>(capacity_));
+        capacity_        = std::max(n, grown);
+        forEachField([&](const FieldDescriptor& field, auto& view) {
+            if (allocated(field.group)) detail::resizeRows(view, capacity_);
+        });
+    }
+
+    /// Gives each Owned Particle its permanent int64 global id, rank_offset + local index.
+    /// Called once, when the initial Particles are created.
+    void assignGlobalIds(std::int64_t rank_offset) { detail::assignGlobalIds(this->global_id, n_owned_, rank_offset); }
+
+    /// Reorders the Owned Particles: the Particle in slot perm(i) moves to slot i, every allocated field
+    /// together (cross-step fields and rates included). perm must be a permutation of [0, n_owned).
+    /// Ghost slots are left as they are; call at a step boundary, before the next ghost refresh.
+    void permute(const Kokkos::View<const int*>& perm) {
+        if (perm.extent(0) != n_owned_)
+            throw std::invalid_argument("Particles::permute: perm must have n_owned entries");
+        forEachField([&](const FieldDescriptor& field, auto& view) {
+            if (allocated(field.group)) detail::permuteRows(view, perm, n_owned_);
+        });
+    }
+
+    /// The View of field Id.
+    template <FieldId Id>
+    ViewOf<Id>& field() { return fieldOf<Id>(*this); }
+    template <FieldId Id>
+    const ViewOf<Id>& field() const { return fieldOf<Id>(*this); }
+
+    /// Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not
+    /// (allocated(descriptor.group) tells which). The host-side descriptor list of spec §3.
+    template <class F>
+    void forEachField(F&& f) { visitAll(*this, f, std::make_index_sequence<kFieldCount>{}); }
+    template <class F>
+    void forEachField(F&& f) const { visitAll(*this, f, std::make_index_sequence<kFieldCount>{}); }
+
+   private:
+    template <class Self, class F, std::size_t... I>
+    static void visitAll(Self& self, F& f, std::index_sequence<I...>) {
+        (f(kFieldDescriptors[I], fieldOf<static_cast<FieldId>(I)>(self)), ...);
+    }
+
+    // The one place a FieldId meets its View member. A FieldId with no branch here fails to compile.
+    template <FieldId Id, class Self>
+    static auto& fieldOf(Self& self) {
+        auto& view = memberOf<Id>(self);
+        static_assert(std::is_same_v<std::remove_cvref_t<decltype(view)>, ViewOf<Id>>,
+                      "field View type does not match its descriptor's FieldKind");
+        return view;
+    }
+
+    template <FieldId Id, class Self>
+    static auto& memberOf(Self& self) {
+        // clang-format off
+        if constexpr (Id == FieldId::mass)           return self.mass;
+        else if constexpr (Id == FieldId::part_id)   return self.part_id;
+        else if constexpr (Id == FieldId::global_id) return self.global_id;
+        else if constexpr (Id == FieldId::x)         return self.x;
+        else if constexpr (Id == FieldId::v)         return self.v;
+        else if constexpr (Id == FieldId::rho)       return self.rho;
+        else if constexpr (Id == FieldId::u)         return self.u;
+        else if constexpr (Id == FieldId::s)         return self.s;
+        else if constexpr (Id == FieldId::history)   return self.history;
+        else if constexpr (Id == FieldId::rho_half)  return self.rho_half;
+        else if constexpr (Id == FieldId::u_half)    return self.u_half;
+        else if constexpr (Id == FieldId::v_half)    return self.v_half;
+        else if constexpr (Id == FieldId::s_half)    return self.s_half;
+        else if constexpr (Id == FieldId::h)         return self.h;
+        else if constexpr (Id == FieldId::p)         return self.p;
+        else if constexpr (Id == FieldId::c)         return self.c;
+        else if constexpr (Id == FieldId::omega)     return self.omega;
+        else if constexpr (Id == FieldId::grad_v)    return self.grad_v;
+        else if constexpr (Id == FieldId::sigma_dev) return self.sigma_dev;
+        else if constexpr (Id == FieldId::dvdt)      return self.dvdt;
+        else if constexpr (Id == FieldId::drhodt)    return self.drhodt;
+        else if constexpr (Id == FieldId::dudt)      return self.dudt;
+        else if constexpr (Id == FieldId::dsdt)      return self.dsdt;
+        else static_assert(detail::kNoViewMember<Id>, "FieldId has no View member");
+        // clang-format on
+    }
+
+    template <std::size_t... I>
+    static constexpr std::size_t descriptorViewBytes(std::index_sequence<I...>) {
+        return (sizeof(ViewOf<static_cast<FieldId>(I)>) + ... + 0);
+    }
+    // A View member without a descriptor (or a descriptor without a member) changes this balance.
+    static_assert(sizeof(ParticleFields<D>) == descriptorViewBytes(std::make_index_sequence<kFieldCount>{}),
+                  "ParticleFields<D> must hold exactly one View per entry of kFieldDescriptors");
+
+    ParticleOptions options_;
+    std::size_t n_owned_  = 0;
+    std::size_t n_ghost_  = 0;
+    std::size_t capacity_ = 0;
+};
+
+}  // namespace sphiros

@@ -1,7 +1,7 @@
 # `Particles<D>` store and field descriptors
 
 Type: build
-Status: open
+Status: done
 Blocked by: 01
 
 ## Goal
@@ -21,8 +21,8 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §3.
 
 ## Acceptance criteria
 
-- [ ] Unit tests for D = 1, 2, 3: capacity growth keeps data; a permutation keeps each Particle's fields together; optional groups are unallocated unless requested.
-- [ ] `static_assert`s that the descriptor list covers every field.
+- [x] Unit tests for D = 1, 2, 3: capacity growth keeps data; a permutation keeps each Particle's fields together; optional groups are unallocated unless requested.
+- [x] `static_assert`s that the descriptor list covers every field.
 
 ## Out of scope
 
