@@ -1,0 +1,8 @@
+add_executable(input_parse input_parse.cpp)
+target_link_libraries(input_parse PRIVATE sphiros_kokkos_gtest_main SPHiros::input)
+gtest_discover_tests(input_parse)
+
+add_executable(initial_particles initial_particles.cpp)
+target_link_libraries(initial_particles PRIVATE sphiros_kokkos_gtest_main SPHiros::input)
+target_compile_definitions(initial_particles PRIVATE SPHIROS_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+gtest_discover_tests(initial_particles)

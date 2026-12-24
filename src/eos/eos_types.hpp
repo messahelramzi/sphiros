@@ -32,11 +32,24 @@ struct EvalEOS {
         return eos.eval(rho, u);
     }
 };
+struct EnergyFromPressure {
+    Real rho, p;
+    template <class EOS>
+    KOKKOS_FUNCTION Real operator()(const EOS& eos) const {
+        return eos.energyFromPressure(rho, p);
+    }
+};
 }  // namespace detail
 
 /// (p, c) of the EOS instance `ref` at one point; the per-Particle dispatch of the EOS stage.
 KOKKOS_INLINE_FUNCTION PressureSound evalEOS(const EOSTable& table, TypeRef ref, Real rho, Real u) {
     return table.visit(ref, detail::EvalEOS{rho, u});
+}
+
+/// Specific internal energy of the EOS instance `ref` that gives pressure p at density rho (input states,
+/// density initialiser).
+KOKKOS_INLINE_FUNCTION Real energyFromPressureEOS(const EOSTable& table, TypeRef ref, Real rho, Real p) {
+    return table.visit(ref, detail::EnergyFromPressure{rho, p});
 }
 
 }  // namespace sphiros

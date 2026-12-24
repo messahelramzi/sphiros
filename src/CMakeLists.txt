@@ -3,20 +3,26 @@
 # `material_models` link neither yaml-cpp nor ArborX (DEV-07, also enforced by the
 # sphiros_check_includes build step below).
 #
-# Every module is an INTERFACE target `sphiros_<module>` with alias `SPHiros::<module>`; headers are
-# included as "<module>/<header>.hpp" from src/.
+# Every module is a target `sphiros_<module>` with alias `SPHiros::<module>`: INTERFACE (header-only) by
+# default, STATIC when it has SOURCES (host modules); headers are included as "<module>/<header>.hpp".
 
 sphiros_write_config_header("${CMAKE_CURRENT_BINARY_DIR}/include")
 
 function(sphiros_add_module name)
-  cmake_parse_arguments(ARG "" "" "LINKS" ${ARGN})
-  add_library(sphiros_${name} INTERFACE)
+  cmake_parse_arguments(ARG "" "" "LINKS;SOURCES" ${ARGN})
+  if(ARG_SOURCES)
+    add_library(sphiros_${name} STATIC ${ARG_SOURCES})
+    set(_scope PUBLIC)
+  else()
+    add_library(sphiros_${name} INTERFACE)
+    set(_scope INTERFACE)
+  endif()
   add_library(SPHiros::${name} ALIAS sphiros_${name})
-  target_include_directories(sphiros_${name} INTERFACE
+  target_include_directories(sphiros_${name} ${_scope}
     "${PROJECT_SOURCE_DIR}/src" "${CMAKE_CURRENT_BINARY_DIR}/include")
-  target_compile_features(sphiros_${name} INTERFACE cxx_std_20)
+  target_compile_features(sphiros_${name} ${_scope} cxx_std_20)
   if(ARG_LINKS)
-    target_link_libraries(sphiros_${name} INTERFACE ${ARG_LINKS})
+    target_link_libraries(sphiros_${name} ${_scope} ${ARG_LINKS})
   endif()
 endfunction()
 
@@ -41,9 +47,9 @@ sphiros_add_module(spatial_solvers LINKS
 sphiros_add_module(time_integrators LINKS SPHiros::particles)
 
 # Host-side modules.
-sphiros_add_module(io LINKS
+sphiros_add_module(io SOURCES io/vtkhdf_reader.cpp LINKS
   SPHiros::particles PDI::PDI_C HDF5::HDF5 MPI::MPI_CXX)
-sphiros_add_module(input LINKS
+sphiros_add_module(input SOURCES input/parse.cpp LINKS
   SPHiros::particles SPHiros::eos SPHiros::material_models SPHiros::kernels yaml-cpp::yaml-cpp)
 sphiros_add_module(driver LINKS
   SPHiros::particles SPHiros::eos SPHiros::material_models SPHiros::kernels SPHiros::neighbour_search

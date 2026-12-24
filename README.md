@@ -14,11 +14,14 @@ sphiros
 │   ├── sod.yaml                  # Sod shock tube example
 ├── src/                          # Source code directory
 │   ├── common/                   # Real, small tensors, TypeList/TypeTable, parameter declarations
+│   ├── driver/                   # Command line and the start-up dispatch
 │   ├── eos/                      # Equations of state
 │   │   ├── eos_base.hpp          # CRTP base and the EOSType concept
 │   │   ├── ideal_gas.hpp         # Ideal gas EOS
 │   │   ├── stiffened_gas.hpp     # Stiffened gas EOS
 │   │   ├── eos_types.hpp         # The EOS type list and table
+│   ├── input/                    # Strict YAML input and the initial Particles
+│   ├── io/                       # VTKHDF reading (output and checkpoints later)
 │   ├── kernels/                  # SPH kernels: Gaussian (renormalised), cubic spline; KernelType concept
 │   ├── material_models/          # Material models (Inviscid now; Newtonian, elastic, elasto-plastic later)
 │   ├── particles/                # The Particles<D> store and field descriptors
@@ -27,7 +30,10 @@ sphiros
 │   ├── CMakeLists.txt    
 │   └── sphiros.cpp               # Main application entry point
 ├── tests/                        # Unitary and regressions tests using Google Test framework
+│   ├── driver/                   # Start-up dispatch and command-line tests
 │   ├── eos/                      # EOS per point, dispatch and concept tests
+│   ├── input/                    # Input parsing and initial-Particle tests
+│   ├── io/                       # VTKHDF reader tests
 │   ├── kernels/                  # Kernel properties, Fortran parity and concept tests
 │   ├── material_models/          # Material-model tests
 │   ├── particles/                # Particle store tests

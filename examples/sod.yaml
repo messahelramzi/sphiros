@@ -1,27 +1,23 @@
-mesh: "sphere"
-eos:
-  - type: ["EOSIdealGas", "EOSIdealGas"]
-    eos_id: [0, 1]
-    gamma: [1.4, 1.4]
-    pcutoff: [1e-6, 1.e-6]
-  - type: ["EOSStiffenedGas"]
-    eos_id: [2]
-    gamma: [1.4]
-    pcutoff: [1e-6]
-    pinf: [0.0]
-part:
-  - type: "SPHPart"
-    part_id: 0
-    eos_id: 0
-  - type: "SPHPart"
-    part_id: 1
-    eos_id: 1
-  - type: "SPHPart"
-    part_id: 2
-    eos_id: 2
+# 1D Sod shock tube (spec §10, §15). Left state ρ = 1, p = 1; right state ρ = 0.125, p = 0.1; γ = 1.4.
+# Equal Particle masses: 400 Particles at spacing 0.00125 on the left, 50 at 0.01 on the right.
+simulation:       {name: sod, dimension: 1, units: "SI"}
+eos:              [ {name: gas, type: IdealGas, gamma: 1.4, pcutoff: 1.0e-6} ]
+material_models:  [ {name: inviscid, type: Inviscid} ]
+parts:            [ {name: left,  eos: gas, material_model: inviscid},
+                    {name: right, eos: gas, material_model: inviscid} ]
+particles:
+  lattice:
+    - {part: left,  box: [[0.0], [0.5]], spacing: 0.00125, state: {rho: 1.0,   p: 1.0, v: [0.0]}}
+    - {part: right, box: [[0.5], [1.0]], spacing: 0.01,    state: {rho: 0.125, p: 0.1, v: [0.0]}}
 solver:
-  - type: "SPHEuler"
-  - scheme: "NumberDensdity"
-time_integration:
-  - cfl: 0.5
-  - end_time: 10.0
+  formulation:     compressible
+  discretisation:  number_density
+  kernel:          {type: gaussian, eta: 1.2}
+  dissipation:     {alpha_rho: 0.5, beta_rho: 1.0, alpha_v: 1.0, beta_v: 2.0,
+                    alpha_u: 0.5, beta_u: 1.0, conductivity_across_parts: true}
+  initial_density: {method: none}
+time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.2}
+boundaries:
+  mirror_planes:  [ {point: [0.0], normal: [-1.0], type: slip}, {point: [1.0], normal: [1.0], type: slip} ]
+output:           {prefix: out/sod, every: {time: 0.01}, fields: [rho, p, u, v, h]}
+checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}

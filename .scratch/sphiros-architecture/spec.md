@@ -42,7 +42,7 @@ Source: [01](issues/01-time-step-pipeline.md), [ADR 0001](../../docs/adr/0001-tw
 | module | owns | depends on |
 |---|---|---|
 | `common` | `Real`, small tensor values (`SymTensor<D>`, `Tensor<D>`), `TypeList`, `TypeTable`, parameter declarations | Kokkos |
-| `particles` | `Particles<D>`, field descriptors, capacity | Kokkos, `common` |
+| `particles` | `Particles<D>`, field descriptors, capacity, `PointCloud` (the host arrays `io` reads and `input` turns into Particles, ADR 0010) | Kokkos, `common` |
 | `eos` | EOS types, the EOS type list | Kokkos |
 | `material_models` | material-model types, their type list | Kokkos, `eos` (for p) |
 | `kernels` | kernel types, their type list | Kokkos |
@@ -379,7 +379,7 @@ Source: [09](issues/09-spatial-dimension.md), [ADR 0005](../../docs/adr/0005-com
 
 Sources: [17](issues/17-input-file-schema.md), [08](issues/08-from-input-to-types.md), [19](issues/19-interaction-across-parts.md).
 
-**CLI** (CLI11): `sphiros <input.yaml> [--restart <checkpoint.h5>]`.
+**CLI** (CLI11): `sphiros <input.yaml> [--restart <checkpoint.vtkhdf>]`.
 
 **YAML.** Parsing is strict: unknown keys, missing required parameters, unknown type names and dangling references are start-up errors. Each error names the file, the entry and the key. Users refer to EOS and material-model instances by name, and `input` maps names to internal (tag, slot) and Parts to a dense `part_id`.
 
@@ -414,7 +414,7 @@ checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
 - **Lattice state:** `state: {rho, p | u, v}`, with exactly one of p or u. A given p becomes u through `energyFromPressure`; v defaults to zero. Input velocities are honoured (fixes defect #7).
 
 **Other rules:**
-- Vectors are D-component and checked against `dimension`.
+- Vectors are D-component and checked against `dimension`. Mirror-plane normals are normalised to unit length.
 - **Units:** SPHiros is unit-agnostic and does no conversion. `units` is a label copied into output metadata.
 - **Dissipation key names:** `alpha_rho`, `beta_rho`, `alpha_v`, `beta_v`, `alpha_u`, `beta_u`, `conductivity_across_parts`. The user confirmed them on 2026-12-24; the defaults come from [10](issues/10-reference-parity-policy.md).
 - `examples/sod.yaml` is rewritten to this schema. Today's parallel lists (`type: [..]`, `eos_id: [..]`) go away.

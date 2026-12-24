@@ -1,7 +1,7 @@
 # Strict YAML input, lattice generator and start-up dispatch
 
 Type: build
-Status: open
+Status: done
 Blocked by: 02, 03, 04
 
 ## Goal
@@ -22,9 +22,20 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §10, §4; [ADR 0010](../../
 
 ## Acceptance criteria
 
-- [ ] The spec-§10 example parses; each class of error (unknown key, missing parameter, unknown type, dangling name, both p and u) has a test with the expected message.
-- [ ] The lattice for `sod.yaml` has the expected count, masses and u.
+- [x] The spec-§10 example parses; each class of error (unknown key, missing parameter, unknown type, dangling name, both p and u) has a test with the expected message.
+- [x] The lattice for `sod.yaml` has the expected count, masses and u.
 
 ## Out of scope
 
 - Density initialiser (after Sod).
+
+## Done
+
+- `src/input/`: `simulation_input.hpp` (`SimulationInput`, `InputError`, `parse`, `parseFile`), `parse.cpp` (strict schema, generic parameter parsing through the EOS and material-model type lists, name → (tag, slot), dense `part_id`), `initial_particles.hpp` (`buildParticles<D>`: lattice at cell centres, then VTKHDF file Particles; `particleOptions`).
+- `src/io/vtkhdf_reader.{hpp,cpp}`: `readVTKHDF` through the HDF5 C API, every piece, two-phase (ADR 0010). `src/particles/point_cloud.hpp`: the plain host arrays between `io` and `input`.
+- `src/driver/`: `startup.hpp` (`dispatch` over D × kernel × discretisation × integrator; trimmed combinations are start-up errors), `command_line.hpp` (CLI11). `src/common/choices.hpp`: `Discretisation`, `Integrator`.
+- `src/sphiros.cpp`: CLI → input → file → dispatch → Particles on rank 0, prints a summary; `--restart` reports ticket 13.
+- File input per ADR 0010 (decided during this ticket): VTKHDF instead of meshio, constant mass per Part in `part_map`, per-Particle `rho` and `u`, optional `v`. meshio, pybind11 and `examples/sphere.pvtu` removed.
+- Decisions: errors read `<file>: <entry>: <key>: <message>`; lattice boxes must be whole multiples of the spacing; defaults are the Fortran `param.inc` dissipation values and η = 1.2; kernel input names are the snake_case type names; `boundaries`, `output`, `checkpoint` optional.
+- Combination traits (ADR 0004): no current type declares a requirement, so there is nothing to check yet.
+- Tests: `input_parse` (11), `initial_particles` (4), `vtkhdf_reader` (4), `startup` (4). OpenMP 103/103; `initial_particles` and `startup` also pass on CUDA.
