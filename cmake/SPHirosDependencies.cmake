@@ -18,7 +18,8 @@ endif()
 # PDI >= 1.13 with the decl_hdf5 and mpi plugins (ADR 0007). The plugins are loaded at run time.
 find_package(PDI 1.13 REQUIRED COMPONENTS C)
 
-# HDF5 >= 1.10.7, parallel: io writes the VTKHDF skeleton through the HDF5 C API (ADR 0007).
+# HDF5 >= 1.10.7, parallel: io writes the VTKHDF skeleton and reads VTKHDF files through the HDF5 C API
+# (ADR 0007, ADR 0010).
 set(HDF5_PREFER_PARALLEL TRUE)
 find_package(HDF5 1.10.7 REQUIRED COMPONENTS C)
 if(NOT HDF5_IS_PARALLEL)
@@ -28,10 +29,5 @@ endif()
 find_package(yaml-cpp 0.8 REQUIRED)
 find_package(CLI11 2.7 REQUIRED)
 
-# meshio input through a single embedded Python interpreter (ADR 0007).
-find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
-find_package(pybind11 REQUIRED CONFIG)
-
 message(STATUS "SPHiros dependencies: Kokkos ${Kokkos_VERSION} (${Kokkos_DEVICES}), ArborX ${ArborX_VERSION}, "
-               "PDI ${PDI_VERSION}, HDF5 ${HDF5_VERSION}, yaml-cpp ${yaml-cpp_VERSION}, CLI11 ${CLI11_VERSION}, "
-               "pybind11 ${pybind11_VERSION}")
+               "PDI ${PDI_VERSION}, HDF5 ${HDF5_VERSION}, yaml-cpp ${yaml-cpp_VERSION}, CLI11 ${CLI11_VERSION}")

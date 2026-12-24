@@ -7,7 +7,7 @@
 #
 # SPHIROS_DEPS selects components (default: "kokkos arborx pdi cli11"), e.g. SPHIROS_DEPS=pdi.
 #
-# Expects on PATH: cmake >= 3.25.2, ninja, git, an MPI with headers, parallel HDF5, yaml-cpp, pybind11
+# Expects on PATH: cmake >= 3.25.2, ninja, git, an MPI with headers, parallel HDF5, yaml-cpp
 # (see ci/apt-packages.txt for Ubuntu 24.04), plus the backend compiler (nvcc, hipcc or icpx).
 set -euo pipefail
 

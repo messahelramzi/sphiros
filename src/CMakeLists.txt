@@ -42,7 +42,7 @@ sphiros_add_module(time_integrators LINKS SPHiros::particles)
 
 # Host-side modules.
 sphiros_add_module(io LINKS
-  SPHiros::particles PDI::PDI_C HDF5::HDF5 MPI::MPI_CXX pybind11::embed Python3::Python)
+  SPHiros::particles PDI::PDI_C HDF5::HDF5 MPI::MPI_CXX)
 sphiros_add_module(input LINKS
   SPHiros::particles SPHiros::eos SPHiros::material_models SPHiros::kernels yaml-cpp::yaml-cpp)
 sphiros_add_module(driver LINKS

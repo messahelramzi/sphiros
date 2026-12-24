@@ -49,12 +49,12 @@ sphiros
 - C++20 compatible compiler (GCC & CLANG were tested so far)
 - MPI library
 - Kokkos with OpenMP support and accelerator support if necessary (Cuda, HIP, *etc*.)
-- Spdlog
+- HDF5 (parallel)
 - Yaml-CPP
 - CLI11
 - CMake
 - ArborX
-- PDI for IOs and relative plugins (HDF5, MPI & Pycall)
+- PDI for IOs and relative plugins (decl_hdf5, MPI)
 - Doxygen to build the documentation
 - Lcov to generate coverage reports
 

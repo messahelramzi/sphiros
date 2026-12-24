@@ -50,7 +50,7 @@ Source: [01](issues/01-time-step-pipeline.md), [ADR 0001](../../docs/adr/0001-tw
 | `ghosts` | the ghost-refresh seam: MPI halo and mirror providers, the `Decomposition` seam | `particles`, `neighbour_search`, MPI |
 | `spatial_solvers` | rate evaluation, the formulation, the density initialiser, `project` | `eos`, `material_models`, `kernels`, `neighbour_search`, `ghosts`, `particles` |
 | `time_integrators` | the `TimeIntegrator` extension point and `Leapfrog` | `particles` and the rate-evaluation interface only |
-| `io` | VTKHDF output, HDF5 checkpoints, host staging, meshio input | `particles`, PDI, HDF5, pybind11 |
+| `io` | VTKHDF output, checkpoints and initial-Particle files (ADR 0010), host staging | `particles`, PDI, HDF5 |
 | `input` | YAML parsing, validation, the name → (tag, slot) mapping | yaml-cpp, the type lists |
 | `driver` | the time loop, dt, observers, the CLI (CLI11), the start-up `switch` | everything |
 
@@ -393,7 +393,7 @@ particles:
   lattice:                                    # and/or file:
     - {part: left,  box: [[0.0], [0.5]], spacing: 0.00125, state: {rho: 1.0,   p: 1.0, v: [0.0]}}
     - {part: right, box: [[0.5], [1.0]], spacing: 0.01,    state: {rho: 0.125, p: 0.1, v: [0.0]}}
-  # file: {path: examples/sphere.pvtu, part_field: partId, part_map: {0: core}, mass: mass}
+  # file: {path: core.vtkhdf, part_field: partId, part_map: {1: {part: core, mass: 1.0e-3}}}
 solver:
   formulation:     compressible
   discretisation:  number_density             # mass | volume | number_density
@@ -410,8 +410,8 @@ checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
 
 **Initial Particles:**
 - **Lattice:** generated per region. Mass is ρ × spacing^D.
-- **File:** read through meshio on rank 0, with a single process-wide pybind11 interpreter, then distributed by the one-time partition.
-- **State:** `state: {rho, p | u, v}`, with exactly one of p or u. A given p becomes u through `energyFromPressure`. In a file, point-data arrays named `rho`, `p`/`u` and `v` override the YAML values for individual Particles. Input velocities are honoured (fixes defect #7).
+- **File** ([ADR 0010](../../docs/adr/0010-vtkhdf-for-input-output-and-checkpoints.md)): a VTKHDF UnstructuredGrid of vertex cells, read by `io` through HDF5 on rank 0, then distributed by the one-time partition. `file: {path, part_field, part_map: {<id>: {part, mass}}}`: the mass is constant per Part; `rho` and `u` are required point-data arrays, `v` is optional (zero if absent); pressure is not accepted in files.
+- **Lattice state:** `state: {rho, p | u, v}`, with exactly one of p or u. A given p becomes u through `energyFromPressure`; v defaults to zero. Input velocities are honoured (fixes defect #7).
 
 **Other rules:**
 - Vectors are D-component and checked against `dimension`.
@@ -423,7 +423,7 @@ checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
 
 ## 11. Output and restart
 
-Sources: [05](issues/05-pdi-io.md), [12](issues/12-output-and-restart.md), [ADR 0007](../../docs/adr/0007-vtkhdf-output-via-pdi.md), amended by [ADR 0009](../../docs/adr/0009-fixed-ownership-distributedtree-ghosts.md) and [16](issues/16-rate-evaluation-interface.md).
+Sources: [05](issues/05-pdi-io.md), [12](issues/12-output-and-restart.md), [ADR 0007](../../docs/adr/0007-vtkhdf-output-via-pdi.md), [ADR 0010](../../docs/adr/0010-vtkhdf-for-input-output-and-checkpoints.md), amended by [ADR 0009](../../docs/adr/0009-fixed-ownership-distributedtree-ghosts.md) and [16](issues/16-rate-evaluation-interface.md).
 
 ### Output
 - **Format.** VTKHDF UnstructuredGrid:
@@ -442,11 +442,11 @@ Sources: [05](issues/05-pdi-io.md), [12](issues/12-output-and-restart.md), [ADR 
   - vectors padded to 3 components and symmetric tensors to 6.
 
 ### Checkpoint
-- A separate flat HDF5 file written through PDI, holding global arrays ordered by rank:
+- A VTKHDF file in the output layout (ADR 0010), written through PDI, holding as float64 point data:
   - every constant and evolved field;
   - the half-step values and the previous rates;
-  - time, step and dt_{n−1}.
-- Reading is in two phases: the count first, then the data.
+  - and time, step and dt_{n−1} as field data.
+- Reading is in two phases: the count first, then the data. Pieces are concatenated in each dataset, so the reader ignores piece boundaries.
 - Any rank count reads a contiguous block, then the one-time partition redistributes it.
 - Restart is exact.
 
@@ -505,7 +505,7 @@ Sources: [15](issues/15-crtp-coding-rules.md), [20](issues/20-sycl-commitment.md
   - Kokkos 5.2.2 `cxxstd=20` and ArborX 2.1;
   - PDI 1.13.0 `~python`, with `pdiplugin-decl-hdf5 +mpi` and `pdiplugin-mpi`;
   - HDF5 1.14.6 `+mpi +shared` and OpenMPI 5.0.x;
-  - yaml-cpp 0.8.0, CLI11 2.7.2 and pybind11 3.0.x (for meshio).
+  - yaml-cpp 0.8.0 and CLI11 2.7.2. No pybind11 or meshio (ADR 0010).
 
   The environment gains PDI and pins Kokkos and ArborX.
 - **Compiler floors**, documented and not tested: GCC 11.1, Clang 15, NVCC 12.2, ROCm 6.2, oneAPI 2024.2.1. CI tests current compilers: GCC 13, CUDA 13.x and ROCm 6.2+.
@@ -533,7 +533,7 @@ Sources: [15](issues/15-crtp-coding-rules.md), [20](issues/20-sycl-commitment.md
 - `EOSCRTP::PressureSoS()` passes empty Views. The whole `PressureSoSImpl` kernel-launch pattern goes away (ADR 0002).
 - `src/sphiros.cpp` builds `host_sos` as a mirror of `p`.
 - `EOSLinearGas` is renamed `IdealGas`, in `src/eos/eos_linear_gas.hpp`, `tests/eos/eos_linear_gas.cpp` and `src/sphiros.cpp`.
-- `src/io/pymeshio_wrapper.hpp` becomes the meshio reader inside `io`. Its write path isn't needed.
+- `src/io/pymeshio_wrapper.hpp` is removed with meshio (ADR 0010).
 
 ---
 
@@ -586,7 +586,7 @@ After the Sod target: the density initialiser (optional for Sod), the `mass` and
 | spatial dimension | [09](issues/09-spatial-dimension.md) | [0005](../../docs/adr/0005-compile-time-dimension.md) |
 | reference parity, validation | [10](issues/10-reference-parity-policy.md) | [0006](../../docs/adr/0006-validate-against-exact-solutions.md) |
 | kernel and smoothing length | [11](issues/11-kernel-and-smoothing-length.md) | n/a |
-| output and restart | [12](issues/12-output-and-restart.md) | [0007](../../docs/adr/0007-vtkhdf-output-via-pdi.md) |
+| output and restart | [12](issues/12-output-and-restart.md) | [0007](../../docs/adr/0007-vtkhdf-output-via-pdi.md), [0010](../../docs/adr/0010-vtkhdf-for-input-output-and-checkpoints.md) |
 | neighbour search interface | [13](issues/13-neighbour-search-interface.md) | [0008](../../docs/adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.md) |
 | MPI ownership and halo | [14](issues/14-mpi-ownership-and-halo.md) | [0009](../../docs/adr/0009-fixed-ownership-distributedtree-ghosts.md) |
 | CRTP coding rules, CI | [15](issues/15-crtp-coding-rules.md) | n/a |

@@ -1,4 +1,4 @@
-# HDF5 checkpoint and exact restart
+# VTKHDF checkpoint and exact restart
 
 Type: build
 Status: open
@@ -12,8 +12,8 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §11, §6.1.
 
 ## Scope
 
-- Checkpoint through PDI: flat global arrays ordered by rank of constant and evolved fields, half-step values, previous rates, plus time, step and dt_{n−1}; `checkpoint: {prefix, every, keep}`.
-- `--restart`: two-phase read (count, then data), contiguous block per rank, then the one-time partition and the (Part, cell) sort; no extra rate evaluation.
+- Checkpoint through PDI as a VTKHDF file (ADR 0010): point data of constant and evolved fields, half-step values, previous rates, plus time, step and dt_{n−1} as field data; `checkpoint: {prefix, every, keep}`.
+- `--restart`: two-phase read (count, then data) with the VTKHDF reader from ticket 05, contiguous block per rank, then the one-time partition and the (Part, cell) sort; no extra rate evaluation.
 
 ## Acceptance criteria
 

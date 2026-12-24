@@ -1,6 +1,6 @@
 # Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file
 
-Status: accepted (restart rule amended by ADR 0009)
+Status: accepted (restart rule amended by ADR 0009; checkpoints and meshio input superseded by ADR 0010)
 
 ## Output
 
@@ -24,6 +24,8 @@ PDI is kept as the long-term I/O layer, because its Kokkos support will remove t
 - vectors padded to 3 components and symmetric tensors to 6.
 
 ## Checkpoints
+
+*Superseded by ADR 0010: checkpoints are VTKHDF files too, and meshio input is dropped.*
 
 Checkpoints are **not** VTKHDF. Each is a separate HDF5 file written through PDI. It holds flat global arrays, ordered by rank, of every constant and evolved field, Leapfrog's half-step values and the previous step's rates (ADR 0003), plus time, step and dt_{n−1}. Restart restores them and continues exactly.
 

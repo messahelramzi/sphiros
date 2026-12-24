@@ -21,8 +21,6 @@ spack:
   - googletest cxxstd=20
   - lcov@2.0
   - python
-  - py-pybind11@3.0
-  - py-meshio
 
   config:
     install_tree:
