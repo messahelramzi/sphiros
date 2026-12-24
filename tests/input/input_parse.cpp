@@ -51,9 +51,9 @@ std::string withEdit(const std::string& from, const std::string& to) {
 }
 
 // The InputError message parse() throws for `text`.
-std::string errorFor(const std::string& text) {
+std::string errorFor(const std::string& text, const std::string& file = "sod.yaml") {
     try {
-        parse(text, "sod.yaml");
+        parse(text, file);
     } catch (const InputError& e) {
         return e.what();
     }
@@ -194,6 +194,29 @@ TEST(InputParse, VectorsMustHaveDimensionComponents) {
               "sod.yaml: particles.lattice[0]: box: expected 1 component (dimension 1), got 2");
     EXPECT_EQ(errorFor(withEdit("normal: [-1.0]", "normal: [-1.0, 0.0]")),
               "sod.yaml: boundaries.mirror_planes[0]: normal: expected 1 component (dimension 1), got 2");
+}
+
+// Mirror ghosts need pairwise orthogonal or parallel planes (spec §8): a wedge has no finite image set.
+TEST(InputParse, MirrorPlanesMustBeOrthogonalOrParallel) {
+    const auto with = [](const std::string& planes) {
+        return R"(
+simulation:       {name: t, dimension: 2}
+eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]
+material_models:  [ {name: inv, type: Inviscid} ]
+parts:            [ {name: a, eos: gas, material_model: inv} ]
+particles:
+  lattice: [ {part: a, box: [[0, 0], [1, 1]], spacing: 0.5, state: {rho: 1.0, u: 3.0}} ]
+solver:           {kernel: {type: cubic_spline}}
+time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
+boundaries:
+  mirror_planes: )" + planes + "\n";
+    };
+    EXPECT_NO_THROW(parse(with("[ {point: [0, 0], normal: [-1, 0], type: slip}, {point: [0, 0], normal: [0, -1], type: stick},"
+                               " {point: [1, 1], normal: [2, 0], type: slip} ]"),
+                          "t.yaml"));
+    EXPECT_EQ(errorFor(with("[ {point: [0, 0], normal: [-1, 0], type: slip}, {point: [0, 0], normal: [-1, -1], type: slip} ]"),
+                       "t.yaml"),
+              "t.yaml: boundaries.mirror_planes[1]: normal: neither orthogonal nor parallel to mirror_planes[0]");
 }
 
 TEST(InputParse, DuplicateNamesAndBadValuesAreErrors) {

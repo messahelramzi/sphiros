@@ -122,7 +122,7 @@ struct ParticleFields {
     ViewOf<FieldKind::SymTensor> s_half;   // evolved-stress group
     // derived per step
     ViewOf<FieldKind::Scalar> h, p, c, omega;
-    ViewOf<FieldKind::Tensor> grad_v;      // gradient group
+    ViewOf<FieldKind::Tensor> grad_v;      // gradient group; grad_v(i, a, b) = ∂v_a/∂x_b
     ViewOf<FieldKind::SymTensor> sigma_dev;  // gradient group
     // rates (also Liu's previous rates)
     ViewOf<FieldKind::Vector> dvdt;

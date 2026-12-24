@@ -1,0 +1,3 @@
+add_executable(mirror_ghosts mirror_ghosts.cpp)
+target_link_libraries(mirror_ghosts PRIVATE sphiros_kokkos_gtest_main SPHiros::ghosts)
+gtest_discover_tests(mirror_ghosts)

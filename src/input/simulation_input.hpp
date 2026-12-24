@@ -93,8 +93,6 @@ struct TimeIntegration {
     std::optional<std::int64_t> max_steps;
 };
 
-enum class MirrorType { slip, stick };
-
 struct MirrorPlane {
     std::vector<Real> point, normal;  ///< D components; normal has unit length
     MirrorType type = MirrorType::slip;

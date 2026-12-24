@@ -18,6 +18,7 @@
 #include <utility>
 #include <vector>
 
+#include "common/plane_pair.hpp"
 #include "input/simulation_input.hpp"
 #include "kernels/kernel_types.hpp"
 
@@ -446,6 +447,13 @@ void Parser::parseBoundaries(const YAML::Node& root, SimulationInput& s) const {
         for (Real& c : plane.normal) c /= std::sqrt(norm2);
         plane.type = choice<MirrorType>(seq[i], e, "type", {{"slip", MirrorType::slip}, {"stick", MirrorType::stick}},
                                         std::nullopt);
+        // Mirror images need pairwise orthogonal or parallel planes (spec §8); normals are unit here.
+        for (std::size_t j = 0; j < s.mirror_planes.size(); ++j) {
+            Real c = 0;
+            for (std::size_t k = 0; k < plane.normal.size(); ++k) c += plane.normal[k] * s.mirror_planes[j].normal[k];
+            if (planePair(c) == PlanePair::oblique)
+                fail(e, "normal", "neither orthogonal nor parallel to mirror_planes[" + std::to_string(j) + "]");
+        }
         s.mirror_planes.push_back(plane);
     }
 }
