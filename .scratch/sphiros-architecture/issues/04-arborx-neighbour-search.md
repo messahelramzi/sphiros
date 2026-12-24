@@ -35,3 +35,6 @@ Full note: `research/arborx-neighbour-search.md` on local branch `research/arbor
 - **Worth adopting:** zero-copy predicates over rank-2 Views, the CRS-then-separate-kernel pattern, and compute-on-owner distributed output callbacks that return small fixed-size results for one-off cross-rank queries.
 - **To avoid:** a pure callback doing non-atomic `+=` and relying on `early_exit` (this breaks ArborX's contract), and heavy work inside CRS output callbacks, which can run twice.
 
+## Addendum (superseded in part by ADR 0008)
+
+The "symmetric pairs via sphere leaves" recipe in §3 is wrong. ArborX's sphere–sphere `intersects` tests d < κh_i + κh_j (the sum), not the max. The exact method is a custom `SymmetricSphere` predicate geometry; see *Neighbour search interface* and `docs/adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.md`.

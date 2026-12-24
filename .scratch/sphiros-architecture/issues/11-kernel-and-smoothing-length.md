@@ -39,3 +39,8 @@ Resolved by grilling on 2026-12-24. No ADR was written, because these choices ar
   - It sums over **all** neighbours, whatever their Part (as the Fortran `rho_initial` does), and uses the Simulation's kernel, self term included (the Fortran self term was Gaussian-only).
   - It **keeps the input pressure**: u is recomputed with a new mandatory per-point EOS function, `energyFromPressure(ρ, p)`. An EOS that cannot provide it causes a start-up error.
   - Input: `initial_density: {method: none | summation, shepard: true, tolerance: 1.0e-10, max_iterations: 50}`.
+
+## Addendum (from *Neighbour search interface*, ADR 0008)
+
+- Every kernel's W, gradWFactor and dWdh must return **exactly 0 for r ≥ κh**. All passes use the symmetric neighbour criterion, so a functor can receive pairs where κh_i ≤ d < κh_j and evaluate the kernel with h_i.
+- The density initialiser **rebuilds** the BVH every Newton iteration; re-querying is not enough.
