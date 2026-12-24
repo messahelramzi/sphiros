@@ -15,6 +15,6 @@ Every D in {1, 2, 3} is instantiated, and the input file's explicit `dimension` 
 ## Consequences
 
 - **Compile cost.** Compile time and binary size grow about 3× on top of the combinations from ADR 0004. `SPHIROS_DIMENSIONS` can trim the list, for example to a 3D-only production build.
-- **1D search.** ArborX v2.1 builds and queries a BVH of `Point<1>` correctly on OpenMP; this was checked on 2026-12-24. A CUDA CI build must confirm it. If it fails, only 1D is padded, up to `Point<2>`.
+- **1D search.** ArborX v2.1 builds and queries a BVH of `Point<1>` correctly on OpenMP; this was checked on 2026-12-24. A CUDA run must confirm it: OpenMP in hosted CI, CUDA through the self-hosted GPU job (*CRTP coding rules*). If it fails, only 1D is padded, up to `Point<2>`.
 - **Input check.** The input must state `dimension`, and start-up checks it against the initial Particles. D is never inferred from a mesh.
 - **Axisymmetric 2D (r–z) is out of scope.** It would be a new formulation type behind the Spatial solver seam, not a change to D.
