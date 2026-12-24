@@ -143,7 +143,7 @@ Sources: [03](issues/03-polymorphism-on-device.md), [06](issues/06-crtp-dispatch
 
 ### 4.1 EOS
 - **`eval(state) → (p, c)`:** a per-point function that takes ρ, u and the type's parameters.
-- **`energyFromPressure(ρ, p) → u`:** mandatory. It's used by the input's `p` state and the density initialiser.
+- **`energyFromPressure(ρ, p) → u`:** mandatory. It's used by the density initialiser. Input never gives pressure: every state is density and internal energy, and the EOS computes p (user, 2026-12-24).
 - **Types:**
   - `IdealGas`: p = (γ−1)ρu, with a `pcutoff`. It replaces the current name `EOSLinearGas`.
   - `StiffenedGas`: with `pinf`.
@@ -323,7 +323,7 @@ Sources: [02](issues/02-fortran-algorithm-inventory.md), [10](issues/10-referenc
 2. The loop stops at the relative tolerance (default 1e-10) or after `max_iterations` (default 50). Not converging is a start-up error.
 3. An optional Shepard filter follows: ρ_i ← ρ_i / Σ_j V_j W_ij, on by default.
 - The sums run over **all** neighbours, whatever their Part, with the Simulation's kernel and the self term included.
-- The input pressure is kept: u is recomputed with `energyFromPressure`.
+- The initial pressure p = EOS(ρ⁰, u⁰) is kept: u is recomputed at the new ρ with `energyFromPressure`.
 
 ---
 
@@ -391,8 +391,8 @@ parts:            [ {name: left,  eos: gas, material_model: inviscid},
                     {name: right, eos: gas, material_model: inviscid} ]
 particles:
   lattice:                                    # and/or file:
-    - {part: left,  box: [[0.0], [0.5]], spacing: 0.00125, state: {rho: 1.0,   p: 1.0, v: [0.0]}}
-    - {part: right, box: [[0.5], [1.0]], spacing: 0.01,    state: {rho: 0.125, p: 0.1, v: [0.0]}}
+    - {part: left,  box: [[0.0], [0.5]], spacing: 0.00125, state: {rho: 1.0,   u: 2.5, v: [0.0]}}
+    - {part: right, box: [[0.5], [1.0]], spacing: 0.01,    state: {rho: 0.125, u: 2.0, v: [0.0]}}
   # file: {path: core.vtkhdf, part_field: partId, part_map: {1: {part: core, mass: 1.0e-3}}}
 solver:
   formulation:     compressible
@@ -411,7 +411,7 @@ checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
 **Initial Particles:**
 - **Lattice:** generated per region. Mass is ρ × spacing^D.
 - **File** ([ADR 0010](../../docs/adr/0010-vtkhdf-for-input-output-and-checkpoints.md)): a VTKHDF UnstructuredGrid of vertex cells, read by `io` through HDF5 on rank 0, then distributed by the one-time partition. `file: {path, part_field, part_map: {<id>: {part, mass}}}`: the mass is constant per Part; `rho` and `u` are required point-data arrays, `v` is optional (zero if absent); pressure is not accepted in files.
-- **Lattice state:** `state: {rho, p | u, v}`, with exactly one of p or u. A given p becomes u through `energyFromPressure`; v defaults to zero. Input velocities are honoured (fixes defect #7).
+- **Lattice state:** `state: {rho, u, v}`: density and specific internal energy, never pressure (the EOS computes p); v defaults to zero. Input velocities are honoured (fixes defect #7).
 
 **Other rules:**
 - Vectors are D-component and checked against `dimension`. Mirror-plane normals are normalised to unit length.

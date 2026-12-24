@@ -44,7 +44,7 @@ struct LatticeRegion {
     std::vector<Real> lo, hi;  ///< D components each
     Real spacing = 0;
     Real rho = 0;
-    Real u   = 0;  ///< given, or computed from p through the Part's EOS
+    Real u   = 0;  ///< specific internal energy; the EOS gives the pressure
     std::vector<Real> v;  ///< D components
 };
 

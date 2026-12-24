@@ -117,11 +117,6 @@ class Parser {
         if (!(x > 0)) fail(entry, key, "must be positive, got " + fmt(x));
         return x;
     }
-    std::optional<Real> optionalReal(const YAML::Node& parent, const std::string& entry, const std::string& key) const {
-        const YAML::Node n = parent[key];
-        if (!n) return std::nullopt;
-        return realOf(n, entry, key);
-    }
     std::int64_t integerOf(const YAML::Node& n, const std::string& entry, const std::string& key) const {
         try {
             return n.as<std::int64_t>();
@@ -234,7 +229,7 @@ class Parser {
     void parseSimulation(const YAML::Node& root, SimulationInput& s);
     void parseParts(const YAML::Node& root, SimulationInput& s);
     void parseParticles(const YAML::Node& root, SimulationInput& s);
-    LatticeRegion parseLattice(const YAML::Node& n, const std::string& entry, const SimulationInput& s) const;
+    LatticeRegion parseLattice(const YAML::Node& n, const std::string& entry) const;
     FileSource parseFile(const YAML::Node& n, const std::string& entry) const;
     void parseSolver(const YAML::Node& root, SimulationInput& s) const;
     void parseTime(const YAML::Node& root, SimulationInput& s) const;
@@ -317,12 +312,12 @@ void Parser::parseParticles(const YAML::Node& root, SimulationInput& s) {
     if (n["lattice"]) {
         const YAML::Node seq = requireSeq(n, "particles", "lattice");
         for (std::size_t i = 0; i < seq.size(); ++i)
-            s.lattice.push_back(parseLattice(seq[i], "particles.lattice[" + std::to_string(i) + "]", s));
+            s.lattice.push_back(parseLattice(seq[i], "particles.lattice[" + std::to_string(i) + "]"));
     }
     if (n["file"]) s.file_source = parseFile(n["file"], "particles.file");
 }
 
-LatticeRegion Parser::parseLattice(const YAML::Node& n, const std::string& entry, const SimulationInput& s) const {
+LatticeRegion Parser::parseLattice(const YAML::Node& n, const std::string& entry) const {
     checkKeys(n, entry, {"part", "box", "spacing", "state"});
     LatticeRegion r;
     r.part_id            = partId(n, entry, "part");
@@ -341,13 +336,11 @@ LatticeRegion Parser::parseLattice(const YAML::Node& n, const std::string& entry
                      " is not a whole number of spacings " + fmt(r.spacing));
     }
     const YAML::Node state = require(n, entry, "state");
-    checkKeys(state, entry + ".state", {"rho", "p", "u", "v"});
+    // Density and internal energy: the EOS computes the pressure (no pressure in input).
+    checkKeys(state, entry + ".state", {"rho", "u", "v"});
     r.rho = positive(state, entry + ".state", "rho");
-    const auto p = optionalReal(state, entry + ".state", "p");
-    const auto u = optionalReal(state, entry + ".state", "u");
-    if (p.has_value() == u.has_value()) fail(entry, "state", "give exactly one of p and u");
-    r.u = u ? *u : energyFromPressureEOS(s.eos, s.parts[r.part_id].eos, r.rho, *p);
-    if (!std::isfinite(r.u)) fail(entry, "state", "the internal energy is not finite");
+    r.u   = real(state, entry + ".state", "u");
+    if (!std::isfinite(r.u)) fail(entry + ".state", "u", "is not finite");
     r.v = state["v"] ? vector(state, entry + ".state", "v") : std::vector<Real>(dim_, Real(0));
     return r;
 }

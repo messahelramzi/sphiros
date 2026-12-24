@@ -19,7 +19,7 @@ One format, a **VTKHDF UnstructuredGrid with one `VTK_VERTEX` cell per Particle*
   each Particle's Part id, and a map from those ids to Parts, each with its constant mass:
   `file: {path: core.vtkhdf, part_field: partId, part_map: {1: {part: core, mass: 1.0e-3}}}`.
   The file holds `rho` and `u` per Particle (required) and `v` (optional, zero if absent). Pressure is
-  not accepted in files. Lattice regions keep `state: {rho, p | u, v}`.
+  not accepted anywhere in the input: lattice regions give `state: {rho, u, v}`, and the EOS computes p.
 - **Output** (ADR 0007, unchanged): the selected fields plus x, global id and `part_id`.
 - **Checkpoints.** The same layout with every checkpoint field as point data (constant, evolved,
   Leapfrog cross-step and previous rates; `inCheckpoint` in the field descriptors) in float64, and

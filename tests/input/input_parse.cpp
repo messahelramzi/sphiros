@@ -25,8 +25,8 @@ parts:            [ {name: left,  eos: gas, material_model: inviscid},
                     {name: right, eos: gas, material_model: inviscid} ]
 particles:
   lattice:
-    - {part: left,  box: [[0.0], [0.5]], spacing: 0.00125, state: {rho: 1.0,   p: 1.0, v: [0.0]}}
-    - {part: right, box: [[0.5], [1.0]], spacing: 0.01,    state: {rho: 0.125, p: 0.1, v: [0.0]}}
+    - {part: left,  box: [[0.0], [0.5]], spacing: 0.00125, state: {rho: 1.0,   u: 2.5, v: [0.0]}}
+    - {part: right, box: [[0.5], [1.0]], spacing: 0.01,    state: {rho: 0.125, u: 2.0, v: [0.0]}}
 solver:
   formulation:     compressible
   discretisation:  number_density
@@ -78,7 +78,7 @@ TEST(InputParse, TheSpecExampleParsesIntoAResolvedSetup) {
     EXPECT_DOUBLE_EQ(s.eos.get<0>(0).pcutoff, 1.0e-6);
     EXPECT_EQ(s.parts[0].material_model.tag, (sphiros::kTagOf<sphiros::MaterialModelTypes, sphiros::Inviscid>));
 
-    // Lattice: p becomes u through the Part's EOS, u = p / ((γ − 1) ρ).
+    // Lattice states are density and internal energy.
     ASSERT_EQ(s.lattice.size(), 2u);
     EXPECT_EQ(s.lattice[1].part_id, 1);
     EXPECT_DOUBLE_EQ(s.lattice[0].u, 2.5);
@@ -180,11 +180,13 @@ TEST(InputParse, ADanglingNameIsAnError) {
               "sod.yaml: output: fields: unknown output field 'pressure'");
 }
 
-TEST(InputParse, GivingBothPAndUIsAnError) {
-    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   p: 1.0,", "state: {rho: 1.0,   p: 1.0, u: 2.5,")),
-              "sod.yaml: particles.lattice[0]: state: give exactly one of p and u");
-    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   p: 1.0,", "state: {rho: 1.0,")),
-              "sod.yaml: particles.lattice[0]: state: give exactly one of p and u");
+TEST(InputParse, AStateIsDensityAndInternalEnergyNeverPressure) {
+    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   u: 2.5,", "state: {rho: 1.0,   p: 1.0,")),
+              "sod.yaml: particles.lattice[0].state: p: unknown key (expected one of: rho, u, v)");
+    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   u: 2.5,", "state: {rho: 1.0,")),
+              "sod.yaml: particles.lattice[0].state: u: missing required key");
+    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   u: 2.5,", "state: {rho: 1.0,   u: .nan,")),
+              "sod.yaml: particles.lattice[0].state: u: is not finite");
 }
 
 TEST(InputParse, VectorsMustHaveDimensionComponents) {

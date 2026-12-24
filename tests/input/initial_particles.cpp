@@ -45,7 +45,7 @@ TEST(InitialParticles, TheSodLatticeHasTheExpectedCountMassesAndEnergies) {
         SCOPED_TRACE("i = " + std::to_string(i));
         // Equal masses: 1 × 0.00125 = 0.125 × 0.01.
         EXPECT_NEAR(mass(i), 0.00125, 1e-15);
-        // u = p / ((γ − 1) ρ): 1 / (0.4 × 1) = 2.5 and 0.1 / (0.4 × 0.125) = 2.
+        // u as given: p / ((γ − 1) ρ) = 1 / (0.4 × 1) = 2.5 and 0.1 / (0.4 × 0.125) = 2.
         EXPECT_DOUBLE_EQ(u(i), left ? 2.5 : 2.0);
         EXPECT_DOUBLE_EQ(rho(i), left ? 1.0 : 0.125);
         EXPECT_EQ(part(i), left ? 0 : 1);
