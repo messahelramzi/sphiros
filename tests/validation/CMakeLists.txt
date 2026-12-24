@@ -2,3 +2,25 @@ add_executable(sod_fortran sod_fortran.cpp)
 target_link_libraries(sod_fortran PRIVATE sphiros_mpi_gtest_main SPHiros::driver)
 target_compile_definitions(sod_fortran PRIVATE SPHIROS_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 gtest_discover_tests(sod_fortran)
+
+# The Python validation suite (spec §12, ticket 11): pytest with numpy and h5py, run by
+# SPHIROS_TEST_PYTHON (see tests/io/CMakeLists.txt; CI sets it in the Release job). The exact-solver
+# tests are quick and unlabelled; the 1D gates run the resolution ladders (about three minutes on
+# OpenMP, the report variants included) against the built sphiros (build it first) and carry the label
+# `validation`:
+#   ctest -L validation     runs the gates;   ctest -LE validation   leaves them out.
+if(SPHIROS_TEST_PYTHON)
+  execute_process(COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+                          ${SPHIROS_TEST_PYTHON} -c "import pytest, h5py, numpy"
+                  RESULT_VARIABLE sphiros_pytest_missing OUTPUT_QUIET ERROR_QUIET)
+endif()
+if(SPHIROS_TEST_PYTHON AND NOT sphiros_pytest_missing)
+  set(pytest ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH} PYTHONDONTWRITEBYTECODE=1
+             SPHIROS_EXE=$<TARGET_FILE:sphiros> SPHIROS_VALIDATION_DIR=${CMAKE_CURRENT_BINARY_DIR}/runs_1d
+             ${SPHIROS_TEST_PYTHON} -P -s -m pytest -q -p no:cacheprovider)
+  add_test(NAME validation_exact_riemann COMMAND ${pytest} test_riemann.py WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+  add_test(NAME validation_1d_gates COMMAND ${pytest} test_gates_1d.py WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+  set_tests_properties(validation_1d_gates PROPERTIES LABELS validation TIMEOUT 3600)
+else()
+  message(STATUS "SPHiros: Python validation suite skipped (SPHIROS_TEST_PYTHON needs pytest, numpy and h5py)")
+endif()

@@ -48,6 +48,7 @@ jobs:
             -DCMAKE_CXX_EXTENSIONS="OFF" \
             -DCMAKE_EXPORT_COMPILE_COMMANDS="ON" \
             -DCMAKE_INSTALL_RPATH_USE_LINK_PATH="ON" \
+            -DSPHIROS_TEST_PYTHON="$(command -v python3)" \
             -B build-release -S .
 
         cmake --build build-release

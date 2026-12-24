@@ -6,10 +6,8 @@
 //  - the Gaussian is renormalised over its 3h support here (defect #4), the Fortran's is not;
 //  - the Fortran writes the half-step ρ, u, v at t − dt/2, while observers here see the predicted
 //    state at t (spec §6.2);
-//  - the Fortran's initialize.f90 re-sums the initial density (rho_initial, a Newton solve for h and
-//    a Shepard filter); here the lattice ρ is used as given, because `solver.initial_density:
-//    summation` is parsed but not implemented by any build ticket yet. Most of the gap near the
-//    contact comes from this; tighten the tolerances when summation lands.
+//  - both start from the lattice density as given: the Fortran re-sums it (rho_initial) only when
+//    init_reg is true, and this case's param.inc has it false (corrected 2026-12-24, ticket 11).
 // Each tolerance is about twice the difference measured when the test was written (2026-12-24).
 #include <gtest/gtest.h>
 

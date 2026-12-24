@@ -172,16 +172,30 @@ struct PassB {
 
 /// Every Owned Particle's part_id indexes the Part tables (an out-of-range id would read past them).
 /// A free function: nvcc refuses an extended lambda in a private member function.
-inline void checkPartIds(const Kokkos::View<const int*>& part_id, std::size_t n_owned, std::size_t n_parts) {
+/// The number of the first n_owned Particles whose part_id is outside [0, n_parts).
+inline int countBadPartIds(const Kokkos::View<const int*>& part_id, std::size_t n_owned, std::size_t n_parts) {
     const int parts = static_cast<int>(n_parts);
     int bad         = 0;
     Kokkos::parallel_reduce(
         "sphiros::SpatialSolver::check_part_ids", static_cast<int>(n_owned),
         KOKKOS_LAMBDA(const int i, int& b) { b += static_cast<int>(part_id(i) < 0) | static_cast<int>(part_id(i) >= parts); },
         bad);
-    if (bad != 0)
+    return bad;
+}
+
+inline void checkPartIds(const Kokkos::View<const int*>& part_id, std::size_t n_owned, std::size_t n_parts) {
+    if (const int bad = countBadPartIds(part_id, n_owned, n_parts); bad != 0)
         throw std::out_of_range("SpatialSolver: " + std::to_string(bad) + " Particles have a part_id outside [0, " +
-                                std::to_string(parts) + ")");
+                                std::to_string(n_parts) + ")");
+}
+
+/// A host vector of TypeRefs as a device View.
+inline Kokkos::View<const TypeRef*> toDevice(const std::vector<TypeRef>& refs, const std::string& label) {
+    Kokkos::View<TypeRef*> view(label, refs.size());
+    auto host = Kokkos::create_mirror_view(view);
+    for (std::size_t k = 0; k < refs.size(); ++k) host(k) = refs[k];
+    Kokkos::deep_copy(view, host);
+    return view;
 }
 
 }  // namespace detail
@@ -194,8 +208,8 @@ class SpatialSolver {
    public:
     explicit SpatialSolver(const SpatialSolverConfig<D>& config)
         : config_(config),
-          part_eos_(toDevice(config.part_eos, "part_eos")),
-          part_model_(toDevice(config.part_material_model, "part_material_model")),
+          part_eos_(detail::toDevice(config.part_eos, "part_eos")),
+          part_model_(detail::toDevice(config.part_material_model, "part_material_model")),
           ghosts_(config.mirror_planes) {
         if (config.part_eos.size() != config.part_material_model.size())
             throw std::invalid_argument("SpatialSolver: part_eos and part_material_model differ in size");
@@ -252,14 +266,6 @@ class SpatialSolver {
     void project(Particles<D>&, ProjectionMode) const {}
 
    private:
-    static Kokkos::View<const TypeRef*> toDevice(const std::vector<TypeRef>& refs, const std::string& label) {
-        Kokkos::View<TypeRef*> view(label, refs.size());
-        auto host = Kokkos::create_mirror_view(view);
-        for (std::size_t k = 0; k < refs.size(); ++k) host(k) = refs[k];
-        Kokkos::deep_copy(view, host);
-        return view;
-    }
-
     SpatialSolverConfig<D> config_;
     Kokkos::View<const TypeRef*> part_eos_, part_model_;
     GhostRefresh<D> ghosts_;

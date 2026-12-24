@@ -1,3 +1,7 @@
 add_executable(rates rates.cpp)
 target_link_libraries(rates PRIVATE sphiros_kokkos_gtest_main SPHiros::spatial_solvers)
 gtest_discover_tests(rates)
+
+add_executable(density_initialiser density_initialiser.cpp)
+target_link_libraries(density_initialiser PRIVATE sphiros_kokkos_gtest_main SPHiros::spatial_solvers)
+gtest_discover_tests(density_initialiser)

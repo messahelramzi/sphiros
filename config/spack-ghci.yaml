@@ -21,6 +21,9 @@ spack:
   - googletest cxxstd=20
   - lcov@2.0
   - python
+  - py-numpy
+  - py-h5py +mpi
+  - py-pytest
 
   config:
     install_tree:

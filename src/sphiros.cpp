@@ -18,6 +18,7 @@
 #include <exception>
 #include <optional>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include "driver/command_line.hpp"
@@ -31,6 +32,7 @@
 #include "io/vtkhdf_writer.hpp"
 #include "particles/sort_by_part_and_cell.hpp"
 #include "particles/toolchain_checks.hpp"
+#include "spatial_solvers/density_initialiser.hpp"
 #include "spatial_solvers/spatial_solver.hpp"
 
 namespace {
@@ -66,7 +68,18 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
                 std::printf("%s: %dD, %zu Particles in %zu Parts, kernel %s, discretisation %s, integrator leapfrog\n",
                             in.simulation.name.c_str(), D, particles.n_owned(), in.parts.size(), K::name,
                             discretisationName(Disc));
-            SpatialSolver<D, K, Disc> solver(spatialSolverConfig<D>(in));
+            const SpatialSolverConfig<D> solver_config = spatialSolverConfig<D>(in);
+            if (in.solver.initial_density.method == input::InitialDensityMethod::summation) {
+                static_assert(std::is_same_v<Real, double>, "the reduction sends MPI_DOUBLE");
+                const int iterations = initialiseDensity<D, K>(
+                    particles, solver_config, densitySummation(in), [](Real local) {
+                        Real global = 0;
+                        MPI_Allreduce(&local, &global, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
+                        return global;
+                    });
+                if (rank == 0) std::printf("initial density: summation converged in %d iterations\n", iterations);
+            }
+            SpatialSolver<D, K, Disc> solver(solver_config);
             std::vector<Observer<D>> observers = {[&](const Particles<D>&, const Clock& clock) {
                 if (rank == 0 && clock.step % 500 == 0)
                     std::printf("  step %8lld  t = %.6e  last dt = %.3e\n", static_cast<long long>(clock.step), clock.time,

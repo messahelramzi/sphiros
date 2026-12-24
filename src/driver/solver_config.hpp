@@ -6,6 +6,7 @@
 #include <string>
 
 #include "input/simulation_input.hpp"
+#include "spatial_solvers/density_initialiser.hpp"
 #include "spatial_solvers/spatial_solver.hpp"
 
 namespace sphiros {
@@ -36,6 +37,16 @@ SpatialSolverConfig<D> spatialSolverConfig(const input::SimulationInput& in) {
         cfg.mirror_planes.push_back(p);
     }
     return cfg;
+}
+
+/// The density initialiser's options of `in` (meaningful when its method is summation).
+inline DensitySummation densitySummation(const input::SimulationInput& in) {
+    const auto& init = in.solver.initial_density;
+    DensitySummation options;
+    options.shepard        = init.shepard;
+    options.tolerance      = init.tolerance;
+    options.max_iterations = init.max_iterations;
+    return options;
 }
 
 }  // namespace sphiros
