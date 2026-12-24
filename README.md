@@ -19,6 +19,7 @@ sphiros
 │   │   ├── ideal_gas.hpp         # Ideal gas EOS
 │   │   ├── stiffened_gas.hpp     # Stiffened gas EOS
 │   │   ├── eos_types.hpp         # The EOS type list and table
+│   ├── kernels/                  # SPH kernels: Gaussian (renormalised), cubic spline; KernelType concept
 │   ├── material_models/          # Material models (Inviscid now; Newtonian, elastic, elasto-plastic later)
 │   ├── particles/                # The Particles<D> store and field descriptors
 │   ├── spatial_solvers/          # SPH spatial approximations
@@ -27,6 +28,7 @@ sphiros
 │   └── sphiros.cpp               # Main application entry point
 ├── tests/                        # Unitary and regressions tests using Google Test framework
 │   ├── eos/                      # EOS per point, dispatch and concept tests
+│   ├── kernels/                  # Kernel properties, Fortran parity and concept tests
 │   ├── material_models/          # Material-model tests
 │   ├── particles/                # Particle store tests
 │   ├── standards/                # Build-rule tests (DEV-07 scan, toolchain checks)
