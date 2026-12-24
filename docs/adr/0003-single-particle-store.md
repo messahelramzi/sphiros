@@ -28,3 +28,4 @@ All Particles of every Part live in one store, `Particles`. It is a fixed struct
 - **No index lasts across a step.** Anything that refers to a Particle across steps (output, restart, diagnostics) must use the global id.
 - **Layout on output.** On CUDA the rank-2 Views are LayoutLeft, so output must deal with it. That is decided in *Output and restart through PDI*.
 - **Precision.** It is a single build-time alias, `using Real = double;`, not a template parameter.
+- **Rate fields persist across steps** (amended by *Rate-evaluation interface*). Liu's leapfrog predictor uses the previous step's rates, so dv/dt, dρ/dt and du/dt are owned-only fields that survive a step boundary, are permuted when Particles are reordered, and are written to checkpoints together with the half-step values and dt_{n−1}.

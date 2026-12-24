@@ -47,3 +47,7 @@ These are logical stages. How they map onto kernels is decided by *CRTP dispatch
 - The first step uses the fixed dt, or an estimate from pass B run at start-up.
 
 **Output.** Driver-owned observers run after each completed Time step. They read a synchronised state that `Leapfrog` exposes, because v lives at half steps.
+
+## Addendum (from *Rate-evaluation interface*)
+
+Observers run **inside** the `Leapfrog` step, after the rate evaluation and before the update (predict → evaluate → observe → update). That is the only point where x, ρ, u, v, h, p and c are all at tⁿ. The "synchronised state" `Leapfrog` exposes is that point.

@@ -32,7 +32,8 @@ Resolved by grilling on 2026-12-24. The ADR is `docs/adr/0006-validate-against-e
   | #7 | input velocities are honoured |
   | #12 | the compressible path's PdV ordering (dρ/dt before artificial diffusion) is kept |
   | #3 | goes to *Kernel and smoothing-length interface* |
-  | #2, #5, #6, #11 | in paths that are not ported |
+  | #2, #5, #11 | in paths that are not ported |
+  | #6 | in the XSPH option (compressible path, but off in every example), which is out of scope (*Rate-evaluation interface*) |
   | #8, #9, #10 | go away by design (ADR 0004, VTKHDF output, ADR 0001) |
 
 - **Dissipation.** The same Price/Zisis signal-velocity model on ρ, v and u, for approaching pairs only. Its coefficients are input parameters that default to the Fortran values. There is no term-by-term parity.
