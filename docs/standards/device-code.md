@@ -21,6 +21,12 @@ checks changes against this file. Source: the architecture spec (`.scratch/sphir
 
 - **G-01:** use `Kokkos::create_mirror`, not `create_mirror_view`, when the mirror is written while the
   source is still in use. On host backends a mirror view aliases its source.
+- **G-02:** avoid runtime branches in device code as much as possible. Write clamps and selections
+  branch-free (`Kokkos::max`, `Kokkos::min`, `Kokkos::fabs`, arithmetic masks), resolve what the type
+  or dimension decides at compile time (`if constexpr`, traits, templates), and keep host-side checks on
+  the host. Type dispatch (`TypeTable::visit`) is the one branch the design needs; keep Particles of a
+  Part contiguous so a warp seldom takes more than one arm. Bounds checks belong under
+  `KOKKOS_ENABLE_DEBUG`.
 
 ## Mechanical enforcement
 
