@@ -67,3 +67,7 @@ _Avoid_: Dump, save file, restart file
 **Restart**:
 Going on with a Simulation from a Checkpoint (`--restart`), on any number of processes.
 _Avoid_: Resume, reload
+
+**Artificial viscosity**:
+The dissipation that turns kinetic energy into internal energy across shocks: a pair term on dv/dt and its heating on du/dt, for approaching pairs. SPHiros applies it along the line between the two Particles (`radial`, the default), so the heating returns exactly the work it takes; `fortran` is the full-velocity form of the Fortran code.
+_Avoid_: Shock viscosity, AV, numerical viscosity

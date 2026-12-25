@@ -314,14 +314,15 @@ Sources: [02](issues/02-fortran-algorithm-inventory.md), [10](issues/10-referenc
 
 **Only for approaching pairs (v_ij·r_ij < 0):**
 - density: dρ_i += Σ m_j/ρ̄ · α_ρ (P_i − P_j)/v_sig,ρ · F̂. It is driven by the pressure difference, so it vanishes at a contact in pressure equilibrium.
-- momentum: dv_i += Σ m_j/ρ̄ · α_v v_sig,v **v_ij** · F̂.
+- momentum: dv_i += Σ m_j/ρ̄ · α_v v_sig,v **v_r r̂** · F̂ (`viscosity: radial`, the default), or with the full **v_ij** in place of v_r r̂ (`viscosity: fortran`, `art_visc.f90:191`). The two are identical in 1D.
 - energy: du_i −= Σ m_j/ρ̄ · (½ α_v v_sig,v v_r² − α_u v_sig,u (u_i − u_j)) · F̂.
 
 **Parameters:**
 - Defaults are the Fortran values: α_ρ = 0.5, β_ρ = 1, α_v = 1, β_v = 2, α_u = 0.5, β_u = 1.
 - `conductivity_across_parts` (default `true`) drops the α_u term for pairs whose `part_id` differs.
+- `viscosity` (default `radial`, user 2026-12-25): the momentum term's direction, above. Not a Fortran value: the Fortran is `fortran`.
 
-**Conservation:** every pair term is antisymmetric, so total momentum is conserved. The momentum term uses the full v_ij (Fortran) while the energy term returns only ½ α_v v_sig v_r², so total energy is exact in 1D and, in 2D/3D, only without α_v: shear dissipates kinetic energy without heating. Kept for Fortran parity (user, 2026-12-24).
+**Conservation:** every pair term is antisymmetric, so total momentum is conserved. With `radial` the viscous work, Σ m_i v_i·dv_i = ½ Σ_ij c_ij v_r², is returned exactly by the ½ α_v v_sig v_r² heating, so total energy is exact in every D. With `fortran` the work is ½ Σ_ij c_ij |v_ij|², so in 2D/3D shear dissipates kinetic energy without heating. The Fortran form was kept for parity (user, 2026-12-24) until the 2D Sedov case (ticket 14) lost 24% of its energy by t_end at 200² Particles, independently of dt, and its shock lagged (r_s ∝ E^{1/4}): radial became the default (user, 2026-12-25).
 
 **CFL estimate** (`RateStats`, not in the Fortran): the local min over Owned i of h_i / v_sig,i, with v_sig,i = max over i's pairs (self included) of v_sig,v. At rest v_sig,i = 2c_i (user, 2026-12-24).
 
@@ -413,7 +414,7 @@ solver:
   discretisation:  number_density             # mass | volume | number_density
   kernel:          {type: gaussian, eta: 1.2} # gaussian | cubic_spline
   dissipation:     {alpha_rho: 0.5, beta_rho: 1.0, alpha_v: 1.0, beta_v: 2.0,
-                    alpha_u: 0.5, beta_u: 1.0, conductivity_across_parts: true}
+                    alpha_u: 0.5, beta_u: 1.0, conductivity_across_parts: true}   # viscosity: radial | fortran
   initial_density: {method: none}             # summation: {shepard: true, tolerance: 1.0e-10, max_iterations: 50}
 time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.2}   # exactly one of dt | cfl; optional max_steps, dt_min (1e-30)
 boundaries:
@@ -510,6 +511,14 @@ The Fortran is only a secondary "no worse than" check.
   - The order gate is close on ρ for 01 and 03 (0.51): ρ converges slowly at the contact, and case 01's rung-to-rung ρ orders fall (0.86, 0.42, 0.29). A fixed dt = 1e-4 at 3200 Particles is a CFL violation, not a SPHiros defect: dt·v_sig/h ≈ 0.7 at the contact (0.08 on the 400 rung). The start-up pressure jump gives the contact Particles a ≈ 9.5e3, so v ≈ 0.95 after one step; the oscillation grows from step 9 and h collapses at step 13. The archive does not show the Fortran's 3200 run at 1e-4: its param.inc has maxn = 1500 (the Particle limit), so the 3200 run used another param.inc with an unrecorded dt. A rerun of the Fortran at 3200 is not practical here (20 steps did not finish in 25 min at 12 GB). Halving dt per rung keeps dt·v_sig/h at the 400 rung's value (0.08), the Fortran's own setting, so it stays. (Investigated 2026-12-25.)
   - **`conductivity_across_parts: false` is recommended** for multi-Part runs: on 02 and 03 every L1 is lower at every rung (03 at 3200: ρ 5.3e-1 vs 3.1, u 2.7e2 vs 3.4e3, p 6.3e5 vs 8.9e5), and case 03's orders rise to about 1. The default stays `true`, the Fortran's behaviour, until the user decides.
   - The density initialiser (`initial_density: summation`) does not help these cases: worse on 01 and 03 (it smears the contact's mass jump), neutral on 02 and sod. The Fortran cases do not use it either (`init_reg` is false).
+- **2D results** (build ticket 14, 2026-12-25; `cases_2d.py`, `test_gates_2d.py`, `baseline_2d.json`; about four minutes on 16 OpenMP threads):
+  - Ladders are linear resolutions n (Particles per unit length), so orders compare with 1D's. **Planar Sod**: γ = 1.4, sod.yaml's states, both sides at spacing 1/n on the strip [0, 1] × [0, 0.05], slip mirror planes on all four sides (the corner ghosts are exercised), n = 100/200/400/800 (500 to 32 000 Particles), cfl 0.3, t_end 0.2; exact: the 1D Riemann solution in x. **Sedov–Taylor**: the quarter [0, 1]², symmetry planes at x = 0 and y = 0, walls at 1, ρ₀ = 1, p₀ = 1e-5, γ = 1.4, E = 1 for the plane, E/4 in the 2 × 2 corner Particles, n = 25/50/100/200 (625 to 40 000), cfl 0.3, t_end 0.25 (r_s = 0.50); exact: `sedov.py`, the self-similar ODEs integrated inward from the strong shock (α = 0.9841 cylindrical, 0.8511 spherical: Kamm & Timmes 2007; the planar ν = 1 is checked by its swept mass only), radial velocity. Sedov's u is not gated: the exact u is +∞ at the centre.
+  - L1 is weighted by the SPH volume m/ρ, Σ V_i |f_i − f_exact| / Σ V_i.
+  - Every gate passes. Orders (ρ, v, p, u): planar Sod 0.56, 0.60, 0.60, 0.57; Sedov 0.54, 0.47, 0.87 (u diverges, as expected).
+  - **Found on the way** (user decisions 2026-12-25): (1) the Fortran full-v_ij viscosity lost 16–24% of Sedov's energy by t_end, growing with n and independent of dt, so the shock lagged; the default is now the radial form, which conserves energy (§7.4). (2) Density diffusion at α_ρ = 0.5 drained the interior pressure (0.04 against the exact plateau 0.313 at n = 100) and made the pressure L1 grow with n; the Sedov case runs at `alpha_rho: 0` (default kept). With both, Sedov's p L1 at n = 200 falls from 1.3e-1 to 7.5e-3. Planar Sod is unaffected by either (orders 0.62 with the Fortran form).
+  - Planar Sod stays planar to round-off (≤ 1e-8 max |v_x|) up to n = 400. With the radial viscosity, which does not damp shear, round-off grows at the contact with n: max |v_y| / max |v_x| = 1e-13, 9e-11, 6e-3 at n = 200, 400, 800 (mid-strip, not at the corners; the Fortran form kept it at round-off). The gate bounds it at 1e-2 for every rung, a margin of only 1.7 at n = 800, which another compiler or thread count may not keep; L1 is unaffected (ρ 3.54e-3 against 3.50e-3).
+  - Runs repeat bitwise on one build and thread count, but at n = 800 the amplified round-off makes L1 sensitive to the arithmetic order: a reordered build of the same formula moved planar Sod's ρ L1 by 1%, inside the 5% regression margin.
+  - Not checked here: restart in 2D/3D (ticket 13's 1D check only).
 
 ### Unit and integration tests (C++)
 - EOS round-trips, including `energyFromPressure` ∘ `eval`.
@@ -519,6 +528,7 @@ The Fortran is only a secondary "no worse than" check.
   - `dWdh` matches a finite difference.
 - The neighbour-search suite (§5).
 - Dispatch with mixed per-Particle EOS types against a host reference.
+- The exact Sedov solution (build ticket 14, `test_sedov.py`): α against Kamm & Timmes for ν = 2, 3; the swept mass; the strong-shock jump; ambient gas ahead.
 - Exact checkpoint–restart (build ticket 13): the checkpoint round trip on 1 and 2 ranks, the resumed time loop, the observer, and the binary stopped (max_steps, dt_min) and restarted against an uninterrupted run.
 - The multi-rank ghost test.
 

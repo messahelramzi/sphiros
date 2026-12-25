@@ -387,7 +387,8 @@ void Parser::parseSolver(const YAML::Node& root, SimulationInput& s) const {
 
     if (const YAML::Node d = n["dissipation"]) {
         const std::string e = "solver.dissipation";
-        checkKeys(d, e, {"alpha_rho", "beta_rho", "alpha_v", "beta_v", "alpha_u", "beta_u", "conductivity_across_parts"});
+        checkKeys(d, e, {"alpha_rho", "beta_rho", "alpha_v", "beta_v", "alpha_u", "beta_u", "conductivity_across_parts",
+                       "viscosity"});
         auto& c = s.solver.dissipation;
         for (auto [key, field] : std::initializer_list<std::pair<const char*, Real*>>{
                  {"alpha_rho", &c.alpha_rho}, {"beta_rho", &c.beta_rho}, {"alpha_v", &c.alpha_v},
@@ -396,6 +397,9 @@ void Parser::parseSolver(const YAML::Node& root, SimulationInput& s) const {
         }
         if (d["conductivity_across_parts"])
             c.conductivity_across_parts = boolean(d["conductivity_across_parts"], e, "conductivity_across_parts");
+        c.viscosity = choice<Viscosity>(d, e, "viscosity",
+                                        {{"radial", Viscosity::radial}, {"fortran", Viscosity::fortran}},
+                                        c.viscosity);  // the default lives in Dissipation
     }
 
     if (const YAML::Node d = n["initial_density"]) {

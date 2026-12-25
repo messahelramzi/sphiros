@@ -8,14 +8,13 @@ The default settings are gated. Cases 02 and 03 also run with conductivity_acros
 every case with the density summation; those runs are reported (validation_1d_report.md in the work
 directory), not gated. Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run.
 """
-import json
 import os
 from pathlib import Path
 
 import pytest
 
 from cases_1d import CASES
-from harness import FIELDS, errors, fortran_pressure_error, order_of_convergence, run
+from harness import FIELDS, check_baseline, errors, fortran_pressure_error, order_of_convergence, run
 
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE / "baseline_1d.json"
@@ -60,17 +59,7 @@ def test_pressure_no_worse_than_the_fortran(name, work):
 
 @pytest.mark.parametrize("name", CASES)
 def test_no_regression_against_the_stored_values(name, work):
-    results = {str(n): v for n, v in ladder(CASES[name], work).items()}
-    if os.environ.get("SPHIROS_UPDATE_BASELINE"):
-        stored = json.loads(BASELINE.read_text()) if BASELINE.exists() else {}
-        stored[name] = results
-        BASELINE.write_text(json.dumps(stored, indent=2, sort_keys=True) + "\n")
-        pytest.skip("baseline updated")
-    stored = json.loads(BASELINE.read_text())[name]
-    for n, fields in stored.items():
-        for field in FIELDS:
-            assert results[n][field] <= REGRESSION_MARGIN * fields[field], (
-                f"{name} N={n}: {field} L1 {results[n][field]:.4e} regressed past 1.05 × {fields[field]:.4e}")
+    check_baseline(BASELINE, name, ladder(CASES[name], work), FIELDS, REGRESSION_MARGIN)
 
 
 def test_report(work):

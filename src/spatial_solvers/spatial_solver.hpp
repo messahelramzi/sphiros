@@ -120,7 +120,8 @@ KOKKOS_INLINE_FUNCTION Real signalVelocity(Real c_i, Real c_j, Real v_r, Real be
 }
 
 /// Pass B: momentum (number_density, σ = −pI), Price/Zisis dissipation on ρ, v and u for approaching
-/// pairs, and the largest v_sig,v of i.
+/// pairs, and the largest v_sig,v of i. The momentum dissipation acts along v_r r̂ (radial) or v_ij
+/// (fortran), blended by a 0/1 factor (G-02).
 template <int D, class K>
 struct PassB {
     K kernel;
@@ -163,9 +164,12 @@ struct PassB {
         const Real conducts  = static_cast<Real>(static_cast<int>(diss.conductivity_across_parts) |
                                                   static_cast<int>(part_id(i) == part_id(j)));
         const Real weight    = approach * mass(j) / rho_bar * F_hat;
+        const Real full_v    = static_cast<Real>(diss.viscosity == Viscosity::fortran);
 
-        for (int k = 0; k < D; ++k)
-            dvdt(i, k) += pressure * x_ij[k] + weight * diss.alpha_v * vsig_v * v_ij[k];
+        for (int k = 0; k < D; ++k) {
+            const Real viscous = full_v * v_ij[k] + (1 - full_v) * v_r * x_ij[k] / r_safe;
+            dvdt(i, k) += pressure * x_ij[k] + weight * diss.alpha_v * vsig_v * viscous;
+        }
         drhodt(i) += weight * diss.alpha_rho * (p(i) - p(j)) / (vsig_rho + static_cast<Real>(vsig_rho == 0));
         dudt(i) -= weight * (Real(0.5) * diss.alpha_v * vsig_v * v_r * v_r -
                              conducts * diss.alpha_u * vsig_u * (u(i) - u(j)));

@@ -43,6 +43,7 @@ using sphiros::SpatialSolver;
 using sphiros::SpatialSolverConfig;
 using sphiros::StiffenedGas;
 using sphiros::Vec;
+using sphiros::Viscosity;
 
 constexpr Discretisation kND = Discretisation::number_density;
 
@@ -122,8 +123,8 @@ Rates<D> ratesOf(const Particles<D>& p) {
 
 // ---- Two Particles: values from tests/spatial_solvers/two_particles.py --------------------------------
 // Cubic spline, η = 1.2, IdealGas γ = 1.4, default dissipation; m = 1, 0.8; ρ = 1, 1.25; u = 2.5, 2.4
-// (p = 1, 1.2); an approaching pair. The 2D pair's v_ij is oblique to x_ij, which checks the Fortran
-// full-v_ij momentum dissipation.
+// (p = 1, 1.2); an approaching pair. The 2D pair's v_ij is oblique to x_ij, which tells the default
+// radial momentum dissipation (along x_ij) from the Fortran's full v_ij.
 template <int D>
 struct Expected {
     Real h, omega, drhodt;
@@ -185,9 +186,21 @@ TEST(Rates, TwoParticlesRecedingHaveNoDissipation) {
         0.18628398529358864);
 }
 
+const std::vector<Seed<2>> kPair2D = {{{0.0, 0.0}, {0.5, 0.2}, 1.0, 1.0, 2.5}, {{0.6, 0.3}, {-0.4, 0.7}, 0.8, 1.25, 2.4}};
+
 TEST(Rates, TwoParticlesIn2DWithAnObliqueVelocity) {
     expectTwoParticles<2, BVHSearch>(
-        twoGases<2>(), {{{0.0, 0.0}, {0.5, 0.2}, 1.0, 1.0, 2.5}, {{0.6, 0.3}, {-0.4, 0.7}, 0.8, 1.25, 2.4}},
+        twoGases<2>(), kPair2D,
+        {{{1.2, 0.5610452922706813, 0.27413384663599194, {-1.2566271152138118, -0.6283135576069059}, 0.38100613989307874},
+          {0.96, 0.6289856923222923, 0.3684803958214022, {1.5707838940172645, 0.7853919470086322}, 0.5447518562448737}}},
+        0.27878791554570853);
+}
+
+TEST(Rates, TwoParticlesIn2DWithTheFortranViscosity) {
+    SpatialSolverConfig<2> cfg      = twoGases<2>();
+    cfg.dissipation.viscosity       = Viscosity::fortran;
+    expectTwoParticles<2, BVHSearch>(
+        cfg, kPair2D,
         {{{1.2, 0.5610452922706813, 0.27413384663599194, {-1.6144387194930925, 0.08730965095165588}, 0.38100613989307874},
           {0.96, 0.6289856923222923, 0.3684803958214022, {2.018048399366365, -0.10913706368956977}, 0.5447518562448737}}},
         0.27878791554570853);
@@ -310,8 +323,9 @@ struct DimName {
 TYPED_TEST_SUITE(Conservation, Dims, DimName);
 
 /// Σ m_i dv_i and Σ m_i (du_i + v_i·dv_i), each against the sum of the magnitudes of its terms.
+/// Returns the energy rate relative to that sum.
 template <int D>
-void expectConserved(const SpatialSolverConfig<D>& cfg, bool energy) {
+Real expectConserved(const SpatialSolverConfig<D>& cfg, bool energy) {
     const std::vector<Seed<D>> seeds = cloud<D>(cloudSize<D>(), 2024u + D);
     Particles<D> p                   = makeParticles<D>(seeds);
     SpatialSolver<D, Gaussian, kND> solver(cfg);
@@ -330,28 +344,35 @@ void expectConserved(const SpatialSolverConfig<D>& cfg, bool energy) {
         e_abs += std::abs(seeds[i].m * r.dudt[i]) + std::abs(seeds[i].m * kin);
     }
     for (int k = 0; k < D; ++k) {
-        ASSERT_GT(mom_abs[k], 0);
+        EXPECT_GT(mom_abs[k], 0);
         EXPECT_LT(std::abs(mom[k]), 1e-13 * mom_abs[k]) << "momentum, axis " << k;
     }
     if (energy) {
         EXPECT_LT(std::abs(e), 1e-13 * e_abs) << "energy";
     }
+    return e / e_abs;
 }
 
-TYPED_TEST(Conservation, MomentumWithFullDissipationAndAcrossParts) {
+TYPED_TEST(Conservation, MomentumAndEnergyWithFullDissipationAndAcrossParts) {
     constexpr int D            = TypeParam::value;
     SpatialSolverConfig<D> cfg = twoGases<D>();
-    expectConserved<D>(cfg, D == 1);  // energy too in 1D, where v_ij = v_r r̂
+    expectConserved<D>(cfg, true);
     cfg.dissipation.conductivity_across_parts = false;
-    expectConserved<D>(cfg, D == 1);
+    expectConserved<D>(cfg, true);
 }
 
 // The Fortran momentum dissipation uses the full v_ij while the energy term returns only ½ v_r²
-// (spec §7.4, user decision 2026-12-24), so in 2D and 3D total energy is exact only with α_v = 0.
-TYPED_TEST(Conservation, EnergyWithoutViscosity) {
+// (spec §7.4), so in 2D and 3D shear loses kinetic energy without heating: energy is exact in 1D only,
+// where v_ij = v_r r̂, or with α_v = 0.
+TYPED_TEST(Conservation, TheFortranViscosityConservesEnergyIn1DOnly) {
     constexpr int D            = TypeParam::value;
     SpatialSolverConfig<D> cfg = twoGases<D>();
-    cfg.dissipation.alpha_v    = 0;
+    cfg.dissipation.viscosity  = Viscosity::fortran;
+    const Real energy_rate = expectConserved<D>(cfg, D == 1);
+    if constexpr (D > 1) {
+        EXPECT_LT(energy_rate, -1e-6) << "the Fortran viscosity loses energy in 2D and 3D";
+    }
+    cfg.dissipation.alpha_v = 0;
     expectConserved<D>(cfg, true);
 }
 
