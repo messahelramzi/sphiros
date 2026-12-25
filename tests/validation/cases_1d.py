@@ -3,7 +3,9 @@ input schema, and examples/sod.yaml, each on a resolution ladder.
 
 `ladder` is the Fortran's 400/800/1600/3200 Particles (sod.yaml: 450 at the coarsest, its own
 layout). Time steps (user, 2026-12-24): case 01 keeps the Fortran's fixed dt = 1e-4 at 400 Particles,
-halved with each refinement (at a fixed 1e-4 the 3200 rung is unstable: dt v_sig / h ≈ 0.7); the others
+halved with each refinement, so dt v_sig / h stays at the 400 rung's 0.08 (a fixed 1e-4 breaks the CFL limit at
+3200: dt v_sig / h ≈ 0.7; the archived param.inc allows 1500 Particles at most, so it is not the one the Fortran's
+3200 run used, and that run's dt is not recorded); the others
 use cfl 0.3, because the Fortran's dt = 1e-7 would take hours on the ladder. End times are those of the Fortran's
 archived results, which a rerun reproduced (cases 02 and 03's param.inc in the archive hold other
 durations): 0.2, 0.01 and 2.29e-4 (the time of the case 03 exact profile).
