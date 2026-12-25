@@ -38,7 +38,7 @@ const char* pointDataDescriptor(int components) {
 std::string pdiConfiguration() {
     std::vector<std::string> names[10];
     for (const FieldDescriptor& f : kFieldDescriptors)
-        if (f.output == OutputFlag::Selectable) names[paddedComponents(f.kind)].emplace_back(f.name);
+        if (writablePointData(f)) names[paddedComponents(f.kind)].emplace_back(f.name);
     auto alternation = [](const std::vector<std::string>& list) {
         std::string out;
         for (const auto& n : list) out += (out.empty() ? "" : "|") + n;
@@ -183,6 +183,8 @@ void writeSkeleton(const std::string& path, const std::vector<std::int64_t>& cou
                             "create group FieldData");
     dataset(field_data.get(), "TimeValue", H5T_NATIVE_DOUBLE, std::vector<double>{info.time});
     dataset(field_data.get(), "Step", H5T_NATIVE_INT64, std::vector<std::int64_t>{info.step});
+    for (const auto& [name, value] : info.field_data)
+        dataset(field_data.get(), name.c_str(), H5T_NATIVE_DOUBLE, std::vector<double>{value});
     if (std::accumulate(counts.begin(), counts.end(), std::int64_t(0)) > 0) return;
     dataset(root.get(), "Points", H5T_NATIVE_DOUBLE, std::vector<double>{}, 3);
     dataset(root.get(), "Connectivity", H5T_NATIVE_INT64, std::vector<std::int64_t>{});

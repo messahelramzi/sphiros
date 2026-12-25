@@ -4,8 +4,9 @@
 
 #include <hdf5.h>
 
-#include <cstdint>
 #include <cmath>
+#include <cstdint>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -50,72 +51,113 @@ class Reader {
    public:
     explicit Reader(std::string path) : path_(std::move(path)) {}
 
-    PointCloud read() {
-        const Handle file(H5Fopen(path_.c_str(), H5F_ACC_RDONLY, H5P_DEFAULT), H5Fclose);
-        if (!file.valid()) fail("cannot open as HDF5");
-        const Handle root(H5Gopen2(file.get(), "VTKHDF", H5P_DEFAULT), H5Gclose);
-        if (!root.valid()) fail("no VTKHDF group");
-        const std::string type = stringAttribute(root.get(), "Type");
-        if (type != "UnstructuredGrid") fail("VTKHDF Type is '" + type + "', expected 'UnstructuredGrid'");
-        if (H5Lexists(root.get(), "Steps", H5P_DEFAULT) > 0)
-            fail("a time series (VTKHDF Steps group); give a single-step file");
+    /// Phase 1: the global point count.
+    std::size_t count() {
+        open();
+        return count_;
+    }
 
-        // Phase 1: the global point count.
-        std::size_t pieces = 0, count_cols = 0;
-        const std::vector<double> per_piece = readDataset(root.get(), "NumberOfPoints", pieces, count_cols);
-        if (count_cols != 1) fail("NumberOfPoints is not one-dimensional");
-        std::size_t n = 0;
-        for (const double c : per_piece) {
-            if (!(c >= 0) || c != std::floor(c)) fail("NumberOfPoints holds " + std::to_string(c) + ", not a count");
-            n += static_cast<std::size_t>(c);
-        }
-
-        // Phase 2: the data.
+    /// Phase 2: the data, all of it or a block.
+    PointCloud read(std::optional<RowRange> rows) {
+        open();
+        const RowRange range = rows.value_or(RowRange{0, count_});
+        if (range.first > count_ || range.count > count_ - range.first)
+            fail("rows [" + std::to_string(range.first) + ", " + std::to_string(range.first + range.count) +
+                 ") lie outside the " + std::to_string(count_) + " points");
         PointCloud cloud;
-        std::size_t rows = 0, cols = 0;
-        cloud.points = readDataset(root.get(), "Points", rows, cols);
-        if (rows != n || cols != 3)
-            fail("Points has shape " + std::to_string(rows) + " x " + std::to_string(cols) + ", expected " +
-                 std::to_string(n) + " x 3");
+        std::size_t cols = 0;
+        cloud.points = readDataset(root_->get(), "Points", "Points", range, cols, count_);
+        if (cols != 3) fail("Points has " + std::to_string(cols) + " columns, expected 3");
 
-        const Handle data(H5Gopen2(root.get(), "PointData", H5P_DEFAULT), H5Gclose);
-        if (!data.valid()) return cloud;
-        H5G_info_t info{};
-        if (H5Gget_info(data.get(), &info) < 0) fail("cannot list PointData");
-        for (hsize_t k = 0; k < info.nlinks; ++k) {
-            const std::string name = linkName(data.get(), k);
-            PointCloud::Array array;
-            std::size_t array_rows = 0, components = 0;
-            array.values = readDataset(data.get(), name, array_rows, components);
-            if (array_rows != n)
-                fail("PointData/" + name + " has " + std::to_string(array_rows) + " values, expected " + std::to_string(n));
-            array.components       = static_cast<int>(components);
-            cloud.point_data[name] = std::move(array);
-        }
+        const Handle data(H5Gopen2(root_->get(), "PointData", H5P_DEFAULT), H5Gclose);
+        if (data.valid())
+            for (const std::string& name : linkNames(data.get(), "PointData")) {
+                PointCloud::Array array;
+                std::size_t components = 0;
+                array.values           = readDataset(data.get(), name, "PointData/" + name, range, components, count_);
+                array.components       = static_cast<int>(components);
+                cloud.point_data[name] = std::move(array);
+            }
+        const Handle field(H5Gopen2(root_->get(), "FieldData", H5P_DEFAULT), H5Gclose);
+        if (field.valid())
+            for (const std::string& name : linkNames(field.get(), "FieldData")) {
+                std::size_t rows_all = 0, cols_all = 0;
+                cloud.field_data[name] = readWhole(field.get(), name, "FieldData/" + name, rows_all, cols_all);
+            }
         return cloud;
     }
 
    private:
     std::string path_;
     QuietErrors quiet_;
+    std::optional<Handle> file_, root_;  // open after open()
+    std::size_t count_ = 0;
+
+    /// Opens the file and its VTKHDF group, checks the type, and reads the point count.
+    void open() {
+        if (root_) return;
+        file_.emplace(H5Fopen(path_.c_str(), H5F_ACC_RDONLY, H5P_DEFAULT), H5Fclose);
+        if (!file_->valid()) fail("cannot open as HDF5");
+        Handle& group = root_.emplace(H5Gopen2(file_->get(), "VTKHDF", H5P_DEFAULT), H5Gclose);
+        if (!group.valid()) fail("no VTKHDF group");
+        const hid_t root = group.get();
+        const std::string type = stringAttribute(root, "Type");
+        if (type != "UnstructuredGrid") fail("VTKHDF Type is '" + type + "', expected 'UnstructuredGrid'");
+        if (H5Lexists(root, "Steps", H5P_DEFAULT) > 0) fail("a time series (VTKHDF Steps group); give a single-step file");
+        std::size_t pieces = 0, count_cols = 0;
+        const std::vector<double> per_piece = readWhole(root, "NumberOfPoints", "NumberOfPoints", pieces, count_cols);
+        if (count_cols != 1) fail("NumberOfPoints is not one-dimensional");
+        for (const double c : per_piece) {
+            if (!(c >= 0) || c != std::floor(c)) fail("NumberOfPoints holds " + std::to_string(c) + ", not a count");
+            count_ += static_cast<std::size_t>(c);
+        }
+    }
 
     [[noreturn]] void fail(const std::string& what) const { throw FileError(path_ + ": " + what); }
 
-    /// A one- or two-dimensional dataset as doubles, with its shape (rows, cols); cols is 1 for 1-D.
-    std::vector<double> readDataset(hid_t group, const std::string& name, std::size_t& rows, std::size_t& cols) const {
-        const Handle set(H5Dopen2(group, name.c_str(), H5P_DEFAULT), H5Dclose);
-        if (!set.valid()) fail("no dataset " + name);
-        const Handle space(H5Dget_space(set.get()), H5Sclose);
-        if (!space.valid()) fail("cannot read the shape of " + name);
+    /// The shape (rows, cols) of a one- or two-dimensional dataset's space; cols is 1 for 1-D.
+    void shape(const Handle& space, const std::string& label, std::size_t& rows, std::size_t& cols) const {
+        if (!space.valid()) fail("cannot read the shape of " + label);
         const int rank = H5Sget_simple_extent_ndims(space.get());
-        if (rank < 1 || rank > 2) fail(name + " has rank " + std::to_string(rank) + ", expected 1 or 2");
+        if (rank < 1 || rank > 2) fail(label + " has rank " + std::to_string(rank) + ", expected 1 or 2");
         hsize_t dims[2] = {0, 1};
         H5Sget_simple_extent_dims(space.get(), dims, nullptr);
         rows = static_cast<std::size_t>(dims[0]);
         cols = rank == 2 ? static_cast<std::size_t>(dims[1]) : 1;
+    }
+
+    /// A whole one- or two-dimensional dataset as doubles, with its shape.
+    std::vector<double> readWhole(hid_t group, const std::string& name, const std::string& label, std::size_t& rows,
+                                  std::size_t& cols) const {
+        const Handle set(H5Dopen2(group, name.c_str(), H5P_DEFAULT), H5Dclose);
+        if (!set.valid()) fail("no dataset " + label);
+        const Handle space(H5Dget_space(set.get()), H5Sclose);
+        shape(space, label, rows, cols);
         std::vector<double> values(rows * cols);
         if (!values.empty() && H5Dread(set.get(), H5T_NATIVE_DOUBLE, H5S_ALL, H5S_ALL, H5P_DEFAULT, values.data()) < 0)
-            fail("cannot read " + name + " as numbers");
+            fail("cannot read " + label + " as numbers");
+        return values;
+    }
+
+    /// Rows `range` of a per-point dataset (expected_rows rows in all) as doubles; cols is set.
+    std::vector<double> readDataset(hid_t group, const std::string& name, const std::string& label,
+                                    const RowRange& range, std::size_t& cols, std::size_t expected_rows) const {
+        const Handle set(H5Dopen2(group, name.c_str(), H5P_DEFAULT), H5Dclose);
+        if (!set.valid()) fail("no dataset " + label);
+        const Handle space(H5Dget_space(set.get()), H5Sclose);
+        std::size_t rows = 0;
+        shape(space, label, rows, cols);
+        if (rows != expected_rows)
+            fail(label + " has " + std::to_string(rows) + " rows, expected " + std::to_string(expected_rows));
+        std::vector<double> values(range.count * cols);
+        if (values.empty()) return values;
+        const int rank        = H5Sget_simple_extent_ndims(space.get());
+        const hsize_t start[2] = {range.first, 0}, count[2] = {range.count, cols};
+        if (H5Sselect_hyperslab(space.get(), H5S_SELECT_SET, start, nullptr, count, nullptr) < 0)
+            fail("cannot select rows of " + label);
+        const Handle memory(H5Screate_simple(rank, count, nullptr), H5Sclose);
+        if (H5Dread(set.get(), H5T_NATIVE_DOUBLE, memory.get(), space.get(), H5P_DEFAULT, values.data()) < 0)
+            fail("cannot read " + label + " as numbers");
         return values;
     }
 
@@ -143,19 +185,27 @@ class Reader {
         return out.substr(0, out.find('\0'));
     }
 
-    std::string linkName(hid_t group, hsize_t index) const {
-        const ssize_t size = H5Lget_name_by_idx(group, ".", H5_INDEX_NAME, H5_ITER_INC, index, nullptr, 0, H5P_DEFAULT);
-        if (size < 0) fail("cannot list PointData");
-        std::string name(static_cast<std::size_t>(size) + 1, '\0');
-        if (H5Lget_name_by_idx(group, ".", H5_INDEX_NAME, H5_ITER_INC, index, name.data(), name.size(), H5P_DEFAULT) < 0)
-            fail("cannot list PointData");
-        name.resize(static_cast<std::size_t>(size));
-        return name;
+    std::vector<std::string> linkNames(hid_t group, const std::string& label) const {
+        H5G_info_t info{};
+        if (H5Gget_info(group, &info) < 0) fail("cannot list " + label);
+        std::vector<std::string> names;
+        for (hsize_t k = 0; k < info.nlinks; ++k) {
+            const ssize_t size = H5Lget_name_by_idx(group, ".", H5_INDEX_NAME, H5_ITER_INC, k, nullptr, 0, H5P_DEFAULT);
+            if (size < 0) fail("cannot list " + label);
+            std::string name(static_cast<std::size_t>(size) + 1, '\0');
+            if (H5Lget_name_by_idx(group, ".", H5_INDEX_NAME, H5_ITER_INC, k, name.data(), name.size(), H5P_DEFAULT) < 0)
+                fail("cannot list " + label);
+            name.resize(static_cast<std::size_t>(size));
+            names.push_back(std::move(name));
+        }
+        return names;
     }
 };
 
 }  // namespace
 
-PointCloud readVTKHDF(const std::string& path) { return Reader(path).read(); }
+std::size_t countVTKHDFPoints(const std::string& path) { return Reader(path).count(); }
+
+PointCloud readVTKHDF(const std::string& path, std::optional<RowRange> rows) { return Reader(path).read(rows); }
 
 }  // namespace sphiros::io

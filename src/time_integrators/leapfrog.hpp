@@ -17,6 +17,7 @@
 #include <Kokkos_Core.hpp>
 
 #include <cstdint>
+#include <limits>
 #include <stdexcept>
 #include <utility>
 
@@ -26,13 +27,15 @@
 
 namespace sphiros {
 
-/// The run's clock: time tⁿ, the step count n and dt_{n−1}. Owned and moved on by the Driver
-/// (checkpoints save it); the integrator reads and records only dt_previous. Defined here because
-/// time_integrators cannot depend on driver.
+/// The run's clock: time tⁿ, the step count n, dt_{n−1} and the CFL bound from the rate evaluation at
+/// tⁿ (the global minimum of h/v_sig, from which dt_n is chosen). Owned and moved on by the Driver
+/// (checkpoints save it, so a restart chooses the same dt_n with no extra evaluation); the integrator
+/// reads and records only dt_previous. Defined here because time_integrators cannot depend on driver.
 struct Clock {
-    Real time          = 0;
-    std::int64_t step  = 0;
-    Real dt_previous   = 0;
+    Real time            = 0;
+    std::int64_t step    = 0;
+    Real dt_previous     = 0;
+    Real min_h_over_vsig = std::numeric_limits<Real>::infinity();
 };
 
 /// What Leapfrog needs from a Spatial solver.

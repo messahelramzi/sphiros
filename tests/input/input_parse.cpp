@@ -131,6 +131,7 @@ time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
     EXPECT_DOUBLE_EQ(s.solver.dissipation.beta_u, 1.0);
     EXPECT_EQ(s.solver.initial_density.method, sphiros::input::InitialDensityMethod::none);
     EXPECT_DOUBLE_EQ(*s.time.dt, 1.0e-3);
+    EXPECT_EQ(s.time.dt_min, 1.0e-30);  // very low: only a collapsed or NaN dt stops a run (user, 2026-12-25)
     EXPECT_TRUE(s.mirror_planes.empty());
     EXPECT_FALSE(s.output.has_value());
     EXPECT_FALSE(s.checkpoint.has_value());
@@ -231,6 +232,12 @@ TEST(InputParse, DuplicateNamesAndBadValuesAreErrors) {
               "spacings 0.03");
     EXPECT_EQ(errorFor(withEdit("formulation:     compressible", "formulation:     incompressible")),
               "sod.yaml: solver: formulation: unknown value 'incompressible' (known: compressible)");
+}
+
+TEST(InputParse, DtMinIsAPositiveNumber) {
+    EXPECT_EQ(parse(withEdit("cfl: 0.3, ", "cfl: 0.3, dt_min: 1.0e-9, "), "sod.yaml").time.dt_min, 1.0e-9);
+    EXPECT_EQ(errorFor(withEdit("cfl: 0.3, ", "cfl: 0.3, dt_min: 0, ")),
+              "sod.yaml: time_integration: dt_min: must be positive, got 0");
 }
 
 TEST(InputParse, AFilePartMapIsChecked) {

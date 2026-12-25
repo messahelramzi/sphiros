@@ -7,6 +7,7 @@
 
 #include <cmath>
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "driver/time_loop.hpp"
@@ -144,6 +145,130 @@ TEST(TimeLoop, ObserversSeeEveryFieldAtTheSameTime) {
     t.end_time = 0.4;
     sphiros::runTimeLoop<1>(p, solver, t, observers, MPI_COMM_WORLD);
     EXPECT_GT(seen, 3);
+}
+
+// ---- Restart (build ticket 13) ---------------------------------------------------------------------
+
+/// Rates that depend on the state (ρ' = −ρ, u' = ρ, v' = −x), and a CFL bound that does too, so a
+/// resume that evaluated again or chose dt from anything but the saved bound would drift.
+struct StateRates {
+    int evaluations = 0;
+    Stats computeRates(Particles<1>& p) {
+        ++evaluations;
+        const auto rho = p.rho, drhodt = p.drhodt, dudt = p.dudt;
+        const auto x = p.x, dvdt = p.dvdt;
+        Kokkos::parallel_for(
+            "test::StateRates", p.n_owned(), KOKKOS_LAMBDA(const int i) {
+                drhodt(i)  = -rho(i);
+                dudt(i)    = rho(i);
+                dvdt(i, 0) = -x(i, 0);
+            });
+        auto h = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
+        return {0.01 + 0.005 * h(0)};
+    }
+    void project(Particles<1>&, ProjectionMode) {}
+};
+
+TimeIntegration cfl(Real cfl, Real end, std::optional<std::int64_t> max_steps = std::nullopt) {
+    TimeIntegration t;
+    t.cfl       = cfl;
+    t.end_time  = end;
+    t.max_steps = max_steps;
+    return t;
+}
+
+struct Observed {
+    std::vector<Clock> clocks;
+    std::vector<Real> rho;
+};
+
+sphiros::Observer<1> recorder(Observed& o) {
+    return [&o](const Particles<1>& p, const Clock& c) {
+        o.clocks.push_back(c);
+        o.rho.push_back(Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho)(0));
+    };
+}
+
+TEST(TimeLoop, AResumedRunContinuesBitForBitWithNoExtraEvaluationOrObservation) {
+    Observed whole, first, second;
+    Particles<1> p = oneParticle();
+    StateRates uninterrupted;
+    sphiros::runTimeLoop<1>(p, uninterrupted, cfl(0.5, 0.3), {recorder(whole)}, MPI_COMM_WORLD);
+    const auto x_whole = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x)(0, 0);
+    ASSERT_GT(whole.clocks.size(), 8u);
+
+    Particles<1> q = oneParticle();
+    StateRates before, after;
+    const Clock stop = sphiros::runTimeLoop<1>(q, before, cfl(0.5, 0.3, 5), {recorder(first)}, MPI_COMM_WORLD);
+    EXPECT_EQ(stop.step, 5);
+    const Clock end = sphiros::runTimeLoop<1>(q, after, cfl(0.5, 0.3), {recorder(second)}, MPI_COMM_WORLD, stop);
+
+    EXPECT_EQ(before.evaluations + after.evaluations, uninterrupted.evaluations);
+    ASSERT_EQ(first.clocks.size() + second.clocks.size(), whole.clocks.size());
+    for (std::size_t n = 0; n < whole.clocks.size(); ++n) {
+        const bool early   = n < first.clocks.size();
+        const Clock& got   = early ? first.clocks[n] : second.clocks[n - first.clocks.size()];
+        const Real got_rho = early ? first.rho[n] : second.rho[n - first.clocks.size()];
+        EXPECT_EQ(got.step, whole.clocks[n].step) << n;
+        EXPECT_EQ(got.time, whole.clocks[n].time) << n;
+        EXPECT_EQ(got.dt_previous, whole.clocks[n].dt_previous) << n;
+        EXPECT_EQ(got.min_h_over_vsig, whole.clocks[n].min_h_over_vsig) << n;
+        EXPECT_EQ(got_rho, whole.rho[n]) << n;
+    }
+    EXPECT_EQ(end.time, 0.3);
+    EXPECT_EQ(Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.x)(0, 0), x_whole);
+}
+
+TEST(TimeLoop, TheClockCarriesTheGlobalCflBoundOfTheLatestEvaluation) {
+    Observed o;
+    Particles<1> p = oneParticle();
+    StateRates solver;
+    sphiros::runTimeLoop<1>(p, solver, fixedDt(0.01, 0.03), {recorder(o)}, MPI_COMM_WORLD);
+    ASSERT_EQ(o.clocks.size(), 4u);
+    for (std::size_t n = 0; n < o.clocks.size(); ++n) EXPECT_EQ(o.clocks[n].min_h_over_vsig, 0.01 + 0.005 * o.rho[n]) << n;
+}
+
+TEST(TimeLoop, ADtBelowDtMinStopsTheRunAfterTheObserversWithTheStateAtThatTime) {
+    // The bound falls with ρ: ρ' = −ρ. dt_min is met at the first evaluation where cfl·bound < dt_min.
+    TimeIntegration t = cfl(0.5, 10.0);
+    t.dt_min          = 0.5 * (0.01 + 0.005 * std::exp(-0.25) * kRho0);
+    Observed o;
+    Particles<1> p = oneParticle();
+    StateRates solver;
+    try {
+        sphiros::runTimeLoop<1>(p, solver, t, {recorder(o)}, MPI_COMM_WORLD);
+        FAIL() << "the run did not stop";
+    } catch (const sphiros::DtBelowMinimum& e) {
+        ASSERT_FALSE(o.clocks.empty());
+        EXPECT_EQ(e.clock.step, o.clocks.back().step) << "the stop follows that step's observers";
+        EXPECT_EQ(e.clock.time, o.clocks.back().time);
+        EXPECT_LT(e.dt, t.dt_min);
+        EXPECT_GE(o.clocks.back().time, 0.25 - 0.01);
+        EXPECT_EQ(Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho)(0), o.rho.back())
+            << "the store is left at the stop time, ready to checkpoint";
+    }
+}
+
+TEST(TimeLoop, AnInfiniteDtStopsTheRunToo) {
+    struct InfiniteBound : ConstantRates {
+        Stats computeRates(Particles<1>& p) {
+            ConstantRates::computeRates(p);
+            return {INFINITY};
+        }
+    } solver;
+    Particles<1> p = oneParticle();
+    EXPECT_THROW(sphiros::runTimeLoop<1>(p, solver, cfl(0.3, 1.0), {}, MPI_COMM_WORLD), sphiros::DtBelowMinimum);
+}
+
+TEST(TimeLoop, ANaNDtStopsTheRunToo) {
+    struct NaNRates : ConstantRates {
+        Stats computeRates(Particles<1>& p) {
+            ConstantRates::computeRates(p);
+            return {std::nan("")};
+        }
+    } solver;
+    Particles<1> p = oneParticle();
+    EXPECT_THROW(sphiros::runTimeLoop<1>(p, solver, cfl(0.3, 1.0), {}, MPI_COMM_WORLD), sphiros::DtBelowMinimum);
 }
 
 }  // namespace

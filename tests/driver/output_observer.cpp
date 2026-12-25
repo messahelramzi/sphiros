@@ -8,6 +8,7 @@
 
 #include <Kokkos_Core.hpp>
 
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -63,9 +64,12 @@ Particles<1> threeParticles() {
 }
 
 std::string freshDirectory(const std::string& name) {
-    const std::filesystem::path dir = std::filesystem::path(::testing::TempDir()) / ("sphiros_output_" + name);
-    int rank = 0;
+    int rank = 0, ranks = 1;
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &ranks);
+    // One directory per rank count: ctest runs the 1- and 2-rank binaries at the same time.
+    const std::filesystem::path dir =
+        std::filesystem::path(::testing::TempDir()) / ("sphiros_output_" + name + "_" + std::to_string(ranks));
     if (rank == 0) std::filesystem::remove_all(dir);
     MPI_Barrier(MPI_COMM_WORLD);
     return dir.string();
@@ -159,6 +163,47 @@ TEST(OutputObserver, AFieldOfAGroupTheStoreLacksIsAStartUpError) {
     config.fields      = {FieldId::grad_v};
     const Particles<1> p = threeParticles();
     EXPECT_THROW(sphiros::OutputWriter<1>(config, "", p, MPI_COMM_WORLD), std::invalid_argument);
+}
+
+TEST(OutputObserver, AfterARestartFilesAreNumberedOnAndTheSeriesKeepsTheEarlierOnes) {
+    // A run to 0.25, then a restart from its final clock to 0.5 (ticket 13): the same files and series
+    // as one run to 0.5. The series also lists a file of a later, abandoned run, which the restart drops.
+    const std::string dir = freshDirectory("restart");
+    sphiros::input::OutputConfig config;
+    config.prefix     = dir + "/run";
+    config.every.time = 0.1;
+    config.fields     = {FieldId::rho};
+    Particles<1> p = threeParticles();
+    LinearDensity solver;
+    Clock stop;
+    {
+        sphiros::OutputWriter<1> before(config, "SI", p, MPI_COMM_WORLD);
+        stop = sphiros::runTimeLoop<1>(p, solver, fixedDt(0.03, 0.25), {before.observer()}, MPI_COMM_WORLD);
+    }
+    {
+        sphiros::input::OutputConfig abandoned = config;  // a later run from the same files, then given up
+        sphiros::OutputWriter<1> later(abandoned, "SI", p, MPI_COMM_WORLD, stop);
+        Particles<1> q = threeParticles();
+        LinearDensity other;
+        Clock c = stop;
+        c.time += 0.1;
+        sphiros::runTimeLoop<1>(q, other, fixedDt(0.03, 0.4), {later.observer()}, MPI_COMM_WORLD, c);
+    }
+    sphiros::OutputWriter<1> after(config, "SI", p, MPI_COMM_WORLD, stop);
+    sphiros::runTimeLoop<1>(p, solver, fixedDt(0.03, 0.5), {after.observer()}, MPI_COMM_WORLD, stop);
+
+    int rank = 0;
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+    if (rank != 0) return;
+    const auto series = readSeries(dir + "/run.vtkhdf.series");
+    ASSERT_EQ(series.size(), 6u);
+    for (int k = 0; k < 6; ++k) {
+        char name[32];
+        std::snprintf(name, sizeof name, "run_%06d.vtkhdf", k);
+        EXPECT_EQ(series[k].first, name);
+        EXPECT_NEAR(series[k].second, 0.1 * k, 1e-12);
+        EXPECT_NEAR(readScalar(dir + "/" + name, "VTKHDF/PointData/rho"), 1.0 + 0.1 * k, 1e-12) << name;
+    }
 }
 
 }  // namespace

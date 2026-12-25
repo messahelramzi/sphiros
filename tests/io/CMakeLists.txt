@@ -46,3 +46,18 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
 else()
   message(STATUS "SPHiros: output end-to-end test skipped (set SPHIROS_TEST_PYTHON to a Python with h5py)")
 endif()
+
+# Restart end to end (ticket 13): stopped and restarted runs against an uninterrupted one, bit for bit,
+# on the same and on other rank counts.
+if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
+  foreach(pair "1;1" "2;2" "2;1" "2;4")
+    list(GET pair 0 before)
+    list(GET pair 1 after)
+    add_test(NAME restart_end_to_end_${before}_to_${after}_ranks
+             COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+                     ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_restart.py
+                     $<TARGET_FILE:sphiros> ${MPIEXEC_EXECUTABLE} ${before} ${after}
+                     ${CMAKE_CURRENT_BINARY_DIR}/restart_${before}_${after})
+    set_tests_properties(restart_end_to_end_${before}_to_${after}_ranks PROPERTIES PROCESSORS 4 TIMEOUT 900)
+  endforeach()
+endif()

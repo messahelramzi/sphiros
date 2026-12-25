@@ -4,10 +4,14 @@
  *
  * Parses the command line and the input (spec §10), reads the initial-Particle file if any (ADR 0010),
  * and runs the start-up dispatch to the instantiation for the input's dimension, kernel, discretisation
- * and integrator (spec §4). Rank 0 creates the initial Particles; the one-time partition hands each
- * rank an equal space-filling-curve block, which it sorts by (Part, cell) (spec §3, §8). Then the time
- * loop runs to end_time (spec §6.1), writing VTKHDF output when the input has an `output` section
- * (spec §11).
+ * and integrator (spec §4). At a cold start rank 0 creates the initial Particles; with --restart every
+ * rank reads a contiguous block of the checkpoint, on any rank count (spec §11, build ticket 13). The
+ * one-time partition hands each rank an equal space-filling-curve block, which it sorts by (Part, cell)
+ * (spec §3, §8). Then the time loop runs to end_time (spec §6.1), or resumes at the checkpoint's step,
+ * writing VTKHDF output and checkpoints when the input has `output` and `checkpoint` sections.
+ *
+ * A dt below time_integration.dt_min (or NaN) stops the run: it writes a checkpoint of the state at
+ * that step, to restart from and debug, and exits with an error naming it (user, 2026-12-25).
  */
 #include <mpi.h>
 
@@ -22,6 +26,7 @@
 #include <type_traits>
 #include <vector>
 
+#include "driver/checkpoint.hpp"
 #include "driver/command_line.hpp"
 #include "driver/decomposition.hpp"
 #include "driver/output_observer.hpp"
@@ -70,15 +75,23 @@ void agreeOnFailure(F&& step) {
     if (any) throw FailedElsewhere();
 }
 
-// Start-up on this rank. Throws on an input or file error; rank 0 alone reads the file and creates the
-// initial Particles.
+// The checkpoint configuration: the input's, or for the dt_min stop alone a prefix in the working
+// directory named after the Simulation.
+sphiros::input::CheckpointConfig checkpointConfig(const sphiros::input::SimulationInput& in) {
+    if (in.checkpoint) return *in.checkpoint;
+    sphiros::input::CheckpointConfig config;
+    config.prefix = in.simulation.name + "_checkpoint";
+    return config;
+}
+
+// Start-up on this rank. Throws on an input or file error. At a cold start rank 0 alone reads the file
+// and creates the initial Particles; at a restart every rank reads its block of the checkpoint.
 void startUp(const sphiros::driver::CommandLine& cl, int rank) {
     using namespace sphiros;
-    if (cl.restart) throw std::runtime_error("--restart is not available yet (build ticket 13)");
     const input::SimulationInput in = input::parseFile(cl.input);
     std::optional<PointCloud> cloud;
     agreeOnFailure([&] {
-        if (rank == 0 && in.file_source) cloud = io::readVTKHDF(in.file_source->path);
+        if (rank == 0 && in.file_source && !cl.restart) cloud = io::readVTKHDF(in.file_source->path);
     });
 
     driver::dispatch(in, [&]<int D, class K, Discretisation Disc, Integrator I>() {
@@ -88,17 +101,31 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
                                     " is not available yet (only number_density)");
         } else {
             Particles<D> particles(0, input::particleOptions(in));
+            std::optional<Clock> resume;  // the checkpoint's clock at a restart
             agreeOnFailure([&] {
-                if (rank == 0) particles = input::buildParticles<D>(in, cloud ? &*cloud : nullptr);
+                if (cl.restart) {
+                    Restored<D> restored = readCheckpoint<D>(*cl.restart, input::particleOptions(in), MPI_COMM_WORLD);
+                    particles            = std::move(restored.particles);
+                    resume               = restored.clock;
+                    // The restart's first step updates before any rate evaluation checks the Parts.
+                    if (detail::countBadPartIds(particles.part_id, particles.n_owned(), in.parts.size()) > 0)
+                        throw io::FileError(*cl.restart + ": a part_id names no Part of " + in.file);
+                } else if (rank == 0) {
+                    particles = input::buildParticles<D>(in, cloud ? &*cloud : nullptr);
+                }
             });
-            const std::size_t total = particles.n_owned();  // on rank 0
+            unsigned long long total = 0, mine = particles.n_owned();
+            MPI_Allreduce(&mine, &total, 1, MPI_UNSIGNED_LONG_LONG, MPI_SUM, MPI_COMM_WORLD);
             partition(particles, MPI_COMM_WORLD);
             sortByPartAndCell(particles);
             if (rank == 0) {
                 int ranks = 1;
                 MPI_Comm_size(MPI_COMM_WORLD, &ranks);
-                std::printf("%s: %dD, %zu Particles in %zu Parts on %d ranks, kernel %s, discretisation %s, integrator leapfrog\n",
+                std::printf("%s: %dD, %llu Particles in %zu Parts on %d ranks, kernel %s, discretisation %s, integrator leapfrog\n",
                             in.simulation.name.c_str(), D, total, in.parts.size(), ranks, K::name, discretisationName(Disc));
+                if (resume)
+                    std::printf("restart from %s: step %lld, t = %.6e\n", cl.restart->c_str(),
+                                static_cast<long long>(resume->step), resume->time);
             }
             const SpatialSolverConfig<D> solver_config = spatialSolverConfig<D>(in, MPI_COMM_WORLD);
             std::vector<Observer<D>> observers = {[&](const Particles<D>&, const Clock& clock) {
@@ -108,12 +135,15 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
             }};
             // A failure from here on may leave other ranks in a collective (the MPI halo of the density
             // initialiser and of every rate evaluation, the output set-up's directory broadcast, the time
-            // loop), so it aborts the job.
+            // loop), so it aborts the job. The dt_min stop is the exception: every rank meets it at the
+            // same step (dt is global), so they write its checkpoint together and leave with an error.
             std::optional<io::PdiSession> pdi;
             std::optional<OutputWriter<D>> output;
+            std::optional<CheckpointWriter<D>> checkpoint;
+            std::optional<DtBelowMinimum> stopped;
             Clock clock;
             try {
-                if (in.solver.initial_density.method == input::InitialDensityMethod::summation) {
+                if (!resume && in.solver.initial_density.method == input::InitialDensityMethod::summation) {
                     static_assert(std::is_same_v<Real, double>, "the reduction sends MPI_DOUBLE");
                     const int iterations = initialiseDensity<D, K>(
                         particles, solver_config, densitySummation(in), [](Real local) {
@@ -124,15 +154,33 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
                     if (rank == 0) std::printf("initial density: summation converged in %d iterations\n", iterations);
                 }
                 SpatialSolver<D, K, Disc> solver(solver_config);
+                pdi.emplace();
                 if (in.output) {
-                    pdi.emplace();
-                    output.emplace(*in.output, in.simulation.units, particles, MPI_COMM_WORLD);
+                    output.emplace(*in.output, in.simulation.units, particles, MPI_COMM_WORLD, resume);
                     observers.push_back(output->observer());
                 }
-                clock = runTimeLoop<D>(particles, solver, in.time, observers, MPI_COMM_WORLD);
+                // Without a checkpoint section the writer is the dt_min stop's alone: it adopts no files, so
+                // it never prunes anything it did not write.
+                checkpoint.emplace(checkpointConfig(in), in.simulation.units, MPI_COMM_WORLD,
+                                   in.checkpoint ? resume : std::nullopt);
+                if (in.checkpoint) observers.push_back(checkpoint->observer());  // last: after the output at tⁿ
+                clock = runTimeLoop<D>(particles, solver, in.time, observers, MPI_COMM_WORLD, resume);
+            } catch (const DtBelowMinimum& e) {
+                stopped.emplace(e);
             } catch (const std::exception& e) {
                 std::fprintf(stderr, "sphiros: rank %d: %s\n", rank, e.what());
                 MPI_Abort(MPI_COMM_WORLD, 1);
+            }
+            if (stopped) {
+                std::string file;
+                try {
+                    file = checkpoint->write(particles, stopped->clock);
+                } catch (const std::exception& e) {
+                    std::fprintf(stderr, "sphiros: rank %d: %s\n", rank, e.what());
+                    MPI_Abort(MPI_COMM_WORLD, 1);
+                }
+                throw std::runtime_error(std::string(stopped->what()) + "; wrote the checkpoint " + file +
+                                         " (restart from it with --restart " + file + ")");
             }
             if (rank == 0)
                 std::printf("%s: reached t = %.6e after %lld steps\n", in.simulation.name.c_str(), clock.time,
@@ -148,7 +196,7 @@ int run(const sphiros::driver::CommandLine& cl, int rank) {
     std::string error;
     try {
         startUp(cl, rank);
-    } catch (const std::exception& e) {  // InputError, io::FileError, --restart, an unsupported discretisation
+    } catch (const std::exception& e) {  // InputError, io::FileError, an unsupported discretisation, the dt_min stop
         error = e.what();
     }
     const int mine = error.empty() ? INT_MAX : rank;

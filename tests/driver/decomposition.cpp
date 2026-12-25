@@ -1,6 +1,7 @@
-// The one-time partition (spec §3, §8, build ticket 12), on 1, 2, 3 and 4 ranks: rank 0 holds every
-// Particle; afterwards each rank holds one block of a space-filling-curve order, the block sizes differ
-// by at most one, every Particle is on exactly one rank, and every field arrives with its Particle.
+// The one-time partition (spec §3, §8, build tickets 12 and 13), on 1, 2, 3 and 4 ranks: rank 0 holds
+// every Particle (a cold start) or every rank holds some (a restart); afterwards each rank holds one
+// block of a space-filling-curve order, the block sizes differ by at most one, every Particle is on
+// exactly one rank, and every field arrives with its Particle.
 #include <gtest/gtest.h>
 #include <mpi.h>
 
@@ -9,6 +10,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <functional>
 #include <numeric>
 #include <vector>
 
@@ -96,7 +98,7 @@ void expectFieldsFollowTheirParticles(const Particles<D>& p, const std::function
     }
 }
 
-/// Every rank's global ids, gathered on every rank.
+/// Every rank's global ids, in rank order then store order, gathered on every rank.
 template <int D>
 std::vector<std::int64_t> allGlobalIds(const Particles<D>& p) {
     const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
@@ -184,10 +186,76 @@ TEST(Decomposition, OptionalGroupsTravelToo) {
     for (std::size_t k = 0; k < p.n_owned(); ++k) EXPECT_EQ(grad(k, 0, 0), value(gid(k), 9));
 }
 
-TEST(Decomposition, ParticlesOnAnotherRankThanZeroAreRefused) {
-    Particles<1> p(1, {});
-    p.setCounts(rank() == 0 ? 0 : 1, 0);
-    if (ranks() == 1) GTEST_SKIP() << "needs 2 ranks";
+/// The Particles rootParticles would put on rank 0, spread instead over the ranks: rank r keeps the
+/// r-th of P interleaved shares (k mod P == r), so no rank's share is spatially contiguous.
+template <int D>
+Particles<D> spreadParticles(std::size_t n, const std::function<sphiros::Vec<D>(std::int64_t)>& position) {
+    Particles<D> p(n, {});
+    std::size_t mine = 0;
+    auto x = Kokkos::create_mirror_view(p.x), v = Kokkos::create_mirror_view(p.v);
+    auto rho = Kokkos::create_mirror_view(p.rho), u = Kokkos::create_mirror_view(p.u);
+    auto m = Kokkos::create_mirror_view(p.mass), rho_half = Kokkos::create_mirror_view(p.rho_half);
+    auto gid = Kokkos::create_mirror_view(p.global_id);
+    auto part = Kokkos::create_mirror_view(p.part_id);
+    for (std::size_t k = 0; k < n; ++k) {
+        if (static_cast<int>(k % ranks()) != rank()) continue;
+        const std::int64_t g = static_cast<std::int64_t>((k * 37) % n);
+        const auto xg        = position(g);
+        for (int a = 0; a < D; ++a) {
+            x(mine, a) = xg[a];
+            v(mine, a) = value(g, 1 + a);
+        }
+        rho(mine)      = value(g, 5);
+        u(mine)        = value(g, 6);
+        m(mine)        = value(g, 7);
+        rho_half(mine) = value(g, 8);
+        gid(mine)      = g;
+        part(mine)     = static_cast<int>(g % 4);
+        ++mine;
+    }
+    Kokkos::deep_copy(p.x, x);
+    Kokkos::deep_copy(p.v, v);
+    Kokkos::deep_copy(p.rho, rho);
+    Kokkos::deep_copy(p.u, u);
+    Kokkos::deep_copy(p.mass, m);
+    Kokkos::deep_copy(p.rho_half, rho_half);
+    Kokkos::deep_copy(p.global_id, gid);
+    Kokkos::deep_copy(p.part_id, part);
+    p.setCounts(mine, 0);
+    return p;
+}
+
+TEST(Decomposition, ParticlesSpreadOverTheRanksEndInTheBlocksOfTheRootPartition) {
+    // A restart (ticket 13): every rank reads a block of the checkpoint, and the partition must give
+    // the blocks a cold start from one rank would. In 1D the store order of each block is checked too.
+    const std::size_t n = 101;
+    const auto position = [](std::int64_t g) { return sphiros::Vec<1>{std::sin(0.1 * g) + 0.002 * g}; };
+    Particles<1> root   = rootParticles<1>(n, position);
+    sphiros::partition(root, MPI_COMM_WORLD);
+    Particles<1> spread = spreadParticles<1>(n, position);
+    sphiros::partition(spread, MPI_COMM_WORLD);
+    EXPECT_EQ(spread.n_owned(), root.n_owned());
+    EXPECT_EQ(allGlobalIds(spread), allGlobalIds(root));
+    expectFieldsFollowTheirParticles<1>(spread, position);
+}
+
+TEST(Decomposition, In2DSpreadParticlesEndInTheSameBlocksAsFromRankZero) {
+    // Distinct positions (irrational steps), so no two keys tie and store order cannot matter.
+    const std::size_t n = 257;
+    const auto position = [](std::int64_t g) {
+        return sphiros::Vec<2>{std::fmod(0.6180339887 * g, 1.0), std::fmod(0.4142135624 * g, 1.0)};
+    };
+    Particles<2> root   = rootParticles<2>(n, position);
+    sphiros::partition(root, MPI_COMM_WORLD);
+    Particles<2> spread = spreadParticles<2>(n, position);
+    sphiros::partition(spread, MPI_COMM_WORLD);
+    EXPECT_EQ(allGlobalIds(spread), allGlobalIds(root));
+    expectFieldsFollowTheirParticles<2>(spread, position);
+}
+
+TEST(Decomposition, GhostsAreRefused) {
+    Particles<1> p(2, {});
+    p.setCounts(rank() == 0 ? 1 : 0, rank() == 0 ? 1 : 0);
     EXPECT_THROW(sphiros::partition(p, MPI_COMM_WORLD), std::invalid_argument);
 }
 

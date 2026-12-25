@@ -16,6 +16,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "particles/field_descriptors.hpp"
@@ -56,12 +57,23 @@ constexpr int paddedComponents(FieldKind kind) {
     return kind == FieldKind::Vector ? 3 : kind == FieldKind::SymTensor ? 6 : kind == FieldKind::Tensor ? 9 : 1;
 }
 
-/// What the file records about the step.
+/// What the file records about the step: TimeValue, Step and the Units attribute, plus any further
+/// FieldData scalars (a checkpoint's clock, spec §11).
 struct StepInfo {
     double time       = 0;
     std::int64_t step = 0;
     std::string units;
+    std::vector<std::pair<std::string, double>> field_data;
 };
+
+/// Whether io writes a field as point data when asked: the Selectable fields (output) and the other
+/// real fields a checkpoint holds (the half-step values). x, global id and part_id are always written;
+/// history is not written yet (solids, after Sod).
+constexpr bool writablePointData(const FieldDescriptor& f) {
+    const bool real = f.kind == FieldKind::Scalar || f.kind == FieldKind::Vector || f.kind == FieldKind::SymTensor ||
+                      f.kind == FieldKind::Tensor;
+    return real && (f.output == OutputFlag::Selectable || (f.output == OutputFlag::Never && inCheckpoint(f.field_class)));
+}
 
 /// Writes one VTKHDF file at `path`, replacing it. Collective over `comm`.
 void writeVTKHDF(const std::string& path, const Piece& piece, const StepInfo& info, MPI_Comm comm);

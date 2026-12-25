@@ -19,6 +19,8 @@ struct PointCloud {
     /// Coordinates, 3 per point (VTK pads lower dimensions with zeros).
     std::vector<double> points;
     std::map<std::string, Array> point_data;
+    /// The file's FieldData arrays (time, step, a checkpoint's clock), each flattened.
+    std::map<std::string, std::vector<double>> field_data;
 
     std::size_t size() const { return points.size() / 3; }
 };

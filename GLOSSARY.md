@@ -55,3 +55,15 @@ _Avoid_: Bond, link, contact
 **Time step**:
 One advance of every owned Particle from time t to t + dt.
 _Avoid_: Iteration, cycle, increment
+
+**Clock**:
+The state of a run's time loop: the time tⁿ, the step count n, the previous time step and the CFL bound from the latest rate evaluation. Checkpoints save it.
+_Avoid_: Timer, state
+
+**Checkpoint**:
+A file holding everything a Simulation needs to go on exactly from one step: the Particles' constant, evolved and half-step fields, their latest rates, and the Clock. Written during the run, and by the dt_min stop.
+_Avoid_: Dump, save file, restart file
+
+**Restart**:
+Going on with a Simulation from a Checkpoint (`--restart`), on any number of processes.
+_Avoid_: Resume, reload

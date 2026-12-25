@@ -420,13 +420,14 @@ void Parser::parseSolver(const YAML::Node& root, SimulationInput& s) const {
 void Parser::parseTime(const YAML::Node& root, SimulationInput& s) const {
     const std::string e = "time_integration";
     const YAML::Node n  = require(root, "", e);
-    checkKeys(n, e, {"scheme", "dt", "cfl", "end_time", "max_steps"});
+    checkKeys(n, e, {"scheme", "dt", "cfl", "end_time", "max_steps", "dt_min"});
     s.time.scheme   = choice<Integrator>(n, e, "scheme", {{"leapfrog", Integrator::leapfrog}}, Integrator::leapfrog);
     s.time.end_time = positive(n, e, "end_time");
     if (n["dt"].IsDefined() == n["cfl"].IsDefined()) fail(e, "", "give exactly one of dt and cfl");
     if (n["dt"]) s.time.dt = positive(n, e, "dt");
     if (n["cfl"]) s.time.cfl = positive(n, e, "cfl");
     if (n["max_steps"]) s.time.max_steps = positiveInteger(n, e, "max_steps");
+    if (n["dt_min"]) s.time.dt_min = positive(n, e, "dt_min");
 }
 
 void Parser::parseBoundaries(const YAML::Node& root, SimulationInput& s) const {

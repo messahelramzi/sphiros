@@ -237,9 +237,10 @@ Sources: [01](issues/01-time-step-pipeline.md), [16](issues/16-rate-evaluation-i
 
 ### 6.1 Driver
 - The Driver owns the time loop, time, termination (`end_time`, optional `max_steps`), dt and observers.
+- **The dt_min stop** (user, 2026-12-25): a dt_n below `time_integration.dt_min` (default 1e-30, so only a collapsed dt), NaN or infinite stops the run after the observers at tⁿ. Every rank meets it at the same step, since dt is global. They write a checkpoint of the state at tⁿ together, to restart from and debug, and the run exits with an error naming it. Without a `checkpoint` section the prefix is `<simulation.name>_checkpoint`.
 - **dt** is either the fixed `dt`, or `cfl` × the global minimum of h/v_sig. That global minimum is the `MPI_Allreduce` (min) of the local `RateStats` value from the previous rate evaluation: dt_n comes from the evaluation at tⁿ, the latest one before step n's update, so the cold-start evaluation gives dt₀ (user, 2026-12-24).
 - **The end of a run:** the last dt is clamped so the run lands exactly on `end_time`, and the final state is predicted, evaluated and observed there. A run of N steps makes N + 1 rate evaluations and observations (user, 2026-12-24).
-- **The run clock** `Clock{time, step, dt_previous}` is owned by the Driver and passed to the integrator; checkpoints save it with the cross-step fields (user, 2026-12-24).
+- **The run clock** `Clock{time, step, dt_previous, min_h_over_vsig}` is owned by the Driver and passed to the integrator; checkpoints save it with the cross-step fields (user, 2026-12-24). `min_h_over_vsig` is the global CFL bound from the evaluation at tⁿ, so a restart chooses the same dt_n without evaluating again (build ticket 13).
 - **Cold start:**
   1. read the input;
   2. create the Particles (lattice or file, §10);
@@ -247,9 +248,9 @@ Sources: [01](issues/01-time-step-pipeline.md), [16](issues/16-rate-evaluation-i
   4. run the optional density initialiser;
   5. do **one rate evaluation at t⁰**, which gives f'⁰ and the first CFL estimate.
 - **Restart** (`--restart <file>`):
-  1. read the checkpoint as a block;
-  2. partition once;
-  3. continue exactly, with no extra rate evaluation.
+  1. every rank reads a contiguous block of the checkpoint, whatever the rank count that wrote it;
+  2. partition once (the distributed partition: Morton keys to rank 0, places back, rows by `MPI_Alltoallv`), then sort each block by (Part, cell) (user, 2026-12-25: a restart may change the rank count);
+  3. skip the density initialiser and the observation at tⁿ (made before the checkpoint), choose dt_n from the saved CFL bound, and go on with step n's update: no extra rate evaluation.
 
 ### 6.2 Leapfrog step (Liu's scheme, generalised to a variable dt)
 Here f stands for ρ, u, v (and s for solids). dt_{n−1} is the previous step's dt and dt_n this step's.
@@ -414,7 +415,7 @@ solver:
   dissipation:     {alpha_rho: 0.5, beta_rho: 1.0, alpha_v: 1.0, beta_v: 2.0,
                     alpha_u: 0.5, beta_u: 1.0, conductivity_across_parts: true}
   initial_density: {method: none}             # summation: {shepard: true, tolerance: 1.0e-10, max_iterations: 50}
-time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.2}   # exactly one of dt | cfl; optional max_steps
+time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.2}   # exactly one of dt | cfl; optional max_steps, dt_min (1e-30)
 boundaries:
   mirror_planes:  [ {point: [0.0], normal: [-1.0], type: slip}, {point: [1.0], normal: [1.0], type: slip} ]
 output:           {prefix: out/sod, every: {time: 0.01}, fields: [rho, p, u, v, h]}
@@ -466,6 +467,16 @@ Sources: [05](issues/05-pdi-io.md), [12](issues/12-output-and-restart.md), [ADR 
 - Reading is in two phases: the count first, then the data. Pieces are concatenated in each dataset, so the reader ignores piece boundaries.
 - Any rank count reads a contiguous block, then the one-time partition redistributes it.
 - Restart is exact.
+- **As built** (build ticket 13, 2026-12-25):
+  - `CheckpointWriter` (`driver/checkpoint.hpp`) writes `<prefix>_SSSSSSSS.vtkhdf`, with SSSSSSSS the step.
+    - The point data is every allocated `inCheckpoint` field: mass, v, ρ, u, the half steps and the rates; x, global id and part_id are written as in output. The FieldData holds `TimeValue`, `Step`, `DtPrevious`, `MinHOverVsig`, `Dimension` and the marker `SPHirosCheckpoint` = 1.
+    - It writes at the observe point, after the output. `every: {steps: n}` writes at n, 2n, …; `every: {time: τ}` writes at the first observation at or after each kτ, k ≥ 1. Neither writes at t⁰. Checkpoints never shorten dt (user, 2026-12-25).
+    - It keeps the `keep` latest; after a restart the prefix's earlier checkpoints up to the restart step count towards `keep`.
+  - `readCheckpoint` reads in two phases (`countVTKHDFPoints`, then `readVTKHDF` with a row range). It refuses an output file, another dimension or a missing field; `sphiros` also refuses a part_id outside the input's Parts. Derived fields are not restored, since the first update reads none of them. Evolved stress (history) is not checkpointed yet.
+  - The partition after a restart is distributed in its data (each rank reads and sends its own rows), not in its sort: rank 0 gathers and sorts the N Morton keys (8 bytes each), as the cold start's rank 0 holds all N Particles.
+  - Without a `checkpoint` section only the dt_min stop writes a checkpoint, under `<simulation.name>_checkpoint`; it adopts and prunes no earlier file.
+  - After a restart, output numbering goes on, and the `.series` index keeps the entries up to the checkpoint's time, dropping those of an abandoned later run.
+  - Reproducibility: in 1D a restart is bit for bit the uninterrupted run on the same rank count and on another one (1→1, 2→2, 2→1, 2→4, `restart_end_to_end_*`). The re-sort does not reorder the 1D neighbour sums, as with ticket 12's rank-count independence. In 2D and 3D the re-partition and re-sort may reorder them, so a restart is expected to agree only to round-off (not yet checked; ticket 14).
 
 ### Dependencies
 - PDI is required, with `decl_hdf5` and `mpi` plugins, no `pycall` and `~python`.
@@ -508,7 +519,7 @@ The Fortran is only a secondary "no worse than" check.
   - `dWdh` matches a finite difference.
 - The neighbour-search suite (§5).
 - Dispatch with mixed per-Particle EOS types against a host reference.
-- Exact checkpoint–restart.
+- Exact checkpoint–restart (build ticket 13): the checkpoint round trip on 1 and 2 ranks, the resumed time loop, the observer, and the binary stopped (max_steps, dt_min) and restarted against an uninterrupted run.
 - The multi-rank ghost test.
 
 ### Defects in the Fortran

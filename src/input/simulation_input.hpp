@@ -87,6 +87,8 @@ struct TimeIntegration {
     std::optional<Real> dt;   ///< exactly one of dt and cfl
     std::optional<Real> cfl;
     std::optional<std::int64_t> max_steps;
+    /// A dt below this (or NaN) stops the run with a checkpoint to debug from (user, 2026-12-25).
+    Real dt_min = 1.0e-30;
 };
 
 struct MirrorPlane {

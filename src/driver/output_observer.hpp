@@ -4,6 +4,10 @@
 //
 // every.steps writes when step % steps == 0. every.time writes at t = k·every, k = 0, 1, …: the
 // observer asks the time loop to land there exactly (user, 2026-12-24), so each file is at its time.
+//
+// After a restart (build ticket 13) the numbering goes on from the outputs the run had made up to the
+// checkpoint's tⁿ (tⁿ included: it was observed before the checkpoint was written), and the series
+// keeps the entries up to tⁿ from the existing index, dropping any of a later, abandoned run.
 #pragma once
 
 #include <mpi.h>
@@ -13,12 +17,15 @@
 #include <filesystem>
 #include <fstream>
 #include <optional>
+#include <regex>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
 
 #include "common/real.hpp"
+#include "driver/prefix_directory.hpp"
 #include "driver/time_loop.hpp"
 #include "input/simulation_input.hpp"
 #include "io/vtkhdf_staging.hpp"
@@ -30,8 +37,10 @@ template <int D>
 class OutputWriter {
    public:
     /// Checks the selected fields against the store's groups (a start-up error, not a mid-run one), and
-    /// rank 0 creates the prefix's directory. Collective over `comm`.
-    OutputWriter(input::OutputConfig config, std::string units, const Particles<D>& particles, MPI_Comm comm)
+    /// rank 0 creates the prefix's directory. `resume` is the checkpoint's clock after a restart (none
+    /// at a cold start). Collective over `comm`.
+    OutputWriter(input::OutputConfig config, std::string units, const Particles<D>& particles, MPI_Comm comm,
+                 const std::optional<Clock>& resume = std::nullopt)
         : config_(std::move(config)), units_(std::move(units)), comm_(comm) {
         if (!config_.every.steps == !config_.every.time)
             throw std::invalid_argument("output: every needs exactly one of steps and time");
@@ -40,15 +49,8 @@ class OutputWriter {
                 throw std::invalid_argument("output: fields: " + std::string(descriptor(id).name) +
                                             " is not allocated: no Part's material model needs it");
         MPI_Comm_rank(comm_, &rank_);
-        const std::filesystem::path dir = std::filesystem::path(config_.prefix).parent_path();
-        int failed = 0;
-        if (rank_ == 0 && !dir.empty()) {
-            std::error_code ec;
-            std::filesystem::create_directories(dir, ec);
-            failed = ec ? 1 : 0;
-        }
-        MPI_Bcast(&failed, 1, MPI_INT, 0, comm_);
-        if (failed) throw std::runtime_error("output: cannot create the directory " + dir.string());
+        detail::createPrefixDirectory(config_.prefix, "output", comm_);
+        if (resume) resumeAfter(*resume);
     }
 
     OutputWriter(const OutputWriter&)            = delete;  // observer() captures this
@@ -61,7 +63,8 @@ class OutputWriter {
         return o;
     }
 
-    /// The files written so far, in order, with their times.
+    /// The files the series lists, in order, with their times: those written so far (after a restart,
+    /// also the earlier ones, which only rank 0 reads back from the series).
     const std::vector<std::pair<std::string, Real>>& files() const { return files_; }
 
    private:
@@ -83,11 +86,34 @@ class OutputWriter {
     void observe(const Particles<D>& particles, const Clock& clock) {
         if (!due(clock)) return;
         char index[16];
-        std::snprintf(index, sizeof index, "_%06zu", files_.size());
+        std::snprintf(index, sizeof index, "_%06lld", static_cast<long long>(next_index_++));
         const std::string path = config_.prefix + index + ".vtkhdf";
         staging_.write(particles, config_.fields, {clock.time, clock.step, units_}, path, comm_);
         files_.emplace_back(std::filesystem::path(path).filename().string(), clock.time);
         if (rank_ == 0) writeSeries();
+    }
+
+    /// The number of outputs up to and including `start`, and the series entries up to then. The pattern
+    /// reads back exactly what writeSeries writes; change them together.
+    void resumeAfter(const Clock& start) {
+        next_index_ = config_.every.steps ? start.step / *config_.every.steps + 1
+                                          : static_cast<std::int64_t>(std::floor((start.time + slack()) / *config_.every.time)) + 1;
+        if (rank_ != 0) return;
+        std::ifstream in(config_.prefix + ".vtkhdf.series");
+        std::stringstream text;
+        text << in.rdbuf();
+        const std::string s = text.str();
+        const std::regex entry(R"re(\{ "name" : "((?:[^"\\]|\\.)*)", "time" : ([^ }]+) \})re");
+        for (auto it = std::sregex_iterator(s.begin(), s.end(), entry); it != std::sregex_iterator(); ++it) {
+            const Real t = std::stod((*it)[2].str());
+            if (t <= start.time + (config_.every.time ? slack() : 0)) files_.emplace_back(jsonUnescaped((*it)[1].str()), t);
+        }
+    }
+
+    static std::string jsonUnescaped(const std::string& s) {
+        std::string out;
+        for (std::size_t i = 0; i < s.size(); ++i) out += s[i] == '\\' && i + 1 < s.size() ? s[++i] : s[i];
+        return out;
     }
 
     static std::string jsonEscaped(const std::string& s) {
@@ -120,6 +146,7 @@ class OutputWriter {
     MPI_Comm comm_;
     int rank_ = 0;
     io::VTKHDFStaging<D> staging_;
+    std::int64_t next_index_ = 0;
     std::vector<std::pair<std::string, Real>> files_;
 };
 

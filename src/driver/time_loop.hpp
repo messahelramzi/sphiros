@@ -2,7 +2,9 @@
 // until end_time or max_steps.
 //
 //  - dt_n is the fixed `dt`, or `cfl` × the global minimum (MPI_Allreduce) of h/v_sig from the rate
-//    evaluation at tⁿ, the latest one before the update. The cold-start evaluation gives dt₀.
+//    evaluation at tⁿ, the latest one before the update; the clock carries that minimum, so a restart
+//    chooses the same dt_n. The cold-start evaluation gives dt₀. A dt_n below dt_min (or NaN) stops
+//    the run (DtBelowMinimum), and so does an infinite one (no Particle moves or has a sound speed).
 //  - dt is clamped so the run lands exactly on end_time and on every time an observer asks for (the
 //    output times, user 2026-12-24); t is then set to that time, not accumulated. The final state is
 //    evaluated and observed at end_time, so a run of N steps makes N + 1 evaluations and observations.
@@ -44,32 +46,58 @@ struct Observer {
         : observe(std::move(f)), next_time(std::move(next)) {}
 };
 
+/// Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user, 2026-12-25). It
+/// is thrown after the observers at tⁿ, before the update, so the store still holds the state at
+/// `clock`: the Driver writes a checkpoint of it to debug from, and stops.
+struct DtBelowMinimum : std::runtime_error {
+    DtBelowMinimum(const Clock& c, Real dt_n, Real dt_min)
+        : std::runtime_error("time loop: dt = " + std::to_string(dt_n) +
+                             (std::isfinite(dt_n) ? " is below dt_min = " + std::to_string(dt_min) : std::string(" is not finite")) +
+                             " at step " + std::to_string(c.step) + ", t = " + std::to_string(c.time)),
+          clock(c),
+          dt(dt_n) {}
+    Clock clock;
+    Real dt;
+};
+
 namespace detail {
 
-/// The fixed dt, or cfl × the global minimum of the latest local estimate.
-inline Real chooseDt(const input::TimeIntegration& time, Real local_min_h_over_vsig, MPI_Comm comm) {
-    if (time.dt) return *time.dt;
+/// The global minimum of a local h/v_sig bound.
+inline Real globalMin(Real local, MPI_Comm comm) {
+    static_assert(std::is_same_v<Real, double>, "the reduction sends MPI_DOUBLE");
     Real global = 0;
-    MPI_Allreduce(&local_min_h_over_vsig, &global, 1, MPI_DOUBLE, MPI_MIN, comm);
-    const Real dt = *time.cfl * global;
-    if (!(dt > 0) || !std::isfinite(dt))
-        throw std::runtime_error("time loop: the CFL estimate gives dt = " + std::to_string(dt));
+    MPI_Allreduce(&local, &global, 1, MPI_DOUBLE, MPI_MIN, comm);
+    return global;
+}
+
+/// The fixed dt, or cfl × the CFL bound of the latest evaluation (already global, in the clock).
+inline Real chooseDt(const input::TimeIntegration& time, const Clock& clock) {
+    const Real dt = time.dt ? *time.dt : *time.cfl * clock.min_h_over_vsig;
+    if (!(dt >= time.dt_min) || !std::isfinite(dt)) throw DtBelowMinimum(clock, dt, time.dt_min);
     return dt;
 }
 
 }  // namespace detail
 
-/// Runs the Simulation from t⁰ = 0 and returns the final clock. `time` must hold exactly one of dt and
-/// cfl (input checks it).
+/// Runs the Simulation from t⁰ = 0, or from `resume` (a restart, spec §6.1): the clock a checkpoint
+/// saved at the observe point of step n, with the store holding that checkpoint's fields. A resumed
+/// run makes no extra rate evaluation and does not observe tⁿ again: it chooses dt_n from the saved
+/// CFL bound and goes on with step n's update. Returns the final clock. `time` must hold exactly one
+/// of dt and cfl (input checks it). Throws DtBelowMinimum (see there). The update reads no Derived
+/// field (only the half steps, the rates, v and x), so a store restored without them is complete.
 template <int D, class Solver>
 Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeIntegration& time,
-                  const std::vector<Observer<D>>& observers, MPI_Comm comm) {
-    static_assert(std::is_same_v<Real, double>, "chooseDt reduces with MPI_DOUBLE");
+                  const std::vector<Observer<D>>& observers, MPI_Comm comm, std::optional<Clock> resume = std::nullopt) {
     Leapfrog<D> leapfrog;
     Clock clock;
-    auto stats = leapfrog.start(particles, solver, clock);
-    for (;;) {
-        for (const auto& o : observers) o.observe(particles, clock);
+    if (resume) {
+        clock = *resume;
+    } else {
+        clock.min_h_over_vsig = detail::globalMin(leapfrog.start(particles, solver, clock).min_h_over_vsig, comm);
+    }
+    for (bool observe = !resume;; observe = true) {
+        if (observe)
+            for (const auto& o : observers) o.observe(particles, clock);
         if ((time.max_steps && clock.step >= *time.max_steps) || time.end_time - clock.time <= 1e-12 * time.end_time)
             break;
         Real target = time.end_time;
@@ -77,7 +105,7 @@ Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeInte
             if (o.next_time)
                 if (const std::optional<Real> t = o.next_time(clock); t && *t > clock.time) target = std::min(target, *t);
         const Real remaining = target - clock.time;
-        Real dt              = detail::chooseDt(time, stats.min_h_over_vsig, comm);
+        Real dt              = detail::chooseDt(time, clock);
         const bool lands     = remaining <= dt * (1 + 1e-6);  // land on the target; never leave a sliver step
         if (lands) dt = remaining;
         if (!(clock.time + dt > clock.time))
@@ -86,7 +114,7 @@ Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeInte
         leapfrog.advance(particles, solver, clock, dt);
         clock.time = lands ? target : clock.time + dt;
         clock.step += 1;
-        stats = leapfrog.evaluate(particles, solver, clock);
+        clock.min_h_over_vsig = detail::globalMin(leapfrog.evaluate(particles, solver, clock).min_h_over_vsig, comm);
     }
     return clock;
 }

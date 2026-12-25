@@ -44,6 +44,16 @@ class VTKHDFStaging {
     /// the given order (each must be Selectable and allocated). Collective over `comm`.
     void write(const Particles<D>& particles, const std::vector<FieldId>& fields, const StepInfo& info,
                const std::string& path, MPI_Comm comm) {
+        for (const FieldId id : fields)
+            if (descriptor(id).output != OutputFlag::Selectable)
+                throw std::invalid_argument("VTKHDF output: field " + std::string(descriptor(id).name) +
+                                            " is not selectable");
+        writeFields(particles, fields, info, path, comm);
+    }
+
+    /// As write, for any field io can write as point data (writablePointData): a checkpoint's fields.
+    void writeFields(const Particles<D>& particles, const std::vector<FieldId>& fields, const StepInfo& info,
+                     const std::string& path, MPI_Comm comm) {
         const std::size_t n = particles.n_owned();
         Piece piece;
         piece.n = n;
@@ -68,8 +78,8 @@ class VTKHDFStaging {
         values.resize(fields.size());
         for (std::size_t f = 0; f < fields.size(); ++f) {
             const FieldDescriptor& d = descriptor(fields[f]);
-            if (d.output != OutputFlag::Selectable)
-                throw std::invalid_argument("VTKHDF output: field " + std::string(d.name) + " is not selectable");
+            if (!writablePointData(d))
+                throw std::invalid_argument("VTKHDF output: field " + std::string(d.name) + " cannot be written");
             if (!particles.allocated(d.group))
                 throw std::invalid_argument("VTKHDF output: field " + std::string(d.name) + " is not allocated");
             bool found = false;

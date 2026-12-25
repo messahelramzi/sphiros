@@ -23,3 +23,11 @@ foreach(n 1 2 3 4)
   add_test(NAME decomposition_${n}_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} ${n} $<TARGET_FILE:decomposition>)
   set_tests_properties(decomposition_${n}_ranks PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=2;OMP_PROC_BIND=false" PROCESSORS ${n} TIMEOUT 300)
 endforeach()
+
+# Checkpoints (ticket 13): the round trip, any rank count reading its blocks, the observer.
+add_executable(checkpoint checkpoint.cpp)
+target_link_libraries(checkpoint PRIVATE sphiros_mpi_gtest_main SPHiros::driver)
+foreach(n 1 2)
+  add_test(NAME checkpoint_${n}_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} ${n} $<TARGET_FILE:checkpoint>)
+  set_tests_properties(checkpoint_${n}_ranks PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=2;OMP_PROC_BIND=false" PROCESSORS ${n} TIMEOUT 300)
+endforeach()
