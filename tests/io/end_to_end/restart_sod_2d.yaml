@@ -1,0 +1,19 @@
+# The 2D restart end-to-end check (build ticket 15): planar Sod on the strip [0, 1] × [0, 0.1], 50 × 5
+# Particles, slip mirror planes on all four sides (the corner ghosts are exercised), output every 0.01,
+# a checkpoint every 10 steps. check_restart.py runs it whole, stopped and restarted, and stopped by
+# dt_min and restarted, and compares the output.
+simulation:       {name: restart_sod_2d, dimension: 2, units: "SI"}
+eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]
+material_models:  [ {name: inviscid, type: Inviscid} ]
+parts:            [ {name: left, eos: gas, material_model: inviscid}, {name: right, eos: gas, material_model: inviscid} ]
+particles:
+  lattice:
+    - {part: left,  box: [[0.0, 0.0], [0.5, 0.1]], spacing: 0.02, state: {rho: 1.0,   u: 2.5}}
+    - {part: right, box: [[0.5, 0.0], [1.0, 0.1]], spacing: 0.02, state: {rho: 0.125, u: 2.0}}
+solver:           {discretisation: number_density, kernel: {type: gaussian, eta: 1.2}}
+time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.05}
+boundaries:
+  mirror_planes:  [ {point: [0.0, 0.0], normal: [-1.0, 0.0], type: slip}, {point: [1.0, 0.0], normal: [1.0, 0.0], type: slip},
+                    {point: [0.0, 0.0], normal: [0.0, -1.0], type: slip}, {point: [0.0, 0.1], normal: [0.0, 1.0], type: slip} ]
+output:           {prefix: out/sod, every: {time: 0.01}, fields: [rho, p, u, v, h]}
+checkpoint:       {prefix: chk/sod, every: {steps: 10}, keep: 2}

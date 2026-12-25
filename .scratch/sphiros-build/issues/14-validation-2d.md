@@ -37,4 +37,4 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §12.
 - `cases_2d.py`, `test_gates_2d.py`, `baseline_2d.json`, ctest `validation_2d_gates` (label `validation`, its own work directory `runs_2d`); `harness.py` returns the whole point and velocity arrays and gives `errors_2d`. Gate mutations: the Sod interface, Sedov's radial velocity, the volume weight and the planarity bound were caught; a 5% error in Sedov's energy is not (−5% and +10% are).
 - `Viscosity` in `src/common/dissipation.hpp`, the `viscosity` key, and PassB's blend (branch-free). Tests: the 2D pair in both forms against `two_particles.py`; energy conserved in every D by default; the Fortran form loses energy in 2D and 3D and conserves it in 1D or with α_v = 0; the key parsed and refused. Mutations: three of four caught; the survivor (the parser's duplicate default) was removed.
 - Results in spec §12; §7.4 updated; glossary: Artificial viscosity. OpenMP and CUDA (rates, sod_fortran, sod_ranks and mpi_halo on 2 and 4 ranks).
-- Not done: a 2D/3D restart check (left from ticket 13).
+- The 2D/3D restart check left from ticket 13 is ticket 15.

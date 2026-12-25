@@ -1,7 +1,7 @@
 // Checkpoints (spec §11, build ticket 13): a checkpoint written by CheckpointWriter and read back by
 // readCheckpoint restores every checkpoint field and the clock bit for bit, each rank holding a
-// contiguous block of the file (any rank count); the observer's naming, timing and keep.
-// Runs on 1 and 2 ranks.
+// contiguous block of the file (any rank count), for D = 1, 2, 3 (ticket 15); the observer's naming,
+// timing and keep. Runs on 1 and 2 ranks.
 #include <gtest/gtest.h>
 
 #include <mpi.h>
@@ -146,17 +146,30 @@ std::pair<std::int64_t, std::int64_t> block(std::int64_t total, int r, int P) {
     return {first, base + (r < extra ? 1 : 0)};
 }
 
-TEST(Checkpoint, EveryCheckpointFieldAndTheClockComeBackBitForBit) {
-    const std::string path = writeUneven<2>("round_trip");
-    EXPECT_EQ(path, tempPrefix("round_trip") + "_00000042.vtkhdf");
-    const auto restored = sphiros::readCheckpoint<2>(path, {}, MPI_COMM_WORLD);
+template <class T>
+class CheckpointInEveryDimension : public ::testing::Test {};
+using Dims = ::testing::Types<std::integral_constant<int, 1>, std::integral_constant<int, 2>,
+                              std::integral_constant<int, 3>>;
+TYPED_TEST_SUITE(CheckpointInEveryDimension, Dims);
+
+/// name with the dimension appended, so each dimension's test writes its own files.
+template <int D>
+std::string withDimension(const std::string& name) {
+    return name + "_" + std::to_string(D) + "d";
+}
+
+TYPED_TEST(CheckpointInEveryDimension, EveryCheckpointFieldAndTheClockComeBackBitForBit) {
+    constexpr int D        = TypeParam::value;
+    const std::string path = writeUneven<D>(withDimension<D>("round_trip"));
+    EXPECT_EQ(path, tempPrefix(withDimension<D>("round_trip")) + "_00000042.vtkhdf");
+    const auto restored = sphiros::readCheckpoint<D>(path, {}, MPI_COMM_WORLD);
 
     std::int64_t total = 0;
     for (int r = 0; r < ranks(); ++r) total += static_cast<std::int64_t>(piece(r));
     const auto [first, count] = block(total, rank(), ranks());
     EXPECT_EQ(restored.particles.n_owned(), static_cast<std::size_t>(count));
     EXPECT_EQ(restored.particles.n_ghost(), 0u);
-    expectRestored<2>(restored.particles, first);
+    expectRestored<D>(restored.particles, first);
     const Clock c = someClock();
     EXPECT_EQ(restored.clock.time, c.time);
     EXPECT_EQ(restored.clock.step, c.step);
@@ -164,19 +177,29 @@ TEST(Checkpoint, EveryCheckpointFieldAndTheClockComeBackBitForBit) {
     EXPECT_EQ(restored.clock.min_h_over_vsig, c.min_h_over_vsig);
 }
 
-TEST(Checkpoint, AnotherRankCountReadsItsOwnBlocks) {
+TYPED_TEST(CheckpointInEveryDimension, AnotherRankCountReadsItsOwnBlocks) {
     // Written on every rank, read on each rank alone (one rank of its own communicator): the whole file.
-    const std::string path = writeUneven<1>("other_ranks");
-    const auto restored    = sphiros::readCheckpoint<1>(path, {}, MPI_COMM_SELF);
+    constexpr int D        = TypeParam::value;
+    const std::string path = writeUneven<D>(withDimension<D>("other_ranks"));
+    const auto restored    = sphiros::readCheckpoint<D>(path, {}, MPI_COMM_SELF);
     std::int64_t total = 0;
     for (int r = 0; r < ranks(); ++r) total += static_cast<std::int64_t>(piece(r));
     EXPECT_EQ(restored.particles.n_owned(), static_cast<std::size_t>(total));
-    expectRestored<1>(restored.particles, 0);
+    expectRestored<D>(restored.particles, 0);
 }
 
-TEST(Checkpoint, ADimensionOtherThanTheInputsIsRefused) {
-    const std::string path = writeUneven<2>("dimension");
-    EXPECT_THROW(sphiros::readCheckpoint<3>(path, {}, MPI_COMM_WORLD), sphiros::io::FileError);
+TYPED_TEST(CheckpointInEveryDimension, ADimensionOtherThanTheInputsIsRefused) {
+    constexpr int D        = TypeParam::value;
+    const std::string path = writeUneven<D>(withDimension<D>("dimension"));
+    if constexpr (D != 1) {
+        EXPECT_THROW(sphiros::readCheckpoint<1>(path, {}, MPI_COMM_WORLD), sphiros::io::FileError);
+    }
+    if constexpr (D != 2) {
+        EXPECT_THROW(sphiros::readCheckpoint<2>(path, {}, MPI_COMM_WORLD), sphiros::io::FileError);
+    }
+    if constexpr (D != 3) {
+        EXPECT_THROW(sphiros::readCheckpoint<3>(path, {}, MPI_COMM_WORLD), sphiros::io::FileError);
+    }
 }
 
 TEST(Checkpoint, AnOutputFileIsNotACheckpoint) {

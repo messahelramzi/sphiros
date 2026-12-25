@@ -47,17 +47,23 @@ else()
   message(STATUS "SPHiros: output end-to-end test skipped (set SPHIROS_TEST_PYTHON to a Python with h5py)")
 endif()
 
-# Restart end to end (ticket 13): stopped and restarted runs against an uninterrupted one, bit for bit,
-# on the same and on other rank counts.
+# Restart end to end (tickets 13 and 15): stopped and restarted runs against an uninterrupted one, on the
+# same and on other rank counts; bit for bit in 1D, and in 2D and 3D on the same rank count, to round-off
+# otherwise (check_restart.py). The 1D tests keep their names: restart_end_to_end_<before>_to_<after>_ranks.
 if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
-  foreach(pair "1;1" "2;2" "2;1" "2;4")
-    list(GET pair 0 before)
-    list(GET pair 1 after)
-    add_test(NAME restart_end_to_end_${before}_to_${after}_ranks
-             COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
-                     ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_restart.py
-                     $<TARGET_FILE:sphiros> ${MPIEXEC_EXECUTABLE} ${before} ${after}
-                     ${CMAKE_CURRENT_BINARY_DIR}/restart_${before}_${after})
-    set_tests_properties(restart_end_to_end_${before}_to_${after}_ranks PROPERTIES PROCESSORS 4 TIMEOUT 900)
+  foreach(case ";restart_tube.yaml" "2d_;restart_sod_2d.yaml" "3d_;restart_sod_3d.yaml")
+    list(GET case 0 tag)
+    list(GET case 1 input)
+    foreach(pair "1;1" "2;2" "2;1" "2;4")
+      list(GET pair 0 before)
+      list(GET pair 1 after)
+      set(name restart_end_to_end_${tag}${before}_to_${after}_ranks)
+      add_test(NAME ${name}
+               COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+                       ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_restart.py
+                       $<TARGET_FILE:sphiros> ${MPIEXEC_EXECUTABLE} ${before} ${after}
+                       ${CMAKE_CURRENT_BINARY_DIR}/restart_${tag}${before}_${after} ${input})
+      set_tests_properties(${name} PROPERTIES PROCESSORS 4 TIMEOUT 900)
+    endforeach()
   endforeach()
 endif()

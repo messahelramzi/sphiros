@@ -477,7 +477,7 @@ Sources: [05](issues/05-pdi-io.md), [12](issues/12-output-and-restart.md), [ADR 
   - The partition after a restart is distributed in its data (each rank reads and sends its own rows), not in its sort: rank 0 gathers and sorts the N Morton keys (8 bytes each), as the cold start's rank 0 holds all N Particles.
   - Without a `checkpoint` section only the dt_min stop writes a checkpoint, under `<simulation.name>_checkpoint`; it adopts and prunes no earlier file.
   - After a restart, output numbering goes on, and the `.series` index keeps the entries up to the checkpoint's time, dropping those of an abandoned later run.
-  - Reproducibility: in 1D a restart is bit for bit the uninterrupted run on the same rank count and on another one (1→1, 2→2, 2→1, 2→4, `restart_end_to_end_*`). The re-sort does not reorder the 1D neighbour sums, as with ticket 12's rank-count independence. In 2D and 3D the re-partition and re-sort may reorder them, so a restart is expected to agree only to round-off (not yet checked; ticket 14).
+  - Reproducibility: in 1D a restart is bit for bit the uninterrupted run on the same rank count and on another one (1→1, 2→2, 2→1, 2→4, `restart_end_to_end_{1_to_1,2_to_2,2_to_1,2_to_4}_ranks`). The re-sort does not reorder the 1D neighbour sums, as with ticket 12's rank-count independence. In 2D and 3D (build ticket 15, `restart_end_to_end_{2d,3d}_*`, planar Sod in a strip and a box with mirror planes on every side) a restart is bit for bit on the same rank count; on another, the re-partition reorders the pair sums, and every output array agrees within a relative 1e-12 of its largest magnitude (measured: 6e-16 in 2D, 4e-15 in 3D, as much as an uninterrupted run on another rank count). OpenMP and CUDA.
 
 ### Dependencies
 - PDI is required, with `decl_hdf5` and `mpi` plugins, no `pycall` and `~python`.
@@ -518,7 +518,6 @@ The Fortran is only a secondary "no worse than" check.
   - **Found on the way** (user decisions 2026-12-25): (1) the Fortran full-v_ij viscosity lost 16–24% of Sedov's energy by t_end, growing with n and independent of dt, so the shock lagged; the default is now the radial form, which conserves energy (§7.4). (2) Density diffusion at α_ρ = 0.5 drained the interior pressure (0.04 against the exact plateau 0.313 at n = 100) and made the pressure L1 grow with n; the Sedov case runs at `alpha_rho: 0` (default kept). With both, Sedov's p L1 at n = 200 falls from 1.3e-1 to 7.5e-3. Planar Sod is unaffected by either (orders 0.62 with the Fortran form).
   - Planar Sod stays planar to round-off (≤ 1e-8 max |v_x|) up to n = 400. With the radial viscosity, which does not damp shear, round-off grows at the contact with n: max |v_y| / max |v_x| = 1e-13, 9e-11, 6e-3 at n = 200, 400, 800 (mid-strip, not at the corners; the Fortran form kept it at round-off). The gate bounds it at 1e-2 for every rung, a margin of only 1.7 at n = 800, which another compiler or thread count may not keep; L1 is unaffected (ρ 3.54e-3 against 3.50e-3).
   - Runs repeat bitwise on one build and thread count, but at n = 800 the amplified round-off makes L1 sensitive to the arithmetic order: a reordered build of the same formula moved planar Sod's ρ L1 by 1%, inside the 5% regression margin.
-  - Not checked here: restart in 2D/3D (ticket 13's 1D check only).
 
 ### Unit and integration tests (C++)
 - EOS round-trips, including `energyFromPressure` ∘ `eval`.
@@ -529,7 +528,7 @@ The Fortran is only a secondary "no worse than" check.
 - The neighbour-search suite (§5).
 - Dispatch with mixed per-Particle EOS types against a host reference.
 - The exact Sedov solution (build ticket 14, `test_sedov.py`): α against Kamm & Timmes for ν = 2, 3; the swept mass; the strong-shock jump; ambient gas ahead.
-- Exact checkpoint–restart (build ticket 13): the checkpoint round trip on 1 and 2 ranks, the resumed time loop, the observer, and the binary stopped (max_steps, dt_min) and restarted against an uninterrupted run.
+- Exact checkpoint–restart (build tickets 13 and 15): the checkpoint round trip for D = 1, 2, 3 on 1 and 2 ranks, the resumed time loop, the observer, and the binary stopped (max_steps, dt_min) and restarted against an uninterrupted run, in 1D, 2D and 3D.
 - The multi-rank ghost test.
 
 ### Defects in the Fortran

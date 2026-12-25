@@ -17,8 +17,8 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §11, §6.1.
 
 ## Acceptance criteria
 
-- [x] In 1D: a run interrupted and restarted gives bit-identical output to an uninterrupted run, on the same rank count and on another one (`restart_end_to_end_*`).
-- [ ] In 2D and 3D, not yet checked (ticket 14). The restart re-partitions and re-sorts (decision 1), so on any rank count it is expected to agree only to round-off.
+- [x] In 1D: a run interrupted and restarted gives bit-identical output to an uninterrupted run, on the same rank count and on another one (`restart_end_to_end_{1_to_1,2_to_2,2_to_1,2_to_4}_ranks`).
+- [x] In 2D and 3D (ticket 15): bit for bit on the same rank count, within a relative 1e-12 on another (the re-partition reorders the pair sums).
 
 ## Decisions (user, 2026-12-25)
 
