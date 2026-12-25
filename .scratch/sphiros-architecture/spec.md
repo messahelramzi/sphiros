@@ -366,6 +366,13 @@ Passes A and B stay local.
   - `slip`: reflects the normal velocity;
   - `stick`: v_g = −v.
 
+### As built (ticket 12, 2026-12-25)
+- **Partition:** `partition` (driver/decomposition.hpp) orders rank 0's Particles along a Morton curve over their bounding box (63 bits shared by the axes, at most 52 per axis), ties by store order, and scatters equal blocks (the first N mod P ranks get one more), every allocated field with its Particle. Each rank then sorts its block by (Part, cell). Start-up steps that may fail on rank 0 alone (file read, Particle creation) are agreed over ranks before the partition's collectives.
+- **Send-lists:** `remoteNeighbours` (neighbour_search/distributed_search.hpp) packs (owner rank, index) into one 64-bit value, the `DistributedTree` value; remote matches are kept by a scan, then sorted and deduplicated on the device.
+- **Exchange:** `MPIHalo` (ghosts/mpi_halo.hpp): one row per requested Particle holding every halo field of the halo point (each field 8-byte aligned), so each destination is one contiguous segment and one message per neighbour rank and halo point; the buffers persist between steps. MPI ghosts land in (source rank, source index) order. Every rank must hold the same ParticleOptions. `SPHIROS_ENABLE_GPU_AWARE_MPI` hands device buffers to MPI. `MPI_COMM_SELF` (the default of `SpatialSolverConfig::comm`) makes no MPI call.
+- **Parity:** examples/sod.yaml on 2 and 4 ranks, and its density summation, are bitwise identical to 1 rank (OpenMP and CUDA, host-staged and GPU-aware MPI): the pair sums happen to run in the same order. The tests allow 1e-10.
+- **Failures:** from the density initialiser on, a failure on one rank aborts the job (MPI_Abort), since the other ranks may be inside the halo's collectives.
+
 ### Known cost
 Rank regions drift and overlap more over a long run, until load balancing arrives. Each step builds two trees: the `DistributedTree` and the local BVH.
 

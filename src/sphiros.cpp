@@ -4,9 +4,10 @@
  *
  * Parses the command line and the input (spec §10), reads the initial-Particle file if any (ADR 0010),
  * and runs the start-up dispatch to the instantiation for the input's dimension, kernel, discretisation
- * and integrator (spec §4). Rank 0 creates the initial Particles, sorted by (Part, cell); the one-time
- * partition (ticket 12) will distribute them. Then the time loop runs to end_time (spec §6.1), writing
- * VTKHDF output when the input has an `output` section (spec §11).
+ * and integrator (spec §4). Rank 0 creates the initial Particles; the one-time partition hands each
+ * rank an equal space-filling-curve block, which it sorts by (Part, cell) (spec §3, §8). Then the time
+ * loop runs to end_time (spec §6.1), writing VTKHDF output when the input has an `output` section
+ * (spec §11).
  */
 #include <mpi.h>
 
@@ -22,6 +23,7 @@
 #include <vector>
 
 #include "driver/command_line.hpp"
+#include "driver/decomposition.hpp"
 #include "driver/output_observer.hpp"
 #include "driver/solver_config.hpp"
 #include "driver/startup.hpp"
@@ -46,6 +48,28 @@ const char* discretisationName(sphiros::Discretisation d) {
     return "?";
 }
 
+// Thrown on the ranks that did not fail when another rank's start-up step did; run() reports the
+// lowest failing rank's own error.
+struct FailedElsewhere : std::runtime_error {
+    FailedElsewhere() : std::runtime_error("start-up failed on another rank") {}
+};
+
+// Runs a step that may fail on some ranks only (rank 0's file read and Particle creation), then agrees
+// on the outcome, so that every rank leaves together before the next collective.
+template <class F>
+void agreeOnFailure(F&& step) {
+    std::exception_ptr error;
+    try {
+        step();
+    } catch (...) {
+        error = std::current_exception();
+    }
+    int failed = error ? 1 : 0, any = 0;
+    MPI_Allreduce(&failed, &any, 1, MPI_INT, MPI_MAX, MPI_COMM_WORLD);
+    if (error) std::rethrow_exception(error);
+    if (any) throw FailedElsewhere();
+}
+
 // Start-up on this rank. Throws on an input or file error; rank 0 alone reads the file and creates the
 // initial Particles.
 void startUp(const sphiros::driver::CommandLine& cl, int rank) {
@@ -53,7 +77,9 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
     if (cl.restart) throw std::runtime_error("--restart is not available yet (build ticket 13)");
     const input::SimulationInput in = input::parseFile(cl.input);
     std::optional<PointCloud> cloud;
-    if (rank == 0 && in.file_source) cloud = io::readVTKHDF(in.file_source->path);
+    agreeOnFailure([&] {
+        if (rank == 0 && in.file_source) cloud = io::readVTKHDF(in.file_source->path);
+    });
 
     driver::dispatch(in, [&]<int D, class K, Discretisation Disc, Integrator I>() {
         static_assert(I == Integrator::leapfrog, "Leapfrog is the only integrator");
@@ -61,36 +87,43 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
             throw input::InputError(in.file + ": solver: discretisation: " + discretisationName(Disc) +
                                     " is not available yet (only number_density)");
         } else {
-            Particles<D> particles = rank == 0 ? input::buildParticles<D>(in, cloud ? &*cloud : nullptr)
-                                               : Particles<D>(0, input::particleOptions(in));
+            Particles<D> particles(0, input::particleOptions(in));
+            agreeOnFailure([&] {
+                if (rank == 0) particles = input::buildParticles<D>(in, cloud ? &*cloud : nullptr);
+            });
+            const std::size_t total = particles.n_owned();  // on rank 0
+            partition(particles, MPI_COMM_WORLD);
             sortByPartAndCell(particles);
-            if (rank == 0)
-                std::printf("%s: %dD, %zu Particles in %zu Parts, kernel %s, discretisation %s, integrator leapfrog\n",
-                            in.simulation.name.c_str(), D, particles.n_owned(), in.parts.size(), K::name,
-                            discretisationName(Disc));
-            const SpatialSolverConfig<D> solver_config = spatialSolverConfig<D>(in);
-            if (in.solver.initial_density.method == input::InitialDensityMethod::summation) {
-                static_assert(std::is_same_v<Real, double>, "the reduction sends MPI_DOUBLE");
-                const int iterations = initialiseDensity<D, K>(
-                    particles, solver_config, densitySummation(in), [](Real local) {
-                        Real global = 0;
-                        MPI_Allreduce(&local, &global, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
-                        return global;
-                    });
-                if (rank == 0) std::printf("initial density: summation converged in %d iterations\n", iterations);
+            if (rank == 0) {
+                int ranks = 1;
+                MPI_Comm_size(MPI_COMM_WORLD, &ranks);
+                std::printf("%s: %dD, %zu Particles in %zu Parts on %d ranks, kernel %s, discretisation %s, integrator leapfrog\n",
+                            in.simulation.name.c_str(), D, total, in.parts.size(), ranks, K::name, discretisationName(Disc));
             }
-            SpatialSolver<D, K, Disc> solver(solver_config);
+            const SpatialSolverConfig<D> solver_config = spatialSolverConfig<D>(in, MPI_COMM_WORLD);
             std::vector<Observer<D>> observers = {[&](const Particles<D>&, const Clock& clock) {
                 if (rank == 0 && clock.step % 500 == 0)
                     std::printf("  step %8lld  t = %.6e  last dt = %.3e\n", static_cast<long long>(clock.step), clock.time,
                                 clock.dt_previous);
             }};
-            // A failure from here on may leave other ranks in a collective (the output set-up's directory
-            // broadcast, the time loop), so it aborts the job.
+            // A failure from here on may leave other ranks in a collective (the MPI halo of the density
+            // initialiser and of every rate evaluation, the output set-up's directory broadcast, the time
+            // loop), so it aborts the job.
             std::optional<io::PdiSession> pdi;
             std::optional<OutputWriter<D>> output;
             Clock clock;
             try {
+                if (in.solver.initial_density.method == input::InitialDensityMethod::summation) {
+                    static_assert(std::is_same_v<Real, double>, "the reduction sends MPI_DOUBLE");
+                    const int iterations = initialiseDensity<D, K>(
+                        particles, solver_config, densitySummation(in), [](Real local) {
+                            Real global = 0;
+                            MPI_Allreduce(&local, &global, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
+                            return global;
+                        });
+                    if (rank == 0) std::printf("initial density: summation converged in %d iterations\n", iterations);
+                }
+                SpatialSolver<D, K, Disc> solver(solver_config);
                 if (in.output) {
                     pdi.emplace();
                     output.emplace(*in.output, in.simulation.units, particles, MPI_COMM_WORLD);

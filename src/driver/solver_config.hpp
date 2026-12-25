@@ -2,6 +2,8 @@
 // `spatial_solvers`, so neither depends on the other.
 #pragma once
 
+#include <mpi.h>
+
 #include <stdexcept>
 #include <string>
 
@@ -12,13 +14,14 @@
 namespace sphiros {
 
 /// The Part → EOS and material-model maps, η, the dissipation coefficients and the mirror planes of
-/// `in`. Throws std::invalid_argument if D is not the input's dimension.
+/// `in`, for the ranks of `comm`. Throws std::invalid_argument if D is not the input's dimension.
 template <int D>
-SpatialSolverConfig<D> spatialSolverConfig(const input::SimulationInput& in) {
+SpatialSolverConfig<D> spatialSolverConfig(const input::SimulationInput& in, MPI_Comm comm = MPI_COMM_SELF) {
     if (in.simulation.dimension != D)
         throw std::invalid_argument("spatialSolverConfig<" + std::to_string(D) + ">: the input is " +
                                     std::to_string(in.simulation.dimension) + "D");
     SpatialSolverConfig<D> cfg;
+    cfg.comm            = comm;
     cfg.eos             = in.eos;
     cfg.material_models = in.material_models;
     for (const auto& part : in.parts) {

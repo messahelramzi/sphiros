@@ -16,6 +16,8 @@
 // terms (G-02): the dissipation applies to approaching pairs through a 0/1 factor.
 #pragma once
 
+#include <mpi.h>
+
 #include <Kokkos_Core.hpp>
 #include <Kokkos_MinMax.hpp>
 
@@ -47,6 +49,7 @@ struct SpatialSolverConfig {
     Real eta = 1.2;
     Dissipation dissipation;
     std::vector<MirrorPlane<D>> mirror_planes;
+    MPI_Comm comm = MPI_COMM_SELF;  ///< the ranks sharing the Particles (the MPI halo, spec §8)
 };
 
 /// What one rate evaluation reports to the Driver.
@@ -210,7 +213,7 @@ class SpatialSolver {
         : config_(config),
           part_eos_(detail::toDevice(config.part_eos, "part_eos")),
           part_model_(detail::toDevice(config.part_material_model, "part_material_model")),
-          ghosts_(config.mirror_planes) {
+          ghosts_(config.mirror_planes, config.comm) {
         if (config.part_eos.size() != config.part_material_model.size())
             throw std::invalid_argument("SpatialSolver: part_eos and part_material_model differ in size");
         for (const TypeRef& model : config.part_material_model)

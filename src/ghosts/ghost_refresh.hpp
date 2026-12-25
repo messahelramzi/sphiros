@@ -1,13 +1,15 @@
 // The ghost-refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point, with the
 // providers run in a fixed order. Ghost slots hold MPI ghosts first, then mirror ghosts, so a mirror
-// ghost's source may be an MPI ghost. The MPI halo provider arrives with build ticket 12; until then a
-// single rank has only mirror ghosts (ADR 0009).
+// ghost's source may be an MPI ghost (ADR 0009). On one rank there are only mirror ghosts.
 #pragma once
 
 #include <utility>
 #include <vector>
 
+#include <mpi.h>
+
 #include "ghosts/mirror_ghosts.hpp"
+#include "ghosts/mpi_halo.hpp"
 #include "particles/particles.hpp"
 
 namespace sphiros {
@@ -15,19 +17,22 @@ namespace sphiros {
 template <int D>
 class GhostRefresh {
    public:
-    explicit GhostRefresh(const std::vector<MirrorPlane<D>>& mirror_planes) : mirror_(mirror_planes) {}
+    /// `comm` holds the ranks sharing the Particles; MPI_COMM_SELF (one rank, no MPI call) by default.
+    explicit GhostRefresh(const std::vector<MirrorPlane<D>>& mirror_planes, MPI_Comm comm = MPI_COMM_SELF)
+        : mpi_(comm), mirror_(mirror_planes) {}
 
     /// Halo point 1: rebuilds every ghost from scratch, carrying m, part_id, global id, x, v, ρ, u, h,
-    /// p, c (+ s, history). Call after the EOS on Owned Particles, before the tree is built.
+    /// p, c (+ s, history). Call after the EOS on Owned Particles, before the tree is built. Collective
+    /// over the communicator.
     void haloPointOne(Particles<D>& particles, Real kappa) {
         particles.setCounts(particles.n_owned(), 0);
-        // MPI halo provider: ticket 12.
+        mpi_.build(particles, kappa);
         mirror_.build(particles, kappa);
     }
 
     /// Halo point 2: updates Ω (and ∇v) in place on the ghosts of halo point 1, in the same order.
-    void haloPointTwo(Particles<D>& particles) const {
-        // MPI halo provider: ticket 12, before the mirror ghosts that may copy from MPI ghosts.
+    void haloPointTwo(Particles<D>& particles) {
+        mpi_.update(particles);  // first: mirror ghosts may copy from MPI ghosts
         mirror_.update(particles);
     }
 
@@ -35,6 +40,7 @@ class GhostRefresh {
     Kokkos::View<const int*> mirrorSources() const { return mirror_.sources(); }
 
    private:
+    MPIHalo<D> mpi_;
     MirrorGhosts<D> mirror_;
 };
 

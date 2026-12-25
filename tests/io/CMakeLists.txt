@@ -34,6 +34,15 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   add_test(NAME sod_example_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/out)
   set_tests_properties(sod_example_h5py PROPERTIES FIXTURES_REQUIRED sod_output)
+  # The same example on 4 ranks (ticket 12): one VTKHDF piece per rank, the same checks.
+  file(MAKE_DIRECTORY ${run_dir}/ranks_4)
+  add_test(NAME sod_example_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=2
+           ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sod.yaml
+           WORKING_DIRECTORY ${run_dir}/ranks_4)
+  set_tests_properties(sod_example_4_ranks_run PROPERTIES FIXTURES_SETUP sod_output_4_ranks PROCESSORS 4)
+  add_test(NAME sod_example_4_ranks_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+           ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/ranks_4/out 4)
+  set_tests_properties(sod_example_4_ranks_h5py PROPERTIES FIXTURES_REQUIRED sod_output_4_ranks)
 else()
   message(STATUS "SPHiros: output end-to-end test skipped (set SPHIROS_TEST_PYTHON to a Python with h5py)")
 endif()
