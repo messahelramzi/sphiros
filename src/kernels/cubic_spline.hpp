@@ -1,12 +1,12 @@
 // Cubic B-spline kernel, κ = 2 (spec §4.3).
 //
-// Same as the Fortran (comp_sph_fortran/source/kernel.f90, skf = 2: wij, dwdxi), where
+// The textbook form (Monaghan and Lattanzio 1985) is
 //   W = fac · (2/3 − q² + q³/2) for q ≤ 1,  fac/6 · (2 − q)³ for 1 < q ≤ 2,
 //   fac = 1/h, 15/(7πh²), 3/(2πh³) for D = 1, 2, 3.
 // Here W = σ_D / h^D · f(q) with σ_D = (2/3) h^D fac = 2/3, 10/(7π), 1/π and
 //   f(q) = (2 − q)₊³ / 4 − (1 − q)₊³,   (x)₊ = max(x, 0),
 // which equals 1 − 3q²/2 + 3q³/4 on [0, 1] and (2 − q)³/4 on [1, 2] without a branch (G-02).
-// ∂W/∂h = −σ_D / h^{D+1} · (D f + q f′) is new: the Fortran has it for the Gaussian only (defect #3).
+// ∂W/∂h = −σ_D / h^{D+1} · (D f + q f′).
 //
 // Exactly 0 for r ≥ κh needs no support mask: 2h is exact in floating point, so r ≥ 2h gives
 // q = fl(r/h) ≥ 2, hence (2 − q)₊ = (1 − q)₊ = 0 and every term vanishes. This relies on correctly

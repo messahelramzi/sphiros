@@ -1,8 +1,8 @@
 // The rate-evaluation seam (spec §6.3, §7, build ticket 08): SpatialSolver::computeRates for Inviscid
 // Parts and the number_density discretisation, through the BVH and the brute-force neighbour backend.
-//  - Two Particles against values from an independent transcription of the Fortran formulas.
+//  - Two Particles against values from an independent transcription of the spec's formulas.
 //  - A uniform lattice in a box of slip mirror planes stays at rest.
-//  - Pair terms are antisymmetric: total momentum (and, where the Fortran form allows, energy) rates
+//  - Pair terms are antisymmetric: total momentum (and, where the viscosity form allows, energy) rates
 //    sum to zero on a cloud with no ghosts.
 //  - The BVH and brute-force backends agree.
 #include <gtest/gtest.h>
@@ -124,7 +124,7 @@ Rates<D> ratesOf(const Particles<D>& p) {
 // ---- Two Particles: values from tests/spatial_solvers/two_particles.py --------------------------------
 // Cubic spline, η = 1.2, IdealGas γ = 1.4, default dissipation; m = 1, 0.8; ρ = 1, 1.25; u = 2.5, 2.4
 // (p = 1, 1.2); an approaching pair. The 2D pair's v_ij is oblique to x_ij, which tells the default
-// radial momentum dissipation (along x_ij) from the Fortran's full v_ij.
+// radial momentum dissipation (along x_ij) from the full v_ij.
 template <int D>
 struct Expected {
     Real h, omega, drhodt;
@@ -196,9 +196,9 @@ TEST(Rates, TwoParticlesIn2DWithAnObliqueVelocity) {
         0.27878791554570853);
 }
 
-TEST(Rates, TwoParticlesIn2DWithTheFortranViscosity) {
+TEST(Rates, TwoParticlesIn2DWithTheFullViscosity) {
     SpatialSolverConfig<2> cfg      = twoGases<2>();
-    cfg.dissipation.viscosity       = Viscosity::fortran;
+    cfg.dissipation.viscosity       = Viscosity::full;
     expectTwoParticles<2, BVHSearch>(
         cfg, kPair2D,
         {{{1.2, 0.5610452922706813, 0.27413384663599194, {-1.6144387194930925, 0.08730965095165588}, 0.38100613989307874},
@@ -361,16 +361,16 @@ TYPED_TEST(Conservation, MomentumAndEnergyWithFullDissipationAndAcrossParts) {
     expectConserved<D>(cfg, true);
 }
 
-// The Fortran momentum dissipation uses the full v_ij while the energy term returns only ½ v_r²
+// The full momentum dissipation uses the whole v_ij while the energy term returns only ½ v_r²
 // (spec §7.4), so in 2D and 3D shear loses kinetic energy without heating: energy is exact in 1D only,
 // where v_ij = v_r r̂, or with α_v = 0.
-TYPED_TEST(Conservation, TheFortranViscosityConservesEnergyIn1DOnly) {
+TYPED_TEST(Conservation, TheFullViscosityConservesEnergyIn1DOnly) {
     constexpr int D            = TypeParam::value;
     SpatialSolverConfig<D> cfg = twoGases<D>();
-    cfg.dissipation.viscosity  = Viscosity::fortran;
+    cfg.dissipation.viscosity  = Viscosity::full;
     const Real energy_rate = expectConserved<D>(cfg, D == 1);
     if constexpr (D > 1) {
-        EXPECT_LT(energy_rate, -1e-6) << "the Fortran viscosity loses energy in 2D and 3D";
+        EXPECT_LT(energy_rate, -1e-6) << "the full viscosity loses energy in 2D and 3D";
     }
     cfg.dissipation.alpha_v = 0;
     expectConserved<D>(cfg, true);

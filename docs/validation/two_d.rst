@@ -64,7 +64,7 @@ Findings
 
 * **Every gate passes.** Orders (ρ, v, p, u): planar Sod 0.56, 0.60, 0.60, 0.57; Sedov 0.54, 0.47,
   0.87 (u diverges, as expected).
-* **The viscosity's direction matters in 2D.** With the Fortran's full-v\ :sub:`ij` viscosity,
+* **The viscosity's direction matters in 2D.** With the full-v\ :sub:`ij` viscosity (``viscosity: full``),
   Sedov lost 16–24 % of its energy by t = 0.25, more at higher resolution and independently of the
   time step, and the shock lagged. The radial form conserves energy exactly and became the default
   (:ref:`theory-viscosity`). Planar Sod is unaffected by the choice.

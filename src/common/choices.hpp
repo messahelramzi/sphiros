@@ -6,7 +6,7 @@
 namespace sphiros {
 
 /// The compressible formulation's discretisation (spec §4.4): it selects the matched density equation,
-/// momentum equation and Ω mass factor together. Values are the Fortran `pa_sph` codes.
+/// momentum equation and Ω mass factor together.
 enum class Discretisation { mass = 1, volume = 2, number_density = 4 };
 
 /// The time integrator (spec §4.5).

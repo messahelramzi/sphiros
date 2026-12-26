@@ -1,14 +1,12 @@
-// Liu's leapfrog (spec §6.2, §4.5), as in comp_sph_fortran's HALF_STEP / LEAP_FROG
-// (time_integration.f90), generalised to a variable dt. f stands for ρ, u and v:
+// Liu's leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt. f stands for ρ, u and v:
 //
 //   predict   fⁿ = f^{n−½} + (dt_{n−1}/2)·f'^{n−1},  then project(predict)
 //   evaluate  f'ⁿ at (xⁿ, fⁿ)                        (the rate evaluation; observers run after it)
 //   update    f^{n+½} = f^{n−½} + ((dt_{n−1} + dt_n)/2)·f'ⁿ, then project(update)
 //   drift     x^{n+1} = xⁿ + dt_n·v^{n+½}
 //
-// The cold start sets f^{−½} = f⁰ and dt_{−1} = 0, so the first update is the Fortran first step
-// f^{½} = f⁰ + (dt₀/2)·f'⁰. At a fixed dt every operation matches the Fortran bit for bit. After the
-// update the state fields hold f^{n+½}, as the Fortran's copies back do.
+// The cold start sets f^{−½} = f⁰ and dt_{−1} = 0, so the first update is the half step
+// f^{½} = f⁰ + (dt₀/2)·f'⁰. After the update the state fields hold f^{n+½}.
 //
 // The integrator sees only `particles` and the rate-evaluation seam: computeRates and project. It
 // knows nothing about SPH or plasticity.

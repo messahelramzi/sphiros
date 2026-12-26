@@ -18,7 +18,8 @@ each step is:
    :math:`\mathbf{x}^{n+1} = \mathbf{x}^n + \Delta t_n\,\mathbf{v}^{n+1/2}`.
 
 The first step starts from the initial state: :math:`f^{1/2} = f^0 + \tfrac12\Delta t_0\,\dot f^0`.
-There is one rate evaluation per step; at a fixed time step the scheme is the Fortran's.
+There is one rate evaluation per step; at a fixed time step it is the classic leapfrog of Liu and
+Liu (2003).
 
 The time step
 -------------

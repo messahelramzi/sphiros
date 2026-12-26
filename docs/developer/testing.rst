@@ -7,7 +7,7 @@ Every change is tested first (red, then green), at the public interface of a mod
 ``tests/particles``            the store: capacity, global ids, permutations, the (Part, cell) sort
 ``tests/eos``                  each EOS's values and round trip; mixed-type dispatch; the concept
 ``tests/kernels``              typed over every kernel and D: zero at and beyond κh, ∫W = 1,
-                               ∂W/∂h against finite differences; parity with the Fortran's kernel
+                               ∂W/∂h against finite differences; values against reference formulas
 ``tests/input``                every key parsed, every error refused with its message
 ``tests/neighbour_search``     neighbour sets against brute force with a jump in h, D = 1, 2, 3;
                                one callback per pair; the distributed search on several ranks
@@ -41,7 +41,7 @@ Writing tests
 -------------
 
 * Test behaviour through the public interface, not internals; name tests as statements
-  (``TheFortranViscosityConservesEnergyIn1DOnly``).
+  (``TheFullViscosityConservesEnergyIn1DOnly``).
 * Expected values come from an independent source: a hand calculation, a published value, an exact
   solution, never the code's own formula.
 * When a test passes on its first run, break the code on purpose and check that it fails (a

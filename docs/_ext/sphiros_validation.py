@@ -3,8 +3,7 @@
 When the build starts, every case of tests/validation/cases_1d.py and cases_2d.py gets, from the
 committed baselines (baseline_1d.json, baseline_2d.json, the values the CI regression gate holds):
 
-  validation/_generated/table_<case>.rst   an L1 table per resolution with the fitted orders, and for
-                                           the Fortran cases the Fortran's pressure L1 at each rung;
+  validation/_generated/table_<case>.rst   an L1 table per resolution with the fitted orders;
   validation/_generated/order_<case>.svg   L1 against resolution, log-log, with the fitted slopes,
                      and .pdf            as SVG for HTML and PDF for LaTeX (`.. image:: ….*` picks).
 
@@ -34,17 +33,15 @@ def _order(ns, values):
     return float(-np.polyfit(np.log(ns), np.log(values), 1)[0])
 
 
-def _table(title_column, rows, extra=None):
-    """A list-table: rows is [(rung label, particles or None, {field: L1}, extra cell or None)]."""
+def _table(title_column, rows):
+    """A list-table: rows is [(rung label, particles or None, {field: L1})]."""
     has_particles = any(r[1] is not None for r in rows)
     header = [title_column] + (["Particles"] if has_particles else []) + [LABELS[f] for f in FIELDS]
-    header += [extra] if extra else []
     lines = [".. list-table::", "   :header-rows: 1", "   :class: sphiros-numbers", ""]
     lines.append("   * - " + "\n     - ".join(header))
-    for label, particles, values, cell in rows:
+    for label, particles, values in rows:
         cells = [str(label)] + ([str(particles) if particles is not None else ""] if has_particles else [])
         cells += [values[f] if isinstance(values[f], str) else f"{values[f]:.3e}" for f in FIELDS]
-        cells += [cell if cell is not None else ""] if extra else []
         lines.append("   * - " + "\n     - ".join(cells))
     return "\n".join(lines) + "\n"
 
@@ -77,15 +74,15 @@ def _plot(path, ns, results, xlabel, gated):
     plt.close(fig)
 
 
-def _case(name, stored, rung_column, xlabel, particles=None, fortran=None):
+def _case(name, stored, rung_column, xlabel, particles=None):
     """The table and plot of one case from its stored {resolution: {field: L1}}: one row per rung (with
-    the Particle count and the Fortran's pressure L1 when given), then the fitted orders."""
+    the Particle count when given), then the fitted orders."""
     results = {int(n): v for n, v in stored.items()}
     ns = sorted(results)
-    rows = [(n, particles(n) if particles else None, results[n], fortran(n) if fortran else None) for n in ns]
+    rows = [(n, particles(n) if particles else None, results[n]) for n in ns]
     orders = {f: f"**{_order(ns, [results[n][f] for n in ns]):.2f}**" for f in FIELDS}
-    rows.append(("order", None, orders, None))
-    write_if_changed(OUT / f"table_{name}.rst", _table(rung_column, rows, "Fortran p" if fortran else None))
+    rows.append(("order", None, orders))
+    write_if_changed(OUT / f"table_{name}.rst", _table(rung_column, rows))
     _plot(OUT / f"order_{name}", ns, results, xlabel, ("rho", "p"))
 
 
@@ -93,14 +90,11 @@ def generate(app=None):
     sys.path.insert(0, str(VALIDATION))
     import cases_1d
     import cases_2d
-    import harness
 
     OUT.mkdir(parents=True, exist_ok=True)
     baseline_1d = json.loads((VALIDATION / "baseline_1d.json").read_text())
     for name, case in cases_1d.CASES.items():
-        def fortran(n, case=case):
-            return f"{harness.fortran_pressure_error(case, n):.3e}" if n in case.fortran else None
-        _case(name, baseline_1d[name], "N", "Particles N", fortran=fortran if case.fortran else None)
+        _case(name, baseline_1d[name], "N", "Particles N")
     baseline_2d = json.loads((VALIDATION / "baseline_2d.json").read_text())
     for name, case in cases_2d.CASES.items():
         _case(name, baseline_2d[name], "n", "Particles per unit length n", particles=case.particles)

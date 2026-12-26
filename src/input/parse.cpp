@@ -398,7 +398,7 @@ void Parser::parseSolver(const YAML::Node& root, SimulationInput& s) const {
         if (d["conductivity_across_parts"])
             c.conductivity_across_parts = boolean(d["conductivity_across_parts"], e, "conductivity_across_parts");
         c.viscosity = choice<Viscosity>(d, e, "viscosity",
-                                        {{"radial", Viscosity::radial}, {"fortran", Viscosity::fortran}},
+                                        {{"radial", Viscosity::radial}, {"full", Viscosity::full}},
                                         c.viscosity);  // the default lives in Dissipation
     }
 

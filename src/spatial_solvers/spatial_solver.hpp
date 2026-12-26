@@ -1,6 +1,6 @@
 // The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate
 // evaluation in place on the Particle store. This build covers Inviscid Parts and the number_density
-// discretisation (`pa_sph = 4`, int_force.f90, density.f90, art_visc.f90):
+// discretisation:
 //
 //   1 h = η(m/ρ)^{1/D}                                  owned
 //   2 EOS: p, c per Particle from its Part's EOS          owned
@@ -96,8 +96,8 @@ struct PassA {
 };
 
 /// Stage 6 (owned): Ω_i = 1 − (∂h/∂ρ) m_i Σ ∂W/∂h with ∂h/∂ρ = −h/(Dρ); dρ_i/dt = (m_i/Ω_i) Σ v_ij·∇W.
-/// Also starts pass B's accumulators: du/dt with the PdV term from continuity (defect #12: before the
-/// density diffusion), dv/dt = 0 and v_sig = 0.
+/// Also starts pass B's accumulators: du/dt with the PdV term from continuity (before the density
+/// diffusion is added), dv/dt = 0 and v_sig = 0.
 template <int D>
 struct FinishPassA {
     Kokkos::View<const Real*> mass, rho, h, p;
@@ -121,7 +121,7 @@ KOKKOS_INLINE_FUNCTION Real signalVelocity(Real c_i, Real c_j, Real v_r, Real be
 
 /// Pass B: momentum (number_density, σ = −pI), Price/Zisis dissipation on ρ, v and u for approaching
 /// pairs, and the largest v_sig,v of i. The momentum dissipation acts along v_r r̂ (radial) or v_ij
-/// (fortran), blended by a 0/1 factor (G-02).
+/// (full), blended by a 0/1 factor (G-02).
 template <int D, class K>
 struct PassB {
     K kernel;
@@ -164,7 +164,7 @@ struct PassB {
         const Real conducts  = static_cast<Real>(static_cast<int>(diss.conductivity_across_parts) |
                                                   static_cast<int>(part_id(i) == part_id(j)));
         const Real weight    = approach * mass(j) / rho_bar * F_hat;
-        const Real full_v    = static_cast<Real>(diss.viscosity == Viscosity::fortran);
+        const Real full_v    = static_cast<Real>(diss.viscosity == Viscosity::full);
 
         for (int k = 0; k < D; ++k) {
             const Real viscous = full_v * v_ij[k] + (1 - full_v) * v_r * x_ij[k] / r_safe;

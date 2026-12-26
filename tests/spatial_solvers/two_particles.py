@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 # Reference values for tests/spatial_solvers/rates.cpp (TwoParticles*): run with python3.
-# An independent transcription of spec §7.1-7.4 and the Fortran pa_sph = 4 routines (density.f90,
-# int_force.f90, art_visc.f90, sph_solver.f90) for two Particles with the cubic spline, eta = 1.2,
+# An independent transcription of spec §7.1-7.4 (number_density discretisation) for two Particles with the cubic spline, eta = 1.2,
 # IdealGas gamma = 1.4 and the default Price/Zisis coefficients. viscosity = 'radial' (the default, spec §7.4)
-# projects the momentum dissipation on r_ij, v_r r^; 'fortran' uses the full v_ij of art_visc.f90.
+# projects the momentum dissipation on r_ij, v_r r^; 'full' uses the full v_ij.
 from math import sqrt, pi
 
 def case(D, x, v, m, rho, u, part, conductivity_across_parts=True, viscosity='radial'):
@@ -33,7 +32,7 @@ def case(D, x, v, m, rho, u, part, conductivity_across_parts=True, viscosity='ra
         drd = 0
         if dot(vij, xij) < 0:
             drd = m[j]/rb*ar*(p[i]-p[j])/vs(br)*Fh
-            visc = vij if viscosity == 'fortran' else [vr*xk/r for xk in xij]
+            visc = vij if viscosity == 'full' else [vr*xk/r for xk in xij]
             dv = [d + m[j]/rb*av*vs(bv)*vk*Fh for d, vk in zip(dv, visc)]
             a_u = au if (conductivity_across_parts or part[i] == part[j]) else 0
             du -= m[j]/rb*(0.5*av*vs(bv)*vr**2 - a_u*vs(bu)*(u[i]-u[j]))*Fh
@@ -49,7 +48,7 @@ def show(name, out):
 show("1D", case(1, [[0.0], [1.0]], [[1.0], [-1.0]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 0]))
 show("1D, Parts 0 and 1, conductivity_across_parts = false",
      case(1, [[0.0], [1.0]], [[1.0], [-1.0]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 1], False))
-show("2D, Fortran viscosity", case(2, [[0.0, 0.0], [0.6, 0.3]], [[0.5, 0.2], [-0.4, 0.7]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 0],
-                                     viscosity='fortran'))
+show("2D, full viscosity", case(2, [[0.0, 0.0], [0.6, 0.3]], [[0.5, 0.2], [-0.4, 0.7]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 0],
+                                     viscosity='full'))
 show("2D", case(2, [[0.0, 0.0], [0.6, 0.3]], [[0.5, 0.2], [-0.4, 0.7]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 0]))
 show("1D, receding (no dissipation)", case(1, [[0.0], [1.0]], [[-1.0], [1.0]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 0]))

@@ -290,7 +290,7 @@ solver
 
 .. confval:: solver.dissipation
    :type: map
-   :default: the Fortran reference values
+   :default: the values listed under each key
 
    The Price/Zisis artificial dissipation of density, momentum and energy
    (:doc:`../theory/dissipation`). Each key is optional. The α set the strengths and the β the
@@ -343,8 +343,7 @@ solver
    :default: ``radial``
 
    The direction of the viscous force. ``radial`` projects it on the line between the Particles and
-   conserves total energy in every dimension. ``fortran`` uses the full relative velocity, as the
-   Fortran reference does: identical in 1D, but in 2D and 3D shear loses kinetic energy without
+   conserves total energy in every dimension. ``full`` uses the full relative velocity: identical in 1D, but in 2D and 3D shear loses kinetic energy without
    heating (:ref:`theory-viscosity`).
 
 .. confval:: solver.initial_density

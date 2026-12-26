@@ -14,11 +14,5 @@ same rank count; on another, the new partition reorders the neighbour sums, and 
 within a relative 1e-12 of its largest value (measured: 6e-16 in 2D, 4e-15 in 3D), as two
 uninterrupted runs on different rank counts do.
 
-**Backends.** The unit tests, the Fortran-parity tests and the end-to-end runs pass on OpenMP and
+**Backends.** The unit tests and the end-to-end runs pass on OpenMP and
 CUDA.
-
-**The Fortran reference.** Apart from the validation gates, ``sod_fortran`` runs the whole pipeline
-on the Fortran's 400-Particle air–air tube and compares the final state with the Fortran's, within
-tolerances about twice the measured differences: the two codes differ by design (the renormalised
-Gaussian, and the Fortran writing the half-step state), so the check is closeness, not bit parity
-(:doc:`../developer/testing`).

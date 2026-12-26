@@ -31,7 +31,7 @@ struct Good : KernelBase<Good> {
     KOKKOS_FUNCTION Real dWdhImpl(Real, Real) const { return 0; }
 };
 
-// No ∂W/∂h: the grad-h Ω term needs it for every kernel (defect #3, DEV-04).
+// No ∂W/∂h: the grad-h Ω term needs it for every kernel (DEV-04).
 struct NoDWdh : KernelBase<NoDWdh> {
     static constexpr const char* name = "NoDWdh";
     static constexpr std::array<Param, 0> params{};

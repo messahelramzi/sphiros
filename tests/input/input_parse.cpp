@@ -32,7 +32,7 @@ solver:
   discretisation:  number_density
   kernel:          {type: gaussian, eta: 1.2}
   dissipation:     {alpha_rho: 0.5, beta_rho: 1.0, alpha_v: 1.0, beta_v: 2.0,
-                    alpha_u: 0.5, beta_u: 1.0, conductivity_across_parts: true, viscosity: fortran}
+                    alpha_u: 0.5, beta_u: 1.0, conductivity_across_parts: true, viscosity: full}
   initial_density: {method: none}
 time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.2}
 boundaries:
@@ -91,7 +91,7 @@ TEST(InputParse, TheSpecExampleParsesIntoAResolvedSetup) {
     EXPECT_DOUBLE_EQ(s.solver.eta, 1.2);
     EXPECT_DOUBLE_EQ(s.solver.dissipation.beta_v, 2.0);
     EXPECT_TRUE(s.solver.dissipation.conductivity_across_parts);
-    EXPECT_EQ(s.solver.dissipation.viscosity, sphiros::Viscosity::fortran);
+    EXPECT_EQ(s.solver.dissipation.viscosity, sphiros::Viscosity::full);
 
     EXPECT_FALSE(s.time.dt.has_value());
     EXPECT_DOUBLE_EQ(*s.time.cfl, 0.3);
@@ -128,7 +128,7 @@ time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
     EXPECT_EQ(s.solver.kernel, (sphiros::kTagOf<sphiros::KernelTypes, sphiros::CubicSpline>));
     EXPECT_EQ(s.solver.discretisation, Discretisation::number_density);
     EXPECT_DOUBLE_EQ(s.solver.eta, 1.2);
-    EXPECT_DOUBLE_EQ(s.solver.dissipation.alpha_rho, 0.5);  // Fortran param.inc defaults
+    EXPECT_DOUBLE_EQ(s.solver.dissipation.alpha_rho, 0.5);  // the defaults
     EXPECT_DOUBLE_EQ(s.solver.dissipation.beta_u, 1.0);
     EXPECT_EQ(s.solver.dissipation.viscosity, sphiros::Viscosity::radial);  // energy-conserving (user, 2026-12-25)
     EXPECT_EQ(s.solver.initial_density.method, sphiros::input::InitialDensityMethod::none);
@@ -169,8 +169,8 @@ TEST(InputParse, AnUnknownTypeIsAnError) {
               "sod.yaml: solver.kernel: type: unknown kernel 'quintic' (known: gaussian, cubic_spline)");
     EXPECT_EQ(errorFor(withEdit("number_density", "density")),
               "sod.yaml: solver: discretisation: unknown value 'density' (known: mass, volume, number_density)");
-    EXPECT_EQ(errorFor(withEdit("viscosity: fortran}", "viscosity: full}")),
-              "sod.yaml: solver.dissipation: viscosity: unknown value 'full' (known: radial, fortran)");
+    EXPECT_EQ(errorFor(withEdit("viscosity: full}", "viscosity: tensor}")),
+              "sod.yaml: solver.dissipation: viscosity: unknown value 'tensor' (known: radial, full)");
 }
 
 TEST(InputParse, ADanglingNameIsAnError) {

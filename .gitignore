@@ -9,7 +9,6 @@ Makefile
 
 # IDE-specific files
 .vscode/
-comp_sph_fortran/
 .idea/
 *.iml
 

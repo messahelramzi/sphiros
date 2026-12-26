@@ -36,7 +36,7 @@ sphiros
 │   ├── eos/                      # EOS per point, dispatch and concept tests
 │   ├── input/                    # Input parsing and initial-Particle tests
 │   ├── io/                       # VTKHDF reader tests
-│   ├── kernels/                  # Kernel properties, Fortran parity and concept tests
+│   ├── kernels/                  # Kernel properties, reference values and concept tests
 │   ├── material_models/          # Material-model tests
 │   ├── neighbour_search/         # Neighbour sets against brute force, D = 1, 2, 3
 │   ├── particles/                # Particle store tests

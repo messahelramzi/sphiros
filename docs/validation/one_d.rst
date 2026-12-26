@@ -1,14 +1,12 @@
 One-dimensional shock tubes
 ===========================
 
-Four Riemann problems: the Fortran's 1D examples 01–03, converted to SPHiros input, and
-``examples/sod.yaml`` itself. Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
+Four Riemann problems: three two-material shock tubes (cases 01–03: air–air, water–water and
+water–air) and ``examples/sod.yaml`` itself. Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
 450 to 3600, its own layout with every spacing divided by 2, 4, 8), with slip walls at both ends.
 The cases and the gates are in ``tests/validation/cases_1d.py`` and ``test_gates_1d.py``.
 
-The tables give the L1 error of each field per resolution, the observed order (bold) and, for the
-Fortran cases, the Fortran's pressure L1 at the same resolution, from its archived results
-(``tests/validation/data/fortran_1d``).
+The tables give the L1 error of each field per resolution and the observed order (bold).
 
 Sod (``examples/sod.yaml``)
 ---------------------------
@@ -32,17 +30,16 @@ Case 01: air–air
 ----------------
 
 γ = 5/3; the Sod states (ρ, p = 1, 1 | 0.125, 0.1) at x = 0.5; equal spacing on both sides, so the
-masses jump at the contact; t = 0.2. The Fortran's fixed time step dt = 1e-4 at 400 Particles, halved
-with each refinement: a fixed 1e-4 would break the CFL limit at 3200 Particles (dt v\ :sub:`sig`/h ≈ 0.7
-at the contact) and the run blows up, which is not a defect of either code; halving keeps the 400
-rung's 0.08.
+masses jump at the contact; t = 0.2. A fixed time step dt = 1e-4 at 400 Particles, halved with each
+refinement: a fixed 1e-4 would break the CFL limit at 3200 Particles (dt v\ :sub:`sig`/h ≈ 0.7 at the
+contact) and the run blows up; halving keeps the 400 rung's 0.08.
 
 .. include:: _generated/table_01_air_air.rst
 
 .. figure:: figures/01_air_air_profiles.*
    :width: 95%
 
-   Case 01 at t = 0.2, at 400, 800, 1600 and 3200 Particles, and the Fortran's pressure at 3200.
+   Case 01 at t = 0.2, at 400, 800, 1600 and 3200 Particles.
 
 .. figure:: _generated/order_01_air_air.*
    :width: 60%
@@ -63,15 +60,12 @@ Stiffened gas (γ = 7.15, :math:`p_\infty` = 3309), ρ = 1 on both sides, p = 10
 .. figure:: figures/02_water_water_profiles.*
    :width: 95%
 
-   Case 02 at t = 0.01, at 400, 800, 1600 and 3200 Particles, and the Fortran's pressure at 3200.
+   Case 02 at t = 0.01, at 400, 800, 1600 and 3200 Particles.
 
 .. figure:: _generated/order_02_water_water.*
    :width: 60%
 
    L1 against N.
-
-The pressure L1 is within the Fortran's + 10 % on every rung, and below it on every rung but the
-finest (4.26 against 4.22).
 
 Case 03: water–air
 ------------------
@@ -85,14 +79,12 @@ material interface; t = 2.29e-4; CFL 0.3.
 .. figure:: figures/03_water_air_profiles.*
    :width: 95%
 
-   Case 03 at t = 2.29e-4, at 400, 800, 1600 and 3200 Particles, and the Fortran's pressure at 3200.
+   Case 03 at t = 2.29e-4, at 400, 800, 1600 and 3200 Particles.
 
 .. figure:: _generated/order_03_water_air.*
    :width: 60%
 
    L1 against N.
-
-At 3200 Particles the pressure L1 is 8.9e5, against the Fortran's 2.1e6.
 
 Findings
 --------
@@ -102,7 +94,7 @@ Findings
 * **Conductivity between Parts.** With ``conductivity_across_parts: false``, every L1 of cases 02
   and 03 is lower on every rung; on case 03 at 3200 Particles, ρ 0.53 against 3.1, u 2.7e2 against
   3.4e3, p 6.3e5 against 8.9e5, and the orders rise to about 1. It is the recommended setting for
-  multi-material runs; the default stays ``true``, the Fortran's behaviour.
+  multi-material runs; the default stays ``true``.
 * **The density initialiser** (``initial_density: summation``) does not help these cases: it is
   worse on 01 and 03 (it smears the mass jump at the contact) and neutral on 02 and Sod.
 

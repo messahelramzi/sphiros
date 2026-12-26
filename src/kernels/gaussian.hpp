@@ -1,7 +1,7 @@
-// Gaussian kernel, truncated at κ = 3 and renormalised over that support (spec §4.3, defect #4).
+// Gaussian kernel, truncated at κ = 3 and renormalised over that support (spec §4.3).
 //
-// Same shape and derivatives as the Fortran (comp_sph_fortran/source/kernel.f90, skf = 1: wij, dwdxi,
-// dwdhi), with σ_D = 1 / Z_D, Z_D = ∫_{q<3} exp(−q²) dV, in place of the Fortran π^{−D/2}:
+// σ_D = 1 / Z_D with Z_D = ∫_{q<3} exp(−q²) dV, in place of the untruncated π^{−D/2}, so W integrates
+// to exactly 1 over its support:
 //   W = σ_D / h^D · exp(−q²),   F = −2 σ_D / h^{D+2} · exp(−q²),   ∂W/∂h = σ_D / h^{D+1} · exp(−q²) (2q² − D).
 #pragma once
 
@@ -19,7 +19,7 @@ struct Gaussian : KernelBase<Gaussian> {
     static constexpr Real kappa = 3.0;
 
     /// 1 / Z_D: Z_1 = √π erf 3, Z_2 = π (1 − e⁻⁹), Z_3 = π^{3/2} erf 3 − 6π e⁻⁹ (erf is not constexpr,
-    /// so the values are literals; kernel_fortran_parity.cpp recomputes them).
+    /// so the values are literals; kernel_reference_values.cpp recomputes them).
     template <int D>
     KOKKOS_FUNCTION static constexpr Real sigma() {
         static_assert(D >= 1 && D <= 3);

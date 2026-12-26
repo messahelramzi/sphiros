@@ -5,5 +5,5 @@ function(add_kernel_test target_name source_file)
 endfunction()
 
 add_kernel_test(kernel_properties kernel_properties.cpp)
-add_kernel_test(kernel_fortran_parity kernel_fortran_parity.cpp)
+add_kernel_test(kernel_reference_values kernel_reference_values.cpp)
 add_kernel_test(kernel_concept kernel_concept.cpp)

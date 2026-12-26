@@ -14,7 +14,7 @@ star-region pressure solves :math:`f_L(p^*) + f_R(p^*) + v_R - v_L = 0`; the sol
 sampled at :math:`x/t`, giving ρ, v, p and u through every wave. Vacuum is not handled.
 
 Its tests check the star states of Toro's five ideal-gas tests (his Table 4.2), the Sod wave
-positions, the Fortran's exact water–air profile (case 03), the Rankine–Hugoniot conditions across
+positions, an independent exact water–air profile (case 03), the Rankine–Hugoniot conditions across
 the shocks, the rarefaction fans' isentropy and continuity, the reduction of the stiffened gas to the
 ideal gas at :math:`p_\infty = 0`, and the refusal of a vacuum-generating pair.
 

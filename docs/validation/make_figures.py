@@ -57,7 +57,7 @@ def four_panels():
 
 
 def profiles_1d(case, rungs, work, name):
-    """ρ, v, p, u against x at the given refinements, with the exact solution (and the Fortran's p)."""
+    """ρ, v, p, u against x at the given refinements, with the exact solution."""
     fig, ax = four_panels()
     left, right = case.exact_states()
     x = np.linspace(*case.domain, 4001)
@@ -67,18 +67,12 @@ def profiles_1d(case, rungs, work, name):
         for f in harness.FIELDS:
             ax[f].plot(s["x"][o], s[f][o], **style, label=f"SPHiros, N = {case.particles(r)}")
     exact = dict(zip(harness.FIELDS, sample(left, right, case.interface, s["time"], x)))
-    n_fine = case.particles(rungs[-1])
-    if n_fine in case.fortran:
-        data = np.loadtxt(harness.HERE / case.fortran[n_fine][0], skiprows=1)
-        ax["p"].plot(data[:, 0], data[:, 1], color="#7a7a7a", lw=0.8, ls="--", label=f"Fortran, N = {n_fine}")
     for f in harness.FIELDS:
         ax[f].plot(x, exact[f], **EXACT)
         ax[f].set_title(LABELS[f])
         ax[f].set_xlabel("x")
         ax[f].grid(lw=0.3, alpha=0.5)
     ax["rho"].legend(frameon=False)
-    if n_fine in case.fortran:
-        ax["p"].legend(frameon=False)
     fig.suptitle(f"{case.name} at t = {s['time']:.4g}", fontsize=9)
     save(fig, name)
 

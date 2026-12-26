@@ -1,13 +1,13 @@
 // Mirror-plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the
-// ghost refresh. Promoted from the Fortran ghost_ routine (neighbour.f90:230-359), generalised:
+// ghost refresh:
 //
 //  - Sources are every Particle already in the store (Owned, then MPI Ghosts). A source within κh_max
 //    of a plane gets one image per *image set*: a non-empty set of mutually orthogonal planes it is
 //    within reach of. One plane is a face image; two are a 2D corner or a 3D edge; three a 3D vertex.
 //  - An image is the successive reflections in its planes (orthogonal reflections commute). For two
-//    orthogonal planes in 2D this is the Fortran point reflection through their intersection, and the
-//    velocity is the two plane rules in turn: stick ∘ stick = +v and slip ∘ slip = −v, as in the
-//    Fortran, and a slip/stick corner is well defined.
+//    orthogonal planes in 2D this is the point reflection through their intersection, and the
+//    velocity is the two plane rules in turn: stick ∘ stick = +v and slip ∘ slip = −v, and a slip/stick
+//    corner is well defined.
 //  - Planes must be pairwise orthogonal or parallel; parallel planes never share an image set.
 //  - Per plane, with R = I − 2nnᵀ: x' = p + R(x − p); slip v' = Rv, stick v' = −v. s' = RsR for both
 //    rules (a reflected stress field). ∇v follows the velocity rule: R∇vR for slip, −∇vR for stick.

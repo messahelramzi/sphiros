@@ -3,7 +3,6 @@
 In 1D, L1 errors are cell-width weighted: each Particle stands for the interval between the midpoints
 to its neighbours (the end cells reach the walls), so
     L1(f) = Σ_i w_i |f_i − f_exact(x_i)| / (b − a).
-The same norm is applied to the Fortran's archived profiles, so the two are compared like for like.
 In 2D the weight is each Particle's SPH volume V_i = m_i / ρ_i:
     L1(f) = Σ_i V_i |f_i − f_exact(x_i)| / Σ_i V_i.
 
@@ -88,16 +87,6 @@ def errors_2d(case, state):
     exact, ours = case.exact(state), case.numerical(state)
     volume = state["mass"] / state["rho"]
     return {k: float(np.sum(volume * np.abs(ours[k] - exact[k])) / np.sum(volume)) for k in FIELDS}
-
-
-def fortran_pressure_error(case, n):
-    """Pressure L1 of the Fortran's archived profile at n Particles, at the time of that file."""
-    path, time = case.fortran[n]
-    data = np.loadtxt(HERE / path, skiprows=1)
-    left, right = case.exact_states()
-    exact = sample(left, right, case.interface, time, data[:, 0])[2]
-    lo, hi = case.domain
-    return l1(data[:, 0], data[:, 1], exact, lo, hi)
 
 
 def check_baseline(path, name, results, fields, margin):

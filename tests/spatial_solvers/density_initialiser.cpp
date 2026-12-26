@@ -129,7 +129,7 @@ std::vector<Real> oracle(const std::vector<Seed>& seeds, const std::vector<std::
 }
 
 /// A 1D tube on [0, 1] with slip mirrors at both ends: 20 Particles at ρ = 1 and 20 at ρ = 0.125, all
-/// at spacing 0.025 (the Fortran case 01 layout, coarser).
+/// at spacing 0.025 (the case 01 layout, coarser).
 std::vector<Seed> tube() {
     std::vector<Seed> s;
     for (int i = 0; i < 40; ++i) {

@@ -2,15 +2,13 @@ Validation
 ==========
 
 SPHiros is validated against **exact solutions**, not against another code: the exact Riemann
-solution for shock tubes and the exact Sedov–Taylor solution for blast waves. The Fortran code it
-replaces is a secondary check only: SPHiros must be no worse than it.
+solution for shock tubes and the exact Sedov–Taylor solution for blast waves.
 
-Every case runs on a resolution ladder, and four gates hold in CI:
+Every case runs on a resolution ladder, and these gates hold in CI:
 
 * the L1 error of ρ, v, p and u is measured at the final time on every rung;
 * the observed **order of convergence** of ρ and p is at least 0.5 (a shock-capturing scheme is
   first order at best at discontinuities, and SPH contacts converge slowly);
-* on the Fortran cases, the pressure L1 is at most the Fortran's + 10 % on every rung;
 * no L1 grows more than 5 % above the stored values, ``tests/validation/baseline_1d.json`` and
   ``baseline_2d.json``: a regression gate.
 
@@ -57,8 +55,7 @@ In 1D the error of a field f is weighted by each Particle's share of the domain 
 
    L_1(f) = \frac{1}{b - a}\sum_i w_i\,\big|f_i - f_\text{exact}(x_i)\big|,
 
-:math:`w_i` being the width of the cell between the midpoints to its neighbours (the same formula is
-applied to the Fortran's archived profiles). In 2D it is weighted by the SPH volume,
+:math:`w_i` being the width of the cell between the midpoints to its neighbours. In 2D it is weighted by the SPH volume,
 :math:`L_1(f) = \sum_i V_i |f_i - f_\text{exact}(\mathbf{x}_i)| / \sum_i V_i` with
 :math:`V_i = m_i/\rho_i`. The order is the slope of a least-squares line through
 :math:`(\log N, -\log L_1)`.

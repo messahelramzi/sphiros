@@ -1,7 +1,7 @@
 Artificial dissipation
 ======================
 
-Shocks need dissipation. SPHiros uses the Price/Zisis form of the Fortran reference: artificial
+Shocks need dissipation. SPHiros uses the Price/Zisis form: artificial
 viscosity on the momentum, artificial conductivity on the energy and artificial diffusion on the
 density, all driven by a signal velocity and switched on only between approaching Particles.
 
@@ -29,7 +29,7 @@ where :math:`\chi_{ij}` is 1, or 0 for Particles of different Parts when
 :confval:`solver.dissipation.conductivity_across_parts` is ``false``.
 
 The density diffusion is driven by the pressure difference, not the density difference, so it
-vanishes at a contact in pressure equilibrium. The defaults are the Fortran's: α\ :sub:`ρ` = 0.5,
+vanishes at a contact in pressure equilibrium. The defaults are α\ :sub:`ρ` = 0.5,
 β\ :sub:`ρ` = 1, α\ :sub:`v` = 1, β\ :sub:`v` = 2, α\ :sub:`u` = 0.5, β\ :sub:`u` = 1
 (:confval:`solver.dissipation`).
 
@@ -39,15 +39,15 @@ The viscosity's direction
 -------------------------
 
 The momentum term above acts along the line between the Particles, :math:`v_r\hat{\mathbf{r}}`
-(``viscosity: radial``, the default). The Fortran uses the full relative velocity
-:math:`\mathbf{v}_{ij}` instead (``viscosity: fortran``). In 1D the two are the same.
+(``viscosity: radial``, the default). ``viscosity: full`` uses the full relative velocity
+:math:`\mathbf{v}_{ij}` instead. In 1D the two are the same.
 
 In 2D and 3D they differ in energy. Every pair term is antisymmetric, so momentum is conserved
 either way. The work the viscosity does on the kinetic energy is
 :math:`\tfrac12\sum_{ij} c_{ij} v_r^2` for the radial form, and the heating term returns exactly
 that, :math:`\tfrac12\alpha_v v_\text{sig} v_r^2`: total energy is conserved. With the full
 :math:`\mathbf{v}_{ij}` the work is :math:`\tfrac12\sum_{ij} c_{ij}|\mathbf{v}_{ij}|^2`, and its
-shear part leaves the system unheated. On the 2D Sedov–Taylor blast the Fortran form lost 16–24 % of
+shear part leaves the system unheated. On the 2D Sedov–Taylor blast the full form lost 16–24 % of
 the energy by the end, more at higher resolution and independently of the time step, and the shock
 lagged (its radius goes as :math:`E^{1/4}`). Hence the radial default (:doc:`../validation/two_d`).
 

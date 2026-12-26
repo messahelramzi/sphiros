@@ -1,7 +1,7 @@
 // Liu's leapfrog behind the TimeIntegrator seam (spec §6.2, build ticket 09), driven by hand-made rate
 // functions instead of the SPH solver:
-//  - at a fixed dt, the Fortran HALF_STEP / LEAP_FROG loop (time_integration.f90), transcribed
-//    literally below, is reproduced bit for bit;
+//  - at a fixed dt, the textbook fixed-step leapfrog loop (Liu and Liu 2003), written out literally
+//    below, is reproduced bit for bit;
 //  - with a variable dt and constant rates, x is quadratic and v, ρ, u are linear in t, which the
 //    variable-dt generalisation must reproduce exactly;
 //  - project(predict) follows the predictor and project(update) the update.
@@ -131,16 +131,16 @@ Particles<D> seeded(std::size_t n) {
     return p;
 }
 
-/// time_integration.f90 at a fixed dt, transcribed literally (single rank, no XSPH: av_sph = 0):
-/// a solver call, HALF_STEP, the drift, copies into the half arrays; then per step HALF_STEP, a solver
-/// call, LEAP_FROG, and the copies back.
+/// The fixed-dt leapfrog loop, written literally (no XSPH): rates, a half step, the drift, copies into
+/// the half arrays; then per step a half step from the half arrays, rates, the full step of the half
+/// arrays with the drift, and the copies back.
 template <int D>
-State<D> fortranLoop(State<D> s, Real dt, int steps) {
+State<D> referenceLoop(State<D> s, Real dt, int steps) {
     std::vector<Real> drho, du;
     std::vector<std::vector<Real>> dv;
     const std::size_t n = s.rho.size();
-    handMadeRates<D>(s, drho, du, dv);  // COMP_SPH_SOLVER
-    for (std::size_t i = 0; i < n; ++i) {  // HALF_STEP
+    handMadeRates<D>(s, drho, du, dv);  // rates
+    for (std::size_t i = 0; i < n; ++i) {  // half step
         s.rho[i] = s.rho[i] + 0.5 * dt * drho[i];
         for (int k = 0; k < D; ++k) s.v[i][k] = s.v[i][k] + 0.5 * dt * dv[i][k];
         s.u[i] = s.u[i] + 0.5 * dt * du[i];
@@ -149,13 +149,13 @@ State<D> fortranLoop(State<D> s, Real dt, int steps) {
         for (int k = 0; k < D; ++k) s.x[i][k] = s.x[i][k] + dt * s.v[i][k];
     s.rho_half = s.rho, s.u_half = s.u, s.v_half = s.v;
     for (int step = 1; step < steps; ++step) {
-        for (std::size_t i = 0; i < n; ++i) {  // HALF_STEP
+        for (std::size_t i = 0; i < n; ++i) {  // half step
             s.rho[i] = s.rho[i] + 0.5 * dt * drho[i];
             for (int k = 0; k < D; ++k) s.v[i][k] = s.v[i][k] + 0.5 * dt * dv[i][k];
             s.u[i] = s.u[i] + 0.5 * dt * du[i];
         }
-        handMadeRates<D>(s, drho, du, dv);  // COMP_SPH_SOLVER
-        for (std::size_t i = 0; i < n; ++i) {  // LEAP_FROG
+        handMadeRates<D>(s, drho, du, dv);  // rates
+        for (std::size_t i = 0; i < n; ++i) {  // full step
             s.rho_half[i] = s.rho_half[i] + dt * drho[i];
             for (int k = 0; k < D; ++k) s.v_half[i][k] = s.v_half[i][k] + dt * dv[i][k];
             s.u_half[i] = s.u_half[i] + dt * du[i];
@@ -181,11 +181,11 @@ Clock runSteps(Particles<D>& p, Solver& solver, const std::vector<Real>& dts) {
 }
 
 template <int D>
-void expectFortranBitForBit() {
+void expectReferenceLoopBitForBit() {
     constexpr Real dt = 1.0e-4;
     constexpr int steps = 50;
     Particles<D> p           = seeded<D>(5);
-    const State<D> expected  = fortranLoop<D>(stateOf<D>(p), dt, steps);
+    const State<D> expected  = referenceLoop<D>(stateOf<D>(p), dt, steps);
     HandMadeSolver<D> solver;
     const Clock clock = runSteps<D>(p, solver, std::vector<Real>(steps, dt));
     EXPECT_EQ(clock.step, steps);
@@ -205,8 +205,8 @@ void expectFortranBitForBit() {
     }
 }
 
-TEST(Leapfrog, ReproducesTheFortranLoopBitForBitAtAFixedDt1D) { expectFortranBitForBit<1>(); }
-TEST(Leapfrog, ReproducesTheFortranLoopBitForBitAtAFixedDt2D) { expectFortranBitForBit<2>(); }
+TEST(Leapfrog, ReproducesTheReferenceLoopBitForBitAtAFixedDt1D) { expectReferenceLoopBitForBit<1>(); }
+TEST(Leapfrog, ReproducesTheReferenceLoopBitForBitAtAFixedDt2D) { expectReferenceLoopBitForBit<2>(); }
 
 /// Constant rates a (ρ), b (u), g (v): the exact solution is ρ = ρ₀ + a t, u = u₀ + b t, v = v₀ + g t,
 /// x = x₀ + v₀ t + g t²/2.

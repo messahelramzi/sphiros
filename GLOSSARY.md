@@ -69,13 +69,13 @@ Going on with a Simulation from a Checkpoint (`--restart`), on any number of pro
 _Avoid_: Resume, reload
 
 **Artificial viscosity**:
-The dissipation that turns kinetic energy into internal energy across shocks: a pair term on dv/dt and its heating on du/dt, for approaching pairs. SPHiros applies it along the line between the two Particles (`radial`, the default), so the heating returns exactly the work it takes; `fortran` is the full-velocity form of the Fortran code.
+The dissipation that turns kinetic energy into internal energy across shocks: a pair term on dv/dt and its heating on du/dt, for approaching pairs. SPHiros applies it along the line between the two Particles (`radial`, the default), so the heating returns exactly the work it takes; `full` applies it along the full relative velocity, which loses the shear work in 2D and 3D.
 _Avoid_: Shock viscosity, AV, numerical viscosity
 
 **Resolution ladder**:
-One validation case run at successively finer resolutions, each twice the last (in 1D, the Fortran cases at 400 to 3200 Particles and sod.yaml at 450 to 3600; in 2D, Particles per unit length), to measure the error against the exact solution and its order of convergence.
+One validation case run at successively finer resolutions, each twice the last (in 1D, cases 01–03 at 400 to 3200 Particles and sod.yaml at 450 to 3600; in 2D, Particles per unit length), to measure the error against the exact solution and its order of convergence.
 _Avoid_: Refinement study, sweep
 
 **Validation gate**:
-A check CI enforces on a resolution ladder: on every case, an order of convergence of at least 0.5 for ρ and p and no error more than 5 % above its stored baseline; on the Fortran 1D cases, the pressure error within the Fortran's + 10 %; on planar Sod in 2D, a transverse velocity that stays at round-off.
+A check CI enforces on a resolution ladder: on every case, an order of convergence of at least 0.5 for ρ and p and no error more than 5 % above its stored baseline; on planar Sod in 2D, a transverse velocity that stays at round-off.
 _Avoid_: Threshold, benchmark

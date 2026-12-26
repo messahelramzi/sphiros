@@ -18,9 +18,8 @@ Gaussian (``gaussian``)
 truncated at κ = 3 and **renormalised over that support**:
 :math:`\sigma_D = 1/Z_D` with :math:`Z_D = \int_{q<3} e^{-q^2}\,\mathrm{d}V`, so
 :math:`Z_1 = \sqrt{\pi}\,\mathrm{erf}\,3`, :math:`Z_2 = \pi(1 - e^{-9})`,
-:math:`Z_3 = \pi^{3/2}\mathrm{erf}\,3 - 6\pi e^{-9}`. The Fortran used the untruncated
-:math:`\pi^{-D/2}`, so its kernel integrated to slightly less than one (its defect #4, the only
-defect fix that changes the Sod results).
+:math:`Z_3 = \pi^{3/2}\mathrm{erf}\,3 - 6\pi e^{-9}`. With the untruncated normalisation
+:math:`\pi^{-D/2}` the truncated kernel would integrate to slightly less than one.
 
 Cubic spline (``cubic_spline``)
 -------------------------------

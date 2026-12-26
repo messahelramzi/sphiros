@@ -1,7 +1,7 @@
 // The ghost-refresh seam with the mirror provider on one rank (spec §8, build ticket 07). Expected
 // ghosts are hand-worked literals: reflected positions, slip (normal velocity reflected) and stick
 // (v_g = −v) velocities, corner/edge/vertex images as successive reflections in orthogonal planes
-// (the Fortran 2D corner rule, neighbour.f90:306-359), carried fields copied from the source, s and
+// (in 2D, the point reflection through the corner), carried fields copied from the source, s and
 // ∇v reflected, and halo point 2 copying Ω from each ghost's source.
 #include <gtest/gtest.h>
 
@@ -276,8 +276,8 @@ TEST(MirrorGhosts, Corner2DComposesMixedSlipAndStick) {
                      {1, {-0.05, 0.5}, {-3, 4}}});
 }
 
-// The Fortran 2D corner rule: v_g = −v with slip on both planes, v_g = +v with stick on both.
-TEST(MirrorGhosts, Corner2DMatchesTheFortranRule) {
+// The 2D corner rule: v_g = −v with slip on both planes, v_g = +v with stick on both.
+TEST(MirrorGhosts, Corner2DFollowsThePointReflectionRule) {
     for (const MirrorType type : {MirrorType::slip, MirrorType::stick}) {
         Particles<2> p = makeParticles<2>({{{0.95, 0.9}, {1, 2}, 0.1}});
         GhostRefresh<2> refresh({{{1, 1}, {1, 0}, type}, {{1, 1}, {0, 1}, type}});

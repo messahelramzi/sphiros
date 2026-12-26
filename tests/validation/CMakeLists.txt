@@ -1,8 +1,3 @@
-add_executable(sod_fortran sod_fortran.cpp)
-target_link_libraries(sod_fortran PRIVATE sphiros_mpi_gtest_main SPHiros::driver)
-target_compile_definitions(sod_fortran PRIVATE SPHIROS_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
-gtest_discover_tests(sod_fortran)
-
 # The Python validation suite (spec §12, tickets 11 and 14): pytest with numpy and h5py, run by
 # SPHIROS_TEST_PYTHON (see tests/io/CMakeLists.txt; CI sets it in the Release job). The exact-solver
 # tests (Riemann, Sedov) are quick and unlabelled; the 1D and 2D gates run the resolution ladders (about

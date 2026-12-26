@@ -1,5 +1,6 @@
 """The exact Riemann solver against published values: Toro's five ideal-gas tests (Table 4.2, γ = 1.4)
-and the water–air shock tube of the Fortran's case 03 (its exact profile, results/exact_water_air_pressure.txt)."""
+and the water–air shock tube of case 03, against the star pressure and wave positions of an independent
+exact solution."""
 import numpy as np
 import pytest
 
@@ -43,13 +44,13 @@ def test_the_fan_is_isentropic_and_continuous():
     assert np.all(np.diff(rho) < 0) and np.all(np.diff(v) > 0)
 
 
-def test_water_air_matches_the_fortran_exact_profile():
+def test_water_air_matches_the_reference_exact_profile():
     water = State(1000.0, 0.0, 1.0e9, 4.4, 6.0e8)
     air = State(50.0, 0.0, 1.0e5, 1.4, 0.0)
     p, u = star(water, air)
     assert p == pytest.approx(1.4191e7, rel=5e-5)
     t, x0 = 2.29e-4, 0.7
-    # Wave positions of the Fortran's exact file: rarefaction head and tail, contact, shock.
+    # Reference wave positions: rarefaction head and tail, contact, shock.
     assert x0 - water.c * t == pytest.approx(0.0923943, abs=2e-6)
     assert x0 + u * t == pytest.approx(0.810518, abs=2e-6)
     rho, v, pr, e = sample(water, air, x0, t, [0.833719 - 1e-6, 0.833719 + 1e-6])
