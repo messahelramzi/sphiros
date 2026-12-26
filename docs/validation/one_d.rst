@@ -95,7 +95,44 @@ Findings
   and 03 is lower on every rung; on case 03 at 3200 Particles, ρ 0.53 against 3.1, u 2.7e2 against
   3.4e3, p 6.3e5 against 8.9e5, and the orders rise to about 1. It is the recommended setting for
   multi-material runs; the default stays ``true``.
-* **The density initialiser** (``initial_density: summation``) does not help these cases: it is
-  worse on 01 and 03 (it smears the mass jump at the contact) and neutral on 02 and Sod.
+* **The density initialiser** (``initial_density: summation``) is neutral on cases 01–03 (every
+  L1 within 1 % at 3200 Particles) and slightly better on Sod (v 2.3e-3 against 2.8e-3 at 3600).
+  With ``number_density`` its sum is weighted by the Particle's own mass, as Ω is; until build
+  ticket 17 it used the neighbours' masses, and was worse on 01 and 03.
 
-These variants run in the suite and appear in its report; only the defaults are gated.
+These variants run in the suite and appear in its report; only the defaults and the discretisations
+below are gated.
+
+.. _validation-discretisations:
+
+The three discretisations
+-------------------------
+
+Every case also runs with ``discretisation: mass`` and ``volume`` (:doc:`../theory/equations`), with
+the same gates and baselines of their own. The tables give each discretisation's L1 at the finest
+rung and its observed orders; the figures above are ``number_density``'s.
+
+.. rubric:: Sod (equal masses)
+
+.. include:: _generated/compare_sod.rst
+
+.. rubric:: Case 01: air–air (masses 8:1 across the contact)
+
+.. include:: _generated/compare_01_air_air.rst
+
+.. rubric:: Case 02: water–water (equal masses)
+
+.. include:: _generated/compare_02_water_water.rst
+
+.. rubric:: Case 03: water–air (masses 20:1); ``volume`` with the density summation
+
+.. include:: _generated/compare_03_water_air.rst
+
+* **Equal masses make the forms agree.** On Sod and case 02 every Particle has the same mass, and
+  ``mass`` gives exactly the ``number_density`` errors; ``volume`` differs only slightly (its weights
+  are volumes, which the densities make unequal).
+* **Across a mass jump ``number_density`` is the most accurate** on case 01 (ρ L1 1.2e-3 against
+  1.6e-3 for ``mass`` at 3200 Particles) and comparable on case 03, which is why it is the default.
+* **Case 03 with ``volume``** converges in ρ at order 0.40 only: its contact error stalls at the
+  finest rung. With the density summation the order is 0.60, so the gated ``volume`` run of case 03
+  uses it; the run without it is in the suite's report.

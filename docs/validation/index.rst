@@ -12,6 +12,9 @@ Every case runs on a resolution ladder, and these gates hold in CI:
 * no L1 grows more than 5 % above the stored values, ``tests/validation/baseline_1d.json`` and
   ``baseline_2d.json``: a regression gate.
 
+The cases run with each of the three discretisations (:ref:`validation-discretisations`); the
+figures show the default, ``number_density``.
+
 The tables and convergence plots in this chapter are generated from those stored values when the
 documentation is built, so they are the numbers CI enforces. The profile figures come from the runs
 (``docs/validation/make_figures.py``).
@@ -33,7 +36,8 @@ Running the suite
    cmake --build build
    ctest --test-dir build -L validation --output-on-failure
 
-The 1D ladder takes a few minutes, the 2D ladder about four minutes on 16 OpenMP threads. Each run
+The 1D ladders take about 15 minutes, the 2D ladders about eight on 16 OpenMP threads (three
+discretisations each). Each run
 is cached in ``build/tests/validation/runs_1d`` and ``runs_2d`` (its input, log and output) and
 repeated only if its input or the binary changes. Each suite also writes a report of every L1, the
 ungated variants included (``validation_1d_report.md``, ``validation_2d_report.md``).

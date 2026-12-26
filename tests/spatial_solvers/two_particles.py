@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # Reference values for tests/spatial_solvers/rates.cpp (TwoParticles*): run with python3.
-# An independent transcription of spec §7.1-7.4 (number_density discretisation) for two Particles with the cubic spline, eta = 1.2,
+# An independent transcription of spec §7.1-7.4 (the three discretisations, §4.4) for two Particles with the cubic spline, eta = 1.2,
 # IdealGas gamma = 1.4 and the default Price/Zisis coefficients. viscosity = 'radial' (the default, spec §7.4)
 # projects the momentum dissipation on r_ij, v_r r^; 'full' uses the full v_ij.
 from math import sqrt, pi
 
-def case(D, x, v, m, rho, u, part, conductivity_across_parts=True, viscosity='radial'):
+def case(D, x, v, m, rho, u, part, conductivity_across_parts=True, viscosity='radial', disc='number_density'):
     sig = {1: 2/3, 2: 10/(7*pi), 3: 1/pi}[D]
     f  = lambda q: max(2-q, 0)**3/4 - max(1-q, 0)**3
     fp = lambda q: -0.75*max(2-q, 0)**2 + 3*max(1-q, 0)**2
@@ -18,14 +18,24 @@ def case(D, x, v, m, rho, u, part, conductivity_across_parts=True, viscosity='ra
     p = [(gam-1)*rho[i]*u[i] for i in range(2)]
     c = [sqrt(gam*p[i]/rho[i]) for i in range(2)]
     r = sqrt(dot([a-b for a, b in zip(x[0], x[1])], [a-b for a, b in zip(x[0], x[1])]))
-    Om = [1 + h[i]/(D*rho[i])*m[i]*(dWdh(0, h[i]) + dWdh(r, h[i])) for i in range(2)]
+    # Omega's mass factor m_*: m_i for number_density, m_j otherwise (the self term has m_i either way).
+    m_star = lambda i, j: m[i] if disc == 'number_density' else m[j]
+    Om = [1 + h[i]/(D*rho[i])*(m[i]*dWdh(0, h[i]) + m_star(i, 1-i)*dWdh(r, h[i])) for i in range(2)]
     out = []
     for i in range(2):
         j = 1-i
         xij = [a-b for a, b in zip(x[i], x[j])]; vij = [a-b for a, b in zip(v[i], v[j])]
-        drc = m[i]/Om[i]*dot(vij, xij)*F(r, h[i])
-        Ai = p[i]*(m[i]/rho[i])**2/Om[i]; Aj = p[j]*(m[j]/rho[j])**2/Om[j]
-        dv = [-(Ai*F(r, h[i]) + Aj*F(r, h[j]))*xk/m[i] for xk in xij]
+        Vj = m[j]/rho[j]
+        if disc == 'number_density':
+            drc = m[i]/Om[i]*dot(vij, xij)*F(r, h[i])
+            Ai = p[i]*(m[i]/rho[i])**2/Om[i]; Aj = p[j]*(m[j]/rho[j])**2/Om[j]
+            dv = [-(Ai*F(r, h[i]) + Aj*F(r, h[j]))*xk/m[i] for xk in xij]
+        elif disc == 'mass':
+            drc = m[j]*dot(vij, xij)*F(r, h[i])/Om[i]
+            dv = [-m[j]*(p[i]/(Om[i]*rho[i]**2)*F(r, h[i]) + p[j]/(Om[j]*rho[j]**2)*F(r, h[j]))*xk for xk in xij]
+        else:  # volume
+            drc = rho[i]/Om[i]*Vj*dot(vij, xij)*F(r, h[i])
+            dv = [-Vj*(p[i]/Om[i]*F(r, h[i]) + p[j]/Om[j]*F(r, h[j]))*xk/rho[i] for xk in xij]
         du = p[i]/rho[i]**2*drc                              # PdV before density diffusion
         vr = dot(vij, xij)/r; rb = 0.5*(rho[i]+rho[j]); Fh = 0.5*(F(r, h[i]) + F(r, h[j]))*r
         vs = lambda b: sqrt(c[i]**2+b*vr**2) + sqrt(c[j]**2+b*vr**2) - vr
@@ -52,3 +62,9 @@ show("2D, full viscosity", case(2, [[0.0, 0.0], [0.6, 0.3]], [[0.5, 0.2], [-0.4,
                                      viscosity='full'))
 show("2D", case(2, [[0.0, 0.0], [0.6, 0.3]], [[0.5, 0.2], [-0.4, 0.7]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 0]))
 show("1D, receding (no dissipation)", case(1, [[0.0], [1.0]], [[-1.0], [1.0]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 0]))
+for disc in ('mass', 'volume'):
+    show(f"1D, {disc}", case(1, [[0.0], [1.0]], [[1.0], [-1.0]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 0], disc=disc))
+    show(f"2D, {disc}", case(2, [[0.0, 0.0], [0.6, 0.3]], [[0.5, 0.2], [-0.4, 0.7]], [1.0, 0.8], [1.0, 1.25], [2.5, 2.4], [0, 0],
+                             disc=disc))
+    show(f"2D, {disc}, full viscosity", case(2, [[0.0, 0.0], [0.6, 0.3]], [[0.5, 0.2], [-0.4, 0.7]], [1.0, 0.8], [1.0, 1.25],
+                                             [2.5, 2.4], [0, 0], viscosity='full', disc=disc))

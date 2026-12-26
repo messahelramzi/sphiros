@@ -1,9 +1,10 @@
-// The rate-evaluation seam (spec §6.3, §7, build ticket 08): SpatialSolver::computeRates for Inviscid
-// Parts and the number_density discretisation, through the BVH and the brute-force neighbour backend.
+// The rate-evaluation seam (spec §6.3, §7, build tickets 08 and 17): SpatialSolver::computeRates for
+// Inviscid Parts and the three discretisations, through the BVH and the brute-force neighbour backend.
 //  - Two Particles against values from an independent transcription of the spec's formulas.
 //  - A uniform lattice in a box of slip mirror planes stays at rest.
 //  - Pair terms are antisymmetric: total momentum (and, where the viscosity form allows, energy) rates
 //    sum to zero on a cloud with no ghosts.
+//  - With equal masses the mass discretisation matches number_density.
 //  - The BVH and brute-force backends agree.
 #include <gtest/gtest.h>
 
@@ -132,11 +133,11 @@ struct Expected {
     Real dudt;
 };
 
-template <int D, template <int> class Search>
+template <int D, template <int> class Search, Discretisation Disc = kND>
 void expectTwoParticles(const SpatialSolverConfig<D>& cfg, const std::vector<Seed<D>>& seeds,
                         const std::array<Expected<D>, 2>& expected, Real min_h_over_vsig) {
     Particles<D> p = makeParticles<D>(seeds);
-    SpatialSolver<D, CubicSpline, kND, Search> solver(cfg);
+    SpatialSolver<D, CubicSpline, Disc, Search> solver(cfg);
     const RateStats stats = solver.computeRates(p);
     const Rates<D> r      = ratesOf<D>(p);
     constexpr Real tol    = 1e-13;
@@ -203,6 +204,51 @@ TEST(Rates, TwoParticlesIn2DWithTheFullViscosity) {
         cfg, kPair2D,
         {{{1.2, 0.5610452922706813, 0.27413384663599194, {-1.6144387194930925, 0.08730965095165588}, 0.38100613989307874},
           {0.96, 0.6289856923222923, 0.3684803958214022, {2.018048399366365, -0.10913706368956977}, 0.5447518562448737}}},
+        0.27878791554570853);
+}
+
+// The matched forms of the other discretisations (spec §4.4): Ω with m_j, continuity and momentum
+// weighted by m_j (mass) or V_j (volume). The pair's masses differ (1 and 0.8), so each form differs.
+constexpr Discretisation kMass   = Discretisation::mass;
+constexpr Discretisation kVolume = Discretisation::volume;
+
+TEST(Rates, TwoParticlesWithTheMassDiscretisation) {
+    expectTwoParticles<1, BVHSearch, kMass>(
+        twoGases<1>(), kPair1D,
+        {{{1.2, 0.617283950617284, 1.1295382145534094, {-5.808991708071375}, 5.917143448348906},
+          {0.768, 0.7157534061635963, 1.1481026339964373, {7.2612396350892165}, 7.1260499597423035}}},
+        0.09454940353504626);
+    expectTwoParticles<2, BruteForceSearch, kMass>(
+        twoGases<2>(), kPair2D,
+        {{{1.2, 0.5856795103673803, 0.2120815067424846, {-1.2608190532068806, -0.6304095266034403}, 0.3189537999995714},
+          {0.96, 0.6151780197143215, 0.47391187301704385, {1.5760238165086007, 0.7880119082543003}, 0.6257232307311265}}},
+        0.27878791554570853);
+    SpatialSolverConfig<2> full = twoGases<2>();
+    full.dissipation.viscosity  = Viscosity::full;
+    expectTwoParticles<2, BVHSearch, kMass>(
+        full, kPair2D,
+        {{{1.2, 0.5856795103673803, 0.2120815067424846, {-1.6186306574861613, 0.08521368195512141}, 0.3189537999995714},
+          {0.96, 0.6151780197143215, 0.47391187301704385, {2.0232883218577014, -0.10651710244390167}, 0.6257232307311265}}},
+        0.27878791554570853);
+}
+
+TEST(Rates, TwoParticlesWithTheVolumeDiscretisation) {
+    expectTwoParticles<1, BruteForceSearch, kVolume>(
+        twoGases<1>(), kPair1D,
+        {{{1.2, 0.617283950617284, 0.9045382145534097, {-5.7851016589594275}, 5.692143448348906},
+          {0.768, 0.7157534061635963, 1.4365464845434872, {7.231377073699284}, 7.347574836962437}}},
+        0.09454940353504626);
+    expectTwoParticles<2, BVHSearch, kVolume>(
+        twoGases<2>(), kPair2D,
+        {{{1.2, 0.5856795103673803, 0.17137605267955203, {-1.3127110886324609, -0.6563555443162304}, 0.27824834593663883},
+          {0.96, 0.6151780197143215, 0.595063040154999, {1.640888860790576, 0.820444430395288}, 0.718767327093076}}},
+        0.27878791554570853);
+    SpatialSolverConfig<2> full = twoGases<2>();
+    full.dissipation.viscosity  = Viscosity::full;
+    expectTwoParticles<2, BruteForceSearch, kVolume>(
+        full, kPair2D,
+        {{{1.2, 0.5856795103673803, 0.17137605267955203, {-1.6705226929117416, 0.059267664242331264}, 0.27824834593663883},
+          {0.96, 0.6151780197143215, 0.595063040154999, {2.088153366139677, -0.07408458030291398}, 0.718767327093076}}},
         0.27878791554570853);
 }
 
@@ -288,8 +334,9 @@ TYPED_TEST(UniformLattice, StaysAtRestInABoxOfSlipMirrorPlanes) {
 // ---- Antisymmetric pair terms on a cloud with no ghosts --------------------------------------------
 
 /// A jittered lattice of two Parts with random ρ, u and v: real compressions, a 1.5× spread in h.
+/// Part 1's mass is `mass_ratio` times Part 0's (masses are constant per Part).
 template <int D>
-std::vector<Seed<D>> cloud(int n, unsigned seed) {
+std::vector<Seed<D>> cloud(int n, unsigned seed, Real mass_ratio = 1) {
     std::vector<Seed<D>> seeds = lattice<D>(n, 1.0, 2.0);
     std::mt19937 gen(seed);
     std::uniform_real_distribution<Real> jitter(-0.2, 0.2), rho(0.8, 1.2), u(1.0, 3.0), v(-0.5, 0.5);
@@ -302,6 +349,7 @@ std::vector<Seed<D>> cloud(int n, unsigned seed) {
         seeds[i].rho  = rho(gen);
         seeds[i].u    = u(gen);
         seeds[i].part = seeds[i].x[0] < 0.5 ? 0 : 1;
+        if (seeds[i].part == 1) seeds[i].m *= mass_ratio;
     }
     return seeds;
 }
@@ -323,12 +371,13 @@ struct DimName {
 TYPED_TEST_SUITE(Conservation, Dims, DimName);
 
 /// Σ m_i dv_i and Σ m_i (du_i + v_i·dv_i), each against the sum of the magnitudes of its terms.
-/// Returns the energy rate relative to that sum.
-template <int D>
+/// Returns the energy rate relative to that sum. The cloud's Parts differ in mass by 0.6, so every
+/// discretisation's mass weights are exercised.
+template <int D, Discretisation Disc = kND>
 Real expectConserved(const SpatialSolverConfig<D>& cfg, bool energy) {
-    const std::vector<Seed<D>> seeds = cloud<D>(cloudSize<D>(), 2024u + D);
+    const std::vector<Seed<D>> seeds = cloud<D>(cloudSize<D>(), 2024u + D, 0.6);
     Particles<D> p                   = makeParticles<D>(seeds);
-    SpatialSolver<D, Gaussian, kND> solver(cfg);
+    SpatialSolver<D, Gaussian, Disc> solver(cfg);
     solver.computeRates(p);
     const Rates<D> r = ratesOf<D>(p);
     Vec<D> mom{}, mom_abs{};
@@ -353,12 +402,46 @@ Real expectConserved(const SpatialSolverConfig<D>& cfg, bool energy) {
     return e / e_abs;
 }
 
+/// Conservation with the default dissipation, without conductivity across Parts, and with the pressure
+/// terms alone (every α = 0).
+template <int D, Discretisation Disc>
+void expectConservedForEachDissipation() {
+    SpatialSolverConfig<D> cfg = twoGases<D>();
+    expectConserved<D, Disc>(cfg, true);
+    cfg.dissipation.conductivity_across_parts = false;
+    expectConserved<D, Disc>(cfg, true);
+    cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_u = 0;  // pressure terms alone
+    expectConserved<D, Disc>(cfg, true);
+}
+
 TYPED_TEST(Conservation, MomentumAndEnergyWithFullDissipationAndAcrossParts) {
+    expectConservedForEachDissipation<TypeParam::value, kND>();
+}
+TYPED_TEST(Conservation, MomentumAndEnergyWithTheMassDiscretisation) {
+    expectConservedForEachDissipation<TypeParam::value, Discretisation::mass>();
+}
+TYPED_TEST(Conservation, MomentumAndEnergyWithTheVolumeDiscretisation) {
+    expectConservedForEachDissipation<TypeParam::value, Discretisation::volume>();
+}
+
+// With one mass for every Particle the mass and number_density equations are the same: they differ
+// only in the order of the arithmetic. (They differ where masses differ: see the two-Particle tests.)
+TYPED_TEST(Conservation, MassMatchesNumberDensityWithEqualMasses) {
     constexpr int D            = TypeParam::value;
     SpatialSolverConfig<D> cfg = twoGases<D>();
-    expectConserved<D>(cfg, true);
-    cfg.dissipation.conductivity_across_parts = false;
-    expectConserved<D>(cfg, true);
+    const auto seeds           = cloud<D>(cloudSize<D>(), 31u);
+    Particles<D> a = makeParticles<D>(seeds), b = makeParticles<D>(seeds);
+    SpatialSolver<D, Gaussian, kND> nd(cfg);
+    SpatialSolver<D, Gaussian, Discretisation::mass> mass(cfg);
+    nd.computeRates(a);
+    mass.computeRates(b);
+    const Rates<D> ra = ratesOf<D>(a), rb = ratesOf<D>(b);
+    for (std::size_t i = 0; i < seeds.size(); ++i) {
+        EXPECT_NEAR(ra.omega[i], rb.omega[i], 1e-13 * std::abs(rb.omega[i])) << i;
+        EXPECT_NEAR(ra.drhodt[i], rb.drhodt[i], 1e-12 * (1 + std::abs(rb.drhodt[i]))) << i;
+        EXPECT_NEAR(ra.dudt[i], rb.dudt[i], 1e-12 * (1 + std::abs(rb.dudt[i]))) << i;
+        for (int k = 0; k < D; ++k) EXPECT_NEAR(ra.dvdt[i][k], rb.dvdt[i][k], 1e-12 * (1 + std::abs(rb.dvdt[i][k]))) << i;
+    }
 }
 
 // The full momentum dissipation uses the whole v_ij while the energy term returns only ½ v_r²
@@ -401,6 +484,24 @@ void expectBackendsAgree() {
 }
 
 TYPED_TEST(Conservation, BVHAndBruteForceAgreeWithMirrorGhosts) { expectBackendsAgree<TypeParam::value>(); }
+
+// The volume discretisation differs from number_density even with equal masses (its weights are V_j,
+// and the cloud's densities vary): a guard that the discretisation reaches the passes.
+TYPED_TEST(Conservation, VolumeDiffersFromNumberDensity) {
+    constexpr int D            = TypeParam::value;
+    SpatialSolverConfig<D> cfg = twoGases<D>();
+    const auto seeds           = cloud<D>(cloudSize<D>(), 31u);
+    Particles<D> a = makeParticles<D>(seeds), b = makeParticles<D>(seeds);
+    SpatialSolver<D, Gaussian, kND> nd(cfg);
+    SpatialSolver<D, Gaussian, Discretisation::volume> volume(cfg);
+    nd.computeRates(a);
+    volume.computeRates(b);
+    const Rates<D> ra = ratesOf<D>(a), rb = ratesOf<D>(b);
+    Real largest = 0;
+    for (std::size_t i = 0; i < seeds.size(); ++i)
+        largest = std::max(largest, std::abs(ra.drhodt[i] - rb.drhodt[i]) / (1 + std::abs(ra.drhodt[i])));
+    EXPECT_GT(largest, 1e-3);
+}
 
 // ---- The Euler-only scope -----------------------------------------------------------------------
 

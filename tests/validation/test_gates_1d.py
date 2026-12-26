@@ -3,9 +3,13 @@
   - the observed convergence order of ρ and p is at least 0.5;
   - no L1 of ρ, v, p, u regresses by more than 5% against baseline_1d.json.
 
-The default settings are gated. Cases 02 and 03 also run with conductivity_across_parts false, and
-every case with the density summation; those runs are reported (validation_1d_report.md in the work
-directory), not gated. Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run.
+The default settings are gated, with each of the three discretisations (build ticket 17): their
+baselines are stored under the case's name, and "<name> mass", "<name> volume". Case 03 with volume
+is gated with the density summation (user, 2026-12-26): without it ρ converges at order 0.40 (its L1
+stalls at the contact), with it at 0.60; the run without is reported. Cases 02 and 03 also
+run with conductivity_across_parts false, and every case with the density summation; those runs are
+reported (validation_1d_report.md in the work directory), not gated. Set SPHIROS_UPDATE_BASELINE=1 to
+rewrite the baseline from this run.
 """
 import os
 from pathlib import Path
@@ -20,7 +24,28 @@ BASELINE = HERE / "baseline_1d.json"
 ORDER_MIN = 0.5
 REGRESSION_MARGIN = 1.05
 
+DISCRETISATIONS = ("number_density", "mass", "volume")
+
 _cache = {}
+
+
+# Gated runs with options beyond the discretisation: (case, discretisation) → options.
+GATED_WITH = {("03_water_air", "volume"): {"summation": True}}
+
+
+def with_discretisation(discretisation):
+    """The run options for a discretisation; number_density is the default, so it adds none."""
+    return {} if discretisation == "number_density" else {"discretisation": discretisation}
+
+
+def gated_options(name, discretisation):
+    """The options of the gated run of a case with a discretisation."""
+    return {**with_discretisation(discretisation), **GATED_WITH.get((name, discretisation), {})}
+
+
+def baseline_key(name, discretisation):
+    """The run's key in baseline_1d.json; number_density keeps the bare case name."""
+    return name if discretisation == "number_density" else f"{name} {discretisation}"
 
 
 def ladder(case, work, **options):
@@ -37,24 +62,29 @@ def work(tmp_path_factory):
     return Path(path) if path else tmp_path_factory.mktemp("validation_1d")
 
 
+@pytest.mark.parametrize("discretisation", DISCRETISATIONS)
 @pytest.mark.parametrize("name", CASES)
 @pytest.mark.parametrize("field", ["rho", "p"])
-def test_convergence_order(name, field, work):
-    results = ladder(CASES[name], work)
+def test_convergence_order(name, field, discretisation, work):
+    results = ladder(CASES[name], work, **gated_options(name, discretisation))
     ns = sorted(results)
     order = order_of_convergence(ns, [results[n][field] for n in ns])
-    assert order >= ORDER_MIN, f"{name}: observed order of {field} is {order:.3f}"
+    assert order >= ORDER_MIN, f"{name}, {discretisation}: observed order of {field} is {order:.3f}"
 
 
+@pytest.mark.parametrize("discretisation", DISCRETISATIONS)
 @pytest.mark.parametrize("name", CASES)
-def test_no_regression_against_the_stored_values(name, work):
-    check_baseline(BASELINE, name, ladder(CASES[name], work), FIELDS, REGRESSION_MARGIN)
+def test_no_regression_against_the_stored_values(name, discretisation, work):
+    check_baseline(BASELINE, baseline_key(name, discretisation),
+                   ladder(CASES[name], work, **gated_options(name, discretisation)), FIELDS, REGRESSION_MARGIN)
 
 
 def test_report(work):
     """Writes the L1 table of every case and variant, for the record (not a gate)."""
     lines = ["# 1D validation report", "", "L1 at t_end (cell-width weighted), per resolution.", ""]
     variants = [("default", {})]
+    variants += [(f"discretisation: {d}", with_discretisation(d)) for d in DISCRETISATIONS[1:]]
+    variants += [("discretisation: volume, initial_density: summation", {"discretisation": "volume", "summation": True})]
     variants += [("conductivity_across_parts: false", {"conductivity_across_parts": False})]
     variants += [("initial_density: summation", {"summation": True})]
     for name, case in CASES.items():

@@ -9,6 +9,12 @@
   - no gated L1 regresses by more than 5% against baseline_2d.json (Sedov's u is +∞ at the exact
     centre, so it is reported, not gated).
 
+Each case runs with the discretisations it lists (build ticket 17: planar Sod with all three, stored
+as "sod_2d", "sod_2d mass", "sod_2d volume"). The planarity gate holds for number_density only: with
+mass and volume a transverse instability grows from round-off at the contact, where the masses jump
+8:1, to 15–24% of max |v_x| from n = 200 on. It is a property of those forms, which is why
+number_density is the default (user, 2026-12-26); their v_y is reported.
+
 Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. The report is written to
 validation_2d_report.md in the work directory.
 """
@@ -29,15 +35,25 @@ ROUND_OFF, ROUND_OFF_UP_TO, PLANAR = 1e-8, 400, 1e-2
 
 _cache = {}
 
+# (case name, discretisation) for every gated run.
+RUNS = [(name, d) for name, case in CASES.items() for d in case.discretisations]
 
-def ladder(case, work):
+
+def label(name, discretisation):
+    """The run's baseline key and report heading; number_density keeps the bare case name."""
+    return name if discretisation == "number_density" else f"{name} {discretisation}"
+
+
+def ladder(case, work, discretisation="number_density"):
     """{n: (state, {field: L1})} over the case's ladder, run once per session."""
-    if case.name not in _cache:
-        _cache[case.name] = {}
+    key = label(case.name, discretisation)
+    options = {} if discretisation == "number_density" else {"discretisation": discretisation}
+    if key not in _cache:
+        _cache[key] = {}
         for n in case.ladder:
-            state = run(case, n, work)
-            _cache[case.name][n] = (state, errors_2d(case, state))
-    return _cache[case.name]
+            state = run(case, n, work, **options)
+            _cache[key][n] = (state, errors_2d(case, state))
+    return _cache[key]
 
 
 @pytest.fixture(scope="session")
@@ -46,35 +62,37 @@ def work(tmp_path_factory):
     return Path(path) if path else tmp_path_factory.mktemp("validation_2d")
 
 
-@pytest.mark.parametrize("name", CASES)
+@pytest.mark.parametrize("name, discretisation", RUNS)
 @pytest.mark.parametrize("field", ["rho", "p"])
-def test_convergence_order(name, field, work):
-    results = ladder(CASES[name], work)
+def test_convergence_order(name, discretisation, field, work):
+    results = ladder(CASES[name], work, discretisation)
     ns = sorted(results)
     order = order_of_convergence(ns, [results[n][1][field] for n in ns])
-    assert order >= ORDER_MIN, f"{name}: observed order of {field} is {order:.3f}"
+    assert order >= ORDER_MIN, f"{label(name, discretisation)}: observed order of {field} is {order:.3f}"
 
 
-@pytest.mark.parametrize("name", [n for n in CASES if CASES[n].planar])
-def test_planar_flow_stays_planar(name, work):
-    for n, (state, _) in ladder(CASES[name], work).items():
+@pytest.mark.parametrize("name, discretisation", [r for r in RUNS if CASES[r[0]].planar and r[1] == "number_density"])
+def test_planar_flow_stays_planar(name, discretisation, work):
+    for n, (state, _) in ladder(CASES[name], work, discretisation).items():
         vx, vy = state["vel"][:, 0], state["vel"][:, 1]
         bound = (ROUND_OFF if n <= ROUND_OFF_UP_TO else PLANAR) * np.max(np.abs(vx))
         assert np.max(np.abs(vy)) <= bound, f"n={n}: max |v_y| {np.max(np.abs(vy)):.3e} > {bound:.1e}"
 
 
-@pytest.mark.parametrize("name", CASES)
-def test_no_regression_against_the_stored_values(name, work):
+@pytest.mark.parametrize("name, discretisation", RUNS)
+def test_no_regression_against_the_stored_values(name, discretisation, work):
     case = CASES[name]
-    check_baseline(BASELINE, name, {n: errs for n, (_, errs) in ladder(case, work).items()}, case.gated, REGRESSION_MARGIN)
+    check_baseline(BASELINE, label(name, discretisation),
+                   {n: errs for n, (_, errs) in ladder(case, work, discretisation).items()}, case.gated, REGRESSION_MARGIN)
 
 
 def test_report(work):
     """Writes the L1 table of both cases, for the record (not a gate)."""
     lines = ["# 2D validation report", "", "L1 at t_end (SPH-volume weighted), per linear resolution n.", ""]
-    for name, case in CASES.items():
-        results = ladder(case, work)
-        lines += [f"## {name}", "", "| n | Particles | ρ | v | p | u | max abs v_y / max abs v_x |", "|---|---|---|---|---|---|---|"]
+    for name, discretisation in RUNS:
+        case = CASES[name]
+        results = ladder(case, work, discretisation)
+        lines += [f"## {label(name, discretisation)}", "", "| n | Particles | ρ | v | p | u | max abs v_y / max abs v_x |", "|---|---|---|---|---|---|---|"]
         for n in sorted(results):
             state, r = results[n]
             planar = np.max(np.abs(state["vel"][:, 1])) / np.max(np.abs(state["vel"][:, 0]))

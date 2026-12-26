@@ -63,7 +63,8 @@ Findings
 --------
 
 * **Every gate passes.** Orders (ρ, v, p, u): planar Sod 0.56, 0.60, 0.60, 0.57; Sedov 0.54, 0.47,
-  0.87 (u diverges, as expected).
+  0.87 (u diverges, as expected). Planar Sod with ``mass``: 0.65, 0.56, 0.73, 0.52; with ``volume``:
+  0.53, 0.57, 0.66, 0.53.
 * **The viscosity's direction matters in 2D.** With the full-v\ :sub:`ij` viscosity (``viscosity: full``),
   Sedov lost 16–24 % of its energy by t = 0.25, more at higher resolution and independently of the
   time step, and the shock lagged. The radial form conserves energy exactly and became the default
@@ -72,6 +73,15 @@ Findings
   interior pressure fell to 0.04 against the exact plateau's 0.313 at n = 100, and the pressure L1
   grew with resolution. The case runs with ``alpha_rho: 0``; the default is kept for shock tubes.
   With both changes, Sedov's pressure L1 at n = 200 falls from 1.3e-1 to 7.5e-3.
+* **The other discretisations lose planarity at the contact.** Planar Sod also runs with
+  ``discretisation: mass`` and ``volume`` (the masses jump 8:1 at the contact). Their L1 converge
+  (table below), but a transverse instability grows from round-off at the contact to 15–24 % of
+  :math:`\max|v_x|` from n = 200 on (``number_density``: 1e-13 at n = 200). It is a property of those
+  forms at a mass jump, and the reason ``number_density`` is the default; the planarity gate holds
+  for ``number_density`` only.
+
+  .. include:: _generated/compare_sod_2d.rst
+
 * **Shear round-off at the contact.** The radial viscosity does not damp shear, so transverse
   round-off grows at the planar Sod contact with resolution: :math:`\max|v_y|/\max|v_x|` =
   1e-13, 9e-11, 6e-3 at n = 200, 400, 800, mid-strip (not at the corners). The errors are unaffected.

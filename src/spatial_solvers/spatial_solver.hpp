@@ -1,7 +1,14 @@
 /// \file
 /// The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate
-/// evaluation in place on the Particle store. This build covers Inviscid Parts and the number_density
-/// discretisation:
+/// evaluation in place on the Particle store. This build covers Inviscid Parts and the three
+/// discretisations (spec §4.4), each with its matched Ω, continuity and momentum:
+///
+///   number_density  Ω with m_i  dρ_i/dt = (m_i/Ω_i) Σ v_ij·∇W_i   dv_i/dt = −(1/m_i) Σ (P_i V_i²/Ω_i ∇W_i + P_j V_j²/Ω_j ∇W_j)
+///   mass            Ω with m_j  dρ_i/dt = (1/Ω_i) Σ m_j v_ij·∇W_i  dv_i/dt = −Σ m_j (P_i/(Ω_i ρ_i²) ∇W_i + P_j/(Ω_j ρ_j²) ∇W_j)
+///   volume          Ω with m_j  dρ_i/dt = (ρ_i/Ω_i) Σ V_j v_ij·∇W_i dv_i/dt = −(1/ρ_i) Σ V_j (P_i/Ω_i ∇W_i + P_j/Ω_j ∇W_j)
+///
+/// with ∇W_i = ∇W_ij(h_i). The discretisation is a template argument: the choice is made at compile
+/// time, so the device code has no branch on it (G-02). The stages:
 ///
 ///   1 h = η(m/ρ)^{1/D}                                  owned
 ///   2 EOS: p, c per Particle from its Part's EOS          owned
@@ -85,28 +92,40 @@ struct SmoothingLengthAndEOS {
     }
 };
 
-/// Pass A: omega(i) ← Σ_j ∂W/∂h(r_ij, h_i) and drhodt(i) ← Σ_j v_ij·∇W_ij(h_i), self pair included.
-template <int D, class K>
+/// Pass A, self pair included: for number_density, omega(i) ← Σ_j ∂W/∂h(r_ij, h_i) and
+/// drhodt(i) ← Σ_j v_ij·∇W_ij(h_i); for mass, both terms weighted by m_j; for volume, Σ_j m_j ∂W/∂h and
+/// Σ_j V_j v_ij·∇W_ij(h_i). FinishPassA applies the factors of i.
+template <int D, class K, Discretisation Disc>
 struct PassA {
     K kernel;                         ///< the kernel
     Kokkos::View<const Real* [D]> v;  ///< velocities
     Kokkos::View<const Real*> h;      ///< smoothing lengths
-    Kokkos::View<Real*> omega_sum;       ///< Σ_j ∂W/∂h, accumulated (in the omega field)
-    Kokkos::View<Real*> continuity_sum;  ///< Σ_j v_ij·∇W, accumulated (in the drhodt field)
+    Kokkos::View<const Real*> mass;   ///< masses (mass and volume)
+    Kokkos::View<const Real*> rho;    ///< densities (volume)
+    Kokkos::View<Real*> omega_sum;       ///< the Ω sum, accumulated (in the omega field)
+    Kokkos::View<Real*> continuity_sum;  ///< the continuity sum, accumulated (in the drhodt field)
     /// Adds neighbour j's terms to i.
     KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>& x_ij, const Real r2) const {
         const Real r = Kokkos::sqrt(r2);
         Real vx      = 0;
         for (int k = 0; k < D; ++k) vx += (v(i, k) - v(j, k)) * x_ij[k];
-        omega_sum(i) += kernel.template dWdh<D>(r, h(i));
-        continuity_sum(i) += vx * kernel.template gradWFactor<D>(r, h(i));
+        if constexpr (Disc == Discretisation::number_density) {
+            omega_sum(i) += kernel.template dWdh<D>(r, h(i));
+            continuity_sum(i) += vx * kernel.template gradWFactor<D>(r, h(i));
+        } else {
+            Real w_j = mass(j);  // m_j (mass) or V_j (volume)
+            if constexpr (Disc == Discretisation::volume) w_j /= rho(j);
+            omega_sum(i) += mass(j) * kernel.template dWdh<D>(r, h(i));
+            continuity_sum(i) += w_j * vx * kernel.template gradWFactor<D>(r, h(i));
+        }
     }
 };
 
-/// Stage 6 (owned): Ω_i = 1 − (∂h/∂ρ) m_i Σ ∂W/∂h with ∂h/∂ρ = −h/(Dρ); dρ_i/dt = (m_i/Ω_i) Σ v_ij·∇W.
-/// Also starts pass B's accumulators: du/dt with the PdV term from continuity (before the density
-/// diffusion is added), dv/dt = 0 and v_sig = 0.
-template <int D>
+/// Stage 6 (owned): Ω_i = 1 − (∂h/∂ρ) Σ m_* ∂W/∂h with ∂h/∂ρ = −h/(Dρ) (m_* = m_i for number_density,
+/// already in the sum otherwise), and dρ_i/dt from the continuity sum: ×m_i/Ω_i (number_density), ÷Ω_i
+/// (mass), ×ρ_i/Ω_i (volume). Also starts pass B's accumulators: du/dt with the PdV term from
+/// continuity (before the density diffusion is added), dv/dt = 0 and v_sig = 0.
+template <int D, Discretisation Disc>
 struct FinishPassA {
     Kokkos::View<const Real*> mass;  ///< masses
     Kokkos::View<const Real*> rho;   ///< densities
@@ -121,8 +140,16 @@ struct FinishPassA {
     KOKKOS_FUNCTION void operator()(const int i) const {
         const Real dWdh_sum       = omega(i);   // pass A's sums, finished in place
         const Real continuity_sum = drhodt(i);
-        omega(i)  = 1 + h(i) / (D * rho(i)) * mass(i) * dWdh_sum;
-        drhodt(i) = mass(i) / omega(i) * continuity_sum;
+        if constexpr (Disc == Discretisation::number_density) {
+            omega(i)  = 1 + h(i) / (D * rho(i)) * mass(i) * dWdh_sum;
+            drhodt(i) = mass(i) / omega(i) * continuity_sum;
+        } else if constexpr (Disc == Discretisation::mass) {
+            omega(i)  = 1 + h(i) / (D * rho(i)) * dWdh_sum;
+            drhodt(i) = continuity_sum / omega(i);
+        } else {
+            omega(i)  = 1 + h(i) / (D * rho(i)) * dWdh_sum;
+            drhodt(i) = rho(i) / omega(i) * continuity_sum;
+        }
         dudt(i)   = p(i) / (rho(i) * rho(i)) * drhodt(i);
         vsig(i)   = 0;
         for (int k = 0; k < D; ++k) dvdt(i, k) = 0;
@@ -134,10 +161,28 @@ KOKKOS_INLINE_FUNCTION Real signalVelocity(Real c_i, Real c_j, Real v_r, Real be
     return Kokkos::sqrt(c_i * c_i + beta * v_r * v_r) + Kokkos::sqrt(c_j * c_j + beta * v_r * v_r) - v_r;
 }
 
-/// Pass B: momentum (number_density, σ = −pI), Price/Zisis dissipation on ρ, v and u for approaching
-/// pairs, and the largest v_sig,v of i. The momentum dissipation acts along v_r r̂ (radial) or v_ij
-/// (full), blended by a 0/1 factor (G-02).
-template <int D, class K>
+/// The pressure term of dv_i/dt for the pair (i, j), as the factor of x_ij (∇W_ij(h) = F x_ij), in
+/// the momentum equation of discretisation Disc (σ = −pI; see the file comment).
+template <Discretisation Disc>
+KOKKOS_INLINE_FUNCTION Real pressureFactor(Real m_i, Real m_j, Real rho_i, Real rho_j, Real p_i, Real p_j, Real omega_i,
+                                           Real omega_j, Real F_i, Real F_j) {
+    if constexpr (Disc == Discretisation::number_density) {
+        const Real V_i = m_i / rho_i, V_j = m_j / rho_j;
+        const Real a_i = p_i * V_i * V_i / omega_i, a_j = p_j * V_j * V_j / omega_j;
+        return -(a_i * F_i + a_j * F_j) / m_i;
+    } else if constexpr (Disc == Discretisation::mass) {
+        const Real a_i = p_i / (omega_i * rho_i * rho_i), a_j = p_j / (omega_j * rho_j * rho_j);
+        return -m_j * (a_i * F_i + a_j * F_j);
+    } else {
+        const Real a_i = p_i / omega_i, a_j = p_j / omega_j;
+        return -(m_j / rho_j) * (a_i * F_i + a_j * F_j) / rho_i;
+    }
+}
+
+/// Pass B: momentum (discretisation Disc, σ = −pI), Price/Zisis dissipation on ρ, v and u for
+/// approaching pairs, and the largest v_sig,v of i. The momentum dissipation acts along v_r r̂ (radial)
+/// or v_ij (full), blended by a 0/1 factor (G-02). The dissipation is the same in every discretisation.
+template <int D, class K, Discretisation Disc>
 struct PassB {
     K kernel;                                ///< the kernel
     Kokkos::View<const Real*> mass;          ///< masses
@@ -163,10 +208,8 @@ struct PassB {
         const Real F_i = kernel.template gradWFactor<D>(r, h(i));  // ∇W_ij(h_i) = F_i x_ij
         const Real F_j = kernel.template gradWFactor<D>(r, h(j));
 
-        // Momentum: −(1/m_i) [P_i V_i²/Ω_i ∇W(h_i) + P_j V_j²/Ω_j ∇W(h_j)].
-        const Real V_i = mass(i) / rho(i), V_j = mass(j) / rho(j);
-        const Real a_i = p(i) * V_i * V_i / omega(i), a_j = p(j) * V_j * V_j / omega(j);
-        const Real pressure = -(a_i * F_i + a_j * F_j) / mass(i);
+        const Real pressure = pressureFactor<Disc>(mass(i), mass(j), rho(i), rho(j), p(i), p(j), omega(i), omega(j),
+                                                   F_i, F_j);
 
         // Dissipation. r̂ = x_ij/r (the self pair, r = 0, has x_ij = 0 and divides by 1).
         const Real r_safe = r + static_cast<Real>(r2 == 0);
@@ -237,9 +280,6 @@ inline Kokkos::View<const TypeRef*> toDevice(const std::vector<TypeRef>& refs, c
 /// store, for kernel Kernel, discretisation Disc and neighbour search Search.
 template <int D, class Kernel, Discretisation Disc, template <int> class Search = BVHSearch>
 class SpatialSolver {
-    static_assert(Disc == Discretisation::number_density,
-                  "SpatialSolver: only number_density is built so far (mass and volume after Sod)");
-
    public:
     /// Copies the Part tables to the device and builds the ghost refresh.
     explicit SpatialSolver(const SpatialSolverConfig<D>& config)
@@ -272,17 +312,18 @@ class SpatialSolver {
 
         Kokkos::deep_copy(Kokkos::subview(particles.omega, std::make_pair(0, n_owned)), 0);
         Kokkos::deep_copy(Kokkos::subview(particles.drhodt, std::make_pair(0, n_owned)), 0);
-        search_.forEachPair(detail::PassA<D, Kernel>{Kernel{}, particles.v, particles.h, particles.omega, particles.drhodt});
+        search_.forEachPair(detail::PassA<D, Kernel, Disc>{Kernel{}, particles.v, particles.h, particles.mass, particles.rho,
+                                                           particles.omega, particles.drhodt});
 
         if (vsig_.extent(0) < static_cast<std::size_t>(n_owned))
             Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), vsig_, n_owned);
         Kokkos::parallel_for("sphiros::SpatialSolver::finish_pass_a", n_owned,
-                             detail::FinishPassA<D>{particles.mass, particles.rho, particles.h, particles.p,
+                             detail::FinishPassA<D, Disc>{particles.mass, particles.rho, particles.h, particles.p,
                                                     particles.omega, particles.drhodt, particles.dudt, vsig_,
                                                     particles.dvdt});
         ghosts_.haloPointTwo(particles);
 
-        search_.forEachPair(detail::PassB<D, Kernel>{Kernel{}, particles.mass, particles.rho, particles.h, particles.p,
+        search_.forEachPair(detail::PassB<D, Kernel, Disc>{Kernel{}, particles.mass, particles.rho, particles.h, particles.p,
                                                      particles.c, particles.u, particles.omega, particles.v,
                                                      particles.part_id, part_model_, config_.material_models,
                                                      config_.dissipation, particles.dvdt, particles.dudt,

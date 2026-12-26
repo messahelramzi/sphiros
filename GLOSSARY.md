@@ -68,6 +68,10 @@ _Avoid_: Dump, save file, restart file
 Going on with a Simulation from a Checkpoint (`--restart`), on any number of processes.
 _Avoid_: Resume, reload
 
+**Discretisation**:
+The SPH form of the continuity and momentum equations, one per Simulation: `number_density` (the default), `mass` or `volume`. Each brings its own weighting of the neighbours' contributions (by count, mass or volume) and the matching grad-h factor. They differ only where neighbouring Particles have different masses, that is across Parts.
+_Avoid_: Formulation (that is `compressible`), SPH variant, scheme
+
 **Artificial viscosity**:
 The dissipation that turns kinetic energy into internal energy across shocks: a pair term on dv/dt and its heating on du/dt, for approaching pairs. SPHiros applies it along the line between the two Particles (`radial`, the default), so the heating returns exactly the work it takes; `full` applies it along the full relative velocity, which loses the shear work in 2D and 3D.
 _Avoid_: Shock viscosity, AV, numerical viscosity

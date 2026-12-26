@@ -43,6 +43,23 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   add_test(NAME sod_example_4_ranks_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/ranks_4/out 4)
   set_tests_properties(sod_example_4_ranks_h5py PROPERTIES FIXTURES_REQUIRED sod_output_4_ranks)
+  # The example with the other two discretisations on 4 ranks (ticket 17): the same checks.
+  file(READ ${PROJECT_SOURCE_DIR}/examples/sod.yaml sod_text)
+  foreach(disc mass volume)
+    string(REPLACE "discretisation:  number_density" "discretisation:  ${disc}" disc_text "${sod_text}")
+    if(disc_text STREQUAL sod_text)
+      message(FATAL_ERROR "examples/sod.yaml: no 'discretisation:  number_density' to replace")
+    endif()
+    file(MAKE_DIRECTORY ${run_dir}/${disc}_4)
+    file(WRITE ${run_dir}/${disc}_4/sod_${disc}.yaml "${disc_text}")
+    add_test(NAME sod_example_${disc}_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=2
+             ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 $<TARGET_FILE:sphiros> sod_${disc}.yaml
+             WORKING_DIRECTORY ${run_dir}/${disc}_4)
+    set_tests_properties(sod_example_${disc}_4_ranks_run PROPERTIES FIXTURES_SETUP sod_output_${disc} PROCESSORS 4)
+    add_test(NAME sod_example_${disc}_4_ranks_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+             ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/${disc}_4/out 4)
+    set_tests_properties(sod_example_${disc}_4_ranks_h5py PROPERTIES FIXTURES_REQUIRED sod_output_${disc})
+  endforeach()
 else()
   message(STATUS "SPHiros: output end-to-end test skipped (set SPHIROS_TEST_PYTHON to a Python with h5py)")
 endif()

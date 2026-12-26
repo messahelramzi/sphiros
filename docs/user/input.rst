@@ -268,9 +268,10 @@ solver
    :type: string
    :default: ``number_density``
 
-   The SPH discretisation: ``number_density``, ``mass`` or ``volume`` (the matched density equation,
-   momentum equation and Ω factor). The parser accepts all three; this release runs only
-   ``number_density`` and refuses the others at start-up.
+   The SPH discretisation: ``number_density``, ``mass`` or ``volume``: the matched density equation,
+   momentum equation and Ω mass factor (:doc:`../theory/equations`), also used by the density
+   initialiser. They differ only across Parts of different mass; the validation compares them
+   (:doc:`../validation/index`).
 
 .. confval:: solver.kernel
    :type: map, required

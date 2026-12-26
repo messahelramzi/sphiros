@@ -12,7 +12,8 @@ resolutions (Particles per unit length along x), so their convergence orders com
     (alpha_rho: 0, user 2026-12-25): with the default 0.5 the interior pressure falls to an eighth of the
     exact plateau at n = 100 and the pressure L1 grows with resolution (spec §12).
 
-Both run with the default, energy-conserving radial viscosity (spec §7.4).
+Both run with the default, energy-conserving radial viscosity (spec §7.4). Planar Sod runs with each
+discretisation (build ticket 17): its masses differ across the contact, where the three differ.
 """
 from dataclasses import dataclass
 from functools import cached_property
@@ -29,7 +30,7 @@ MIRRORS_BOX = ("[ {{point: [0.0, 0.0], normal: [-1.0, 0.0], type: slip}}, "
                "{{point: [0.0, {top!r}], normal: [0.0, 1.0], type: slip}} ]")
 
 
-def _yaml(name, eos, parts, lattice, cfl, end_time, top, prefix, dissipation=None):
+def _yaml(name, eos, parts, lattice, cfl, end_time, top, prefix, dissipation=None, discretisation="number_density"):
     return "\n".join([
         f"simulation:       {{name: {name}, dimension: 2, units: SI}}",
         f"eos:              [ {eos} ]",
@@ -38,7 +39,7 @@ def _yaml(name, eos, parts, lattice, cfl, end_time, top, prefix, dissipation=Non
         "particles:",
         "  lattice:",
         *lattice,
-        "solver:           {discretisation: number_density, kernel: {type: gaussian, eta: 1.2}"
+        f"solver:           {{discretisation: {discretisation}, kernel: {{type: gaussian, eta: 1.2}}"
         + (f", dissipation: {{{', '.join(f'{k}: {v!r}' for k, v in sorted(dissipation.items()))}}}" if dissipation else "")
         + "}",
         f"time_integration: {{scheme: leapfrog, cfl: {cfl!r}, end_time: {end_time!r}}}",
@@ -61,11 +62,12 @@ class PlanarSod2D:
     right: tuple = (0.125, 0.1)
     gated: tuple = ("rho", "v", "p", "u")  # fields of the regression gate
     planar: bool = True  # v_y must stay 0
+    discretisations: tuple = ("number_density", "mass", "volume")  # gated; the masses differ across the contact
 
     def particles(self, n):
         return n * round(n * self.height)
 
-    def yaml(self, n, prefix):
+    def yaml(self, n, prefix, discretisation="number_density"):
         s = 1.0 / n
         lattice = []
         for part, lo, hi, (rho, p) in (("left", 0.0, 0.5, self.left), ("right", 0.5, 1.0, self.right)):
@@ -74,7 +76,7 @@ class PlanarSod2D:
                            f"state: {{rho: {rho!r}, u: {u!r}}}}}")
         return _yaml(self.name, f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
                      "{name: left, eos: gas, material_model: inviscid}, {name: right, eos: gas, material_model: inviscid}",
-                     lattice, self.cfl, self.end_time, self.height, prefix)
+                     lattice, self.cfl, self.end_time, self.height, prefix, discretisation=discretisation)
 
     def exact(self, state):
         """ρ, v (the x component; the Particle's v is its v_x), p, u at the Particles."""
@@ -101,6 +103,7 @@ class Sedov2D:
     gated: tuple = ("rho", "v", "p")  # u is +∞ at the centre of the exact solution: reported only
     dissipation: tuple = (("alpha_rho", 0.0),)  # (key, value) pairs: the dataclass is frozen
     planar: bool = False
+    discretisations: tuple = ("number_density",)  # one mass: mass is number_density; volume is not gated here
 
     def particles(self, n):
         return n * n

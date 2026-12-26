@@ -55,10 +55,10 @@ class Case1D:
         return (State(self.left.rho, 0.0, self.left.p, self.left.material.gamma, self.left.material.pinf),
                 State(self.right.rho, 0.0, self.right.p, self.right.material.gamma, self.right.material.pinf))
 
-    def yaml(self, refinement, prefix, conductivity_across_parts=True, summation=False):
+    def yaml(self, refinement, prefix, conductivity_across_parts=True, summation=False, discretisation="number_density"):
         """The input file text for one rung of the ladder."""
         if self.example:
-            return self._example_yaml(refinement, prefix, conductivity_across_parts, summation)
+            return self._example_yaml(refinement, prefix, conductivity_across_parts, summation, discretisation)
         eos, parts = [], []
         materials = {}
         for side in (self.left, self.right):
@@ -84,7 +84,7 @@ class Case1D:
             "  lattice:",
             *lattice,
             "solver:",
-            "  discretisation:  number_density",
+            f"  discretisation:  {discretisation}",
             "  kernel:          {type: gaussian, eta: 1.2}",
             f"  dissipation:     {{conductivity_across_parts: {str(conductivity_across_parts).lower()}}}",
             f"  initial_density: {density}",
@@ -97,7 +97,7 @@ class Case1D:
         ])
 
 
-    def _example_yaml(self, refinement, prefix, conductivity_across_parts, summation):
+    def _example_yaml(self, refinement, prefix, conductivity_across_parts, summation, discretisation):
         """The example's own text with the lattice spacings divided by the refinement, one output at
         t_end and no checkpoint. Its states must be those of the regions, which the exact solution uses."""
         text = (EXAMPLES / self.example).read_text()
@@ -115,7 +115,9 @@ class Case1D:
                             f"conductivity_across_parts: {str(conductivity_across_parts).lower()}")
         if summation:
             text = text.replace("initial_density: {method: none}", "initial_density: {method: summation, shepard: true}")
-        return text
+        if "discretisation:  number_density" not in text:
+            raise ValueError(f"{self.example}: expected 'discretisation:  number_density'")
+        return text.replace("discretisation:  number_density", f"discretisation:  {discretisation}")
 
 
 AIR_53 = Material(5.0 / 3.0)

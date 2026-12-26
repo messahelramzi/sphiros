@@ -172,11 +172,11 @@ Sources: [03](issues/03-polymorphism-on-device.md), [06](issues/06-crtp-dispatch
 
   | option | `pa_sph` | status |
   |---|---|---|
-  | `mass` | 1 | option |
-  | `volume` | 2 | option |
+  | `mass` | 1 | option (built, ticket 17) |
+  | `volume` | 2 | option (built, ticket 17) |
   | `number_density` | 4 | default |
 
-  The discretisation selects the matched density equation, momentum equation and Ω mass factor together.
+  The discretisation selects the matched density equation, momentum equation and Ω mass factor together (§7.1–7.3); it is a template argument of the Spatial solver and the density initialiser, so device code has no branch on it.
 - **Rate evaluation:** `RateStats SpatialSolver<D, …>::computeRates(Particles<D>&)` works in place (§6).
 - **Projection:** `project(Particles<D>&, mode)` forwards to each Part's material model.
 - **Density initialiser** (§7.5).
@@ -296,13 +296,17 @@ Sources: [02](issues/02-fortran-algorithm-inventory.md), [10](issues/10-referenc
 
 ### 7.2 Density
 - Continuity only; there is no density extension point.
-- For `number_density`: dρ_i/dt = (m_i/Ω_i) Σ_j v_ij·∇W_ij(h_i). The `mass` and `volume` variants are the matched forms.
+- `number_density`: dρ_i/dt = (m_i/Ω_i) Σ_j v_ij·∇W_ij(h_i).
+- `mass`: dρ_i/dt = (1/Ω_i) Σ_j m_j v_ij·∇W_ij(h_i).
+- `volume`: dρ_i/dt = (ρ_i/Ω_i) Σ_j V_j v_ij·∇W_ij(h_i).
+- With one mass for every Particle, `mass` and `number_density` are the same equations (build ticket 17).
 - **Defect #12:** the PdV term uses dρ/dt *before* artificial diffusion is added.
 
 ### 7.3 Momentum and energy
 - **Momentum.** σ replaces −PI in every discretisation. For `number_density`:
   dv_i/dt = (1/m_i) Σ_j [σ_i V_i²/Ω_i ∇W_ij(h_i) + σ_j V_j²/Ω_j ∇W_ij(h_j)] + dissipation + external.
   For Inviscid this is exactly the Fortran's −(1/m_i) Σ [P_i V_i²/Ω_i ∇W(h_i) + P_j V_j²/Ω_j ∇W(h_j)].
+  For Inviscid, `mass`: dv_i/dt = −Σ_j m_j [P_i/(Ω_i ρ_i²) ∇W_ij(h_i) + P_j/(Ω_j ρ_j²) ∇W_ij(h_j)]; `volume`: dv_i/dt = −(1/ρ_i) Σ_j V_j [P_i/Ω_i ∇W_ij(h_i) + P_j/Ω_j ∇W_ij(h_j)] (`int_force.f90:68-134`). σ for the other material models is written in with them. Every form conserves momentum and, with the energy equation below, energy.
 - **Energy:** du_i/dt = (P_i/ρ_i²)(dρ_i/dt)_continuity + (1/ρ_i) s_i : D_i + dissipation. The s : D term is zero for Inviscid.
 - **Across Parts:** every term applies unchanged, and each side uses its own Part's EOS values ([19](issues/19-interaction-across-parts.md)). Fluid–solid pairs use σ_i and σ_j directly.
 
@@ -327,7 +331,7 @@ Sources: [02](issues/02-fortran-algorithm-inventory.md), [10](issues/10-referenc
 **CFL estimate** (`RateStats`, not in the Fortran): the local min over Owned i of h_i / v_sig,i, with v_sig,i = max over i's pairs (self included) of v_sig,v. At rest v_sig,i = 2c_i (user, 2026-12-24).
 
 ### 7.5 Density initialiser (start-up, optional; default `none`)
-1. For each Particle, a Newton solve for h of η^D m_i/h^D = Σ_j m_j W(r_ij, h), then ρ_i = m_i(η/h_i)^D. The BVH is rebuilt each iteration.
+1. For each Particle, a Newton solve for h of η^D m_i/h^D = Σ_j m_* W(r_ij, h), then ρ_i = m_i(η/h_i)^D. The BVH is rebuilt each iteration. m_* is the discretisation's mass factor, as in Ω (§7.1): m_i for `number_density`, m_j for `mass` and `volume` (user, build ticket 17, 2026-12-26; `kernel.f90:92`). Before ticket 17 it was m_j for every discretisation.
 2. The loop stops at the relative tolerance (default 1e-10) or after `max_iterations` (default 50). Not converging is a start-up error.
 3. An optional Shepard filter follows: ρ_i ← ρ_i / Σ_j V_j W_ij, on by default.
 - The sums run over **all** neighbours, whatever their Part, with the Simulation's kernel and the self term included.
@@ -510,7 +514,13 @@ The Fortran is only a secondary "no worse than" check.
   - Every gate passes. Observed orders (ρ, p): 01 0.51, 0.98; 02 0.58, 0.69; 03 0.51, 0.85; sod 0.74, 1.02. Pressure L1 is within the Fortran's + 10% at every rung, and below it everywhere but case 02 at 3200 (4.26 against 4.22); case 03 at 3200 is 8.9e5 against 2.1e6.
   - The order gate is close on ρ for 01 and 03 (0.51): ρ converges slowly at the contact, and case 01's rung-to-rung ρ orders fall (0.86, 0.42, 0.29). A fixed dt = 1e-4 at 3200 Particles is a CFL violation, not a SPHiros defect: dt·v_sig/h ≈ 0.7 at the contact (0.08 on the 400 rung). The start-up pressure jump gives the contact Particles a ≈ 9.5e3, so v ≈ 0.95 after one step; the oscillation grows from step 9 and h collapses at step 13. The archive does not show the Fortran's 3200 run at 1e-4: its param.inc has maxn = 1500 (the Particle limit), so the 3200 run used another param.inc with an unrecorded dt. A rerun of the Fortran at 3200 is not practical here (20 steps did not finish in 25 min at 12 GB). Halving dt per rung keeps dt·v_sig/h at the 400 rung's value (0.08), the Fortran's own setting, so it stays. (Investigated 2026-12-25.)
   - **`conductivity_across_parts: false` is recommended** for multi-Part runs: on 02 and 03 every L1 is lower at every rung (03 at 3200: ρ 5.3e-1 vs 3.1, u 2.7e2 vs 3.4e3, p 6.3e5 vs 8.9e5), and case 03's orders rise to about 1. The default stays `true`, the Fortran's behaviour, until the user decides.
-  - The density initialiser (`initial_density: summation`) does not help these cases: worse on 01 and 03 (it smears the contact's mass jump), neutral on 02 and sod. The Fortran cases do not use it either (`init_reg` is false).
+  - The density initialiser (`initial_density: summation`) did not help these cases: worse on 01 and 03 (it smeared the contact's mass jump), neutral on 02 and sod. The Fortran cases do not use it either (`init_reg` is false). Since build ticket 17 its sum for `number_density` is weighted by m_i (§7.5); it is now neutral on 01–03 (every L1 within 1% at 3200) and slightly better on sod (v 2.3e-3 against 2.8e-3 at 3600).
+- **Discretisations** (build ticket 17, 2026-12-26; `ctest -L validation`, about 23 min on 16 OpenMP threads): every 1D case and 2D planar Sod also run with `mass` and `volume`, gated alike, baselines under "<case> mass" and "<case> volume".
+  - Equal masses (sod, case 02): `mass` gives exactly the `number_density` errors; `volume` differs slightly.
+  - Mass jumps: `number_density` is the most accurate on case 01 (ρ L1 at 3200: 1.17e-3, `mass` 1.56e-3, `volume` 1.67e-3) and comparable on 03; orders (ρ, p) on 01: 0.51, 0.98 / 0.66, 0.98 / 0.65, 0.94.
+  - Case 03 with `volume` converges in ρ at 0.40 only (its contact error stalls at 3200); with the density summation at 0.60, so its gated run uses the summation (user, 2026-12-26). The run without is reported.
+  - 2D planar Sod: the L1 converge (ρ, v, p, u orders: `mass` 0.65, 0.56, 0.73, 0.52; `volume` 0.53, 0.57, 0.66, 0.53), but with both a transverse instability grows from round-off at the contact (masses 8:1) to 15–24% of max |v_x| from n = 200 on, against 1e-13 for `number_density`. A property of those forms at a mass jump (user, 2026-12-26), and the reason `number_density` stays the default: the planarity gate holds for `number_density` only.
+  - The ticket's code gives `number_density` outputs bit for bit identical to the code before it (checked on sod, 01 and 03), and its baselines are untouched. The 1D ones date from ticket 11, before ticket 14's radial viscosity, which equals the full form in 1D only to round-off: today's runs differ from them by ≤ 1e-11 relative (8e-4 at case 03's 3200 rung, where round-off is amplified), well inside the 5% margin.
 - **2D results** (build ticket 14, 2026-12-25; `cases_2d.py`, `test_gates_2d.py`, `baseline_2d.json`; about four minutes on 16 OpenMP threads):
   - Ladders are linear resolutions n (Particles per unit length), so orders compare with 1D's. **Planar Sod**: γ = 1.4, sod.yaml's states, both sides at spacing 1/n on the strip [0, 1] × [0, 0.05], slip mirror planes on all four sides (the corner ghosts are exercised), n = 100/200/400/800 (500 to 32 000 Particles), cfl 0.3, t_end 0.2; exact: the 1D Riemann solution in x. **Sedov–Taylor**: the quarter [0, 1]², symmetry planes at x = 0 and y = 0, walls at 1, ρ₀ = 1, p₀ = 1e-5, γ = 1.4, E = 1 for the plane, E/4 in the 2 × 2 corner Particles, n = 25/50/100/200 (625 to 40 000), cfl 0.3, t_end 0.25 (r_s = 0.50); exact: `sedov.py`, the self-similar ODEs integrated inward from the strong shock (α = 0.9841 cylindrical, 0.8511 spherical: Kamm & Timmes 2007; the planar ν = 1 is checked by its swept mass only), radial velocity. Sedov's u is not gated: the exact u is +∞ at the centre.
   - L1 is weighted by the SPH volume m/ρ, Σ V_i |f_i − f_exact| / Σ V_i.
@@ -604,7 +614,7 @@ The smallest build that runs the rewritten `examples/sod.yaml` and passes its va
 13. **Checkpoint and restart.** The HDF5 checkpoint and an exact-restart test.
 14. **2D.** Planar Sod and Sedov in 2D, with mirror corners.
 
-After the Sod target: the density initialiser (optional for Sod), the `mass` and `volume` discretisations, then material models beyond Inviscid.
+After the Sod target: the density initialiser (optional for Sod; built with ticket 11), the `mass` and `volume` discretisations (ticket 17), then material models beyond Inviscid.
 
 ---
 

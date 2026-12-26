@@ -56,33 +56,55 @@ Since h depends on ρ, the kernel gradients pick up a correction factor
 with :math:`m_* = m_i` for the ``number_density`` discretisation (:math:`m_j` for the others). The
 sum runs over every neighbour, the Particle itself included.
 
-Density
--------
+Density and momentum: the three discretisations
+-----------------------------------------------
 
-The density evolves by the discretised continuity equation (``number_density``):
+The :confval:`solver.discretisation` selects a matched set: the mass factor of Ω, the continuity
+equation and the momentum equation. Below, :math:`\nabla W_i = \nabla W_{ij}(h_i)`,
+:math:`\nabla W_j = \nabla W_{ij}(h_j)`, :math:`V_j = m_j/\rho_j`, and the momentum is written for an
+inviscid fluid (σ = −pI). Density diffusion and viscosity are added to each in the same way
+(:doc:`dissipation`).
 
-.. math::
-
-   \frac{\mathrm{d}\rho_i}{\mathrm{d}t} = \frac{m_i}{\Omega_i}\sum_j \mathbf{v}_{ij}\cdot\nabla W_{ij}(h_i)
-   \;+\; \text{density diffusion}.
-
-The ``mass`` and ``volume`` discretisations are the matched forms; the parser knows them, the solver
-does not run them yet.
-
-Momentum and energy
--------------------
+``number_density`` (the default), with :math:`m_* = m_i`:
 
 .. math::
 
-   \frac{\mathrm{d}\mathbf{v}_i}{\mathrm{d}t} = \frac{1}{m_i}\sum_j\left[
-     \frac{\boldsymbol{\sigma}_i V_i^2}{\Omega_i}\nabla W_{ij}(h_i)
-   + \frac{\boldsymbol{\sigma}_j V_j^2}{\Omega_j}\nabla W_{ij}(h_j)\right]
-   + \text{viscosity},
+   \frac{\mathrm{d}\rho_i}{\mathrm{d}t} = \frac{m_i}{\Omega_i}\sum_j \mathbf{v}_{ij}\cdot\nabla W_i,
+   \qquad
+   \frac{\mathrm{d}\mathbf{v}_i}{\mathrm{d}t} = -\frac{1}{m_i}\sum_j\left[
+     \frac{p_i V_i^2}{\Omega_i}\nabla W_i + \frac{p_j V_j^2}{\Omega_j}\nabla W_j\right].
 
-which for an inviscid fluid is
-:math:`-\frac{1}{m_i}\sum_j\big[p_i V_i^2/\Omega_i\,\nabla W_{ij}(h_i) + p_j V_j^2/\Omega_j\,\nabla W_{ij}(h_j)\big]`.
-The pair terms are antisymmetric, so total momentum is conserved exactly. The internal energy
-follows the compression work, taken from the continuity rate before diffusion:
+For a general material the momentum has σ in place of −p:
+:math:`\frac{1}{m_i}\sum_j\big[\boldsymbol{\sigma}_i V_i^2/\Omega_i\,\nabla W_i + \boldsymbol{\sigma}_j V_j^2/\Omega_j\,\nabla W_j\big]`.
+
+``mass``, with :math:`m_* = m_j`:
+
+.. math::
+
+   \frac{\mathrm{d}\rho_i}{\mathrm{d}t} = \frac{1}{\Omega_i}\sum_j m_j\,\mathbf{v}_{ij}\cdot\nabla W_i,
+   \qquad
+   \frac{\mathrm{d}\mathbf{v}_i}{\mathrm{d}t} = -\sum_j m_j\left[
+     \frac{p_i}{\Omega_i\rho_i^2}\nabla W_i + \frac{p_j}{\Omega_j\rho_j^2}\nabla W_j\right].
+
+``volume``, with :math:`m_* = m_j`:
+
+.. math::
+
+   \frac{\mathrm{d}\rho_i}{\mathrm{d}t} = \frac{\rho_i}{\Omega_i}\sum_j V_j\,\mathbf{v}_{ij}\cdot\nabla W_i,
+   \qquad
+   \frac{\mathrm{d}\mathbf{v}_i}{\mathrm{d}t} = -\frac{1}{\rho_i}\sum_j V_j\left[
+     \frac{p_i}{\Omega_i}\nabla W_i + \frac{p_j}{\Omega_j}\nabla W_j\right].
+
+With one mass for every Particle, ``mass`` and ``number_density`` are the same equations; the three
+differ where the masses differ, which (masses being constant per Part) is across Parts. In each, the
+pair terms are antisymmetric, so total momentum is conserved exactly, and the energy equation below
+matches the continuity equation, so total energy is conserved too.
+
+Energy
+------
+
+The internal energy follows the compression work, taken from the continuity rate before diffusion
+(in every discretisation):
 
 .. math::
 
@@ -109,7 +131,9 @@ neighbours' masses: at a density jump the two disagree. The optional density ini
 (:confval:`solver.initial_density`) makes them consistent before the first step:
 
 1. For each Particle, solve for h by Newton iteration
-   :math:`\eta^D m_i/h^D = \sum_j m_j W(r_{ij}, h)`, then set :math:`\rho_i = m_i(\eta/h_i)^D`.
+   :math:`\eta^D m_i/h^D = \sum_j m_* W(r_{ij}, h)`, then set :math:`\rho_i = m_i(\eta/h_i)^D`.
+   :math:`m_*` is the discretisation's mass factor, as in Ω: with ``number_density`` the sum is
+   :math:`m_i` times the number density, with ``mass`` and ``volume`` the summation density.
    The neighbour search is rebuilt at every iteration; the loop stops at the relative tolerance or
    fails after ``max_iterations``.
 2. Optionally apply the Shepard filter,

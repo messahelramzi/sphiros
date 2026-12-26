@@ -26,7 +26,8 @@
 namespace {
 
 using sphiros::Real;
-using Solver = sphiros::SpatialSolver<1, sphiros::Gaussian, sphiros::Discretisation::number_density>;
+constexpr sphiros::Discretisation kNumberDensity = sphiros::Discretisation::number_density;
+using Solver = sphiros::SpatialSolver<1, sphiros::Gaussian, kNumberDensity>;
 
 constexpr int kFields = 5;  // x, v, rho, p, u
 
@@ -124,8 +125,8 @@ TEST(SodRanks, TheDensitySummationMatchesTheSingleRankOne) {
         Particles<1> alone = input::buildParticles<1>(in, nullptr);
         total              = alone.n_owned();
         sortByPartAndCell(alone);
-        reference_iterations =
-            initialiseDensity<1, Gaussian>(alone, spatialSolverConfig<1>(in, MPI_COMM_SELF), densitySummation(in));
+        reference_iterations = initialiseDensity<1, Gaussian, kNumberDensity>(alone, spatialSolverConfig<1>(in, MPI_COMM_SELF),
+                                                                              densitySummation(in));
         reference = gatherByGlobalId(alone, total, MPI_COMM_SELF);
     }
     unsigned long long total_all = total;
@@ -135,8 +136,8 @@ TEST(SodRanks, TheDensitySummationMatchesTheSingleRankOne) {
     Particles<1> particles = rank == 0 ? input::buildParticles<1>(in, nullptr) : Particles<1>(0, input::particleOptions(in));
     partition(particles, MPI_COMM_WORLD);
     sortByPartAndCell(particles);
-    const int iterations = initialiseDensity<1, Gaussian>(particles, spatialSolverConfig<1>(in, MPI_COMM_WORLD),
-                                                          densitySummation(in), global_max);
+    const int iterations = initialiseDensity<1, Gaussian, kNumberDensity>(
+        particles, spatialSolverConfig<1>(in, MPI_COMM_WORLD), densitySummation(in), global_max);
     EXPECT_EQ(iterations, reference_iterations);
     const auto result = gatherByGlobalId(particles, total_all, MPI_COMM_WORLD);
     if (rank != 0) return;

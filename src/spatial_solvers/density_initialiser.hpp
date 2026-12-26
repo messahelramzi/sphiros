@@ -1,13 +1,15 @@
 /// \file
 /// The density initialiser (spec §7.5): optional, at start-up after the partition, default `none`.
 ///
-///  1. For each Owned Particle, a Newton solve for h of η^D m_i / h^D = Σ_j m_j W(r_ij, h), starting from
+///  1. For each Owned Particle, a Newton solve for h of η^D m_i / h^D = Σ_j m_* W(r_ij, h), starting from
 ///     h = η (m_i/ρ_i)^{1/D}; then ρ_i = m_i (η/h_i)^D. The ghosts and the BVH are rebuilt every
 ///     iteration, because the reach κh changes. The loop stops when the largest relative change of h
 ///     (over every rank) is below the tolerance; not converging in max_iterations is a start-up error.
 ///  2. An optional Shepard filter: ρ_i ← ρ_i / Σ_j V_j W(r_ij, h_i), V_j = m_j/ρ_j.
 ///  3. The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i).
-/// The sums run over every neighbour (any Part, ghosts included), the self term included.
+/// The sums run over every neighbour (any Part, ghosts included), the self term included. m_* is the
+/// discretisation's mass factor, as in Ω (spec §7.1): m_i for number_density (the sum is then m_i times
+/// the number density), m_j for mass and volume.
 #pragma once
 
 #include <Kokkos_Core.hpp>
@@ -38,19 +40,22 @@ struct DensitySummation {
 
 namespace detail {
 
-/// Σ_j m_j W(r_ij, h_i) and Σ_j m_j ∂W/∂h(r_ij, h_i), gathered into i.
-template <int D, class K>
+/// Σ_j m_* W(r_ij, h_i) and Σ_j m_* ∂W/∂h(r_ij, h_i), gathered into i: m_* = m_i for number_density,
+/// m_j otherwise.
+template <int D, class K, Discretisation Disc>
 struct SummationPass {
     K kernel;                          ///< the kernel
     Kokkos::View<const Real*> mass;    ///< masses
     Kokkos::View<const Real*> h;       ///< smoothing lengths
-    Kokkos::View<Real*> w_sum;         ///< Σ_j m_j W, accumulated
-    Kokkos::View<Real*> dwdh_sum;      ///< Σ_j m_j ∂W/∂h, accumulated
+    Kokkos::View<Real*> w_sum;         ///< Σ_j m_* W, accumulated
+    Kokkos::View<Real*> dwdh_sum;      ///< Σ_j m_* ∂W/∂h, accumulated
     /// Adds neighbour j's terms to i.
     KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>&, const Real r2) const {
         const Real r = Kokkos::sqrt(r2);
-        w_sum(i) += mass(j) * kernel.template W<D>(r, h(i));
-        dwdh_sum(i) += mass(j) * kernel.template dWdh<D>(r, h(i));
+        Real m = mass(j);  // m_*
+        if constexpr (Disc == Discretisation::number_density) m = mass(i);
+        w_sum(i) += m * kernel.template W<D>(r, h(i));
+        dwdh_sum(i) += m * kernel.template dWdh<D>(r, h(i));
     }
 };
 
@@ -101,9 +106,10 @@ namespace detail {
 inline Real singleRankMax(Real local) { return local; }
 }  // namespace detail
 
-/// Runs the initialiser on the Owned Particles; returns the Newton iterations taken. `global_max`
-/// reduces a local maximum over ranks (identity on one rank): every rank takes the same iterations.
-template <int D, class Kernel, template <int> class Search = BVHSearch>
+/// Runs the initialiser on the Owned Particles, with the mass factor of discretisation Disc; returns the
+/// Newton iterations taken. `global_max` reduces a local maximum over ranks (identity on one rank):
+/// every rank takes the same iterations.
+template <int D, class Kernel, Discretisation Disc, template <int> class Search = BVHSearch>
 int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& config, const DensitySummation& options,
                       const std::function<Real(Real)>& global_max = detail::singleRankMax) {
     const int n = static_cast<int>(particles.n_owned());
@@ -136,7 +142,7 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
         search.build(particles, Kernel::kappa);
         Kokkos::deep_copy(w_sum, 0);
         Kokkos::deep_copy(dwdh_sum, 0);
-        search.forEachPair(detail::SummationPass<D, Kernel>{Kernel{}, particles.mass, particles.h, w_sum, dwdh_sum});
+        search.forEachPair(detail::SummationPass<D, Kernel, Disc>{Kernel{}, particles.mass, particles.h, w_sum, dwdh_sum});
         Kokkos::parallel_for("sphiros::initialiseDensity::newton", n,
                              detail::NewtonStep<D>{particles.mass, w_sum, dwdh_sum, particles.h, change, eta_d});
         ++iterations;
