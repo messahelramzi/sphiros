@@ -27,7 +27,7 @@ set(sphinx ${CMAKE_COMMAND} -E env SPHIROS_DOXYGEN_XML=${SPHIROS_DOXYGEN_DIR}/xm
 add_custom_target(doc_doxygen
   COMMAND ${CMAKE_COMMAND} -E make_directory ${SPHIROS_DOXYGEN_DIR}
   COMMAND ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile
-  # Every file, class and member outside the detail namespaces must be documented.
+  # Every file, class and member, internals included, must be documented.
   COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_doc_coverage.py ${SPHIROS_DOXYGEN_DIR}/xml
   COMMENT "Doxygen of src/: XML for the API pages, the HTML reference"
   VERBATIM)

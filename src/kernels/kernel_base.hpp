@@ -66,6 +66,7 @@ KOKKOS_INLINE_FUNCTION constexpr Real supportMask(Real r, Real support_radius) {
     return static_cast<Real>(r < support_radius);
 }
 
+/// What a kernel provides in dimension D: the Impl methods (not the base forwarders) and σ_D.
 template <class T, int D>
 concept KernelInD = requires(const T& k, Real r, Real h) {
     { k.template WImpl<D>(r, h) } -> std::same_as<Real>;

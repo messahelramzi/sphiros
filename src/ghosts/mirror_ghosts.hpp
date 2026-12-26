@@ -51,17 +51,19 @@ namespace detail {
 /// trivially copyable; DEV-08 allows Views in captured structs.
 template <int D>
 struct PlaneSet {
-    Kokkos::View<const Real* [D]> point, normal;
-    Kokkos::View<const Real*> slip;
-    int count = 0;
+    Kokkos::View<const Real* [D]> point;   ///< per plane, a point on it
+    Kokkos::View<const Real* [D]> normal;  ///< per plane, its outward unit normal
+    Kokkos::View<const Real*> slip;        ///< per plane, 1 for slip, 0 for stick
+    int count = 0;                         ///< the number of planes
 };
 
 /// row(dst + g) = row(source(g)) for every mirror ghost g, any field shape.
 template <class V>
 struct CopyFromSource {
-    V view;
-    Kokkos::View<const int*> source;
-    std::size_t first;
+    V view;                           ///< the field copied
+    Kokkos::View<const int*> source;  ///< per mirror ghost, its source Particle
+    std::size_t first;                ///< the store slot of the first mirror ghost
+    /// Copies the row of ghost g's source into ghost g.
     KOKKOS_FUNCTION void operator()(const std::size_t g) const {
         const std::size_t to = first + g;
         const int from       = source(g);
@@ -131,11 +133,13 @@ KOKKOS_INLINE_FUNCTION int symIndex(int a, int b) {
 /// x, v (and s) of every mirror ghost from its source and image set (halo point 1).
 template <int D>
 struct ReflectState {
-    PlaneSet<D> planes;
-    Kokkos::View<Real* [D]> x, v;
-    Kokkos::View<const int*> source;
-    Kokkos::View<const std::uint32_t*> image_set;
-    std::size_t first;
+    PlaneSet<D> planes;          ///< the planes
+    Kokkos::View<Real* [D]> x;   ///< positions, sources read and ghosts written
+    Kokkos::View<Real* [D]> v;   ///< velocities, likewise
+    Kokkos::View<const int*> source;               ///< per mirror ghost, its source Particle
+    Kokkos::View<const std::uint32_t*> image_set;  ///< per mirror ghost, the planes it reflects in (bit mask)
+    std::size_t first;                             ///< the store slot of the first mirror ghost
+    /// Writes mirror ghost g from its source.
     KOKKOS_FUNCTION void operator()(const std::size_t g) const {
         const std::size_t to = first + g;
         const int from       = source(g);
@@ -167,11 +171,12 @@ struct ReflectState {
 /// s' = R s R per plane of the image set, for both rules (halo point 1, evolved-stress group).
 template <int D>
 struct ReflectStress {
-    PlaneSet<D> planes;
-    Kokkos::View<Real* [NSym(D)]> s;
-    Kokkos::View<const int*> source;
-    Kokkos::View<const std::uint32_t*> image_set;
-    std::size_t first;
+    PlaneSet<D> planes;               ///< the planes
+    Kokkos::View<Real* [NSym(D)]> s;  ///< deviatoric stress, sources read and ghosts written
+    Kokkos::View<const int*> source;               ///< per mirror ghost, its source Particle
+    Kokkos::View<const std::uint32_t*> image_set;  ///< per mirror ghost, the planes it reflects in (bit mask)
+    std::size_t first;                             ///< the store slot of the first mirror ghost
+    /// Writes mirror ghost g from its source.
     KOKKOS_FUNCTION void operator()(const std::size_t g) const {
         Tensor<D> m;
         for (int a = 0; a < D; ++a)
@@ -191,11 +196,12 @@ struct ReflectStress {
 /// ∇v' = R∇vR (slip) or −∇vR (stick) per plane of the image set (halo point 2, gradient group).
 template <int D>
 struct ReflectVelocityGradient {
-    PlaneSet<D> planes;
-    Kokkos::View<Real* [D][D]> grad_v;
-    Kokkos::View<const int*> source;
-    Kokkos::View<const std::uint32_t*> image_set;
-    std::size_t first;
+    PlaneSet<D> planes;                 ///< the planes
+    Kokkos::View<Real* [D][D]> grad_v;  ///< velocity gradient, sources read and ghosts written
+    Kokkos::View<const int*> source;               ///< per mirror ghost, its source Particle
+    Kokkos::View<const std::uint32_t*> image_set;  ///< per mirror ghost, the planes it reflects in (bit mask)
+    std::size_t first;                             ///< the store slot of the first mirror ghost
+    /// Writes mirror ghost g from its source.
     KOKKOS_FUNCTION void operator()(const std::size_t g) const {
         Tensor<D> m;
         for (int a = 0; a < D; ++a)

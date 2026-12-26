@@ -41,9 +41,12 @@ namespace detail {
 /// Σ_j m_j W(r_ij, h_i) and Σ_j m_j ∂W/∂h(r_ij, h_i), gathered into i.
 template <int D, class K>
 struct SummationPass {
-    K kernel;
-    Kokkos::View<const Real*> mass, h;
-    Kokkos::View<Real*> w_sum, dwdh_sum;
+    K kernel;                          ///< the kernel
+    Kokkos::View<const Real*> mass;    ///< masses
+    Kokkos::View<const Real*> h;       ///< smoothing lengths
+    Kokkos::View<Real*> w_sum;         ///< Σ_j m_j W, accumulated
+    Kokkos::View<Real*> dwdh_sum;      ///< Σ_j m_j ∂W/∂h, accumulated
+    /// Adds neighbour j's terms to i.
     KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>&, const Real r2) const {
         const Real r = Kokkos::sqrt(r2);
         w_sum(i) += mass(j) * kernel.template W<D>(r, h(i));
@@ -56,9 +59,13 @@ struct SummationPass {
 /// on a NaN: Kokkos::max ignores NaN).
 template <int D>
 struct NewtonStep {
-    Kokkos::View<const Real*> mass, w_sum, dwdh_sum;
-    Kokkos::View<Real*> h, change;
-    Real eta_d;
+    Kokkos::View<const Real*> mass;      ///< masses
+    Kokkos::View<const Real*> w_sum;     ///< Σ_j m_j W at the current h
+    Kokkos::View<const Real*> dwdh_sum;  ///< Σ_j m_j ∂W/∂h at the current h
+    Kokkos::View<Real*> h;               ///< smoothing lengths, updated
+    Kokkos::View<Real*> change;          ///< |Δh|/h of this step
+    Real eta_d;                          ///< η^D
+    /// One step for Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
         const Real hi   = h(i);
         const Real lhs  = eta_d * mass(i) / Kokkos::pow(hi, Real(D));
@@ -74,9 +81,12 @@ struct NewtonStep {
 /// Σ_j (m_j/ρ_j) W(r_ij, h_i), gathered into i.
 template <int D, class K>
 struct ShepardPass {
-    K kernel;
-    Kokkos::View<const Real*> mass, rho, h;
-    Kokkos::View<Real*> sum;
+    K kernel;                         ///< the kernel
+    Kokkos::View<const Real*> mass;   ///< masses
+    Kokkos::View<const Real*> rho;    ///< densities
+    Kokkos::View<const Real*> h;      ///< smoothing lengths
+    Kokkos::View<Real*> sum;          ///< Σ_j (m_j/ρ_j) W, accumulated
+    /// Adds neighbour j's term to i.
     KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>&, const Real r2) const {
         sum(i) += mass(j) / rho(j) * kernel.template W<D>(Kokkos::sqrt(r2), h(i));
     }

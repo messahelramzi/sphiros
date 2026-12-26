@@ -60,8 +60,8 @@ struct MaterialModelBase {
 };
 
 namespace detail {
-// Checks the Impl methods, not the base forwarders: a forwarder's declared return type would satisfy
-// a requires-expression even when Impl lacks the method.
+/// What a material model provides in dimension D. Checks the Impl methods, not the base forwarders: a
+/// forwarder's declared return type would satisfy a requires-expression even when Impl lacks the method.
 template <class T, int D>
 concept MaterialModelInD = requires(const T& m, MaterialState<D>& state, const Tensor<D>& grad_v) {
     { m.template deviatoricStressImpl<D>(state, grad_v) } -> std::same_as<SymTensor<D>>;

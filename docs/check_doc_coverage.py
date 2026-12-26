@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fails when an entity of src/ has no Doxygen comment: every file, every class, struct and concept, and
-every member and namespace-scope function, alias, enum and constant, private ones included. The
-`detail` namespaces (device functors and type-list helpers) are exempt.
+every member and namespace-scope function, alias, enum and constant, private ones and the `detail`
+namespaces included.
 
 Run by the doc_doxygen target on Doxygen's XML: check_doc_coverage.py <xml directory>.
 """
@@ -27,7 +27,7 @@ def missing(xml_dir):
         if compound is None:
             continue
         kind, name = compound.get("kind"), compound.find("compoundname").text
-        if "::detail" in name or kind in ("dir", "page"):
+        if kind in ("dir", "page"):
             continue
         if kind == "file":
             if name.endswith((".hpp", ".cpp")) and not documented(compound):

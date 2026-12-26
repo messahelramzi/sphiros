@@ -48,11 +48,11 @@ namespace detail {
 
 /// The FieldData of a checkpoint beyond TimeValue and Step: the rest of the clock, the dimension, and
 /// a marker holding the format version.
-inline constexpr const char* kDtPrevious       = "DtPrevious";
-inline constexpr const char* kMinHOverVsig     = "MinHOverVsig";
-inline constexpr const char* kDimension        = "Dimension";
-inline constexpr const char* kCheckpointMarker = "SPHirosCheckpoint";
-inline constexpr double kCheckpointFormat     = 1;
+inline constexpr const char* kDtPrevious       = "DtPrevious";         ///< dt_{n−1}
+inline constexpr const char* kMinHOverVsig     = "MinHOverVsig";       ///< the CFL bound at tⁿ
+inline constexpr const char* kDimension        = "Dimension";          ///< D
+inline constexpr const char* kCheckpointMarker = "SPHirosCheckpoint";  ///< holds kCheckpointFormat
+inline constexpr double kCheckpointFormat     = 1;                     ///< the checkpoint format version
 
 /// A checkpoint of an evolved-stress store would need history, which io does not write yet.
 inline void refuseEvolvedStress(const ParticleOptions& options) {

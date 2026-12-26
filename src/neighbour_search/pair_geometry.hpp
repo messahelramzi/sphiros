@@ -13,6 +13,7 @@
 
 namespace sphiros::detail {
 
+/// |v|².
 template <int D>
 KOKKOS_INLINE_FUNCTION Real squaredNorm(const Vec<D>& v) {
     Real r2 = 0;

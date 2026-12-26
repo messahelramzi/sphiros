@@ -28,16 +28,18 @@ struct TypeRef {
 static_assert(std::is_trivially_copyable_v<TypeRef>, "TypeRef is captured by value (DEV-02)");
 
 namespace detail {
-// The instances of one type. I (the type's tag) only keeps the base classes of TypeTableImpl distinct.
+/// The instances of one type. I (the type's tag) only keeps the base classes of TypeTableImpl distinct.
 template <std::size_t I, class T, int Capacity>
 struct TypeSlots {
-    Kokkos::Array<T, Capacity> items{};
-    int count = 0;
+    Kokkos::Array<T, Capacity> items{};  ///< the instances, in the order added
+    int count = 0;                       ///< how many of items are in use
 };
 
+/// The table behind TypeTable: one TypeSlots base per type of List, Indices being 0 … size − 1.
 template <class List, int Capacity, class Indices>
 class TypeTableImpl;
 
+/// The table for TypeList<Ts...>, with at most Capacity instances per type.
 template <class... Ts, int Capacity, std::size_t... Is>
 class TypeTableImpl<TypeList<Ts...>, Capacity, std::index_sequence<Is...>> : TypeSlots<Is, Ts, Capacity>... {
     using List = TypeList<Ts...>;  ///< the table's type list
@@ -47,7 +49,7 @@ class TypeTableImpl<TypeList<Ts...>, Capacity, std::index_sequence<Is...>> : Typ
     using SlotsOf = TypeSlots<I, TypeAt<List, I>, Capacity>;
 
    public:
-    static constexpr int kCapacity = Capacity;
+    static constexpr int kCapacity = Capacity;  ///< the instances each type may hold
 
     /// Adds an instance and returns its (tag, slot). Host only. Throws, naming the type and the limit,
     /// when the type already holds Capacity instances (a start-up error, ADR 0004).

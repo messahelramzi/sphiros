@@ -73,15 +73,16 @@ namespace detail {
 
 /// The tree's values: Particle indices 0..n−1.
 struct LeafIndices {
-    std::size_t n;
+    std::size_t n;  ///< the number of leaves, Owned plus Ghost
 };
 
 /// Leaf geometry of Particle j: Sphere{x_j, κh_j}.
 template <int D>
 struct LeafSphere {
-    Kokkos::View<const Real* [D]> x;
-    Kokkos::View<const Real*> h;
-    Real kappa = 0;
+    Kokkos::View<const Real* [D]> x;  ///< positions
+    Kokkos::View<const Real*> h;      ///< smoothing lengths
+    Real kappa = 0;                   ///< the support radius in units of h
+    /// The sphere of leaf j.
     KOKKOS_FUNCTION ArborX::Sphere<D, Real> operator()(int j) const {
         ArborX::Point<D, Real> c;
         for (int k = 0; k < D; ++k) c[k] = x(j, k);
@@ -92,15 +93,16 @@ struct LeafSphere {
 /// The queries: one SymmetricSphere per Owned Particle, tagged with its index.
 template <int D>
 struct OwnedQueries {
-    LeafSphere<D> leaf;
-    std::size_t n_owned;
+    LeafSphere<D> leaf;    ///< the spheres, from which each query's is taken
+    std::size_t n_owned;   ///< the number of queries
 };
 
 /// Turns an ArborX match (query i, value j) into f(i, j, x_ij, r²).
 template <int D, class F>
 struct PairCallback {
-    Kokkos::View<const Real* [D]> x;
-    F f;
+    Kokkos::View<const Real* [D]> x;  ///< positions, for x_ij
+    F f;                              ///< the pair callback
+    /// Calls f for the match of query `predicate` (Particle i) with leaf j.
     template <class Predicate>
     KOKKOS_FUNCTION void operator()(const Predicate& predicate, int j) const {
         const int i = ArborX::getData(predicate);

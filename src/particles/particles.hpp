@@ -26,15 +26,23 @@ struct ParticleOptions {
 
 namespace detail {
 
+/// The View type of a field of kind K in dimension D, as `type`.
 template <int D, FieldKind K>
 struct ViewFor;
-template <int D> struct ViewFor<D, FieldKind::Int>       { using type = Kokkos::View<int*>; };
-template <int D> struct ViewFor<D, FieldKind::GlobalId>  { using type = Kokkos::View<std::int64_t*>; };
-template <int D> struct ViewFor<D, FieldKind::Scalar>    { using type = Kokkos::View<Real*>; };
-template <int D> struct ViewFor<D, FieldKind::Vector>    { using type = Kokkos::View<Real* [D]>; };
-template <int D> struct ViewFor<D, FieldKind::SymTensor> { using type = Kokkos::View<Real* [NSym(D)]>; };
-template <int D> struct ViewFor<D, FieldKind::Tensor>    { using type = Kokkos::View<Real* [D][D]>; };
-template <int D> struct ViewFor<D, FieldKind::History>   { using type = Kokkos::View<Real**>; };
+/// Int fields: an integer per Particle.
+template <int D> struct ViewFor<D, FieldKind::Int>       { using type = Kokkos::View<int*>; /**< the View type */ };
+/// GlobalId fields: a 64-bit id per Particle.
+template <int D> struct ViewFor<D, FieldKind::GlobalId>  { using type = Kokkos::View<std::int64_t*>; /**< the View type */ };
+/// Scalar fields: a Real per Particle.
+template <int D> struct ViewFor<D, FieldKind::Scalar>    { using type = Kokkos::View<Real*>; /**< the View type */ };
+/// Vector fields: D components per Particle.
+template <int D> struct ViewFor<D, FieldKind::Vector>    { using type = Kokkos::View<Real* [D]>; /**< the View type */ };
+/// SymTensor fields: the NSym(D) independent components per Particle.
+template <int D> struct ViewFor<D, FieldKind::SymTensor> { using type = Kokkos::View<Real* [NSym(D)]>; /**< the View type */ };
+/// Tensor fields: D × D components per Particle.
+template <int D> struct ViewFor<D, FieldKind::Tensor>    { using type = Kokkos::View<Real* [D][D]>; /**< the View type */ };
+/// History fields: n_hist_max history variables per Particle.
+template <int D> struct ViewFor<D, FieldKind::History>   { using type = Kokkos::View<Real**>; /**< the View type */ };
 
 /// A View of type V with `rows` rows; a rank-2 dynamic View (history) also gets `columns` columns.
 template <class V, class Alloc>
@@ -58,10 +66,11 @@ void resizeRows(V& view, std::size_t rows) {
 /// capture of a variable is inside an `if constexpr` branch.
 template <class V>
 struct PermuteRows {
-    V view;
-    V old;
-    Kokkos::View<const int*> perm;
+    V view;                         ///< the field, written
+    V old;                          ///< a copy of its first n rows, read
+    Kokkos::View<const int*> perm;  ///< row i takes old row perm(i)
 
+    /// Writes row i.
     KOKKOS_FUNCTION void operator()(const std::size_t i) const {
         const int from = perm(i);
         if constexpr (V::rank == 1) {
@@ -90,9 +99,11 @@ void permuteRows(const V& view, const Kokkos::View<const int*>& perm, std::size_
     Kokkos::parallel_for("sphiros::permuteRows", Kokkos::RangePolicy<>(0, n), PermuteRows<V>{view, old, perm});
 }
 
+/// Always false, for a static_assert that only fires when instantiated (a FieldId with no member).
 template <FieldId>
 inline constexpr bool kNoViewMember = false;
 
+/// gid(i) = offset + i for i in [0, n).
 inline void assignGlobalIds(const Kokkos::View<std::int64_t*>& gid, std::size_t n, std::int64_t offset) {
     Kokkos::parallel_for(
         "sphiros::assignGlobalIds", Kokkos::RangePolicy<>(0, n),

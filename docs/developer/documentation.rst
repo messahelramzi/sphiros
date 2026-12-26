@@ -19,10 +19,10 @@ standard and the glossary), with the C++ reference from Doxygen, through Breathe
 Code comments
    Doxygen reads ``///`` comments in ``src/``: a brief first sentence, then details. Every file opens
    with a ``/// \file`` block, and every class, member, function, alias and constant has a comment:
-   ``docs/check_doc_coverage.py`` fails the build on any that has none, outside the ``detail``
-   namespaces. Malformed comments are errors too. Symbols Doxygen cannot place (such as
-   specialisations of ArborX traits) are fenced with ``/// \cond`` … ``/// \endcond``. Both C++
-   references read these comments (:doc:`cpp_reference`).
+   ``docs/check_doc_coverage.py`` fails the build on any that has none, internals (``detail``
+   namespaces, private members) included. Malformed comments are errors too. Symbols Doxygen cannot
+   place (such as specialisations of ArborX traits) are fenced with ``/// \cond`` …
+   ``/// \endcond``. Both C++ references read these comments (:doc:`cpp_reference`).
 
 The input reference
    Each key is a ``.. confval::`` entry with its path, ``:type:`` and ``:default:``; refer to one

@@ -23,6 +23,7 @@ namespace sphiros::input {
 
 namespace detail {
 
+/// Adds to o the field groups and history size the material model with tag `tag` needs.
 template <class... Ms, std::size_t... Is>
 void addMaterialNeeds(TypeList<Ms...>, std::index_sequence<Is...>, int tag, ParticleOptions& o) {
     (void)((tag == static_cast<int>(Is) &&
@@ -40,6 +41,7 @@ inline std::vector<std::size_t> latticeCells(const LatticeRegion& r) {
     return cells;
 }
 
+/// The number of Particles of a lattice region.
 inline std::size_t latticeCount(const LatticeRegion& r) {
     std::size_t n = 1;
     for (const std::size_t c : latticeCells(r)) n *= c;

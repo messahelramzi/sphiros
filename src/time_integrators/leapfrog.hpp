@@ -49,11 +49,17 @@ namespace detail {
 /// target = base + factor·rate for ρ, u and v of the Owned Particles.
 template <int D>
 struct Kick {
-    Kokkos::View<Real*> rho, u;
-    Kokkos::View<Real* [D]> v;
-    Kokkos::View<const Real*> rho_base, u_base, drhodt, dudt;
-    Kokkos::View<const Real* [D]> v_base, dvdt;
-    Real factor;
+    Kokkos::View<Real*> rho;                ///< ρ, written
+    Kokkos::View<Real*> u;                  ///< u, written
+    Kokkos::View<Real* [D]> v;              ///< v, written
+    Kokkos::View<const Real*> rho_base;     ///< the ρ stepped from
+    Kokkos::View<const Real*> u_base;       ///< the u stepped from
+    Kokkos::View<const Real*> drhodt;       ///< dρ/dt
+    Kokkos::View<const Real*> dudt;         ///< du/dt
+    Kokkos::View<const Real* [D]> v_base;   ///< the v stepped from
+    Kokkos::View<const Real* [D]> dvdt;     ///< dv/dt
+    Real factor;                            ///< the step: dt_{n−1}/2 (predict) or (dt_{n−1} + dt_n)/2 (update)
+    /// Steps Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
         rho(i) = rho_base(i) + factor * drhodt(i);
         u(i)   = u_base(i) + factor * dudt(i);
@@ -64,11 +70,15 @@ struct Kick {
 /// Copies the state (f^{n+½}, after project(update)) back into the half fields (after project(update)), then drifts x by dt·v^{n+½}.
 template <int D>
 struct KeepProjectedAndDrift {
-    Kokkos::View<const Real*> rho, u;
-    Kokkos::View<const Real* [D]> v;
-    Kokkos::View<Real*> rho_half, u_half;
-    Kokkos::View<Real* [D]> v_half, x;
-    Real dt;
+    Kokkos::View<const Real*> rho;     ///< ρ^{n+½}
+    Kokkos::View<const Real*> u;       ///< u^{n+½}
+    Kokkos::View<const Real* [D]> v;   ///< v^{n+½}
+    Kokkos::View<Real*> rho_half;      ///< the half-step ρ, written
+    Kokkos::View<Real*> u_half;        ///< the half-step u, written
+    Kokkos::View<Real* [D]> v_half;    ///< the half-step v, written
+    Kokkos::View<Real* [D]> x;         ///< positions, drifted
+    Real dt;                           ///< dt_n
+    /// Keeps and drifts Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
         rho_half(i) = rho(i);
         u_half(i)   = u(i);

@@ -31,11 +31,13 @@ struct BuiltFromConfig {
 
 namespace detail {
 
+/// Throws InputError: `what` (at `where` in the input) is not built; `option` is the CMake option to change.
 [[noreturn]] inline void notBuilt(const input::SimulationInput& in, const std::string& where, const std::string& what,
                                   const char* option) {
     throw input::InputError(in.file + ": " + where + ": " + what + " is not built in this executable (" + option + ")");
 }
 
+/// The last dispatch step: calls f.operator()<D, K, Disc, I>() with the input's integrator I.
 template <int D, class K, Discretisation Disc, class F>
 void withIntegrator(const input::SimulationInput& in, F& f) {
     switch (in.time.scheme) {
@@ -43,6 +45,7 @@ void withIntegrator(const input::SimulationInput& in, F& f) {
     }
 }
 
+/// Dispatches on the input's discretisation, then on the integrator.
 template <int D, class K, class F>
 void withDiscretisation(const input::SimulationInput& in, F& f) {
     switch (in.solver.discretisation) {
@@ -52,6 +55,7 @@ void withDiscretisation(const input::SimulationInput& in, F& f) {
     }
 }
 
+/// Dispatches on the input's kernel (refusing one Built leaves out), then on the discretisation.
 template <class Built, int D, class F, std::size_t... Is>
 void withKernel(const input::SimulationInput& in, F& f, std::index_sequence<Is...>) {
     const bool found = ((in.solver.kernel == static_cast<int>(Is) && ([&] {
@@ -63,6 +67,7 @@ void withKernel(const input::SimulationInput& in, F& f, std::index_sequence<Is..
     if (!found) throw input::InputError(in.file + ": solver.kernel: unknown kernel index");
 }
 
+/// Dispatches dimension D, if Built has it, on to the kernel.
 template <class Built, int D, class F>
 void withDimension(const input::SimulationInput& in, F& f) {
     if constexpr (Built::template dimension<D>)

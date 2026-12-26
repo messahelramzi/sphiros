@@ -45,9 +45,9 @@ namespace detail {
 /// The distributed tree's values: Owned Particle j of this rank as (Sphere{x_j, κh_j}, its key).
 template <int D>
 struct OwnedLeaves {
-    LeafSphere<D> leaf;
-    std::size_t n_owned;
-    int rank;
+    LeafSphere<D> leaf;    ///< the spheres of this rank's Particles
+    std::size_t n_owned;   ///< the number of Owned Particles, the values
+    int rank;              ///< this rank, for each value's key
 };
 
 }  // namespace detail

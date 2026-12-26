@@ -15,13 +15,15 @@
 namespace sphiros {
 
 namespace detail {
+/// The brute-force pass: Owned Particle i against every Particle j, calling f for each neighbour.
 template <int D, class F>
 struct BruteForcePairs {
-    Kokkos::View<const Real* [D]> x;
-    Kokkos::View<const Real*> h;
-    Real kappa;
-    int n_total;
-    F f;
+    Kokkos::View<const Real* [D]> x;  ///< positions
+    Kokkos::View<const Real*> h;      ///< smoothing lengths
+    Real kappa;                       ///< the support radius in units of h
+    int n_total;                      ///< Owned plus Ghost, the candidates
+    F f;                              ///< the pair callback f(i, j, x_ij, r²)
+    /// Tests every j against Owned Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
         const Real support_i = kappa * h(i);
         for (int j = 0; j < n_total; ++j) {

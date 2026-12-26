@@ -45,11 +45,14 @@ using HaloWord = std::uint64_t;  ///< buffer unit: 8 bytes, so every field in a 
 /// Component a of field row index(k) → row k of the buffer, at byte `offset` within the row.
 template <class V>
 struct PackRows {
-    using T = typename V::non_const_value_type;
-    V view;
-    Kokkos::View<const int*> index;
-    Kokkos::View<HaloWord*> buffer;
-    std::size_t row_words, offset, components;
+    using T = typename V::non_const_value_type;  ///< the field's element type
+    V view;                           ///< the field packed
+    Kokkos::View<const int*> index;   ///< the send-list: the local index of each row's Particle
+    Kokkos::View<HaloWord*> buffer;   ///< the send buffer
+    std::size_t row_words;            ///< the buffer row size, in HaloWords
+    std::size_t offset;               ///< the field's byte offset within a row
+    std::size_t components;           ///< the field's components per Particle
+    /// Packs element e = k · components + a.
     KOKKOS_FUNCTION void operator()(const std::size_t e) const {
         const std::size_t k = e / components, a = e % components;
         T* row              = reinterpret_cast<T*>(reinterpret_cast<char*>(buffer.data() + k * row_words) + offset);
@@ -60,10 +63,14 @@ struct PackRows {
 /// Row k of the buffer → component a of field row first + k.
 template <class V>
 struct UnpackRows {
-    using T = typename V::non_const_value_type;
-    V view;
-    Kokkos::View<const HaloWord*> buffer;
-    std::size_t row_words, offset, components, first;
+    using T = typename V::non_const_value_type;  ///< the field's element type
+    V view;                                ///< the field unpacked
+    Kokkos::View<const HaloWord*> buffer;  ///< the receive buffer
+    std::size_t row_words;                 ///< the buffer row size, in HaloWords
+    std::size_t offset;                    ///< the field's byte offset within a row
+    std::size_t components;                ///< the field's components per Particle
+    std::size_t first;                     ///< the store slot of the first MPI ghost
+    /// Unpacks element e = k · components + a.
     KOKKOS_FUNCTION void operator()(const std::size_t e) const {
         const std::size_t k = e / components, a = e % components;
         const T* row = reinterpret_cast<const T*>(reinterpret_cast<const char*>(buffer.data() + k * row_words) + offset);

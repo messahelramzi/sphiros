@@ -27,16 +27,22 @@ using EOSTable = TypeTable<EOSTypes>;
 static_assert(std::is_trivially_copyable_v<EOSTable>, "EOSTable is captured by value (DEV-02)");
 
 namespace detail {
+/// The visitor that evaluates an EOS instance at (ρ, u).
 struct EvalEOS {
-    Real rho, u;
+    Real rho;  ///< density
+    Real u;    ///< specific internal energy
+    /// p and c of `eos` at (rho, u).
     template <class EOS>
     KOKKOS_FUNCTION PressureSound operator()(const EOS& eos) const {
         return eos.eval(rho, u);
     }
 };
 
+/// The visitor that inverts an EOS instance: u from (ρ, p).
 struct EnergyFromPressure {
-    Real rho, p;
+    Real rho;  ///< density
+    Real p;    ///< pressure
+    /// The specific internal energy giving p at rho for `eos`.
     template <class EOS>
     KOKKOS_FUNCTION Real operator()(const EOS& eos) const {
         return eos.energyFromPressure(rho, p);

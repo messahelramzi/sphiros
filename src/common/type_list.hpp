@@ -15,22 +15,29 @@ struct TypeList {
 };
 
 namespace detail {
+/// The I-th type of Ts, as `type` (by recursion on I).
 template <std::size_t I, class... Ts>
 struct TypeAtImpl;
+/// The end of the recursion: the first type.
 template <class T, class... Ts>
 struct TypeAtImpl<0, T, Ts...> {
-    using type = T;
+    using type = T;  ///< the type found
 };
+/// Drops the first type and looks for the (I − 1)-th of the rest.
 template <std::size_t I, class T, class... Ts>
 struct TypeAtImpl<I, T, Ts...> : TypeAtImpl<I - 1, Ts...> {};
 
+/// Lookups in a TypeList, by index and by type.
 template <class List>
 struct ListOf;
+/// Lookups in TypeList<Ts...>.
 template <class... Ts>
 struct ListOf<TypeList<Ts...>> {
+    /// The I-th type.
     template <std::size_t I>
     using At = typename TypeAtImpl<I, Ts...>::type;
 
+    /// The index of T, or -1 if T is not in the list.
     template <class T>
     static constexpr int indexOf() {
         constexpr bool same[] = {std::is_same_v<T, Ts>...};

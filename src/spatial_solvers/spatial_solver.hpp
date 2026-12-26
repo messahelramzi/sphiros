@@ -66,12 +66,17 @@ namespace detail {
 /// Stage 1 and 2: h from ρ, then p and c from each Particle's Part EOS.
 template <int D>
 struct SmoothingLengthAndEOS {
-    Kokkos::View<const Real*> mass, rho, u;
-    Kokkos::View<const int*> part_id;
-    Kokkos::View<Real*> h, p, c;
-    Kokkos::View<const TypeRef*> part_eos;
-    EOSTable eos;
-    Real eta;
+    Kokkos::View<const Real*> mass;         ///< masses
+    Kokkos::View<const Real*> rho;          ///< densities
+    Kokkos::View<const Real*> u;            ///< specific internal energies
+    Kokkos::View<const int*> part_id;       ///< Parts
+    Kokkos::View<Real*> h;                  ///< smoothing lengths, written
+    Kokkos::View<Real*> p;                  ///< pressures, written
+    Kokkos::View<Real*> c;                  ///< sound speeds, written
+    Kokkos::View<const TypeRef*> part_eos;  ///< per Part, its EOS instance
+    EOSTable eos;                           ///< the EOS instances
+    Real eta;                               ///< the smoothing-length factor η
+    /// h, p and c of Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
         h(i)                  = eta * Kokkos::pow(mass(i) / rho(i), Real(1) / D);
         const PressureSound s = evalEOS(eos, part_eos(part_id(i)), rho(i), u(i));
@@ -83,10 +88,12 @@ struct SmoothingLengthAndEOS {
 /// Pass A: omega(i) ← Σ_j ∂W/∂h(r_ij, h_i) and drhodt(i) ← Σ_j v_ij·∇W_ij(h_i), self pair included.
 template <int D, class K>
 struct PassA {
-    K kernel;
-    Kokkos::View<const Real* [D]> v;
-    Kokkos::View<const Real*> h;
-    Kokkos::View<Real*> omega_sum, continuity_sum;
+    K kernel;                         ///< the kernel
+    Kokkos::View<const Real* [D]> v;  ///< velocities
+    Kokkos::View<const Real*> h;      ///< smoothing lengths
+    Kokkos::View<Real*> omega_sum;       ///< Σ_j ∂W/∂h, accumulated (in the omega field)
+    Kokkos::View<Real*> continuity_sum;  ///< Σ_j v_ij·∇W, accumulated (in the drhodt field)
+    /// Adds neighbour j's terms to i.
     KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>& x_ij, const Real r2) const {
         const Real r = Kokkos::sqrt(r2);
         Real vx      = 0;
@@ -101,9 +108,16 @@ struct PassA {
 /// diffusion is added), dv/dt = 0 and v_sig = 0.
 template <int D>
 struct FinishPassA {
-    Kokkos::View<const Real*> mass, rho, h, p;
-    Kokkos::View<Real*> omega, drhodt, dudt, vsig;
-    Kokkos::View<Real* [D]> dvdt;
+    Kokkos::View<const Real*> mass;  ///< masses
+    Kokkos::View<const Real*> rho;   ///< densities
+    Kokkos::View<const Real*> h;     ///< smoothing lengths
+    Kokkos::View<const Real*> p;     ///< pressures
+    Kokkos::View<Real*> omega;       ///< in: Σ ∂W/∂h; out: Ω
+    Kokkos::View<Real*> drhodt;      ///< in: Σ v_ij·∇W; out: dρ/dt
+    Kokkos::View<Real*> dudt;        ///< out: the PdV term
+    Kokkos::View<Real*> vsig;        ///< out: 0
+    Kokkos::View<Real* [D]> dvdt;    ///< out: 0
+    /// Finishes Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
         const Real dWdh_sum       = omega(i);   // pass A's sums, finished in place
         const Real continuity_sum = drhodt(i);
@@ -125,16 +139,25 @@ KOKKOS_INLINE_FUNCTION Real signalVelocity(Real c_i, Real c_j, Real v_r, Real be
 /// (full), blended by a 0/1 factor (G-02).
 template <int D, class K>
 struct PassB {
-    K kernel;
-    Kokkos::View<const Real*> mass, rho, h, p, c, u, omega;
-    Kokkos::View<const Real* [D]> v;
-    Kokkos::View<const int*> part_id;
-    Kokkos::View<const TypeRef*> part_model;
-    MaterialModelTable models;
-    Dissipation diss;
-    Kokkos::View<Real* [D]> dvdt;
-    Kokkos::View<Real*> dudt, drhodt, vsig;
+    K kernel;                                ///< the kernel
+    Kokkos::View<const Real*> mass;          ///< masses
+    Kokkos::View<const Real*> rho;           ///< densities
+    Kokkos::View<const Real*> h;             ///< smoothing lengths
+    Kokkos::View<const Real*> p;             ///< pressures
+    Kokkos::View<const Real*> c;             ///< sound speeds
+    Kokkos::View<const Real*> u;             ///< specific internal energies
+    Kokkos::View<const Real*> omega;         ///< grad-h factors Ω
+    Kokkos::View<const Real* [D]> v;         ///< velocities
+    Kokkos::View<const int*> part_id;        ///< Parts
+    Kokkos::View<const TypeRef*> part_model; ///< per Part, its material model instance
+    MaterialModelTable models;               ///< the material model instances
+    Dissipation diss;                        ///< the dissipation coefficients
+    Kokkos::View<Real* [D]> dvdt;            ///< dv/dt, accumulated
+    Kokkos::View<Real*> dudt;                ///< du/dt, accumulated
+    Kokkos::View<Real*> drhodt;              ///< dρ/dt, the density diffusion added
+    Kokkos::View<Real*> vsig;                ///< the largest viscous signal velocity of i
 
+    /// Adds neighbour j's terms to i.
     KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>& x_ij, const Real r2) const {
         const Real r   = Kokkos::sqrt(r2);
         const Real F_i = kernel.template gradWFactor<D>(r, h(i));  // ∇W_ij(h_i) = F_i x_ij
@@ -191,6 +214,7 @@ inline int countBadPartIds(const Kokkos::View<const int*>& part_id, std::size_t 
     return bad;
 }
 
+/// Throws std::out_of_range if any Owned Particle's part_id is outside [0, n_parts).
 inline void checkPartIds(const Kokkos::View<const int*>& part_id, std::size_t n_owned, std::size_t n_parts) {
     if (const int bad = countBadPartIds(part_id, n_owned, n_parts); bad != 0)
         throw std::out_of_range("SpatialSolver: " + std::to_string(bad) + " Particles have a part_id outside [0, " +

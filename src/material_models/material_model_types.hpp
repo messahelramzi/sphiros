@@ -26,17 +26,22 @@ using MaterialModelTable = TypeTable<MaterialModelTypes>;
 static_assert(std::is_trivially_copyable_v<MaterialModelTable>, "MaterialModelTable is captured by value (DEV-02)");
 
 namespace detail {
+/// The visitor that asks a material model instance for the deviatoric stress.
 template <int D>
 struct DeviatoricStress {
-    const MaterialState<D>& state;
-    const Tensor<D>& grad_v;
+    const MaterialState<D>& state;  ///< the Particle's state
+    const Tensor<D>& grad_v;        ///< its velocity gradient
+    /// σ_dev from `model`.
     template <class Model>
     KOKKOS_FUNCTION SymTensor<D> operator()(const Model& model) const {
         return model.template deviatoricStress<D>(state, grad_v);
     }
 };
+/// The visitor that asks a material model instance for its effective sound speed.
 struct EffectiveSoundSpeed {
-    Real c_eos, rho;
+    Real c_eos;  ///< the EOS sound speed
+    Real rho;    ///< density
+    /// The sound speed `model` uses in the signal velocity and the CFL bound.
     template <class Model>
     KOKKOS_FUNCTION Real operator()(const Model& model) const {
         return model.effectiveSoundSpeed(c_eos, rho);
