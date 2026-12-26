@@ -162,7 +162,7 @@ TEST(InputParse, AMissingRequiredParameterIsAnError) {
 
 TEST(InputParse, AnUnknownTypeIsAnError) {
     EXPECT_EQ(errorFor(withEdit("type: IdealGas", "type: IdealGaz")),
-              "sod.yaml: eos[0] 'gas': type: unknown EOS type 'IdealGaz' (known: IdealGas, StiffenedGas)");
+              "sod.yaml: eos[0] 'gas': type: unknown EOS type 'IdealGaz' (known: IdealGas, StiffenedGas, Tait, JWL, JWLIsentropic, MieGruneisen)");
     EXPECT_EQ(errorFor(withEdit("type: Inviscid", "type: Elastic")),
               "sod.yaml: material_models[0] 'inviscid': type: unknown material-model type 'Elastic' (known: Inviscid)");
     EXPECT_EQ(errorFor(withEdit("type: gaussian", "type: quintic")),

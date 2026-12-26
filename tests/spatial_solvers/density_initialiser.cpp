@@ -214,6 +214,28 @@ TEST(DensityInitialiser, ThePressureIsKeptAndTheEnergyRecomputed) {
     EXPECT_TRUE(changed) << "the interface Particles' ρ, hence u, must change";
 }
 
+TEST(DensityInitialiser, ABarotropicPartKeepsItsEnergyAndAnIdealGasPartItsPressure) {
+    // Part 0 is Tait water, whose p does not depend on u: its u stays as given while ρ changes. Part 1
+    // is still the ideal gas, whose p is kept.
+    const std::vector<Seed> seeds = tube();
+    Particles<1> p                = makeParticles<1>(seeds);
+    auto cfg                      = gas<1>(tubePlanes());
+    cfg.part_eos[0]               = cfg.eos.add(sphiros::Tait({1.0, 3.31e9, 7.15, 1.0e6, 0.0}));
+    sphiros::initialiseDensity<1, Gaussian, kND>(p, cfg, DensitySummation{});
+    const std::vector<Real> rho = host(p.rho, 40), u = host(p.u, 40);
+    bool rho_changed = false;
+    for (std::size_t i = 0; i < seeds.size(); ++i) {
+        if (seeds[i].part == 0) {
+            EXPECT_EQ(u[i], seeds[i].u) << i;
+            rho_changed |= std::abs(rho[i] - seeds[i].rho) > 1e-6 * seeds[i].rho;
+        } else {
+            const Real p0 = (kGamma - 1) * seeds[i].rho * seeds[i].u;
+            EXPECT_NEAR((kGamma - 1) * rho[i] * u[i], p0, 1e-13 * p0) << i;
+        }
+    }
+    EXPECT_TRUE(rho_changed) << "the Tait Part's ρ must change, or the test shows nothing";
+}
+
 // A free 2D block (no planes) with a mass jump: the boundary and the jump both change ρ.
 template <Discretisation Disc>
 void expectTheOracleIn2D() {

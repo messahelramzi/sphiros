@@ -32,6 +32,24 @@ _Avoid_: Linear gas, gamma-law gas, perfect gas
 The EOS p = (γ − 1) ρ u − γ p∞. It extends the Ideal gas EOS to liquids and dense media through a stiffening pressure p∞.
 _Avoid_: Tait EOS (a different law)
 
+**Tait EOS**:
+The EOS p = B((ρ/ρ₀)^γ − 1) + A of a weakly compressible liquid. It is a Barotropic EOS.
+
+**JWL EOS**:
+The Jones–Wilkins–Lee EOS of detonation products, p = A(1 − ω/(R₁V))e^{−R₁V} + B(1 − ω/(R₂V))e^{−R₂V} + ωρu, with V = ρ₀/ρ the relative volume. Its isentropic form, p = A e^{−R₁V} + B e^{−R₂V} + C V^{−(1+ω)}, is a Barotropic EOS. Either may carry a Burn fraction.
+_Avoid_: JWL equation (it is an EOS like the others)
+
+**Mie–Grüneisen EOS**:
+The EOS of a solid or liquid under shock, p = f(μ) + (γ₀ + aμ)ρ₀u with μ = ρ/ρ₀ − 1, its cold part f fitted to a shock-velocity Hugoniot in compression and linear in tension (LS-DYNA's form).
+_Avoid_: Gruneisen EOS (without Mie), shock EOS
+
+**Barotropic EOS**:
+An EOS whose pressure depends on the density only, not on the internal energy. The internal energy still evolves, but the EOS ignores it, and the density initialiser keeps it as given.
+
+**Burn fraction**:
+The factor F = clamp((1 − V)/(1 − V_CJ), 0, 1) that scales a JWL EOS's pressure, from 0 for the unreacted explosive to 1 at the Chapman–Jouguet relative volume V_CJ. In SPHiros it follows the current density and keeps no history.
+_Avoid_: Burn ratio, reaction progress (that has its own rate law)
+
 **Kernel**:
 The weighting function that spreads a Particle's field values over its neighbours. Its reach is set by the Smoothing length.
 _Avoid_: Smoothing function, weight function, compute kernel (that means a GPU launch)

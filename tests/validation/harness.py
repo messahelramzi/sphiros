@@ -17,7 +17,6 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-from riemann import sample
 
 HERE = Path(__file__).resolve().parent
 FIELDS = ("rho", "v", "p", "u")
@@ -76,8 +75,7 @@ def run(case, refinement, work, **options):
 
 def errors(case, state):
     """L1 of ρ, v, p, u against the exact solution at the state's time."""
-    left, right = case.exact_states()
-    exact = dict(zip(FIELDS, sample(left, right, case.interface, state["time"], state["x"])))
+    exact = dict(zip(FIELDS, case.exact(state["time"], state["x"])))
     lo, hi = case.domain
     return {k: l1(state["x"], state[k], exact[k], lo, hi) for k in FIELDS}
 

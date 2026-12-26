@@ -29,8 +29,11 @@ struct IdealGas : EOSBase<IdealGas> {
         const Real p = Kokkos::max((gamma - 1) * rho * u, pcutoff);
         return {p, Kokkos::sqrt(gamma * p / rho)};
     }
-    /// The specific internal energy giving pressure p at density rho (the inverse of evalImpl's p).
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p) const { return p / ((gamma - 1) * rho); }
+    /// The specific internal energy giving pressure p at density rho (the inverse of evalImpl's p); the
+    /// current energy is not needed.
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p, Real /*u*/) const {
+        return p / ((gamma - 1) * rho);
+    }
 };
 
 static_assert(EOSType<IdealGas>);

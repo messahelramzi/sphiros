@@ -21,10 +21,10 @@ Build tickets sliced from §15 of the [architecture spec](../sphiros-architectur
 | 15 | [Restart check in 2D and 3D](issues/15-restart-2d-3d.md) | 13, 14 |
 | 16 | [User and developer documentation (Sphinx + Doxygen)](issues/16-documentation.md) | 14, 15 |
 | 17 | [The `mass` and `volume` discretisations](issues/17-mass-and-volume-discretisations.md) | 14, 16 |
-| 18 | [The remaining EOS types: Tait, JWL, Mie–Grüneisen and the phase-change models](issues/18-eos-types.md) | 17 |
+| 18 | [The remaining EOS types: Tait, JWL and Mie–Grüneisen](issues/18-eos-types.md) | 17 |
 
 **First takeable:** 01. Then 02, 03 and 04 in parallel.
 
-**Next takeable:** 18 (01–17 done; the density initialiser came with ticket 11's tooling).
+**Next takeable:** none yet (01–18 done; the density initialiser came with ticket 11's tooling).
 
-**Not yet ticketed:** material models beyond Inviscid (Newtonian, hypoelastic, J2, artificial stress).
+**Not yet ticketed:** material models beyond Inviscid (Newtonian, hypoelastic, J2, artificial stress); the phase-change EOS (Schmidt cavitation, water with temperature); an irreversible burn fraction (per-Particle history).

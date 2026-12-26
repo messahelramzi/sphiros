@@ -5,6 +5,7 @@
 #include <Kokkos_Core.hpp>
 
 #include <array>
+#include <cmath>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -75,6 +76,81 @@ TEST(EOSDispatch, MixedPerParticleDispatchMatchesEachPartsInstanceOnTheHost) {
                                                         : right.eval(rho_h(i), u_h(i));
         EXPECT_DOUBLE_EQ(p_h(i), expected.p) << "particle " << i << " part " << part_h(i);
         EXPECT_DOUBLE_EQ(c_h(i), expected.c) << "particle " << i << " part " << part_h(i);
+    }
+}
+
+constexpr int kTypes = 6;                          // one instance of each EOS type
+using TypeRefs       = Kokkos::Array<TypeRef, kTypes>;  // the instances' table references, by type
+
+// eval, then energyFromPressure at the pressure found, through the table (a free function: CUDA lambdas
+// may not live in a test body).
+void evalAndInvert(const EOSTable& table, const TypeRefs& refs, const Kokkos::View<const int*>& type,
+                   const Kokkos::View<const Real*>& rho, const Kokkos::View<const Real*>& u,
+                   const Kokkos::View<Real*>& p, const Kokkos::View<Real*>& c, const Kokkos::View<Real*>& u_back) {
+    Kokkos::parallel_for(
+        "test::everyType", rho.extent(0), KOKKOS_LAMBDA(const int i) {
+            const PressureSound pc = sphiros::evalEOS(table, refs[type(i)], rho(i), u(i));
+            p(i)                   = pc.p;
+            c(i)                   = pc.c;
+            u_back(i)              = sphiros::energyFromPressure(table, refs[type(i)], rho(i), pc.p, u(i));
+        });
+}
+
+TEST(EOSDispatch, EveryEOSTypeDispatchesToItsOwnInstance) {
+    // One instance of each type (water, explosive and gas parameters in their own units); every Particle
+    // is evaluated through the table and compared with its instance on the host, in eval and in
+    // energyFromPressure.
+    EOSTable table;
+    TypeRefs refs;
+    const IdealGas ideal(std::array<Real, 2>{1.4, 0.0});
+    const StiffenedGas stiff(std::array<Real, 3>{4.4, 6.0e8, -1.0e12});
+    const sphiros::Tait tait(std::array<Real, 5>{1.0, 3.31e9, 7.15, 1.0e6, 0.0});
+    const sphiros::JWL jwl(std::array<Real, 7>{1.63, 5.484e12, 9.375e10, 4.94, 1.21, 0.28, 0.74});
+    const sphiros::JWLIsentropic isentrope(std::array<Real, 8>{1.84, 8.545, 0.20493, 0.00754, 4.6, 1.35, 0.25, 1.0});
+    const sphiros::MieGruneisen gruneisen(std::array<Real, 7>{1.0, 0.1484, 0.11, 1.979, 0.0, 0.0, 3.0});
+    refs[0] = table.add(ideal);
+    refs[1] = table.add(stiff);
+    refs[2] = table.add(tait);
+    refs[3] = table.add(jwl);
+    refs[4] = table.add(isentrope);
+    refs[5] = table.add(gruneisen);
+    for (int k = 0; k < kTypes; ++k) EXPECT_EQ(refs[k].tag, k) << "the tag is the index in EOSTypes";
+
+    const int n = 120;
+    Kokkos::View<int*> type("type", n);
+    Kokkos::View<Real*> rho("rho", n), u("u", n), p("p", n), c("c", n), u_back("u_back", n);
+    auto type_h = Kokkos::create_mirror(type);
+    auto rho_h  = Kokkos::create_mirror(rho);
+    auto u_h    = Kokkos::create_mirror(u);
+    const Real rho_of[kTypes] = {1.0, 1000.0, 1.0, 1.63, 1.84, 1.0}, u_of[kTypes] = {2.0, 1.0e6, 0.0, 4.0e10, 0.0, 0.01};
+    for (int i = 0; i < n; ++i) {
+        type_h(i) = (i * 5 + i / 7) % kTypes;
+        rho_h(i)  = rho_of[type_h(i)] * (0.9 + 0.002 * i);
+        u_h(i)    = u_of[type_h(i)] * (1.0 + 0.01 * (i % 11));
+    }
+    Kokkos::deep_copy(type, type_h);
+    Kokkos::deep_copy(rho, rho_h);
+    Kokkos::deep_copy(u, u_h);
+    evalAndInvert(table, refs, type, rho, u, p, c, u_back);
+    auto p_h  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p);
+    auto c_h  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, c);
+    auto ub_h = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, u_back);
+    for (int i = 0; i < n; ++i) {
+        const Real r = rho_h(i), e = u_h(i);
+        PressureSound expected{};
+        Real e_back = 0;
+        switch (type_h(i)) {
+            case 0: expected = ideal.eval(r, e), e_back = ideal.energyFromPressure(r, expected.p, e); break;
+            case 1: expected = stiff.eval(r, e), e_back = stiff.energyFromPressure(r, expected.p, e); break;
+            case 2: expected = tait.eval(r, e), e_back = tait.energyFromPressure(r, expected.p, e); break;
+            case 3: expected = jwl.eval(r, e), e_back = jwl.energyFromPressure(r, expected.p, e); break;
+            case 4: expected = isentrope.eval(r, e), e_back = isentrope.energyFromPressure(r, expected.p, e); break;
+            default: expected = gruneisen.eval(r, e), e_back = gruneisen.energyFromPressure(r, expected.p, e);
+        }
+        // Device and host may round differently (fused multiply-add on CUDA).
+        EXPECT_NEAR(p_h(i), expected.p, 1e-12 * std::abs(expected.p)) << "particle " << i << " type " << type_h(i);
+        EXPECT_NEAR(c_h(i), expected.c, 1e-12 * expected.c) << "particle " << i << " type " << type_h(i);
+        EXPECT_NEAR(ub_h(i), e_back, 1e-9 * std::abs(e_back) + 1e-14) << "particle " << i << " type " << type_h(i);
     }
 }
 

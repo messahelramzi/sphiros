@@ -29,7 +29,72 @@ Equations of state
    :math:`c = \sqrt{\gamma (p + p_\infty)/\rho}`. Water is modelled with γ = 4.4,
    :math:`p_\infty` = 6e8 Pa (or γ = 7.15, :math:`p_\infty` = 3309 in scaled units).
 
-Each EOS also inverts itself, :math:`u(\rho, p)`, for the density initialiser.
+``Tait``
+   :math:`p = \max\big(B((\rho/\rho_0)^\gamma - 1) + A,\ p_\text{cutoff}\big)`,
+   :math:`c = \sqrt{\gamma B (\rho/\rho_0)^\gamma/\rho}`, the sound speed of the unclamped pressure.
+   Barotropic. The reference code's water, in g, cm, s: :math:`\rho_0` = 1, B = 3.31e9 dyn/cm²,
+   γ = 7.15, A = 1e6 dyn/cm², :math:`p_\text{cutoff}` = 220.2726 dyn/cm².
+
+``JWL``
+   With the relative volume :math:`V = \rho_0/\rho`,
+
+   .. math::
+
+      p = F\,\big(g(V) + \omega\rho u\big), \qquad
+      g(V) = A\Big(1 - \frac{\omega}{R_1 V}\Big)e^{-R_1 V} + B\Big(1 - \frac{\omega}{R_2 V}\Big)e^{-R_2 V},
+
+   and the sound speed from :math:`c^2 = \partial p/\partial\rho|_u + (p/\rho^2)\,\partial p/\partial u|_\rho`,
+
+   .. math::
+
+      c^2 = F\Big(\omega u - \frac{V}{\rho}\,g'(V)\Big) + F'\big(g + \omega\rho u\big)
+            + F^2\,\frac{\omega\,(g + \omega\rho u)}{\rho},
+
+   clamped at 0. F is the burn fraction (:confval:`eos[].v_cj`), 1 by default. The reference code's
+   sets: TNT in g, cm, s, :math:`\rho_0` = 1.63, A = 5.484e12, B = 9.375e10 dyn/cm², :math:`R_1` =
+   4.94, :math:`R_2` = 1.21, ω = 0.28; an explosive in g, cm, µs, :math:`\rho_0` = 1.7, A = 5.4094,
+   B = 0.093726 Mbar, :math:`R_1` = 4.5, :math:`R_2` = 1.1, ω = 0.35.
+
+``JWLIsentropic``
+   The JWL isentrope through the Chapman–Jouguet state,
+   :math:`p = F\,p_s(V)`, :math:`p_s = A e^{-R_1 V} + B e^{-R_2 V} + C V^{-(1+\omega)}`, and
+   :math:`c^2 = F\,\mathrm{d}p_s/\mathrm{d}\rho + F' p_s` with
+   :math:`\mathrm{d}p_s/\mathrm{d}\rho = (V/\rho)\big(A R_1 e^{-R_1 V} + B R_2 e^{-R_2 V} + C(1+\omega)V^{-(2+\omega)}\big)`.
+   Barotropic. The reference code's PBX 9501 in g, cm, µs: :math:`\rho_0` = 1.84, A = 8.545,
+   B = 0.20493, C = 0.00754 Mbar, :math:`R_1` = 4.6, :math:`R_2` = 1.35, ω = 0.25,
+   :math:`V_\text{CJ}` = 0.7403311.
+
+``MieGruneisen``
+   With :math:`\mu = \rho/\rho_0 - 1`, :math:`p = f(\mu) + (\gamma_0 + a\mu)\rho_0 u`, where
+
+   .. math::
+
+      f(\mu) = \begin{cases}
+        \dfrac{\rho_0 c_0^2\,\mu\,\big(1 + (1 - \gamma_0/2)\mu - (a/2)\mu^2\big)}
+               {\big(1 - (S_1 - 1)\mu - S_2\frac{\mu^2}{1+\mu} - S_3\frac{\mu^3}{(1+\mu)^2}\big)^2} & \mu > 0
+               \text{ (compression)},\\
+        \rho_0 c_0^2\,\mu & \mu \le 0 \text{ (tension)},
+      \end{cases}
+
+   and :math:`c^2 = \big(f'(\mu) + a\rho_0 u\big)/\rho_0 + p(\gamma_0 + a\mu)\rho_0/\rho^2`, clamped at 0.
+   Both branches meet at μ = 0 with f = 0 and :math:`f' = \rho_0 c_0^2`, so p and c are continuous.
+   The reference code's water in g, cm, µs: :math:`\rho_0` = 1, :math:`c_0` = 0.1484 cm/µs,
+   :math:`\gamma_0` = 0.11, :math:`S_1` = 1.979, a = 3.
+
+The burn fraction
+   ``JWL`` and ``JWLIsentropic`` scale their pressure by LS-DYNA's
+   :math:`F = \min\big(\max\big((1 - V)/(1 - V_\text{CJ}),\ 0\big),\ 1\big)`, with
+   :math:`F' = \mathrm{d}F/\mathrm{d}\rho = V/(\rho(1 - V_\text{CJ}))` where F is not clamped and 0 where
+   it is. It follows the current density: there is no burn history, so an explosive that expands
+   back past :math:`\rho_0` loses its pressure. Without :confval:`eos[].v_cj`, F = 1.
+
+Each EOS also inverts itself, :math:`u(\rho, p)`, for the density initialiser. Where p does not
+depend on u (``Tait``, ``JWLIsentropic``, a ``JWL`` with F = 0), the initialiser keeps the given u,
+and the pressure follows the summed density.
+
+The sound speeds are checked in the unit tests against the thermodynamic identity, by finite
+differences in C++ and by complex-step derivatives in an independent Python model
+(``tests/validation/eos_models.py``).
 
 Smoothing length
 ----------------

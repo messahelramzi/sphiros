@@ -10,16 +10,19 @@ An EOS is a small trivially copyable struct. ``src/eos/stiffened_gas.hpp`` is a 
    :language: cpp
    :lines: 10-
 
-To add one, say ``Tait``:
+To add one, say ``Murnaghan`` (``src/eos/tait.hpp`` is a short complete example):
 
-1. **Write the type** in ``src/eos/tait.hpp``: derive from ``EOSBase<Tait>``; declare
+1. **Write the type** in ``src/eos/murnaghan.hpp``: derive from ``EOSBase<Murnaghan>``; declare
    ``static constexpr const char* name`` (the name users write in ``eos[].type``) and its scalar
    parameters, ``params``, each ``required("...")`` or ``optional("...", default)``; a constructor
    from ``std::array<Real, params.size()>`` taking them in that order; and two ``KOKKOS_FUNCTION``
-   members, ``evalImpl(rho, u)`` returning ``{p, c}`` and ``energyFromPressureImpl(rho, p)``.
-   End with ``static_assert(EOSType<Tait>);``.
+   members, ``evalImpl(rho, u)`` returning ``{p, c}`` and ``energyFromPressureImpl(rho, p, u)``,
+   which returns the current ``u`` unchanged where p does not depend on it (a barotropic EOS).
+   End with ``static_assert(EOSType<Murnaghan>);``.
 2. **Register it**: add it to ``EOSTypes`` in ``src/eos/eos_types.hpp``. Its index there is its tag.
-3. **Test it** in ``tests/eos/``: values against hand-computed ones, the round trip
+3. **Test it** in ``tests/eos/``: values against an independent source (worked by hand, or the
+   complex-step model of ``tests/validation/eos_models.py``), the sound speed against the
+   thermodynamic identity (``expectThermodynamicallyConsistent``), the round trip
    ``energyFromPressure`` ∘ ``eval``, and dispatch through the table with mixed types.
 4. **Document it**: add the type and its parameters to :doc:`../user/input` (the test
    ``docs_input_reference`` fails until you do).

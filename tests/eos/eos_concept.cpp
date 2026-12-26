@@ -23,7 +23,7 @@ struct Good : EOSBase<Good> {
     Good()  = default;
     explicit Good(const std::array<Real, 1>& v) : k(v[0]) {}
     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real) const { return {k * rho, k}; }
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real, Real) const { return 0; }
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real, Real, Real) const { return 0; }
 };
 
 // Holds a std::string: not trivially copyable, so it cannot be captured by value (DEV-02).
@@ -34,7 +34,7 @@ struct NotTriviallyCopyable : EOSBase<NotTriviallyCopyable> {
     NotTriviallyCopyable() = default;
     explicit NotTriviallyCopyable(const std::array<Real, 0>&) {}
     KOKKOS_FUNCTION PressureSound evalImpl(Real, Real) const { return {0, 0}; }
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real, Real) const { return 0; }
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real, Real, Real) const { return 0; }
 };
 
 // No `name`: input could not refer to it.
@@ -43,7 +43,7 @@ struct NoName : EOSBase<NoName> {
     NoName() = default;
     explicit NoName(const std::array<Real, 0>&) {}
     KOKKOS_FUNCTION PressureSound evalImpl(Real, Real) const { return {0, 0}; }
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real, Real) const { return 0; }
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real, Real, Real) const { return 0; }
 };
 
 // No energyFromPressureImpl (DEV-04). The base still declares energyFromPressure, so only a concept that
@@ -61,7 +61,7 @@ struct NoParamConstructor : EOSBase<NoParamConstructor> {
     static constexpr const char* name = "NoParamConstructor";
     static constexpr std::array<Param, 2> params{{sphiros::required("a"), sphiros::required("b")}};
     KOKKOS_FUNCTION PressureSound evalImpl(Real, Real) const { return {0, 0}; }
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real, Real) const { return 0; }
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real, Real, Real) const { return 0; }
 };
 
 static_assert(EOSType<sphiros::IdealGas>);

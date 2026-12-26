@@ -1,4 +1,4 @@
-"""The 1D validation gates (spec §12, build ticket 11), on each case's resolution ladder:
+"""The 1D validation gates (spec §12, build tickets 11 and 18), on each case's resolution ladder:
 
   - the observed convergence order of ρ and p is at least 0.5;
   - no L1 of ρ, v, p, u regresses by more than 5% against baseline_1d.json.
@@ -7,9 +7,10 @@ The default settings are gated, with each of the three discretisations (build ti
 baselines are stored under the case's name, and "<name> mass", "<name> volume". Case 03 with volume
 is gated with the density summation (user, 2026-12-26): without it ρ converges at order 0.40 (its L1
 stalls at the contact), with it at 0.60; the run without is reported. Cases 02 and 03 also
-run with conductivity_across_parts false, and every case with the density summation; those runs are
-reported (validation_1d_report.md in the work directory), not gated. Set SPHIROS_UPDATE_BASELINE=1 to
-rewrite the baseline from this run.
+run with conductivity_across_parts false, and cases 01–03 and sod with the density summation; those
+runs are reported (validation_1d_report.md in the work directory), not gated. Cases 04–06 (build
+ticket 18) run only their gated ladders: case 04's fixed dt makes each ladder a few minutes. Set
+SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run.
 """
 import os
 from pathlib import Path
@@ -28,6 +29,9 @@ DISCRETISATIONS = ("number_density", "mass", "volume")
 
 _cache = {}
 
+
+# The cases that also run the report's variants beyond the discretisations.
+REPORT_VARIANTS_FOR = ("01_air_air", "02_water_water", "03_water_air", "sod")
 
 # Gated runs with options beyond the discretisation: (case, discretisation) → options.
 GATED_WITH = {("03_water_air", "volume"): {"summation": True}}
@@ -91,6 +95,8 @@ def test_report(work):
         lines += [f"## {name}", "", "| variant | N | ρ | v | p | u |", "|---|---|---|---|---|---|"]
         for label, options in variants:
             if "conductivity_across_parts" in options and name not in ("02_water_water", "03_water_air"):
+                continue
+            if name not in REPORT_VARIANTS_FOR and set(options) - {"discretisation"}:
                 continue
             results = ladder(case, work, **options)
             for n in sorted(results):

@@ -1,37 +1,48 @@
-"""The 1D validation cases (spec §12, build ticket 11): three two-material Riemann problems (air/air,
-water/water, water/air) and examples/sod.yaml, each on a resolution ladder.
+"""The 1D validation cases (spec §12, build tickets 11 and 18): six two-material Riemann problems (air/air,
+water/water, water/air, and an explosive against air, Tait water and Grüneisen water) and
+examples/sod.yaml, each on a resolution ladder.
 
 `ladder` is 400/800/1600/3200 Particles (sod.yaml: 450 at the coarsest, its own layout). Case 01 uses a
 fixed dt = 1e-4 at 400 Particles, halved with each refinement, so dt v_sig / h stays at 0.08 on every
-rung; the others use cfl 0.3. End times: 0.2, 0.01 and 2.29e-4.
+rung; the others use cfl 0.3. End times: 0.2, 0.01 and 2.29e-4 for cases 01–03; for cases 04–06, about
+three quarters of the time the fastest wave takes to reach a wall. Case 04 uses a fixed dt = 2e-8 at
+400 Particles, halved with each refinement: the CFL bound h/v_sig does not limit the acceleration of
+the light air Particles next to the explosive (78 000:1 in pressure), which with cfl 0.3 overshoot by
+orders of magnitude in the first steps and break the run.
+
+The exact solution of a case whose materials are all stiffened gases is riemann.py's closed form; the
+others use riemann_eos.py, for any EOS of eos_models.py.
 """
 from dataclasses import dataclass
 
 import re
 from pathlib import Path
 
-from riemann import State, internal_energy
+import eos_models
+import riemann
+import riemann_eos
+from eos_models import JWL, MieGruneisen, StiffenedGas, Tait
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 
 
 @dataclass(frozen=True)
-class Material:
-    gamma: float
-    pinf: float = 0.0
-
-    def energy(self, rho, p):
-        return internal_energy(self.gamma, self.pinf, rho, p)
-
-
-@dataclass(frozen=True)
 class Region:
+    """One side of the interface: its extent, its state (ρ and p, or ρ and u for a barotropic
+    material), its eos_models model and its Particle spacing at the coarsest rung."""
     lo: float
     hi: float
     rho: float
     p: float
-    material: Material
+    material: eos_models.Model
     spacing_at_coarsest: float
+    u: float = None  # given instead of p
+
+    def energy(self):
+        return self.u if self.u is not None else self.material.energy(self.rho, self.p)
+
+    def pressure(self):
+        return self.p if self.p is not None else self.material.pressure(self.rho, self.u)
 
 
 @dataclass(frozen=True)
@@ -46,14 +57,19 @@ class Case1D:
     cfl: float = None  # the CFL number
     ladder: tuple = (1, 2, 4, 8)  # refinement factors of the coarsest spacing
     example: str = None  # an examples/ input run as is, with only spacing and output changed
+    units: str = "SI"  # the label written to the input
 
     def particles(self, refinement):
         return sum(round((r.hi - r.lo) / (r.spacing_at_coarsest / refinement)) for r in (self.left, self.right))
 
-    def exact_states(self):
-        """The left and right Riemann states for riemann.sample."""
-        return (State(self.left.rho, 0.0, self.left.p, self.left.material.gamma, self.left.material.pinf),
-                State(self.right.rho, 0.0, self.right.p, self.right.material.gamma, self.right.material.pinf))
+    def exact(self, t, x):
+        """ρ, v, p, u of the exact solution at time t and positions x."""
+        sides = (self.left, self.right)
+        if all(isinstance(s.material, StiffenedGas) for s in sides):
+            states = [riemann.State(s.rho, 0.0, s.pressure(), s.material.gamma, s.material.pinf) for s in sides]
+            return riemann.sample(*states, self.interface, t, x)
+        states = [riemann_eos.Side(s.rho, 0.0, s.energy(), s.material) for s in sides]
+        return riemann_eos.sample(*states, self.interface, t, x)
 
     def yaml(self, refinement, prefix, conductivity_across_parts=True, summation=False, discretisation="number_density"):
         """The input file text for one rung of the ladder."""
@@ -64,19 +80,18 @@ class Case1D:
         for side in (self.left, self.right):
             if side.material not in materials:
                 materials[side.material] = f"gas{len(materials)}"
-                m = side.material
-                eos.append(f"{{name: {materials[m]}, type: StiffenedGas, gamma: {m.gamma!r}, pinf: {m.pinf!r}}}")
+                eos.append(side.material.yaml(materials[side.material]))
         lattice = []
         for name, side in (("left", self.left), ("right", self.right)):
             parts.append(f"{{name: {name}, eos: {materials[side.material]}, material_model: inviscid}}")
-            u = side.material.energy(side.rho, side.p)
+            u = side.energy()
             lattice.append(f"    - {{part: {name}, box: [[{side.lo!r}], [{side.hi!r}]], "
                            f"spacing: {side.spacing_at_coarsest / refinement!r}, state: {{rho: {side.rho!r}, u: {u!r}}}}}")
         step = f"dt: {self.dt / refinement!r}" if self.dt else f"cfl: {self.cfl!r}"
         density = ("{method: summation, shepard: true}" if summation else "{method: none}")
         lo, hi = self.domain
         return "\n".join([
-            f"simulation:       {{name: {self.name}, dimension: 1, units: SI}}",
+            f"simulation:       {{name: {self.name}, dimension: 1, units: {self.units}}}",
             f"eos:              [{', '.join(eos)}]",
             "material_models:  [ {name: inviscid, type: Inviscid} ]",
             f"parts:            [{', '.join(parts)}]",
@@ -103,7 +118,7 @@ class Case1D:
         text = (EXAMPLES / self.example).read_text()
         states = [tuple(map(float, m)) for m in re.findall(r"state: \{rho:\s*([^,]+),\s*u:\s*([^,}]+)", text)]
         for (rho, u), side in zip(states, (self.left, self.right)):
-            if abs(rho - side.rho) > 1e-12 * side.rho or abs(u - side.material.energy(side.rho, side.p)) > 1e-12 * u:
+            if abs(rho - side.rho) > 1e-12 * side.rho or abs(u - side.energy()) > 1e-12 * u:
                 raise ValueError(f"{self.example}: lattice state ({rho}, {u}) differs from the case's {side}")
         if len(states) != 2 or f"end_time: {self.end_time}" not in text:
             raise ValueError(f"{self.example}: expected two lattice states and end_time {self.end_time}")
@@ -120,10 +135,16 @@ class Case1D:
         return text.replace("discretisation:  number_density", f"discretisation:  {discretisation}")
 
 
-AIR_53 = Material(5.0 / 3.0)
-AIR_14 = Material(1.4)
-WATER_02 = Material(7.15, 3309.0)
-WATER_03 = Material(4.4, 6.0e8)
+AIR_53 = StiffenedGas(5.0 / 3.0)
+AIR_14 = StiffenedGas(1.4)
+WATER_02 = StiffenedGas(7.15, 3309.0)
+WATER_03 = StiffenedGas(4.4, 6.0e8)
+# Cases 04 and 05 in g, cm, s (pressures in dyn/cm²); case 06 in g, cm, µs (pressures in Mbar). The
+# reference code's parameters: TNT, water as Tait, and an explosive with water as Mie–Grüneisen.
+TNT = eos_models.TNT_CGS
+WATER_TAIT = eos_models.WATER_TAIT_CGS
+EXPLOSIVE = eos_models.EXPLOSIVE_MBAR
+WATER_GRUNEISEN = eos_models.WATER_GRUNEISEN_MBAR
 
 CASES = {
     "01_air_air": Case1D(
@@ -138,6 +159,21 @@ CASES = {
         "03_water_air", (0.0, 1.0), 0.7,
         Region(0.0, 0.7, 1000.0, 1.0e9, WATER_03, 2.5e-3), Region(0.7, 1.0, 50.0, 1.0e5, AIR_14, 2.5e-3),
         end_time=2.29e-4, cfl=0.3),
+    "04_explosive_air": Case1D(  # TNT at its reference state against air at 1 bar, 1358:1 in density
+        "04_explosive_air", (0.0, 400.0), 200.0,
+        Region(0.0, 200.0, 1.63, None, TNT, 1.0, u=4.2181595e10),
+        Region(200.0, 400.0, 1.2e-3, 1.0e6, AIR_14, 1.0),
+        end_time=3.0e-4, dt=2.0e-8, units="g-cm-s"),
+    "05_explosive_water_tait": Case1D(  # the reference code's case 05: TNT against Tait water at rest
+        "05_explosive_water_tait", (0.0, 400.0), 200.0,
+        Region(0.0, 200.0, 1.63, None, TNT, 1.0, u=4.2181595e10),
+        Region(200.0, 400.0, 1.0, None, WATER_TAIT, 1.0, u=0.0),
+        end_time=4.0e-4, cfl=0.3, units="g-cm-s"),
+    "06_explosive_water_gruneisen": Case1D(  # the reference code's case 06: E₀ = ρ₀u = 0.08 Mbar
+        "06_explosive_water_gruneisen", (0.0, 400.0), 200.0,
+        Region(0.0, 200.0, 1.7, None, EXPLOSIVE, 1.0, u=0.08 / 1.7),
+        Region(200.0, 400.0, 1.0, None, WATER_GRUNEISEN, 1.0, u=0.0),
+        end_time=350.0, cfl=0.3, units="g-cm-us"),
     "sod": Case1D(  # examples/sod.yaml itself: equal masses, 400 + 50 Particles at the coarsest
         "sod", (0.0, 1.0), 0.5,
         Region(0.0, 0.5, 1.0, 1.0, AIR_14, 0.00125), Region(0.5, 1.0, 0.125, 0.1, AIR_14, 0.01),

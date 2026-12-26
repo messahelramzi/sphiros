@@ -143,11 +143,13 @@ Sources: [03](issues/03-polymorphism-on-device.md), [06](issues/06-crtp-dispatch
 
 ### 4.1 EOS
 - **`eval(state) → (p, c)`:** a per-point function that takes ρ, u and the type's parameters.
-- **`energyFromPressure(ρ, p) → u`:** mandatory. It's used by the density initialiser. Input never gives pressure: every state is density and internal energy, and the EOS computes p (user, 2026-12-24).
+- **`energyFromPressure(ρ, p, u) → u`:** mandatory. It's used by the density initialiser. Where p does not depend on the energy (a Barotropic EOS, a JWL with burn fraction 0) it returns the current u unchanged ([build 18](../sphiros-build/issues/18-eos-types.md)). Input never gives pressure: every state is density and internal energy, and the EOS computes p (user, 2026-12-24).
 - **Types:**
   - `IdealGas`: p = (γ−1)ρu, with a `pcutoff`. It replaces the current name `EOSLinearGas`.
   - `StiffenedGas`: with `pinf`.
-- **Later:** JWL, Tait and Grüneisen (Fortran cases 04–06).
+  - `Tait` (barotropic, with a `pcutoff`), `JWL`, `JWLIsentropic` (barotropic) and `MieGruneisen` (LS-DYNA's form): build ticket 18. Every parameter comes from the input; the reference parameter sets are documented, not built in.
+  - **Burn fraction:** an option of `JWL` and `JWLIsentropic` (`v_cj`, off by default), stateless: F = clamp((1 − V)/(1 − V_CJ), 0, 1) from the current density (user, 2026-12-26). The irreversible form (the largest F reached) needs a per-Particle history and is not built.
+- **Not built:** the reference code's phase-change models (Schmidt cavitation, water with temperature), dropped from build 18 (user, 2026-12-26).
 - **Stage:** one kernel over the Owned Particles, with mixed types dispatched per Particle. Ghost Particles never evaluate an EOS.
 
 ### 4.2 Material model ([18](issues/18-material-model-interface.md))
@@ -500,7 +502,8 @@ The Fortran is only a secondary "no worse than" check.
 - **First suite:**
   - 1D: Fortran cases 01 (air–air, γ = 5/3, dt = 1e-4, t_end = 0.2), 02 and 03 (stiffened gas, water–air), plus `examples/sod.yaml` (γ = 1.4);
   - 2D: planar Sod on a 2D lattice, and Sedov–Taylor in 2D.
-- **Later:** cases 04–06 (they need JWL, Tait and Grüneisen), and the 2D Fortran cases.
+- **Added by build 18:** 1D cases 04–06 (explosive against air, Tait water and Grüneisen water), with an exact Riemann solver for general EOS (Hugoniot by root-finding, rarefactions by integrating the isentrope), gated like 01–03.
+- **Later:** the 2D Fortran cases.
 - **Gates** (all tolerances live in the tooling):
   - L1 error of ρ, v, p and u at t_end over a resolution ladder (400/800/1600/3200 in 1D, an equivalent ladder in 2D);
   - observed convergence order ≥ 0.5 for ρ and p;

@@ -3,14 +3,15 @@
 
 Usage (from the repository root, with a Python that has numpy, h5py and matplotlib):
 
-    SPHIROS_EXE=<build>/src/sphiros python3 docs/validation/make_figures.py <work directory>
+    SPHIROS_EXE=<build>/src/sphiros python3 docs/validation/make_figures.py <work directory> [<figure>...]
 
 <work directory> holds the validation runs: pass the ones ctest uses (<build>/tests/validation, which
 has runs_1d/ and runs_2d/) to reuse them. A rung is rerun only if its input or the binary changed
 (tests/validation/harness.py), so a fresh directory runs everything: about ten minutes on 16 threads.
 
 Writes docs/validation/figures/<name>.svg and .pdf (HTML and LaTeX); they are committed, as the docs
-build does not run the solver. Rerun after a change of numerics, with the baselines.
+build does not run the solver. Rerun after a change of numerics, with the baselines. Name figures
+(e.g. 04_explosive_air_profiles) to write only those.
 Vector output only: matplotlib 3.11's Agg rasteriser fails with the Spack FreeType 2.14.2.
 """
 import sys
@@ -27,7 +28,6 @@ sys.path.insert(0, str(ROOT / "tests" / "validation"))
 import cases_1d  # noqa: E402
 import cases_2d  # noqa: E402
 import harness  # noqa: E402
-from riemann import sample  # noqa: E402
 
 FIGURES = Path(__file__).resolve().parent / "figures"
 LABELS = {"rho": r"density $\rho$", "v": r"velocity $v$", "p": r"pressure $p$", "u": r"internal energy $u$"}
@@ -59,14 +59,13 @@ def four_panels():
 def profiles_1d(case, rungs, work, name):
     """ρ, v, p, u against x at the given refinements, with the exact solution."""
     fig, ax = four_panels()
-    left, right = case.exact_states()
     x = np.linspace(*case.domain, 4001)
     for r, style in zip(rungs, rung_styles(len(rungs))):
         s = harness.run(case, r, work)
         o = np.argsort(s["x"])
         for f in harness.FIELDS:
             ax[f].plot(s["x"][o], s[f][o], **style, label=f"SPHiros, N = {case.particles(r)}")
-    exact = dict(zip(harness.FIELDS, sample(left, right, case.interface, s["time"], x)))
+    exact = dict(zip(harness.FIELDS, case.exact(s["time"], x)))
     for f in harness.FIELDS:
         ax[f].plot(x, exact[f], **EXACT)
         ax[f].set_title(LABELS[f])
@@ -148,16 +147,22 @@ def sedov(work):
     save(fig, "sedov_2d_density")
 
 
-def main(work):
+def main(work, only=()):
     work = Path(work).resolve()
     runs_1d, runs_2d = work / "runs_1d", work / "runs_2d"
-    profiles_1d(cases_1d.CASES["sod"], (1,), runs_1d, "sod_profiles")
-    for name in ("01_air_air", "02_water_water", "03_water_air"):
-        profiles_1d(cases_1d.CASES[name], cases_1d.CASES[name].ladder, runs_1d, f"{name}_profiles")
-    profiles_1d(cases_1d.CASES["sod"], cases_1d.CASES["sod"].ladder, runs_1d, "sod_ladder_profiles")
-    planar_sod(runs_2d)
-    sedov(runs_2d)
+    figures = {"sod_profiles": lambda: profiles_1d(cases_1d.CASES["sod"], (1,), runs_1d, "sod_profiles")}
+    for name in ("01_air_air", "02_water_water", "03_water_air", "04_explosive_air", "05_explosive_water_tait",
+                 "06_explosive_water_gruneisen"):
+        figures[f"{name}_profiles"] = (lambda n=name: profiles_1d(cases_1d.CASES[n], cases_1d.CASES[n].ladder,
+                                                                   runs_1d, f"{n}_profiles"))
+    figures["sod_ladder_profiles"] = lambda: profiles_1d(cases_1d.CASES["sod"], cases_1d.CASES["sod"].ladder,
+                                                         runs_1d, "sod_ladder_profiles")
+    figures["sod_2d_profiles"] = lambda: planar_sod(runs_2d)
+    figures["sedov_2d"] = lambda: sedov(runs_2d)
+    for name, make in figures.items():
+        if not only or name in only:
+            make()
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2:])

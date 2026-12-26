@@ -15,7 +15,7 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_pytest_missing)
                  SPHIROS_EXE=$<TARGET_FILE:sphiros>)
   set(pytest_cmd ${SPHIROS_TEST_PYTHON} -P -s -m pytest -q -p no:cacheprovider)
   set(pytest ${pytest_env} SPHIROS_VALIDATION_DIR=${CMAKE_CURRENT_BINARY_DIR}/runs_1d ${pytest_cmd})
-  add_test(NAME validation_exact_riemann COMMAND ${pytest} test_riemann.py WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+  add_test(NAME validation_exact_riemann COMMAND ${pytest} test_riemann.py test_riemann_eos.py WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
   add_test(NAME validation_exact_sedov COMMAND ${pytest} test_sedov.py WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
   add_test(NAME validation_1d_gates COMMAND ${pytest} test_gates_1d.py WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
   set_tests_properties(validation_1d_gates PROPERTIES LABELS validation TIMEOUT 3600)
@@ -27,11 +27,16 @@ else()
   message(STATUS "SPHiros: Python validation suite skipped (SPHIROS_TEST_PYTHON needs pytest, numpy and h5py)")
 endif()
 
-# examples/sod.yaml on 2 and 4 ranks against 1 rank, to round-off (ticket 12).
+# examples/sod.yaml and explosive_water.yaml on 2 and 4 ranks against 1 rank, to round-off (tickets 12, 18).
 add_executable(sod_ranks sod_ranks.cpp)
 target_link_libraries(sod_ranks PRIVATE sphiros_mpi_gtest_main SPHiros::driver)
 target_compile_definitions(sod_ranks PRIVATE SPHIROS_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 foreach(n 2 4)
   add_test(NAME sod_ranks_${n} COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} ${n} $<TARGET_FILE:sod_ranks>)
   set_tests_properties(sod_ranks_${n} PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=2;OMP_PROC_BIND=false" PROCESSORS ${n} TIMEOUT 300)
+  # Validation case 05, JWL against Tait water (ticket 18): mixed EOS types across the rank boundaries.
+  add_test(NAME explosive_water_ranks_${n} COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} ${n} $<TARGET_FILE:sod_ranks>)
+  set_tests_properties(explosive_water_ranks_${n} PROPERTIES
+    ENVIRONMENT "OMP_NUM_THREADS=2;OMP_PROC_BIND=false;SPHIROS_RANKS_INPUT=${PROJECT_SOURCE_DIR}/examples/explosive_water.yaml"
+    PROCESSORS ${n} TIMEOUT 300)
 endforeach()

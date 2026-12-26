@@ -32,8 +32,9 @@ struct StiffenedGas : EOSBase<StiffenedGas> {
         const Real p = Kokkos::max((gamma - 1) * rho * u - gamma * pinf, pcutoff);
         return {p, Kokkos::sqrt(gamma * (p + pinf) / rho)};
     }
-    /// The specific internal energy giving pressure p at density rho (the inverse of evalImpl's p).
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p) const {
+    /// The specific internal energy giving pressure p at density rho (the inverse of evalImpl's p); the
+    /// current energy is not needed.
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p, Real /*u*/) const {
         return (p + gamma * pinf) / ((gamma - 1) * rho);
     }
 };

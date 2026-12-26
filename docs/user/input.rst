@@ -98,10 +98,37 @@ eos
       :math:`c = \sqrt{\gamma (p + p_\infty) / \rho}`. Parameters ``gamma`` and ``pinf`` (required)
       and ``pcutoff``.
 
+   ``Tait``
+      A weakly compressible liquid, :math:`p = B\big((\rho/\rho_0)^\gamma - 1\big) + A`, clamped below at
+      ``pcutoff``; :math:`c = \sqrt{\gamma B (\rho/\rho_0)^\gamma / \rho}`. Barotropic: p does not depend
+      on u. Parameters ``rho0``, ``B``, ``gamma`` (required), ``A`` and ``pcutoff``.
+
+   ``JWL``
+      Detonation products, :math:`p = F\,\big(A(1 - \tfrac{\omega}{R_1 V})e^{-R_1 V}
+      + B(1 - \tfrac{\omega}{R_2 V})e^{-R_2 V} + \omega\rho u\big)` with :math:`V = \rho_0/\rho`, and F the
+      burn fraction (``v_cj``). Parameters ``rho0``, ``A``, ``B``, ``R1``, ``R2``, ``omega``
+      (required) and ``v_cj``.
+
+   ``JWLIsentropic``
+      Detonation products along the Chapman–Jouguet isentrope, :math:`p = F\,\big(A e^{-R_1 V}
+      + B e^{-R_2 V} + C V^{-(1+\omega)}\big)`. Barotropic. Parameters ``rho0``, ``A``, ``B``, ``C``,
+      ``R1``, ``R2``, ``omega`` (required) and ``v_cj``.
+
+   ``MieGruneisen``
+      A solid or liquid under shock, in LS-DYNA's form with :math:`\mu = \rho/\rho_0 - 1`: in
+      compression :math:`p = \rho_0 c_0^2\mu\big(1 + (1 - \tfrac{\gamma_0}{2})\mu - \tfrac{a}{2}\mu^2\big)/D^2
+      + (\gamma_0 + a\mu)\rho_0 u`, :math:`D = 1 - (S_1 - 1)\mu - S_2\tfrac{\mu^2}{1+\mu}
+      - S_3\tfrac{\mu^3}{(1+\mu)^2}`; in tension :math:`p = \rho_0 c_0^2\mu + (\gamma_0 + a\mu)\rho_0 u`.
+      Parameters ``rho0``, ``c0``, ``gamma0``, ``S1`` (required), ``S2``, ``S3`` and ``a``.
+
+   The formulas, the sound speeds and the reference parameter sets are in
+   :doc:`../theory/equations`. Every EOS works in the units of the input: give its parameters in
+   the units of the states.
+
 .. confval:: eos[].gamma
    :type: real, required
 
-   The ratio of specific heats γ (``IdealGas``, ``StiffenedGas``).
+   The ratio of specific heats γ (``IdealGas``, ``StiffenedGas``); the exponent γ (``Tait``).
 
 .. confval:: eos[].pinf
    :type: real, required
@@ -112,7 +139,95 @@ eos
    :type: real
    :default: ``0``
 
-   The floor of the pressure: the EOS returns :math:`\max(p, p_\text{cutoff})`.
+   The floor of the pressure: the EOS returns :math:`\max(p, p_\text{cutoff})` (``IdealGas``,
+   ``StiffenedGas``, ``Tait``). ``Tait``'s sound speed is that of the unclamped pressure.
+
+.. confval:: eos[].rho0
+   :type: real, required
+
+   The reference density :math:`\rho_0` (``Tait``, ``MieGruneisen``); the explosive's initial
+   density (``JWL``, ``JWLIsentropic``).
+
+.. confval:: eos[].A
+   :type: real
+   :default: ``0`` for ``Tait``; required for ``JWL`` and ``JWLIsentropic``
+
+   ``Tait``: the pressure at :math:`\rho_0`. ``JWL``, ``JWLIsentropic``: the first pressure
+   coefficient.
+
+.. confval:: eos[].B
+   :type: real, required
+
+   ``Tait``: the stiffness. ``JWL``, ``JWLIsentropic``: the second pressure coefficient.
+
+.. confval:: eos[].C
+   :type: real, required
+
+   The power-law coefficient (``JWLIsentropic``).
+
+.. confval:: eos[].R1
+   :type: real, required
+
+   The first decay rate :math:`R_1` (``JWL``, ``JWLIsentropic``).
+
+.. confval:: eos[].R2
+   :type: real, required
+
+   The second decay rate :math:`R_2` (``JWL``, ``JWLIsentropic``).
+
+.. confval:: eos[].omega
+   :type: real, required
+
+   The Grüneisen coefficient ω (``JWL``, ``JWLIsentropic``).
+
+.. confval:: eos[].v_cj
+   :type: real
+   :default: ``1``
+
+   The relative volume :math:`V_\text{CJ} = \rho_0/\rho_\text{CJ}` of the Chapman–Jouguet state, which
+   turns on the burn fraction :math:`F = \min\big(\max\big((1 - V)/(1 - V_\text{CJ}),\ 0\big),\ 1\big)`
+   (``JWL``, ``JWLIsentropic``): the pressure is :math:`F` times the products', so the explosive takes
+   up pressure as it is compressed and is fully burnt at :math:`V_\text{CJ}`. F follows the current
+   density, with no history: an explosive that expands past :math:`\rho_0` returns to F = 0. The
+   default ``1`` (and any value from 1 up) turns it off, F = 1. Where F = 0, the density
+   initialiser keeps the given u.
+
+.. confval:: eos[].c0
+   :type: real, required
+
+   The bulk sound speed :math:`c_0`, the intercept of the shock-velocity fit
+   :math:`U_s = c_0 + S_1 u_p + \dots` (``MieGruneisen``).
+
+.. confval:: eos[].gamma0
+   :type: real, required
+
+   The Grüneisen coefficient :math:`\gamma_0` (``MieGruneisen``).
+
+.. confval:: eos[].S1
+   :type: real, required
+
+   The first slope of the shock-velocity fit (``MieGruneisen``).
+
+.. confval:: eos[].S2
+   :type: real
+   :default: ``0``
+
+   The second coefficient of the shock-velocity fit (``MieGruneisen``).
+
+.. confval:: eos[].S3
+   :type: real
+   :default: ``0``
+
+   The third coefficient of the shock-velocity fit (``MieGruneisen``).
+
+.. confval:: eos[].a
+   :type: real
+   :default: ``0``
+
+   The first-order volume correction to :math:`\gamma_0` (``MieGruneisen``). With a > 0 the Grüneisen
+   factor :math:`\gamma_0 + a\mu` falls to 0 in tension, at :math:`\mu = -\gamma_0/a` (ρ ≈ 0.963
+   :math:`\rho_0` for the reference water, a = 3): there p stops depending on u, and below it c² may
+   turn negative and is clamped at 0. Keep such a material out of deep tension, or use a = 0.
 
 material_models
 ---------------

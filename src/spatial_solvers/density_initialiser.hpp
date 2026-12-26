@@ -6,7 +6,8 @@
 ///     iteration, because the reach κh changes. The loop stops when the largest relative change of h
 ///     (over every rank) is below the tolerance; not converging in max_iterations is a start-up error.
 ///  2. An optional Shepard filter: ρ_i ← ρ_i / Σ_j V_j W(r_ij, h_i), V_j = m_j/ρ_j.
-///  3. The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i).
+///  3. The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i, u⁰_i), which
+///     keeps u⁰_i where p does not depend on the energy (a barotropic EOS).
 /// The sums run over every neighbour (any Part, ghosts included), the self term included. m_* is the
 /// discretisation's mass factor, as in Ω (spec §7.1): m_i for number_density (the sum is then m_i times
 /// the number density), m_j for mass and volume.
@@ -173,7 +174,7 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
         auto part = particles.part_id;
         Kokkos::parallel_for(
             "sphiros::initialiseDensity::energy", n,
-            KOKKOS_LAMBDA(const int i) { u(i) = energyFromPressure(eos, part_eos(part(i)), rho(i), p0(i)); });
+            KOKKOS_LAMBDA(const int i) { u(i) = energyFromPressure(eos, part_eos(part(i)), rho(i), p0(i), u(i)); });
     }
     particles.setCounts(particles.n_owned(), 0);  // the ghosts were for the sums only
     return iterations;

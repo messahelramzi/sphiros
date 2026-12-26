@@ -1,6 +1,7 @@
-# 1D validation report (build tickets 11 and 17, refreshed 2026-12-26)
+# 1D validation report (build tickets 11, 17 and 18, refreshed 2026-12-26)
 
 Written by `test_gates_1d.py::test_report` (copied from the run directory); the gates use baseline_1d.json.
+
 L1 at t_end (cell-width weighted), per resolution.
 
 ## 01_air_air
@@ -80,8 +81,8 @@ L1 at t_end (cell-width weighted), per resolution.
 | discretisation: mass | 400 | 8.9411e+00 | 1.1748e+01 | 5.6728e+06 | 9.8877e+03 |
 | discretisation: mass | 800 | 6.1574e+00 | 7.7933e+00 | 3.0966e+06 | 7.2036e+03 |
 | discretisation: mass | 1600 | 4.3203e+00 | 5.1290e+00 | 1.6676e+06 | 5.0857e+03 |
-| discretisation: mass | 3200 | 2.9815e+00 | 3.3821e+00 | 9.2895e+05 | 3.5464e+03 |
-| discretisation: mass | order | 0.526 | 0.599 | 0.872 | 0.494 |
+| discretisation: mass | 3200 | 2.9810e+00 | 3.3845e+00 | 9.2716e+05 | 3.5360e+03 |
+| discretisation: mass | order | 0.527 | 0.599 | 0.873 | 0.495 |
 | discretisation: volume | 400 | 8.6007e+00 | 1.1640e+01 | 5.3892e+06 | 1.1400e+04 |
 | discretisation: volume | 800 | 6.2445e+00 | 7.8430e+00 | 2.8413e+06 | 7.8832e+03 |
 | discretisation: volume | 1600 | 4.6211e+00 | 5.3656e+00 | 1.5788e+06 | 5.4545e+03 |
@@ -102,6 +103,66 @@ L1 at t_end (cell-width weighted), per resolution.
 | initial_density: summation | 1600 | 4.5080e+00 | 4.7894e+00 | 1.5539e+06 | 4.5872e+03 |
 | initial_density: summation | 3200 | 3.1279e+00 | 3.2974e+00 | 8.9238e+05 | 3.3475e+03 |
 | initial_density: summation | order | 0.510 | 0.610 | 0.851 | 0.598 |
+
+## 04_explosive_air
+
+| variant | N | ρ | v | p | u |
+|---|---|---|---|---|---|
+| default | 400 | 7.8179e-03 | 4.2168e+04 | 1.1709e+08 | 6.9693e+10 |
+| default | 800 | 4.9296e-03 | 2.0190e+04 | 6.1268e+07 | 3.0810e+10 |
+| default | 1600 | 2.7829e-03 | 8.9422e+03 | 3.0693e+07 | 1.1589e+10 |
+| default | 3200 | 1.3684e-03 | 3.6730e+03 | 1.5235e+07 | 3.7934e+09 |
+| default | order | 0.837 | 1.174 | 0.982 | 1.401 |
+| discretisation: mass | 400 | 1.7210e-02 | 3.4188e+04 | 2.6878e+08 | 6.7812e+09 |
+| discretisation: mass | 800 | 1.2005e-02 | 2.4678e+04 | 1.7601e+08 | 6.5264e+09 |
+| discretisation: mass | 1600 | 6.9920e-03 | 1.5748e+04 | 1.0067e+08 | 4.1933e+09 |
+| discretisation: mass | 3200 | 3.7974e-03 | 9.2710e+03 | 4.9704e+07 | 2.4337e+09 |
+| discretisation: mass | order | 0.732 | 0.630 | 0.811 | 0.507 |
+| discretisation: volume | 400 | 1.1628e-02 | 4.2718e+04 | 1.3817e+08 | 6.7899e+10 |
+| discretisation: volume | 800 | 7.8360e-03 | 1.9407e+04 | 8.4653e+07 | 1.4515e+10 |
+| discretisation: volume | 1600 | 4.0998e-03 | 2.8049e+03 | 4.5535e+07 | 2.2447e+09 |
+| discretisation: volume | 3200 | 2.1831e-03 | 4.3976e+03 | 2.7827e+07 | 1.5298e+09 |
+| discretisation: volume | order | 0.817 | 1.263 | 0.783 | 1.911 |
+
+## 05_explosive_water_tait
+
+| variant | N | ρ | v | p | u |
+|---|---|---|---|---|---|
+| default | 400 | 4.2078e-03 | 7.2355e+02 | 2.9287e+08 | 4.9643e+08 |
+| default | 800 | 2.5531e-03 | 4.1104e+02 | 1.6878e+08 | 3.6465e+08 |
+| default | 1600 | 1.7689e-03 | 2.5307e+02 | 1.0594e+08 | 2.6818e+08 |
+| default | 3200 | 1.0970e-03 | 1.4829e+02 | 5.7162e+07 | 1.9160e+08 |
+| default | order | 0.635 | 0.756 | 0.774 | 0.456 |
+| discretisation: mass | 400 | 4.3851e-03 | 7.2671e+02 | 3.2789e+08 | 5.3828e+08 |
+| discretisation: mass | 800 | 2.5278e-03 | 3.9589e+02 | 1.6259e+08 | 3.7511e+08 |
+| discretisation: mass | 1600 | 1.7565e-03 | 2.4758e+02 | 1.0359e+08 | 2.7069e+08 |
+| discretisation: mass | 3200 | 1.0849e-03 | 1.4465e+02 | 5.5507e+07 | 1.9212e+08 |
+| discretisation: mass | order | 0.657 | 0.766 | 0.834 | 0.493 |
+| discretisation: volume | 400 | 4.7614e-03 | 7.7879e+02 | 3.6458e+08 | 5.5431e+08 |
+| discretisation: volume | 800 | 2.7580e-03 | 4.1858e+02 | 1.8817e+08 | 3.7814e+08 |
+| discretisation: volume | 1600 | 1.9453e-03 | 2.6567e+02 | 1.2654e+08 | 2.7117e+08 |
+| discretisation: volume | 3200 | 1.2439e-03 | 1.5714e+02 | 7.6803e+07 | 1.9264e+08 |
+| discretisation: volume | order | 0.631 | 0.758 | 0.731 | 0.505 |
+
+## 06_explosive_water_gruneisen
+
+| variant | N | ρ | v | p | u |
+|---|---|---|---|---|---|
+| default | 400 | 5.7586e-03 | 6.6795e-04 | 3.2438e-04 | 5.0390e-04 |
+| default | 800 | 3.4525e-03 | 3.3765e-04 | 1.5930e-04 | 3.4532e-04 |
+| default | 1600 | 2.1632e-03 | 1.7600e-04 | 8.1325e-05 | 2.3901e-04 |
+| default | 3200 | 1.4128e-03 | 9.7544e-05 | 4.3811e-05 | 1.6632e-04 |
+| default | order | 0.676 | 0.927 | 0.963 | 0.533 |
+| discretisation: mass | 400 | 5.6760e-03 | 6.3331e-04 | 3.0214e-04 | 5.2220e-04 |
+| discretisation: mass | 800 | 3.4266e-03 | 3.2112e-04 | 1.5112e-04 | 3.5398e-04 |
+| discretisation: mass | 1600 | 2.1401e-03 | 1.6643e-04 | 7.7259e-05 | 2.4176e-04 |
+| discretisation: mass | 3200 | 1.4029e-03 | 9.2311e-05 | 4.1946e-05 | 1.6764e-04 |
+| discretisation: mass | order | 0.673 | 0.928 | 0.951 | 0.547 |
+| discretisation: volume | 400 | 5.8617e-03 | 6.6908e-04 | 3.2706e-04 | 5.2688e-04 |
+| discretisation: volume | 800 | 3.5226e-03 | 3.3434e-04 | 1.6607e-04 | 3.5762e-04 |
+| discretisation: volume | 1600 | 2.1956e-03 | 1.7119e-04 | 8.8698e-05 | 2.4398e-04 |
+| discretisation: volume | 3200 | 1.4482e-03 | 9.2120e-05 | 5.7920e-05 | 1.6936e-04 |
+| discretisation: volume | order | 0.673 | 0.955 | 0.840 | 0.546 |
 
 ## sod
 

@@ -1,8 +1,9 @@
-# The remaining EOS types: Tait, JWL, Mie–Grüneisen and the phase-change models
+# The remaining EOS types: Tait, JWL and Mie–Grüneisen
 
 Type: build
-Status: ready
+Status: done
 Blocked by: 17
+Assignee: Claude
 
 ## Goal
 
@@ -20,14 +21,12 @@ Built: `IdealGas` and `StiffenedGas`. To add (reference: `int_force.f90:429-1153
 | `JWL` | A(1 − ω/(R₁V))e^{−R₁V} + B(1 − ω/(R₂V))e^{−R₂V} + ωρu, V = ρ₀/ρ | c² = (p/ρ² − ∂e/∂ρ)/∂e/∂p | yes, linear | detonation products, cases 04–06 |
 | `JWLIsentropic` | A e^{−R₁V} + B e^{−R₂V} + C V^{−(1+ω)}, V = ρ₀/ρ | c² = (V²/ρ₀)(AR₁e^{−R₁V} + BR₂e^{−R₂V} + C(1+ω)V^{−(2+ω)}) | no (barotropic) | the products along the CJ isentrope |
 | `MieGruneisen` | compression (μ > 0): ρ₀c₀²μ(1 + (1 − γ₀/2)μ − (a/2)μ²) / (1 − (S₁−1)μ − S₂μ²/(1+μ) − S₃μ³/(1+μ)²)² + (γ₀ + aμ)ρ₀u; tension: ρ₀c₀²μ + (γ₀ + aμ)ρ₀u; μ = ρ/ρ₀ − 1 | from ∂e/∂ρ and ∂e/∂p per branch | yes, linear | the LS-DYNA form; case 06's water |
-| `SchmidtCavitation` | liquid ρ > ρ_l: P_lsat + (ρ − ρ_l)c_l² (V1) or P_lsat + (K₀/γ_l)((ρ/ρ_l)^{γ_l} − 1) (V2); mixture ρ_v ≤ ρ ≤ ρ_l: P_lsat + P_vl ln(ρ_v c_v² (ρ_l + α(ρ_v − ρ_l)) / (ρ_l(ρ_v c_v² − α(ρ_v c_v² − ρ_l c_l²)))), α = (ρ − ρ_l)/(ρ_v − ρ_l); vapour: ρc_v² | Wood's mixture speed in the mixture | no (barotropic) | two variants in the reference: V1 (diesel, linear liquid) and V2 (water, Tait liquid, γ_v vapour) |
-| `WaterPhaseChange` | liquid, saturated mixture and vapour phases, with the temperature T from the energy balance by fixed-point iteration and the saturation curves p_sat(T), ρ_l,sat(T), ρ_v,sat(T) as Oldenbourg-type polynomials | per phase, Wood's speed in the mixture | yes | T and the void fraction are extra per-Particle outputs; the iteration starts from the previous T |
 
-**Reference defects** (not carried over, listed as in spec §12):
-- `SchmidtCavitation`: both variants use the void fraction α in the mixture pressure before assigning it.
-- `SchmidtCavitation` V2: the liquid branch returns c = √ρ instead of √c².
-- `WaterPhaseChange`: picks its phase by exact floating-point equality on α (`void.eq.0.d0`).
-- Every type: hard-wired parameters and units (Mbar–g/cm³–µs for JWL, Tait and Grüneisen; SI for the phase-change models).
+The reference's phase-change models (Schmidt cavitation V1/V2, water with temperature) were dropped (Decisions).
+
+**Reference defects** (not carried over):
+- Every type: hard-wired parameters and units (g–cm–s or Mbar–g/cm³–µs).
+- JWL's (commented-out) burn fraction uses V = ρ/ρ₀, the inverse of LS-DYNA's relative volume; here V = ρ₀/ρ.
 
 ## Scope
 
@@ -36,16 +35,15 @@ Built: `IdealGas` and `StiffenedGas`. To add (reference: `int_force.f90:429-1153
   - Parameters from `params` (required, or optional with defaults). The reference's values go in the docs as examples, with their units.
   - Branches (Mie–Grüneisen's compression or tension, the phases) become masks or selects, not `if` (G-02).
 - **The interface:**
-  - **Barotropic types** (`Tait`, `JWLIsentropic`, `SchmidtCavitation`) cannot invert p for u. A trait (for example `depends_on_energy = false`) marks them, and the density initialiser and the input then keep u as given (question 1).
-  - **Extra per-Particle outputs** (`WaterPhaseChange`'s T and void fraction, `SchmidtCavitation`'s void fraction) need an EOS state, which `eval(ρ, u) → (p, c)` cannot return (question 2).
+  - **Barotropic types** (`Tait`, `JWLIsentropic`) cannot invert p for u: the density initialiser keeps u as given (Decisions).
 - **`input`:** the new `type` names and their keys are added to the schema and the input reference.
 - **Tests, for every EOS type:**
   - `eval` against independent values (a Python transcription, as `two_particles.py` is for the solver);
   - thermodynamic consistency: c² = ∂p/∂ρ|_u + (p/ρ²) ∂p/∂u|_ρ by finite differences, on a grid of states in each branch;
   - `energyFromPressure ∘ eval` round-trips where u matters;
-  - continuity of p and c across Mie–Grüneisen's μ = 0 and the phase boundaries;
+  - continuity of p and c across Mie–Grüneisen's μ = 0;
   - mixed per-Particle dispatch with every type against a host reference, on OpenMP and CUDA.
-- **Validation:** cases 04–06 in 1D, with what to compare against settled by question 3.
+- **Validation:** cases 04–06 in 1D, against an exact general-EOS Riemann solver (Decisions).
 - **Docs:**
   - theory/equations: each EOS, its formulas, and its parameters with the reference's values and units;
   - the input reference;
@@ -56,26 +54,36 @@ Built: `IdealGas` and `StiffenedGas`. To add (reference: `int_force.f90:429-1153
 
 ## Acceptance criteria
 
-- [ ] Every EOS of the table is selectable in the input, with its parameters, and runs on OpenMP and CUDA.
-- [ ] Every type passes its reference values and the thermodynamic consistency check; the non-barotropic ones round-trip `energyFromPressure`.
-- [ ] Cases 04–06 run end to end in 1D on 1 and several ranks and pass their gates.
-- [ ] Runs with only IdealGas and StiffenedGas are unchanged bit for bit (existing baselines and restart tests pass untouched).
-- [ ] Docs build with no warnings and the coverage check passes.
+- [x] Every EOS of the table is selectable in the input, with its parameters, and runs on OpenMP and CUDA.
+- [x] Every type passes its reference values and the thermodynamic consistency check; the non-barotropic ones round-trip `energyFromPressure`.
+- [x] Cases 04–06 run end to end in 1D on 1 and several ranks and pass their gates.
+- [x] Runs with only IdealGas and StiffenedGas are unchanged bit for bit (existing baselines and restart tests pass untouched).
+- [x] Docs build with no warnings and the coverage check passes.
 
-## Questions to settle before starting
+## Decisions (user, 2026-12-26)
 
-1. **Barotropic EOS and u.** For `Tait`, `JWLIsentropic` and `SchmidtCavitation`, p does not depend on u. The input still gives ρ and u (states are density + internal energy), and u still evolves by the PdV term, but nothing reads it. The density initialiser keeps p by recomputing u, which these types cannot do. Should u be kept as given (p then follows the new ρ), or should the initialiser be refused for Parts with a barotropic EOS?
-2. **EOS state (`WaterPhaseChange`, `SchmidtCavitation`).** Their temperature and void fraction need storage. One option is a new field group allocated when a Part uses such an EOS, holding T (cross-step state: permuted, halo-exchanged, checkpointed) and α (derived, output only). Another is to compute α only on output and to restart T's iteration from a fixed T₀ each call, which drops the reference's warm start. Which one? And should the two phase-change models be in this ticket, or in a follow-up?
-3. **Validation of cases 04–06.** The exact Riemann solver handles ideal and stiffened gases only. The options:
-   - (a) extend it to general EOS: Hugoniot by root-finding, rarefactions by integrating the isentrope; this is exact for any EOS here;
-   - (b) compare with the reference's archived profiles ("no worse than", spec §12);
-   - (c) both.
-4. **`SchmidtCavitation` V1 and V2.** One type with a `liquid` key (`linear` or `tait`) and an optional vapour γ, or two types?
-5. **JWL burn fraction.** The reference has an LS-DYNA burn fraction F = min((1 − V)/(1 − V_CJ), 1), commented out in both JWL forms. Should it be left out, or added as an option?
+- **Phase change dropped:** `SchmidtCavitation` and `WaterPhaseChange` leave this ticket (not yet ticketed). It builds `Tait`, `JWL`, `JWLIsentropic` and `MieGruneisen`; no EOS state field is needed.
+- **Burn fraction:** an option of `JWL` and `JWLIsentropic`, stateless as in the reference. F = (1 − V)/(1 − V_CJ) clamped to [0, 1] from the current density, p ← F·p. The irreversible form (the largest F reached), which needs a per-Particle history, is a follow-up.
+- **Barotropic EOS** (`Tait`, `JWLIsentropic`): the density initialiser keeps their u as given, and p follows the new ρ. Realised without a trait: `energyFromPressure(ρ, p, u)` takes the current u and returns it wherever p does not depend on u. That also covers runtime cases a compile-time trait cannot see: a JWL with F = 0 (unburnt), and a Mie–Grüneisen where γ₀ + aμ = 0.
+- **Validation:** the exact Riemann solver is extended to general EOS (Hugoniot by root-finding, rarefactions by integrating the isentrope); cases 04–06 are gated like 01–03 (order ≥ 0.5 for ρ and p, 5% regression).
+- **Seams:** per EOS, `eval` against independent Python values; thermodynamic consistency c² = ∂p/∂ρ|_u + (p/ρ²)∂p/∂u|_ρ by finite differences; the `energyFromPressure` round trip; continuity across branches; mixed dispatch on OpenMP and CUDA; the binary end to end through the validation gates.
 
 ## Out of scope
 
-- Reactive burn (programmed burn, detonation front tracking) beyond question 5.
+- Reactive burn (programmed burn, detonation front tracking), and the irreversible burn fraction.
+- The phase-change models.
 - Tabulated EOS (SESAME and the like).
 - Material models beyond Inviscid.
 - The reference's 2D cases.
+
+## Done (2026-12-26)
+
+- **EOS** (`src/eos/`): `tait.hpp`, `jwl.hpp`, `jwl_isentropic.hpp`, `mie_gruneisen.hpp`, and `burn_fraction.hpp` (F and dF/dρ, branch-free; `v_cj` ≥ 1, the default, turns it off). Sound speeds derived from c² = ∂p/∂ρ|_u + (p/ρ²)∂p/∂u|_ρ, clamped at 0; Mie–Grüneisen's branches evaluated at max(μ, 0) and min(μ, 0), so no branch. All six types in `EOSTypes`; the parser needed no change.
+- **Interface:** `energyFromPressure(ρ, p, u)` (spec §4.1); the density initialiser passes the current u.
+- **Tests:** `tests/validation/eos_models.py`, an independent Python model whose c comes from complex-step derivatives, prints the reference values `eos_point.cpp` quotes (23 tests: values, consistency by finite differences, round trips, μ = 0 continuity, burn clamps, barotropic u kept). `eos_dispatch`: all six types through the table, eval and inverse. `density_initialiser`: a Tait Part keeps its u. Mutations of the burn derivative, JWL's F² term, Mie–Grüneisen's S₃ slope and Tait's inverse were all caught.
+- **Exact solver:** `tests/validation/riemann_eos.py` (Hugoniot by bisection, isentrope by RK4 in ln ρ with Hermite interpolation), tested in `test_riemann_eos.py` against the closed form (Toro, Sod, water–air), JWL with A = B = 0 as an ideal gas, and the jump conditions and fan invariants of the three explosive cases.
+- **Cases 04–06** (`cases_1d.py`, the models of `eos_models.py`): case 04 (TNT against air at 1 bar, designed here; the reference had no SPH input) needs a fixed dt = 2e-8 s at 400 Particles, halved per rung: with cfl 0.3 the air Particles at the 78 000:1 pressure jump blow up in two steps. End times are three quarters of the time to the walls. Orders (ρ, p), number_density: 0.84, 0.98; 0.63, 0.77; 0.68, 0.96; mass and volume all ≥ 0.63. Baselines added for the nine new keys only; 01–03 inputs are unchanged and keep the closed form.
+- **Several ranks:** `examples/explosive_water.yaml` (case 05 at 400 Particles), `explosive_water_ranks_{2,4}` against 1 rank (exact on OpenMP and CUDA).
+- **CUDA:** eos_point 23, eos_dispatch 3, eos_concept, density_initialiser 12, rates 38, the rank test, and the binary on the example.
+- **Docs:** input reference (every new key), theory/equations, validation (one_d, exact), examples, extending (example renamed to `Murnaghan`), GLOSSARY (Tait, JWL, Mie–Grüneisen, Barotropic EOS, Burn fraction), spec §4.1 and §12.
+

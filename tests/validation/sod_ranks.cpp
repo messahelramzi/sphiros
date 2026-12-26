@@ -1,6 +1,7 @@
-// examples/sod.yaml on several ranks against one (spec §8, build ticket 12): rank 0 runs the whole tube
+// A 1D input on several ranks against one (spec §8, build tickets 12 and 18): rank 0 runs the whole tube
 // alone on MPI_COMM_SELF, then every rank runs it partitioned on MPI_COMM_WORLD, through the MPI halo.
-// The two may differ only by round-off: the pair sums run in another order.
+// The two may differ only by round-off: the pair sums run in another order. The input is
+// examples/sod.yaml, or the file SPHIROS_RANKS_INPUT names (examples/explosive_water.yaml in ctest).
 #include <gtest/gtest.h>
 #include <mpi.h>
 
@@ -9,6 +10,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <numeric>
 #include <string>
 #include <vector>
@@ -57,12 +59,14 @@ std::vector<std::vector<Real>> gatherByGlobalId(const sphiros::Particles<1>& p, 
     return by_gid;
 }
 
-TEST(SodRanks, MatchesTheSingleRankRunToRoundOff) {
+TEST(Ranks, MatchesTheSingleRankRunToRoundOff) {
     using namespace sphiros;
     int rank = 0, size = 1;
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &size);
-    const input::SimulationInput in = input::parseFile(std::string(SPHIROS_SOURCE_DIR) + "/examples/sod.yaml");
+    const char* chosen              = std::getenv("SPHIROS_RANKS_INPUT");
+    const std::string path          = chosen ? chosen : std::string(SPHIROS_SOURCE_DIR) + "/examples/sod.yaml";
+    const input::SimulationInput in = input::parseFile(path);
 
     std::vector<std::vector<Real>> reference;
     std::size_t total = 0;
@@ -89,12 +93,14 @@ TEST(SodRanks, MatchesTheSingleRankRunToRoundOff) {
 
     EXPECT_EQ(clock.step, reference_steps);
     const char* names[kFields] = {"x", "v", "rho", "p", "u"};
-    const Real scale[kFields]  = {1.0, 1.0, 1.0, 1.0, 2.5};  // the field's magnitude in the tube
     for (int f = 0; f < kFields; ++f) {
+        Real scale = 0;  // the field's magnitude in the tube
+        for (std::size_t g = 0; g < total_all; ++g) scale = std::max(scale, std::abs(reference[g][f]));
         Real worst = 0;
         for (std::size_t g = 0; g < total_all; ++g)
-            worst = std::max(worst, std::abs(result[g][f] - reference[g][f]) / scale[f]);
-        std::printf("Sod on %d ranks vs 1: max |d%s| = %.3e\n", size, names[f], worst);
+            worst = std::max(worst, std::abs(result[g][f] - reference[g][f]) / scale);
+        std::printf("%s on %d ranks vs 1: max |d%s| / max |%s| = %.3e\n", in.simulation.name.c_str(), size,
+                    names[f], names[f], worst);
         EXPECT_LT(worst, 1e-10) << names[f];  // NaN fails too
     }
 }

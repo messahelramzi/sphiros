@@ -4,12 +4,17 @@ Examples
 Every input file in the repository is a working example. They are run by the tests, so they stay
 valid as the code changes.
 
-The example
------------
+The examples
+------------
 
 ``examples/sod.yaml``
    The 1D Sod shock tube, every section used: walked through in :doc:`quickstart`, validated in
    :doc:`../validation/one_d`.
+
+``examples/explosive_water.yaml``
+   A detonation-products explosive (``JWL``) against water (``Tait``) in 1D, in g, cm and s: two EOS
+   types with their own units, validated as case 05 in :doc:`../validation/one_d`. The rank tests run
+   it on 2 and 4 ranks against 1.
 
 Test inputs
 -----------

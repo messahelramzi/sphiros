@@ -26,8 +26,12 @@ template <class Impl>
 struct EOSBase {
     /// (p, c) from density and specific internal energy.
     KOKKOS_FUNCTION PressureSound eval(Real rho, Real u) const { return impl().evalImpl(rho, u); }
-    /// Specific internal energy that gives pressure p at density rho (input states, density initialiser).
-    KOKKOS_FUNCTION Real energyFromPressure(Real rho, Real p) const { return impl().energyFromPressureImpl(rho, p); }
+    /// Specific internal energy that gives pressure p at density rho (the density initialiser). Where p
+    /// does not depend on the energy (a barotropic EOS, a JWL burn fraction of 0), the current energy u
+    /// is returned unchanged.
+    KOKKOS_FUNCTION Real energyFromPressure(Real rho, Real p, Real u) const {
+        return impl().energyFromPressureImpl(rho, p, u);
+    }
 
    private:
     /// The derived type (CRTP).
@@ -39,7 +43,7 @@ struct EOSBase {
 template <class T>
 concept EOSType = ExtensionType<T, EOSBase> && requires(const T& eos, Real rho, Real u, Real p) {
     { eos.evalImpl(rho, u) } -> std::same_as<PressureSound>;
-    { eos.energyFromPressureImpl(rho, p) } -> std::same_as<Real>;
+    { eos.energyFromPressureImpl(rho, p, u) } -> std::same_as<Real>;
 };
 
 }  // namespace sphiros
