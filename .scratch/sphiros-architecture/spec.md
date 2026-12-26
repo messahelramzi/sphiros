@@ -565,6 +565,9 @@ Sources: [15](issues/15-crtp-coding-rules.md), [20](issues/20-sycl-commitment.md
 | nightly, non-blocking | SYCL compile-only (oneAPI `icpx`, `spir64`) |
 | self-hosted GPU runner | GPU tests (neighbour search, 1D on CUDA, validation on GPU). Triggered only by push to `main`, manual dispatch, or a PR labelled `run-gpu`; ephemeral; no secrets. A documented script runs them by hand until the runner exists. |
 
+### Documentation
+`docs/` (build ticket 16): Sphinx with the Read the Docs theme, Breathe over Doxygen XML, MyST; targets `doc` (HTML, warnings as errors) and `doc_pdf` (XeLaTeX). The user guide, theory manual, validation chapter (tables and plots generated from the baselines, profile figures from `docs/validation/make_figures.py`), developer guide and per-module API reference. `ctest -R docs_input_reference` holds the input reference to the parser. CI builds both and deploys the HTML and PDF to GitHub Pages.
+
 ### Coding standards
 `docs/standards/device-code.md` is linked from `CONTRIBUTING.md`, and `/code-review` checks against it. Its content is in [15](issues/15-crtp-coding-rules.md):
 - DEV-01 … DEV-08;

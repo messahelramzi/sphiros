@@ -1,0 +1,127 @@
+Installation
+============
+
+Requirements
+------------
+
+SPHiros is a C++20 code built with CMake. It needs:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - dependency
+     - minimum
+     - used for
+   * - CMake
+     - 3.25.2
+     - the build
+   * - a C++20 compiler
+     - GCC 11.1, Clang 15
+     - GCC 13 and CUDA 13 are tested; NVCC 12.2, ROCm 6.2 and oneAPI 2024.2.1 are the documented floors
+   * - MPI
+     - (Open MPI 5.0 in CI)
+     - distributed memory
+   * - Kokkos
+     - 5.2 (C++20)
+     - on-node parallelism: OpenMP, CUDA, HIP
+   * - ArborX
+     - 2.1
+     - neighbour search
+   * - HDF5, parallel
+     - 1.10.7
+     - files
+   * - PDI
+     - 1.13
+     - output and checkpoints, with the ``decl_hdf5`` (``+mpi``) and ``mpi`` plugins, ``~python``
+   * - yaml-cpp
+     - 0.8
+     - the input file
+   * - CLI11
+     - 2.7
+     - the command line
+   * - GoogleTest
+     - any recent
+     - the C++ tests (optional)
+   * - Python 3 with numpy, h5py and pytest
+     - any recent
+     - the validation suite and the end-to-end tests (optional)
+
+Kokkos must be built **without** relaxed constexpr (``Kokkos_ENABLE_CUDA_CONSTEXPR=OFF``, the
+default): configuration stops if it is on.
+
+The pinned set CI uses is the Spack environment ``config/spack-ghci.yaml``: Kokkos 5.2.2
+``cxxstd=20``, ArborX 2.1, PDI 1.13.0, HDF5 1.14.6 ``+mpi +shared``, Open MPI 5.0, yaml-cpp 0.8.0
+and CLI11 2.7.2. To reproduce it::
+
+   git clone --depth=2 https://github.com/spack/spack.git
+   . spack/share/spack/setup-env.sh
+   spack env create sphiros config/spack-ghci.yaml
+   spack -e sphiros install
+
+For a GPU build, ask Spack for a Kokkos and an ArborX with the backend, for example
+``kokkos@5.2.2 +cuda cuda_arch=89 +wrapper cxxstd=20`` and ``arborx@2.1 +cuda +mpi``.
+
+Building
+--------
+
+.. code-block:: bash
+
+   cmake -S . -B build -G Ninja \
+         -DCMAKE_BUILD_TYPE=Release \
+         -DCMAKE_CXX_COMPILER=mpicxx \
+         -DCMAKE_PREFIX_PATH=<spack view or install prefixes>
+   cmake --build build -j
+
+The executable is ``build/src/sphiros``. The backend is whatever Kokkos was built with: the same
+sources build for OpenMP, CUDA and HIP. With CUDA, the compiler is Kokkos' ``nvcc_wrapper`` (set
+``OMPI_CXX`` to it when compiling through ``mpicxx``).
+
+``CMakePresets.json`` holds presets for a local Spack view (``Release``, ``RelWithDebInfo``,
+``Debug``); adjust its prefix paths to your machine.
+
+Build options
+-------------
+
+``SPHIROS_DIMENSIONS`` (default ``1;2;3``)
+   The spatial dimensions compiled in. Each dimension instantiates the whole solver, so trimming the
+   list shortens the build; an input with another dimension is refused at start-up.
+
+``SPHIROS_KERNELS`` (default ``Gaussian;CubicSpline``)
+   The kernels compiled in, likewise.
+
+``SPHIROS_ENABLE_GPU_AWARE_MPI`` (default ``OFF``)
+   Hand device buffers to MPI in the halo exchange. Needs a CUDA- or ROCm-aware MPI. Off, the halo
+   is staged through host memory.
+
+``SPHIROS_ENABLE_TESTS`` (default ``ON``)
+   Build the tests (:doc:`../developer/testing`).
+
+``SPHIROS_TEST_PYTHON``, ``SPHIROS_TEST_PYTHONPATH``
+   A Python with numpy, h5py and pytest, for the validation suite and the file end-to-end tests;
+   without it those tests are skipped.
+
+``SPHIROS_ENABLE_DOCS`` (default ``ON``)
+   The documentation targets, when Doxygen and Sphinx are found (below).
+
+Checking the build
+------------------
+
+.. code-block:: bash
+
+   ctest --test-dir build -LE validation -j 8     # unit and end-to-end tests, a few minutes
+   ctest --test-dir build -L validation           # the validation gates, longer (Validation chapter)
+
+Building this documentation
+---------------------------
+
+The documentation needs Doxygen, Sphinx with ``sphinx_rtd_theme``, Breathe and ``myst_parser``,
+matplotlib, numpy and h5py, and a LaTeX with ``dvisvgm`` for the maths (TeX Live or TinyTeX;
+``latexmk`` for the PDF):
+
+.. code-block:: bash
+
+   cmake --build build --target doc       # HTML: build/docs/html/index.html
+   cmake --build build --target doc_pdf   # PDF:  build/docs/latex/sphiros.pdf
+
+Warnings are errors, in Doxygen and in Sphinx.

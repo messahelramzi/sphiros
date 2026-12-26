@@ -1,0 +1,38 @@
+# Doxygen for the API reference (build ticket 16). Configured by docs/CMakeLists.txt; Breathe reads the
+# XML into the Sphinx pages under docs/api/. Only malformed documentation is a warning (and an error):
+# undocumented entities are not reported (ticket 16 lists them as follow-up).
+PROJECT_NAME           = "SPHiros"
+PROJECT_NUMBER         = @PROJECT_VERSION@
+PROJECT_BRIEF          = "A portable (CPU-GPU) MPI + Kokkos SPH hydrocode"
+INPUT                  = @PROJECT_SOURCE_DIR@/src
+FILE_PATTERNS          = *.hpp *.cpp
+RECURSIVE              = YES
+STRIP_FROM_PATH        = @PROJECT_SOURCE_DIR@/src
+STRIP_FROM_INC_PATH    = @PROJECT_SOURCE_DIR@/src
+FULL_PATH_NAMES        = YES
+OUTPUT_DIRECTORY       = @SPHIROS_DOXYGEN_DIR@
+GENERATE_HTML          = NO
+GENERATE_LATEX         = NO
+GENERATE_XML           = YES
+XML_PROGRAMLISTING     = NO
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_ANON_NSPACES   = NO
+JAVADOC_AUTOBRIEF      = YES
+MARKDOWN_SUPPORT       = YES
+BUILTIN_STL_SUPPORT    = YES
+INPUT_ENCODING         = UTF-8
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = NO
+WARN_AS_ERROR          = FAIL_ON_WARNINGS
+# Kokkos annotations are attributes to Doxygen, not part of the declarations.
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = KOKKOS_FUNCTION= KOKKOS_INLINE_FUNCTION=inline KOKKOS_FORCEINLINE_FUNCTION=inline \
+                         "KOKKOS_LAMBDA=[=]" "KOKKOS_CLASS_LAMBDA=[=, *this]"
+HAVE_DOT               = NO

@@ -49,6 +49,8 @@ KOKKOS_FUNCTION bool intersects(const SymmetricSphere<D>& s, const ArborX::Spher
 
 }  // namespace sphiros
 
+// ArborX trait specialisations: their scopes are outside src/, so Doxygen cannot place them.
+/// \cond
 template <int D>
 struct ArborX::GeometryTraits::dimension<sphiros::SymmetricSphere<D>> {
     static constexpr int value = D;
@@ -61,6 +63,7 @@ template <int D>
 struct ArborX::GeometryTraits::coordinate_type<sphiros::SymmetricSphere<D>> {
     using type = sphiros::Real;
 };
+/// \endcond
 
 namespace sphiros {
 namespace detail {
@@ -107,6 +110,8 @@ struct PairCallback {
 }  // namespace detail
 }  // namespace sphiros
 
+// ArborX trait specialisations (see above).
+/// \cond
 template <>
 struct ArborX::AccessTraits<sphiros::detail::LeafIndices> {
     using memory_space = Kokkos::DefaultExecutionSpace::memory_space;
@@ -124,6 +129,7 @@ struct ArborX::AccessTraits<sphiros::detail::OwnedQueries<D>> {
                               static_cast<int>(i));
     }
 };
+/// \endcond
 
 namespace sphiros {
 

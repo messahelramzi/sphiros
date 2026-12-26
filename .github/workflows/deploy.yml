@@ -31,6 +31,14 @@ jobs:
       run: |
         spack mirror add --unsigned sphiros-buildcache-linux ci://ghcr.io/messahelramzi/sphiros-ci-buildcache-linux:latest
     
+    # LaTeX renders the documentation's maths (latex + dvisvgm) and builds its PDF (XeLaTeX with GNU
+    # FreeFont, through latexmk; docs/conf.py).
+    - name: Install LaTeX
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-xetex fonts-freefont-otf dvisvgm latexmk
+
     - name: Create and install Spack environment
       shell: spack-sh {0}
       run: |
@@ -55,7 +63,9 @@ jobs:
 
         ctest --test-dir build-release
 
+        # Documentation, warnings as errors (Doxygen and Sphinx): HTML and the PDF manual.
         cmake --build build-release --target doc
+        cmake --build build-release --target doc_pdf
   
     - name: Debug build & test & coverage
       shell: spack-sh {0}
@@ -87,7 +97,8 @@ jobs:
       if: github.event_name != 'pull_request'
       run: |
         mkdir -p deploy
-        cp -r docs deploy/docs
+        cp -r build-release/docs/html deploy/docs
+        cp build-release/docs/latex/sphiros.pdf deploy/docs/
         cp -r build-debug/coverage deploy/coverage
 
     - name: Deploy Coverage & Documentation

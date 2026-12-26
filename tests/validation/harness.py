@@ -13,8 +13,6 @@ the report variants' options).
 import json
 import os
 import subprocess
-
-import pytest
 from pathlib import Path
 
 import h5py
@@ -105,6 +103,7 @@ def fortran_pressure_error(case, n):
 def check_baseline(path, name, results, fields, margin):
     """The regression gate: every L1 in results ({rung: {field: L1}}) is at most margin × its stored
     value in the JSON file at path. With SPHIROS_UPDATE_BASELINE set, stores them instead and skips."""
+    import pytest  # here, so the documentation can import the harness without pytest
     results = {str(n): v for n, v in results.items()}
     if os.environ.get("SPHIROS_UPDATE_BASELINE"):
         stored = json.loads(path.read_text()) if path.exists() else {}

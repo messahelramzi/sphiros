@@ -83,11 +83,18 @@ struct ShepardPass {
 
 }  // namespace detail
 
+namespace detail {
+/// The maximum over the ranks of a single-rank run: the local maximum itself. A named function, not a
+/// lambda default argument, because Sphinx's C++ parser cannot read a lambda in the API reference
+/// (build ticket 16).
+inline Real singleRankMax(Real local) { return local; }
+}  // namespace detail
+
 /// Runs the initialiser on the Owned Particles; returns the Newton iterations taken. `global_max`
 /// reduces a local maximum over ranks (identity on one rank): every rank takes the same iterations.
 template <int D, class Kernel, template <int> class Search = BVHSearch>
 int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& config, const DensitySummation& options,
-                      const std::function<Real(Real)>& global_max = [](Real x) { return x; }) {
+                      const std::function<Real(Real)>& global_max = detail::singleRankMax) {
     const int n = static_cast<int>(particles.n_owned());
     // Agreed over ranks before any collective, so a bad rank does not leave the others waiting.
     if (global_max(detail::countBadPartIds(particles.part_id, particles.n_owned(), config.part_eos.size())) > 0)

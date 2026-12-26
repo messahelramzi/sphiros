@@ -1,7 +1,7 @@
 # User and developer documentation (Sphinx + Doxygen)
 
 Type: build
-Status: open
+Status: done (2026-12-26)
 Blocked by: 14, 15
 
 ## Goal
@@ -52,11 +52,11 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) (all sections are source mat
 
 ## Acceptance criteria
 
-- [ ] `cmake --build <build> --target docs` builds the HTML with no Sphinx or Doxygen warnings (warnings as errors), locally and in CI.
-- [ ] The user guide lets a newcomer build SPHiros and run `examples/sod.yaml` to a ParaView picture, following only the docs.
-- [ ] Every input key in the parser appears in the input reference, with its default; a test fails if one is missing.
-- [ ] The validation chapter shows every gated case with its set-up, exact solution, figures and L1 tables. The figures are generated from a validation run by a script that is in the repository.
-- [ ] The API reference covers the public headers of `src/`.
+- [x] `cmake --build <build> --target docs` builds the HTML with no Sphinx or Doxygen warnings (warnings as errors), locally and in CI.
+- [x] The user guide lets a newcomer build SPHiros and run `examples/sod.yaml` to a ParaView picture, following only the docs.
+- [x] Every input key in the parser appears in the input reference, with its default; a test fails if one is missing.
+- [x] The validation chapter shows every gated case with its set-up, exact solution, figures and L1 tables. The figures are generated from a validation run by a script that is in the repository.
+- [x] The API reference covers the public headers of `src/`.
 
 ## Decisions to agree before starting
 
@@ -69,3 +69,21 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) (all sections are source mat
 
 - Rewriting code comments beyond what the API reference needs.
 - Tutorials for cases the code cannot yet run (JWL, Tait, Grüneisen; the 2D Fortran cases).
+
+## Decisions (user and implementation, 2026-12-25/26)
+
+- **Tools** (user: "add breath, instaal also latex needed", "user-space install"): Sphinx 8.3 with the Read the Docs theme, Breathe 4.36 (no Exhale), MyST 5.1 for the Markdown pages, Doxygen 1.17 (XML only), matplotlib. Installed through Spack (`build-claude/docenv.sh`); LaTeX is a user-space TinyTeX (TeX Live 2026) in `~/apps/TinyTeX`.
+- **Maths offline**: `sphinx.ext.imgmath` renders LaTeX to SVG at build time instead of MathJax, so the pages need no network.
+- **Targets**: `doc` (the existing CI name; `docs` is an alias, the acceptance criterion's name) runs Doxygen then `sphinx-build -W --keep-going`, HTML in `<build>/docs/html`; `doc_pdf` builds the PDF manual with XeLaTeX (Unicode text) in `<build>/docs/latex/sphiros.pdf`. Serial Sphinx: `-j auto` with Breathe grew to 4 GB and lost a worker.
+- **Input reference**: Sphinx `confval` entries, one per key path (`solver.dissipation.alpha_rho`, `parts[].eos`). `tests/docs/check_input_reference.py` (ctest `docs_input_reference`, standard-library Python) reads every `checkKeys` list of parse.cpp (placed by the parse function it sits in), `kSections` and the types' `params`, and fails on a missing or stale entry, an entry with neither `required` nor a default, a literal default that differs from the code (the struct member of that name or the type's `optional`), or an unmentioned type, kernel or output field.
+- **Validation results**: the tables and convergence plots are generated at build time from the committed baselines (`docs/_ext/sphiros_validation.py`), so they are the values CI gates. The profile figures need the runs: `docs/validation/make_figures.py` draws every rung from the ctest run directories (`harness.run` reruns a rung only if its input or the binary changed) and they are committed as SVG (HTML) and PDF (LaTeX), about 1 MB in all. Vector only: matplotlib 3.11's Agg rasteriser fails on every glyph with the Spack FreeType 2.14.2.
+- **API reference**: one page per module, generated from the Doxygen XML (`docs/_ext/sphiros_api.py`): each class, struct and concept, and each namespace-scope function, alias, enum and constant, under the file that declares it; `detail`, specialisations and nested types left out. `doxygenfile` could not be used: rendering namespaces per file declares `sphiros` many times. Undocumented members are not rendered: with them the build took 13 min and 4.3 GB against 36 s and 190 MB.
+- **CI**: the Spack environment gains py-sphinx, py-sphinx-rtd-theme, py-breathe, py-myst-parser and py-matplotlib; LaTeX comes from apt (texlive-latex-extra, texlive-xetex, fonts-freefont-otf, dvisvgm, latexmk). The release job builds `doc` and `doc_pdf`; the deploy publishes `<build>/docs/html` and the PDF (no longer the source `docs/`).
+- **Code touched for the docs**: `/// \cond` around the ArborX trait specialisations (Doxygen cannot place their scopes); `initialiseDensity`'s lambda default argument became `detail::singleRankMax` (Sphinx's C++ parser cannot read a lambda); `harness.py` imports pytest inside `check_baseline`, so the docs can import it.
+- **GLOSSARY**: *Resolution ladder* and *Validation gate*.
+
+## Done
+
+- `docs/`: `conf.py`, `Doxyfile.in` (moved from the root), `CMakeLists.txt`, `index.rst`; `user/` (install, quick start with Sod, running, input reference, output and ParaView, checkpoint and restart, examples); `theory/` (equations, kernels, dissipation with the viscosity argument, time integration, parallelism, departures from the Fortran); `validation/` (gates and L1, the 1D and 2D cases with tables, convergence plots, profiles at every rung and findings, the exact solvers, reproducibility and restart; `make_figures.py`, `figures/`); `developer/` (architecture, extending, testing, writing documentation, the device-code standard, the ADRs, the glossary, contributing); `api/`.
+- Verified: `doc` and `doc_pdf` build with no warning (Doxygen WARN_AS_ERROR, Sphinx -W), about 35 s, 97-page PDF; `docs_input_reference` red before the page, green after, and mutation-checked (a dropped, stale or new key, a new EOS parameter, an unplaced parse function, a dropped type name, five changed defaults, a dropped default); full suite passes (validation label run on its own: with `-j 8` the ladders oversubscribe the cores and time out).
+- **Documentation gaps** (not filled, as the ticket allows): 38 of 128 public classes, functions, aliases and enums have no `///` comment, many having a file-top `//` comment Doxygen does not read: common `Real`, `TypeList`, `required`, `optional`, `planePair`; driver `CheckpointWriter`, `OutputWriter`, `CommandLine`; eos `IdealGas`, `EOSTypes`; ghosts `GhostRefresh`, `MPIHalo`; input `SimulationInput` and its parts (`SimulationInfo`, `PartInfo`, `SolverConfig`, `InitialDensity`, `InitialDensityMethod`, `MirrorPlane`, `OutputConfig`, `CheckpointConfig`, …); io `VTKHDFStaging`; kernels `Gaussian`, `CubicSpline`, `KernelTypes`; material_models `Inviscid`, `MaterialModelTypes`; neighbour_search `BVHSearch`, `BruteForceSearch`, `remoteKey`, `remoteRank`, `remoteIndex`; particles `FieldDescriptor`, `PointCloud`, `descriptor`; spatial_solvers `SpatialSolver`; time_integrators `Leapfrog`. Their members are mostly undocumented too, so the API pages show their declarations without member lists.

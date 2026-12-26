@@ -49,6 +49,8 @@ struct OwnedLeaves {
 }  // namespace detail
 }  // namespace sphiros
 
+// An ArborX trait specialisation: its scope is outside src/, so Doxygen cannot place it.
+/// \cond
 template <int D>
 struct ArborX::AccessTraits<sphiros::detail::OwnedLeaves<D>> {
     using memory_space = Kokkos::DefaultExecutionSpace::memory_space;
@@ -58,6 +60,7 @@ struct ArborX::AccessTraits<sphiros::detail::OwnedLeaves<D>> {
             l.leaf(static_cast<int>(j)), sphiros::remoteKey(l.rank, static_cast<int>(j))};
     }
 };
+/// \endcond
 
 namespace sphiros {
 

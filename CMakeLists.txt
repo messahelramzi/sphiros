@@ -15,7 +15,7 @@ set(SPHIROS_KERNELS "Gaussian;CubicSpline" CACHE STRING "Kernel types to instant
 set(SPHIROS_TYPE_CAPACITY 8 CACHE STRING "Instances per EOS / material-model type in one Simulation, ADR 0004")
 option(SPHIROS_ENABLE_GPU_AWARE_MPI "Pass device buffers directly to MPI in the halo exchange (ADR 0009)" OFF)
 option(SPHIROS_ENABLE_TESTS "Build the C++ unit and integration tests" ON)
-option(SPHIROS_ENABLE_DOCS "Add the Doxygen 'doc' target" ON)
+option(SPHIROS_ENABLE_DOCS "Add the documentation targets doc (HTML) and doc_pdf (docs/CMakeLists.txt)" ON)
 
 include(SPHirosOptions)
 sphiros_validate_options()
@@ -41,17 +41,5 @@ endif()
 
 # --- Documentation -------------------------------------------------------------------------------
 if(SPHIROS_ENABLE_DOCS)
-  find_package(Doxygen)
-  if(DOXYGEN_FOUND)
-    set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile)
-    set(DOXYGEN_OUT ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
-    configure_file(${DOXYGEN_IN} ${DOXYGEN_OUT} @ONLY)
-    add_custom_target(doc
-      COMMAND ${DOXYGEN_EXECUTABLE} ${DOXYGEN_OUT}
-      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-      COMMENT "Generating API documentation with Doxygen"
-      VERBATIM)
-  else()
-    message(STATUS "Doxygen not found: the 'doc' target is not available")
-  endif()
+  add_subdirectory(docs)
 endif()

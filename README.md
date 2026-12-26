@@ -10,6 +10,7 @@ sphiros
 │   ├── workflows      
 │   │   ├── deploy.yml      
 ├── config/                       # Spack recipies and other config files
+├── docs/                         # Sphinx + Doxygen documentation, ADRs, coding standards
 ├── examples/                     # An example folder: Mesh and input files
 │   ├── sod.yaml                  # Sod shock tube example
 ├── src/                          # Source code directory
@@ -47,7 +48,6 @@ sphiros
 ├── CMakeLists.txt        # CMake build configuration
 ├── CMakePresets.json
 ├── CONTRIBUTING.md
-├── Doxyfile 
 ├── README.md             # Project documentation
 └── LICENSE               # License information
 ```
@@ -113,10 +113,10 @@ To build the project, follow these steps:
 To run the application using MPI, use the following command:
 
 ```bash
-mpirun -np <number_of_processes> path-to-execs/Sphiros -i path-to-input.yaml
+mpirun -np <number_of_processes> build/src/sphiros path-to-input.yaml [--restart checkpoint.vtkhdf]
 ```
 
-Replace `<number_of_processes>` with the desired number of MPI processes and `your_executable_name` with the name of the compiled executable. 
+Replace `<number_of_processes>` with the desired number of MPI processes. The input file format is documented in the user guide (below).
 
 Specify the number of OpenMP threads by defining the environment variable:
 ```bash
@@ -127,12 +127,18 @@ For GPU applications, we consider one GPU per MPI rank and affinity should be au
 
 To print the configuration, add the option *--kokkos-print-configuration* to the execution command-line. For more details, please visit [Kokkos documentation](https://kokkos.org/kokkos-core-wiki/ProgrammingGuide/Initialization.html).
 
-## Building the documentation
+## Documentation
 
-From sphiros root after CMake configuration:
+The user guide (installation, input reference, output, restart), the theory manual, the validation
+results and the developer guide with the C++ API reference are built with Sphinx, Breathe and Doxygen.
+They need Doxygen, Sphinx with `sphinx_rtd_theme`, `breathe` and `myst_parser`, matplotlib, numpy,
+h5py, and a LaTeX with `dvisvgm` (and `latexmk` for the PDF). From the sphiros root after CMake
+configuration:
 ```bash
-cmake --build build --target doc --
+cmake --build build --target doc       # HTML: build/docs/html/index.html
+cmake --build build --target doc_pdf   # PDF:  build/docs/latex/sphiros.pdf
 ```
+Warnings are errors. See `docs/developer/documentation.rst` for how the documentation is organised.
 
 ## Building coverage report
 

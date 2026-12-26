@@ -1,0 +1,50 @@
+SPHiros
+=======
+
+**SPHiros** is a smoothed particle hydrodynamics (SPH) code for compressible flows, written in C++20
+for distributed, heterogeneous machines: MPI between nodes, Kokkos on each node, so the same sources
+run on CPUs (OpenMP) and GPUs (CUDA, HIP). It solves the Euler equations with a variable smoothing
+length and the grad-h correction, in one, two or three dimensions, for several materials at once,
+and is validated against exact solutions.
+
+.. figure:: validation/figures/sedov_2d_density.*
+   :width: 45%
+   :align: right
+
+   A Sedov–Taylor blast in 2D (:doc:`validation/two_d`).
+
+* :doc:`user/quickstart`: run the Sod shock tube in five minutes.
+* :doc:`user/input`: every key of the input file.
+* :doc:`theory/index`: the equations and their discretisation.
+* :doc:`validation/index`: accuracy and convergence against exact solutions.
+* :doc:`developer/index`: architecture, extending, testing.
+* :doc:`api/index`: the C++ reference.
+
+.. toctree::
+   :maxdepth: 2
+   :caption: User guide
+   :hidden:
+
+   user/index
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Theory
+   :hidden:
+
+   theory/index
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Validation
+   :hidden:
+
+   validation/index
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Developers
+   :hidden:
+
+   developer/index
+   api/index

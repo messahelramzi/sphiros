@@ -24,6 +24,13 @@ spack:
   - py-numpy
   - py-h5py +mpi
   - py-pytest
+  # The documentation (build ticket 16): Sphinx, its theme, Breathe (Doxygen XML), MyST, matplotlib.
+  # LaTeX for the maths and the PDF comes from apt (.github/workflows/deploy.yml).
+  - py-sphinx@8
+  - py-sphinx-rtd-theme
+  - py-breathe
+  - py-myst-parser
+  - py-matplotlib
 
   config:
     install_tree:
