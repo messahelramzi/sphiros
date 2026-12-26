@@ -1,7 +1,8 @@
-// Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial-Particle files and
-// checkpoints (build ticket 13). VTKHDF stores the pieces one after another in each dataset, so the
-// reader ignores piece boundaries: it reads the global point range in file order, or a contiguous block
-// of it (a rank's share of a checkpoint). Cells are not read.
+/// \file
+/// Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial-Particle files and
+/// checkpoints (build ticket 13). VTKHDF stores the pieces one after another in each dataset, so the
+/// reader ignores piece boundaries: it reads the global point range in file order, or a contiguous block
+/// of it (a rank's share of a checkpoint). Cells are not read.
 #pragma once
 
 #include <cstddef>
@@ -21,8 +22,8 @@ class FileError : public std::runtime_error {
 
 /// A block of points, [first, first + count) in file order.
 struct RowRange {
-    std::size_t first = 0;
-    std::size_t count = 0;
+    std::size_t first = 0;  ///< the first point's index in the file
+    std::size_t count = 0;  ///< the number of points
 };
 
 /// The number of points of a VTKHDF UnstructuredGrid file: the sum of NumberOfPoints over the pieces.

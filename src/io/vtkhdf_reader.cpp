@@ -1,5 +1,6 @@
-// VTKHDF reading through the HDF5 C API (ADR 0010). Serial: the rank that creates the initial Particles
-// reads the whole file; the one-time partition distributes them (ADR 0009).
+/// \file
+/// VTKHDF reading through the HDF5 C API (ADR 0010). Serial: the rank that creates the initial Particles
+/// reads the whole file; the one-time partition distributes them (ADR 0009).
 #include "io/vtkhdf_reader.hpp"
 
 #include <hdf5.h>
@@ -17,38 +18,44 @@ namespace {
 /// Closes an HDF5 identifier on scope exit.
 class Handle {
    public:
+    /// Owns `id`, closed with `close` (negative: nothing to close).
     Handle(hid_t id, herr_t (*close)(hid_t)) : id_(id), close_(close) {}
-    Handle(const Handle&)            = delete;
-    Handle& operator=(const Handle&) = delete;
+    Handle(const Handle&)            = delete;  ///< not copyable: one owner per identifier
+    Handle& operator=(const Handle&) = delete;  ///< not copyable: one owner per identifier
+    /// Closes the identifier, if valid.
     ~Handle() {
         if (id_ >= 0) close_(id_);
     }
-    hid_t get() const { return id_; }
-    bool valid() const { return id_ >= 0; }
+    hid_t get() const { return id_; }         ///< the identifier
+    bool valid() const { return id_ >= 0; }   ///< whether HDF5 returned a valid identifier
 
    private:
-    hid_t id_;
-    herr_t (*close_)(hid_t);
+    hid_t id_;                ///< the identifier (negative: invalid)
+    herr_t (*close_)(hid_t);  ///< the HDF5 function that closes it
 };
 
 /// Silences HDF5's automatic error printing while a reader runs; the reader reports errors itself.
 class QuietErrors {
    public:
+    /// Saves HDF5's error handler and switches it off.
     QuietErrors() {
         H5Eget_auto2(H5E_DEFAULT, &func_, &data_);
         H5Eset_auto2(H5E_DEFAULT, nullptr, nullptr);
     }
-    QuietErrors(const QuietErrors&)            = delete;
-    QuietErrors& operator=(const QuietErrors&) = delete;
+    QuietErrors(const QuietErrors&)            = delete;  ///< not copyable: restores once
+    QuietErrors& operator=(const QuietErrors&) = delete;  ///< not copyable: restores once
+    /// Restores the saved error handler.
     ~QuietErrors() { H5Eset_auto2(H5E_DEFAULT, func_, data_); }
 
    private:
-    H5E_auto2_t func_ = nullptr;
-    void* data_       = nullptr;
+    H5E_auto2_t func_ = nullptr;  ///< the saved error handler
+    void* data_       = nullptr;  ///< the saved handler's client data
 };
 
+/// Reads one VTKHDF UnstructuredGrid file in two phases: the point count, then a block of rows.
 class Reader {
    public:
+    /// A reader of the file at `path`; nothing is opened yet.
     explicit Reader(std::string path) : path_(std::move(path)) {}
 
     /// Phase 1: the global point count.
@@ -88,10 +95,11 @@ class Reader {
     }
 
    private:
-    std::string path_;
-    QuietErrors quiet_;
-    std::optional<Handle> file_, root_;  // open after open()
-    std::size_t count_ = 0;
+    std::string path_;            ///< the file
+    QuietErrors quiet_;           ///< HDF5's error printing is off while the reader lives
+    std::optional<Handle> file_;  ///< the open file, after open()
+    std::optional<Handle> root_;  ///< its VTKHDF group, after open()
+    std::size_t count_ = 0;       ///< the global point count, after open()
 
     /// Opens the file and its VTKHDF group, checks the type, and reads the point count.
     void open() {
@@ -113,6 +121,7 @@ class Reader {
         }
     }
 
+    /// Throws FileError "<path>: <what>".
     [[noreturn]] void fail(const std::string& what) const { throw FileError(path_ + ": " + what); }
 
     /// The shape (rows, cols) of a one- or two-dimensional dataset's space; cols is 1 for 1-D.
@@ -185,6 +194,7 @@ class Reader {
         return out.substr(0, out.find('\0'));
     }
 
+    /// The names of a group's links, in name order.
     std::vector<std::string> linkNames(hid_t group, const std::string& label) const {
         H5G_info_t info{};
         if (H5Gget_info(group, &info) < 0) fail("cannot list " + label);

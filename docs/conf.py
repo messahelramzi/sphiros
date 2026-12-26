@@ -33,7 +33,7 @@ extensions = [
 
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 root_doc = "index"
-exclude_patterns = ["_build", "html", "latex", "Doxyfile.in", "validation/_generated/*.rst"]
+exclude_patterns = ["doxygen_mainpage.md", "_build", "html", "latex", "Doxyfile.in", "validation/_generated/*.rst"]
 primary_domain = "cpp"
 highlight_language = "none"
 

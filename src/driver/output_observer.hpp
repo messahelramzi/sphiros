@@ -1,13 +1,14 @@
-// The `output` observer (spec §10, §11): VTKHDF files `<prefix>_NNNNNN.vtkhdf`, numbered by output,
-// and `<prefix>.vtkhdf.series`, ParaView's JSON file-series index (name and time per file), rewritten
-// by rank 0 after each output.
-//
-// every.steps writes when step % steps == 0. every.time writes at t = k·every, k = 0, 1, …: the
-// observer asks the time loop to land there exactly (user, 2026-12-24), so each file is at its time.
-//
-// After a restart (build ticket 13) the numbering goes on from the outputs the run had made up to the
-// checkpoint's tⁿ (tⁿ included: it was observed before the checkpoint was written), and the series
-// keeps the entries up to tⁿ from the existing index, dropping any of a later, abandoned run.
+/// \file
+/// The `output` observer (spec §10, §11): VTKHDF files `<prefix>_NNNNNN.vtkhdf`, numbered by output,
+/// and `<prefix>.vtkhdf.series`, ParaView's JSON file-series index (name and time per file), rewritten
+/// by rank 0 after each output.
+///
+/// every.steps writes when step % steps == 0. every.time writes at t = k·every, k = 0, 1, …: the
+/// observer asks the time loop to land there exactly (user, 2026-12-24), so each file is at its time.
+///
+/// After a restart (build ticket 13) the numbering goes on from the outputs the run had made up to the
+/// checkpoint's tⁿ (tⁿ included: it was observed before the checkpoint was written), and the series
+/// keeps the entries up to tⁿ from the existing index, dropping any of a later, abandoned run.
 #pragma once
 
 #include <mpi.h>
@@ -33,6 +34,8 @@
 
 namespace sphiros {
 
+/// The `output` observer: writes `<prefix>_NNNNNN.vtkhdf` at the configured steps or times, every rank
+/// its own Particles into one file, and keeps the `<prefix>.vtkhdf.series` index up to date.
 template <int D>
 class OutputWriter {
    public:
@@ -53,8 +56,8 @@ class OutputWriter {
         if (resume) resumeAfter(*resume);
     }
 
-    OutputWriter(const OutputWriter&)            = delete;  // observer() captures this
-    OutputWriter& operator=(const OutputWriter&) = delete;
+    OutputWriter(const OutputWriter&)            = delete;  ///< not copyable: observer() captures this
+    OutputWriter& operator=(const OutputWriter&) = delete;  ///< not copyable: observer() captures this
 
     /// The observer for the time loop. The writer must outlive it.
     Observer<D> observer() {
@@ -71,11 +74,13 @@ class OutputWriter {
     /// The tolerance of "t is at k·every": the loop lands on k·every exactly, this absorbs rounding.
     Real slack() const { return 1e-9 * *config_.every.time; }
 
+    /// The next output time after c.time: the next multiple of every.time.
     std::optional<Real> nextTime(const Clock& c) const {
         const Real every = *config_.every.time;
         return every * (std::floor((c.time + slack()) / every) + 1);
     }
 
+    /// Whether an output is due at c: a multiple of every.steps, or a time on a multiple of every.time.
     bool due(const Clock& c) const {
         if (config_.every.steps) return c.step % *config_.every.steps == 0;
         const Real every = *config_.every.time;
@@ -83,6 +88,7 @@ class OutputWriter {
         return std::abs(c.time - k * every) <= slack();
     }
 
+    /// Writes the next file if one is due, and rank 0 rewrites the series index.
     void observe(const Particles<D>& particles, const Clock& clock) {
         if (!due(clock)) return;
         char index[16];
@@ -110,12 +116,14 @@ class OutputWriter {
         }
     }
 
+    /// A JSON string's content with its backslash escapes removed.
     static std::string jsonUnescaped(const std::string& s) {
         std::string out;
         for (std::size_t i = 0; i < s.size(); ++i) out += s[i] == '\\' && i + 1 < s.size() ? s[++i] : s[i];
         return out;
     }
 
+    /// s with `"` and `\\` escaped for a JSON string.
     static std::string jsonEscaped(const std::string& s) {
         std::string out;
         for (const char ch : s) {
@@ -125,6 +133,7 @@ class OutputWriter {
         return out;
     }
 
+    /// Rank 0: writes `<prefix>.vtkhdf.series` through a temporary file and a rename.
     void writeSeries() const {
         const std::string path = config_.prefix + ".vtkhdf.series";
         std::ofstream out(path + ".tmp");
@@ -141,13 +150,13 @@ class OutputWriter {
         std::filesystem::rename(path + ".tmp", path);  // a reader never sees a half-written index
     }
 
-    input::OutputConfig config_;
-    std::string units_;
-    MPI_Comm comm_;
-    int rank_ = 0;
-    io::VTKHDFStaging<D> staging_;
-    std::int64_t next_index_ = 0;
-    std::vector<std::pair<std::string, Real>> files_;
+    input::OutputConfig config_;    ///< the `output` section
+    std::string units_;             ///< the Units attribute of every file
+    MPI_Comm comm_;                 ///< the ranks writing each file together
+    int rank_ = 0;                  ///< this rank in comm_
+    io::VTKHDFStaging<D> staging_;  ///< the host copies written from
+    std::int64_t next_index_ = 0;   ///< the number of the next file
+    std::vector<std::pair<std::string, Real>> files_;  ///< the series entries: file name and time
 };
 
 }  // namespace sphiros

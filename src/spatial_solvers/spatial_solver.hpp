@@ -1,19 +1,20 @@
-// The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate
-// evaluation in place on the Particle store. This build covers Inviscid Parts and the number_density
-// discretisation:
-//
-//   1 h = η(m/ρ)^{1/D}                                  owned
-//   2 EOS: p, c per Particle from its Part's EOS          owned
-//   3 ghost refresh, halo point 1 (mirror ghosts)          ghosts
-//   4 neighbour search over owned + ghost
-//   5 pass A: Σ ∂W/∂h(h_i) for Ω_i, Σ v_ij·∇W(h_i)       owned i
-//   6 finish Ω_i and continuity dρ_i/dt; halo point 2     owned, then ghosts
-//   7 material model: nothing for Inviscid (σ = −pI)
-//   8 pass B: momentum, PdV energy, Price/Zisis dissipation, max v_sig    owned i
-//   9 external forces: none yet; assembly is done in place by stages 6 and 8
-//
-// Pair functors gather into i only, with no atomics (spec §5). Masks replace branches in the pair
-// terms (G-02): the dissipation applies to approaching pairs through a 0/1 factor.
+/// \file
+/// The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate
+/// evaluation in place on the Particle store. This build covers Inviscid Parts and the number_density
+/// discretisation:
+///
+///   1 h = η(m/ρ)^{1/D}                                  owned
+///   2 EOS: p, c per Particle from its Part's EOS          owned
+///   3 ghost refresh, halo point 1 (mirror ghosts)          ghosts
+///   4 neighbour search over owned + ghost
+///   5 pass A: Σ ∂W/∂h(h_i) for Ω_i, Σ v_ij·∇W(h_i)       owned i
+///   6 finish Ω_i and continuity dρ_i/dt; halo point 2     owned, then ghosts
+///   7 material model: nothing for Inviscid (σ = −pI)
+///   8 pass B: momentum, PdV energy, Price/Zisis dissipation, max v_sig    owned i
+///   9 external forces: none yet; assembly is done in place by stages 6 and 8
+///
+/// Pair functors gather into i only, with no atomics (spec §5). Masks replace branches in the pair
+/// terms (G-02): the dissipation applies to approaching pairs through a 0/1 factor.
 #pragma once
 
 #include <mpi.h>
@@ -42,13 +43,13 @@ namespace sphiros {
 /// Everything one Simulation's Spatial solver needs, built by the driver from the input.
 template <int D>
 struct SpatialSolverConfig {
-    EOSTable eos;
-    MaterialModelTable material_models;
+    EOSTable eos;                              ///< the EOS instances, by type
+    MaterialModelTable material_models;        ///< the material model instances, by type
     std::vector<TypeRef> part_eos;             ///< indexed by part_id
     std::vector<TypeRef> part_material_model;  ///< indexed by part_id
-    Real eta = 1.2;
-    Dissipation dissipation;
-    std::vector<MirrorPlane<D>> mirror_planes;
+    Real eta = 1.2;                            ///< the smoothing-length factor η
+    Dissipation dissipation;                   ///< the artificial dissipation's coefficients
+    std::vector<MirrorPlane<D>> mirror_planes;  ///< the mirror-plane boundaries
     MPI_Comm comm = MPI_COMM_SELF;  ///< the ranks sharing the Particles (the MPI halo, spec §8)
 };
 
@@ -207,12 +208,16 @@ inline Kokkos::View<const TypeRef*> toDevice(const std::vector<TypeRef>& refs, c
 
 }  // namespace detail
 
+/// The compressible spatial solver: computeRates runs the stages of one rate evaluation (h, the EOS, the
+/// ghost refresh, the neighbour passes for Ω, dρ/dt, dv/dt and du/dt, and the CFL bound) in place on the
+/// store, for kernel Kernel, discretisation Disc and neighbour search Search.
 template <int D, class Kernel, Discretisation Disc, template <int> class Search = BVHSearch>
 class SpatialSolver {
     static_assert(Disc == Discretisation::number_density,
                   "SpatialSolver: only number_density is built so far (mass and volume after Sod)");
 
    public:
+    /// Copies the Part tables to the device and builds the ghost refresh.
     explicit SpatialSolver(const SpatialSolverConfig<D>& config)
         : config_(config),
           part_eos_(detail::toDevice(config.part_eos, "part_eos")),
@@ -273,11 +278,12 @@ class SpatialSolver {
     void project(Particles<D>&, ProjectionMode) const {}
 
    private:
-    SpatialSolverConfig<D> config_;
-    Kokkos::View<const TypeRef*> part_eos_, part_model_;
-    GhostRefresh<D> ghosts_;
-    Search<D> search_;
-    Kokkos::View<Real*> vsig_{"vsig", 0};
+    SpatialSolverConfig<D> config_;          ///< the configuration it was built with
+    Kokkos::View<const TypeRef*> part_eos_;  ///< per Part, its EOS instance (device)
+    Kokkos::View<const TypeRef*> part_model_;  ///< per Part, its material model instance (device)
+    GhostRefresh<D> ghosts_;                 ///< the ghost refresh
+    Search<D> search_;                       ///< the neighbour search
+    Kokkos::View<Real*> vsig_{"vsig", 0};    ///< per Owned Particle, its largest signal velocity
 };
 
 }  // namespace sphiros

@@ -1,15 +1,16 @@
-// The Driver's time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift
-// until end_time or max_steps.
-//
-//  - dt_n is the fixed `dt`, or `cfl` × the global minimum (MPI_Allreduce) of h/v_sig from the rate
-//    evaluation at tⁿ, the latest one before the update; the clock carries that minimum, so a restart
-//    chooses the same dt_n. The cold-start evaluation gives dt₀. A dt_n below dt_min (or NaN) stops
-//    the run (DtBelowMinimum), and so does an infinite one (no Particle moves or has a sound speed).
-//  - dt is clamped so the run lands exactly on end_time and on every time an observer asks for (the
-//    output times, user 2026-12-24); t is then set to that time, not accumulated. The final state is
-//    evaluated and observed at end_time, so a run of N steps makes N + 1 evaluations and observations.
-//  - Observers run after each evaluation: x = xⁿ, ρ, u, v are fⁿ, and h, p, c and the rates were just
-//    computed from them.
+/// \file
+/// The Driver's time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift
+/// until end_time or max_steps.
+///
+///  - dt_n is the fixed `dt`, or `cfl` × the global minimum (MPI_Allreduce) of h/v_sig from the rate
+///    evaluation at tⁿ, the latest one before the update; the clock carries that minimum, so a restart
+///    chooses the same dt_n. The cold-start evaluation gives dt₀. A dt_n below dt_min (or NaN) stops
+///    the run (DtBelowMinimum), and so does an infinite one (no Particle moves or has a sound speed).
+///  - dt is clamped so the run lands exactly on end_time and on every time an observer asks for (the
+///    output times, user 2026-12-24); t is then set to that time, not accumulated. The final state is
+///    evaluated and observed at end_time, so a run of N steps makes N + 1 evaluations and observations.
+///  - Observers run after each evaluation: x = xⁿ, ρ, u, v are fⁿ, and h, p, c and the rates were just
+///    computed from them.
 #pragma once
 
 #include <mpi.h>
@@ -35,12 +36,14 @@ namespace sphiros {
 /// land there; empty, or a time not after clock.time, asks for nothing.
 template <int D>
 struct Observer {
-    std::function<void(const Particles<D>&, const Clock&)> observe;
-    std::function<std::optional<Real>(const Clock&)> next_time;
+    std::function<void(const Particles<D>&, const Clock&)> observe;  ///< called at every tⁿ
+    std::function<std::optional<Real>(const Clock&)> next_time;      ///< the next time to land on, or empty
 
+    /// An observer that only observes, from any callable taking the store and the clock.
     template <class F>
         requires std::is_invocable_v<F&, const Particles<D>&, const Clock&>
     Observer(F f) : observe(std::move(f)) {}  // NOLINT: an observe-only observer from a callable
+    /// An observer that also asks the time loop to land on the times `next` gives.
     Observer(std::function<void(const Particles<D>&, const Clock&)> f,
              std::function<std::optional<Real>(const Clock&)> next)
         : observe(std::move(f)), next_time(std::move(next)) {}
@@ -50,14 +53,15 @@ struct Observer {
 /// is thrown after the observers at tⁿ, before the update, so the store still holds the state at
 /// `clock`: the Driver writes a checkpoint of it to debug from, and stops.
 struct DtBelowMinimum : std::runtime_error {
+    /// The error for dt_n at clock c, below dt_min (or not finite).
     DtBelowMinimum(const Clock& c, Real dt_n, Real dt_min)
         : std::runtime_error("time loop: dt = " + std::to_string(dt_n) +
                              (std::isfinite(dt_n) ? " is below dt_min = " + std::to_string(dt_min) : std::string(" is not finite")) +
                              " at step " + std::to_string(c.step) + ", t = " + std::to_string(c.time)),
           clock(c),
           dt(dt_n) {}
-    Clock clock;
-    Real dt;
+    Clock clock;  ///< the clock at tⁿ, the state the store still holds
+    Real dt;      ///< the offending dt_n
 };
 
 namespace detail {

@@ -1,4 +1,5 @@
-// The single struct-of-arrays Particle store (spec §3, ADR 0003).
+/// \file
+/// The single struct-of-arrays Particle store (spec §3, ADR 0003).
 #pragma once
 
 #include <Kokkos_Core.hpp>
@@ -104,30 +105,38 @@ inline void assignGlobalIds(const Kokkos::View<std::int64_t*>& gid, std::size_t 
 /// Particles<D> checks that this struct holds exactly one View per entry of kFieldDescriptors.
 template <int D>
 struct ParticleFields {
+    /// The View type of a field of kind K.
     template <FieldKind K>
     using ViewOf = typename detail::ViewFor<D, K>::type;
 
     // constant
-    ViewOf<FieldKind::Scalar> mass;
-    ViewOf<FieldKind::Int> part_id;
-    ViewOf<FieldKind::GlobalId> global_id;
+    ViewOf<FieldKind::Scalar> mass;         ///< mass m (constant per Part)
+    ViewOf<FieldKind::Int> part_id;         ///< the Particle's Part
+    ViewOf<FieldKind::GlobalId> global_id;  ///< the permanent global id
     // evolved state
-    ViewOf<FieldKind::Vector> x, v;
-    ViewOf<FieldKind::Scalar> rho, u;
-    ViewOf<FieldKind::SymTensor> s;        // evolved-stress group
-    ViewOf<FieldKind::History> history;    // evolved-stress group
+    ViewOf<FieldKind::Vector> x;            ///< position
+    ViewOf<FieldKind::Vector> v;            ///< velocity
+    ViewOf<FieldKind::Scalar> rho;          ///< density ρ
+    ViewOf<FieldKind::Scalar> u;            ///< specific internal energy
+    ViewOf<FieldKind::SymTensor> s;         ///< deviatoric stress (evolved-stress group)
+    ViewOf<FieldKind::History> history;     ///< the material model's history variables (evolved-stress group)
     // leapfrog cross-step
-    ViewOf<FieldKind::Scalar> rho_half, u_half;
-    ViewOf<FieldKind::Vector> v_half;
-    ViewOf<FieldKind::SymTensor> s_half;   // evolved-stress group
+    ViewOf<FieldKind::Scalar> rho_half;     ///< ρ at the half step t^{n−½}
+    ViewOf<FieldKind::Scalar> u_half;       ///< u at the half step
+    ViewOf<FieldKind::Vector> v_half;       ///< v at the half step
+    ViewOf<FieldKind::SymTensor> s_half;    ///< s at the half step (evolved-stress group)
     // derived per step
-    ViewOf<FieldKind::Scalar> h, p, c, omega;
-    ViewOf<FieldKind::Tensor> grad_v;      // gradient group; grad_v(i, a, b) = ∂v_a/∂x_b
-    ViewOf<FieldKind::SymTensor> sigma_dev;  // gradient group
+    ViewOf<FieldKind::Scalar> h;            ///< smoothing length h = η (m/ρ)^{1/D}
+    ViewOf<FieldKind::Scalar> p;            ///< pressure, from the EOS
+    ViewOf<FieldKind::Scalar> c;            ///< speed of sound, from the EOS
+    ViewOf<FieldKind::Scalar> omega;        ///< the grad-h factor Ω
+    ViewOf<FieldKind::Tensor> grad_v;       ///< velocity gradient, grad_v(i, a, b) = ∂v_a/∂x_b (gradient group)
+    ViewOf<FieldKind::SymTensor> sigma_dev; ///< deviatoric stress from the material model (gradient group)
     // rates (also Liu's previous rates)
-    ViewOf<FieldKind::Vector> dvdt;
-    ViewOf<FieldKind::Scalar> drhodt, dudt;
-    ViewOf<FieldKind::SymTensor> dsdt;     // evolved-stress group
+    ViewOf<FieldKind::Vector> dvdt;         ///< dv/dt
+    ViewOf<FieldKind::Scalar> drhodt;       ///< dρ/dt
+    ViewOf<FieldKind::Scalar> dudt;         ///< du/dt
+    ViewOf<FieldKind::SymTensor> dsdt;      ///< ds/dt (evolved-stress group)
 };
 
 /// One store for every Part's Particles: Owned Particles in [0, n_owned), Ghost Particles after them
@@ -138,12 +147,14 @@ class Particles : public ParticleFields<D> {
     static_assert(D >= 1 && D <= 3, "Particles<D>: D must be 1, 2 or 3");
 
    public:
+    /// The View type of field Id.
     template <FieldId Id>
     using ViewOf = typename detail::ViewFor<D, descriptor(Id).kind>::type;
 
     /// Growth factor applied when ensureCapacity() must reallocate.
     static constexpr double kGrowthFactor = 1.25;
 
+    /// An empty store with room for `capacity` Particles; `options` selects the optional field groups.
     Particles(std::size_t capacity, ParticleOptions options) : options_(options), capacity_(capacity) {
         forEachField([&](const FieldDescriptor& field, auto& view) {
             if (!allocated(field.group)) return;
@@ -153,11 +164,11 @@ class Particles : public ParticleFields<D> {
         });
     }
 
-    std::size_t n_owned() const { return n_owned_; }
-    std::size_t n_ghost() const { return n_ghost_; }
-    std::size_t size() const { return n_owned_ + n_ghost_; }
-    std::size_t capacity() const { return capacity_; }
-    const ParticleOptions& options() const { return options_; }
+    std::size_t n_owned() const { return n_owned_; }           ///< the number of Owned Particles
+    std::size_t n_ghost() const { return n_ghost_; }           ///< the number of Ghost Particles
+    std::size_t size() const { return n_owned_ + n_ghost_; }   ///< Owned plus Ghost
+    std::size_t capacity() const { return capacity_; }         ///< the rows allocated per field
+    const ParticleOptions& options() const { return options_; }  ///< the options it was built with
 
     /// Whether the fields of `group` are allocated in this store.
     bool allocated(FieldGroup group) const {
@@ -206,6 +217,7 @@ class Particles : public ParticleFields<D> {
     /// The View of field Id.
     template <FieldId Id>
     ViewOf<Id>& field() { return fieldOf<Id>(*this); }
+    /// The View of field Id (const).
     template <FieldId Id>
     const ViewOf<Id>& field() const { return fieldOf<Id>(*this); }
 
@@ -213,16 +225,18 @@ class Particles : public ParticleFields<D> {
     /// (allocated(descriptor.group) tells which). The host-side descriptor list of spec §3.
     template <class F>
     void forEachField(F&& f) { visitAll(*this, f, std::make_index_sequence<kFieldCount>{}); }
+    /// forEachField on a const store.
     template <class F>
     void forEachField(F&& f) const { visitAll(*this, f, std::make_index_sequence<kFieldCount>{}); }
 
    private:
+    /// Calls f(descriptor, view) for every field I, in order.
     template <class Self, class F, std::size_t... I>
     static void visitAll(Self& self, F& f, std::index_sequence<I...>) {
         (f(kFieldDescriptors[I], fieldOf<static_cast<FieldId>(I)>(self)), ...);
     }
 
-    // The one place a FieldId meets its View member. A FieldId with no branch here fails to compile.
+    /// The View of field Id, checked against its descriptor's FieldKind.
     template <FieldId Id, class Self>
     static auto& fieldOf(Self& self) {
         auto& view = memberOf<Id>(self);
@@ -231,6 +245,7 @@ class Particles : public ParticleFields<D> {
         return view;
     }
 
+    /// The one place a FieldId meets its View member. A FieldId with no branch here fails to compile.
     template <FieldId Id, class Self>
     static auto& memberOf(Self& self) {
         // clang-format off
@@ -261,6 +276,7 @@ class Particles : public ParticleFields<D> {
         // clang-format on
     }
 
+    /// The total size of one View per descriptor, for the one-member-per-field check below.
     template <std::size_t... I>
     static constexpr std::size_t descriptorViewBytes(std::index_sequence<I...>) {
         return (sizeof(ViewOf<static_cast<FieldId>(I)>) + ... + 0);
@@ -269,10 +285,10 @@ class Particles : public ParticleFields<D> {
     static_assert(sizeof(ParticleFields<D>) == descriptorViewBytes(std::make_index_sequence<kFieldCount>{}),
                   "ParticleFields<D> must hold exactly one View per entry of kFieldDescriptors");
 
-    ParticleOptions options_;
-    std::size_t n_owned_  = 0;
-    std::size_t n_ghost_  = 0;
-    std::size_t capacity_ = 0;
+    ParticleOptions options_;    ///< the optional groups requested
+    std::size_t n_owned_  = 0;   ///< the Owned Particles, slots [0, n_owned_)
+    std::size_t n_ghost_  = 0;   ///< the Ghost Particles, after the Owned
+    std::size_t capacity_ = 0;   ///< the rows allocated per field
 };
 
 }  // namespace sphiros

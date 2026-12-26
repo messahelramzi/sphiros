@@ -1,5 +1,6 @@
-// The closed list of material-model types in this build (ADR 0004). To add a type: write its class,
-// satisfying MaterialModelType, and add it here. Its index in the list is its tag.
+/// \file
+/// The closed list of material-model types in this build (ADR 0004). To add a type: write its class,
+/// satisfying MaterialModelType, and add it here. Its index in the list is its tag.
 #pragma once
 
 #include <Kokkos_Macros.hpp>
@@ -17,6 +18,7 @@ namespace sphiros {
 template <MaterialModelType... Ts>
 using MaterialModelTypeList = TypeList<Ts...>;
 
+/// Every material model of this build; a model's index here is its tag.
 using MaterialModelTypes = MaterialModelTypeList<Inviscid>;
 
 /// Every material-model instance of a Simulation, captured by value into stage 7 and pass B.

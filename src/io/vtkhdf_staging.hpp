@@ -1,7 +1,8 @@
-// Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views:
-// persistent host mirrors, one per field, regrown with the store's capacity; a synchronous deep_copy;
-// a reorder of the Owned rows from the device layout to row-major; vectors padded to 3 components,
-// symmetric tensors to 6 (VTK order xx, yy, zz, xy, yz, xz) and the full tensor to 9.
+/// \file
+/// Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views:
+/// persistent host mirrors, one per field, regrown with the store's capacity; a synchronous deep_copy;
+/// a reorder of the Owned rows from the device layout to row-major; vectors padded to 3 components,
+/// symmetric tensors to 6 (VTK order xx, yy, zz, xy, yz, xz) and the full tensor to 9.
 #pragma once
 
 #include <mpi.h>
@@ -37,6 +38,8 @@ constexpr std::array<int, NSym(D)> kVtkSymComponent = [] {
 
 }  // namespace detail
 
+/// The host copies io writes from: persistent host mirrors of the selected fields, refilled from the
+/// device at each write, the Owned rows in row-major order with vectors and tensors padded for VTK.
 template <int D>
 class VTKHDFStaging {
    public:
@@ -136,11 +139,11 @@ class VTKHDFStaging {
     }
 
     // Persistent: the host mirrors, and the row-major buffers (resized, keeping their capacity).
-    std::array<std::any, kFieldCount> mirrors_;
-    std::vector<double> points_;
-    std::vector<std::int64_t> global_id_;
-    std::vector<std::int32_t> part_id_;
-    std::vector<std::vector<double>> values_;
+    std::array<std::any, kFieldCount> mirrors_;  ///< per field, its host mirror View (empty until used)
+    std::vector<double> points_;                 ///< n_owned × 3 coordinates
+    std::vector<std::int64_t> global_id_;        ///< n_owned global ids
+    std::vector<std::int32_t> part_id_;          ///< n_owned Part ids
+    std::vector<std::vector<double>> values_;    ///< per selected field, its padded row-major values
 };
 
 }  // namespace sphiros::io

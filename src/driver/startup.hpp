@@ -1,7 +1,8 @@
-// The host start-up switch (spec §4, ADR 0004): the one-per-Simulation choices of a validated input,
-// dimension D, kernel, discretisation and integrator, become the template arguments of one call. Every
-// combination SPHIROS_DIMENSIONS and SPHIROS_KERNELS keep is instantiated; asking for one they trimmed
-// is a start-up error.
+/// \file
+/// The host start-up switch (spec §4, ADR 0004): the one-per-Simulation choices of a validated input,
+/// dimension D, kernel, discretisation and integrator, become the template arguments of one call. Every
+/// combination SPHIROS_DIMENSIONS and SPHIROS_KERNELS keep is instantiated; asking for one they trimmed
+/// is a start-up error.
 #pragma once
 
 #include <cstddef>
@@ -18,9 +19,11 @@ namespace sphiros::driver {
 
 /// What this build instantiates, from the CMake options (sphiros_config.hpp).
 struct BuiltFromConfig {
+    /// Whether dimension D is built.
     template <int D>
     static constexpr bool dimension = (D == 1 && SPHIROS_ENABLE_DIMENSION_1) ||
                                       (D == 2 && SPHIROS_ENABLE_DIMENSION_2) || (D == 3 && SPHIROS_ENABLE_DIMENSION_3);
+    /// Whether kernel K is built.
     template <class K>
     static constexpr bool kernel = (std::is_same_v<K, Gaussian> && SPHIROS_ENABLE_KERNEL_GAUSSIAN) ||
                                    (std::is_same_v<K, CubicSpline> && SPHIROS_ENABLE_KERNEL_CUBICSPLINE);

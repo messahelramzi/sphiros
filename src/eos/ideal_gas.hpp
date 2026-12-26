@@ -1,4 +1,5 @@
-// Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ) (spec §4.1).
+/// \file
+/// Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ) (spec §4.1).
 #pragma once
 
 #include <Kokkos_MathematicalFunctions.hpp>
@@ -10,21 +11,25 @@
 
 namespace sphiros {
 
+/// The ideal gas: p = max((γ−1)ρu, pcutoff), c = √(γp/ρ).
 struct IdealGas : EOSBase<IdealGas> {
-    static constexpr const char* name = "IdealGas";
+    static constexpr const char* name = "IdealGas";  ///< the input's `type`
+    /// The input keys: `gamma`, and `pcutoff` (default 0).
     static constexpr std::array<Param, 2> params{{required("gamma"), optional("pcutoff", 0.0)}};
 
-    Real gamma   = 0;
-    Real pcutoff = 0;
+    Real gamma   = 0;  ///< the ratio of specific heats γ
+    Real pcutoff = 0;  ///< the lowest pressure returned
 
-    IdealGas() = default;
+    IdealGas() = default;  ///< unset parameters (all 0)
     /// Values in the order of `params`.
     explicit IdealGas(const std::array<Real, params.size()>& values) : gamma(values[0]), pcutoff(values[1]) {}
 
+    /// Pressure and speed of sound at density rho and specific internal energy u.
     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real u) const {
         const Real p = Kokkos::max((gamma - 1) * rho * u, pcutoff);
         return {p, Kokkos::sqrt(gamma * p / rho)};
     }
+    /// The specific internal energy giving pressure p at density rho (the inverse of evalImpl's p).
     KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p) const { return p / ((gamma - 1) * rho); }
 };
 

@@ -1,5 +1,6 @@
-// O(N²) neighbour search behind the same seam as BVHSearch (spec §4.6, §5): the test reference and a
-// fallback for tiny problems. Each Owned Particle checks every Particle, Owned and Ghost.
+/// \file
+/// O(N²) neighbour search behind the same seam as BVHSearch (spec §4.6, §5): the test reference and a
+/// fallback for tiny problems. Each Owned Particle checks every Particle, Owned and Ghost.
 #pragma once
 
 #include <Kokkos_Core.hpp>
@@ -32,6 +33,8 @@ struct BruteForcePairs {
 };
 }  // namespace detail
 
+/// O(N²) neighbour search with the BVHSearch interface: each Owned Particle checks every Particle, Owned
+/// and Ghost. The reference for the tests, and a fallback for tiny problems.
 template <int D>
 class BruteForceSearch {
    public:
@@ -55,10 +58,11 @@ class BruteForceSearch {
     }
 
    private:
-    Kokkos::View<const Real* [D]> x_;
-    Kokkos::View<const Real*> h_;
-    Real kappa_          = 0;
-    std::size_t n_owned_ = 0, n_total_ = 0;
+    Kokkos::View<const Real* [D]> x_;  ///< the Particles' positions, from build()
+    Kokkos::View<const Real*> h_;      ///< their smoothing lengths
+    Real kappa_          = 0;          ///< the kernel's support radius in units of h
+    std::size_t n_owned_ = 0;          ///< the Owned Particles, the queries
+    std::size_t n_total_ = 0;          ///< Owned plus Ghost, the candidates
 };
 
 }  // namespace sphiros

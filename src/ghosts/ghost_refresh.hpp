@@ -1,6 +1,7 @@
-// The ghost-refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point, with the
-// providers run in a fixed order. Ghost slots hold MPI ghosts first, then mirror ghosts, so a mirror
-// ghost's source may be an MPI ghost (ADR 0009). On one rank there are only mirror ghosts.
+/// \file
+/// The ghost-refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point, with the
+/// providers run in a fixed order. Ghost slots hold MPI ghosts first, then mirror ghosts, so a mirror
+/// ghost's source may be an MPI ghost (ADR 0009). On one rank there are only mirror ghosts.
 #pragma once
 
 #include <utility>
@@ -14,6 +15,8 @@
 
 namespace sphiros {
 
+/// The ghost refresh: fills the ghost slots of the store at the two halo points of a rate evaluation,
+/// the MPI halo first (with several ranks), then the mirror ghosts, whose sources may be MPI ghosts.
 template <int D>
 class GhostRefresh {
    public:
@@ -40,8 +43,8 @@ class GhostRefresh {
     Kokkos::View<const int*> mirrorSources() const { return mirror_.sources(); }
 
    private:
-    MPIHalo<D> mpi_;
-    MirrorGhosts<D> mirror_;
+    MPIHalo<D> mpi_;          ///< the MPI halo provider (idle on one rank)
+    MirrorGhosts<D> mirror_;  ///< the mirror-plane provider
 };
 
 }  // namespace sphiros

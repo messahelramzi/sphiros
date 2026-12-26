@@ -10,6 +10,7 @@ How SPHiros is built inside, how to extend it, how it is tested, and the decisio
    extending
    testing
    documentation
+   cpp_reference
    ../standards/device-code
    decisions
    glossary

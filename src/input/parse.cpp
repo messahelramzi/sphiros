@@ -1,6 +1,7 @@
-// Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010). Unknown keys, missing required
-// keys, unknown type names and dangling references are errors naming the file, the entry and the key.
-// Extension types are parsed generically from their `name` and `params` declarations.
+/// \file
+/// Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010). Unknown keys, missing required
+/// keys, unknown type names and dangling references are errors naming the file, the entry and the key.
+/// Extension types are parsed generically from their `name` and `params` declarations.
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
@@ -27,12 +28,14 @@ namespace {
 
 // ---- formatting -------------------------------------------------------------------------------------
 
+/// x in the shortest form that reads back exactly, for error messages.
 std::string fmt(Real x) {
     std::array<char, 32> buf{};
     const auto [end, ec] = std::to_chars(buf.data(), buf.data() + buf.size(), x);
     return ec == std::errc{} ? std::string(buf.data(), end) : std::to_string(x);
 }
 
+/// The items separated by commas, for error messages.
 std::string join(const std::vector<std::string>& items) {
     std::string out;
     for (std::size_t i = 0; i < items.size(); ++i) out += (i ? ", " : "") + items[i];
@@ -59,16 +62,21 @@ std::string snakeCase(const std::string& name) {
 /// Reads one input file; every error goes through fail() so it names the file, the entry and the key.
 class Parser {
    public:
+    /// `file` labels the error messages; `base_dir` resolves relative paths.
     Parser(std::string file, std::string base_dir) : file_(std::move(file)), base_dir_(std::move(base_dir)) {}
 
+    /// Parses and validates the whole document.
     SimulationInput run(const YAML::Node& root);
 
    private:
-    std::string file_, base_dir_;
-    int dim_ = 0;
-    std::map<std::string, TypeRef> eos_by_name_, material_by_name_;
-    std::map<std::string, int> part_by_name_;
+    std::string file_;      ///< the label of every error message
+    std::string base_dir_;  ///< the directory relative paths are resolved against
+    int dim_ = 0;           ///< D, once `simulation` is parsed
+    std::map<std::string, TypeRef> eos_by_name_;       ///< the `eos` instances by name
+    std::map<std::string, TypeRef> material_by_name_;  ///< the `material_models` instances by name
+    std::map<std::string, int> part_by_name_;          ///< the Parts' ids by name
 
+    /// Throws InputError "<file>: <entry>: <key>: <what>" (empty parts left out).
     [[noreturn]] void fail(const std::string& entry, const std::string& key, const std::string& what) const {
         std::string msg = file_ + ": ";
         if (!entry.empty()) msg += entry + ": ";
@@ -77,15 +85,18 @@ class Parser {
     }
 
     // -- structure --
+    /// Fails unless n is a map.
     void requireMap(const YAML::Node& n, const std::string& entry) const {
         if (!n.IsMap()) fail(entry, "", "expected a map");
     }
+    /// parent[key], which must exist and be a list.
     const YAML::Node requireSeq(const YAML::Node& parent, const std::string& entry, const std::string& key) const {
         const YAML::Node n = parent[key];
         if (!n) fail(entry, key, "missing required key");
         if (!n.IsSequence()) fail(entry, key, "expected a list");
         return n;
     }
+    /// Fails on any key of n that is not in `allowed` (n must be a map).
     void checkKeys(const YAML::Node& n, const std::string& entry, const std::vector<std::string>& allowed,
                    const char* what = "unknown key") const {
         requireMap(n, entry);
@@ -95,6 +106,7 @@ class Parser {
                 fail(entry, key, std::string(what) + " (expected one of: " + join(allowed) + ")");
         }
     }
+    /// parent[key], which must exist.
     const YAML::Node require(const YAML::Node& parent, const std::string& entry, const std::string& key) const {
         const YAML::Node n = parent[key];
         if (!n) fail(entry, key, "missing required key");
@@ -102,6 +114,7 @@ class Parser {
     }
 
     // -- scalars --
+    /// n as a number.
     Real realOf(const YAML::Node& n, const std::string& entry, const std::string& key) const {
         if (!n.IsScalar()) fail(entry, key, "expected a number");
         try {
@@ -110,14 +123,17 @@ class Parser {
             fail(entry, key, "expected a number, got '" + n.Scalar() + "'");
         }
     }
+    /// The required number parent[key].
     Real real(const YAML::Node& parent, const std::string& entry, const std::string& key) const {
         return realOf(require(parent, entry, key), entry, key);
     }
+    /// The required number parent[key], which must be > 0.
     Real positive(const YAML::Node& parent, const std::string& entry, const std::string& key) const {
         const Real x = real(parent, entry, key);
         if (!(x > 0)) fail(entry, key, "must be positive, got " + fmt(x));
         return x;
     }
+    /// n as an integer.
     std::int64_t integerOf(const YAML::Node& n, const std::string& entry, const std::string& key) const {
         try {
             return n.as<std::int64_t>();
@@ -125,16 +141,19 @@ class Parser {
             fail(entry, key, "expected an integer, got '" + (n.IsScalar() ? n.Scalar() : std::string("<not a scalar>")) + "'");
         }
     }
+    /// The required integer parent[key], which must be >= 1.
     std::int64_t positiveInteger(const YAML::Node& parent, const std::string& entry, const std::string& key) const {
         const std::int64_t x = integerOf(require(parent, entry, key), entry, key);
         if (x < 1) fail(entry, key, "must be at least 1, got " + std::to_string(x));
         return x;
     }
+    /// The required string parent[key].
     std::string string(const YAML::Node& parent, const std::string& entry, const std::string& key) const {
         const YAML::Node n = require(parent, entry, key);
         if (!n.IsScalar()) fail(entry, key, "expected a string");
         return n.Scalar();
     }
+    /// n as true or false.
     bool boolean(const YAML::Node& n, const std::string& entry, const std::string& key) const {
         try {
             return n.as<bool>();
@@ -142,6 +161,7 @@ class Parser {
             fail(entry, key, "expected true or false, got '" + (n.IsScalar() ? n.Scalar() : std::string()) + "'");
         }
     }
+    /// parent[key] as one of `options`, or `fallback` when the key is absent (required if none).
     template <class E>
     E choice(const YAML::Node& parent, const std::string& entry, const std::string& key,
              const std::vector<std::pair<std::string, E>>& options, std::optional<E> fallback) const {
@@ -169,11 +189,13 @@ class Parser {
         for (const auto& x : n) v.push_back(realOf(x, entry, key));
         return v;
     }
+    /// The required D-component vector parent[key].
     std::vector<Real> vector(const YAML::Node& parent, const std::string& entry, const std::string& key) const {
         return vectorOf(require(parent, entry, key), entry, key);
     }
 
     // -- extension types --
+    /// Adds an instance of type T, its parameters read from n (defaults filled in), to the table.
     template <class T, class Table>
     TypeRef addInstance(Table& table, const YAML::Node& n, const std::string& entry) const {
         std::vector<std::string> allowed{"name", "type"};
@@ -203,6 +225,7 @@ class Parser {
         if (!ref) fail(entry, "type", "unknown " + family + " type '" + type + "' (known: " + join({Ts::name...}) + ")");
         return *ref;
     }
+    /// Parses the list `section` (`eos` or `material_models`) into the table and by_name.
     template <class Table, class List>
     void parseInstances(Table& table, List list, const YAML::Node& root, const std::string& section,
                         const std::string& family, std::map<std::string, TypeRef>& by_name) {
@@ -218,6 +241,7 @@ class Parser {
         }
     }
 
+    /// The index in the kernel list of the kernel whose snake_case name is `value`.
     template <class... Ks>
     int kernelIndex(TypeList<Ks...>, const std::string& value, const std::string& entry) const {
         const std::vector<std::string> names{snakeCase(Ks::name)...};
@@ -227,20 +251,33 @@ class Parser {
     }
 
     // -- sections --
+    /// `simulation`: name, dimension, units.
     void parseSimulation(const YAML::Node& root, SimulationInput& s);
+    /// `parts`, after `eos` and `material_models`.
     void parseParts(const YAML::Node& root, SimulationInput& s);
+    /// `particles`: lattice regions or a VTKHDF file.
     void parseParticles(const YAML::Node& root, SimulationInput& s);
+    /// One lattice region.
     LatticeRegion parseLattice(const YAML::Node& n, const std::string& entry) const;
+    /// `particles.file`.
     FileSource parseFile(const YAML::Node& n, const std::string& entry) const;
+    /// `solver`.
     void parseSolver(const YAML::Node& root, SimulationInput& s) const;
+    /// `time_integration`.
     void parseTime(const YAML::Node& root, SimulationInput& s) const;
+    /// `boundaries`.
     void parseBoundaries(const YAML::Node& root, SimulationInput& s) const;
+    /// The `every` of output or checkpoint.
     Every parseEvery(const YAML::Node& parent, const std::string& entry) const;
+    /// `output`.
     void parseOutput(const YAML::Node& root, SimulationInput& s) const;
+    /// `checkpoint`.
     void parseCheckpoint(const YAML::Node& root, SimulationInput& s) const;
+    /// The id of the Part named by n.
     int partId(const YAML::Node& n, const std::string& entry, const std::string& key) const;
 };
 
+/// The top-level sections an input file may hold.
 const std::vector<std::string> kSections{"simulation", "eos",    "material_models", "parts",  "particles",
                                          "solver",     "time_integration", "boundaries", "output", "checkpoint"};
 

@@ -1,5 +1,6 @@
-// Row access to a field View of any rank (1, 2 or 3) as a flat list of components, independent of the
-// View's layout: what packing for MPI and the one-time partition need (spec §8).
+/// \file
+/// Row access to a field View of any rank (1, 2 or 3) as a flat list of components, independent of the
+/// View's layout: what packing for MPI and the one-time partition need (spec §8).
 #pragma once
 
 #include <Kokkos_Core.hpp>

@@ -1,7 +1,8 @@
-// Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model),
-// captured by value into kernels (ADR 0002, ADR 0004). A TypeRef (tag, slot) names one instance; device
-// code selects it with the tag through a fold over the list's indices: one `tag == I` branch per type,
-// the "tag + switch" of ADR 0002 written without a hand-maintained switch.
+/// \file
+/// Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model),
+/// captured by value into kernels (ADR 0002, ADR 0004). A TypeRef (tag, slot) names one instance; device
+/// code selects it with the tag through a fold over the list's indices: one `tag == I` branch per type,
+/// the "tag + switch" of ADR 0002 written without a hand-maintained switch.
 #pragma once
 
 #include <Kokkos_Array.hpp>
@@ -21,8 +22,8 @@ namespace sphiros {
 
 /// One instance in a TypeTable: the type's tag in its list, and its slot in that type's table.
 struct TypeRef {
-    int tag  = -1;
-    int slot = -1;
+    int tag  = -1;  ///< the type's index in its TypeList (-1: none)
+    int slot = -1;  ///< the instance's index among that type's instances (-1: none)
 };
 static_assert(std::is_trivially_copyable_v<TypeRef>, "TypeRef is captured by value (DEV-02)");
 
@@ -39,8 +40,9 @@ class TypeTableImpl;
 
 template <class... Ts, int Capacity, std::size_t... Is>
 class TypeTableImpl<TypeList<Ts...>, Capacity, std::index_sequence<Is...>> : TypeSlots<Is, Ts, Capacity>... {
-    using List = TypeList<Ts...>;
+    using List = TypeList<Ts...>;  ///< the table's type list
 
+    /// The instances of the I-th type.
     template <std::size_t I>
     using SlotsOf = TypeSlots<I, TypeAt<List, I>, Capacity>;
 

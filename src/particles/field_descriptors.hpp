@@ -1,5 +1,6 @@
-// Host-side field descriptors of the Particle store (spec §3, ADR 0003). They drive the halo
-// exchange, output and restart, so none of those modules hard-codes field names.
+/// \file
+/// Host-side field descriptors of the Particle store (spec §3, ADR 0003). They drive the halo
+/// exchange, output and restart, so none of those modules hard-codes field names.
 #pragma once
 
 #include <array>
@@ -54,21 +55,25 @@ enum class FieldId {
     Count
 };
 
+/// What the code knows about one Particle field: the single source for allocation, halo exchange,
+/// output and checkpoints.
 struct FieldDescriptor {
-    FieldId id;
-    std::string_view name;  ///< Also the View label and the output/input key.
-    FieldClass field_class;
-    FieldKind kind;
-    FieldGroup group;
-    HaloPoint halo;
-    OutputFlag output;
+    FieldId id;              ///< the field
+    std::string_view name;   ///< Also the View label and the output/input key.
+    FieldClass field_class;  ///< constant, evolved, cross-step, derived or rate
+    FieldKind kind;          ///< scalar, vector, symmetric or full tensor, integer
+    FieldGroup group;        ///< the group that decides whether it is allocated
+    HaloPoint halo;          ///< the halo point that copies it to ghosts, if any
+    OutputFlag output;       ///< whether output may select it
 };
 
 /// Checkpoints hold every constant, evolved and cross-step field and the previous rates (spec §11).
 constexpr bool inCheckpoint(FieldClass field_class) { return field_class != FieldClass::Derived; }
 
+/// The number of fields.
 inline constexpr std::size_t kFieldCount = static_cast<std::size_t>(FieldId::Count);
 
+/// Every field's descriptor, indexed by FieldId.
 // clang-format off
 inline constexpr std::array<FieldDescriptor, kFieldCount> kFieldDescriptors{{
     // id                   name         class                  kind                  group                     halo            output
@@ -98,6 +103,7 @@ inline constexpr std::array<FieldDescriptor, kFieldCount> kFieldDescriptors{{
 }};
 // clang-format on
 
+/// The descriptor of a field.
 constexpr const FieldDescriptor& descriptor(FieldId id) { return kFieldDescriptors[static_cast<std::size_t>(id)]; }
 
 /// The descriptor array is indexed by FieldId: every id appears once, in enum order.

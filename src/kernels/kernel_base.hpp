@@ -1,17 +1,18 @@
-// The Kernel extension point (spec §4.3; ADR 0002): per-pair device functions only. No kernel type
-// launches a Kokkos kernel; the Spatial solver calls these from its pair callbacks (DEV-03).
-//
-// The dimension D is a template parameter of the functions, not of the type: the kernel is one choice
-// per Simulation, and D is fixed by the Spatial solver instantiation (ADR 0005).
-//
-// Conventions, for every kernel and every D:
-//  - W(r, h) = σ_D / h^D · f(r/h), with ∫W dV = 1;
-//  - gradWFactor(r, h) = F with ∇_i W(|r_ij|, h) = F · r_ij, r_ij = x_i − x_j (so F = W'(r) / r ≤ 0,
-//    finite at r = 0);
-//  - dWdh(r, h) = ∂W/∂h at fixed r;
-//  - all three return exactly 0 for r ≥ κh (DEV-05), with r ≥ κh evaluated as the neighbour criterion
-//    does (r against κ·h, not q = r/h against κ). Each kernel documents how it guarantees this.
-// Formulas are written branch-free (G-02): selections are 0/1 masks from comparisons.
+/// \file
+/// The Kernel extension point (spec §4.3; ADR 0002): per-pair device functions only. No kernel type
+/// launches a Kokkos kernel; the Spatial solver calls these from its pair callbacks (DEV-03).
+///
+/// The dimension D is a template parameter of the functions, not of the type: the kernel is one choice
+/// per Simulation, and D is fixed by the Spatial solver instantiation (ADR 0005).
+///
+/// Conventions, for every kernel and every D:
+///  - W(r, h) = σ_D / h^D · f(r/h), with ∫W dV = 1;
+///  - gradWFactor(r, h) = F with ∇_i W(|r_ij|, h) = F · r_ij, r_ij = x_i − x_j (so F = W'(r) / r ≤ 0,
+///    finite at r = 0);
+///  - dWdh(r, h) = ∂W/∂h at fixed r;
+///  - all three return exactly 0 for r ≥ κh (DEV-05), with r ≥ κh evaluated as the neighbour criterion
+///    does (r against κ·h, not q = r/h against κ). Each kernel documents how it guarantees this.
+/// Formulas are written branch-free (G-02): selections are 0/1 masks from comparisons.
 #pragma once
 
 #include <Kokkos_Macros.hpp>
@@ -29,20 +30,24 @@ namespace sphiros {
 /// CRTP base of every kernel type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06).
 template <class Impl>
 struct KernelBase {
+    /// The kernel W(r, h) in dimension D.
     template <int D>
     KOKKOS_FUNCTION Real W(Real r, Real h) const {
         return impl().template WImpl<D>(r, h);
     }
+    /// F such that ∇_i W(r_ij, h) = F · x_ij.
     template <int D>
     KOKKOS_FUNCTION Real gradWFactor(Real r, Real h) const {
         return impl().template gradWFactorImpl<D>(r, h);
     }
+    /// ∂W/∂h at fixed r.
     template <int D>
     KOKKOS_FUNCTION Real dWdh(Real r, Real h) const {
         return impl().template dWdhImpl<D>(r, h);
     }
 
    private:
+    /// The derived type (CRTP).
     KOKKOS_FUNCTION const Impl& impl() const { return static_cast<const Impl&>(*this); }
 };
 

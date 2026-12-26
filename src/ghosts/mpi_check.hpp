@@ -1,4 +1,5 @@
-// MPI return-code checks for the MPI halo and the one-time partition.
+/// \file
+/// MPI return-code checks for the MPI halo and the one-time partition.
 #pragma once
 
 #include <mpi.h>

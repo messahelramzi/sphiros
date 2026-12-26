@@ -1,13 +1,14 @@
-// Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send-list
-// query of the MPI halo, built once per step at halo point 1.
-//
-//  - Leaves are the Owned Particles of every rank, Sphere{x_j, κh_j}, each valued by its (owner rank,
-//    local index) packed into one 64-bit integer (PairValueIndex needs an integral index).
-//  - Each Owned Particle queries with SymmetricSphere{x_i, κh_i}: the same exact criterion
-//    d < max(κh_i, κh_j) as the local BVH (bvh_search.hpp).
-//  - The matches on other ranks are kept, sorted by (rank, index) and deduplicated on the device.
-//
-// ArborX appears only in this module (DEV-07).
+/// \file
+/// Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send-list
+/// query of the MPI halo, built once per step at halo point 1.
+///
+///  - Leaves are the Owned Particles of every rank, Sphere{x_j, κh_j}, each valued by its (owner rank,
+///    local index) packed into one 64-bit integer (PairValueIndex needs an integral index).
+///  - Each Owned Particle queries with SymmetricSphere{x_i, κh_i}: the same exact criterion
+///    d < max(κh_i, κh_j) as the local BVH (bvh_search.hpp).
+///  - The matches on other ranks are kept, sorted by (rank, index) and deduplicated on the device.
+///
+/// ArborX appears only in this module (DEV-07).
 #pragma once
 
 #include <mpi.h>
@@ -30,10 +31,13 @@ namespace sphiros {
 
 /// (owner rank, index on the owner) of a remote Particle, packed as rank · 2³² + index.
 using RemoteKey = std::int64_t;
+/// The key of Particle `index` on `rank`.
 KOKKOS_INLINE_FUNCTION RemoteKey remoteKey(int rank, int index) {
     return (static_cast<RemoteKey>(rank) << 32) | static_cast<RemoteKey>(static_cast<std::uint32_t>(index));
 }
+/// The owner rank of a key.
 KOKKOS_INLINE_FUNCTION int remoteRank(RemoteKey key) { return static_cast<int>(key >> 32); }
+/// The index on the owner of a key.
 KOKKOS_INLINE_FUNCTION int remoteIndex(RemoteKey key) { return static_cast<int>(key & 0xffffffff); }
 
 namespace detail {

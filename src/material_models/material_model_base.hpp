@@ -1,5 +1,6 @@
-// The material-model extension point (spec §4.2, ticket 18): per-point device functions only, called by
-// the Spatial solver's stage 7 and pass B (DEV-03). σ = −pI + σ_dev; the model supplies σ_dev.
+/// \file
+/// The material-model extension point (spec §4.2, ticket 18): per-point device functions only, called by
+/// the Spatial solver's stage 7 and pass B (DEV-03). σ = −pI + σ_dev; the model supplies σ_dev.
 #pragma once
 
 #include <Kokkos_Macros.hpp>
@@ -20,9 +21,9 @@ namespace sphiros {
 /// (zero unless the model has_evolved_stress). History variables join it with the first J2 model.
 template <int D>
 struct MaterialState {
-    Real rho = 0;
-    Real p   = 0;
-    SymTensor<D> s{};
+    Real rho = 0;      ///< density
+    Real p   = 0;      ///< the EOS pressure
+    SymTensor<D> s{};  ///< the evolved deviatoric stress
 };
 
 
@@ -54,6 +55,7 @@ struct MaterialModelBase {
     }
 
    private:
+    /// The derived type (CRTP).
     KOKKOS_FUNCTION const Impl& impl() const { return static_cast<const Impl&>(*this); }
 };
 

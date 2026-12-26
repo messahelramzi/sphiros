@@ -44,6 +44,7 @@
 
 namespace {
 
+/// The input name of a discretisation, for error messages.
 const char* discretisationName(sphiros::Discretisation d) {
     switch (d) {
         case sphiros::Discretisation::mass: return "mass";
@@ -53,14 +54,15 @@ const char* discretisationName(sphiros::Discretisation d) {
     return "?";
 }
 
-// Thrown on the ranks that did not fail when another rank's start-up step did; run() reports the
-// lowest failing rank's own error.
+/// Thrown on the ranks that did not fail when another rank's start-up step did; run() reports the
+/// lowest failing rank's own error.
 struct FailedElsewhere : std::runtime_error {
+    /// The error a rank reports for a failure on another rank.
     FailedElsewhere() : std::runtime_error("start-up failed on another rank") {}
 };
 
-// Runs a step that may fail on some ranks only (rank 0's file read and Particle creation), then agrees
-// on the outcome, so that every rank leaves together before the next collective.
+/// Runs a step that may fail on some ranks only (rank 0's file read and Particle creation), then agrees
+/// on the outcome, so that every rank leaves together before the next collective.
 template <class F>
 void agreeOnFailure(F&& step) {
     std::exception_ptr error;
@@ -75,8 +77,8 @@ void agreeOnFailure(F&& step) {
     if (any) throw FailedElsewhere();
 }
 
-// The checkpoint configuration: the input's, or for the dt_min stop alone a prefix in the working
-// directory named after the Simulation.
+/// The checkpoint configuration: the input's, or for the dt_min stop alone a prefix in the working
+/// directory named after the Simulation.
 sphiros::input::CheckpointConfig checkpointConfig(const sphiros::input::SimulationInput& in) {
     if (in.checkpoint) return *in.checkpoint;
     sphiros::input::CheckpointConfig config;
@@ -84,8 +86,8 @@ sphiros::input::CheckpointConfig checkpointConfig(const sphiros::input::Simulati
     return config;
 }
 
-// Start-up on this rank. Throws on an input or file error. At a cold start rank 0 alone reads the file
-// and creates the initial Particles; at a restart every rank reads its block of the checkpoint.
+/// Start-up on this rank. Throws on an input or file error. At a cold start rank 0 alone reads the file
+/// and creates the initial Particles; at a restart every rank reads its block of the checkpoint.
 void startUp(const sphiros::driver::CommandLine& cl, int rank) {
     using namespace sphiros;
     const input::SimulationInput in = input::parseFile(cl.input);
@@ -189,9 +191,9 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
     });
 }
 
-// Runs startUp on every rank and agrees on the outcome of the start-up, so all ranks fail together (no
-// rank waits in a collective for one that stopped). The error is printed once, by the lowest failing
-// rank. A failure inside the time loop aborts the job instead (startUp).
+/// Runs startUp on every rank and agrees on the outcome of the start-up, so all ranks fail together (no
+/// rank waits in a collective for one that stopped). The error is printed once, by the lowest failing
+/// rank. A failure inside the time loop aborts the job instead (startUp).
 int run(const sphiros::driver::CommandLine& cl, int rank) {
     std::string error;
     try {

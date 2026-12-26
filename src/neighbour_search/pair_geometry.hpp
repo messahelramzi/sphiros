@@ -1,7 +1,8 @@
-// Pair geometry shared by every neighbour-search backend (spec §5, ADR 0008): the separation
-// x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d < max(κh_i, κh_j). Every backend selects
-// and delivers pairs through these same functions, so the BVH and brute force pick the same pairs.
-// ArborX-free: pair functors in spatial_solvers receive (i, j, x_ij, r²) and never see the tree.
+/// \file
+/// Pair geometry shared by every neighbour-search backend (spec §5, ADR 0008): the separation
+/// x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d < max(κh_i, κh_j). Every backend selects
+/// and delivers pairs through these same functions, so the BVH and brute force pick the same pairs.
+/// ArborX-free: pair functors in spatial_solvers receive (i, j, x_ij, r²) and never see the tree.
 #pragma once
 
 #include <Kokkos_Core.hpp>

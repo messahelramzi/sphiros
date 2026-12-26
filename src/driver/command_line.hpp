@@ -1,4 +1,5 @@
-// The command line (spec §10): sphiros <input.yaml> [--restart <checkpoint.vtkhdf>].
+/// \file
+/// The command line (spec §10): sphiros <input.yaml> [--restart <checkpoint.vtkhdf>].
 #pragma once
 
 #include <CLI/CLI.hpp>
@@ -9,9 +10,10 @@
 
 namespace sphiros::driver {
 
+/// The parsed command line.
 struct CommandLine {
-    std::string input;
-    std::optional<std::string> restart;
+    std::string input;                   ///< the input file (YAML)
+    std::optional<std::string> restart;  ///< the checkpoint to restart from (--restart), if any
 };
 
 /// A CLI11 app that fills `out` when it parses; the caller keeps `out` alive and turns CLI::ParseError

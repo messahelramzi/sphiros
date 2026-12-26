@@ -1,6 +1,7 @@
-// The one-time sort of the Owned Particles by (Part, space-filling-curve cell) (spec §3): each Part
-// becomes a contiguous, spatially ordered range, so the per-Particle EOS and material-model dispatch
-// rarely diverges within a warp. Run at start-up and after a restart, never during the run.
+/// \file
+/// The one-time sort of the Owned Particles by (Part, space-filling-curve cell) (spec §3): each Part
+/// becomes a contiguous, spatially ordered range, so the per-Particle EOS and material-model dispatch
+/// rarely diverges within a warp. Run at start-up and after a restart, never during the run.
 #pragma once
 
 #include <Kokkos_Core.hpp>

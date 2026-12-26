@@ -5,8 +5,9 @@ Breathe's `doxygenfile` cannot serve here: a file's classes sit inside namespace
 namespaces from every file declares `sphiros` many times over (Sphinx's C++ domain is global). So the
 pages are built from Doxygen's XML (doc_doxygen runs first, SPHIROS_DOXYGEN_XML): each class, struct
 and concept with its location, and each namespace-scope function, alias, enum and constant, grouped by
-the file that declares it, one Breathe directive each. Internals are left out: the `detail` namespaces,
-template specialisations and nested types (shown inside their class).
+the file that declares it, one Breathe directive each. Internals are left out: the `detail` and
+anonymous namespaces, template specialisations and nested types (shown inside their class). The
+complete reference, internals included, is Doxygen's own HTML (developer/cpp_reference.rst).
 
 The module summaries are those of the architecture (spec §2); a new module needs one here.
 """
@@ -44,7 +45,9 @@ MEMBER_DIRECTIVES = {"function": "doxygenfunction", "typedef": "doxygentypedef",
 
 
 def _public(name):
-    return "::detail" not in name and "<" not in name
+    """Not an internal: no `detail` or anonymous namespace (the HTML reference shows those), no
+    template specialisation."""
+    return "::detail" not in name and "anonymous_namespace" not in name and "<" not in name
 
 
 def _relative(location):

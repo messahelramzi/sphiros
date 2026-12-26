@@ -1,15 +1,16 @@
-// Liu's leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt. f stands for ρ, u and v:
-//
-//   predict   fⁿ = f^{n−½} + (dt_{n−1}/2)·f'^{n−1},  then project(predict)
-//   evaluate  f'ⁿ at (xⁿ, fⁿ)                        (the rate evaluation; observers run after it)
-//   update    f^{n+½} = f^{n−½} + ((dt_{n−1} + dt_n)/2)·f'ⁿ, then project(update)
-//   drift     x^{n+1} = xⁿ + dt_n·v^{n+½}
-//
-// The cold start sets f^{−½} = f⁰ and dt_{−1} = 0, so the first update is the half step
-// f^{½} = f⁰ + (dt₀/2)·f'⁰. After the update the state fields hold f^{n+½}.
-//
-// The integrator sees only `particles` and the rate-evaluation seam: computeRates and project. It
-// knows nothing about SPH or plasticity.
+/// \file
+/// Liu's leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt. f stands for ρ, u and v:
+///
+///   predict   fⁿ = f^{n−½} + (dt_{n−1}/2)·f'^{n−1},  then project(predict)
+///   evaluate  f'ⁿ at (xⁿ, fⁿ)                        (the rate evaluation; observers run after it)
+///   update    f^{n+½} = f^{n−½} + ((dt_{n−1} + dt_n)/2)·f'ⁿ, then project(update)
+///   drift     x^{n+1} = xⁿ + dt_n·v^{n+½}
+///
+/// The cold start sets f^{−½} = f⁰ and dt_{−1} = 0, so the first update is the half step
+/// f^{½} = f⁰ + (dt₀/2)·f'⁰. After the update the state fields hold f^{n+½}.
+///
+/// The integrator sees only `particles` and the rate-evaluation seam: computeRates and project. It
+/// knows nothing about SPH or plasticity.
 #pragma once
 
 #include <Kokkos_Core.hpp>
@@ -30,10 +31,10 @@ namespace sphiros {
 /// (checkpoints save it, so a restart chooses the same dt_n with no extra evaluation); the integrator
 /// reads and records only dt_previous. Defined here because time_integrators cannot depend on driver.
 struct Clock {
-    Real time            = 0;
-    std::int64_t step    = 0;
-    Real dt_previous     = 0;
-    Real min_h_over_vsig = std::numeric_limits<Real>::infinity();
+    Real time            = 0;  ///< tⁿ
+    std::int64_t step    = 0;  ///< n
+    Real dt_previous     = 0;  ///< dt_{n−1} (0 before the first step)
+    Real min_h_over_vsig = std::numeric_limits<Real>::infinity();  ///< the CFL bound min h/v_sig at tⁿ
 };
 
 /// What Leapfrog needs from a Spatial solver.
@@ -80,6 +81,8 @@ struct KeepProjectedAndDrift {
 
 }  // namespace detail
 
+/// Liu's leapfrog with a variable dt: start() makes the cold-start evaluation, then each step evaluate()
+/// predicts fⁿ and computes the rates at tⁿ, and advance() makes the update and the drift.
 template <int D>
 class Leapfrog {
    public:

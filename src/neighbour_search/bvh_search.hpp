@@ -1,13 +1,14 @@
-// Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the
-// prototype on branch prototype/symmetric-neighbour-search.
-//
-//  - Leaves hold only a Particle index; an IndexableGetter gives Sphere{x_j, κh_j} over Owned + Ghost.
-//  - Each Owned Particle queries with SymmetricSphere{x_i, κh_i}: a sphere–box test at internal nodes
-//    (conservative: every box contains its leaf spheres) and the exact d < max(κh_i, κh_j) at leaves.
-//  - Pure callbacks, no neighbour list, no early_exit: each match is exactly one callback, and the
-//    self pair arrives once. tests/neighbour_search/ guards these properties on every backend.
-//
-// ArborX appears only in this module (DEV-07).
+/// \file
+/// Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the
+/// prototype on branch prototype/symmetric-neighbour-search.
+///
+///  - Leaves hold only a Particle index; an IndexableGetter gives Sphere{x_j, κh_j} over Owned + Ghost.
+///  - Each Owned Particle queries with SymmetricSphere{x_i, κh_i}: a sphere–box test at internal nodes
+///    (conservative: every box contains its leaf spheres) and the exact d < max(κh_i, κh_j) at leaves.
+///  - Pure callbacks, no neighbour list, no early_exit: each match is exactly one callback, and the
+///    self pair arrives once. tests/neighbour_search/ guards these properties on every backend.
+///
+/// ArborX appears only in this module (DEV-07).
 #pragma once
 
 #include <ArborX.hpp>
@@ -26,9 +27,11 @@ namespace sphiros {
 /// The query geometry of Owned Particle i: centre x_i, radius κh_i.
 template <int D>
 struct SymmetricSphere {
-    ArborX::Point<D, Real> centre;
+    ArborX::Point<D, Real> centre;  ///< x_i
     Real support;  ///< κh_i
+    /// The centre, for ArborX's ordering of the queries.
     KOKKOS_FUNCTION const ArborX::Point<D, Real>& centroid() const { return centre; }
+    /// The radius κh_i.
     KOKKOS_FUNCTION Real radius() const { return support; }
 };
 static_assert(std::is_trivially_copyable_v<SymmetricSphere<3>>, "captured by value in queries (DEV-02)");
@@ -133,9 +136,13 @@ struct ArborX::AccessTraits<sphiros::detail::OwnedQueries<D>> {
 
 namespace sphiros {
 
+/// The neighbour search of a rate evaluation: an ArborX BVH over the Owned and Ghost Particles, queried
+/// with the exact symmetric criterion d < max(κh_i, κh_j); each match (i Owned, j any) is passed once to
+/// a callback, the self pair included.
 template <int D>
 class BVHSearch {
-    using MemorySpace = Kokkos::DefaultExecutionSpace::memory_space;
+    using MemorySpace = Kokkos::DefaultExecutionSpace::memory_space;  ///< where the tree lives
+    /// The BVH: leaves hold a Particle index, their spheres from LeafSphere.
     using Tree        = ArborX::BoundingVolumeHierarchy<MemorySpace, int, detail::LeafSphere<D>>;
 
    public:
@@ -161,9 +168,9 @@ class BVHSearch {
     }
 
    private:
-    detail::LeafSphere<D> leaf_;
-    std::size_t n_owned_ = 0;
-    Tree tree_;
+    detail::LeafSphere<D> leaf_;  ///< x, h and κ of the last build
+    std::size_t n_owned_ = 0;     ///< the Owned Particles, the queries
+    Tree tree_;                   ///< the tree over Owned + Ghost
 };
 
 }  // namespace sphiros

@@ -1,21 +1,22 @@
-// Mirror-plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the
-// ghost refresh:
-//
-//  - Sources are every Particle already in the store (Owned, then MPI Ghosts). A source within κh_max
-//    of a plane gets one image per *image set*: a non-empty set of mutually orthogonal planes it is
-//    within reach of. One plane is a face image; two are a 2D corner or a 3D edge; three a 3D vertex.
-//  - An image is the successive reflections in its planes (orthogonal reflections commute). For two
-//    orthogonal planes in 2D this is the point reflection through their intersection, and the
-//    velocity is the two plane rules in turn: stick ∘ stick = +v and slip ∘ slip = −v, and a slip/stick
-//    corner is well defined.
-//  - Planes must be pairwise orthogonal or parallel; parallel planes never share an image set.
-//  - Per plane, with R = I − 2nnᵀ: x' = p + R(x − p); slip v' = Rv, stick v' = −v. s' = RsR for both
-//    rules (a reflected stress field). ∇v follows the velocity rule: R∇vR for slip, −∇vR for stick.
-//    history is copied. Other carried fields are copied unchanged.
-//  - Each mirror ghost keeps its source index; halo point 2 copies Ω (and reflects ∇v) from it.
-//
-// The plane loops run over every plane with a 0/1 factor per plane, so the kernels are branch-free
-// (G-02) apart from the one data-dependent write of an image's slot.
+/// \file
+/// Mirror-plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the
+/// ghost refresh:
+///
+///  - Sources are every Particle already in the store (Owned, then MPI Ghosts). A source within κh_max
+///    of a plane gets one image per *image set*: a non-empty set of mutually orthogonal planes it is
+///    within reach of. One plane is a face image; two are a 2D corner or a 3D edge; three a 3D vertex.
+///  - An image is the successive reflections in its planes (orthogonal reflections commute). For two
+///    orthogonal planes in 2D this is the point reflection through their intersection, and the
+///    velocity is the two plane rules in turn: stick ∘ stick = +v and slip ∘ slip = −v, and a slip/stick
+///    corner is well defined.
+///  - Planes must be pairwise orthogonal or parallel; parallel planes never share an image set.
+///  - Per plane, with R = I − 2nnᵀ: x' = p + R(x − p); slip v' = Rv, stick v' = −v. s' = RsR for both
+///    rules (a reflected stress field). ∇v follows the velocity rule: R∇vR for slip, −∇vR for stick.
+///    history is copied. Other carried fields are copied unchanged.
+///  - Each mirror ghost keeps its source index; halo point 2 copies Ω (and reflects ∇v) from it.
+///
+/// The plane loops run over every plane with a 0/1 factor per plane, so the kernels are branch-free
+/// (G-02) apart from the one data-dependent write of an image's slot.
 #pragma once
 
 #include <Kokkos_Core.hpp>
@@ -39,9 +40,9 @@ namespace sphiros {
 /// A mirror plane: a point on it, its unit normal and its velocity rule.
 template <int D>
 struct MirrorPlane {
-    Vec<D> point;
-    Vec<D> normal;
-    MirrorType type = MirrorType::slip;
+    Vec<D> point;                        ///< a point on the plane
+    Vec<D> normal;                       ///< the unit normal, pointing out of the domain
+    MirrorType type = MirrorType::slip;  ///< how a ghost's velocity is set
 };
 
 namespace detail {
@@ -346,12 +347,14 @@ class MirrorGhosts {
     Kokkos::View<const int*> sources() const { return source_; }
 
    private:
+    /// a · b.
     static Real dot(const Vec<D>& a, const Vec<D>& b) {
         Real s = 0;
         for (int k = 0; k < D; ++k) s += a[k] * b[k];
         return s;
     }
 
+    /// Copies the fields of halo point `point` from each mirror ghost's source into the ghost.
     void copyHaloFields(Particles<D>& particles, HaloPoint point) const {
         const std::size_t n = source_.extent(0);
         if (n == 0) return;
@@ -362,12 +365,12 @@ class MirrorGhosts {
         });
     }
 
-    detail::PlaneSet<D> planes_;
-    Kokkos::View<std::uint32_t*> image_sets_;
-    Kokkos::View<int*> offset_{"mirror_offset", 0};
-    Kokkos::View<int*> source_{"mirror_source", 0};
-    Kokkos::View<std::uint32_t*> image_set_{"mirror_set", 0};
-    std::size_t first_ = 0;
+    detail::PlaneSet<D> planes_;               ///< the planes, on the device
+    Kokkos::View<std::uint32_t*> image_sets_;  ///< every image set, as a bit mask of planes
+    Kokkos::View<int*> offset_{"mirror_offset", 0};  ///< per source Particle, its first ghost (an exclusive scan)
+    Kokkos::View<int*> source_{"mirror_source", 0};  ///< per mirror ghost, its source Particle
+    Kokkos::View<std::uint32_t*> image_set_{"mirror_set", 0};  ///< per mirror ghost, the image set it reflects in
+    std::size_t first_ = 0;                    ///< the store slot of the first mirror ghost
 };
 
 }  // namespace sphiros

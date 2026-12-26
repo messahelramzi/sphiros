@@ -1,4 +1,5 @@
-// Price/Zisis dissipation coefficients (spec §7.4): parsed by `input`, used by `spatial_solvers`.
+/// \file
+/// Price/Zisis dissipation coefficients (spec §7.4): parsed by `input`, used by `spatial_solvers`.
 #pragma once
 
 #include <type_traits>
@@ -13,13 +14,17 @@ namespace sphiros {
 /// two are identical in 1D. Default radial (user, 2026-12-25: Sedov 2D lost 24% of its energy).
 enum class Viscosity { radial, full };
 
-/// Trivially copyable: captured by value.
+/// The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term's strength
+/// and β the weight of the compression in its signal velocity. Trivially copyable: captured by value.
 struct Dissipation {
-    Real alpha_rho = 0.5, beta_rho = 1.0;
-    Real alpha_v = 1.0, beta_v = 2.0;
-    Real alpha_u = 0.5, beta_u = 1.0;
+    Real alpha_rho = 0.5;  ///< strength of the density diffusion (0 switches it off)
+    Real beta_rho  = 1.0;  ///< compression weight in the density diffusion's signal velocity
+    Real alpha_v   = 1.0;  ///< strength of the artificial viscosity
+    Real beta_v    = 2.0;  ///< compression weight in the viscosity's signal velocity
+    Real alpha_u   = 0.5;  ///< strength of the artificial conductivity
+    Real beta_u    = 1.0;  ///< compression weight in the conductivity's signal velocity
     bool conductivity_across_parts = true;  ///< false drops the α_u term for pairs whose part_id differs
-    Viscosity viscosity            = Viscosity::radial;
+    Viscosity viscosity            = Viscosity::radial;  ///< direction of the viscous force
 };
 static_assert(std::is_trivially_copyable_v<Dissipation>, "Dissipation is captured by value (DEV-02)");
 

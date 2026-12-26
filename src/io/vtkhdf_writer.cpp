@@ -1,5 +1,6 @@
-// VTKHDF output: the HDF5 skeleton on rank 0, then the per-point datasets through PDI decl_hdf5
-// (spec §11, ADR 0007).
+/// \file
+/// VTKHDF output: the HDF5 skeleton on rank 0, then the per-point datasets through PDI decl_hdf5
+/// (spec §11, ADR 0007).
 #include "io/vtkhdf_writer.hpp"
 
 #include <hdf5.h>
@@ -18,6 +19,7 @@
 namespace sphiros::io {
 namespace {
 
+/// The VTK cell type of a single point (VTK_VERTEX): each Particle is one cell.
 constexpr std::uint8_t kVtkVertex = 1;
 
 /// The PDI data descriptor a point-data array of `components` components is exposed through.
@@ -104,9 +106,10 @@ std::string pdiConfiguration() {
            datasets + "    write:\n" + writes;
 }
 
-PC_tree_t g_config;
-bool g_session = false;
+PC_tree_t g_config;      ///< io's PDI configuration, parsed by PdiSession
+bool g_session = false;  ///< whether a PdiSession exists
 
+/// Throws "writeVTKHDF: PDI <what>: <PDI's message>" unless status is PDI_OK.
 void check(PDI_status_t status, const char* what) {
     if (status != PDI_OK) throw std::runtime_error(std::string("writeVTKHDF: PDI ") + what + ": " + PDI_errmsg());
 }
@@ -120,23 +123,26 @@ void expose(const char* name, const T* value) {
 /// Closes an HDF5 identifier on scope exit.
 class Handle {
    public:
+    /// Owns `id`, closed with `close` (negative: nothing to close).
     Handle(hid_t id, herr_t (*close)(hid_t)) : id_(id), close_(close) {}
     /// As above, throwing "cannot <what>" when the identifier is invalid.
     Handle(hid_t id, herr_t (*close)(hid_t), const std::string& what) : Handle(id, close) {
         if (id_ < 0) throw std::runtime_error("cannot " + what);
     }
-    Handle(const Handle&)            = delete;
-    Handle& operator=(const Handle&) = delete;
+    Handle(const Handle&)            = delete;  ///< not copyable: one owner per identifier
+    Handle& operator=(const Handle&) = delete;  ///< not copyable: one owner per identifier
+    /// Closes the identifier, if valid.
     ~Handle() {
         if (id_ >= 0) close_(id_);
     }
-    hid_t get() const { return id_; }
+    hid_t get() const { return id_; }  ///< the identifier
 
    private:
-    hid_t id_;
-    herr_t (*close_)(hid_t);
+    hid_t id_;                ///< the identifier (negative: invalid)
+    herr_t (*close_)(hid_t);  ///< the HDF5 function that closes it
 };
 
+/// Writes a fixed-length string attribute `name` = value on an HDF5 object.
 void stringAttribute(hid_t object, const char* name, const std::string& value) {
     const std::string what = std::string("write attribute ") + name;
     const Handle type(H5Tcopy(H5T_C_S1), H5Tclose, what);

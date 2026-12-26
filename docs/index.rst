@@ -18,7 +18,8 @@ and is validated against exact solutions.
 * :doc:`theory/index`: the equations and their discretisation.
 * :doc:`validation/index`: accuracy and convergence against exact solutions.
 * :doc:`developer/index`: architecture, extending, testing.
-* :doc:`api/index`: the C++ reference.
+* :doc:`api/index`: the public C++ interface; :doc:`developer/cpp_reference` for the complete Doxygen
+  reference.
 
 .. toctree::
    :maxdepth: 2

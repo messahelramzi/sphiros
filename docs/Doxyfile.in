@@ -1,24 +1,45 @@
-# Doxygen for the API reference (build ticket 16). Configured by docs/CMakeLists.txt; Breathe reads the
-# XML into the Sphinx pages under docs/api/. Only malformed documentation is a warning (and an error):
-# undocumented entities are not reported (ticket 16 lists them as follow-up).
+# Doxygen for the C++ reference. Configured by docs/CMakeLists.txt. Two outputs:
+#  - XML, which Breathe reads into the Sphinx pages under docs/api/;
+#  - a complete standalone HTML reference (every entity, private ones included, the sources and the
+#    graphs), copied to <site>/doxygen/ and linked from the developer guide.
+# Only malformed documentation is a warning (and an error).
 PROJECT_NAME           = "SPHiros"
 PROJECT_NUMBER         = @PROJECT_VERSION@
 PROJECT_BRIEF          = "A portable (CPU-GPU) MPI + Kokkos SPH hydrocode"
-INPUT                  = @PROJECT_SOURCE_DIR@/src
-FILE_PATTERNS          = *.hpp *.cpp
+INPUT                  = @PROJECT_SOURCE_DIR@/docs/doxygen_mainpage.md @PROJECT_SOURCE_DIR@/src
+FILE_PATTERNS          = *.hpp *.cpp *.md
 RECURSIVE              = YES
 STRIP_FROM_PATH        = @PROJECT_SOURCE_DIR@/src
 STRIP_FROM_INC_PATH    = @PROJECT_SOURCE_DIR@/src
 FULL_PATH_NAMES        = YES
 OUTPUT_DIRECTORY       = @SPHIROS_DOXYGEN_DIR@
-GENERATE_HTML          = NO
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_TREEVIEW      = YES
+SEARCHENGINE           = YES
+SERVER_BASED_SEARCH    = NO
+HTML_COLORSTYLE        = LIGHT
+TIMESTAMP              = NO
+DISABLE_INDEX          = NO
+FULL_SIDEBAR           = NO
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+REFERENCES_LINK_SOURCE = YES
+VERBATIM_HEADERS       = YES
+USE_MATHJAX            = NO
 GENERATE_LATEX         = NO
 GENERATE_XML           = YES
 XML_PROGRAMLISTING     = NO
 EXTRACT_ALL            = YES
 EXTRACT_STATIC         = YES
-EXTRACT_PRIVATE        = NO
-EXTRACT_ANON_NSPACES   = NO
+EXTRACT_PRIVATE        = YES
+EXTRACT_PRIV_VIRTUAL   = YES
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_PACKAGE        = YES
+EXTRACT_ANON_NSPACES   = YES
 JAVADOC_AUTOBRIEF      = YES
 MARKDOWN_SUPPORT       = YES
 BUILTIN_STL_SUPPORT    = YES
@@ -35,4 +56,19 @@ MACRO_EXPANSION        = YES
 EXPAND_ONLY_PREDEF     = YES
 PREDEFINED             = KOKKOS_FUNCTION= KOKKOS_INLINE_FUNCTION=inline KOKKOS_FORCEINLINE_FUNCTION=inline \
                          "KOKKOS_LAMBDA=[=]" "KOKKOS_CLASS_LAMBDA=[=, *this]"
-HAVE_DOT               = NO
+# Graphs (Graphviz): inheritance, collaboration, includes, directories and calls, as SVG.
+HAVE_DOT               = @SPHIROS_DOXYGEN_HAVE_DOT@
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+DOT_NUM_THREADS        = 0
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+TEMPLATE_RELATIONS     = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+DIRECTORY_GRAPH        = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+GRAPHICAL_HIERARCHY    = YES
+DOT_GRAPH_MAX_NODES    = 60
+MAX_DOT_GRAPH_DEPTH    = 3

@@ -1,5 +1,6 @@
-// From the parsed input to the Spatial solver's config (spec §4.4): the one place `input` meets
-// `spatial_solvers`, so neither depends on the other.
+/// \file
+/// From the parsed input to the Spatial solver's config (spec §4.4): the one place `input` meets
+/// `spatial_solvers`, so neither depends on the other.
 #pragma once
 
 #include <mpi.h>

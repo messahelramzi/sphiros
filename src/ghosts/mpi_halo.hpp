@@ -1,21 +1,22 @@
-// The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send-lists from a
-// DistributedTree once per step, both halo points over the same lists.
-//
-//  - Halo point 1: remoteNeighbours gives the (rank, index) of every remote Owned Particle this rank
-//    needs; the requests go to their owners (MPI_Alltoall of counts, MPI_Alltoallv of indices), which
-//    keep them as their send-lists. The MPI ghosts land after the Owned Particles in (source rank,
-//    source index) order.
-//  - Halo point 2: the halo-point-2 fields (Ω, ∇v) over the same lists, into the same slots.
-//  - Packing and unpacking run on the device into one contiguous buffer, a row of every halo field per
-//    requested Particle, so each destination's rows are one contiguous segment: one MPI_Isend /
-//    MPI_Irecv per neighbour rank and halo point. Each field starts at a multiple of 8 bytes in a row.
-//    Buffers persist between steps. They are staged through the host unless SPHIROS_GPU_AWARE_MPI is
-//    set (a build option, off by default).
-//
-// Every rank must hold the same ParticleOptions (the same fields, so the same row layout): the
-// one-time partition and the restart give every rank the input's options.
-//
-// On one rank there are no MPI ghosts and nothing is communicated.
+/// \file
+/// The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send-lists from a
+/// DistributedTree once per step, both halo points over the same lists.
+///
+///  - Halo point 1: remoteNeighbours gives the (rank, index) of every remote Owned Particle this rank
+///    needs; the requests go to their owners (MPI_Alltoall of counts, MPI_Alltoallv of indices), which
+///    keep them as their send-lists. The MPI ghosts land after the Owned Particles in (source rank,
+///    source index) order.
+///  - Halo point 2: the halo-point-2 fields (Ω, ∇v) over the same lists, into the same slots.
+///  - Packing and unpacking run on the device into one contiguous buffer, a row of every halo field per
+///    requested Particle, so each destination's rows are one contiguous segment: one MPI_Isend /
+///    MPI_Irecv per neighbour rank and halo point. Each field starts at a multiple of 8 bytes in a row.
+///    Buffers persist between steps. They are staged through the host unless SPHIROS_GPU_AWARE_MPI is
+///    set (a build option, off by default).
+///
+/// Every rank must hold the same ParticleOptions (the same fields, so the same row layout): the
+/// one-time partition and the restart give every rank the input's options.
+///
+/// On one rank there are no MPI ghosts and nothing is communicated.
 #pragma once
 
 #include <mpi.h>
@@ -72,6 +73,8 @@ struct UnpackRows {
 
 }  // namespace detail
 
+/// The MPI halo: copies the Owned Particles other ranks need into their ghost slots, over send-lists
+/// built once per step from a distributed tree; halo point 2 sends Ω and ∇v over the same lists.
 template <int D>
 class MPIHalo {
    public:
@@ -104,6 +107,8 @@ class MPIHalo {
     }
 
    private:
+    /// Halo point 1's set-up: which remote Particles this rank needs, sent to their owners as their
+    /// send-lists (counts by MPI_Alltoall, indices by MPI_Alltoallv), and the receive layout.
     void buildSendLists(const Particles<D>& particles, Real kappa) {
         const Kokkos::View<RemoteKey*> keys = remoteNeighbours<D>(particles, kappa, comm_);
         const auto host_keys = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, keys);
@@ -151,6 +156,8 @@ class MPIHalo {
         return (bytes + sizeof(detail::HaloWord) - 1) / sizeof(detail::HaloWord) * sizeof(detail::HaloWord);
     }
 
+    /// Packs the fields of halo point `point` for the send-lists, exchanges them with the neighbour ranks
+    /// and unpacks them into the ghost slots.
     void exchange(Particles<D>& particles, HaloPoint point) {
         const auto selected = [&](const FieldDescriptor& field) {
             return field.halo == point && particles.allocated(field.group);
@@ -220,9 +227,10 @@ class MPIHalo {
             buffer = Kokkos::View<detail::HaloWord*>(Kokkos::view_alloc(Kokkos::WithoutInitializing, std::string(label)), words);
     }
 
+    /// The host mirror type of a halo buffer.
+    using HostBuffer = Kokkos::View<detail::HaloWord*>::host_mirror_type;
     /// The buffer MPI reads or writes: the device View itself with GPU-aware MPI, else its persistent
     /// host mirror (resized with the device buffer).
-    using HostBuffer = Kokkos::View<detail::HaloWord*>::host_mirror_type;
     static auto stage(const Kokkos::View<detail::HaloWord*>& device, HostBuffer& host) {
         if constexpr (SPHIROS_GPU_AWARE_MPI) {
             return device;
@@ -232,13 +240,19 @@ class MPIHalo {
         }
     }
 
-    MPI_Comm comm_;
-    int size_                    = 1;
-    std::size_t first_ghost_slot_ = 0, n_recv_total_ = 0;
-    std::vector<int> send_counts_, recv_counts_, send_offsets_, recv_offsets_;
-    Kokkos::View<int*> send_index_{"sphiros::MPIHalo::send_index", 0};
-    Kokkos::View<detail::HaloWord*> send_{"sphiros::MPIHalo::send", 0}, recv_{"sphiros::MPIHalo::recv", 0};
-    HostBuffer send_host_, recv_host_;
+    MPI_Comm comm_;                     ///< the ranks sharing the Particles
+    int size_                     = 1;  ///< the number of ranks in comm_
+    std::size_t first_ghost_slot_ = 0;  ///< the store slot of the first MPI ghost (n_owned at halo point 1)
+    std::size_t n_recv_total_     = 0;  ///< the number of MPI ghosts received
+    std::vector<int> send_counts_;      ///< per rank, the Particles sent to it
+    std::vector<int> recv_counts_;      ///< per rank, the Particles received from it
+    std::vector<int> send_offsets_;     ///< per rank, its first entry in send_index_
+    std::vector<int> recv_offsets_;     ///< per rank, its first ghost among the received
+    Kokkos::View<int*> send_index_{"sphiros::MPIHalo::send_index", 0};  ///< the send-lists: local indices, rank after rank
+    Kokkos::View<detail::HaloWord*> send_{"sphiros::MPIHalo::send", 0};  ///< the packed send buffer
+    Kokkos::View<detail::HaloWord*> recv_{"sphiros::MPIHalo::recv", 0};  ///< the packed receive buffer
+    HostBuffer send_host_;  ///< send_'s host mirror (without GPU-aware MPI)
+    HostBuffer recv_host_;  ///< recv_'s host mirror (without GPU-aware MPI)
 };
 
 }  // namespace sphiros

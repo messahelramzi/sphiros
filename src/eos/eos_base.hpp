@@ -1,5 +1,6 @@
-// The EOS extension point (spec §4, §4.1; ADR 0002): per-point device functions only. No EOS launches a
-// kernel; the Spatial solver calls eval() from its own kernels (DEV-03).
+/// \file
+/// The EOS extension point (spec §4, §4.1; ADR 0002): per-point device functions only. No EOS launches a
+/// kernel; the Spatial solver calls eval() from its own kernels (DEV-03).
 #pragma once
 
 #include <Kokkos_Macros.hpp>
@@ -16,8 +17,8 @@ namespace sphiros {
 
 /// Pressure and speed of sound at one point.
 struct PressureSound {
-    Real p;
-    Real c;
+    Real p;  ///< pressure
+    Real c;  ///< speed of sound
 };
 
 /// CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06).
@@ -29,6 +30,7 @@ struct EOSBase {
     KOKKOS_FUNCTION Real energyFromPressure(Real rho, Real p) const { return impl().energyFromPressureImpl(rho, p); }
 
    private:
+    /// The derived type (CRTP).
     KOKKOS_FUNCTION const Impl& impl() const { return static_cast<const Impl&>(*this); }
 };
 

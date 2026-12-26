@@ -1,4 +1,5 @@
-// Compile-time backstop for the configure-time Kokkos checks (cmake/SPHirosKokkosChecks.cmake).
+/// \file
+/// Compile-time backstop for the configure-time Kokkos checks (cmake/SPHirosKokkosChecks.cmake).
 #pragma once
 
 #include <Kokkos_Macros.hpp>

@@ -1,5 +1,6 @@
-// Closed compile-time type lists (ADR 0004). A type's index in its family's list is its tag.
-// Compile-time only: no std::tuple, nothing here exists at run time.
+/// \file
+/// Closed compile-time type lists (ADR 0004). A type's index in its family's list is its tag.
+/// Compile-time only: no std::tuple, nothing here exists at run time.
 #pragma once
 
 #include <cstddef>
@@ -7,9 +8,10 @@
 
 namespace sphiros {
 
+/// A closed list of types, known at compile time; a type's index in it is its tag.
 template <class... Ts>
 struct TypeList {
-    static constexpr std::size_t size = sizeof...(Ts);
+    static constexpr std::size_t size = sizeof...(Ts);  ///< the number of types
 };
 
 namespace detail {

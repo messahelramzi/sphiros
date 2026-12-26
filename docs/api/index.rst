@@ -1,8 +1,10 @@
 API reference
 =============
 
-The C++ reference, generated from the comments in ``src/`` by Doxygen and Breathe, one page per
-module. Modules depend inward only, in the order listed (:doc:`../developer/architecture`).
+The public C++ interface, generated from the comments in ``src/`` by Doxygen and Breathe, one page per
+module. Modules depend inward only, in the order listed (:doc:`../developer/architecture`). The
+complete reference, internals, sources and graphs included, is Doxygen's own
+(:doc:`../developer/cpp_reference`).
 
 .. toctree::
    :maxdepth: 1

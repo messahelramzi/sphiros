@@ -1,17 +1,18 @@
-// Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout, written through
-// PDI, that a run restarts from exactly.
-//
-//  - Content, as float64 point data: every constant, evolved and cross-step field and the previous
-//    rates (inCheckpoint), with x, global id and part_id as in output; as FieldData, the clock: time,
-//    step, dt_{n−1} and the CFL bound at tⁿ, plus the dimension and a format marker.
-//  - Written at the observe point, so the fields are those at tⁿ: f^{n−½}, f'ⁿ, fⁿ and xⁿ. The restart
-//    then makes step n's update with no extra rate evaluation.
-//  - Files `<prefix>_SSSSSSSS.vtkhdf`, SSSSSSSS the step. `every: {steps: n}` writes at steps n, 2n, …;
-//    `every: {time: τ}` at the first observation at or after each kτ. Checkpoints never shorten dt
-//    (user, 2026-12-25), so turning them on or off leaves the solution unchanged. Only the `keep` latest
-//    are kept.
-//  - Read in two phases (the count, then the data), each rank a contiguous block of the file whatever
-//    the rank count that wrote it; the one-time partition then redistributes the blocks.
+/// \file
+/// Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout, written through
+/// PDI, that a run restarts from exactly.
+///
+///  - Content, as float64 point data: every constant, evolved and cross-step field and the previous
+///    rates (inCheckpoint), with x, global id and part_id as in output; as FieldData, the clock: time,
+///    step, dt_{n−1} and the CFL bound at tⁿ, plus the dimension and a format marker.
+///  - Written at the observe point, so the fields are those at tⁿ: f^{n−½}, f'ⁿ, fⁿ and xⁿ. The restart
+///    then makes step n's update with no extra rate evaluation.
+///  - Files `<prefix>_SSSSSSSS.vtkhdf`, SSSSSSSS the step. `every: {steps: n}` writes at steps n, 2n, …;
+///    `every: {time: τ}` at the first observation at or after each kτ. Checkpoints never shorten dt
+///    (user, 2026-12-25), so turning them on or off leaves the solution unchanged. Only the `keep` latest
+///    are kept.
+///  - Read in two phases (the count, then the data), each rank a contiguous block of the file whatever
+///    the rank count that wrote it; the one-time partition then redistributes the blocks.
 #pragma once
 
 #include <mpi.h>
@@ -72,6 +73,8 @@ std::vector<FieldId> checkpointFields(const Particles<D>& particles) {
 
 }  // namespace detail
 
+/// The `checkpoint` observer: writes the restart files at the configured steps or times, every rank
+/// its own Particles into one VTKHDF file per checkpoint, and deletes all but the `keep` latest.
 template <int D>
 class CheckpointWriter {
    public:
@@ -90,8 +93,8 @@ class CheckpointWriter {
         if (resume && rank_ == 0) adoptEarlier(resume->step);
     }
 
-    CheckpointWriter(const CheckpointWriter&)            = delete;  // observer() captures this
-    CheckpointWriter& operator=(const CheckpointWriter&) = delete;
+    CheckpointWriter(const CheckpointWriter&)            = delete;  ///< not copyable: observer() captures this
+    CheckpointWriter& operator=(const CheckpointWriter&) = delete;  ///< not copyable: observer() captures this
 
     /// The file of the checkpoint at `step`.
     std::string path(std::int64_t step) const {
@@ -132,6 +135,7 @@ class CheckpointWriter {
     }
 
    private:
+    /// The tolerance on t when comparing it with a multiple of τ: 1e-9 τ.
     Real slack() const { return 1e-9 * *config_.every.time; }
 
     /// The k of the first multiple kτ after t.
@@ -139,6 +143,7 @@ class CheckpointWriter {
         return static_cast<std::int64_t>(std::floor((t + slack()) / *config_.every.time)) + 1;
     }
 
+    /// Whether a checkpoint is due at c (and, by time, moves on to the next multiple).
     bool due(const Clock& c) {
         if (config_.every.steps) return c.step > 0 && c.step % *config_.every.steps == 0;
         if (!config_.every.time || c.time + slack() < static_cast<Real>(next_k_) * *config_.every.time) return false;
@@ -165,20 +170,20 @@ class CheckpointWriter {
         for (const auto& f : found) written_.push_back(f.second);
     }
 
-    input::CheckpointConfig config_;
-    std::string units_;
-    MPI_Comm comm_;
-    int rank_            = 0;
-    std::int64_t next_k_ = 0;
-    io::VTKHDFStaging<D> staging_;
+    input::CheckpointConfig config_;  ///< the `checkpoint` section
+    std::string units_;               ///< the Units attribute of every file
+    MPI_Comm comm_;                   ///< the ranks writing each file together
+    int rank_            = 0;         ///< this rank in comm_
+    std::int64_t next_k_ = 0;         ///< by time: the k of the next checkpoint time kτ
+    io::VTKHDFStaging<D> staging_;    ///< the host copies written from
     std::deque<std::string> written_;  ///< rank 0: the files counted by keep, oldest first
 };
 
 /// What a restart starts from.
 template <int D>
 struct Restored {
-    Particles<D> particles;
-    Clock clock;
+    Particles<D> particles;  ///< this rank's block of the checkpoint's Particles, before the partition
+    Clock clock;             ///< the clock at the checkpoint's tⁿ
 };
 
 /// Reads this rank's contiguous block of the checkpoint at `path` into a store with `options` (the

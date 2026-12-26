@@ -1,12 +1,13 @@
-// The density initialiser (spec §7.5): optional, at start-up after the partition, default `none`.
-//
-//  1. For each Owned Particle, a Newton solve for h of η^D m_i / h^D = Σ_j m_j W(r_ij, h), starting from
-//     h = η (m_i/ρ_i)^{1/D}; then ρ_i = m_i (η/h_i)^D. The ghosts and the BVH are rebuilt every
-//     iteration, because the reach κh changes. The loop stops when the largest relative change of h
-//     (over every rank) is below the tolerance; not converging in max_iterations is a start-up error.
-//  2. An optional Shepard filter: ρ_i ← ρ_i / Σ_j V_j W(r_ij, h_i), V_j = m_j/ρ_j.
-//  3. The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i).
-// The sums run over every neighbour (any Part, ghosts included), the self term included.
+/// \file
+/// The density initialiser (spec §7.5): optional, at start-up after the partition, default `none`.
+///
+///  1. For each Owned Particle, a Newton solve for h of η^D m_i / h^D = Σ_j m_j W(r_ij, h), starting from
+///     h = η (m_i/ρ_i)^{1/D}; then ρ_i = m_i (η/h_i)^D. The ghosts and the BVH are rebuilt every
+///     iteration, because the reach κh changes. The loop stops when the largest relative change of h
+///     (over every rank) is below the tolerance; not converging in max_iterations is a start-up error.
+///  2. An optional Shepard filter: ρ_i ← ρ_i / Σ_j V_j W(r_ij, h_i), V_j = m_j/ρ_j.
+///  3. The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i).
+/// The sums run over every neighbour (any Part, ghosts included), the self term included.
 #pragma once
 
 #include <Kokkos_Core.hpp>
@@ -30,9 +31,9 @@ namespace sphiros {
 
 /// The initialiser's options (input `solver.initial_density` with method summation).
 struct DensitySummation {
-    bool shepard         = true;
-    Real tolerance       = 1.0e-10;
-    int max_iterations   = 50;
+    bool shepard         = true;     ///< apply the Shepard filter after the Newton solve
+    Real tolerance       = 1.0e-10;  ///< the relative tolerance of the Newton solve for h
+    int max_iterations   = 50;       ///< the Newton solve's iteration limit
 };
 
 namespace detail {

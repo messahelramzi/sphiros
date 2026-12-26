@@ -2,12 +2,13 @@ Writing documentation
 =====================
 
 This documentation is Sphinx (reStructuredText, plus Markdown through MyST for the ADRs, the coding
-standard and the glossary), with the C++ reference from Doxygen through Breathe. Build it with
+standard and the glossary), with the C++ reference from Doxygen, through Breathe and as Doxygen's own HTML. Build it with
 ``cmake --build build --target doc`` (:doc:`../user/install`); warnings are errors in both tools.
 
 ``docs/``
    ``conf.py``, the pages (``user/``, ``theory/``, ``validation/``, ``developer/``, ``api/``) and
-   ``Doxyfile.in``. The ADRs (``docs/adr/``) and ``docs/standards/device-code.md`` are pages as they
+   ``Doxyfile.in``, ``doxygen_mainpage.md`` (the Doxygen reference's front page) and
+   ``check_doc_coverage.py``. The ADRs (``docs/adr/``) and ``docs/standards/device-code.md`` are pages as they
    stand; ``GLOSSARY.md`` and ``CONTRIBUTING.md`` are included from the repository root.
 
 ``docs/_ext/``
@@ -16,9 +17,12 @@ standard and the glossary), with the C++ reference from Doxygen through Breathe.
    ``src/`` (a new module must be given a summary there).
 
 Code comments
-   Doxygen reads ``///`` comments in ``src/``: a brief first sentence, then details. Undocumented
-   members are not warnings, but malformed comments are errors. Symbols Doxygen cannot place (such
-   as specialisations of ArborX traits) are fenced with ``/// \cond`` … ``/// \endcond``.
+   Doxygen reads ``///`` comments in ``src/``: a brief first sentence, then details. Every file opens
+   with a ``/// \file`` block, and every class, member, function, alias and constant has a comment:
+   ``docs/check_doc_coverage.py`` fails the build on any that has none, outside the ``detail``
+   namespaces. Malformed comments are errors too. Symbols Doxygen cannot place (such as
+   specialisations of ArborX traits) are fenced with ``/// \cond`` … ``/// \endcond``. Both C++
+   references read these comments (:doc:`cpp_reference`).
 
 The input reference
    Each key is a ``.. confval::`` entry with its path, ``:type:`` and ``:default:``; refer to one

@@ -33,11 +33,11 @@ jobs:
     
     # LaTeX renders the documentation's maths (latex + dvisvgm) and builds its PDF (XeLaTeX with GNU
     # FreeFont, through latexmk; docs/conf.py).
-    - name: Install LaTeX
+    - name: Install LaTeX and Graphviz
       run: |
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended texlive-xetex fonts-freefont-otf dvisvgm latexmk
+            texlive-fonts-recommended texlive-xetex fonts-freefont-otf dvisvgm latexmk graphviz
 
     - name: Create and install Spack environment
       shell: spack-sh {0}

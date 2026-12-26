@@ -1,5 +1,6 @@
-// The closed list of EOS types in this build (ADR 0004). To add a type: write its class, satisfying
-// EOSType, and add it here. Its index in the list is its tag.
+/// \file
+/// The closed list of EOS types in this build (ADR 0004). To add a type: write its class, satisfying
+/// EOSType, and add it here. Its index in the list is its tag.
 #pragma once
 
 #include <Kokkos_Macros.hpp>
@@ -18,6 +19,7 @@ namespace sphiros {
 template <EOSType... Ts>
 using EOSTypeList = TypeList<Ts...>;
 
+/// Every EOS type of this build; a type's index here is its tag in the input and the files.
 using EOSTypes = EOSTypeList<IdealGas, StiffenedGas>;
 
 /// Every EOS instance of a Simulation, captured by value into the EOS stage.
