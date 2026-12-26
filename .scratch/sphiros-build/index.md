@@ -21,10 +21,9 @@ Build tickets sliced from §15 of the [architecture spec](../sphiros-architectur
 | 15 | [Restart check in 2D and 3D](issues/15-restart-2d-3d.md) | 13, 14 |
 | 16 | [User and developer documentation (Sphinx + Doxygen)](issues/16-documentation.md) | 14, 15 |
 | 17 | [The `mass` and `volume` discretisations](issues/17-mass-and-volume-discretisations.md) | 14, 16 |
-| 18 | [The gradient group and the Newtonian viscous fluid](issues/18-newtonian-viscous-fluid.md) | 17 |
 
 **First takeable:** 01. Then 02, 03 and 04 in parallel.
 
-**Next takeable:** 18 (01–17 done; the density initialiser came with ticket 11's tooling).
+**Next takeable:** none yet (01–17 done; the density initialiser came with ticket 11's tooling).
 
-**Not yet ticketed:** the solid material models (hypoelastic, J2, artificial stress), after 18; JWL, Tait and Grüneisen EOS for Fortran cases 04–06.
+**Not yet ticketed:** material models beyond Inviscid (Newtonian, hypoelastic, J2, artificial stress); JWL, Tait and Grüneisen EOS for Fortran cases 04–06.
