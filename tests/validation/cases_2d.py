@@ -12,8 +12,10 @@ resolutions (Particles per unit length along x), so their convergence orders com
     (alpha_rho: 0, user 2026-12-25): with the default 0.5 the interior pressure falls to an eighth of the
     exact plateau at n = 100 and the pressure L1 grows with resolution (spec §12).
 
-Both run with the default, energy-conserving radial viscosity (spec §7.4). Planar Sod runs with each
-discretisation (build ticket 17): its masses differ across the contact, where the three differ.
+Both run with the default, energy-conserving radial viscosity (spec §7.4) and with the initial density
+smoothing (initial_density: {method: summation, shepard: true}, user 2026-12-27): it keeps each
+Particle's pressure and recomputes u at the smoothed density. Planar Sod runs with each discretisation
+(build ticket 17): its masses differ across the contact, where the three differ.
 """
 from dataclasses import dataclass
 from functools import cached_property
@@ -30,7 +32,8 @@ MIRRORS_BOX = ("[ {{point: [0.0, 0.0], normal: [-1.0, 0.0], type: slip}}, "
                "{{point: [0.0, {top!r}], normal: [0.0, 1.0], type: slip}} ]")
 
 
-def _yaml(name, eos, parts, lattice, cfl, end_time, top, prefix, dissipation=None, discretisation="number_density"):
+def _yaml(name, eos, parts, lattice, cfl, end_time, top, prefix, dissipation=None, discretisation="number_density",
+          summation=True):
     return "\n".join([
         f"simulation:       {{name: {name}, dimension: 2, units: SI}}",
         f"eos:              [ {eos} ]",
@@ -41,6 +44,7 @@ def _yaml(name, eos, parts, lattice, cfl, end_time, top, prefix, dissipation=Non
         *lattice,
         f"solver:           {{discretisation: {discretisation}, kernel: {{type: gaussian, eta: 1.2}}"
         + (f", dissipation: {{{', '.join(f'{k}: {v!r}' for k, v in sorted(dissipation.items()))}}}" if dissipation else "")
+        + (", initial_density: {method: summation, shepard: true}" if summation else "")
         + "}",
         f"time_integration: {{scheme: leapfrog, cfl: {cfl!r}, end_time: {end_time!r}}}",
         "boundaries:",
@@ -62,12 +66,13 @@ class PlanarSod2D:
     right: tuple = (0.125, 0.1)
     gated: tuple = ("rho", "v", "p", "u")  # fields of the regression gate
     planar: bool = True  # v_y must stay 0
-    discretisations: tuple = ("number_density", "mass", "volume")  # gated; the masses differ across the contact
+    discretisations: tuple = ("number_density", "mass", "volume")  # run; the masses differ across the contact
+    order_gated: tuple = ("number_density",)  # mass and volume: orders reported (test_gates_2d.py)
 
     def particles(self, n):
         return n * round(n * self.height)
 
-    def yaml(self, n, prefix, discretisation="number_density"):
+    def yaml(self, n, prefix, discretisation="number_density", summation=True):
         s = 1.0 / n
         lattice = []
         for part, lo, hi, (rho, p) in (("left", 0.0, 0.5, self.left), ("right", 0.5, 1.0, self.right)):
@@ -76,7 +81,8 @@ class PlanarSod2D:
                            f"state: {{rho: {rho!r}, u: {u!r}}}}}")
         return _yaml(self.name, f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
                      "{name: left, eos: gas, material_model: inviscid}, {name: right, eos: gas, material_model: inviscid}",
-                     lattice, self.cfl, self.end_time, self.height, prefix, discretisation=discretisation)
+                     lattice, self.cfl, self.end_time, self.height, prefix, discretisation=discretisation,
+                     summation=summation)
 
     def exact(self, state):
         """ρ, v (the x component; the Particle's v is its v_x), p, u at the Particles."""
@@ -104,11 +110,12 @@ class Sedov2D:
     dissipation: tuple = (("alpha_rho", 0.0),)  # (key, value) pairs: the dataclass is frozen
     planar: bool = False
     discretisations: tuple = ("number_density",)  # one mass: mass is number_density; volume is not gated here
+    order_gated: tuple = ("number_density",)
 
     def particles(self, n):
         return n * n
 
-    def yaml(self, n, prefix):
+    def yaml(self, n, prefix, summation=True):
         s, k = 1.0 / n, self.hot
         u0 = internal_energy(self.gamma, 0.0, self.rho0, self.p0)
         u_hot = (self.energy / 4.0) / (k * k * self.rho0 * s * s)  # lattice mass: ρ s^D
@@ -118,7 +125,7 @@ class Sedov2D:
                    f"state: {{rho: {self.rho0!r}, u: {u!r}}}}}" for x0, y0, x1, y1, u in boxes]
         return _yaml(self.name, f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
                      "{name: gas, eos: gas, material_model: inviscid}", lattice, self.cfl, self.end_time, 1.0, prefix,
-                     dict(self.dissipation))
+                     dict(self.dissipation), summation=summation)
 
     @cached_property
     def solution(self):

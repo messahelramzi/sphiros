@@ -5,7 +5,9 @@ Seven Riemann problems: six two-material shock tubes (cases 01–03: air–air, 
 water–air; cases 04–06: a detonation-products explosive against air, Tait water and Grüneisen water)
 and ``examples/sod.yaml`` itself. Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
 450 to 3600, its own layout with every spacing divided by 2, 4, 8), with slip walls at both ends.
-The cases and the gates are in ``tests/validation/cases_1d.py`` and ``test_gates_1d.py``. Cases
+The cases and the gates are in ``tests/validation/cases_1d.py`` and ``test_gates_1d.py``. Every
+gated run, with each discretisation, starts with the initial density smoothing
+(``initial_density: {method: summation, shepard: true}``); the runs without it are reported. Cases
 01–03 and Sod have the closed-form exact solution of stiffened gases; cases 04–06 the general-EOS
 solver of :doc:`exact`.
 
@@ -160,8 +162,8 @@ Riemann problem still holds at t_end.
 Findings
 --------
 
-* **Every gate passes.** Observed orders (ρ, p): Sod 0.74, 1.02; case 01 0.51, 0.98; case 02 0.58,
-  0.69; case 03 0.51, 0.85; case 04 0.84, 0.98; case 05 0.63, 0.77; case 06 0.68, 0.96.
+* **Every gate passes.** Observed orders (ρ, p): Sod 0.77, 0.98; case 01 0.51, 0.98; case 02 0.58,
+  0.70; case 03 0.51, 0.85; case 04 0.83, 0.98; case 05 0.64, 0.77; case 06 0.68, 0.97.
 * **The explosive cases** converge at least as well as the stiffened-gas ones, with the internal
   energy the slowest field (order 0.46 on case 05, where it carries the contact's start-up error, and
   0.53 on case 06; it is not gated). Case 04's mass ratio of 1358 runs only with a time step small
@@ -170,13 +172,14 @@ Findings
   and 03 is lower on every rung; on case 03 at 3200 Particles, ρ 0.53 against 3.1, u 2.7e2 against
   3.4e3, p 6.3e5 against 8.9e5, and the orders rise to about 1. It is the recommended setting for
   multi-material runs; the default stays ``true``.
-* **The density initialiser** (``initial_density: summation``) is neutral on cases 01–03 (every
-  L1 within 1 % at 3200 Particles) and slightly better on Sod (v 2.3e-3 against 2.8e-3 at 3600).
-  With ``number_density`` its sum is weighted by the Particle's own mass, as Ω is; until build
-  ticket 17 it used the neighbours' masses, and was worse on 01 and 03.
+* **The initial density smoothing** (``initial_density: summation``), with which every gated run
+  starts, is neutral for ``number_density`` on cases 01–06 (every L1 within 3 % at 3200 Particles)
+  and better on Sod (v 20 % lower at 3600). Its ``number_density`` sum is weighted by the Particle's
+  own mass, as Ω is; ``mass`` and ``volume`` weight it by the neighbours' masses, which smears a
+  contact's mass jump (below).
 
-These variants run in the suite for cases 01–03 and Sod and appear in its report; only the defaults
-and the discretisations below are gated.
+The runs without the smoothing and with ``conductivity_across_parts: false`` are in the suite's
+report for cases 01–03 and Sod; only the defaults and the discretisations below are gated.
 
 .. _validation-discretisations:
 
@@ -185,7 +188,8 @@ The three discretisations
 
 Every case also runs with ``discretisation: mass`` and ``volume`` (:doc:`../theory/equations`), with
 the same gates and baselines of their own. The tables give each discretisation's L1 at the finest
-rung and its observed orders; the figures above are ``number_density``'s.
+rung and its observed orders; the figures above are ``number_density``'s, all with the initial
+density smoothing.
 
 .. rubric:: Sod (equal masses)
 
@@ -199,7 +203,7 @@ rung and its observed orders; the figures above are ``number_density``'s.
 
 .. include:: _generated/compare_02_water_water.rst
 
-.. rubric:: Case 03: water–air (masses 20:1); ``volume`` with the density summation
+.. rubric:: Case 03: water–air (masses 20:1)
 
 .. include:: _generated/compare_03_water_air.rst
 
@@ -219,7 +223,10 @@ rung and its observed orders; the figures above are ``number_density``'s.
   ``mass`` gives exactly the ``number_density`` errors; ``volume`` differs only slightly (its weights
   are volumes, which the densities make unequal).
 * **Across a mass jump ``number_density`` is the most accurate** on case 01 (ρ L1 1.2e-3 against
-  1.6e-3 for ``mass`` at 3200 Particles) and comparable on case 03, which is why it is the default.
-* **Case 03 with ``volume``** converges in ρ at order 0.40 only: its contact error stalls at the
-  finest rung. With the density summation the order is 0.60, so the gated ``volume`` run of case 03
-  uses it; the run without it is in the suite's report.
+  1.8e-3 for ``mass`` and ``volume`` at 3200 Particles) and comparable on case 03, which is why it
+  is the default.
+* **The smoothing costs ``mass`` and ``volume`` accuracy at large mass jumps**: on case 01 their L1
+  in v at 3200 Particles are 55 % and 42 % higher than without it, and on case 04 (masses 1358:1)
+  ``mass``'s v is five times higher, its v order falling to 0.11 (ρ and p, gated, stay at 0.79 and
+  0.89). On case 03 it helps ``volume``: ρ converges at order 0.60 with it, 0.40 without (the
+  contact error stalls at the finest rung).

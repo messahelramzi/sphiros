@@ -14,8 +14,9 @@ The examples
 ``examples/sedov_2d.yaml``
    The 2D Sedov–Taylor blast wave on a quarter plane: symmetry planes on the axes, the explosion's
    energy in the 2 × 2 corner Particles, 100 × 100 Particles, eleven snapshots to t = 0.25 (about half a
-   minute on 16 threads). It is the validation case ``sedov_2d`` at its n = 100 rung
-   (:doc:`../validation/two_d`); the tests run it on 4 ranks and check its energy and shock radius.
+   minute on 16 threads). It is the validation case ``sedov_2d`` at its n = 100 rung, without the
+   initial density smoothing the validation starts with (:doc:`../validation/two_d`); the tests run it
+   on 4 ranks and check its energy and shock radius.
 
    .. literalinclude:: ../../examples/sedov_2d.yaml
       :language: yaml

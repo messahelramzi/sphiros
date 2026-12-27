@@ -1,19 +1,23 @@
 """The 2D validation gates (spec §12, build ticket 14), on each case's ladder of linear resolutions:
 
-  - the observed convergence order of ρ and p, against the linear resolution, is at least 0.5;
+  - the observed convergence order of ρ and p, against the linear resolution, is at least 0.5, for the
+    discretisations each case lists in order_gated;
   - planar Sod stays planar: |v_y| stays at round-off, ≤ 1e-8 max |v_x|, up to n = 400 (a mirror-corner
-    fault would show at once), and ≤ 1e-2 max |v_x| at every rung. With the radial viscosity, which does
-    not damp shear, round-off grows at the contact with resolution: 1e-13 at n = 200, 9e-11 at 400,
-    6e-3 at 800, mid-strip (spec §12). The 1e-2 bound leaves a factor 1.7: another compiler or thread
-    count may land elsewhere, since the growth amplifies round-off;
+    fault would show at once). With the radial viscosity, which does not damp shear, round-off grows at
+    the contact with resolution: 8e-15 at n = 100, 3e-10 at 400, and 4e-2 at 800 with the initial
+    density smoothing (6e-3 without), mid-strip (spec §12). The n = 800 rung is reported, not gated
+    (user, 2026-12-27);
   - no gated L1 regresses by more than 5% against baseline_2d.json (Sedov's u is +∞ at the exact
     centre, so it is reported, not gated).
 
-Each case runs with the discretisations it lists (build ticket 17: planar Sod with all three, stored
-as "sod_2d", "sod_2d mass", "sod_2d volume"). The planarity gate holds for number_density only: with
-mass and volume a transverse instability grows from round-off at the contact, where the masses jump
-8:1, to 15–24% of max |v_x| from n = 200 on. It is a property of those forms, which is why
-number_density is the default (user, 2026-12-26); their v_y is reported.
+Every run starts with the initial density smoothing (cases_2d.py). Each case runs with the
+discretisations it lists (build ticket 17: planar Sod with all three, stored as "sod_2d", "sod_2d
+mass", "sod_2d volume"); all are regression-gated. The planarity and order gates hold for
+number_density only: with mass and volume a transverse instability grows from round-off at the
+contact, where the masses jump 8:1, to 16–30% of max |v_x| at n = 400 and 800, and with the smoothing
+their orders fall to 0.42 (p, mass) and 0.49 (ρ, volume). It is a property of those forms, which is
+why number_density is the default (user, 2026-12-26); their orders and v_y are reported (user,
+2026-12-27).
 
 Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. The report is written to
 validation_2d_report.md in the work directory.
@@ -31,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 BASELINE = HERE / "baseline_2d.json"
 ORDER_MIN = 0.5
 REGRESSION_MARGIN = 1.05
-ROUND_OFF, ROUND_OFF_UP_TO, PLANAR = 1e-8, 400, 1e-2
+ROUND_OFF, ROUND_OFF_UP_TO = 1e-8, 400
 
 _cache = {}
 
@@ -62,7 +66,7 @@ def work(tmp_path_factory):
     return Path(path) if path else tmp_path_factory.mktemp("validation_2d")
 
 
-@pytest.mark.parametrize("name, discretisation", RUNS)
+@pytest.mark.parametrize("name, discretisation", [r for r in RUNS if r[1] in CASES[r[0]].order_gated])
 @pytest.mark.parametrize("field", ["rho", "p"])
 def test_convergence_order(name, discretisation, field, work):
     results = ladder(CASES[name], work, discretisation)
@@ -74,8 +78,10 @@ def test_convergence_order(name, discretisation, field, work):
 @pytest.mark.parametrize("name, discretisation", [r for r in RUNS if CASES[r[0]].planar and r[1] == "number_density"])
 def test_planar_flow_stays_planar(name, discretisation, work):
     for n, (state, _) in ladder(CASES[name], work, discretisation).items():
+        if n > ROUND_OFF_UP_TO:
+            continue  # reported: round-off growth at the contact
         vx, vy = state["vel"][:, 0], state["vel"][:, 1]
-        bound = (ROUND_OFF if n <= ROUND_OFF_UP_TO else PLANAR) * np.max(np.abs(vx))
+        bound = ROUND_OFF * np.max(np.abs(vx))
         assert np.max(np.abs(vy)) <= bound, f"n={n}: max |v_y| {np.max(np.abs(vy)):.3e} > {bound:.1e}"
 
 

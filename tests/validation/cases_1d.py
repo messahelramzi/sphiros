@@ -71,8 +71,9 @@ class Case1D:
         states = [riemann_eos.Side(s.rho, 0.0, s.energy(), s.material) for s in sides]
         return riemann_eos.sample(*states, self.interface, t, x)
 
-    def yaml(self, refinement, prefix, conductivity_across_parts=True, summation=False, discretisation="number_density"):
-        """The input file text for one rung of the ladder."""
+    def yaml(self, refinement, prefix, conductivity_across_parts=True, summation=True, discretisation="number_density"):
+        """The input file text for one rung of the ladder; summation: the initial density smoothing
+        (initial_density: {method: summation, shepard: true}), on by default (user, 2026-12-27)."""
         if self.example:
             return self._example_yaml(refinement, prefix, conductivity_across_parts, summation, discretisation)
         eos, parts = [], []
