@@ -1,13 +1,15 @@
 # Pinned set A (spec §13, ticket *Toolchain and dependency pins*). Change together with ci/install-deps.sh.
 # Only what SPHiros builds, tests or documents with: spdlog and libyaml come in through PDI and paraconf.
 # Spack installs every library with an RPATH, so sphiros runs without LD_LIBRARY_PATH.
+# CI installs it from the buildcache that messahelramzi/sphiros-ci-buildcache builds from this file
+# (the first job of .github/workflows/deploy.yml).
 spack:
   view: /opt/view
   specs:
   - openmpi@5.0.8 
   - yaml-cpp@0.8.0
   - cli11@2.7.2
-  - cmake@3.25.2:
+  - 'cmake@3.25.2:'
   - ninja 
   - doxygen 
   - kokkos@5.2.2 cxxstd=20 +compiler_warnings +debug_bounds_check +debug_dualview_modify_check +hwloc +numactl +openmp +tuning 

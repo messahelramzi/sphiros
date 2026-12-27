@@ -13,24 +13,45 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  # First the dependencies: the reusable workflow of messahelramzi/sphiros-ci-buildcache installs the
+  # Spack environment config/spack-ghci.yaml of this commit and pushes what it built to the OCI
+  # buildcache ghcr.io/messahelramzi/sphiros-ci-buildcache-linux (the environment's mirror).
+  buildcache:
+    uses: messahelramzi/sphiros-ci-buildcache/.github/workflows/buildcache-linux.yml@main
+    permissions:
+      contents: read
+      packages: write
+    with:
+      env-file: config/spack-ghci.yaml
+      spack-ref: v1.2.3  # the same Spack as below, or the cached hashes don't match
+
   build-test-deploy:
+    needs: buildcache
     runs-on: ubuntu-24.04
     permissions:
       contents: write
       pages: write
+      packages: read
+    env:
+      # The environment's mirror reads its credentials from these (access_pair in config/spack-ghci.yaml).
+      GITHUB_USER: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
     - name: Checkout
       uses: actions/checkout@v4
 
+    # The Spack the buildcache job used (spack-ref above); its public buildcache is off, as there.
     - name: Set up Spack
       uses: spack/setup-spack@v2
+      with:
+        ref: v1.2.3
+        buildcache: false
 
-    - name: Set buildcache
-      run: |
-        spack mirror add --unsigned sphiros-buildcache-linux ci://ghcr.io/messahelramzi/sphiros-ci-buildcache-linux:latest
-    
     # LaTeX renders the documentation's maths (latex + dvisvgm) and builds its PDF (XeLaTeX with GNU
     # FreeFont, through latexmk; docs/conf.py).
     - name: Install LaTeX and Graphviz
@@ -39,12 +60,14 @@ jobs:
         sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra \
             texlive-fonts-recommended texlive-xetex fonts-freefont-otf dvisvgm latexmk graphviz
 
+    # Every package comes from the buildcache the first job filled.
     - name: Create and install Spack environment
       shell: spack-sh {0}
       run: |
         spack env create sphiros config/spack-ghci.yaml
         spack env activate sphiros
-        spack install
+        spack concretize --fresh
+        spack install --fail-fast
 
     - name: Release build & test & documentation
       shell: spack-sh {0}
