@@ -1,0 +1,64 @@
+# The CUDA compile-only CI job (.github/workflows/ci-backends.yml): the pinned set A of
+# config/spack-ghci.yaml (spec §13), with Kokkos and ArborX on the CUDA backend. Change together.
+# CI installs it from the buildcache that messahelramzi/sphiros-ci-buildcache builds from this file.
+# Hosted runners have no GPU: CI builds SPHiros and its tests, and runs nothing.
+spack:
+  # gcc-runtime stays out of the view: its libgomp would shadow the compiler's own in the RPATH.
+  view:
+    default:
+      root: /opt/view
+      exclude: ['gcc-runtime']
+  specs:
+  # The latest releases (2026-12-27). Spack 1.2.3's default recipes (spack-packages releases/v2026.06)
+  # stop short of some of them: those are git versions, name@git.<tag>=<version>, built from the tag,
+  # except PDI, whose recipes come from the overlay config/spack-repo (repos below).
+  - openmpi@5.0.10
+  # yaml-cpp 0.8.0, the newest in the recipes: they patch 0.8.0 and up with a fix 0.9.0 already has.
+  - yaml-cpp@0.8.0
+  - cli11@git.v2.7.2=2.7.2
+  - 'cmake@3.25.2:'
+  - ninja
+  # HDF5 1.14.6, the last 1.x: the recipes of PDI's HDF5 plugin and of h5py exclude HDF5 2.
+  - hdf5@1.14.6 +mpi +shared
+  - pdi@1.13.0 ~python
+  - pdiplugin-decl-hdf5@1.13.0 +mpi
+  - pdiplugin-mpi@1.13.0
+  - googletest@git.v1.18.0=1.18.0 cxxstd=20
+  # sm_86 (Ampere), the architecture of ci/install-deps.sh; nvcc_wrapper (+wrapper) is SPHiros's compiler.
+  # CUDA 13.3.0, the newest in Spack 1.2.3's recipes (an installer, so no git version).
+  - cuda@13.3.0
+  - kokkos@git.5.3.1=5.3.1 cxxstd=20 +cuda cuda_arch=86 ~cuda_constexpr +wrapper +openmp +serial +hwloc
+  - arborx@2.1 cxxstd=20 +cuda cuda_arch=86 +mpi
+
+  # PDI 1.13.0 and its plugins come from SPHiros's overlay (config/spack-repo), ahead of builtin.
+  repos:
+    sphiros: spack-repo/spack_repo/sphiros
+
+  config:
+    install_tree:
+      root: /opt/spack
+      padded_length: 128
+
+  packages:
+    all:
+      require: 'target=x86_64_v3'
+    # GCC 13, Ubuntu 24.04's default: the same compiler on the runners and on a local check.
+    c:
+      require: gcc@13
+    cxx:
+      require: gcc@13
+    fortran:
+      require: gcc@13
+    # CLI11's recipe has no git URL: give it one, for the git version above.
+    cli11:
+      package_attributes:
+        git: https://github.com/CLIUtils/CLI11.git
+
+  mirrors:
+    sphiros-ci-buildcache-linux:
+      url: oci://ghcr.io/messahelramzi/sphiros-ci-buildcache-linux:latest
+      binary: true
+      signed: false
+      access_pair:
+        id_variable: GITHUB_USER
+        secret_variable: GITHUB_TOKEN

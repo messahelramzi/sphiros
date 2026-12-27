@@ -109,8 +109,8 @@ jobs:
   
         ctest        
 
-        lcov --ignore-errors mismatch --gcov-tool /usr/bin/gcov-14 --capture --directory . --output-file coverage.info
-        lcov --remove coverage.info '14/*' '/opt/view/*' --output-file coverage.info
+        lcov --ignore-errors mismatch --gcov-tool /usr/bin/gcov-13 --capture --directory . --output-file coverage.info
+        lcov --remove coverage.info '13/*' '/opt/view/*' --output-file coverage.info
         genhtml coverage.info --synthesize-missing --output-directory coverage
 
         cd ..

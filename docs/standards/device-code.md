@@ -48,6 +48,6 @@ as the compile-time backstop.
 | when | job | workflow |
 |---|---|---|
 | every PR | OpenMP build, tests, docs, coverage | `deploy.yml` (Spack environment `config/spack-ghci.yaml`) |
-| every PR | CUDA and HIP compile-only | `ci-backends.yml` (`ci/install-deps.sh`) |
+| every PR | CUDA and HIP compile-only | `ci-backends.yml` (Spack environments `config/spack-ci-cuda.yaml`, `config/spack-ci-hip.yaml`) |
 | nightly, non-blocking | SYCL compile-only | `sycl-nightly.yml` |
 | push to `main`, manual, or PR labelled `run-gpu` | GPU tests on the self-hosted runner (ephemeral, no secrets) | `gpu.yml` |

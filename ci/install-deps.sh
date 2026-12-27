@@ -15,7 +15,7 @@ backend=${1:?backend: openmp|cuda|hip|sycl}
 prefix=$(realpath -m "${2:?prefix}")
 
 # Pinned set A (spec §13). Change here and in config/spack-ghci.yaml together.
-KOKKOS_VERSION=5.2.2
+KOKKOS_VERSION=5.3.1
 ARBORX_VERSION=v2.1
 PDI_VERSION=1.13.0
 CLI11_VERSION=v2.7.2

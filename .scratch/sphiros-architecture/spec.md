@@ -560,16 +560,25 @@ Sources: [15](issues/15-crtp-coding-rules.md), [20](issues/20-sycl-commitment.md
   - PDI 1.13 and HDF5 1.10.7 (parallel build);
   - yaml-cpp 0.8 and CLI11 2.7;
   - CMake 3.25.2.
-- **The CI pinned set**, in the Spack environment `config/spack-ghci.yaml`:
-  - Kokkos 5.2.2 `cxxstd=20` and ArborX 2.1;
+- **The CI pinned set**, the latest releases (2026-12-27), in the Spack environment `config/spack-ghci.yaml`
+  (and `config/spack-ci-cuda.yaml`, `config/spack-ci-hip.yaml` for the compile-only jobs), built with
+  Spack 1.2.3 and GCC 13:
+  - Kokkos 5.3.1 `cxxstd=20` and ArborX 2.1;
   - PDI 1.13.0 `~python`, with `pdiplugin-decl-hdf5 +mpi` and `pdiplugin-mpi`;
-  - HDF5 1.14.6 `+mpi +shared` and OpenMPI 5.0.x;
-  - yaml-cpp 0.8.0 and CLI11 2.7.2. No pybind11 or meshio (ADR 0010).
+  - HDF5 1.14.6 `+mpi +shared` (the last 1.x: PDI's HDF5 plugin and h5py exclude HDF5 2) and OpenMPI 5.0.10;
+  - yaml-cpp 0.8.0 (0.9.0 clashes with a patch of Spack 1.2.3's recipe) and CLI11 2.7.2. No pybind11 or meshio (ADR 0010);
+  - CUDA 13.3.0 and ROCm 7.2.3 for the compile-only jobs.
 
-  The environment gains PDI and pins Kokkos and ArborX.
-- **Compiler floors**, documented and not tested: GCC 11.1, Clang 15, NVCC 12.2, ROCm 6.2, oneAPI 2024.2.1. CI tests current compilers: GCC 13, CUDA 13.x and ROCm 6.2+.
+  Spack 1.2.3's default recipes stop short of Kokkos 5.3.1, CLI11 2.7.2 and GoogleTest 1.18.0:
+  those are git versions (`name@git.<tag>=<version>`). PDI 1.13.0 and its two plugins come from the
+  overlay `config/spack-repo` (their recipes from spack-packages develop): the release recipes' plugins
+  depend on PDI only for the versions they list, so a git version of PDI cannot work. The overlay goes
+  once a Spack release ships PDI 1.13. The
+  repository messahelramzi/sphiros-ci-buildcache builds each environment into an OCI buildcache as
+  the first job of every CI run.
+- **Compiler floors**, documented and not tested: GCC 11.1, Clang 15, NVCC 12.2, ROCm 6.2, oneAPI 2024.2.1. CI tests current compilers: GCC 13, CUDA 13.3 and ROCm 7.2.
 - **Relaxed constexpr.** Configure fails with `FATAL_ERROR` if `kokkos_check(OPTIONS CUDA_CONSTEXPR)` finds it ON. An `#ifdef KOKKOS_ENABLE_CUDA_CONSTEXPR` + `#error` is the backstop.
-- **Upgrades.** Kokkos 5.3 is adopted only once Spack packages it and CI passes. ArborX 2.1 has already been verified against it on OpenMP.
+- **Upgrades.** A new release is adopted once it passes the full suite locally and in CI; when Spack's default recipes lack it, it comes in as a git version.
 
 ### CI
 

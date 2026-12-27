@@ -1,0 +1,7 @@
+# SPHiros's overlay on Spack 1.2.3's default recipes (spack-packages releases/v2026.06): only the PDI
+# recipes, copied unchanged from spack-packages develop 09a318e (2026-11-24), which list PDI 1.13.0.
+# The release recipes stop at 1.11.0, and their plugins depend on PDI only for the versions they list.
+# Delete this repository once a Spack release ships PDI 1.13.
+repo:
+  namespace: sphiros
+  api: v2.2

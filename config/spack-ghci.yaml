@@ -4,22 +4,33 @@
 # CI installs it from the buildcache that messahelramzi/sphiros-ci-buildcache builds from this file
 # (the first job of .github/workflows/deploy.yml).
 spack:
-  view: /opt/view
+  # gcc-runtime stays out of the view: its libgomp would shadow the compiler's own in the RPATH.
+  view:
+    default:
+      root: /opt/view
+      exclude: ['gcc-runtime']
   specs:
-  - openmpi@5.0.8 
+  # The latest releases (2026-12-27). Spack 1.2.3's default recipes (spack-packages releases/v2026.06)
+  # stop short of some of them: those are git versions, name@git.<tag>=<version>, built from the tag,
+  # except PDI, whose recipes come from the overlay config/spack-repo (repos below).
+  - openmpi@5.0.10
+  # yaml-cpp 0.8.0, the newest in the recipes: they patch 0.8.0 and up with a fix 0.9.0 already has.
   - yaml-cpp@0.8.0
-  - cli11@2.7.2
+  - cli11@git.v2.7.2=2.7.2
   - 'cmake@3.25.2:'
-  - ninja 
-  - doxygen 
-  - kokkos@5.2.2 cxxstd=20 +compiler_warnings +debug_bounds_check +debug_dualview_modify_check +hwloc +numactl +openmp +tuning 
+  - ninja
+  - doxygen
+  # Kokkos 5 has no compiler_warnings or numactl variant; its DualView modify check is always on.
+  - kokkos@git.5.3.1=5.3.1 cxxstd=20 +debug_bounds_check +hwloc +openmp +tuning
   - arborx@2.1 cxxstd=20 +openmp +mpi
+  # HDF5 1.14.6, the last 1.x: the recipes of PDI's HDF5 plugin and of h5py exclude HDF5 2.
   - hdf5@1.14.6 +mpi +shared
   - pdi@1.13.0 ~python
   - pdiplugin-decl-hdf5@1.13.0 +mpi
   - pdiplugin-mpi@1.13.0
-  - googletest cxxstd=20
-  - lcov@2.0
+  - googletest@git.v1.18.0=1.18.0 cxxstd=20
+  # lcov 2.3.2, the newest in the recipes: built from git, lcov 2.6 needs Sphinx for its man pages.
+  - lcov@2.3.2
   - python
   - py-numpy
   - py-h5py +mpi
@@ -32,6 +43,10 @@ spack:
   - py-myst-parser
   - py-matplotlib
 
+  # PDI 1.13.0 and its plugins come from SPHiros's overlay (config/spack-repo), ahead of builtin.
+  repos:
+    sphiros: spack-repo/spack_repo/sphiros
+
   config:
     install_tree:
       root: /opt/spack
@@ -40,6 +55,17 @@ spack:
   packages:
     all:
       require: 'target=x86_64_v3'
+    # GCC 13, Ubuntu 24.04's default: the same compiler on the runners and on a local check.
+    c:
+      require: gcc@13
+    cxx:
+      require: gcc@13
+    fortran:
+      require: gcc@13
+    # CLI11's recipe has no git URL: give it one, for the git version above.
+    cli11:
+      package_attributes:
+        git: https://github.com/CLIUtils/CLI11.git
 
   mirrors:
     sphiros-ci-buildcache-linux:

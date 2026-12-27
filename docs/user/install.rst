@@ -50,11 +50,16 @@ SPHiros is a C++20 code built with CMake. It needs:
 Kokkos must be built **without** relaxed constexpr (``Kokkos_ENABLE_CUDA_CONSTEXPR=OFF``, the
 default): configuration stops if it is on.
 
-The pinned set CI uses is the Spack environment ``config/spack-ghci.yaml``: Kokkos 5.2.2
-``cxxstd=20``, ArborX 2.1, PDI 1.13.0, HDF5 1.14.6 ``+mpi +shared``, Open MPI 5.0, yaml-cpp 0.8.0
-and CLI11 2.7.2. To reproduce it::
+The pinned set CI uses is the Spack environment ``config/spack-ghci.yaml``, built with Spack 1.2.3
+and GCC 13: Kokkos 5.3.1 ``cxxstd=20``, ArborX 2.1, PDI 1.13.0, HDF5 1.14.6 ``+mpi +shared``,
+Open MPI 5.0.10, yaml-cpp 0.8.0 and CLI11 2.7.2. Spack 1.2.3's recipes stop short of Kokkos 5.3.1
+and CLI11 2.7.2: the environment builds those from their release tags (git versions,
+``kokkos@git.5.3.1=5.3.1``). PDI 1.13.0 and its plugins come from SPHiros's overlay of three recipes,
+``config/spack-repo``, which the environment lists ahead of Spack's. The CUDA and HIP compile-only jobs use
+``config/spack-ci-cuda.yaml`` (CUDA 13.3.0) and ``config/spack-ci-hip.yaml`` (ROCm 7.2.3). To
+reproduce the OpenMP set::
 
-   git clone --depth=2 https://github.com/spack/spack.git
+   git clone --depth=1 --branch v1.2.3 https://github.com/spack/spack.git
    . spack/share/spack/setup-env.sh
    spack env create sphiros config/spack-ghci.yaml
    spack -e sphiros install
