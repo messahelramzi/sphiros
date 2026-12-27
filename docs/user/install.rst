@@ -59,6 +59,14 @@ and CLI11 2.7.2. To reproduce it::
    spack env create sphiros config/spack-ghci.yaml
    spack -e sphiros install
 
+For local development, ``config/spack-dev.yaml`` adds to it the docs tools and pytest (the
+``sphiros-dev`` environment) and ``config/spack-dev-cuda.yaml`` is its CUDA counterpart
+(``cuda_arch=86``: set your GPU's)::
+
+   spack env create sphiros-dev config/spack-dev.yaml
+   spack -e sphiros-dev install
+   spack env activate sphiros-dev
+
 For a GPU build, ask Spack for a Kokkos and an ArborX with the backend, for example
 ``kokkos@5.2.2 +cuda cuda_arch=89 +wrapper cxxstd=20`` and ``arborx@2.1 +cuda +mpi``.
 
