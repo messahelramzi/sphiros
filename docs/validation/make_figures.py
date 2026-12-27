@@ -10,7 +10,9 @@ has runs_1d/ and runs_2d/) to reuse them. A rung is rerun only if its input or t
 (tests/validation/harness.py), so a fresh directory runs everything: about ten minutes on 16 threads.
 
 Writes docs/validation/figures/<name>.svg and .pdf (HTML and LaTeX); they are committed, as the docs
-build does not run the solver. Rerun after a change of numerics, with the baselines. Name figures
+build does not run the solver. Every run starts with the initial density smoothing, as the gates' do
+(tests/validation/cases_1d.py, cases_2d.py). The 1D ladders and planar Sod are drawn with each
+discretisation: <name> for number_density, <name>_mass and <name>_volume. Rerun after a change of numerics, with the baselines. Name figures
 (e.g. 04_explosive_air_profiles) to write only those.
 Vector output only: matplotlib 3.11's Agg rasteriser fails with the Spack FreeType 2.14.2.
 """
@@ -30,6 +32,7 @@ import cases_2d  # noqa: E402
 import harness  # noqa: E402
 
 FIGURES = Path(__file__).resolve().parent / "figures"
+DISCRETISATIONS = ("number_density", "mass", "volume")
 LABELS = {"rho": r"density $\rho$", "v": r"velocity $v$", "p": r"pressure $p$", "u": r"internal energy $u$"}
 EXACT = dict(color="black", lw=1.0, label="exact", zorder=3)
 # One colour per rung, coarse (light) to fine (dark): every rung of the ladder is drawn.
@@ -56,12 +59,23 @@ def four_panels():
     return fig, dict(zip(harness.FIELDS, axes.flat))
 
 
-def profiles_1d(case, rungs, work, name):
+def options(discretisation):
+    """The run options of a discretisation, as the gates pass them (number_density is the default), so
+    the figures reuse the gates' runs."""
+    return {} if discretisation == "number_density" else {"discretisation": discretisation}
+
+
+def suffix(discretisation):
+    """The figure name's suffix and the title's note: number_density keeps the bare name."""
+    return ("", "") if discretisation == "number_density" else (f"_{discretisation}", f", {discretisation}")
+
+
+def profiles_1d(case, rungs, work, name, discretisation="number_density"):
     """ρ, v, p, u against x at the given refinements, with the exact solution."""
     fig, ax = four_panels()
     x = np.linspace(*case.domain, 4001)
     for r, style in zip(rungs, rung_styles(len(rungs))):
-        s = harness.run(case, r, work)
+        s = harness.run(case, r, work, **options(discretisation))
         o = np.argsort(s["x"])
         for f in harness.FIELDS:
             ax[f].plot(s["x"][o], s[f][o], **style, label=f"SPHiros, N = {case.particles(r)}")
@@ -72,15 +86,15 @@ def profiles_1d(case, rungs, work, name):
         ax[f].set_xlabel("x")
         ax[f].grid(lw=0.3, alpha=0.5)
     ax["rho"].legend(frameon=False)
-    fig.suptitle(f"{case.name} at t = {s['time']:.4g}", fontsize=9)
-    save(fig, name)
+    fig.suptitle(f"{case.name} at t = {s['time']:.4g}{suffix(discretisation)[1]}", fontsize=9)
+    save(fig, name + suffix(discretisation)[0])
 
 
-def planar_sod(work):
+def planar_sod(work, discretisation="number_density"):
     case = cases_2d.CASES["sod_2d"]
     fig, ax = four_panels()
     for n, style in zip(case.ladder, rung_styles(len(case.ladder))):
-        s = harness.run(case, n, work)
+        s = harness.run(case, n, work, **options(discretisation))
         ours, y = case.numerical(s), s["points"][:, 1]
         row = np.abs(y - y[np.argmin(np.abs(y - case.height / 2))]) < 0.25 / n  # the row nearest mid-strip
         o = np.argsort(s["points"][row, 0])
@@ -94,8 +108,9 @@ def planar_sod(work):
         ax[f].set_xlabel("x")
         ax[f].grid(lw=0.3, alpha=0.5)
     ax["rho"].legend(frameon=False)
-    fig.suptitle(f"planar Sod in 2D at t = {s['time']:.3g}, the row of Particles at mid-strip", fontsize=9)
-    save(fig, "sod_2d_profiles")
+    fig.suptitle(f"planar Sod in 2D at t = {s['time']:.3g}{suffix(discretisation)[1]}, the row of Particles at "
+                 "mid-strip", fontsize=9)
+    save(fig, "sod_2d_profiles" + suffix(discretisation)[0])
 
 
 def sedov(work):
@@ -151,13 +166,16 @@ def main(work, only=()):
     work = Path(work).resolve()
     runs_1d, runs_2d = work / "runs_1d", work / "runs_2d"
     figures = {"sod_profiles": lambda: profiles_1d(cases_1d.CASES["sod"], (1,), runs_1d, "sod_profiles")}
-    for name in ("01_air_air", "02_water_water", "03_water_air", "04_explosive_air", "05_explosive_water_tait",
-                 "06_explosive_water_gruneisen"):
-        figures[f"{name}_profiles"] = (lambda n=name: profiles_1d(cases_1d.CASES[n], cases_1d.CASES[n].ladder,
-                                                                   runs_1d, f"{n}_profiles"))
-    figures["sod_ladder_profiles"] = lambda: profiles_1d(cases_1d.CASES["sod"], cases_1d.CASES["sod"].ladder,
-                                                         runs_1d, "sod_ladder_profiles")
-    figures["sod_2d_profiles"] = lambda: planar_sod(runs_2d)
+    # Every ladder with each discretisation the gates run (Sedov: one mass, number_density only).
+    for d in DISCRETISATIONS:
+        tail = suffix(d)[0]
+        for name in ("01_air_air", "02_water_water", "03_water_air", "04_explosive_air", "05_explosive_water_tait",
+                     "06_explosive_water_gruneisen"):
+            figures[f"{name}_profiles{tail}"] = (lambda n=name, d=d: profiles_1d(
+                cases_1d.CASES[n], cases_1d.CASES[n].ladder, runs_1d, f"{n}_profiles", d))
+        figures[f"sod_ladder_profiles{tail}"] = (lambda d=d: profiles_1d(
+            cases_1d.CASES["sod"], cases_1d.CASES["sod"].ladder, runs_1d, "sod_ladder_profiles", d))
+        figures[f"sod_2d_profiles{tail}"] = lambda d=d: planar_sod(runs_2d, d)
     figures["sedov_2d"] = lambda: sedov(runs_2d)
     for name, make in figures.items():
         if not only or name in only:

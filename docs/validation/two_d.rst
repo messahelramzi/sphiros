@@ -88,6 +88,18 @@ Findings
 
   .. include:: _generated/compare_sod_2d.rst
 
+  .. figure:: figures/sod_2d_profiles_mass.*
+     :width: 95%
+
+     Planar Sod with ``discretisation: mass``, the mid-strip row of Particles, with the initial
+     density smoothing.
+
+  .. figure:: figures/sod_2d_profiles_volume.*
+     :width: 95%
+
+     Planar Sod with ``discretisation: volume``, the mid-strip row of Particles, with the initial
+     density smoothing.
+
 * **Shear round-off at the contact.** The radial viscosity does not damp shear, so transverse
   round-off grows at the planar Sod contact with resolution: :math:`\max|v_y|/\max|v_x|` =
   8e-14, 3e-10, 4e-2 at n = 200, 400, 800 (6e-3 at n = 800 without the initial smoothing),

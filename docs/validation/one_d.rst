@@ -188,36 +188,106 @@ The three discretisations
 
 Every case also runs with ``discretisation: mass`` and ``volume`` (:doc:`../theory/equations`), with
 the same gates and baselines of their own. The tables give each discretisation's L1 at the finest
-rung and its observed orders; the figures above are ``number_density``'s, all with the initial
-density smoothing.
+rung and its observed orders, and the figures each one's profiles (the figures above are
+``number_density``'s); every run starts with the initial density smoothing.
 
 .. rubric:: Sod (equal masses)
 
 .. include:: _generated/compare_sod.rst
 
+.. figure:: figures/sod_ladder_profiles_mass.*
+   :width: 95%
+
+   Sod with ``discretisation: mass``, at every rung, with the initial density smoothing.
+
+.. figure:: figures/sod_ladder_profiles_volume.*
+   :width: 95%
+
+   Sod with ``discretisation: volume``, at every rung, with the initial density smoothing.
+
 .. rubric:: Case 01: air–air (masses 8:1 across the contact)
 
 .. include:: _generated/compare_01_air_air.rst
+
+.. figure:: figures/01_air_air_profiles_mass.*
+   :width: 95%
+
+   Case 01 with ``discretisation: mass``, at every rung, with the initial density smoothing.
+
+.. figure:: figures/01_air_air_profiles_volume.*
+   :width: 95%
+
+   Case 01 with ``discretisation: volume``, at every rung, with the initial density smoothing.
 
 .. rubric:: Case 02: water–water (equal masses)
 
 .. include:: _generated/compare_02_water_water.rst
 
+.. figure:: figures/02_water_water_profiles_mass.*
+   :width: 95%
+
+   Case 02 with ``discretisation: mass``, at every rung, with the initial density smoothing.
+
+.. figure:: figures/02_water_water_profiles_volume.*
+   :width: 95%
+
+   Case 02 with ``discretisation: volume``, at every rung, with the initial density smoothing.
+
 .. rubric:: Case 03: water–air (masses 20:1)
 
 .. include:: _generated/compare_03_water_air.rst
+
+.. figure:: figures/03_water_air_profiles_mass.*
+   :width: 95%
+
+   Case 03 with ``discretisation: mass``, at every rung, with the initial density smoothing.
+
+.. figure:: figures/03_water_air_profiles_volume.*
+   :width: 95%
+
+   Case 03 with ``discretisation: volume``, at every rung, with the initial density smoothing.
 
 .. rubric:: Case 04: explosive–air (masses 1358:1)
 
 .. include:: _generated/compare_04_explosive_air.rst
 
+.. figure:: figures/04_explosive_air_profiles_mass.*
+   :width: 95%
+
+   Case 04 with ``discretisation: mass``, at every rung, with the initial density smoothing.
+
+.. figure:: figures/04_explosive_air_profiles_volume.*
+   :width: 95%
+
+   Case 04 with ``discretisation: volume``, at every rung, with the initial density smoothing.
+
 .. rubric:: Case 05: explosive–water, Tait (masses 1.63:1)
 
 .. include:: _generated/compare_05_explosive_water_tait.rst
 
+.. figure:: figures/05_explosive_water_tait_profiles_mass.*
+   :width: 95%
+
+   Case 05 with ``discretisation: mass``, at every rung, with the initial density smoothing.
+
+.. figure:: figures/05_explosive_water_tait_profiles_volume.*
+   :width: 95%
+
+   Case 05 with ``discretisation: volume``, at every rung, with the initial density smoothing.
+
 .. rubric:: Case 06: explosive–water, Mie–Grüneisen (masses 1.7:1)
 
 .. include:: _generated/compare_06_explosive_water_gruneisen.rst
+
+.. figure:: figures/06_explosive_water_gruneisen_profiles_mass.*
+   :width: 95%
+
+   Case 06 with ``discretisation: mass``, at every rung, with the initial density smoothing.
+
+.. figure:: figures/06_explosive_water_gruneisen_profiles_volume.*
+   :width: 95%
+
+   Case 06 with ``discretisation: volume``, at every rung, with the initial density smoothing.
 
 * **Equal masses make the forms agree.** On Sod and case 02 every Particle has the same mass, and
   ``mass`` gives exactly the ``number_density`` errors; ``volume`` differs only slightly (its weights
