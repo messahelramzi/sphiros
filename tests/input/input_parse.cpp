@@ -168,7 +168,7 @@ TEST(InputParse, AnUnknownTypeIsAnError) {
     EXPECT_EQ(errorFor(withEdit("type: gaussian", "type: quintic")),
               "sod.yaml: solver.kernel: type: unknown kernel 'quintic' (known: gaussian, cubic_spline)");
     EXPECT_EQ(errorFor(withEdit("number_density", "density")),
-              "sod.yaml: solver: discretisation: unknown value 'density' (known: mass, volume, number_density)");
+              "sod.yaml: solver: discretisation: unknown value 'density' (known: number_density, mass, volume)");
     EXPECT_EQ(errorFor(withEdit("viscosity: full}", "viscosity: tensor}")),
               "sod.yaml: solver.dissipation: viscosity: unknown value 'tensor' (known: radial, full)");
 }

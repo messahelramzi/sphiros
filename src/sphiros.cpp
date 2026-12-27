@@ -47,9 +47,9 @@ namespace {
 /// The input name of a discretisation, for the start-up summary.
 const char* discretisationName(sphiros::Discretisation d) {
     switch (d) {
+        case sphiros::Discretisation::number_density: return "number_density";
         case sphiros::Discretisation::mass: return "mass";
         case sphiros::Discretisation::volume: return "volume";
-        case sphiros::Discretisation::number_density: return "number_density";
     }
     return "?";
 }

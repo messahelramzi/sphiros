@@ -42,8 +42,8 @@ TEST(Startup, EveryCombinationReachesItsInstantiation) {
     for (const int d : {1, 2, 3}) {
         for (const auto& [kernel, name] :
              {std::pair{kTagOf<KernelTypes, Gaussian>, "Gaussian"}, std::pair{kTagOf<KernelTypes, CubicSpline>, "CubicSpline"}}) {
-            for (const auto& [disc, code] : {std::pair{Discretisation::mass, "1"}, std::pair{Discretisation::volume, "2"},
-                                             std::pair{Discretisation::number_density, "4"}}) {
+            for (const auto& [disc, code] : {std::pair{Discretisation::number_density, "0"},
+                                             std::pair{Discretisation::mass, "1"}, std::pair{Discretisation::volume, "2"}}) {
                 Probe probe;
                 sphiros::driver::dispatch(inputWith(d, kernel, disc), probe);
                 EXPECT_EQ(probe.seen, std::to_string(d) + " " + name + " " + code + " leapfrog");

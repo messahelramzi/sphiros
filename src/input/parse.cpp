@@ -412,9 +412,9 @@ void Parser::parseSolver(const YAML::Node& root, SimulationInput& s) const {
     (void)choice<int>(n, "solver", "formulation", {{"compressible", 0}}, 0);
     s.solver.discretisation =
         choice<Discretisation>(n, "solver", "discretisation",
-                               {{"mass", Discretisation::mass},
-                                {"volume", Discretisation::volume},
-                                {"number_density", Discretisation::number_density}},
+                               {{"number_density", Discretisation::number_density},
+                                {"mass", Discretisation::mass},
+                                {"volume", Discretisation::volume}},
                                Discretisation::number_density);
 
     const YAML::Node kernel = require(n, "solver", "kernel");

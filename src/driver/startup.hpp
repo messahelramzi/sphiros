@@ -49,9 +49,9 @@ void withIntegrator(const input::SimulationInput& in, F& f) {
 template <int D, class K, class F>
 void withDiscretisation(const input::SimulationInput& in, F& f) {
     switch (in.solver.discretisation) {
+        case Discretisation::number_density: withIntegrator<D, K, Discretisation::number_density>(in, f); return;
         case Discretisation::mass: withIntegrator<D, K, Discretisation::mass>(in, f); return;
         case Discretisation::volume: withIntegrator<D, K, Discretisation::volume>(in, f); return;
-        case Discretisation::number_density: withIntegrator<D, K, Discretisation::number_density>(in, f); return;
     }
 }
 
