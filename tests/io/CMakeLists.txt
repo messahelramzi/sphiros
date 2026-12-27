@@ -7,7 +7,7 @@ target_link_libraries(vtkhdf_writer PRIVATE sphiros_mpi_gtest_main SPHiros::io)
 gtest_discover_tests(vtkhdf_writer)
 add_test(NAME vtkhdf_writer_2_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 2 $<TARGET_FILE:vtkhdf_writer>)
 
-# End to end (ticket 10 acceptance): sphiros runs small_tube.yaml and examples/sod.yaml, then h5py reads
+# End to end (ticket 10 acceptance): sphiros runs small_tube.yaml and the examples, then h5py reads
 # the output back.
 # Needs a Python that imports h5py: set SPHIROS_TEST_PYTHON (and SPHIROS_TEST_PYTHONPATH if its
 # packages live elsewhere); without one the check is skipped.
@@ -43,6 +43,15 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   add_test(NAME sod_example_4_ranks_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/ranks_4/out 4)
   set_tests_properties(sod_example_4_ranks_h5py PROPERTIES FIXTURES_REQUIRED sod_output_4_ranks)
+  # examples/sedov_2d.yaml on 4 ranks: snapshots, energy conservation and the shock radius.
+  file(MAKE_DIRECTORY ${run_dir}/sedov_2d)
+  add_test(NAME sedov_2d_example_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=2
+           ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sedov_2d.yaml
+           WORKING_DIRECTORY ${run_dir}/sedov_2d)
+  set_tests_properties(sedov_2d_example_run PROPERTIES FIXTURES_SETUP sedov_2d_output PROCESSORS 4 TIMEOUT 600)
+  add_test(NAME sedov_2d_example_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+           ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sedov_output.py ${run_dir}/sedov_2d/out 4)
+  set_tests_properties(sedov_2d_example_h5py PROPERTIES FIXTURES_REQUIRED sedov_2d_output)
   # The example with the other two discretisations on 4 ranks (ticket 17): the same checks.
   file(READ ${PROJECT_SOURCE_DIR}/examples/sod.yaml sod_text)
   foreach(disc mass volume)

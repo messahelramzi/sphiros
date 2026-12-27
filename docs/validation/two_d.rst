@@ -38,7 +38,8 @@ Particles. n = 25, 50, 100, 200 (625 to 40 000 Particles), CFL 0.3, t = 0.25, wh
 r ≈ 0.50. The exact solution is computed by ``tests/validation/sedov.py`` (:doc:`exact`); the
 velocity compared is the radial one. The density diffusion is off for this case
 (``alpha_rho: 0``, below). The internal energy is reported but not gated: the exact u is infinite at
-the centre.
+the centre. ``examples/sedov_2d.yaml`` is this case at n = 100, with snapshots every 0.025
+(:doc:`../user/examples`).
 
 .. include:: _generated/table_sedov_2d.rst
 

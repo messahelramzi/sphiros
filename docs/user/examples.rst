@@ -11,6 +11,15 @@ The examples
    The 1D Sod shock tube, every section used: walked through in :doc:`quickstart`, validated in
    :doc:`../validation/one_d`.
 
+``examples/sedov_2d.yaml``
+   The 2D Sedov–Taylor blast wave on a quarter plane: symmetry planes on the axes, the explosion's
+   energy in the 2 × 2 corner Particles, 100 × 100 Particles, eleven snapshots to t = 0.25 (about half a
+   minute on 16 threads). It is the validation case ``sedov_2d`` at its n = 100 rung
+   (:doc:`../validation/two_d`); the tests run it on 4 ranks and check its energy and shock radius.
+
+   .. literalinclude:: ../../examples/sedov_2d.yaml
+      :language: yaml
+
 ``examples/explosive_water.yaml``
    A detonation-products explosive (``JWL``) against water (``Tait``) in 1D, in g, cm and s: two EOS
    types with their own units, validated as case 05 in :doc:`../validation/one_d`. The rank tests run

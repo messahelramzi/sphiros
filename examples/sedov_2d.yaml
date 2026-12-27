@@ -1,0 +1,30 @@
+# 2D Sedov–Taylor blast wave, cylindrical (spec §12; validated as sedov_2d in docs/validation/two_d).
+# A point explosion of energy E = 1 (for the whole plane) in a cold gas, ρ₀ = 1, p₀ = 1e-5, γ = 1.4.
+# By symmetry only the quarter [0, 1]² is modelled: slip planes at x = 0 and y = 0 are the symmetry
+# axes, those at x = 1 and y = 1 are walls the shock does not reach by t = 0.25 (it is at r ≈ 0.50).
+# 100 × 100 Particles at spacing 0.01, each of mass ρ₀ s² = 1e-4.
+# The quarter's energy E/4 = 0.25 goes into the 2 × 2 corner Particles: u = 0.25 / (4 × 1e-4) = 625.
+# The cold gas has u = p₀ / ((γ − 1) ρ₀) = 2.5e-5.
+# Density diffusion is off (alpha_rho: 0): with the default 0.5 the interior pressure falls well below
+# the exact plateau. The default radial viscosity conserves energy.
+simulation:       {name: sedov_2d, dimension: 2, units: "SI"}
+eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]
+material_models:  [ {name: inviscid, type: Inviscid} ]
+parts:            [ {name: gas, eos: gas, material_model: inviscid} ]
+particles:
+  lattice:
+    - {part: gas, box: [[0.0, 0.0],  [0.02, 0.02]], spacing: 0.01, state: {rho: 1.0, u: 625.0,   v: [0.0, 0.0]}}
+    - {part: gas, box: [[0.02, 0.0], [1.0, 0.02]],  spacing: 0.01, state: {rho: 1.0, u: 2.5e-5,  v: [0.0, 0.0]}}
+    - {part: gas, box: [[0.0, 0.02], [1.0, 1.0]],   spacing: 0.01, state: {rho: 1.0, u: 2.5e-5,  v: [0.0, 0.0]}}
+solver:
+  formulation:     compressible
+  discretisation:  number_density
+  kernel:          {type: gaussian, eta: 1.2}
+  dissipation:     {alpha_rho: 0.0}
+  initial_density: {method: none}
+time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.25}
+boundaries:
+  mirror_planes:  [ {point: [0.0, 0.0], normal: [-1.0, 0.0], type: slip}, {point: [1.0, 0.0], normal: [1.0, 0.0], type: slip},
+                    {point: [0.0, 0.0], normal: [0.0, -1.0], type: slip}, {point: [0.0, 1.0], normal: [0.0, 1.0], type: slip} ]
+output:           {prefix: out/sedov_2d, every: {time: 0.025}, fields: [rho, p, u, v, h, mass]}
+checkpoint:       {prefix: chk/sedov_2d, every: {steps: 500}, keep: 2}
