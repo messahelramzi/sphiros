@@ -62,6 +62,13 @@ and CLI11 2.7.2. To reproduce it::
 For a GPU build, ask Spack for a Kokkos and an ArborX with the backend, for example
 ``kokkos@5.2.2 +cuda cuda_arch=89 +wrapper cxxstd=20`` and ``arborx@2.1 +cuda +mpi``.
 
+Spack links every library it installs with an RPATH to its own dependencies, and SPHiros' CMake
+records where the PDI plugins are (``SPHIROS_PDI_PLUGIN_PATH``, below): ``sphiros`` then runs without
+``LD_LIBRARY_PATH`` or ``PDI_PLUGIN_PATH``, and without activating the environment (with CUDA,
+CMake also adds the CUDA runtime's directory, which nvcc keeps out of RPATHs). Dependencies
+installed by hand need the same RPATHs: ``ci/install-deps.sh`` builds PDI with
+``CMAKE_INSTALL_RPATH='$ORIGIN;$ORIGIN/../..'`` for its embedded paraconf, libyaml and spdlog.
+
 Building
 --------
 
@@ -72,6 +79,7 @@ Building
          -DCMAKE_CXX_COMPILER=mpicxx \
          -DCMAKE_PREFIX_PATH=<spack view or install prefixes>
    cmake --build build -j
+   cmake --install build --prefix <prefix>   # optional: <prefix>/bin/sphiros, with its RPATH
 
 The executable is ``build/src/sphiros``. The backend is whatever Kokkos was built with: the same
 sources build for OpenMP, CUDA and HIP. With CUDA, the compiler is Kokkos' ``nvcc_wrapper`` (set
@@ -89,6 +97,12 @@ Build options
 
 ``SPHIROS_KERNELS`` (default ``Gaussian;CubicSpline``)
    The kernels compiled in, likewise.
+
+``SPHIROS_PDI_PLUGIN_PATH`` (found when empty)
+   The directories of the PDI ``decl_hdf5`` and ``mpi`` plugins, written into the PDI configuration
+   of the output, so that ``sphiros`` finds them without ``PDI_PLUGIN_PATH``. Configuration stops
+   if a plugin is not found next to ``libpdi``, in ``PDI_PLUGIN_PATH`` or under
+   ``CMAKE_PREFIX_PATH``. ``PDI_PLUGIN_PATH``, when set at run time, is searched first.
 
 ``SPHIROS_ENABLE_GPU_AWARE_MPI`` (default ``OFF``)
    Hand device buffers to MPI in the halo exchange. Needs a CUDA- or ROCm-aware MPI. Off, the halo

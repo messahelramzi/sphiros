@@ -65,9 +65,12 @@ fi
 
 if want pdi; then
 echo "== PDI $PDI_VERSION (decl_hdf5 + mpi plugins, embedded paraconf/libyaml/spdlog)"
+# The RPATH lets libpdi, libparaconf and the plugins (in lib/pdi/plugins_<version>) find the embedded
+# libraries in lib/ and the HDF5 and MPI they were linked with, without LD_LIBRARY_PATH.
 fetch https://github.com/pdidev/pdi.git "$PDI_VERSION" pdi
 cmake -S "$work/pdi" -B "$work/pdi-build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_INSTALL_PREFIX="$prefix" -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ \
+      -DCMAKE_INSTALL_RPATH='$ORIGIN;$ORIGIN/../..' -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON \
       -DUSE_DEFAULT=AUTO -DBUILD_FORTRAN=OFF -DBUILD_PYTHON=OFF -DBUILD_TESTING=OFF -DBUILD_DOCUMENTATION=OFF \
       -DBUILD_BENCHMARKING=OFF -DBUILD_DECL_HDF5_PLUGIN=ON -DBUILD_HDF5_PARALLEL=ON -DBUILD_MPI_PLUGIN=ON \
       -DBUILD_DECL_NETCDF_PLUGIN=OFF -DBUILD_PYCALL_PLUGIN=OFF -DBUILD_SERIALIZE_PLUGIN=OFF \

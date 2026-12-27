@@ -49,6 +49,9 @@ sphiros_add_module(time_integrators LINKS SPHiros::particles)
 # Host-side modules.
 sphiros_add_module(io SOURCES io/vtkhdf_reader.cpp io/vtkhdf_writer.cpp LINKS
   SPHiros::particles PDI::PDI_C HDF5::HDF5 MPI::MPI_CXX)
+list(JOIN SPHIROS_PDI_PLUGIN_PATH "', '" _sphiros_plugin_path_yaml)
+set_property(SOURCE io/vtkhdf_writer.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+             "SPHIROS_PDI_PLUGIN_PATH=\"['${_sphiros_plugin_path_yaml}']\"")
 sphiros_add_module(input SOURCES input/parse.cpp LINKS
   SPHiros::particles SPHiros::eos SPHiros::material_models SPHiros::kernels yaml-cpp::yaml-cpp)
 sphiros_add_module(driver LINKS
@@ -58,6 +61,10 @@ sphiros_add_module(driver LINKS
 
 add_executable(sphiros sphiros.cpp)
 target_link_libraries(sphiros PRIVATE SPHiros::driver)
+# The installed sphiros keeps the RPATH to every library it links outside the build tree (the
+# dependencies' own RPATHs, set by Spack, find theirs).
+set_target_properties(sphiros PROPERTIES INSTALL_RPATH_USE_LINK_PATH ON)
+install(TARGETS sphiros RUNTIME)
 
 # DEV-07 scan as part of every build: a forbidden #include stops `cmake --build`, not only ctest.
 # (One Spack view puts every header on the same include path, so target links alone cannot catch it.)

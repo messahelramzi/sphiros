@@ -72,7 +72,9 @@ std::string pdiConfiguration() {
         writes += std::string("      ") + d +
                   ": {dataset: 'VTKHDF/PointData/${vtk_name}', dataset_selection: {start: [$point_start, 0]}}\n";
 
-    return "logging: warn\n"
+    // The directories of the decl_hdf5 and mpi plugins, found by CMake (cmake/SPHirosDependencies.cmake).
+    return "plugin_path: " SPHIROS_PDI_PLUGIN_PATH "\n"
+           "logging: warn\n"
            "metadata:\n"
            "  vtk_comm: MPI_Comm\n"
            "  vtk_path_size: int\n"
