@@ -11,7 +11,9 @@ contact). Cases 02 and 03 also run with conductivity_across_parts false, and cas
 without the smoothing; those runs are reported (validation_1d_report.md in the work directory), not
 gated. Cases 04–06 (build
 ticket 18) run only their gated ladders: case 04's fixed dt makes each ladder a few minutes. Set
-SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run.
+SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. With SPHIROS_VALIDATION=regression
+(harness.py) only the coarsest rung of each gated run runs, regression-gated, and the report has only
+the gated runs.
 """
 import os
 from pathlib import Path
@@ -19,7 +21,7 @@ from pathlib import Path
 import pytest
 
 from cases_1d import CASES
-from harness import FIELDS, check_baseline, errors, order_of_convergence, run
+from harness import FIELDS, REGRESSION_ONLY, check_baseline, errors, order_of_convergence, rungs, run, skip_without_ladder
 
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE / "baseline_1d.json"
@@ -53,7 +55,7 @@ def ladder(case, work, **options):
     """{N: {field: L1}} over the case's ladder, run once per session."""
     key = (case.name, tuple(sorted(options.items())))
     if key not in _cache:
-        _cache[key] = {case.particles(r): errors(case, run(case, r, work, **options)) for r in case.ladder}
+        _cache[key] = {case.particles(r): errors(case, run(case, r, work, **options)) for r in rungs(case)}
     return _cache[key]
 
 
@@ -67,6 +69,7 @@ def work(tmp_path_factory):
 @pytest.mark.parametrize("name", CASES)
 @pytest.mark.parametrize("field", ["rho", "p"])
 def test_convergence_order(name, field, discretisation, work):
+    skip_without_ladder()
     results = ladder(CASES[name], work, **gated_options(name, discretisation))
     ns = sorted(results)
     order = order_of_convergence(ns, [results[n][field] for n in ns])
@@ -85,9 +88,10 @@ def test_report(work):
     lines = ["# 1D validation report", "", "L1 at t_end (cell-width weighted), per resolution.", ""]
     variants = [("default", {})]
     variants += [(f"discretisation: {d}", with_discretisation(d)) for d in DISCRETISATIONS[1:]]
-    variants += [("discretisation: volume, initial_density: none", {"discretisation": "volume", "summation": False})]
-    variants += [("conductivity_across_parts: false", {"conductivity_across_parts": False})]
-    variants += [("initial_density: none", {"summation": False})]
+    if not REGRESSION_ONLY:  # the ungated variants
+        variants += [("discretisation: volume, initial_density: none", {"discretisation": "volume", "summation": False})]
+        variants += [("conductivity_across_parts: false", {"conductivity_across_parts": False})]
+        variants += [("initial_density: none", {"summation": False})]
     for name, case in CASES.items():
         lines += [f"## {name}", "", "| variant | N | ρ | v | p | u |", "|---|---|---|---|---|---|"]
         for label, options in variants:
@@ -100,6 +104,8 @@ def test_report(work):
                 r = results[n]
                 lines.append(f"| {label} | {n} | {r['rho']:.4e} | {r['v']:.4e} | {r['p']:.4e} | {r['u']:.4e} |")
             ns = sorted(results)
+            if len(ns) < 2:
+                continue
             orders = {f: order_of_convergence(ns, [results[n][f] for n in ns]) for f in FIELDS}
             lines.append(f"| {label} | order | " + " | ".join(f"{orders[f]:.3f}" for f in FIELDS) + " |")
         lines.append("")

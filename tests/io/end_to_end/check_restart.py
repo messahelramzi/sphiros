@@ -2,6 +2,9 @@
 
 Usage: check_restart.py <sphiros> <mpiexec> <ranks before> <ranks after> <work dir> [<case>]
 
+SPHIROS_MPIEXEC_PREFLAGS, if set, holds mpiexec flags put before the program (CMake's MPIEXEC_PREFLAGS,
+for example --oversubscribe on a CI runner with fewer cores than ranks).
+
 <case> is one of CASES (default restart_tube.yaml, 1D; restart_sod_2d.yaml, restart_sod_3d.yaml). It runs
 three ways in <work dir>:
   whole    on <ranks before>, uninterrupted: the reference;
@@ -60,7 +63,7 @@ STOP_STEP = 20  # max_steps of the stopped run: a multiple of the checkpoint int
 def run(directory, ranks, text, restart=None, expect_failure=False):
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "input.yaml").write_text(text)
-    command = [mpiexec, "-n", str(ranks), sphiros, "input.yaml"]
+    command = [mpiexec, "-n", str(ranks), *os.environ.get("SPHIROS_MPIEXEC_PREFLAGS", "").split(), sphiros, "input.yaml"]
     if restart:
         command += ["--restart", str(restart)]
     env = dict(os.environ, OMP_NUM_THREADS="1", OMP_PROC_BIND="false")

@@ -47,6 +47,11 @@ repeated only if its input or the binary changes. Each suite also writes a repor
 ungated variants included (``validation_1d_report.md``, ``validation_2d_report.md``,
 ``validation_viscous_report.md``).
 
+**CI runs them as a non-regression check.** Configured with ``-DSPHIROS_VALIDATION=regression``,
+each gated run runs only the coarsest rung of its ladder and is held to its stored values (the 5 %
+regression gate, and planarity for planar Sod); the order gates, which need the ladder, are skipped.
+The three suites then take a few minutes in all. The default, ``full``, runs everything above.
+
 After a deliberate change of the numerics, rewrite the stored values and the figures, and commit
 them with the change:
 

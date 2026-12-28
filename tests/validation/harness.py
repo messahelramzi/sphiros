@@ -8,6 +8,11 @@ In 2D the weight is each Particle's SPH volume V_i = m_i / ρ_i:
 
 A case gives `particles(r)` and `yaml(r, prefix)` for each rung r of its ladder (the 1D cases also take
 the report variants' options).
+
+SPHIROS_VALIDATION=regression (CMake's SPHIROS_VALIDATION, CI's setting) makes the suites a
+non-regression check: each gated run runs only the coarsest rung of its ladder, gated against its
+stored values; the order gates, which need the ladder, are skipped, and the reports cover only the
+gated runs. Unset or `full`: the whole ladders, every gate.
 """
 import json
 import os
@@ -20,6 +25,21 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 FIELDS = ("rho", "v", "p", "u")
+
+
+REGRESSION_ONLY = os.environ.get("SPHIROS_VALIDATION", "full") == "regression"
+
+
+def rungs(case):
+    """The rungs to run: the whole ladder, or its coarsest rung alone in regression mode."""
+    return tuple(case.ladder[:1]) if REGRESSION_ONLY else tuple(case.ladder)
+
+
+def skip_without_ladder():
+    """Skips an order gate in regression mode: one rung has no order."""
+    import pytest
+    if REGRESSION_ONLY:
+        pytest.skip("SPHIROS_VALIDATION=regression: the coarsest rung only, no order")
 
 
 def cell_widths(x, lo, hi):
@@ -91,18 +111,22 @@ def errors_2d(case, state):
 
 def check_baseline(path, name, results, fields, margin):
     """The regression gate: every L1 in results ({rung: {field: L1}}) is at most margin × its stored
-    value in the JSON file at path. With SPHIROS_UPDATE_BASELINE set, stores them instead and skips."""
+    value in the JSON file at path; every rung run must be stored. With SPHIROS_UPDATE_BASELINE set,
+    stores them instead and skips (in regression mode, only the rungs run are replaced)."""
     import pytest  # here, so the documentation can import the harness without pytest
     results = {str(n): v for n, v in results.items()}
     if os.environ.get("SPHIROS_UPDATE_BASELINE"):
         stored = json.loads(path.read_text()) if path.exists() else {}
-        stored[name] = results
+        stored[name] = {**stored.get(name, {}), **results} if REGRESSION_ONLY else results
         path.write_text(json.dumps(stored, indent=2, sort_keys=True) + "\n")
         pytest.skip("baseline updated")
-    for n, values in json.loads(path.read_text())[name].items():
+    stored = json.loads(path.read_text())[name]
+    missing = sorted(set(results) - set(stored))
+    assert not missing, f"{name}: no stored values for rungs {missing} (SPHIROS_UPDATE_BASELINE=1 stores them)"
+    for n, values in results.items():
         for field in fields:
-            assert results[n][field] <= margin * values[field], (
-                f"{name} N={n}: {field} L1 {results[n][field]:.4e} regressed past {margin} × {values[field]:.4e}")
+            assert values[field] <= margin * stored[n][field], (
+                f"{name} N={n}: {field} L1 {values[field]:.4e} regressed past {margin} × {stored[n][field]:.4e}")
 
 
 def order_of_convergence(ns, l1s):

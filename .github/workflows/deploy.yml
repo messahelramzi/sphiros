@@ -80,11 +80,16 @@ jobs:
             -DCMAKE_EXPORT_COMPILE_COMMANDS="ON" \
             -DCMAKE_INSTALL_RPATH_USE_LINK_PATH="ON" \
             -DSPHIROS_TEST_PYTHON="$(command -v python3)" \
+            -DSPHIROS_VALIDATION=regression \
+            -DMPIEXEC_PREFLAGS=--oversubscribe \
             -B build-release -S .
 
-        cmake --build build-release
+        cmake --build build-release -j "$(nproc)"
 
-        ctest --test-dir build-release
+        # The MPI tests run up to 4 ranks, more than the runner's cores: Open MPI needs --oversubscribe
+        # (MPIEXEC_PREFLAGS). The validation gates are a non-regression check here
+        # (SPHIROS_VALIDATION=regression): the coarsest rung of each ladder against its stored values.
+        ctest --test-dir build-release -j "$(nproc)" --output-on-failure
 
         # Documentation, warnings as errors (Doxygen and Sphinx): HTML and the PDF manual.
         cmake --build build-release --target doc
@@ -101,13 +106,15 @@ jobs:
             -DCMAKE_CXX_EXTENSIONS="OFF" \
             -DCMAKE_EXPORT_COMPILE_COMMANDS="ON" \
             -DCMAKE_INSTALL_RPATH_USE_LINK_PATH="ON" \
+            -DMPIEXEC_PREFLAGS=--oversubscribe \
             -B build-debug -S .
   
-        cmake --build build-debug
+        cmake --build build-debug -j "$(nproc)"
 
         cd build-debug
   
-        ctest        
+        # Coverage of the code, not the numerics: the validation gates run in the Release job only.
+        ctest -j "$(nproc)" --output-on-failure -LE validation
 
         lcov --ignore-errors mismatch --gcov-tool /usr/bin/gcov-13 --capture --directory . --output-file coverage.info
         lcov --remove coverage.info '13/*' '/opt/view/*' --output-file coverage.info

@@ -24,6 +24,7 @@ if [[ ! -f "$stamp" ]]; then
 fi
 
 cmake -S "$repo" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_CXX_COMPILER="$deps/bin/nvcc_wrapper" -DCMAKE_PREFIX_PATH="$deps" -DSPHIROS_ENABLE_DOCS=OFF
+      -DCMAKE_CXX_COMPILER="$deps/bin/nvcc_wrapper" -DCMAKE_PREFIX_PATH="$deps" -DSPHIROS_ENABLE_DOCS=OFF \
+      -DSPHIROS_VALIDATION=regression  # CI runs the validation gates as a non-regression check only
 cmake --build "$build" -j "$(nproc)"
 ctest --test-dir "$build" --output-on-failure

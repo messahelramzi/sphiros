@@ -19,7 +19,8 @@ their orders fall to 0.42 (p, mass) and 0.49 (ρ, volume). It is a property of t
 why number_density is the default (user, 2026-12-26); their orders and v_y are reported (user,
 2026-12-27).
 
-Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. The report is written to
+Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. With SPHIROS_VALIDATION=regression
+(harness.py) only the coarsest rung of each run runs, regression- and planarity-gated. The report is written to
 validation_2d_report.md in the work directory.
 """
 import os
@@ -29,7 +30,7 @@ import numpy as np
 import pytest
 
 from cases_2d import CASES
-from harness import FIELDS, check_baseline, errors_2d, order_of_convergence, run
+from harness import FIELDS, check_baseline, errors_2d, order_of_convergence, rungs, run, skip_without_ladder
 
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE / "baseline_2d.json"
@@ -54,7 +55,7 @@ def ladder(case, work, discretisation="number_density"):
     options = {} if discretisation == "number_density" else {"discretisation": discretisation}
     if key not in _cache:
         _cache[key] = {}
-        for n in case.ladder:
+        for n in rungs(case):
             state = run(case, n, work, **options)
             _cache[key][n] = (state, errors_2d(case, state))
     return _cache[key]
@@ -69,6 +70,7 @@ def work(tmp_path_factory):
 @pytest.mark.parametrize("name, discretisation", [r for r in RUNS if r[1] in CASES[r[0]].order_gated])
 @pytest.mark.parametrize("field", ["rho", "p"])
 def test_convergence_order(name, discretisation, field, work):
+    skip_without_ladder()
     results = ladder(CASES[name], work, discretisation)
     ns = sorted(results)
     order = order_of_convergence(ns, [results[n][1][field] for n in ns])
@@ -105,8 +107,10 @@ def test_report(work):
             lines.append(f"| {n} | {case.particles(n)} | {r['rho']:.4e} | {r['v']:.4e} | {r['p']:.4e} | {r['u']:.4e} | "
                          + (f"{planar:.1e} |" if case.planar else "- |"))
         ns = sorted(results)
-        orders = {f: order_of_convergence(ns, [results[n][1][f] for n in ns]) for f in FIELDS}
-        lines += ["| order | | " + " | ".join(f"{orders[f]:.3f}" for f in FIELDS) + " | |", ""]
+        if len(ns) > 1:
+            orders = {f: order_of_convergence(ns, [results[n][1][f] for n in ns]) for f in FIELDS}
+            lines += ["| order | | " + " | ".join(f"{orders[f]:.3f}" for f in FIELDS) + " | |"]
+        lines += [""]
     report = Path(work) / "validation_2d_report.md"
     report.write_text("\n".join(lines))
     print(f"\nreport: {report}")

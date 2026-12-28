@@ -34,8 +34,9 @@ Running them
    ctest --test-dir build -R restart_end_to_end    # one group
 
 MPI tests run through ``mpiexec`` with their rank count in the name (``mpi_halo_4``,
-``restart_end_to_end_2_to_4_ranks``). The Python tests need ``SPHIROS_TEST_PYTHON``
-(:doc:`../user/install`).
+``restart_end_to_end_2_to_4_ranks``), up to 4 ranks. On a machine with fewer cores, Open MPI refuses
+them unless told to oversubscribe: configure with ``-DMPIEXEC_PREFLAGS=--oversubscribe``, as CI does.
+The Python tests need ``SPHIROS_TEST_PYTHON`` (:doc:`../user/install`).
 
 Writing tests
 -------------
@@ -61,7 +62,8 @@ Labels and the CUDA check
 -------------------------
 
 The validation ladders carry the ctest label ``validation`` (long); everything else runs in a few
-minutes. On a machine with an NVIDIA GPU, build a CUDA configuration (Kokkos with ``+cuda``,
+minutes. With ``-DSPHIROS_VALIDATION=regression`` (CI) the gates run only the coarsest rung of each
+ladder, against the stored values, and the order gates are skipped (:doc:`../validation/index`). On a machine with an NVIDIA GPU, build a CUDA configuration (Kokkos with ``+cuda``,
 ``nvcc_wrapper`` as the compiler) and run the same ``ctest``. ``ci/run-gpu-tests.sh`` does it all:
 it builds the pinned dependencies for CUDA (``ci/install-deps.sh``; set ``CUDA_ARCH`` to the Kokkos
 name of your GPU), configures, builds and runs the full suite. The self-hosted GPU workflow calls the

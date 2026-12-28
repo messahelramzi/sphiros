@@ -5,7 +5,7 @@ gtest_discover_tests(vtkhdf_reader)
 add_executable(vtkhdf_writer vtkhdf_writer.cpp)
 target_link_libraries(vtkhdf_writer PRIVATE sphiros_mpi_gtest_main SPHiros::io)
 gtest_discover_tests(vtkhdf_writer)
-add_test(NAME vtkhdf_writer_2_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 2 $<TARGET_FILE:vtkhdf_writer>)
+add_test(NAME vtkhdf_writer_2_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 2 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:vtkhdf_writer>)
 
 # End to end (ticket 10 acceptance): sphiros runs small_tube.yaml and the examples, then h5py reads
 # the output back.
@@ -36,8 +36,8 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   set_tests_properties(sod_example_h5py PROPERTIES FIXTURES_REQUIRED sod_output)
   # The same example on 4 ranks (ticket 12): one VTKHDF piece per rank, the same checks.
   file(MAKE_DIRECTORY ${run_dir}/ranks_4)
-  add_test(NAME sod_example_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=2
-           ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sod.yaml
+  add_test(NAME sod_example_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=1
+           ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sod.yaml
            WORKING_DIRECTORY ${run_dir}/ranks_4)
   set_tests_properties(sod_example_4_ranks_run PROPERTIES FIXTURES_SETUP sod_output_4_ranks PROCESSORS 4)
   add_test(NAME sod_example_4_ranks_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
@@ -45,8 +45,8 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   set_tests_properties(sod_example_4_ranks_h5py PROPERTIES FIXTURES_REQUIRED sod_output_4_ranks)
   # examples/sedov_2d.yaml on 4 ranks: snapshots, energy conservation and the shock radius.
   file(MAKE_DIRECTORY ${run_dir}/sedov_2d)
-  add_test(NAME sedov_2d_example_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=2
-           ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sedov_2d.yaml
+  add_test(NAME sedov_2d_example_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=1
+           ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sedov_2d.yaml
            WORKING_DIRECTORY ${run_dir}/sedov_2d)
   set_tests_properties(sedov_2d_example_run PROPERTIES FIXTURES_SETUP sedov_2d_output PROCESSORS 4 TIMEOUT 600)
   add_test(NAME sedov_2d_example_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
@@ -61,8 +61,8 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
     endif()
     file(MAKE_DIRECTORY ${run_dir}/${disc}_4)
     file(WRITE ${run_dir}/${disc}_4/sod_${disc}.yaml "${disc_text}")
-    add_test(NAME sod_example_${disc}_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=2
-             ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 $<TARGET_FILE:sphiros> sod_${disc}.yaml
+    add_test(NAME sod_example_${disc}_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=1
+             ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:sphiros> sod_${disc}.yaml
              WORKING_DIRECTORY ${run_dir}/${disc}_4)
     set_tests_properties(sod_example_${disc}_4_ranks_run PROPERTIES FIXTURES_SETUP sod_output_${disc} PROCESSORS 4)
     add_test(NAME sod_example_${disc}_4_ranks_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
@@ -77,6 +77,7 @@ endif()
 # same and on other rank counts; bit for bit in 1D, and in 2D and 3D on the same rank count, to round-off
 # otherwise (check_restart.py). The 1D tests keep their names: restart_end_to_end_<before>_to_<after>_ranks.
 if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
+  string(REPLACE ";" " " restart_preflags "${MPIEXEC_PREFLAGS}")  # one environment variable, space separated
   foreach(case ";restart_tube.yaml" "2d_;restart_sod_2d.yaml" "3d_;restart_sod_3d.yaml")
     list(GET case 0 tag)
     list(GET case 1 input)
@@ -86,6 +87,7 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
       set(name restart_end_to_end_${tag}${before}_to_${after}_ranks)
       add_test(NAME ${name}
                COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+                       "SPHIROS_MPIEXEC_PREFLAGS=${restart_preflags}"
                        ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_restart.py
                        $<TARGET_FILE:sphiros> ${MPIEXEC_EXECUTABLE} ${before} ${after}
                        ${CMAKE_CURRENT_BINARY_DIR}/restart_${tag}${before}_${after} ${input})

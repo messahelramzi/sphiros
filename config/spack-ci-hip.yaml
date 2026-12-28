@@ -48,6 +48,11 @@ spack:
       require: gcc@13
     fortran:
       require: gcc@13
+    # hip +rocm needs OpenGL (gl@4.5) for its headers only: Mesa without LLVM. With +llvm (the default)
+    # Mesa needs a libllvm, and on the runners the concretizer takes the system LLVM that Spack's
+    # compiler detection registers from /usr, which has no llvm-config, so Mesa's build fails.
+    mesa:
+      require: ['~llvm']
     # CLI11's recipe has no git URL: give it one, for the git version above.
     cli11:
       package_attributes:

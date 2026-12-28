@@ -7,6 +7,7 @@ sod_2d (test_gates_2d.py):
   - mass and volume run too: their orders are reported.
 
 The cases are in cases_viscous.py. Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run.
+With SPHIROS_VALIDATION=regression (harness.py) only the coarsest rung of each run runs, regression-gated.
 The report is written to validation_viscous_report.md in the work directory.
 """
 import os
@@ -15,7 +16,7 @@ from pathlib import Path
 import pytest
 
 from cases_viscous import CASES, velocity_error
-from harness import check_baseline, order_of_convergence, run
+from harness import check_baseline, order_of_convergence, rungs, run, skip_without_ladder
 
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE / "baseline_viscous.json"
@@ -38,7 +39,7 @@ def ladder(case, work, discretisation="number_density"):
     options = {} if discretisation == "number_density" else {"discretisation": discretisation}
     if key not in _cache:
         _cache[key] = {}
-        for n in case.ladder:
+        for n in rungs(case):
             state = run(case, n, work, **options)
             _cache[key][n] = (state, velocity_error(case, state))
     return _cache[key]
@@ -52,6 +53,7 @@ def work(tmp_path_factory):
 
 @pytest.mark.parametrize("name, discretisation", [r for r in RUNS if r[1] in CASES[r[0]].order_gated])
 def test_convergence_order(name, discretisation, work):
+    skip_without_ladder()
     results = ladder(CASES[name], work, discretisation)
     ns = sorted(results)
     order = order_of_convergence(ns, [results[n][1]["v"] for n in ns])
@@ -78,7 +80,9 @@ def test_report(work):
             _, r = results[n]
             lines.append(f"| {n} | {case.particles(n)} | {r['v']:.4e} | {r['v_max']:.4e} | {r['rho']:.4e} |")
         ns = sorted(results)
-        lines += [f"| order | | {order_of_convergence(ns, [results[n][1]['v'] for n in ns]):.3f} | | |", ""]
+        if len(ns) > 1:
+            lines += [f"| order | | {order_of_convergence(ns, [results[n][1]['v'] for n in ns]):.3f} | | |"]
+        lines += [""]
     report = Path(work) / "validation_viscous_report.md"
     report.write_text("\n".join(lines))
     print(f"\nreport: {report}")
