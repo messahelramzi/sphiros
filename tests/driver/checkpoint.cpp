@@ -121,6 +121,7 @@ Clock someClock() {
     c.step            = 42;
     c.dt_previous     = 1e-3 / 7.0;
     c.min_h_over_vsig = 0.7 / 3.0;
+    c.viscous_dt      = 0.2 / 9.0;
     return c;
 }
 
@@ -175,6 +176,7 @@ TYPED_TEST(CheckpointInEveryDimension, EveryCheckpointFieldAndTheClockComeBackBi
     EXPECT_EQ(restored.clock.step, c.step);
     EXPECT_EQ(restored.clock.dt_previous, c.dt_previous);
     EXPECT_EQ(restored.clock.min_h_over_vsig, c.min_h_over_vsig);
+    EXPECT_EQ(restored.clock.viscous_dt, c.viscous_dt);
 }
 
 TYPED_TEST(CheckpointInEveryDimension, AnotherRankCountReadsItsOwnBlocks) {

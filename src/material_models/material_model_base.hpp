@@ -53,6 +53,14 @@ struct MaterialModelBase {
         else
             return c_eos;
     }
+    /// Kinematic viscosity ν for the viscous time-step bound dt ≤ C_ν h²/ν; 0 unless Impl defines
+    /// kinematicViscosityImpl (a Newtonian fluid returns μ/ρ).
+    KOKKOS_FUNCTION Real kinematicViscosity(Real rho) const {
+        if constexpr (requires(const Impl& m) { m.kinematicViscosityImpl(rho); })
+            return impl().kinematicViscosityImpl(rho);
+        else
+            return Real(0);
+    }
 
    private:
     /// The derived type (CRTP).

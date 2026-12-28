@@ -28,9 +28,13 @@ With :confval:`time_integration.cfl` C,
 
 .. math::
 
-   \Delta t_n = C \min_i \frac{h_i}{v_{\text{sig},i}},
+   \Delta t_n = \min\left(C \min_i \frac{h_i}{v_{\text{sig},i}},\;
+                 C_\nu \min_i \frac{h_i^2}{\nu_i}\right), \qquad C_\nu = 0.125,
 
-the minimum over every Particle of every rank, from the evaluation at :math:`t^n`. With
+the minima over every Particle of every rank, from the evaluation at :math:`t^n`. The second is the
+viscous bound of explicit diffusion, with :math:`\nu_i = \mu/\rho_i` the kinematic viscosity of a
+``Newtonian`` Part (:ref:`theory-viscous-stress`); it is +∞ without one, so an inviscid run's step is
+the CFL step alone. Checkpoints keep both bounds. With
 :confval:`time_integration.dt` the step is fixed. Either way it is shortened to land exactly on
 ``end_time`` and on each output time of ``output.every.time``. A run of N steps evaluates and
 observes N + 1 states, the initial and the final included.
@@ -43,12 +47,13 @@ Each evaluation runs these stages:
 == =============================================== ==============================================
 1  h from ρ                                        every owned Particle
 2  the EOS: p and c                                every owned Particle, each by its Part's EOS
-3  ghost refresh: the MPI halo, then the mirror    the ghosts get m, x, v, ρ, u, h, p, c
-   ghosts
+3  ghost refresh: the MPI halo, the periodic       the ghosts get m, x, v, ρ, u, h, p, c; the
+   images, then the mirror ghosts                  owned positions wrap into the periodic ranges
 4  build the neighbour search                      over owned and ghost Particles
-5  pass A over the pairs                           Ω's sum and the continuity rate
-6  finish Ω; update Ω on the ghosts                halo point 2
-7  the material model                              the stress (nothing for inviscid fluids)
+5  pass A over the pairs                           Ω's sum, the continuity rate (and ∇v)
+6  finish Ω (and ∇v); update them on the ghosts    halo point 2
+7  the material model                              the deviatoric stress τ of owned and ghost
+                                                   Particles and its heating (viscous Parts)
 8  pass B over the pairs                           accelerations, energy rates, dissipation,
                                                    the time-step bound
 9  assemble the rates                              every owned Particle

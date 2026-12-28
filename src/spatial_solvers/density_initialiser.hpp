@@ -130,7 +130,7 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
     Kokkos::View<Real*> p0(Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::initialiseDensity::p0"), n);
     Kokkos::deep_copy(p0, Kokkos::subview(particles.p, std::make_pair(0, n)));
 
-    GhostRefresh<D> ghosts(config.mirror_planes, config.comm);
+    GhostRefresh<D> ghosts(config.mirror_planes, config.periodic, config.comm);
     Search<D> search;
     Kokkos::View<Real*> w_sum("sphiros::initialiseDensity::w_sum", n), dwdh_sum("sphiros::initialiseDensity::dwdh", n),
         change("sphiros::initialiseDensity::change", n);

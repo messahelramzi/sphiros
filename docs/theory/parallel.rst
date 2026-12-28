@@ -31,17 +31,34 @@ large motion, rank regions overlap more and the halo grows.
 
 **Halo.** Each step, a distributed ArborX tree over every rank's Particles finds the remote
 neighbours each rank needs (with the same symmetric criterion), and their fields are exchanged:
-all of the state at halo point 1, Ω again at halo point 2. With
+all of the state at halo point 1, Ω (and ∇v for viscous runs) again at halo point 2. With
 ``SPHIROS_ENABLE_GPU_AWARE_MPI`` the exchange passes device buffers to MPI directly.
 
 **Reproducibility.** A run gives the same result on any rank count up to round-off; in 1D the
 neighbour sums happen to keep their order and the results are identical bit for bit.
 
-Mirror planes
--------------
+Boundaries
+----------
 
-A mirror plane closes the domain: each Particle within :math:`\kappa h_\text{max}` of the plane gets
-a mirror image across it, after the MPI halo (so images of remote Particles exist too). Where planes
-meet, the corner images are made as well. A ``slip`` plane reflects the normal velocity; a
-``stick`` plane gives the image the opposite velocity. Planes must be pairwise orthogonal or
-parallel.
+The ghosts of halo point 1 come from three providers, in order: the MPI halo, the periodic images,
+then the mirror images. Each sees the ghosts of the providers before it, so a periodic image of a
+remote Particle exists, and a mirror image of a periodic one; halo point 2 refreshes them in the same
+order.
+
+**Periodic axes.** Before the ghosts are made, Owned Particles that left a periodic range
+:math:`[lo, hi)` wrap back into it. Each Particle within the reach :math:`\kappa h_\text{max}` of an
+end of the range then gets an image shifted by the period L across it, and where two or three
+periodic axes meet, the corner images too (one per subset of the near faces). The reach takes
+:math:`h_\text{max}` over every rank, so all ranks agree; L must be at least twice the reach, so no
+Particle sees both a neighbour and its image, or the run stops with an error. On several ranks, the
+MPI halo also queries the shifted positions of the Owned Particles near the faces, so the remote
+Particles that an image needs arrive with the halo.
+
+**Mirror planes** close the domain: each Particle within :math:`\kappa h_\text{max}` of a plane gets
+a mirror image across it. Where planes meet, the corner images are made as well. A ``slip`` plane
+reflects the normal velocity; a ``stick`` plane gives the image :math:`2\mathbf{v}_w - \mathbf{v}`,
+the opposite velocity for a fixed wall (:math:`\mathbf{v}_w = 0`) or a no-slip wall moving at its
+tangential velocity :math:`\mathbf{v}_w`. A mirror ghost's ∇v is reflected like its velocity. Planes
+must be pairwise orthogonal or parallel and may not cross a periodic axis. A moving wall may meet only
+``slip`` planes whose normal is orthogonal to its velocity: elsewhere the corner image would depend
+on the order of the two reflections.

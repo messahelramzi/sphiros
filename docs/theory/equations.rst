@@ -15,8 +15,9 @@ SPHiros solves the compressible Euler equations in Lagrangian form,
 
 with the stress :math:`\boldsymbol{\sigma} = -p\mathbf{I} + \mathbf{s}`, the pressure from each
 Part's equation of state, :math:`p = p(\rho, u)`, and the deviatoric stress :math:`\mathbf{s}` from
-its material model (zero for ``Inviscid``, the only model today). The state is always density and
-internal energy; the pressure is derived.
+its material model: zero for ``Inviscid`` (the Euler equations) and the viscous stress for
+``Newtonian`` (the Navier–Stokes equations, :ref:`theory-viscous-stress`). The state is always density
+and internal energy; the pressure is derived.
 
 Equations of state
 ------------------
@@ -177,6 +178,50 @@ The internal energy follows the compression work, taken from the continuity rate
    + \frac{1}{\rho_i}\,\mathbf{s}_i:\mathbf{D}_i + \text{viscous heating and conduction}.
 
 The dissipation terms are in :doc:`dissipation`.
+
+.. _theory-viscous-stress:
+
+The viscous stress
+------------------
+
+A ``Newtonian`` Part of dynamic viscosity μ (:confval:`material_models`) has the deviatoric stress
+
+.. math::
+
+   \boldsymbol{\tau} = 2\mu\left(\mathbf{D} - \tfrac13\operatorname{tr}(\mathbf{D})\,\mathbf{I}\right),
+   \qquad \mathbf{D} = \tfrac12\left(\nabla\mathbf{v} + \nabla\mathbf{v}^\mathsf{T}\right),
+
+so :math:`\boldsymbol{\sigma} = -p\mathbf{I} + \boldsymbol{\tau}`, with no bulk viscosity (Stokes's
+hypothesis). The ⅓ holds in 1D and 2D too: SPHiros's 1D and 2D are planar 3D flows. The stress is
+instantaneous: nothing is evolved.
+
+**The velocity gradient** is estimated in pass A with the weights of each discretisation's continuity
+equation, so that :math:`\operatorname{tr}\nabla\mathbf{v}_i = -(\mathrm{d}\rho_i/\mathrm{d}t)/\rho_i`
+exactly:
+
+.. math::
+
+   \nabla\mathbf{v}_i = -\frac{V_i}{\Omega_i}\sum_j \mathbf{v}_{ij}\otimes\nabla W_i \;(\texttt{number\_density}),\quad
+   -\frac{1}{\rho_i\Omega_i}\sum_j m_j\,\mathbf{v}_{ij}\otimes\nabla W_i \;(\texttt{mass}),\quad
+   -\frac{1}{\Omega_i}\sum_j V_j\,\mathbf{v}_{ij}\otimes\nabla W_i \;(\texttt{volume}).
+
+Halo point 2 carries ∇v to the ghosts (a mirror ghost's is reflected), and stage 7 computes τ on
+owned and ghost Particles alike. Pass B adds τ to each discretisation's momentum equation with the
+weights of its pressure term (σ in place of −p above), and the energy equation gains the heating
+
+.. math::
+
+   \left(\frac{\mathrm{d}u_i}{\mathrm{d}t}\right)_\text{viscous} = \frac{1}{\rho_i}\,\boldsymbol{\tau}_i:\nabla\mathbf{v}_i .
+
+With the matched estimators the kinetic energy pass B removes is exactly this heating, so total energy
+is conserved to round-off (``tests/spatial_solvers/rates.cpp``). An inviscid run compiles none of it:
+the ∇v and stress terms are a separate instantiation of the passes, chosen once per evaluation, so the
+Euler rates are unchanged bit for bit. The time step gains the viscous bound
+(:doc:`time_integration`).
+
+The stress is built from the SPH ∇v, which does not see a lattice-scale zig-zag. A small artificial
+viscosity damps that mode (the validation cases use :math:`\alpha_v = 0.1`,
+:doc:`../validation/viscous`).
 
 Several Parts
 -------------

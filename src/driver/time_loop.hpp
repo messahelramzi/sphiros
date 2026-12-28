@@ -74,11 +74,20 @@ inline Real globalMin(Real local, MPI_Comm comm) {
     return global;
 }
 
-/// The fixed dt, or cfl × the CFL bound of the latest evaluation (already global, in the clock).
+/// The fixed dt, or the smaller of cfl × the CFL bound and the viscous bound of the latest evaluation
+/// (already global, in the clock; the viscous bound is +∞ without viscous Parts).
 inline Real chooseDt(const input::TimeIntegration& time, const Clock& clock) {
-    const Real dt = time.dt ? *time.dt : *time.cfl * clock.min_h_over_vsig;
+    const Real dt = time.dt ? *time.dt : std::min(*time.cfl * clock.min_h_over_vsig, clock.viscous_dt);
     if (!(dt >= time.dt_min) || !std::isfinite(dt)) throw DtBelowMinimum(clock, dt, time.dt_min);
     return dt;
+}
+
+/// Records the global time-step bounds of an evaluation's stats in the clock. A solver whose stats
+/// have no viscous bound leaves it +∞.
+template <class Stats>
+void recordBounds(Clock& clock, const Stats& stats, MPI_Comm comm) {
+    clock.min_h_over_vsig = globalMin(stats.min_h_over_vsig, comm);
+    if constexpr (requires { stats.viscous_dt; }) clock.viscous_dt = globalMin(stats.viscous_dt, comm);
 }
 
 }  // namespace detail
@@ -97,7 +106,7 @@ Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeInte
     if (resume) {
         clock = *resume;
     } else {
-        clock.min_h_over_vsig = detail::globalMin(leapfrog.start(particles, solver, clock).min_h_over_vsig, comm);
+        detail::recordBounds(clock, leapfrog.start(particles, solver, clock), comm);
     }
     for (bool observe = !resume;; observe = true) {
         if (observe)
@@ -118,7 +127,7 @@ Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeInte
         leapfrog.advance(particles, solver, clock, dt);
         clock.time = lands ? target : clock.time + dt;
         clock.step += 1;
-        clock.min_h_over_vsig = detail::globalMin(leapfrog.evaluate(particles, solver, clock).min_h_over_vsig, comm);
+        detail::recordBounds(clock, leapfrog.evaluate(particles, solver, clock), comm);
     }
     return clock;
 }

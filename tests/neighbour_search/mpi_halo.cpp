@@ -6,7 +6,9 @@
 //    each once, carrying its halo-point-1 fields;
 //  - every Owned Particle's pairs (MPI ghosts, mirror ghosts of Owned and MPI ghosts, corner images)
 //    are those of the brute force;
-//  - halo point 2 brings Ω to every ghost, MPI and mirror alike.
+//  - halo point 2 brings Ω to every ghost, MPI and mirror alike;
+//  - with periodic axes (ticket 19), the same holds with the periodic images in the brute force: the
+//    MPI halo brings the remote Particles the images need, on any rank count.
 #include <gtest/gtest.h>
 #include <mpi.h>
 
@@ -31,6 +33,7 @@ using sphiros::GhostRefresh;
 using sphiros::MirrorPlane;
 using sphiros::MirrorType;
 using sphiros::Particles;
+using sphiros::PeriodicAxis;
 using sphiros::Real;
 using sphiros::Vec;
 
@@ -70,10 +73,22 @@ Real rhoOf(std::int64_t g) { return 1.0 + 0.01 * g; }
 Real uOf(std::int64_t g) { return 2.0 + 0.001 * g; }
 Real omegaOf(std::int64_t g) { return 100.0 + g; }
 
-/// Walls at x = 0 (slip) and y = 0 (stick): face and corner images.
-std::vector<MirrorPlane<2>> walls() {
-    return {{Vec<2>{0.0, 0.0}, Vec<2>{-1.0, 0.0}, MirrorType::slip}, {Vec<2>{0.0, 0.0}, Vec<2>{0.0, -1.0}, MirrorType::stick}};
+/// The boundaries of a case: none; walls at x = 0 (slip) and y = 0 (stick), with face and corner
+/// images; periodic in x on [0, 1.4] with the stick wall y = 0; periodic in x and y on [0, 1.4] × [0, 1].
+enum Boundaries { kNone, kWalls, kPeriodicX, kPeriodicXY };
+std::vector<MirrorPlane<2>> planes(Boundaries b) {
+    const MirrorPlane<2> slip_x{Vec<2>{0.0, 0.0}, Vec<2>{-1.0, 0.0}, MirrorType::slip};
+    const MirrorPlane<2> stick_y{Vec<2>{0.0, 0.0}, Vec<2>{0.0, -1.0}, MirrorType::stick};
+    if (b == kWalls) return {slip_x, stick_y};
+    if (b == kPeriodicX) return {stick_y};
+    return {};
 }
+std::vector<PeriodicAxis> periodic(Boundaries b) {
+    if (b == kPeriodicX) return {{0, 0.0, 1.4}};
+    if (b == kPeriodicXY) return {{0, 0.0, 1.4}, {1, 0.0, 1.0}};
+    return {};
+}
+GhostRefresh<2> refresh(Boundaries b) { return GhostRefresh<2>(planes(b), periodic(b), MPI_COMM_WORLD); }
 
 /// Owned Particles of this rank: the seeds `owner` assigns to it.
 Particles<2> ownedParticles(const std::vector<Seed>& seeds, const std::function<int(const Seed&)>& owner,
@@ -123,14 +138,25 @@ bool symmetric(const Vec<2>& a, Real ha, const Vec<2>& b, Real hb) {
     return dx * dx + dy * dy < r * r;
 }
 
-/// The cloud and every image in the walls (x → −x, y → −y, both), each tagged with its source gid.
-std::vector<Seed> cloudWithImages(const std::vector<Seed>& seeds, bool with_walls) {
+/// The cloud and every image, each tagged with its source gid: in the walls (x → −x, y → −y, both); by
+/// the periodic shifts; and the shifted images reflected in the wall y = 0.
+std::vector<Seed> cloudWithImages(const std::vector<Seed>& seeds, Boundaries b) {
     std::vector<Seed> all = seeds;
-    if (!with_walls) return all;
     for (const Seed& s : seeds) {
-        all.push_back({s.gid, Vec<2>{-s.x[0], s.x[1]}, s.v, s.h});
-        all.push_back({s.gid, Vec<2>{s.x[0], -s.x[1]}, s.v, s.h});
-        all.push_back({s.gid, Vec<2>{-s.x[0], -s.x[1]}, s.v, s.h});
+        if (b == kWalls) {
+            all.push_back({s.gid, Vec<2>{-s.x[0], s.x[1]}, s.v, s.h});
+            all.push_back({s.gid, Vec<2>{s.x[0], -s.x[1]}, s.v, s.h});
+            all.push_back({s.gid, Vec<2>{-s.x[0], -s.x[1]}, s.v, s.h});
+        } else if (b == kPeriodicX) {
+            for (const Real dx : {-1.4, 0.0, 1.4}) {
+                if (dx != 0) all.push_back({s.gid, Vec<2>{s.x[0] + dx, s.x[1]}, s.v, s.h});
+                all.push_back({s.gid, Vec<2>{s.x[0] + dx, -s.x[1]}, s.v, s.h});
+            }
+        } else if (b == kPeriodicXY) {
+            for (const Real dx : {-1.4, 0.0, 1.4})
+                for (const Real dy : {-1.0, 0.0, 1.0})
+                    if (dx != 0 || dy != 0) all.push_back({s.gid, Vec<2>{s.x[0] + dx, s.x[1] + dy}, s.v, s.h});
+        }
     }
     return all;
 }
@@ -177,7 +203,7 @@ struct Ownership {
     std::function<int(const Seed&)> owner;
 };
 
-class MPIHalo : public ::testing::TestWithParam<std::tuple<int, bool>> {
+class MPIHalo : public ::testing::TestWithParam<std::tuple<int, Boundaries>> {
    protected:
     Ownership ownership() const {
         const int n = ranks();
@@ -185,24 +211,25 @@ class MPIHalo : public ::testing::TestWithParam<std::tuple<int, bool>> {
             return {"slabs", [n](const Seed& s) { return std::min(n - 1, static_cast<int>(s.x[0] / 1.4 * n)); }};
         return {"scattered", [n](const Seed& s) { return static_cast<int>((s.gid * 7) % n); }};
     }
-    bool withWalls() const { return std::get<1>(GetParam()); }
+    Boundaries boundaries() const { return std::get<1>(GetParam()); }
 };
 
 TEST_P(MPIHalo, TheMPIGhostsAreExactlyTheRemoteNeighboursWithTheirFields) {
     const std::vector<Seed> seeds = cloud();
     const auto owner              = ownership().owner;
     Particles<2> p                = ownedParticles(seeds, owner);
-    GhostRefresh<2> ghosts(withWalls() ? walls() : std::vector<MirrorPlane<2>>{}, MPI_COMM_WORLD);
+    GhostRefresh<2> ghosts = refresh(boundaries());
     ghosts.haloPointOne(p, kKappa);
 
+    // The remote Particles with an image (or themselves) a symmetric neighbour of an Owned one.
     std::set<std::int64_t> expected;
+    const std::vector<Seed> all = cloudWithImages(seeds, boundaries());
     for (const Seed& i : seeds)
         if (owner(i) == rank())
-            for (const Seed& j : seeds)
-                if (owner(j) != rank() && symmetric(i.x, i.h, j.x, j.h)) expected.insert(j.gid);
+            for (const Seed& j : all)
+                if (owner(seeds[j.gid]) != rank() && symmetric(i.x, i.h, j.x, j.h)) expected.insert(j.gid);
 
-    const std::size_t n_mirror = ghosts.mirrorSources().extent(0);
-    const std::size_t n_mpi    = p.n_ghost() - n_mirror;
+    const std::size_t n_mpi = ghosts.mpiGhostCount();
     const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
     const auto x   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
     const auto v   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
@@ -242,10 +269,10 @@ TEST_P(MPIHalo, EveryOwnedParticleHasTheBruteForcePairs) {
     const std::vector<Seed> seeds = cloud();
     const auto owner              = ownership().owner;
     Particles<2> p                = ownedParticles(seeds, owner);
-    GhostRefresh<2> ghosts(withWalls() ? walls() : std::vector<MirrorPlane<2>>{}, MPI_COMM_WORLD);
+    GhostRefresh<2> ghosts = refresh(boundaries());
     ghosts.haloPointOne(p, kKappa);
     const std::multiset<Pair> got      = searchPairs(p);
-    const std::multiset<Pair> expected = bruteForcePairs(seeds, cloudWithImages(seeds, withWalls()), owner);
+    const std::multiset<Pair> expected = bruteForcePairs(seeds, cloudWithImages(seeds, boundaries()), owner);
     EXPECT_EQ(got.size(), expected.size());
     EXPECT_TRUE(got == expected) << ownership().name << " on rank " << rank();
 }
@@ -253,7 +280,7 @@ TEST_P(MPIHalo, EveryOwnedParticleHasTheBruteForcePairs) {
 TEST_P(MPIHalo, HaloPointTwoBringsOmegaToEveryGhost) {
     const std::vector<Seed> seeds = cloud();
     Particles<2> p                = ownedParticles(seeds, ownership().owner);
-    GhostRefresh<2> ghosts(withWalls() ? walls() : std::vector<MirrorPlane<2>>{}, MPI_COMM_WORLD);
+    GhostRefresh<2> ghosts = refresh(boundaries());
     ghosts.haloPointOne(p, kKappa);
     {
         auto omega     = Kokkos::create_mirror_view(p.omega);
@@ -271,7 +298,7 @@ TEST_P(MPIHalo, ARepeatedRefreshGivesTheSameGhosts) {
     // Halo point 1 rebuilds from scratch: a second call must not keep or duplicate the first's ghosts.
     const std::vector<Seed> seeds = cloud();
     Particles<2> p                = ownedParticles(seeds, ownership().owner);
-    GhostRefresh<2> ghosts(withWalls() ? walls() : std::vector<MirrorPlane<2>>{}, MPI_COMM_WORLD);
+    GhostRefresh<2> ghosts = refresh(boundaries());
     ghosts.haloPointOne(p, kKappa);
     const std::size_t first = p.n_ghost();
     const std::multiset<Pair> pairs = searchPairs(p);
@@ -329,9 +356,13 @@ TEST_P(MPIHalo, EveryFieldShapeTravels) {
     }
 }
 
-std::string caseName(const ::testing::TestParamInfo<std::tuple<int, bool>>& info) {
-    return std::string(std::get<0>(info.param) == 0 ? "Slabs" : "Scattered") + (std::get<1>(info.param) ? "WithWalls" : "");
+std::string caseName(const ::testing::TestParamInfo<std::tuple<int, Boundaries>>& info) {
+    static const char* const kNames[] = {"", "WithWalls", "PeriodicXWithAWall", "PeriodicXY"};
+    return std::string(std::get<0>(info.param) == 0 ? "Slabs" : "Scattered") + kNames[std::get<1>(info.param)];
 }
-INSTANTIATE_TEST_SUITE_P(Ownerships, MPIHalo, ::testing::Combine(::testing::Values(0, 1), ::testing::Bool()), caseName);
+INSTANTIATE_TEST_SUITE_P(Ownerships, MPIHalo,
+                         ::testing::Combine(::testing::Values(0, 1),
+                                            ::testing::Values(kNone, kWalls, kPeriodicX, kPeriodicXY)),
+                         caseName);
 
 }  // namespace

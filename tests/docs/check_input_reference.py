@@ -39,7 +39,7 @@ PLACES = {
     "parseSolver": ["solver", "solver.kernel", "solver.dissipation", "solver.initial_density",
                     "solver.initial_density"],
     "parseTime": ["time_integration"],
-    "parseBoundaries": ["boundaries", "boundaries.mirror_planes[]"],
+    "parseBoundaries": ["boundaries", "boundaries.periodic[]", "boundaries.mirror_planes[]"],
     "parseEvery": [("output.every", "checkpoint.every")],  # shared by both sections
     "parseOutput": ["output"],
     "parseCheckpoint": ["checkpoint"],
@@ -96,7 +96,7 @@ def parser_keys(root):
         keys.update({f"{family}.name", f"{family}.type"})
         for header in sorted((root / "src" / folder).glob("*.hpp")):
             for params in re.findall(r"params\{\{(.*?)\}\};", header.read_text(), re.S):
-                keys.update(f"{family}.{p}" for p in re.findall(r'(?:required|optional)\("(\w+)"', params))
+                keys.update(f"{family}.{p}" for p in re.findall(r'(?:required|optional)\w*\("(\w+)"', params))
     return keys, problems
 
 

@@ -9,8 +9,11 @@
 ///    orthogonal planes in 2D this is the point reflection through their intersection, and the
 ///    velocity is the two plane rules in turn: stick ∘ stick = +v and slip ∘ slip = −v, and a slip/stick
 ///    corner is well defined.
-///  - Planes must be pairwise orthogonal or parallel; parallel planes never share an image set.
-///  - Per plane, with R = I − 2nnᵀ: x' = p + R(x − p); slip v' = Rv, stick v' = −v. s' = RsR for both
+///  - Planes must be pairwise orthogonal or parallel; parallel planes never share an image set. A
+///    moving wall shares an image set only with slip planes whose normal is orthogonal to v_w, the
+///    one case where its rule commutes with the other planes'.
+///  - Per plane, with R = I − 2nnᵀ: x' = p + R(x − p); slip v' = Rv, stick v' = 2v_w − v (v_w the
+///    wall's tangential velocity, 0 by default: a moving no-slip wall). s' = RsR for both
 ///    rules (a reflected stress field). ∇v follows the velocity rule: R∇vR for slip, −∇vR for stick.
 ///    history is copied. Other carried fields are copied unchanged.
 ///  - Each mirror ghost keeps its source index; halo point 2 copies Ω (and reflects ∇v) from it.
@@ -27,6 +30,7 @@
 #include <cstdint>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "common/choices.hpp"
@@ -37,12 +41,14 @@
 
 namespace sphiros {
 
-/// A mirror plane: a point on it, its unit normal and its velocity rule.
+/// A mirror plane: a point on it, its unit normal, its velocity rule and, for a stick plane, the
+/// wall's velocity.
 template <int D>
 struct MirrorPlane {
     Vec<D> point;                        ///< a point on the plane
     Vec<D> normal;                       ///< the unit normal, pointing out of the domain
     MirrorType type = MirrorType::slip;  ///< how a ghost's velocity is set
+    Vec<D> velocity{};                   ///< a stick wall's tangential velocity v_w (0: a fixed wall)
 };
 
 namespace detail {
@@ -54,6 +60,7 @@ struct PlaneSet {
     Kokkos::View<const Real* [D]> point;   ///< per plane, a point on it
     Kokkos::View<const Real* [D]> normal;  ///< per plane, its outward unit normal
     Kokkos::View<const Real*> slip;        ///< per plane, 1 for slip, 0 for stick
+    Kokkos::View<const Real* [D]> velocity;  ///< per plane, the wall velocity v_w (0 for slip)
     int count = 0;                         ///< the number of planes
 };
 
@@ -158,7 +165,7 @@ struct ReflectState {
             }
             for (int a = 0; a < D; ++a) {
                 xg[a] -= 2 * in_set * dx * planes.normal(k, a);
-                vg[a] -= 2 * in_set * (slip * vn * planes.normal(k, a) + (1 - slip) * vg[a]);
+                vg[a] -= 2 * in_set * (slip * vn * planes.normal(k, a) + (1 - slip) * (vg[a] - planes.velocity(k, a)));
             }
         }
         for (int a = 0; a < D; ++a) {
@@ -231,7 +238,9 @@ template <int D>
 class MirrorGhosts {
    public:
     /// Throws std::invalid_argument if a normal is not unit length, if two planes are neither
-    /// orthogonal nor parallel, or if there are more than 16 planes.
+    /// orthogonal nor parallel, if there are more than 16 planes, or if a wall velocity is set on a slip
+    /// plane, is not tangential, or meets an orthogonal plane it does not commute with (a stick plane,
+    /// or a slip plane whose normal is not orthogonal to v_w).
     explicit MirrorGhosts(const std::vector<MirrorPlane<D>>& planes) {
         constexpr Real tol = 1e-9;
         if (planes.size() > 16) throw std::invalid_argument("MirrorGhosts: at most 16 mirror planes");
@@ -239,6 +248,15 @@ class MirrorGhosts {
         for (int k = 0; k < n; ++k)
             if (!(std::abs(dot(planes[k].normal, planes[k].normal) - 1) < tol))
                 throw std::invalid_argument("MirrorGhosts: plane " + std::to_string(k) + " normal is not unit length");
+        const auto moving = [&](int k) { return dot(planes[k].velocity, planes[k].velocity) > 0; };
+        for (int k = 0; k < n; ++k) {
+            if (moving(k) && planes[k].type == MirrorType::slip)
+                throw std::invalid_argument("MirrorGhosts: plane " + std::to_string(k) +
+                                            " is slip: only a stick plane takes a velocity");
+            if (!(std::abs(dot(planes[k].velocity, planes[k].normal)) < tol))
+                throw std::invalid_argument("MirrorGhosts: plane " + std::to_string(k) +
+                                            " velocity is not tangential to the plane");
+        }
         std::vector<std::uint32_t> orthogonal(n, 0);  // bit j of orthogonal[k]: planes j and k are orthogonal
         for (int j = 0; j < n; ++j)
             for (int k = j + 1; k < n; ++k) {
@@ -246,6 +264,13 @@ class MirrorGhosts {
                 if (pair == PlanePair::orthogonal) {
                     orthogonal[j] |= 1u << k;
                     orthogonal[k] |= 1u << j;
+                    for (const auto [w, o] : {std::pair{j, k}, std::pair{k, j}})
+                        if (moving(w) && (planes[o].type == MirrorType::stick ||
+                                          !(std::abs(dot(planes[w].velocity, planes[o].normal)) < tol)))
+                            throw std::invalid_argument(
+                                "MirrorGhosts: the moving wall " + std::to_string(w) + " meets plane " +
+                                std::to_string(o) +
+                                ": a moving wall may meet only slip planes whose normal is orthogonal to its velocity");
                 } else if (pair == PlanePair::oblique) {
                     throw std::invalid_argument("MirrorGhosts: planes " + std::to_string(j) + " and " +
                                                 std::to_string(k) + " are neither orthogonal nor parallel");
@@ -262,15 +287,18 @@ class MirrorGhosts {
 
         Kokkos::View<Real* [D]> point("mirror_point", n), normal("mirror_normal", n);
         Kokkos::View<Real*> slip("mirror_slip", n);
+        Kokkos::View<Real* [D]> velocity("mirror_velocity", n);
         Kokkos::View<std::uint32_t*> image_sets("mirror_image_sets", sets.size());
         auto host_point = Kokkos::create_mirror_view(point);
         auto host_normal = Kokkos::create_mirror_view(normal);
         auto host_slip = Kokkos::create_mirror_view(slip);
+        auto host_velocity = Kokkos::create_mirror_view(velocity);
         auto host_sets = Kokkos::create_mirror_view(image_sets);
         for (int k = 0; k < n; ++k) {
             for (int a = 0; a < D; ++a) {
                 host_point(k, a) = planes[k].point[a];
                 host_normal(k, a) = planes[k].normal[a];
+                host_velocity(k, a) = planes[k].velocity[a];
             }
             host_slip(k) = planes[k].type == MirrorType::slip ? 1 : 0;
         }
@@ -278,8 +306,9 @@ class MirrorGhosts {
         Kokkos::deep_copy(point, host_point);
         Kokkos::deep_copy(normal, host_normal);
         Kokkos::deep_copy(slip, host_slip);
+        Kokkos::deep_copy(velocity, host_velocity);
         Kokkos::deep_copy(image_sets, host_sets);
-        planes_     = {point, normal, slip, n};
+        planes_     = {point, normal, slip, velocity, n};
         image_sets_ = image_sets;
     }
 

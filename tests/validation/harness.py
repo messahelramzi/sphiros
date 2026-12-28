@@ -54,6 +54,8 @@ def run(case, refinement, work, **options):
             for old in (directory / "out").iterdir():
                 old.unlink()
         (directory / "input.yaml").write_text(text)
+        if hasattr(case, "prepare"):  # a case whose input names a file it writes (taylor_green's Particles)
+            case.prepare(refinement, directory)
         env = dict(os.environ, OMP_PROC_BIND="false")
         result = subprocess.run([str(exe), "input.yaml"], cwd=directory, env=env, capture_output=True, text=True)
         (directory / "run.log").write_text(result.stdout + result.stderr)

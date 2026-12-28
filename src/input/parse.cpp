@@ -204,8 +204,11 @@ class Parser {
         std::array<Real, T::params.size()> values{};
         std::size_t i = 0;  // range-for: a type may declare no parameters
         for (const auto& p : T::params) {
-            if (n[p.name]) values[i] = realOf(n[p.name], entry, p.name);
-            else if (p.has_default) values[i] = p.default_value;
+            if (n[p.name]) {
+                values[i] = realOf(n[p.name], entry, p.name);
+                if (values[i] < p.minimum)
+                    fail(entry, p.name, "must be at least " + fmt(p.minimum) + ", got " + fmt(values[i]));
+            } else if (p.has_default) values[i] = p.default_value;
             else fail(entry, p.name, "missing required parameter");
             ++i;
         }
@@ -474,12 +477,33 @@ void Parser::parseTime(const YAML::Node& root, SimulationInput& s) const {
 void Parser::parseBoundaries(const YAML::Node& root, SimulationInput& s) const {
     const YAML::Node n = root["boundaries"];
     if (!n) return;
-    checkKeys(n, "boundaries", {"mirror_planes"});
+    checkKeys(n, "boundaries", {"mirror_planes", "periodic"});
+    static const char* const kAxis[] = {"x", "y", "z"};
+    if (n["periodic"]) {
+        const YAML::Node seq = requireSeq(n, "boundaries", "periodic");
+        for (std::size_t i = 0; i < seq.size(); ++i) {
+            const std::string e = "boundaries.periodic[" + std::to_string(i) + "]";
+            checkKeys(seq[i], e, {"axis", "range"});
+            PeriodicAxis a;
+            a.axis = choice<int>(seq[i], e, "axis", {{"x", 0}, {"y", 1}, {"z", 2}}, std::nullopt);
+            if (a.axis >= dim_)
+                fail(e, "axis", std::string("axis ") + kAxis[a.axis] + " is not one of the " + std::to_string(dim_) +
+                                    " dimensions");
+            for (const PeriodicAxis& b : s.periodic)
+                if (b.axis == a.axis) fail(e, "axis", std::string("axis ") + kAxis[a.axis] + " is periodic twice");
+            const YAML::Node range = require(seq[i], e, "range");
+            if (!range.IsSequence() || range.size() != 2) fail(e, "range", "expected [lo, hi]");
+            a.lo = realOf(range[0], e, "range");
+            a.hi = realOf(range[1], e, "range");
+            if (!(a.hi > a.lo)) fail(e, "range", "hi must exceed lo");
+            s.periodic.push_back(a);
+        }
+    }
     if (!n["mirror_planes"]) return;
     const YAML::Node seq = requireSeq(n, "boundaries", "mirror_planes");
     for (std::size_t i = 0; i < seq.size(); ++i) {
         const std::string e = "boundaries.mirror_planes[" + std::to_string(i) + "]";
-        checkKeys(seq[i], e, {"point", "normal", "type"});
+        checkKeys(seq[i], e, {"point", "normal", "type", "velocity"});
         MirrorPlane plane;
         plane.point  = vector(seq[i], e, "point");
         plane.normal = vector(seq[i], e, "normal");
@@ -489,6 +513,21 @@ void Parser::parseBoundaries(const YAML::Node& root, SimulationInput& s) const {
         for (Real& c : plane.normal) c /= std::sqrt(norm2);
         plane.type = choice<MirrorType>(seq[i], e, "type", {{"slip", MirrorType::slip}, {"stick", MirrorType::stick}},
                                         std::nullopt);
+        plane.velocity.assign(static_cast<std::size_t>(dim_), 0);
+        if (seq[i]["velocity"]) {
+            if (plane.type != MirrorType::stick) fail(e, "velocity", "only a stick plane takes a velocity");
+            plane.velocity = vector(seq[i], e, "velocity");
+            Real normal_part = 0, size = 0;
+            for (std::size_t k = 0; k < plane.normal.size(); ++k) {
+                normal_part += plane.velocity[k] * plane.normal[k];
+                size += plane.velocity[k] * plane.velocity[k];
+            }
+            if (std::abs(normal_part) > 1e-12 * std::max(Real(1), std::sqrt(size)))
+                fail(e, "velocity", "must be tangential to the plane");
+        }
+        for (const PeriodicAxis& a : s.periodic)
+            if (std::abs(plane.normal[a.axis]) > 1e-12)
+                fail(e, "normal", std::string("crosses the periodic axis ") + kAxis[a.axis]);
         // Mirror images need pairwise orthogonal or parallel planes (spec §8); normals are unit here.
         for (std::size_t j = 0; j < s.mirror_planes.size(); ++j) {
             Real c = 0;

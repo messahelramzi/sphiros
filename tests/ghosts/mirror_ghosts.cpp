@@ -327,6 +327,47 @@ TEST(MirrorGhosts, PlanesNeitherOrthogonalNorParallelAreRejected) {
     EXPECT_THROW(GhostRefresh<2>({{{0, 0}, {-2, 0}, MirrorType::slip}}), std::invalid_argument);  // not unit
 }
 
+// A moving stick wall (ticket 19): its ghost's velocity is 2v_w − v, a no-slip wall moving at v_w.
+// Plane y = 1 moves at (0.5, 0); the parallel wall y = 0 is fixed (v' = −v).
+TEST(MirrorGhosts, AMovingStickWallGivesTwiceItsVelocityMinusV) {
+    Particles<2> p = makeParticles<2>({{{0.3, 0.95}, {1, 2}, 0.1}, {{0.6, 0.05}, {3, 4}, 0.1}});
+    MirrorPlane<2> top{{0, 1}, {0, 1}, MirrorType::stick};
+    top.velocity = {0.5, 0};
+    GhostRefresh<2> refresh({top, {{0, 0}, {0, -1}, MirrorType::stick}});
+    refresh.haloPointOne(p, kKappa);
+    expectGhosts<2>(p, refresh, {{0, {0.3, 1.05}, {0, -2}}, {1, {0.6, -0.05}, {-3, -4}}});
+}
+
+// The edge of a moving wall z = 0, v_w = (0.5, 0, 0), and a slip plane y = 0 whose normal is
+// orthogonal to v_w: the two rules commute, slip(moving(v)) = moving(slip(v)) = (0, 2, −3).
+TEST(MirrorGhosts, AMovingWallMeetsASlipPlaneAlongItsVelocity) {
+    Particles<3> p = makeParticles<3>({{{0.5, 0.05, 0.05}, {1, 2, 3}, 0.1}});
+    MirrorPlane<3> floor{{0, 0, 0}, {0, 0, -1}, MirrorType::stick};
+    floor.velocity = {0.5, 0, 0};
+    GhostRefresh<3> refresh({floor, {{0, 0, 0}, {0, -1, 0}, MirrorType::slip}});
+    refresh.haloPointOne(p, kKappa);
+    expectGhosts<3>(p, refresh,
+                    {{0, {0.5, 0.05, -0.05}, {0, -2, -3}},
+                     {0, {0.5, -0.05, 0.05}, {1, -2, 3}},
+                     {0, {0.5, -0.05, -0.05}, {0, 2, -3}}});
+}
+
+// Where the image would depend on the order of the reflections, or the wall would leave the domain,
+// the planes are refused: a wall velocity with a normal component, a slip plane's own velocity, a
+// moving wall meeting a stick plane, and one meeting a slip plane its velocity crosses.
+TEST(MirrorGhosts, MovingWallsThatDoNotCommuteAreRejected) {
+    MirrorPlane<2> wall{{0, 0}, {0, -1}, MirrorType::stick};
+    wall.velocity = {0.5, 0.1};
+    EXPECT_THROW(GhostRefresh<2>({wall}), std::invalid_argument);
+    wall.velocity = {0.5, 0};
+    MirrorPlane<2> slip_wall{{0, 0}, {0, -1}, MirrorType::slip};
+    slip_wall.velocity = {0.5, 0};
+    EXPECT_THROW(GhostRefresh<2>({slip_wall}), std::invalid_argument);
+    EXPECT_THROW(GhostRefresh<2>({wall, {{0, 0}, {-1, 0}, MirrorType::stick}}), std::invalid_argument);
+    EXPECT_THROW(GhostRefresh<2>({wall, {{0, 0}, {-1, 0}, MirrorType::slip}}), std::invalid_argument);
+    EXPECT_NO_THROW(GhostRefresh<2>({wall, {{0, 1}, {0, 1}, MirrorType::stick}}));  // parallel: never combined
+}
+
 ParticleOptions solidOptions() {
     ParticleOptions o;
     o.gradient_group       = true;

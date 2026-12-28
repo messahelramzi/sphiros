@@ -50,6 +50,7 @@ namespace detail {
 /// a marker holding the format version.
 inline constexpr const char* kDtPrevious       = "DtPrevious";         ///< dt_{n−1}
 inline constexpr const char* kMinHOverVsig     = "MinHOverVsig";       ///< the CFL bound at tⁿ
+inline constexpr const char* kViscousDt        = "ViscousDt";          ///< the viscous bound at tⁿ (absent: +∞)
 inline constexpr const char* kDimension        = "Dimension";          ///< D
 inline constexpr const char* kCheckpointMarker = "SPHirosCheckpoint";  ///< holds kCheckpointFormat
 inline constexpr double kCheckpointFormat     = 1;                     ///< the checkpoint format version
@@ -111,6 +112,7 @@ class CheckpointWriter {
         io::StepInfo info{clock.time, clock.step, units_, {}};
         info.field_data = {{detail::kDtPrevious, clock.dt_previous},
                            {detail::kMinHOverVsig, clock.min_h_over_vsig},
+                           {detail::kViscousDt, clock.viscous_dt},
                            {detail::kDimension, static_cast<double>(D)},
                            {detail::kCheckpointMarker, detail::kCheckpointFormat}};
         staging_.writeFields(particles, detail::checkpointFields(particles), info, file, comm_);
@@ -248,6 +250,7 @@ Restored<D> readCheckpoint(const std::string& path, const ParticleOptions& optio
     out.clock.step            = static_cast<std::int64_t>(field("Step"));
     out.clock.dt_previous     = field(detail::kDtPrevious);
     out.clock.min_h_over_vsig = field(detail::kMinHOverVsig);
+    if (cloud.field_data.contains(detail::kViscousDt)) out.clock.viscous_dt = field(detail::kViscousDt);
     return out;
 }
 

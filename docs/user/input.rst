@@ -246,10 +246,19 @@ material_models
 .. confval:: material_models[].type
    :type: string, required
 
-   The model type. Today one exists:
+   The model type:
 
    ``Inviscid``
       An Euler fluid: no deviatoric stress. No parameters.
+   ``Newtonian``
+      A Newtonian viscous fluid (the Navier–Stokes equations): τ = 2μ(D − ⅓ tr D I), with D the
+      symmetric part of ∇v (:ref:`theory-viscous-stress`). Parameter :confval:`material_models[].mu`.
+      The time step is also bounded by 0.125 h²ρ/μ.
+
+.. confval:: material_models[].mu
+   :type: number ≥ 0, required
+
+   ``Newtonian``: the dynamic viscosity μ, in Pa·s for SI units. 0 gives an Euler fluid computed the Newtonian way.
 
 parts
 -----
@@ -573,7 +582,44 @@ boundaries
    :type: string, required
 
    ``slip`` reflects the normal velocity component (a free-slip wall); ``stick`` gives the ghost
-   the opposite velocity (a no-slip wall).
+   the opposite velocity (a no-slip wall), or :math:`2\mathbf{v}_w - \mathbf{v}` for a moving wall.
+
+.. confval:: boundaries.mirror_planes[].velocity
+   :type: vector
+   :default: 0 (a fixed wall)
+
+   A ``stick`` plane's own velocity :math:`\mathbf{v}_w`, which must be tangential to it: a moving
+   no-slip wall, as the upper wall of Couette flow. A ``slip`` plane takes none. A moving wall may
+   meet only ``slip`` planes whose normal is orthogonal to its velocity (elsewhere the corner image
+   would depend on the order of the reflections).
+
+.. confval:: boundaries.periodic
+   :type: list of maps
+   :default: none
+
+   Periodic axes, one entry per axis. A Particle within a kernel support of either end of the range
+   gets an image shifted by the period across it, and corner images where two periodic axes meet;
+   Particles that leave the range re-enter at the other end. Mirror planes may close the other axes
+   (periodic in x with walls in y), but no plane may cross a periodic axis. The range must be at least
+   two kernel supports long (2κh_max), so that no Particle sees both a neighbour and its image; a run
+   whose h grows past that stops with an error. Works on any number of ranks.
+
+   .. code-block:: yaml
+
+      boundaries:
+        periodic:      [ {axis: x, range: [0.0, 0.4]} ]
+        mirror_planes: [ {point: [0.0, 0.0], normal: [0.0, -1.0], type: stick},
+                         {point: [0.0, 1.0], normal: [0.0, 1.0], type: stick, velocity: [0.1, 0.0]} ]
+
+.. confval:: boundaries.periodic[].axis
+   :type: string, required
+
+   ``x``, ``y`` or ``z``, one of the simulation's dimensions; each axis at most once.
+
+.. confval:: boundaries.periodic[].range
+   :type: [lo, hi], required
+
+   The period's range along the axis, with hi > lo; positions wrap into [lo, hi).
 
 output
 ------

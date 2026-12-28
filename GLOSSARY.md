@@ -62,9 +62,21 @@ _Avoid_: Kernel radius, support (the support is a multiple of h), resolution
 The constitutive relation that gives a Part its full stress. The EOS supplies the pressure, and the Material model adds any deviatoric stress from shear, elasticity or plasticity. A Simulation declares named Material model instances, and each Part refers to exactly one of them.
 _Avoid_: Constitutive law, material law, rheology
 
+**Newtonian fluid**:
+The viscous Material model: its deviatoric stress is 2μ times the deviatoric part of the strain rate, so its Parts follow the Navier–Stokes equations. The inviscid one is Inviscid.
+_Avoid_: Viscous model, Navier–Stokes model
+
 **Ghost Particle**:
-A read-only copy of a Particle that the local process does not own. It comes either from a mirror boundary or from another MPI rank, and it belongs to the same Part as the Particle it copies.
+A read-only copy of a Particle that the local process does not own. It comes from another MPI rank, from a periodic boundary (shifted by the period) or from a mirror boundary (reflected), and it belongs to the same Part as the Particle it copies.
 _Avoid_: Halo particle, virtual particle, dummy particle
+
+**Moving wall**:
+A stick mirror plane with a tangential velocity v_w of its own: its Ghost Particles get 2v_w − v, a no-slip wall moving at v_w.
+_Avoid_: Lid, sliding wall
+
+**Periodic boundary**:
+An axis whose range repeats: a Particle near one end of the range has a Ghost Particle shifted by the period beyond the other end, and a Particle that leaves the range re-enters at the other end.
+_Avoid_: Cyclic boundary, wrap-around
 
 **Pair interaction**:
 The contribution that one neighbouring Particle j makes to the rates of a Particle i, through the kernel. Each pair interaction updates only Particle i.
@@ -99,5 +111,5 @@ One validation case run at successively finer resolutions, each twice the last (
 _Avoid_: Refinement study, sweep
 
 **Validation gate**:
-A check CI enforces on a resolution ladder: on every case, an order of convergence of at least 0.5 for ρ and p and no error more than 5 % above its stored baseline; on planar Sod in 2D, a transverse velocity that stays at round-off.
+A check CI enforces on a resolution ladder: an order of convergence of at least 0.5 (for ρ and p on the shock cases, for the velocity on the viscous ones) and no error more than 5 % above its stored baseline; on planar Sod in 2D, a transverse velocity that stays at round-off.
 _Avoid_: Threshold, benchmark

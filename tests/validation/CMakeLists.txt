@@ -1,4 +1,4 @@
-# The Python validation suite (spec §12, tickets 11 and 14): pytest with numpy and h5py, run by
+# The Python validation suite (spec §12, tickets 11, 14 and 19): pytest with numpy and h5py, run by
 # SPHIROS_TEST_PYTHON (see tests/io/CMakeLists.txt; CI sets it in the Release job). The exact-solver
 # tests (Riemann, Sedov) are quick and unlabelled; the 1D and 2D gates run the resolution ladders (about
 # three and four minutes on 16 OpenMP threads) against the built sphiros (build it first) and carry
@@ -23,6 +23,11 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_pytest_missing)
            COMMAND ${pytest_env} SPHIROS_VALIDATION_DIR=${CMAKE_CURRENT_BINARY_DIR}/runs_2d ${pytest_cmd} test_gates_2d.py
            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
   set_tests_properties(validation_2d_gates PROPERTIES LABELS validation TIMEOUT 7200)
+  # Navier–Stokes (ticket 19): shear layer, Couette and Taylor–Green.
+  add_test(NAME validation_viscous_gates
+           COMMAND ${pytest_env} SPHIROS_VALIDATION_DIR=${CMAKE_CURRENT_BINARY_DIR}/runs_viscous ${pytest_cmd} test_gates_viscous.py
+           WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+  set_tests_properties(validation_viscous_gates PROPERTIES LABELS validation TIMEOUT 7200)
 else()
   message(STATUS "SPHiros: Python validation suite skipped (SPHIROS_TEST_PYTHON needs pytest, numpy and h5py)")
 endif()

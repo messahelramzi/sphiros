@@ -38,8 +38,10 @@ SpatialSolverConfig<D> spatialSolverConfig(const input::SimulationInput& in, MPI
             p.normal[k] = plane.normal[k];
         }
         p.type = plane.type;
+        for (int k = 0; k < D && k < static_cast<int>(plane.velocity.size()); ++k) p.velocity[k] = plane.velocity[k];
         cfg.mirror_planes.push_back(p);
     }
+    cfg.periodic = in.periodic;
     return cfg;
 }
 

@@ -92,14 +92,15 @@ class MPIHalo {
     }
 
     /// Halo point 1: appends the MPI ghosts after the Owned Particles (call with no ghosts in the
-    /// store). Collective over the communicator.
-    void build(Particles<D>& particles, Real kappa) {
+    /// store), with those the periodic images of `box` within `reach` of a face need. Collective over
+    /// the communicator.
+    void build(Particles<D>& particles, Real kappa, const detail::PeriodicBox& box = {}, Real reach = 0) {
         first_ghost_slot_ = particles.n_owned();
         if (size_ == 1) {
             n_recv_total_ = 0;
             return;
         }
-        buildSendLists(particles, kappa);
+        buildSendLists(particles, kappa, box, reach);
         particles.ensureCapacity(first_ghost_slot_ + n_recv_total_);
         particles.setCounts(particles.n_owned(), n_recv_total_);
         exchange(particles, HaloPoint::One);
@@ -113,11 +114,14 @@ class MPIHalo {
         exchange(particles, HaloPoint::Two);
     }
 
+    /// The number of MPI ghosts of the last build.
+    std::size_t ghostCount() const { return n_recv_total_; }
+
    private:
     /// Halo point 1's set-up: which remote Particles this rank needs, sent to their owners as their
     /// send-lists (counts by MPI_Alltoall, indices by MPI_Alltoallv), and the receive layout.
-    void buildSendLists(const Particles<D>& particles, Real kappa) {
-        const Kokkos::View<RemoteKey*> keys = remoteNeighbours<D>(particles, kappa, comm_);
+    void buildSendLists(const Particles<D>& particles, Real kappa, const detail::PeriodicBox& box, Real reach) {
+        const Kokkos::View<RemoteKey*> keys = remoteNeighbours<D>(particles, kappa, comm_, box, reach);
         const auto host_keys = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, keys);
         recv_counts_.assign(size_, 0);
         std::vector<int> requests(host_keys.extent(0));

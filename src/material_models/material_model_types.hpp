@@ -11,6 +11,7 @@
 #include "common/type_table.hpp"
 #include "material_models/inviscid.hpp"
 #include "material_models/material_model_base.hpp"
+#include "material_models/newtonian.hpp"
 
 namespace sphiros {
 
@@ -19,7 +20,7 @@ template <MaterialModelType... Ts>
 using MaterialModelTypeList = TypeList<Ts...>;
 
 /// Every material model of this build; a model's index here is its tag.
-using MaterialModelTypes = MaterialModelTypeList<Inviscid>;
+using MaterialModelTypes = MaterialModelTypeList<Inviscid, Newtonian>;
 
 /// Every material-model instance of a Simulation, captured by value into stage 7 and pass B.
 using MaterialModelTable = TypeTable<MaterialModelTypes>;
@@ -47,6 +48,15 @@ struct EffectiveSoundSpeed {
         return model.effectiveSoundSpeed(c_eos, rho);
     }
 };
+/// The visitor that asks a material model instance for its kinematic viscosity.
+struct KinematicViscosity {
+    Real rho;  ///< density
+    /// ν of `model` at density rho.
+    template <class Model>
+    KOKKOS_FUNCTION Real operator()(const Model& model) const {
+        return model.kinematicViscosity(rho);
+    }
+};
 }  // namespace detail
 
 /// σ_dev of the material-model instance `ref` at one point.
@@ -59,6 +69,11 @@ KOKKOS_INLINE_FUNCTION SymTensor<D> deviatoricStress(const MaterialModelTable& t
 /// Signal speed of the material-model instance `ref` at one point.
 KOKKOS_INLINE_FUNCTION Real effectiveSoundSpeed(const MaterialModelTable& table, TypeRef ref, Real c_eos, Real rho) {
     return table.visit(ref, detail::EffectiveSoundSpeed{c_eos, rho});
+}
+
+/// Kinematic viscosity of the material-model instance `ref` at density rho (0 for Inviscid).
+KOKKOS_INLINE_FUNCTION Real kinematicViscosity(const MaterialModelTable& table, TypeRef ref, Real rho) {
+    return table.visit(ref, detail::KinematicViscosity{rho});
 }
 
 }  // namespace sphiros

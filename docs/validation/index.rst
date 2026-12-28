@@ -2,15 +2,18 @@ Validation
 ==========
 
 SPHiros is validated against **exact solutions**, not against another code: the exact Riemann
-solution for shock tubes and the exact Sedov–Taylor solution for blast waves.
+solution for shock tubes, the exact Sedov–Taylor solution for blast waves, and exact solutions of
+the Navier–Stokes equations for viscous flows (:doc:`viscous`).
 
 Every case runs on a resolution ladder, and these gates hold in CI:
 
 * the L1 error of ρ, v, p and u is measured at the final time on every rung;
 * the observed **order of convergence** of ρ and p is at least 0.5 (a shock-capturing scheme is
   first order at best at discontinuities, and SPH contacts converge slowly);
-* no L1 grows more than 5 % above the stored values, ``tests/validation/baseline_1d.json`` and
-  ``baseline_2d.json``: a regression gate.
+* no L1 grows more than 5 % above the stored values, ``tests/validation/baseline_1d.json``,
+  ``baseline_2d.json`` and ``baseline_viscous.json``: a regression gate.
+
+The viscous cases gate the velocity instead (:doc:`viscous`).
 
 The cases run with each of the three discretisations (:ref:`validation-discretisations`); the
 figures show the default, ``number_density``.
@@ -24,6 +27,7 @@ documentation is built, so they are the numbers CI enforces. The profile figures
 
    one_d
    two_d
+   viscous
    exact
    reproducibility
 
@@ -38,9 +42,10 @@ Running the suite
 
 The 1D ladders take about 15 minutes, the 2D ladders about eight on 16 OpenMP threads (three
 discretisations each). Each run
-is cached in ``build/tests/validation/runs_1d`` and ``runs_2d`` (its input, log and output) and
+is cached in ``build/tests/validation/runs_1d``, ``runs_2d`` and ``runs_viscous`` (its input, log and output) and
 repeated only if its input or the binary changes. Each suite also writes a report of every L1, the
-ungated variants included (``validation_1d_report.md``, ``validation_2d_report.md``).
+ungated variants included (``validation_1d_report.md``, ``validation_2d_report.md``,
+``validation_viscous_report.md``).
 
 After a deliberate change of the numerics, rewrite the stored values and the figures, and commit
 them with the change:

@@ -1,7 +1,8 @@
 """Generates the validation chapter's tables and convergence plots (build ticket 16).
 
-When the build starts, every case of tests/validation/cases_1d.py and cases_2d.py gets, from the
-committed baselines (baseline_1d.json, baseline_2d.json, the values the CI regression gate holds):
+When the build starts, every case of tests/validation/cases_1d.py, cases_2d.py and cases_viscous.py
+gets, from the committed baselines (baseline_1d.json, baseline_2d.json, baseline_viscous.json, the
+values the CI regression gate holds; the viscous cases' fields are the velocity L1 and ρ − ρ₀):
 
   validation/_generated/table_<case>.rst   an L1 table per resolution with the fitted orders;
   validation/_generated/order_<case>.svg   L1 against resolution, log-log, with the fitted slopes,
@@ -36,20 +37,23 @@ def _order(ns, values):
     return float(-np.polyfit(np.log(ns), np.log(values), 1)[0])
 
 
-def _table(title_column, rows):
+VISCOUS_FIELDS = ("v", "rho")  # the velocity L1 |v − v_exact| and that of ρ − ρ₀ (cases_viscous.py)
+
+
+def _table(title_column, rows, fields=FIELDS):
     """A list-table: rows is [(rung label, particles or None, {field: L1})]."""
     has_particles = any(r[1] is not None for r in rows)
-    header = [title_column] + (["Particles"] if has_particles else []) + [LABELS[f] for f in FIELDS]
+    header = [title_column] + (["Particles"] if has_particles else []) + [LABELS[f] for f in fields]
     lines = [".. list-table::", "   :header-rows: 1", "   :class: sphiros-numbers", ""]
     lines.append("   * - " + "\n     - ".join(header))
     for label, particles, values in rows:
         cells = [str(label)] + ([str(particles) if particles is not None else ""] if has_particles else [])
-        cells += [values[f] if isinstance(values[f], str) else f"{values[f]:.3e}" for f in FIELDS]
+        cells += [values[f] if isinstance(values[f], str) else f"{values[f]:.3e}" for f in fields]
         lines.append("   * - " + "\n     - ".join(cells))
     return "\n".join(lines) + "\n"
 
 
-def _plot(path, ns, results, xlabel, gated):
+def _plot(path, ns, results, xlabel, gated, fields=FIELDS):
     import matplotlib
 
     matplotlib.use("pdf")
@@ -57,7 +61,7 @@ def _plot(path, ns, results, xlabel, gated):
     import numpy as np
 
     fig, ax = plt.subplots(figsize=(5.2, 3.6), dpi=130)
-    for field, marker in zip(FIELDS, "osD^"):
+    for field, marker in zip(fields, "osD^"):
         values = [results[n][field] for n in ns]
         if not all(v > 0 and np.isfinite(v) for v in values):
             continue
@@ -77,36 +81,36 @@ def _plot(path, ns, results, xlabel, gated):
     plt.close(fig)
 
 
-def _case(name, stored, rung_column, xlabel, particles=None):
+def _case(name, stored, rung_column, xlabel, particles=None, fields=FIELDS, gated=("rho", "p")):
     """The table and plot of one case from its stored {resolution: {field: L1}}: one row per rung (with
     the Particle count when given), then the fitted orders."""
     results = {int(n): v for n, v in stored.items()}
     ns = sorted(results)
     rows = [(n, particles(n) if particles else None, results[n]) for n in ns]
-    orders = {f: f"**{_order(ns, [results[n][f] for n in ns]):.2f}**" for f in FIELDS}
+    orders = {f: f"**{_order(ns, [results[n][f] for n in ns]):.2f}**" for f in fields}
     rows.append(("order", None, orders))
-    write_if_changed(OUT / f"table_{name}.rst", _table(rung_column, rows))
-    _plot(OUT / f"order_{name}", ns, results, xlabel, ("rho", "p"))
+    write_if_changed(OUT / f"table_{name}.rst", _table(rung_column, rows, fields))
+    _plot(OUT / f"order_{name}", ns, results, xlabel, gated, fields)
 
 
 DISCRETISATIONS = ("number_density", "mass", "volume")
 
 
-def _compare(name, baseline, rung_column):
+def _compare(name, baseline, rung_column, fields=FIELDS):
     """The discretisations of one case: per discretisation, the finest rung's L1 and the orders."""
     keys = [name if d == "number_density" else f"{name} {d}" for d in DISCRETISATIONS]
     if not all(k in baseline for k in keys):
         return
     lines = [".. list-table::", "   :header-rows: 1", "   :class: sphiros-numbers", ""]
-    lines.append("   * - " + "\n     - ".join(["discretisation", ""] + [LABELS[f] for f in FIELDS]))
+    lines.append("   * - " + "\n     - ".join(["discretisation", ""] + [LABELS[f] for f in fields]))
     for d, key in zip(DISCRETISATIONS, keys):
         results = {int(n): v for n, v in baseline[key].items()}
         ns = sorted(results)
         finest = results[ns[-1]]
         lines.append("   * - " + "\n     - ".join([f"``{d}``", f"L1, {rung_column} = {ns[-1]}"] +
-                                                 [f"{finest[f]:.3e}" for f in FIELDS]))
+                                                 [f"{finest[f]:.3e}" for f in fields]))
         lines.append("   * - " + "\n     - ".join(["", "order"] +
-                                                 [f"{_order(ns, [results[n][f] for n in ns]):.2f}" for f in FIELDS]))
+                                                 [f"{_order(ns, [results[n][f] for n in ns]):.2f}" for f in fields]))
     write_if_changed(OUT / f"compare_{name}.rst", "\n".join(lines) + "\n")
 
 
@@ -114,6 +118,7 @@ def generate(app=None):
     sys.path.insert(0, str(VALIDATION))
     import cases_1d
     import cases_2d
+    import cases_viscous
 
     OUT.mkdir(parents=True, exist_ok=True)
     baseline_1d = json.loads((VALIDATION / "baseline_1d.json").read_text())
@@ -124,6 +129,11 @@ def generate(app=None):
     for name, case in cases_2d.CASES.items():
         _case(name, baseline_2d[name], "n", "Particles per unit length n", particles=case.particles)
         _compare(name, baseline_2d, "n")
+    baseline_viscous = json.loads((VALIDATION / "baseline_viscous.json").read_text())
+    for name, case in cases_viscous.CASES.items():
+        _case(name, baseline_viscous[name], "n", "Particles per unit length n", particles=case.particles,
+              fields=VISCOUS_FIELDS, gated=("v",))
+        _compare(name, baseline_viscous, "n", VISCOUS_FIELDS)
 
 
 def setup(app):

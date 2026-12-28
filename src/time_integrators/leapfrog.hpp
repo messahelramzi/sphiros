@@ -26,8 +26,8 @@
 
 namespace sphiros {
 
-/// The run's clock: time tⁿ, the step count n, dt_{n−1} and the CFL bound from the rate evaluation at
-/// tⁿ (the global minimum of h/v_sig, from which dt_n is chosen). Owned and moved on by the Driver
+/// The run's clock: time tⁿ, the step count n, dt_{n−1} and the time-step bounds from the rate
+/// evaluation at tⁿ (the global minima of h/v_sig and of C_ν h²/ν, from which dt_n is chosen). Owned and moved on by the Driver
 /// (checkpoints save it, so a restart chooses the same dt_n with no extra evaluation); the integrator
 /// reads and records only dt_previous. Defined here because time_integrators cannot depend on driver.
 struct Clock {
@@ -35,6 +35,7 @@ struct Clock {
     std::int64_t step    = 0;  ///< n
     Real dt_previous     = 0;  ///< dt_{n−1} (0 before the first step)
     Real min_h_over_vsig = std::numeric_limits<Real>::infinity();  ///< the CFL bound min h/v_sig at tⁿ
+    Real viscous_dt      = std::numeric_limits<Real>::infinity();  ///< the viscous bound min C_ν h²/ν at tⁿ
 };
 
 /// What Leapfrog needs from a Spatial solver.

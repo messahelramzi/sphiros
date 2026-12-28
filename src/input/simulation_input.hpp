@@ -13,6 +13,7 @@
 
 #include "common/choices.hpp"
 #include "common/dissipation.hpp"
+#include "common/periodic.hpp"
 #include "common/real.hpp"
 #include "common/type_table.hpp"
 #include "eos/eos_types.hpp"
@@ -106,6 +107,7 @@ struct MirrorPlane {
     std::vector<Real> point;   ///< a point on the plane, D components
     std::vector<Real> normal;  ///< the outward unit normal, D components
     MirrorType type = MirrorType::slip;  ///< slip or stick
+    std::vector<Real> velocity;  ///< a stick wall's tangential velocity, D components (0 if not given)
 };
 
 /// Exactly one of steps and time.
@@ -140,6 +142,7 @@ struct SimulationInput {
     SolverConfig solver;                    ///< `solver`
     TimeIntegration time;                   ///< `time_integration`
     std::vector<MirrorPlane> mirror_planes;  ///< `boundaries.mirror_planes`
+    std::vector<PeriodicAxis> periodic;      ///< `boundaries.periodic`
     std::optional<OutputConfig> output;          ///< `output`, if given
     std::optional<CheckpointConfig> checkpoint;  ///< `checkpoint`, if given
 };

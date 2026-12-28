@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <limits>
 #include <random>
 #include <string>
 #include <vector>
@@ -66,9 +67,9 @@ struct Seed {
 };
 
 template <int D>
-Particles<D> makeParticles(const std::vector<Seed<D>>& seeds) {
+Particles<D> makeParticles(const std::vector<Seed<D>>& seeds, const sphiros::ParticleOptions& options = {}) {
     const std::size_t n = seeds.size();
-    Particles<D> p(n, {});
+    Particles<D> p(n, options);
     p.setCounts(n, 0);
     auto x   = Kokkos::create_mirror_view(p.x);
     auto v   = Kokkos::create_mirror_view(p.v);
@@ -329,6 +330,7 @@ TYPED_TEST(UniformLattice, StaysAtRestInABoxOfSlipMirrorPlanes) {
     }
     // At rest every pair has v_sig = 2c.
     EXPECT_NEAR(stats.min_h_over_vsig, h / (2 * std::sqrt(1.4)), 1e-15);
+    EXPECT_EQ(stats.viscous_dt, std::numeric_limits<Real>::infinity()) << "Inviscid has no viscous bound";
 }
 
 // ---- Antisymmetric pair terms on a cloud with no ghosts --------------------------------------------
@@ -525,13 +527,120 @@ TEST(Rates, APartIdOutsideThePartTablesIsAnError) {
     EXPECT_THROW(solver.computeRates(p), std::out_of_range);
 }
 
-TEST(Rates, AStoreWithTheGradientGroupIsRefusedForNow) {
+// ---- The Newtonian viscous fluid (ticket 19) -------------------------------------------------------
+
+/// Part 0: IdealGas γ = 1.4, Newtonian of viscosity mu. Part 1: StiffenedGas γ = 2, p∞ = 0.2, Newtonian.
+template <int D>
+SpatialSolverConfig<D> twoViscousGases(Real mu) {
+    SpatialSolverConfig<D> cfg;
+    const auto newtonian = cfg.material_models.add(sphiros::Newtonian({mu}));
+    cfg.part_eos         = {cfg.eos.add(IdealGas({1.4, 0.0})), cfg.eos.add(StiffenedGas({2.0, 0.2, 0.0}))};
+    cfg.part_material_model = {newtonian, newtonian};
+    return cfg;
+}
+
+sphiros::ParticleOptions withGradients() {
     sphiros::ParticleOptions o;
     o.gradient_group = true;
-    Particles<1> p(2, o);
-    p.setCounts(2, 0);
-    SpatialSolver<1, CubicSpline, kND> solver(twoGases<1>());
-    EXPECT_THROW(solver.computeRates(p), std::logic_error);
+    return o;
+}
+
+/// The Owned Particles' ∇v on the host, row-major per Particle.
+template <int D>
+std::vector<sphiros::Tensor<D>> gradientsOf(const Particles<D>& p) {
+    const auto g = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.grad_v);
+    std::vector<sphiros::Tensor<D>> out(p.n_owned());
+    for (std::size_t i = 0; i < p.n_owned(); ++i)
+        for (int a = 0; a < D; ++a)
+            for (int b = 0; b < D; ++b) out[i][a * D + b] = g(i, a, b);
+    return out;
+}
+
+/// A uniform shear v_x = γy on a 2D lattice with no ghosts. Away from the edges (beyond the kernel's
+/// reach) ∇v = [[0, γ], [0, 0]] to the lattice's discretisation error, its trace is −(dρ/dt)/ρ exactly
+/// (the estimator matches continuity), and the heating is τ:∇v/ρ = μγ²/ρ.
+template <Discretisation Disc>
+void expectUniformShear() {
+    constexpr int D  = 2;
+    const int n      = 24;
+    const Real gamma = 0.8, mu = 0.05, rho = 1.0, dx = 1.0 / n;
+    std::vector<Seed<D>> seeds = lattice<D>(n, rho, 2.5);
+    for (auto& s : seeds) s.v[0] = gamma * s.x[1];
+    Particles<D> p             = makeParticles<D>(seeds, withGradients());
+    SpatialSolverConfig<D> cfg = twoViscousGases<D>(mu);
+    cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_u = 0;  // the stress heating alone
+    SpatialSolver<D, Gaussian, Disc> solver(cfg);
+    const RateStats stats                   = solver.computeRates(p);
+    const Rates<D> r                      = ratesOf<D>(p);
+    // Uniform ρ and h: the viscous bound C_ν h²/ν with C_ν = 0.125 and ν = μ/ρ.
+    EXPECT_NEAR(stats.viscous_dt, 0.125 * r.h[0] * r.h[0] * rho / mu, 1e-15 * rho / mu);
+    const std::vector<sphiros::Tensor<D>> g = gradientsOf<D>(p);
+
+    const Real reach = Gaussian::kappa * 1.2 * dx;
+    int interior     = 0;
+    for (std::size_t i = 0; i < seeds.size(); ++i) {
+        const Real trace = g[i][0] + g[i][3];
+        EXPECT_NEAR(trace, -r.drhodt[i] / rho, 1e-13) << i;
+        const Vec<D>& x = seeds[i].x;
+        if (x[0] < reach || x[0] > 1 - reach || x[1] < reach || x[1] > 1 - reach) continue;
+        ++interior;
+        EXPECT_NEAR(g[i][0], 0.0, 1e-3 * gamma) << i;
+        EXPECT_NEAR(g[i][1], gamma, 1e-3 * gamma) << i;
+        EXPECT_NEAR(g[i][2], 0.0, 1e-3 * gamma) << i;
+        EXPECT_NEAR(g[i][3], 0.0, 1e-3 * gamma) << i;
+        EXPECT_NEAR(r.dudt[i], mu * gamma * gamma / rho, 3e-3 * mu * gamma * gamma / rho) << i;
+    }
+    EXPECT_GT(interior, 0);
+}
+
+TEST(ViscousRates, UniformShearHasItsGradientAndHeatingWithNumberDensity) {
+    expectUniformShear<Discretisation::number_density>();
+}
+TEST(ViscousRates, UniformShearHasItsGradientAndHeatingWithMass) { expectUniformShear<Discretisation::mass>(); }
+TEST(ViscousRates, UniformShearHasItsGradientAndHeatingWithVolume) { expectUniformShear<Discretisation::volume>(); }
+
+/// With Newtonian Parts and no dissipation, momentum and total energy are conserved to round-off on the
+/// jittered two-Part cloud: the stress work removed by pass B equals the heating τ:∇v/ρ.
+template <int D, Discretisation Disc>
+void expectViscousConservation() {
+    SpatialSolverConfig<D> cfg = twoViscousGases<D>(0.3);
+    cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_u = 0;
+    const std::vector<Seed<D>> seeds = cloud<D>(cloudSize<D>(), 2024u + D, 0.6);
+    Particles<D> p                   = makeParticles<D>(seeds, withGradients());
+    Particles<D> euler               = makeParticles<D>(seeds);
+    SpatialSolver<D, Gaussian, Disc> solver(cfg);
+    solver.computeRates(p);
+    SpatialSolverConfig<D> euler_cfg = twoGases<D>();
+    euler_cfg.dissipation            = cfg.dissipation;
+    SpatialSolver<D, Gaussian, Disc>(euler_cfg).computeRates(euler);
+    const Rates<D> r = ratesOf<D>(p), e = ratesOf<D>(euler);
+    Vec<D> mom{}, mom_abs{};
+    Real energy = 0, energy_abs = 0, viscous_work = 0;
+    for (std::size_t i = 0; i < seeds.size(); ++i) {
+        Real kin = 0, kin_euler = 0;
+        for (int k = 0; k < D; ++k) {
+            mom[k] += seeds[i].m * r.dvdt[i][k];
+            mom_abs[k] += std::abs(seeds[i].m * r.dvdt[i][k]);
+            kin += seeds[i].v[k] * r.dvdt[i][k];
+            kin_euler += seeds[i].v[k] * e.dvdt[i][k];
+        }
+        energy += seeds[i].m * (r.dudt[i] + kin);
+        energy_abs += std::abs(seeds[i].m * r.dudt[i]) + std::abs(seeds[i].m * kin);
+        viscous_work += seeds[i].m * (kin - kin_euler);
+    }
+    for (int k = 0; k < D; ++k) EXPECT_LT(std::abs(mom[k]), 1e-13 * mom_abs[k]) << "momentum, axis " << k;
+    EXPECT_LT(std::abs(energy), 1e-13 * energy_abs) << "energy";
+    EXPECT_LT(viscous_work, -1e-3 * energy_abs) << "the viscous stress must remove kinetic energy";
+}
+
+TYPED_TEST(Conservation, ViscousMomentumAndEnergyWithNumberDensity) {
+    expectViscousConservation<TypeParam::value, kND>();
+}
+TYPED_TEST(Conservation, ViscousMomentumAndEnergyWithMass) {
+    expectViscousConservation<TypeParam::value, Discretisation::mass>();
+}
+TYPED_TEST(Conservation, ViscousMomentumAndEnergyWithVolume) {
+    expectViscousConservation<TypeParam::value, Discretisation::volume>();
 }
 
 }  // namespace

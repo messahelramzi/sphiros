@@ -164,7 +164,7 @@ TEST(InputParse, AnUnknownTypeIsAnError) {
     EXPECT_EQ(errorFor(withEdit("type: IdealGas", "type: IdealGaz")),
               "sod.yaml: eos[0] 'gas': type: unknown EOS type 'IdealGaz' (known: IdealGas, StiffenedGas, Tait, JWL, JWLIsentropic, MieGruneisen)");
     EXPECT_EQ(errorFor(withEdit("type: Inviscid", "type: Elastic")),
-              "sod.yaml: material_models[0] 'inviscid': type: unknown material-model type 'Elastic' (known: Inviscid)");
+              "sod.yaml: material_models[0] 'inviscid': type: unknown material-model type 'Elastic' (known: Inviscid, Newtonian)");
     EXPECT_EQ(errorFor(withEdit("type: gaussian", "type: quintic")),
               "sod.yaml: solver.kernel: type: unknown kernel 'quintic' (known: gaussian, cubic_spline)");
     EXPECT_EQ(errorFor(withEdit("number_density", "density")),
@@ -222,6 +222,79 @@ boundaries:
     EXPECT_EQ(errorFor(with("[ {point: [0, 0], normal: [-1, 0], type: slip}, {point: [0, 0], normal: [-1, -1], type: slip} ]"),
                        "t.yaml"),
               "t.yaml: boundaries.mirror_planes[1]: normal: neither orthogonal nor parallel to mirror_planes[0]");
+}
+
+// ---- Navier–Stokes (ticket 19): the Newtonian model, moving walls, periodic axes --------------------
+
+// A 2D input with a Newtonian fluid; `boundaries` replaced by the argument.
+std::string viscous(const std::string& boundaries, const std::string& model = "{name: water, type: Newtonian, mu: 1.0e-3}") {
+    return R"(
+simulation:       {name: t, dimension: 2}
+eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]
+material_models:  [ )" + model + R"( ]
+parts:            [ {name: a, eos: gas, material_model: water} ]
+particles:
+  lattice: [ {part: a, box: [[0, 0], [1, 1]], spacing: 0.5, state: {rho: 1.0, u: 3.0}} ]
+solver:           {kernel: {type: cubic_spline}}
+time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
+boundaries:
+)" + boundaries + "\n";
+}
+
+TEST(InputParse, ANewtonianFluidHasANonNegativeViscosity) {
+    const SimulationInput s = parse(viscous("  mirror_planes: []"), "t.yaml");
+    ASSERT_EQ(s.parts.size(), 1u);
+    constexpr int kNewtonian   = sphiros::kTagOf<sphiros::MaterialModelTypes, sphiros::Newtonian>;
+    const sphiros::TypeRef ref = s.parts[0].material_model;
+    ASSERT_EQ(ref.tag, kNewtonian);
+    EXPECT_EQ(s.material_models.template get<kNewtonian>(ref.slot).mu, 1.0e-3);
+    EXPECT_NO_THROW(parse(viscous("  mirror_planes: []", "{name: water, type: Newtonian, mu: 0}"), "t.yaml"));
+    EXPECT_EQ(errorFor(viscous("  mirror_planes: []", "{name: water, type: Newtonian, mu: -1}"), "t.yaml"),
+              "t.yaml: material_models[0] 'water': mu: must be at least 0, got -1");
+    EXPECT_EQ(errorFor(viscous("  mirror_planes: []", "{name: water, type: Newtonian}"), "t.yaml"),
+              "t.yaml: material_models[0] 'water': mu: missing required parameter");
+}
+
+TEST(InputParse, AStickPlaneTakesATangentialVelocity) {
+    const SimulationInput s = parse(
+        viscous("  mirror_planes: [ {point: [0, 1], normal: [0, 1], type: stick, velocity: [0.5, 0]},"
+                " {point: [0, 0], normal: [0, -1], type: stick} ]"),
+        "t.yaml");
+    ASSERT_EQ(s.mirror_planes.size(), 2u);
+    EXPECT_EQ(s.mirror_planes[0].velocity, (std::vector<Real>{0.5, 0.0}));
+    EXPECT_EQ(s.mirror_planes[1].velocity, (std::vector<Real>{0.0, 0.0}));
+    EXPECT_EQ(errorFor(viscous("  mirror_planes: [ {point: [0, 1], normal: [0, 1], type: slip, velocity: [0.5, 0]} ]"),
+                       "t.yaml"),
+              "t.yaml: boundaries.mirror_planes[0]: velocity: only a stick plane takes a velocity");
+    EXPECT_EQ(errorFor(viscous("  mirror_planes: [ {point: [0, 1], normal: [0, 1], type: stick, velocity: [0.5, 0.1]} ]"),
+                       "t.yaml"),
+              "t.yaml: boundaries.mirror_planes[0]: velocity: must be tangential to the plane");
+}
+
+TEST(InputParse, PeriodicAxesNameAnAxisAndARange) {
+    const SimulationInput s = parse(viscous("  periodic: [ {axis: x, range: [0, 1]}, {axis: y, range: [-0.5, 0.5]} ]"),
+                                    "t.yaml");
+    ASSERT_EQ(s.periodic.size(), 2u);
+    EXPECT_EQ(s.periodic[0].axis, 0);
+    EXPECT_EQ(s.periodic[0].lo, 0.0);
+    EXPECT_EQ(s.periodic[0].hi, 1.0);
+    EXPECT_EQ(s.periodic[1].axis, 1);
+    EXPECT_EQ(s.periodic[1].lo, -0.5);
+    EXPECT_NO_THROW(parse(viscous("  periodic: [ {axis: x, range: [0, 1]} ]\n"
+                                  "  mirror_planes: [ {point: [0, 0], normal: [0, -1], type: stick} ]"),
+                          "t.yaml"));
+    EXPECT_EQ(errorFor(viscous("  periodic: [ {axis: z, range: [0, 1]} ]"), "t.yaml"),
+              "t.yaml: boundaries.periodic[0]: axis: axis z is not one of the 2 dimensions");
+    EXPECT_EQ(errorFor(viscous("  periodic: [ {axis: w, range: [0, 1]} ]"), "t.yaml"),
+              "t.yaml: boundaries.periodic[0]: axis: unknown value 'w' (known: x, y, z)");
+    EXPECT_EQ(errorFor(viscous("  periodic: [ {axis: x, range: [1, 1]} ]"), "t.yaml"),
+              "t.yaml: boundaries.periodic[0]: range: hi must exceed lo");
+    EXPECT_EQ(errorFor(viscous("  periodic: [ {axis: x, range: [0, 1]}, {axis: x, range: [0, 2]} ]"), "t.yaml"),
+              "t.yaml: boundaries.periodic[1]: axis: axis x is periodic twice");
+    EXPECT_EQ(errorFor(viscous("  periodic: [ {axis: x, range: [0, 1]} ]\n"
+                               "  mirror_planes: [ {point: [0, 0], normal: [-1, 0], type: slip} ]"),
+                       "t.yaml"),
+              "t.yaml: boundaries.mirror_planes[0]: normal: crosses the periodic axis x");
 }
 
 TEST(InputParse, DuplicateNamesAndBadValuesAreErrors) {
