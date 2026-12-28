@@ -13,6 +13,7 @@
 
 #include <mpi.h>
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <filesystem>
@@ -48,11 +49,19 @@ class OutputWriter {
         : config_(std::move(config)), units_(std::move(units)), comm_(comm) {
         if (!config_.every.steps == !config_.every.time)
             throw std::invalid_argument("output: every needs exactly one of steps and time");
+        MPI_Comm_rank(comm_, &rank_);
+        // temperature and void_fraction without the thermo group: no Part's EOS knows them, so they are
+        // left out of the files (input::particleOptions allocates nothing to hold zeros).
+        if (!particles.allocated(FieldGroup::Thermo)) {
+            const auto thermo = [](FieldId id) { return descriptor(id).group == FieldGroup::Thermo; };
+            if (rank_ == 0 && std::any_of(config_.fields.begin(), config_.fields.end(), thermo))
+                std::printf("output: temperature and void_fraction are not written: no Part's EOS gives them\n");
+            std::erase_if(config_.fields, thermo);
+        }
         for (const FieldId id : config_.fields)
             if (!particles.allocated(descriptor(id).group))
                 throw std::invalid_argument("output: fields: " + std::string(descriptor(id).name) +
                                             " is not allocated: no Part's material model needs it");
-        MPI_Comm_rank(comm_, &rank_);
         detail::createPrefixDirectory(config_.prefix, "output", comm_);
         if (resume) resumeAfter(*resume);
     }

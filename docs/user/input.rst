@@ -861,13 +861,15 @@ output
    ``sigma_dev``       deviatoric stress (likewise)
    ``s``               evolved deviatoric stress (solids)
    ``dsdt``            its rate (solids)
-   ``temperature``     temperature T (from the EOS, 0 where it has none)
+   ``temperature``     temperature T (from the EOS; 0 on Parts whose EOS has none)
    ``void_fraction``   void fraction α, 0 liquid, 1 vapour (likewise)
    ==================  ======================================================
 
    A field that the run does not hold (``grad_v``, ``sigma_dev``, ``s`` and ``dsdt`` with only
    ``Inviscid`` Parts) is a start-up error. ``temperature`` and ``void_fraction`` are computed only
-   for the writes, from each Part's EOS (``WaterPhaseChange`` knows them).
+   for the writes, from each Part's EOS (``WaterPhaseChange`` knows them). They are held only when
+   some Part's EOS gives them: otherwise they are left out of the files, with a notice, and nothing
+   is allocated for them.
 
 checkpoint
 ----------

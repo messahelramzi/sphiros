@@ -165,6 +165,29 @@ TEST(OutputObserver, AFieldOfAGroupTheStoreLacksIsAStartUpError) {
     EXPECT_THROW(sphiros::OutputWriter<1>(config, "", p, MPI_COMM_WORLD), std::invalid_argument);
 }
 
+TEST(OutputObserver, TemperatureAndVoidFractionAreLeftOutWhenNoPartsEOSGivesThem) {
+    // The thermo group is allocated only when a Part's EOS knows T and α (particleOptions): without it
+    // the two fields are dropped from the files, not written as zeros, and the run goes on.
+    sphiros::input::OutputConfig config;
+    const std::string dir = freshDirectory("no_thermo");
+    config.prefix         = dir + "/run";
+    config.every.steps    = 1;
+    config.fields         = {FieldId::rho, FieldId::temperature, FieldId::void_fraction};
+    const Particles<1> p  = threeParticles();
+    ASSERT_FALSE(p.allocated(sphiros::FieldGroup::Thermo));
+    sphiros::OutputWriter<1> writer(config, "", p, MPI_COMM_WORLD);
+    writer.observer().observe(p, sphiros::Clock{});
+    int rank = 0;
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+    if (rank != 0) return;
+    const hid_t file = H5Fopen((dir + "/run_000000.vtkhdf").c_str(), H5F_ACC_RDONLY, H5P_DEFAULT);
+    ASSERT_GE(file, 0);
+    EXPECT_GT(H5Lexists(file, "/VTKHDF/PointData/rho", H5P_DEFAULT), 0);
+    EXPECT_EQ(H5Lexists(file, "/VTKHDF/PointData/temperature", H5P_DEFAULT), 0);
+    EXPECT_EQ(H5Lexists(file, "/VTKHDF/PointData/void_fraction", H5P_DEFAULT), 0);
+    H5Fclose(file);
+}
+
 TEST(OutputObserver, AfterARestartFilesAreNumberedOnAndTheSeriesKeepsTheEarlierOnes) {
     // A run to 0.25, then a restart from its final clock to 0.5 (ticket 13): the same files and series
     // as one run to 0.5. The series also lists a file of a later, abandoned run, which the restart drops.

@@ -48,7 +48,7 @@ The EOS of water as compressed liquid, liquid–vapour mixture at saturation, or
 _Avoid_: cavitation model (cavitation is what it lets happen), two-phase EOS (there is one fluid)
 
 **Void fraction**:
-The volume fraction α of vapour in water, 0 in the liquid, 1 in the vapour: α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) with the saturation densities at T. An output field, with the temperature, computed only for the writes.
+The volume fraction α of vapour in water, 0 in the liquid, 1 in the vapour: α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) with the saturation densities at T. An output field, with the temperature, computed only for the writes and held only when some Part's EOS gives it.
 _Avoid_: vapour fraction (that is y, the mass fraction), quality
 
 **Barotropic EOS**:

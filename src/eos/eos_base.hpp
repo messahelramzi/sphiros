@@ -28,6 +28,13 @@ struct ThermoState {
     Real alpha;  ///< void fraction: 0 liquid, 1 vapour
 };
 
+/// Whether an EOS type knows T and α (defines thermoStateImpl): only then does a run hold the output
+/// fields temperature and void_fraction (input::particleOptions).
+template <class T>
+constexpr bool hasThermoState() {
+    return requires(const T& e, Real r) { e.thermoStateImpl(r, r); };
+}
+
 /// CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06).
 template <class Impl>
 struct EOSBase {

@@ -65,7 +65,9 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §4.1; ticket [18](18-eos-ty
 - **The polynomial exponents are fixed**, the 18 coefficients input keys (`psat_a1`–`6`, `rhol_b1`–`6`,
   `rhov_c1`–`6`): the exponents are the form of the fits. 29 keys in all.
 - **`temperature` and `void_fraction` are Derived fields of their own group, `Thermo`**, allocated only
-  when the output selects one of them (user: "allocate T and volume fraction only if needed"), never
+  when the output selects them and some Part's EOS knows them (`hasThermoState`; user: "allocate T and
+  volume fraction only if needed", "I don't want extra allocation with zeroes"); selected without such
+  an EOS, the writer leaves them out of the files with a notice. Never
   haloed nor checkpointed, filled by `SpatialSolver::fillThermoState` just before each write
   (`OutputWriter::beforeEachWrite`), from the EOS hook `thermoStateImpl` ({0, 0} for the others).
 - **Case 07, hot water pulled apart** (550 K, p_sat + 1 MPa, ±10 m/s): the exact solution takes the

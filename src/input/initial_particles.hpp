@@ -33,6 +33,12 @@ void addMaterialNeeds(TypeList<Ms...>, std::index_sequence<Is...>, int tag, Part
            ...);
 }
 
+/// Whether the EOS type with tag `tag` knows T and α (hasThermoState).
+template <class... Es, std::size_t... Is>
+bool eosHasThermoState(TypeList<Es...>, std::index_sequence<Is...>, int tag) {
+    return ((tag == static_cast<int>(Is) && hasThermoState<Es>()) || ...);
+}
+
 /// Cells of a lattice region along each axis (input validated that each is a whole number).
 inline std::vector<std::size_t> latticeCells(const LatticeRegion& r) {
     std::vector<std::size_t> cells;
@@ -51,14 +57,19 @@ inline std::size_t latticeCount(const LatticeRegion& r) {
 }  // namespace detail
 
 /// Optional field groups the Parts' material models need (spec §3), and the thermo group when the
-/// output selects temperature or void_fraction.
+/// output selects temperature or void_fraction and some Part's EOS knows them (WaterPhaseChange):
+/// never allocated to hold zeros. The output writer leaves the two fields out otherwise.
 inline ParticleOptions particleOptions(const SimulationInput& in) {
     ParticleOptions o;
     for (const auto& part : in.parts)
         detail::addMaterialNeeds(MaterialModelTypes{}, std::make_index_sequence<MaterialModelTypes::size>{},
                                  part.material_model.tag, o);
+    bool thermo_selected = false, thermo_known = false;
     if (in.output)
-        for (const FieldId id : in.output->fields) o.thermo_group |= descriptor(id).group == FieldGroup::Thermo;
+        for (const FieldId id : in.output->fields) thermo_selected |= descriptor(id).group == FieldGroup::Thermo;
+    for (const auto& part : in.parts)
+        thermo_known |= detail::eosHasThermoState(EOSTypes{}, std::make_index_sequence<EOSTypes::size>{}, part.eos.tag);
+    o.thermo_group = thermo_selected && thermo_known;
     return o;
 }
 

@@ -197,4 +197,10 @@ time_integration: {scheme: leapfrog, dt: 1.0e-6, end_time: 1.0e-5}
     EXPECT_TRUE(sphiros::input::particleOptions(
                     parse(base + "output: {prefix: o, every: {steps: 1}, fields: [rho, temperature]}\n", "t.yaml"))
                     .thermo_group);
+    // Selected, but no Part's EOS knows T and α: nothing to hold, nothing allocated.
+    std::string gas = base;
+    gas.replace(gas.find("{name: water, type: WaterPhaseChange}"), 37, "{name: water, type: IdealGas, gamma: 1.4}");
+    EXPECT_FALSE(sphiros::input::particleOptions(
+                     parse(gas + "output: {prefix: o, every: {steps: 1}, fields: [rho, temperature]}\n", "t.yaml"))
+                     .thermo_group);
 }
