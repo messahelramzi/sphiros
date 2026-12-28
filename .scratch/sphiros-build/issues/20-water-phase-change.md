@@ -53,7 +53,13 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §4.1; ticket [18](18-eos-ty
   mixtures. As e_l(T) ≤ u ≤ e_v(T) in every phase, T lies between the vapour's and the liquid's
   temperature at u (each exact in its own phase): the bracket starts there, shrinks with the residual's
   sign, and a Newton step leaving it is replaced by the bisection. Still 16 iterations, a fixed count;
-  12 already reach 2e-13 over 280–565 K in every phase. `energyFromPressure` bisects on T over
+  12 already reach 2e-13 over 280–565 K in every phase. **Replaced (2026-12-28, found by the coverage
+  build with GCC 13):** that Newton cycled between the two sides of the kink at the vapour boundary on
+  12 of 812 grid states (up to 5 % off; GCC 15 escaped by one ulp on the sweep's state). Now: the
+  pure phases exactly (T_l or T_v when self-consistent), the mixture by 8 Newton iterations for the
+  boundary T_k (ln ρ_sat(T) = ln ρ) and 8 on the balance from just below it, round-off (≤ 6e-16) on
+  8064 states over 278–565 K, compressed liquid to 1.5 ρ_l included; the hard states are in the
+  sweep test. `energyFromPressure` bisects on T over
   [278 K, T_c): below ~277 K the liquid's density rises with T and its pressure falls.
 - **The vapour meets p_sat only at low T:** its pressure is above p_sat at the boundary by 0.1 % at
   300 K, 0.8 % at 350 K, 15 % at 500 K, 31 % at 550 K (the decision's "~0.1 %" held near 300 K only):

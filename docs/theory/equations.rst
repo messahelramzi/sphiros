@@ -109,10 +109,15 @@ Equations of state
       u = (1 - y)\,e_l(T) + y\,e_v(T), \qquad e_l = C_l(T - T_0) + e_{l0}, \qquad
       e_v = C_v(T - T_0) + e_{l0} + L_v,
 
-   by 16 safeguarded Newton iterations, a fixed count: the root lies between the vapour's and the
-   liquid's temperatures at u, each exact in its own phase; a step leaving the bracket is replaced
-   by a bisection. They reach round-off over 280–565 K in every phase; near the critical point the
-   balance has two roots, so the model is documented for 278–565 K. Then, by phase,
+   with a fixed count of evaluations. In a pure phase the balance is linear in T: T is the liquid's
+   :math:`T_0 + (u - e_{l0})/C_l` or the vapour's :math:`T_0 + (u - e_{l0} - L_v)/C_v`, taken when the
+   state is that phase there (the balance increases with T, so that root is the only one). In a
+   mixture the balance is smooth and convex up to the phase boundary at ρ, :math:`T_k` with
+   :math:`\rho_v(T_k) = \rho` below :math:`\rho_c` or :math:`\rho_l(T_k) = \rho` above, and has a
+   kink there; 8 Newton iterations on :math:`\ln\rho_\text{sat}(T) = \ln\rho` find
+   :math:`T_k`, then 8 on the balance from just below it converge without crossing the kink (a
+   Newton started across it can cycle). They reach round-off over 278–565 K in every phase; near the
+   critical point the balance has two roots, so the model is documented for 278–565 K. Then, by phase,
 
    .. math::
 

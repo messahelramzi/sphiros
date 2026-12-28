@@ -283,7 +283,7 @@ eos
    :type: real
    :default: ``273.15``
 
-   The reference temperature :math:`T_0`, K: the temperature solve starts its bracket from it. (``WaterPhaseChange``)
+   The reference temperature :math:`T_0`, K, of the phases' energies. (``WaterPhaseChange``)
 
 .. confval:: eos[].pc
    :type: real

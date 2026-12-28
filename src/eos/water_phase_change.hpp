@@ -54,8 +54,8 @@ KOKKOS_INLINE_FUNCTION Dual min1(Dual a) { return {Kokkos::min(a.v, Real(1)), a.
 /// ln(p_sat/p_c) = (T_c/T) Σ aᵢθ^mᵢ, ρ_l/ρ_c = 1 + Σ bᵢθ^nᵢ, ln(ρ_v/ρ_c) = Σ cᵢθ^kᵢ. The void fraction is
 /// α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) and the vapour mass fraction y = min(αρ_v/ρ, 1). T solves the
 /// energy balance u = (1 − y)e_l(T) + y e_v(T), e_l = C_l(T − T₀) + e_l0, e_v = C_v(T − T₀) + e_l0 + L_v,
-/// by a fixed 16 safeguarded Newton iterations (temperature(); round-off over 280–565 K; near the
-/// critical point the balance has two roots). Then
+/// exactly in a pure phase and by 8 + 8 Newton iterations in a mixture (temperature(); round-off over
+/// 278–565 K; near the critical point the balance has two roots). Then
 ///   liquid  (α = 0): p = K₀((ρ/ρ_l)^γ_l − 1) + p_sat, c² = γ_l p̃/ρ + p/(ρ²C_l)(p_sat' − γ_l p̃ρ_l'/ρ_l),
 ///                    p̃ = K₀(ρ/ρ_l)^γ_l (the thermodynamic c²);
 ///   mixture:         p = p_sat, c from Wood's formula 1/(ρc²) = α/(ρ_v c_v²) + (1 − α)/(ρ_l c_l²) with
@@ -90,7 +90,7 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
     static constexpr int kRholB = kPsatA + 6;  ///< where rhol_b1 is in `params`
     static constexpr int kRhovC = kRholB + 6;  ///< where rhov_c1 is in `params`
     static_assert(kRhovC + 6 == params.size());
-    static constexpr int kNewtonIterations = 16;  ///< the fixed count of the temperature solve
+    static constexpr int kNewtonIterations = 16;  ///< the temperature solve's evaluations: 8 + 8 Newton
 
     Real gamma_v = 0;  ///< the vapour's γ
     Real Lv0     = 0;  ///< the latent heat at T₀
@@ -190,30 +190,41 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
         return el + y * (ev - el);
     }
 
-    /// T at (ρ, u): safeguarded Newton on the energy balance, a fixed count. As e_l(T) ≤ u ≤ e_v(T) in
-    /// every phase, T lies between the vapour's T_v = T₀ + (u − e_l0 − L_v)/C_v and the liquid's
-    /// T_l = T₀ + (u − e_l0)/C_l (each exact in its own phase): the bracket starts there, within
-    /// [200 K, T_c), and shrinks with the sign of the residual; a Newton step leaving it is replaced by
-    /// the bisection. From the bracket's middle, 12 iterations already reach 2e-13 over 280–565 K:
-    /// the 16 leave a margin.
+    /// T at (ρ, u), with round-off over 278–565 K. In a pure phase the balance is linear in T, so T is
+    /// the liquid's T_l = T₀ + (u − e_l0)/C_l or the vapour's T_v = T₀ + (u − e_l0 − L_v)/C_v, taken
+    /// when the state is that phase there (ρ ≥ ρ_l(T_l), ρ ≤ ρ_v(T_v)): the balance increases with T,
+    /// so that root is the one. Otherwise the state is a mixture, whose balance is smooth and convex up
+    /// to the phase boundary at ρ (ρ_v(T_k) = ρ below ρ_c, ρ_l(T_k) = ρ above) and kinked there: T_k by
+    /// Newton on ln ρ_sat(T) − ln ρ, then Newton on the balance from just below T_k, which converges
+    /// from that side without crossing the kink (a Newton started across it cycled). Each Newton runs a
+    /// fixed kNewtonIterations / 2; the phases are selected by masks.
     KOKKOS_FUNCTION Real temperature(Real rho, Real u) const {
-        Real lo = Kokkos::max(T0 + (u - el0 - Lv0) / cv_v, Real(200));
-        Real hi = Kokkos::min(T0 + (u - el0) / cv_l, upperT());
-        Real T  = Real(0.5) * (lo + hi);
-        for (int it = 0; it < kNewtonIterations; ++it) {
-            const detail::Dual e = energy(rho, {T, 1});
-            const Real f         = e.v - u;
-            const Real below     = Real(f < 0);  // T is below the root
-            lo                   = below * T + (1 - below) * lo;
-            hi                   = below * hi + (1 - below) * T;
-            // e increases with T over the documented range (e.d > 0); the floor keeps the step finite
-            // where it does not, near the critical point, and the bracket keeps T in place.
-            const Real step   = T - f / Kokkos::max(e.d, Real(1e-300));
-            const Real inside = Real(step >= lo) * Real(step <= hi);
-            T                 = inside * step + (1 - inside) * Real(0.5) * (lo + hi);
+        const Real T_v = T0 + (u - el0 - Lv0) / cv_v, T_l = T0 + (u - el0) / cv_l;
+        const Real vapour = Real(rho <= saturation(detail::constant(clampT(T_v, 200))).rhov.v);
+        const Real liquid = Real(rho >= saturation(detail::constant(clampT(T_l, 200))).rhol.v) *
+                            Real(T_l <= upperT()) * (1 - vapour);
+        // The boundary at ρ; on the liquid side above 278 K, where ρ_l falls with T (it peaks near 277 K).
+        const Real below_c = Real(rho < rhoc);
+        const Real k_min   = below_c * 200 + (1 - below_c) * 278;
+        Real T             = below_c * 500 + (1 - below_c) * upperT();
+        for (int it = 0; it < kNewtonIterations / 2; ++it) {
+            const Saturation s = saturation({T, 1});
+            const detail::Dual r = {below_c * s.rhov.v + (1 - below_c) * s.rhol.v,
+                                    below_c * s.rhov.d + (1 - below_c) * s.rhol.d};
+            T = clampT(T - (Kokkos::log(r.v) - Kokkos::log(rho)) * r.v / r.d, k_min);
         }
-        return T;
+        const Real T_k = T, lo = Kokkos::max(T_v, Real(200));
+        T = T_k * (1 - Real(1e-9));  // the mixture's side of the kink, and its derivative
+        for (int it = 0; it < kNewtonIterations / 2; ++it) {
+            const detail::Dual e = energy(rho, {T, 1});
+            // e increases with T over the documented range (e.d > 0); the floor keeps the step finite.
+            T = Kokkos::min(Kokkos::max(T - (e.v - u) / Kokkos::max(e.d, Real(1e-300)), lo), T_k);
+        }
+        return liquid * T_l + vapour * T_v + (1 - liquid - vapour) * T;
     }
+
+    /// T clamped into [t_min, upperT()].
+    KOKKOS_FUNCTION Real clampT(Real T, Real t_min) const { return Kokkos::min(Kokkos::max(T, t_min), upperT()); }
 
     /// p and c at (ρ, T): the phase from α at T, selected by masks.
     KOKKOS_FUNCTION PressureSound pressureSound(Real rho, Real T) const {
