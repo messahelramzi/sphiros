@@ -37,6 +37,7 @@ class Region:
     material: eos_models.Model
     spacing_at_coarsest: float
     u: float = None  # given instead of p
+    v: float = 0.0   # the velocity
 
     def energy(self):
         return self.u if self.u is not None else self.material.energy(self.rho, self.p)
@@ -58,6 +59,7 @@ class Case1D:
     ladder: tuple = (1, 2, 4, 8)  # refinement factors of the coarsest spacing
     example: str = None  # an examples/ input run as is, with only spacing and output changed
     units: str = "SI"  # the label written to the input
+    window: tuple = None  # (lo, hi): the errors are measured there alone (harness.errors); default the domain
 
     def particles(self, refinement):
         return sum(round((r.hi - r.lo) / (r.spacing_at_coarsest / refinement)) for r in (self.left, self.right))
@@ -66,10 +68,12 @@ class Case1D:
         """ρ, v, p, u of the exact solution at time t and positions x."""
         sides = (self.left, self.right)
         if all(isinstance(s.material, StiffenedGas) for s in sides):
-            states = [riemann.State(s.rho, 0.0, s.pressure(), s.material.gamma, s.material.pinf) for s in sides]
+            states = [riemann.State(s.rho, s.v, s.pressure(), s.material.gamma, s.material.pinf) for s in sides]
             return riemann.sample(*states, self.interface, t, x)
-        states = [riemann_eos.Side(s.rho, 0.0, s.energy(), s.material) for s in sides]
-        return riemann_eos.sample(*states, self.interface, t, x)
+        states = [riemann_eos.Side(s.rho, s.v, s.energy(), _EquilibriumSound.of(s.material)) for s in sides]
+        if self.name not in _STARS:  # a costly model (the water's): the star state once per case
+            _STARS[self.name] = riemann_eos.star(*states)
+        return riemann_eos.sample(*states, self.interface, t, x, _STARS[self.name])
 
     def yaml(self, refinement, prefix, conductivity_across_parts=True, summation=True, discretisation="number_density"):
         """The input file text for one rung of the ladder; summation: the initial density smoothing
@@ -86,8 +90,10 @@ class Case1D:
         for name, side in (("left", self.left), ("right", self.right)):
             parts.append(f"{{name: {name}, eos: {materials[side.material]}, material_model: inviscid}}")
             u = side.energy()
+            velocity = f", v: [{side.v!r}]" if side.v else ""
             lattice.append(f"    - {{part: {name}, box: [[{side.lo!r}], [{side.hi!r}]], "
-                           f"spacing: {side.spacing_at_coarsest / refinement!r}, state: {{rho: {side.rho!r}, u: {u!r}}}}}")
+                           f"spacing: {side.spacing_at_coarsest / refinement!r}, "
+                           f"state: {{rho: {side.rho!r}, u: {u!r}{velocity}}}}}")
         step = f"dt: {self.dt / refinement!r}" if self.dt else f"cfl: {self.cfl!r}"
         density = ("{method: summation, shepard: true}" if summation else "{method: none}")
         lo, hi = self.domain
@@ -136,6 +142,37 @@ class Case1D:
         return text.replace("discretisation:  number_density", f"discretisation:  {discretisation}")
 
 
+_STARS = {}  # case name → riemann_eos.star of its sides
+
+
+class _EquilibriumSound:
+    """A model's p with its thermodynamic sound speed, where it has one distinct from its own c: the
+    water's mixture, whose characteristics move at the equilibrium speed, not at Wood's."""
+
+    def __init__(self, model):
+        self.model = model
+
+    @staticmethod
+    def of(model):
+        return _EquilibriumSound(model) if hasattr(model, "c_equilibrium") else model
+
+    def pressure(self, rho, e):
+        return self.model.pressure(rho, e)
+
+    def c(self, rho, e):
+        return self.model.c_equilibrium(rho, e)
+
+
+def _hot_water_pulled_apart(v0, T=550.0, overpressure=1.0e6):
+    """Case 07's sides: liquid water at T, p = p_sat(T) + overpressure, moving at ∓v0."""
+    water = eos_models.WaterPhaseChange()
+    _, rhol, _ = (float(x.real) for x in water.saturation(complex(T)))
+    rho = rhol * (1.0 + overpressure / water.K0) ** (1.0 / water.gamma_l)
+    e = water.cv_l * (T - water.T0) + water.el0
+    return (Region(-1.0, 0.0, rho, None, water, 2.0e-3, u=e, v=-v0),
+            Region(0.0, 1.0, rho, None, water, 2.0e-3, u=e, v=v0))
+
+
 AIR_53 = StiffenedGas(5.0 / 3.0)
 AIR_14 = StiffenedGas(1.4)
 WATER_02 = StiffenedGas(7.15, 3309.0)
@@ -175,6 +212,13 @@ CASES = {
         Region(0.0, 200.0, 1.7, None, EXPLOSIVE, 1.0, u=0.08 / 1.7),
         Region(200.0, 400.0, 1.0, None, WATER_GRUNEISEN, 1.0, u=0.0),
         end_time=350.0, cfl=0.3, units="g-cm-us"),
+    # Cavitation (build ticket 20): hot water at 550 K pulled apart at ±10 m/s. A liquid rarefaction to
+    # p_sat, then a fan into the liquid–vapour mixture at the equilibrium sound speed (~40× slower), and
+    # a cavity of void fraction ~0.2 at rest around x = 0. Measured in |x| ≤ 0.05, which the walls' own
+    # waves (the water pushes into them) reach only after t = 0.95/c_l ≈ 5.2e-4.
+    "07_water_cavitation": Case1D(
+        "07_water_cavitation", (-1.0, 1.0), 0.0, *_hot_water_pulled_apart(10.0),
+        end_time=4.0e-4, cfl=0.3, window=(-0.05, 0.05)),
     "sod": Case1D(  # examples/sod.yaml itself: equal masses, 400 + 50 Particles at the coarsest
         "sod", (0.0, 1.0), 0.5,
         Region(0.0, 0.5, 1.0, 1.0, AIR_14, 0.00125), Region(0.5, 1.0, 0.125, 0.1, AIR_14, 0.01),

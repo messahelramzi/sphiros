@@ -22,6 +22,7 @@ struct ParticleOptions {
     bool gradient_group       = false;  ///< grad_v, sigma_dev: any Part's material model is not Inviscid.
     bool evolved_stress_group = false;  ///< s, history, s_half, dsdt: any material model has_evolved_stress.
     int n_hist_max            = 0;      ///< History variables per Particle: the largest count any model declares.
+    bool thermo_group         = false;  ///< temperature, void_fraction: output selects either.
 };
 
 namespace detail {
@@ -143,6 +144,8 @@ struct ParticleFields {
     ViewOf<FieldKind::Scalar> omega;        ///< the grad-h factor Ω
     ViewOf<FieldKind::Tensor> grad_v;       ///< velocity gradient, grad_v(i, a, b) = ∂v_a/∂x_b (gradient group)
     ViewOf<FieldKind::SymTensor> sigma_dev; ///< deviatoric stress from the material model (gradient group)
+    ViewOf<FieldKind::Scalar> temperature;  ///< T from the EOS, 0 where it has none (thermo group, at output)
+    ViewOf<FieldKind::Scalar> void_fraction;///< α from the EOS, 0 where it has none (thermo group, at output)
     // rates (also Liu's previous rates)
     ViewOf<FieldKind::Vector> dvdt;         ///< dv/dt
     ViewOf<FieldKind::Scalar> drhodt;       ///< dρ/dt
@@ -186,6 +189,7 @@ class Particles : public ParticleFields<D> {
         switch (group) {
             case FieldGroup::Gradient: return options_.gradient_group;
             case FieldGroup::EvolvedStress: return options_.evolved_stress_group;
+            case FieldGroup::Thermo: return options_.thermo_group;
             default: return true;
         }
     }
@@ -279,6 +283,8 @@ class Particles : public ParticleFields<D> {
         else if constexpr (Id == FieldId::omega)     return self.omega;
         else if constexpr (Id == FieldId::grad_v)    return self.grad_v;
         else if constexpr (Id == FieldId::sigma_dev) return self.sigma_dev;
+        else if constexpr (Id == FieldId::temperature)   return self.temperature;
+        else if constexpr (Id == FieldId::void_fraction) return self.void_fraction;
         else if constexpr (Id == FieldId::dvdt)      return self.dvdt;
         else if constexpr (Id == FieldId::drhodt)    return self.drhodt;
         else if constexpr (Id == FieldId::dudt)      return self.dudt;

@@ -175,3 +175,26 @@ TEST(InitialParticles, AFileThatDoesNotMatchTheInputIsAnError) {
 }
 
 }  // namespace
+
+TEST(InitialParticles, TemperatureAndVoidFractionAreAllocatedOnlyWhenTheOutputSelectsThem) {
+    const std::string base = R"(
+simulation:       {name: t, dimension: 1, units: SI}
+eos:              [ {name: water, type: WaterPhaseChange} ]
+material_models:  [ {name: inv, type: Inviscid} ]
+parts:            [ {name: a, eos: water, material_model: inv} ]
+particles:
+  lattice: [ {part: a, box: [[0], [1]], spacing: 0.5, state: {rho: 1000.0, u: 8.4e4}} ]
+solver:           {kernel: {type: cubic_spline}}
+time_integration: {scheme: leapfrog, dt: 1.0e-6, end_time: 1.0e-5}
+)";
+    // A water EOS alone does not allocate them, nor does the default field list.
+    EXPECT_FALSE(sphiros::input::particleOptions(parse(base, "t.yaml")).thermo_group);
+    EXPECT_FALSE(sphiros::input::particleOptions(parse(base + "output: {prefix: o, every: {steps: 1}}\n", "t.yaml"))
+                     .thermo_group);
+    EXPECT_FALSE(sphiros::input::particleOptions(
+                     parse(base + "output: {prefix: o, every: {steps: 1}, fields: [rho, p]}\n", "t.yaml"))
+                     .thermo_group);
+    EXPECT_TRUE(sphiros::input::particleOptions(
+                    parse(base + "output: {prefix: o, every: {steps: 1}, fields: [rho, temperature]}\n", "t.yaml"))
+                    .thermo_group);
+}

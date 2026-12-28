@@ -21,6 +21,13 @@ struct PressureSound {
     Real c;  ///< speed of sound
 };
 
+/// Temperature and void fraction of a state, for the output fields `temperature` and `void_fraction`:
+/// an EOS that knows them defines thermoStateImpl; for the others both are 0.
+struct ThermoState {
+    Real T;      ///< temperature
+    Real alpha;  ///< void fraction: 0 liquid, 1 vapour
+};
+
 /// CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06).
 template <class Impl>
 struct EOSBase {
@@ -31,6 +38,13 @@ struct EOSBase {
     /// is returned unchanged.
     KOKKOS_FUNCTION Real energyFromPressure(Real rho, Real p, Real u) const {
         return impl().energyFromPressureImpl(rho, p, u);
+    }
+    /// T and α at (ρ, u), from thermoStateImpl where the type defines it, else {0, 0}.
+    KOKKOS_FUNCTION ThermoState thermoState(Real rho, Real u) const {
+        if constexpr (requires(const Impl& e) { e.thermoStateImpl(rho, u); })
+            return impl().thermoStateImpl(rho, u);
+        else
+            return {Real(0), Real(0)};
     }
 
    private:

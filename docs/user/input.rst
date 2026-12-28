@@ -121,6 +121,14 @@ eos
       - S_3\tfrac{\mu^3}{(1+\mu)^2}`; in tension :math:`p = \rho_0 c_0^2\mu + (\gamma_0 + a\mu)\rho_0 u`.
       Parameters ``rho0``, ``c0``, ``gamma0``, ``S1`` (required), ``S2``, ``S3`` and ``a``.
 
+   ``WaterPhaseChange``
+      Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, in SI units. The
+      temperature T solves the energy balance at every evaluation; then
+      :math:`p = K_0\big((\rho/\rho_l)^{\gamma_l} - 1\big) + p_\text{sat}` in the liquid,
+      :math:`p_\text{sat}(T)` in the mixture and :math:`(\gamma_v - 1)\rho C_v T` in the vapour, with
+      the saturation curves of water. Every parameter has the reference's default: give none for water.
+      The output fields ``temperature`` and ``void_fraction`` show the state. Valid from 278 to 565 K.
+
    The formulas, the sound speeds and the reference parameter sets are in
    :doc:`../theory/equations`. Every EOS works in the units of the input: give its parameters in
    the units of the states.
@@ -228,6 +236,180 @@ eos
    factor :math:`\gamma_0 + a\mu` falls to 0 in tension, at :math:`\mu = -\gamma_0/a` (ρ ≈ 0.963
    :math:`\rho_0` for the reference water, a = 3): there p stops depending on u, and below it c² may
    turn negative and is clamped at 0. Keep such a material out of deep tension, or use a = 0.
+
+.. confval:: eos[].gamma_v
+   :type: real
+   :default: ``1.327``
+
+   The vapour's ratio of heat capacities :math:`\gamma_v`. (``WaterPhaseChange``)
+
+.. confval:: eos[].Lv0
+   :type: real
+   :default: ``2.5013e6``
+
+   The latent heat of vaporisation :math:`L_v` at :math:`T_0`, J/kg. (``WaterPhaseChange``)
+
+.. confval:: eos[].el0
+   :type: real
+   :default: ``617``
+
+   The liquid's specific internal energy :math:`e_{l0}` at :math:`T_0`, J/kg. (``WaterPhaseChange``)
+
+.. confval:: eos[].cv_v
+   :type: real
+   :default: ``1410.8``
+
+   The vapour's heat capacity :math:`C_v`, J/(kg K). (``WaterPhaseChange``)
+
+.. confval:: eos[].K0
+   :type: real
+   :default: ``3.3e8``
+
+   The liquid's stiffness :math:`K_0`, Pa. (``WaterPhaseChange``)
+
+.. confval:: eos[].gamma_l
+   :type: real
+   :default: ``7.5``
+
+   The liquid's exponent :math:`\gamma_l`. (``WaterPhaseChange``)
+
+.. confval:: eos[].cv_l
+   :type: real
+   :default: ``4186``
+
+   The liquid's heat capacity :math:`C_l`, J/(kg K). (``WaterPhaseChange``)
+
+.. confval:: eos[].T0
+   :type: real
+   :default: ``273.15``
+
+   The reference temperature :math:`T_0`, K: the temperature solve starts its bracket from it. (``WaterPhaseChange``)
+
+.. confval:: eos[].pc
+   :type: real
+   :default: ``2.2064e7``
+
+   The critical pressure :math:`p_c`, Pa. (``WaterPhaseChange``)
+
+.. confval:: eos[].Tc
+   :type: real
+   :default: ``647.096``
+
+   The critical temperature :math:`T_c`, K. (``WaterPhaseChange``)
+
+.. confval:: eos[].rhoc
+   :type: real
+   :default: ``322``
+
+   The critical density :math:`\rho_c`, kg/m³. (``WaterPhaseChange``)
+
+.. confval:: eos[].psat_a1
+   :type: real
+   :default: ``-7.85823``
+
+   Coefficient 1 of :math:`\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}`, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].psat_a2
+   :type: real
+   :default: ``1.83991``
+
+   Coefficient 2 of :math:`\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}`, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].psat_a3
+   :type: real
+   :default: ``-11.7811``
+
+   Coefficient 3 of :math:`\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}`, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].psat_a4
+   :type: real
+   :default: ``22.6705``
+
+   Coefficient 4 of :math:`\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}`, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].psat_a5
+   :type: real
+   :default: ``-15.9393``
+
+   Coefficient 5 of :math:`\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}`, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].psat_a6
+   :type: real
+   :default: ``1.77516``
+
+   Coefficient 6 of :math:`\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}`, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhol_b1
+   :type: real
+   :default: ``1.99206``
+
+   Coefficient 1 of :math:`\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}`, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhol_b2
+   :type: real
+   :default: ``1.10123``
+
+   Coefficient 2 of :math:`\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}`, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhol_b3
+   :type: real
+   :default: ``-0.512506``
+
+   Coefficient 3 of :math:`\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}`, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhol_b4
+   :type: real
+   :default: ``-1.75263``
+
+   Coefficient 4 of :math:`\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}`, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhol_b5
+   :type: real
+   :default: ``-45.4485``
+
+   Coefficient 5 of :math:`\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}`, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhol_b6
+   :type: real
+   :default: ``-6.75615e5``
+
+   Coefficient 6 of :math:`\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}`, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhov_c1
+   :type: real
+   :default: ``-2.02957``
+
+   Coefficient 1 of :math:`\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}`, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhov_c2
+   :type: real
+   :default: ``-2.68781``
+
+   Coefficient 2 of :math:`\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}`, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhov_c3
+   :type: real
+   :default: ``-5.38107``
+
+   Coefficient 3 of :math:`\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}`, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhov_c4
+   :type: real
+   :default: ``-17.3151``
+
+   Coefficient 4 of :math:`\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}`, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhov_c5
+   :type: real
+   :default: ``-44.6384``
+
+   Coefficient 5 of :math:`\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}`, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (``WaterPhaseChange``).
+
+.. confval:: eos[].rhov_c6
+   :type: real
+   :default: ``-64.3486``
+
+   Coefficient 6 of :math:`\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}`, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (``WaterPhaseChange``).
 
 material_models
 ---------------
@@ -663,26 +845,29 @@ output
 
    The point-data fields to write:
 
-   ==============  ======================================================
-   ``mass``        Particle mass m
-   ``v``           velocity
-   ``rho``         density ρ
-   ``u``           specific internal energy u
-   ``h``           smoothing length h
-   ``p``           pressure p (from the EOS)
-   ``c``           sound speed c (from the EOS)
-   ``omega``       the grad-h correction Ω
-   ``dvdt``        acceleration
-   ``drhodt``      density rate
-   ``dudt``        internal-energy rate
-   ``grad_v``      velocity gradient (when a material model needs it)
-   ``sigma_dev``   deviatoric stress (likewise)
-   ``s``           evolved deviatoric stress (solids)
-   ``dsdt``        its rate (solids)
-   ==============  ======================================================
+   ==================  ======================================================
+   ``mass``            Particle mass m
+   ``v``               velocity
+   ``rho``             density ρ
+   ``u``               specific internal energy u
+   ``h``               smoothing length h
+   ``p``               pressure p (from the EOS)
+   ``c``               sound speed c (from the EOS)
+   ``omega``           the grad-h correction Ω
+   ``dvdt``            acceleration
+   ``drhodt``          density rate
+   ``dudt``            internal-energy rate
+   ``grad_v``          velocity gradient (when a material model needs it)
+   ``sigma_dev``       deviatoric stress (likewise)
+   ``s``               evolved deviatoric stress (solids)
+   ``dsdt``            its rate (solids)
+   ``temperature``     temperature T (from the EOS, 0 where it has none)
+   ``void_fraction``   void fraction α, 0 liquid, 1 vapour (likewise)
+   ==================  ======================================================
 
    A field that the run does not hold (``grad_v``, ``sigma_dev``, ``s`` and ``dsdt`` with only
-   ``Inviscid`` Parts) is a start-up error.
+   ``Inviscid`` Parts) is a start-up error. ``temperature`` and ``void_fraction`` are computed only
+   for the writes, from each Part's EOS (``WaterPhaseChange`` knows them).
 
 checkpoint
 ----------

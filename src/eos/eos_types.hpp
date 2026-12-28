@@ -16,6 +16,7 @@
 #include "eos/mie_gruneisen.hpp"
 #include "eos/stiffened_gas.hpp"
 #include "eos/tait.hpp"
+#include "eos/water_phase_change.hpp"
 
 namespace sphiros {
 
@@ -24,7 +25,7 @@ template <EOSType... Ts>
 using EOSTypeList = TypeList<Ts...>;
 
 /// Every EOS type of this build; a type's index here is its tag in the input and the files.
-using EOSTypes = EOSTypeList<IdealGas, StiffenedGas, Tait, JWL, JWLIsentropic, MieGruneisen>;
+using EOSTypes = EOSTypeList<IdealGas, StiffenedGas, Tait, JWL, JWLIsentropic, MieGruneisen, WaterPhaseChange>;
 
 /// Every EOS instance of a Simulation, captured by value into the EOS stage.
 using EOSTable = TypeTable<EOSTypes>;
@@ -53,7 +54,22 @@ struct EnergyFromPressure {
         return eos.energyFromPressure(rho, p, u);
     }
 };
+/// The visitor that asks an EOS instance for T and α (0 for an EOS that knows neither).
+struct ThermoStateOf {
+    Real rho;  ///< density
+    Real u;    ///< specific internal energy
+    /// T and α of `eos` at (rho, u).
+    template <class EOS>
+    KOKKOS_FUNCTION ThermoState operator()(const EOS& eos) const {
+        return eos.thermoState(rho, u);
+    }
+};
 }  // namespace detail
+
+/// (T, α) of the EOS instance `ref` at one point, for the output fields temperature and void_fraction.
+KOKKOS_INLINE_FUNCTION ThermoState thermoState(const EOSTable& table, TypeRef ref, Real rho, Real u) {
+    return table.visit(ref, detail::ThermoStateOf{rho, u});
+}
 
 /// (p, c) of the EOS instance `ref` at one point; the per-Particle dispatch of the EOS stage.
 KOKKOS_INLINE_FUNCTION PressureSound evalEOS(const EOSTable& table, TypeRef ref, Real rho, Real u) {

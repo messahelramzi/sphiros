@@ -1,9 +1,10 @@
 One-dimensional shock tubes
 ===========================
 
-Seven Riemann problems: six two-material shock tubes (cases 01–03: air–air, water–water and
-water–air; cases 04–06: a detonation-products explosive against air, Tait water and Grüneisen water)
-and ``examples/sod.yaml`` itself. Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
+Eight Riemann problems: six two-material shock tubes (cases 01–03: air–air, water–water and
+water–air; cases 04–06: a detonation-products explosive against air, Tait water and Grüneisen water),
+hot water pulled apart until it cavitates (case 07, a ladder of 1000 to 8000 Particles), and
+``examples/sod.yaml`` itself. Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
 450 to 3600, its own layout with every spacing divided by 2, 4, 8), with slip walls at both ends.
 The cases and the gates are in ``tests/validation/cases_1d.py`` and ``test_gates_1d.py``. Every
 gated run, with each discretisation, starts with the initial density smoothing
@@ -159,11 +160,48 @@ Riemann problem still holds at t_end.
 
    L1 against N.
 
+Case 07: water cavitation
+-------------------------
+
+Hot water (``WaterPhaseChange``, the reference's parameters) at 550 K, compressed to
+:math:`p = p_\text{sat} + 1` MPa (ρ = 756.27 kg/m³, u = 1.1595e6 J/kg), fills [−1, 1] m; the left
+half moves at −10 m/s, the right half at +10 m/s. Each side rarefies: a liquid fan at
+:math:`c_l` ≈ 1820 m/s down to :math:`p_\text{sat}`, then a narrow fan into the liquid–vapour
+mixture, which leaves a cavity at rest around x = 0, void fraction 0.181 and p = 5.76 MPa; t = 4e-4 s;
+CFL 0.3. The exact solution is the general-EOS solver's with the mixture's thermodynamic sound
+speed (the homogeneous equilibrium one, about 51 m/s there): it sets the characteristics, while the
+code takes Wood's (about 1000 m/s at α = 0.01) for its dissipation and time step.
+
+The water pushes into the slip walls, and their own waves would spoil the exact solution there, so
+the errors are measured in :math:`|x| \le 0.05` m alone, the cavity and its edges: the walls'
+waves reach it only after 5.2e-4 s. The cavity is narrow (±0.022 m at t_end, against the liquid
+fan's ±0.73 m), because the mixture's sound speed is 36 times below the liquid's.
+
+.. include:: _generated/table_07_water_cavitation.rst
+
+.. figure:: figures/07_water_cavitation_profiles.*
+   :width: 95%
+
+   Case 07 at t = 4e-4 s in :math:`|x| \le 0.05` m, at 1000, 2000, 4000 and 8000 Particles.
+
+.. figure:: _generated/order_07_water_cavitation.*
+   :width: 60%
+
+   L1 against N.
+
+The cavity forms at every rung: its void fraction is 0.146 at 1000 Particles and 0.157 at 2000
+against the exact 0.181, its edges smeared over about 17 mm at 2000. ρ and p converge at order 0.54
+and 0.51, just above the
+gates' 0.5, likely held back by the cavity's edge, where the sound speed drops from the liquid's
+1820 m/s to the mixture's 51 m/s and the dissipation, scaled by Wood's c, spreads it. Each discretisation
+gives nearly the same errors, as every Particle has the same mass.
+
 Findings
 --------
 
 * **Every gate passes.** Observed orders (ρ, p): Sod 0.77, 0.98; case 01 0.51, 0.98; case 02 0.58,
-  0.70; case 03 0.51, 0.85; case 04 0.83, 0.98; case 05 0.64, 0.77; case 06 0.68, 0.97.
+  0.70; case 03 0.51, 0.85; case 04 0.83, 0.98; case 05 0.64, 0.77; case 06 0.68, 0.97; case 07
+  0.54, 0.51.
 * **The explosive cases** converge at least as well as the stiffened-gas ones, with the internal
   energy the slowest field (order 0.46 on case 05, where it carries the contact's start-up error, and
   0.53 on case 06; it is not gated). Case 04's mass ratio of 1358 runs only with a time step small
@@ -288,6 +326,20 @@ rung and its observed orders, and the figures each one's profiles (the figures a
    :width: 95%
 
    Case 06 with ``discretisation: volume``, at every rung, with the initial density smoothing.
+
+.. rubric:: Case 07: water cavitation (equal masses)
+
+.. include:: _generated/compare_07_water_cavitation.rst
+
+.. figure:: figures/07_water_cavitation_profiles_mass.*
+   :width: 95%
+
+   Case 07 with ``discretisation: mass``, at every rung, with the initial density smoothing.
+
+.. figure:: figures/07_water_cavitation_profiles_volume.*
+   :width: 95%
+
+   Case 07 with ``discretisation: volume``, at every rung, with the initial density smoothing.
 
 * **Equal masses make the forms agree.** On Sod and case 02 every Particle has the same mass, and
   ``mass`` gives exactly the ``number_density`` errors; ``volume`` differs only slightly (its weights

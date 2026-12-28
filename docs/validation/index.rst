@@ -40,7 +40,8 @@ Running the suite
    cmake --build build
    ctest --test-dir build -L validation --output-on-failure
 
-The 1D ladders take about 15 minutes, the 2D ladders about eight on 16 OpenMP threads (three
+The 1D ladders take about 30 minutes (half of it case 07, the water cavitation, whose liquid sound
+speed sets a small time step), the 2D ladders about eight on 16 OpenMP threads (three
 discretisations each). Each run
 is cached in ``build/tests/validation/runs_1d``, ``runs_2d`` and ``runs_viscous`` (its input, log and output) and
 repeated only if its input or the binary changes. Each suite also writes a report of every L1, the

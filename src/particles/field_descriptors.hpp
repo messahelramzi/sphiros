@@ -32,6 +32,7 @@ enum class FieldGroup {
     Core,           ///< Always allocated.
     Gradient,       ///< grad_v, sigma_dev: when any Part's material model is not Inviscid.
     EvolvedStress,  ///< s, history, s_half, dsdt: when any material model has_evolved_stress.
+    Thermo,         ///< temperature, void_fraction: when output selects either; filled just before a write.
 };
 
 /// Shape and element type of a field's View (see Particles<D>::ViewFor).
@@ -50,7 +51,7 @@ enum class FieldId {
     mass, part_id, global_id,
     x, v, rho, u, s, history,
     rho_half, u_half, v_half, s_half,
-    h, p, c, omega, grad_v, sigma_dev,
+    h, p, c, omega, grad_v, sigma_dev, temperature, void_fraction,
     dvdt, drhodt, dudt, dsdt,
     Count
 };
@@ -96,6 +97,8 @@ inline constexpr std::array<FieldDescriptor, kFieldCount> kFieldDescriptors{{
     {FieldId::omega,     "omega",     FieldClass::Derived,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::Two,  OutputFlag::Selectable},
     {FieldId::grad_v,    "grad_v",    FieldClass::Derived,   FieldKind::Tensor,    FieldGroup::Gradient,      HaloPoint::Two,  OutputFlag::Selectable},
     {FieldId::sigma_dev, "sigma_dev", FieldClass::Derived,   FieldKind::SymTensor, FieldGroup::Gradient,      HaloPoint::None, OutputFlag::Selectable},
+    {FieldId::temperature,   "temperature",   FieldClass::Derived, FieldKind::Scalar, FieldGroup::Thermo, HaloPoint::None, OutputFlag::Selectable},
+    {FieldId::void_fraction, "void_fraction", FieldClass::Derived, FieldKind::Scalar, FieldGroup::Thermo, HaloPoint::None, OutputFlag::Selectable},
     {FieldId::dvdt,      "dvdt",      FieldClass::Rate,      FieldKind::Vector,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},
     {FieldId::drhodt,    "drhodt",    FieldClass::Rate,      FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},
     {FieldId::dudt,      "dudt",      FieldClass::Rate,      FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},

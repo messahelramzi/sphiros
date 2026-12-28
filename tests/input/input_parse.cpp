@@ -139,6 +139,27 @@ time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
     EXPECT_FALSE(s.checkpoint.has_value());
 }
 
+TEST(InputParse, WaterPhaseChangeTakesTheReferenceWaterWhereKeysAreOmitted) {
+    const SimulationInput s = parse(R"(
+simulation:       {name: t, dimension: 1, units: SI}
+eos:              [ {name: water, type: WaterPhaseChange, K0: 2.2e9, rhov_c6: -60.0} ]
+material_models:  [ {name: inv, type: Inviscid} ]
+parts:            [ {name: a, eos: water, material_model: inv} ]
+particles:
+  lattice: [ {part: a, box: [[0], [1]], spacing: 0.5, state: {rho: 1000.0, u: 8.4e4}} ]
+solver:           {kernel: {type: cubic_spline}}
+time_integration: {scheme: leapfrog, dt: 1.0e-6, end_time: 1.0e-5}
+)",
+                          "t.yaml");
+    const auto& water = s.eos.get<sphiros::kTagOf<sphiros::EOSTypes, sphiros::WaterPhaseChange>>(0);
+    EXPECT_EQ(water.K0, 2.2e9);
+    EXPECT_EQ(water.rhov_c[5], -60.0);
+    EXPECT_EQ(water.gamma_l, 7.5);  // the reference's values
+    EXPECT_EQ(water.Tc, 647.096);
+    EXPECT_EQ(water.psat_a[0], -7.85823);
+    EXPECT_EQ(water.rhol_b[5], -6.75615e5);
+}
+
 // ---- One test per class of error, with the exact message -------------------------------------------
 
 TEST(InputParse, AnUnknownKeyIsAnError) {
@@ -162,7 +183,7 @@ TEST(InputParse, AMissingRequiredParameterIsAnError) {
 
 TEST(InputParse, AnUnknownTypeIsAnError) {
     EXPECT_EQ(errorFor(withEdit("type: IdealGas", "type: IdealGaz")),
-              "sod.yaml: eos[0] 'gas': type: unknown EOS type 'IdealGaz' (known: IdealGas, StiffenedGas, Tait, JWL, JWLIsentropic, MieGruneisen)");
+              "sod.yaml: eos[0] 'gas': type: unknown EOS type 'IdealGaz' (known: IdealGas, StiffenedGas, Tait, JWL, JWLIsentropic, MieGruneisen, WaterPhaseChange)");
     EXPECT_EQ(errorFor(withEdit("type: Inviscid", "type: Elastic")),
               "sod.yaml: material_models[0] 'inviscid': type: unknown material-model type 'Elastic' (known: Inviscid, Newtonian)");
     EXPECT_EQ(errorFor(withEdit("type: gaussian", "type: quintic")),

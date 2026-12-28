@@ -50,12 +50,15 @@ inline std::size_t latticeCount(const LatticeRegion& r) {
 
 }  // namespace detail
 
-/// Optional field groups the Parts' material models need (spec §3).
+/// Optional field groups the Parts' material models need (spec §3), and the thermo group when the
+/// output selects temperature or void_fraction.
 inline ParticleOptions particleOptions(const SimulationInput& in) {
     ParticleOptions o;
     for (const auto& part : in.parts)
         detail::addMaterialNeeds(MaterialModelTypes{}, std::make_index_sequence<MaterialModelTypes::size>{},
                                  part.material_model.tag, o);
+    if (in.output)
+        for (const FieldId id : in.output->fields) o.thermo_group |= descriptor(id).group == FieldGroup::Thermo;
     return o;
 }
 

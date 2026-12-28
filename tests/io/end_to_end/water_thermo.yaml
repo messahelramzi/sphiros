@@ -1,0 +1,22 @@
+# The output fields temperature and void_fraction end to end (build ticket 20): compressed liquid water,
+# a liquid–vapour mixture of void fraction ~0.5 and a gas, a few steps. check_water_thermo.py checks
+# every written Particle against the reference model (tests/validation/eos_models.py).
+simulation:       {name: water_thermo, dimension: 1, units: "SI"}
+eos:
+  - {name: water, type: WaterPhaseChange}
+  - {name: air, type: IdealGas, gamma: 1.4}
+material_models:  [ {name: inviscid, type: Inviscid} ]
+parts:
+  - {name: liquid,  eos: water, material_model: inviscid}
+  - {name: mixture, eos: water, material_model: inviscid}
+  - {name: gas,     eos: air,   material_model: inviscid}
+particles:
+  lattice:
+    - {part: liquid,  box: [[0.0], [0.2]], spacing: 0.01, state: {rho: 1000.0, u: 84337.0}}
+    - {part: mixture, box: [[0.2], [0.4]], spacing: 0.01, state: {rho: 499.086, u: 84379.4}}
+    - {part: gas,     box: [[0.4], [0.6]], spacing: 0.01, state: {rho: 1.0,    u: 2.5e5}}
+solver:           {discretisation: number_density, kernel: {type: cubic_spline, eta: 1.2}}
+time_integration: {scheme: leapfrog, dt: 1.0e-6, end_time: 3.0e-6}
+boundaries:
+  mirror_planes:  [ {point: [0.0], normal: [-1.0], type: slip}, {point: [0.6], normal: [1.0], type: slip} ]
+output:           {prefix: water_thermo_out/water, every: {steps: 1}, fields: [rho, u, p, temperature, void_fraction]}

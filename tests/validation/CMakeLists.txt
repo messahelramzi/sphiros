@@ -15,7 +15,7 @@ endif()
 if(SPHIROS_VALIDATION STREQUAL "regression")
   set(gate_timeouts 600 600 600)
 else()
-  set(gate_timeouts 3600 7200 7200)
+  set(gate_timeouts 7200 7200 7200)  # 1D: case 07 (water cavitation) takes ~17 min of it
 endif()
 list(GET gate_timeouts 0 timeout_1d)
 list(GET gate_timeouts 1 timeout_2d)

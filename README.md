@@ -6,50 +6,58 @@ This project implements a Smoothed Particle Hydrodynamics (SPH) hydrocode design
 
 ```
 sphiros
-├── .github/           
-│   ├── workflows      
-│   │   ├── deploy.yml      
-├── config/                       # Spack recipies and other config files
+├── .github/workflows/            # CI: deploy.yml (build, tests, docs), ci-backends.yml, gpu.yml, sycl-nightly.yml
+├── ci/                           # CI helper scripts (GPU tests, dependency installs)
+├── cmake/                        # CMake modules (dependencies, Kokkos checks, forbidden includes)
+├── config/                       # Spack environments (dev, CI, CUDA, HIP) and the PDI recipe overlay
 ├── docs/                         # Sphinx + Doxygen documentation, ADRs, coding standards
-├── examples/                     # An example folder: Mesh and input files
-│   ├── sod.yaml                  # Sod shock tube example
-├── src/                          # Source code directory
+├── examples/                     # Input files
+│   ├── sod.yaml                  # Sod shock tube (1D)
+│   ├── sedov_2d.yaml             # Sedov–Taylor blast wave (2D, quarter domain)
+│   └── explosive_water.yaml      # An explosive against water (1D)
+├── src/                          # Source code
 │   ├── common/                   # Real, small tensors, TypeList/TypeTable, parameter declarations
-│   ├── driver/                   # Command line and the start-up dispatch
-│   ├── eos/                      # Equations of state
-│   │   ├── eos_base.hpp          # CRTP base and the EOSType concept
-│   │   ├── ideal_gas.hpp         # Ideal gas EOS
-│   │   ├── stiffened_gas.hpp     # Stiffened gas EOS
-│   │   ├── eos_types.hpp         # The EOS type list and table
+│   ├── driver/                   # Command line, start-up, time loop, output, checkpoints, decomposition
+│   ├── eos/                      # Equations of state: ideal gas, stiffened gas, Tait, JWL,
+│   │                             #   JWL isentrope, Mie–Grüneisen, water phase change; EOSType concept
+│   ├── ghosts/                   # Ghost Particles: mirror planes (slip, stick, moving walls), periodic, MPI halo
 │   ├── input/                    # Strict YAML input and the initial Particles
-│   ├── io/                       # VTKHDF reading (output and checkpoints later)
+│   ├── io/                       # VTKHDF reading and writing (output and checkpoints)
 │   ├── kernels/                  # SPH kernels: Gaussian (renormalised), cubic spline; KernelType concept
-│   ├── neighbour_search/         # Exact symmetric neighbours: ArborX BVH and brute force
-│   ├── material_models/          # Material models (Inviscid now; Newtonian, elastic, elasto-plastic later)
-│   ├── particles/                # The Particles<D> store and field descriptors
-│   ├── spatial_solvers/          # SPH spatial approximations
-│   ├── time_integrators/         # Time integrators: Leap-Frog
-│   ├── CMakeLists.txt    
+│   ├── material_models/          # Material models: Inviscid, Newtonian
+│   ├── neighbour_search/         # Exact symmetric neighbours: ArborX BVH, brute force, distributed
+│   ├── particles/                # The Particles<D> store and its field descriptors
+│   ├── spatial_solvers/          # The SPH rates and the initial density summation
+│   ├── time_integrators/         # Time integrators: leapfrog
+│   ├── CMakeLists.txt
 │   └── sphiros.cpp               # Main application entry point
-├── tests/                        # Unitary and regressions tests using Google Test framework
-│   ├── driver/                   # Start-up dispatch and command-line tests
+├── tests/                        # Unit, end-to-end and validation tests (Google Test, pytest)
+│   ├── docs/                     # The input reference documents every key
+│   ├── driver/                   # Start-up, time loop, output, checkpoint and decomposition tests
 │   ├── eos/                      # EOS per point, dispatch and concept tests
+│   ├── ghosts/                   # Mirror, periodic and MPI ghost tests
 │   ├── input/                    # Input parsing and initial-Particle tests
-│   ├── io/                       # VTKHDF reader tests
+│   ├── io/                       # VTKHDF tests, and end-to-end runs read back with h5py
 │   ├── kernels/                  # Kernel properties, reference values and concept tests
 │   ├── material_models/          # Material-model tests
 │   ├── neighbour_search/         # Neighbour sets against brute force, D = 1, 2, 3
 │   ├── particles/                # Particle store tests
+│   ├── spatial_solvers/          # SPH rate and density-initialiser tests
 │   ├── standards/                # Build-rule tests (DEV-07 scan, toolchain checks)
-│   └── CMakeLists.txt    
+│   ├── support/                  # The Google Test mains (Kokkos, MPI)
+│   ├── time_integrators/         # Leapfrog tests
+│   ├── validation/               # Validation against exact solutions: 1D Riemann problems (water
+│   │                             #   cavitation included), 2D Sod and Sedov, viscous flows
+│   └── CMakeLists.txt
 ├── .clang-format
-├── .clang-tidy 
+├── .clang-tidy
 ├── .gitignore
-├── CMakeLists.txt        # CMake build configuration
+├── CMakeLists.txt                # CMake build configuration
 ├── CMakePresets.json
 ├── CONTRIBUTING.md
-├── README.md             # Project documentation
-└── LICENSE               # License information
+├── GLOSSARY.md                   # The project's vocabulary
+├── README.md                     # Project documentation
+└── LICENSE                       # License information
 ```
 
 ## Requirements
@@ -70,13 +78,17 @@ sphiros
 
 To build the project, follow these steps:
 
-0. Pre-requirement: Install dev environment using Spack
+0. Pre-requirement: install the dependencies with Spack 1.2.3, from the environment files in
+   `config/` (`spack-dev.yaml` for development, with the documentation tools and pytest;
+   `spack-dev-cuda.yaml` for CUDA). Spack links everything with RPATHs: no `LD_LIBRARY_PATH`.
    ```bash
-   git clone --depth=2 https://github.com/spack/spack.git
+   git clone --depth=1 --branch v1.2.3 https://github.com/spack/spack.git
    . spack/share/spack/setup-env.sh
-   spack env create sphiros sphiros/spack-[openmp_or_cuda].yam
-   spack install
+   spack env create sphiros-dev sphiros/config/spack-dev.yaml
+   spack -e sphiros-dev install
+   spack env activate sphiros-dev
    ```
+   See `docs/user/install.rst` for the pinned versions and the GPU builds.
 
 1. Navigate to the project directory:
 
@@ -142,9 +154,11 @@ Warnings are errors. See `docs/developer/documentation.rst` for how the document
 
 ## Building coverage report
 
-From sphiros root after CMake configuration:
+A `Debug` build with GCC or Clang compiles with `--coverage`. Run the tests, then collect the report
+with lcov, for example:
 ```bash
-bash ./scripts/generate_coverage.sh
+lcov --capture --directory build --output-file coverage.info
+genhtml coverage.info --output-directory coverage
 ```
 
 ## License

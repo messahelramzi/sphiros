@@ -18,6 +18,8 @@ To add one, say ``Murnaghan`` (``src/eos/tait.hpp`` is a short complete example)
    from ``std::array<Real, params.size()>`` taking them in that order; and two ``KOKKOS_FUNCTION``
    members, ``evalImpl(rho, u)`` returning ``{p, c}`` and ``energyFromPressureImpl(rho, p, u)``,
    which returns the current ``u`` unchanged where p does not depend on it (a barotropic EOS).
+   Optionally, ``thermoStateImpl(rho, u)`` returning ``{T, alpha}`` gives the output fields
+   ``temperature`` and ``void_fraction`` (``src/eos/water_phase_change.hpp``); without it both are 0.
    End with ``static_assert(EOSType<Murnaghan>);``.
 2. **Register it**: add it to ``EOSTypes`` in ``src/eos/eos_types.hpp``. Its index there is its tag.
 3. **Test it** in ``tests/eos/``: values against an independent source (worked by hand, or the

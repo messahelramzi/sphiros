@@ -71,11 +71,15 @@ def suffix(discretisation):
 
 
 def profiles_1d(case, rungs, work, name, discretisation="number_density"):
-    """ρ, v, p, u against x at the given refinements, with the exact solution."""
+    """ρ, v, p, u against x at the given refinements, with the exact solution: over the case's window
+    where it has one (the gates measure there alone), else over its domain."""
     fig, ax = four_panels()
-    x = np.linspace(*case.domain, 4001)
+    lo, hi = case.window or case.domain
+    x = np.linspace(lo, hi, 4001)
     for r, style in zip(rungs, rung_styles(len(rungs))):
         s = harness.run(case, r, work, **options(discretisation))
+        inside = (s["x"] >= lo) & (s["x"] <= hi)
+        s = {k: (v[inside] if k in ("x", *harness.FIELDS) else v) for k, v in s.items()}
         o = np.argsort(s["x"])
         for f in harness.FIELDS:
             ax[f].plot(s["x"][o], s[f][o], **style, label=f"SPHiros, N = {case.particles(r)}")
@@ -170,7 +174,7 @@ def main(work, only=()):
     for d in DISCRETISATIONS:
         tail = suffix(d)[0]
         for name in ("01_air_air", "02_water_water", "03_water_air", "04_explosive_air", "05_explosive_water_tait",
-                     "06_explosive_water_gruneisen"):
+                     "06_explosive_water_gruneisen", "07_water_cavitation"):
             figures[f"{name}_profiles{tail}"] = (lambda n=name, d=d: profiles_1d(
                 cases_1d.CASES[n], cases_1d.CASES[n].ladder, runs_1d, f"{n}_profiles", d))
         figures[f"sod_ladder_profiles{tail}"] = (lambda d=d: profiles_1d(

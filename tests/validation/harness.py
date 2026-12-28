@@ -96,10 +96,13 @@ def run(case, refinement, work, **options):
 
 
 def errors(case, state):
-    """L1 of ρ, v, p, u against the exact solution at the state's time."""
-    exact = dict(zip(FIELDS, case.exact(state["time"], state["x"])))
-    lo, hi = case.domain
-    return {k: l1(state["x"], state[k], exact[k], lo, hi) for k in FIELDS}
+    """L1 of ρ, v, p, u against the exact solution at the state's time, over the case's window (the
+    Particles inside it) where it has one, else over its domain."""
+    lo, hi = case.window or case.domain
+    inside = (state["x"] >= lo) & (state["x"] <= hi)
+    x = state["x"][inside]
+    exact = dict(zip(FIELDS, case.exact(state["time"], x)))
+    return {k: l1(x, state[k][inside], exact[k], lo, hi) for k in FIELDS}
 
 
 def errors_2d(case, state):

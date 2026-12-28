@@ -155,6 +155,8 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
             pdi.emplace();
             if (in.output) {
                 output.emplace(*in.output, in.simulation.units, particles, MPI_COMM_WORLD, resume);
+                // The writes all happen in the time loop below, while the solver lives.
+                output->beforeEachWrite([&solver](const Particles<D>& p) { solver.fillThermoState(p); });
                 observers.push_back(output->observer());
             }
             // Without a checkpoint section the writer is the dt_min stop's alone: it adopts no files, so

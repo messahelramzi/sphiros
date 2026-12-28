@@ -11,7 +11,7 @@ checks changes against this file. Source: the architecture spec (`.scratch/sphir
 | DEV-01 | No virtual functions, function pointers, `std::variant`, `std::tuple` or recursion in device code. | Not portable to SYCL, CUDA or HIP (ADR 0002, ADR 0004). |
 | DEV-02 | Every extension-point type and every captured table has `static_assert(std::is_trivially_copyable_v<…>)`. | They are captured by value in kernels (ADR 0002). |
 | DEV-03 | No extension point launches a kernel; only the Spatial solver does. | ADR 0002. |
-| DEV-04 | Kernels provide `W`, `gradWFactor` and `dWdh`; EOS types provide `eval` and `energyFromPressure`; material models provide `deviatoricStress` (and `deviatoricRate`, `project` when their traits say so) and `effectiveSoundSpeed`. | Spec §4.1–§4.3. |
+| DEV-04 | Kernels provide `W`, `gradWFactor` and `dWdh`; EOS types provide `eval` and `energyFromPressure` (and `thermoState` when they know T and the void fraction); material models provide `deviatoricStress` (and `deviatoricRate`, `project` when their traits say so) and `effectiveSoundSpeed`. | Spec §4.1–§4.3. |
 | DEV-05 | Every kernel returns exactly 0 for r ≥ κh (W, ∇W and ∂W/∂h). | Symmetric neighbours (ADR 0008). |
 | DEV-06 | CRTP base forwarders are `KOKKOS_FUNCTION`, and `Impl` methods are public. | nvcc's extended-lambda and device-call rules. |
 | DEV-07 | `common` and the extension-type headers (`eos`, `kernels`, `material_models`) never include yaml-cpp or `input`; only `neighbour_search` includes ArborX; no device-side module includes `io` or `input`. | ADR 0004, ADR 0008, spec §2. |

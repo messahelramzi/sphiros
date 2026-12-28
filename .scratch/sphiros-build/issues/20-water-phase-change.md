@@ -1,7 +1,7 @@
 # The water phase-change EOS
 
 Type: build
-Status: ready
+Status: done
 Blocked by: 19
 Assignee: Claude
 
@@ -23,12 +23,56 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §4.1; ticket [18](18-eos-ty
 - **Water only:** the two Schmidt cavitation models are not built.
 - **Stateless:** every evaluation starts the iteration from T₀ and runs a fixed number of iterations, checked to converge to 1e-8 over the model's range. The EOS stays a pure p(ρ, u), with no per-Particle state; branches become masks or selects (G-02).
 
-## To decide when the ticket starts
+## Decisions (user, 2026-12-28, at the start)
 
-- Whether T and α are written as output fields, and how an EOS exposes them.
-- The validation: unit seams only, or also a 1D cavitation case (and its reference).
+- **Newton, not the fixed point.** From T₀ the reference's fixed-point iteration needs up to ~190
+  iterations and does not reach 1e-8 in 200 for thin mixtures (α near 1), so it cannot be stateless.
+  Newton on the same energy balance, from T₀, a fixed 16 iterations (14 reach 4.5e-9 over 275–570 K).
+  Above ~580 K the reference's balance has two roots: the documented range stops below.
+- **Three fixes to the reference, documented as differences:**
+  1. Vapour p = (γ_v − 1)ρC_v,v T (the reference's (γ_v − 1)ρu counts the latent heat in u, and p
+     jumps ×5–6 at the mixture/vapour boundary; this one meets p_sat there to ~0.1 %);
+  2. Wood's sound speed with each phase's own density and c² (the reference uses the mixture density);
+  3. the energy balance with the mass fractions: u = (1 − y)e_l(T) + y e_v(T), y = min(αρ_v,sat/ρ, 1),
+     so a liquid's energy is u (the reference uses ρu/ρ_l,sat). The reference's liquid c² is the
+     thermodynamic c² of this form, unchanged.
+- **T and α are output fields:** an optional EOS hook gives them; `temperature` and `void_fraction` are
+  selectable output fields computed when written (0 for an EOS without them). No per-Particle state.
+- **Validation:** unit seams, plus a 1D cavitation case (water pulled apart into a mixture) against the
+  general-EOS exact Riemann solver with an independent Python model of this EOS, gated like the 1D
+  cases (regression mode in CI).
 
 ## Out of scope
 
 - The Schmidt cavitation models.
 - A per-Particle temperature state.
+
+## Decisions made while building (2026-12-28)
+
+- **Newton, safeguarded, from a bracket.** Plain Newton from T₀ stalled at the 200 K clamp in thin
+  mixtures. As e_l(T) ≤ u ≤ e_v(T) in every phase, T lies between the vapour's and the liquid's
+  temperature at u (each exact in its own phase): the bracket starts there, shrinks with the residual's
+  sign, and a Newton step leaving it is replaced by the bisection. Still 16 iterations, a fixed count;
+  12 already reach 2e-13 over 280–565 K in every phase. `energyFromPressure` bisects on T over
+  [278 K, T_c): below ~277 K the liquid's density rises with T and its pressure falls.
+- **The vapour meets p_sat only at low T:** its pressure is above p_sat at the boundary by 0.1 % at
+  300 K, 0.8 % at 350 K, 15 % at 500 K, 31 % at 550 K (the decision's "~0.1 %" held near 300 K only):
+  the ideal-gas vapour with a constant C_v leaves the saturation curve. Always above, so p(T) at fixed
+  ρ still increases and `energyFromPressure`'s bisection holds.
+- **A fourth difference, found in review:** the reference's dρ_l/dT carries a spurious ρ_c/(T − T_c)
+  (its sum starts at 1); the derivatives here are exact (forward-mode `Dual`), 2e-7 to 1.3 % in the
+  liquid's c² over 278–565 K. The range is documented as 278–565 K, what the tests sweep.
+- **The polynomial exponents are fixed**, the 18 coefficients input keys (`psat_a1`–`6`, `rhol_b1`–`6`,
+  `rhov_c1`–`6`): the exponents are the form of the fits. 29 keys in all.
+- **`temperature` and `void_fraction` are Derived fields of their own group, `Thermo`**, allocated only
+  when the output selects one of them (user: "allocate T and volume fraction only if needed"), never
+  haloed nor checkpointed, filled by `SpatialSolver::fillThermoState` just before each write
+  (`OutputWriter::beforeEachWrite`), from the EOS hook `thermoStateImpl` ({0, 0} for the others).
+- **Case 07, hot water pulled apart** (550 K, p_sat + 1 MPa, ±10 m/s): the exact solution takes the
+  mixture's thermodynamic (homogeneous equilibrium) sound speed, which sets the characteristics, not
+  Wood's (`eos_models.WaterPhaseChange.c_equilibrium`); measured in |x| ≤ 0.05 m (`Case1D.window`),
+  which the walls' waves reach only after 5.2e-4 s. Ladder 1000–8000 Particles (the coarsest
+  rung, CI's regression run, ~8 s); orders ρ 0.54, p 0.51. `riemann_eos.star` brackets
+  by steps of 10 % down, not halving, so a rarefaction's isentrope is not integrated far past p*.
+- **The EOS table** grows to 5.2 KB (8 slots of the water's 47 Reals); Kokkos CUDA passes functors over
+  4 KB through constant memory.

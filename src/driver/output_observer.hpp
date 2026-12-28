@@ -16,6 +16,7 @@
 #include <cmath>
 #include <cstdio>
 #include <filesystem>
+#include <functional>
 #include <fstream>
 #include <optional>
 #include <regex>
@@ -66,6 +67,9 @@ class OutputWriter {
         return o;
     }
 
+    /// Calls `prepare` before each write, to fill the fields computed only for output (the thermo group).
+    void beforeEachWrite(std::function<void(const Particles<D>&)> prepare) { prepare_ = std::move(prepare); }
+
     /// The files the series lists, in order, with their times: those written so far (after a restart,
     /// also the earlier ones, which only rank 0 reads back from the series).
     const std::vector<std::pair<std::string, Real>>& files() const { return files_; }
@@ -94,6 +98,7 @@ class OutputWriter {
         char index[16];
         std::snprintf(index, sizeof index, "_%06lld", static_cast<long long>(next_index_++));
         const std::string path = config_.prefix + index + ".vtkhdf";
+        if (prepare_) prepare_(particles);
         staging_.write(particles, config_.fields, {clock.time, clock.step, units_}, path, comm_);
         files_.emplace_back(std::filesystem::path(path).filename().string(), clock.time);
         if (rank_ == 0) writeSeries();
@@ -155,6 +160,7 @@ class OutputWriter {
     MPI_Comm comm_;                 ///< the ranks writing each file together
     int rank_ = 0;                  ///< this rank in comm_
     io::VTKHDFStaging<D> staging_;  ///< the host copies written from
+    std::function<void(const Particles<D>&)> prepare_;  ///< run before each write, if set
     std::int64_t next_index_ = 0;   ///< the number of the next file
     std::vector<std::pair<std::string, Real>> files_;  ///< the series entries: file name and time
 };

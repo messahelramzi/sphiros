@@ -84,6 +84,7 @@ ParticleOptions everyGroup() {
     ParticleOptions all;
     all.gradient_group       = true;
     all.evolved_stress_group = true;
+    all.thermo_group         = true;
     all.n_hist_max           = 2;
     return all;
 }
@@ -145,8 +146,9 @@ const std::vector<std::string> kSpecFieldNames = {
     "x", "v", "rho", "u", "s", "history",
     // leapfrog cross-step (s_half: evolved-stress group)
     "rho_half", "u_half", "v_half", "s_half",
-    // derived per step (grad_v, sigma_dev: gradient group)
-    "h", "p", "c", "omega", "grad_v", "sigma_dev",
+    // derived per step (grad_v, sigma_dev: gradient group; temperature, void_fraction: thermo group,
+    // filled only for output)
+    "h", "p", "c", "omega", "grad_v", "sigma_dev", "temperature", "void_fraction",
     // rates, kept across steps as Liu's previous rates (dsdt: evolved-stress group)
     "dvdt", "drhodt", "dudt", "dsdt"};
 
@@ -211,6 +213,7 @@ TYPED_TEST(ParticlesStore, RejectsCountsBeyondCapacityAndAPermutationOfTheWrongL
 // The fields spec §3 puts in each optional group. Written out here, not read from the code.
 const std::vector<std::string> kGradientGroup      = {"grad_v", "sigma_dev"};
 const std::vector<std::string> kEvolvedStressGroup = {"s", "history", "s_half", "dsdt"};
+const std::vector<std::string> kThermoGroup         = {"temperature", "void_fraction"};
 
 template <int D>
 std::vector<std::string> allocatedFields(const Particles<D>& particles) {
@@ -237,7 +240,9 @@ TYPED_TEST(ParticlesStore, PureEulerRunAllocatesNeitherOptionalGroupEvenAfterGro
     const auto names = allocatedFields(particles);
     for (const auto& name : kGradientGroup) EXPECT_FALSE(contains(names, name)) << name;
     for (const auto& name : kEvolvedStressGroup) EXPECT_FALSE(contains(names, name)) << name;
-    EXPECT_EQ(names.size(), kSpecFieldNames.size() - kGradientGroup.size() - kEvolvedStressGroup.size());
+    for (const auto& name : kThermoGroup) EXPECT_FALSE(contains(names, name)) << name;
+    EXPECT_EQ(names.size(),
+              kSpecFieldNames.size() - kGradientGroup.size() - kEvolvedStressGroup.size() - kThermoGroup.size());
 }
 
 TYPED_TEST(ParticlesStore, EachOptionalGroupIsAllocatedOnlyWhenRequested) {
@@ -254,6 +259,13 @@ TYPED_TEST(ParticlesStore, EachOptionalGroupIsAllocatedOnlyWhenRequested) {
     const auto with_stress = allocatedFields(Particles<D>(4, stress_only));
     for (const auto& name : kGradientGroup) EXPECT_FALSE(contains(with_stress, name)) << name;
     for (const auto& name : kEvolvedStressGroup) EXPECT_TRUE(contains(with_stress, name)) << name;
+    for (const auto& name : kThermoGroup) EXPECT_FALSE(contains(with_stress, name)) << name;
+
+    ParticleOptions thermo_only;
+    thermo_only.thermo_group = true;
+    const auto with_thermo   = allocatedFields(Particles<D>(4, thermo_only));
+    for (const auto& name : kThermoGroup) EXPECT_TRUE(contains(with_thermo, name)) << name;
+    for (const auto& name : kGradientGroup) EXPECT_FALSE(contains(with_thermo, name)) << name;
 }
 
 TEST(FieldDescriptors, CarryTheSpecHaloPointsAndClasses) {
@@ -269,7 +281,8 @@ TEST(FieldDescriptors, CarryTheSpecHaloPointsAndClasses) {
     for (auto name : {"mass", "part_id", "global_id", "x", "v", "rho", "u", "s", "history", "h", "p", "c"})
         EXPECT_EQ(find(name).halo, HaloPoint::One) << name;
     for (auto name : {"omega", "grad_v"}) EXPECT_EQ(find(name).halo, HaloPoint::Two) << name;
-    for (auto name : {"rho_half", "u_half", "v_half", "s_half", "sigma_dev", "dvdt", "drhodt", "dudt", "dsdt"})
+    for (auto name : {"rho_half", "u_half", "v_half", "s_half", "sigma_dev", "temperature", "void_fraction", "dvdt",
+                      "drhodt", "dudt", "dsdt"})
         EXPECT_EQ(find(name).halo, HaloPoint::None) << name;
 
     EXPECT_EQ(find("global_id").field_class, FieldClass::Constant);

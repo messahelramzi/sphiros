@@ -43,6 +43,14 @@ _Avoid_: JWL equation (it is an EOS like the others)
 The EOS of a solid or liquid under shock, p = f(μ) + (γ₀ + aμ)ρ₀u with μ = ρ/ρ₀ − 1, its cold part f fitted to a shock-velocity Hugoniot in compression and linear in tension (LS-DYNA's form).
 _Avoid_: Gruneisen EOS (without Mie), shock EOS
 
+**Water phase-change EOS**:
+The EOS of water as compressed liquid, liquid–vapour mixture at saturation, or vapour (`WaterPhaseChange`). The temperature solves an energy balance at every evaluation; in the mixture the pressure is the saturation pressure p_sat(T). Stateless: the phase follows from (ρ, u) alone.
+_Avoid_: cavitation model (cavitation is what it lets happen), two-phase EOS (there is one fluid)
+
+**Void fraction**:
+The volume fraction α of vapour in water, 0 in the liquid, 1 in the vapour: α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) with the saturation densities at T. An output field, with the temperature, computed only for the writes.
+_Avoid_: vapour fraction (that is y, the mass fraction), quality
+
 **Barotropic EOS**:
 An EOS whose pressure depends on the density only, not on the internal energy. The internal energy still evolves, but the EOS ignores it, and the density initialiser keeps it as given.
 

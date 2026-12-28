@@ -99,6 +99,23 @@ struct SmoothingLengthAndEOS {
     }
 };
 
+/// T and α of Owned Particle i from its Part's EOS, for the output fields of the thermo group.
+struct ThermoStateStage {
+    Kokkos::View<const Real*> rho;          ///< densities
+    Kokkos::View<const Real*> u;            ///< specific internal energies
+    Kokkos::View<const int*> part_id;       ///< Parts
+    Kokkos::View<Real*> temperature;        ///< temperatures, written
+    Kokkos::View<Real*> void_fraction;      ///< void fractions, written
+    Kokkos::View<const TypeRef*> part_eos;  ///< per Part, its EOS instance
+    EOSTable eos;                           ///< the EOS instances
+    /// T and α of Particle i.
+    KOKKOS_FUNCTION void operator()(const int i) const {
+        const ThermoState s = thermoState(eos, part_eos(part_id(i)), rho(i), u(i));
+        temperature(i)      = s.T;
+        void_fraction(i)    = s.alpha;
+    }
+};
+
 /// Pass A, self pair included: for number_density, omega(i) ← Σ_j ∂W/∂h(r_ij, h_i) and
 /// drhodt(i) ← Σ_j v_ij·∇W_ij(h_i); for mass, both terms weighted by m_j; for volume, Σ_j m_j ∂W/∂h and
 /// Σ_j V_j v_ij·∇W_ij(h_i). With Gradient, grad_sum(i) ← Σ_j w_j v_ij ⊗ ∇W_ij(h_i) with the continuity's
@@ -446,6 +463,17 @@ class SpatialSolver {
         // so an Euler store runs exactly the device code it always did (G-02).
         if (particles.allocated(FieldGroup::Gradient)) return evaluate<true>(particles);
         return evaluate<false>(particles);
+    }
+
+    /// Fills temperature and void_fraction of the Owned Particles from their Parts' EOS (0 where an EOS
+    /// knows neither), when the store has the thermo group: the output writes them right after. The
+    /// store is const as the observers see it; the fields are written through their View handles.
+    void fillThermoState(const Particles<D>& particles) const {
+        if (!particles.allocated(FieldGroup::Thermo)) return;
+        Kokkos::parallel_for("sphiros::SpatialSolver::thermo_state", static_cast<int>(particles.n_owned()),
+                             detail::ThermoStateStage{particles.rho, particles.u, particles.part_id,
+                                                      particles.temperature, particles.void_fraction, part_eos_,
+                                                      config_.eos});
     }
 
     /// Forwards to each Part's material model (spec §4.4). Inviscid has no projection, so this does

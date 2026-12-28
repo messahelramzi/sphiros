@@ -34,6 +34,14 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   add_test(NAME sod_example_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/out)
   set_tests_properties(sod_example_h5py PROPERTIES FIXTURES_REQUIRED sod_output)
+  # The output fields temperature and void_fraction of the water EOS (ticket 20).
+  add_test(NAME water_thermo_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false
+           $<TARGET_FILE:sphiros> ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/water_thermo.yaml
+           WORKING_DIRECTORY ${run_dir})
+  set_tests_properties(water_thermo_run PROPERTIES FIXTURES_SETUP water_thermo_output)
+  add_test(NAME water_thermo_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
+           ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_water_thermo.py ${run_dir}/water_thermo_out)
+  set_tests_properties(water_thermo_h5py PROPERTIES FIXTURES_REQUIRED water_thermo_output)
   # The same example on 4 ranks (ticket 12): one VTKHDF piece per rank, the same checks.
   file(MAKE_DIRECTORY ${run_dir}/ranks_4)
   add_test(NAME sod_example_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=1

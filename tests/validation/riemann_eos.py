@@ -144,25 +144,27 @@ class Wave:
 
 
 def star(left, right):
-    """(p*, v*) and both wave curves: the root of f_L + f_R + v_R − v_L, bracketed by doubling and halving
-    (above 0: vacuum is not handled), then bisected."""
+    """(p*, v*) and both wave curves: the root of f_L + f_R + v_R − v_L, bracketed by doubling and by
+    steps of 10 % down (above 0: vacuum is not handled; small steps keep a rarefaction's isentrope from
+    being integrated far past p*, which is costly for the water model), then bisected."""
     wl, wr = Wave(left), Wave(right)
     g = lambda p: wl.f(p) + wr.f(p) + right.v - left.v
     lo, hi = min(left.p, right.p), max(left.p, right.p)
     if lo <= 0:  # a side at zero pressure: start above it, as a rarefaction reaches p = 0 only at vacuum
         lo = 1e-6 * hi
     while g(lo) > 0:
-        lo /= 2
+        lo *= 0.9
     while g(hi) < 0:
         hi = hi * 2 if hi > 0 else hi / 2 + 1.0
     p = _bisect(g, lo, hi)
     return p, 0.5 * (left.v + right.v) + 0.5 * (wr.f(p) - wl.f(p)), wl, wr
 
 
-def _sample_side(wave, p_star, v_star, xi, sign):
-    """(ρ, v, p, e) at ξ = x/t on side K; sign −1 for the left, +1 for the right."""
+def _sample_side(wave, p_star, v_star, xi, sign, behind):
+    """(ρ, v, p, e) at ξ = x/t on side K; sign −1 for the left, +1 for the right; `behind`: the state
+    (ρ*, e*) behind the wave, wave.behind(p_star), computed once per side."""
     s = wave.side
-    rho_star, e_star = wave.behind(p_star)
+    rho_star, e_star = behind
     if p_star > s.p:  # shock
         m = math.sqrt((p_star - s.p) / (1.0 / s.rho - 1.0 / rho_star))
         if sign * (xi - (s.v + sign * m / s.rho)) > 0:
@@ -185,16 +187,20 @@ def _sample_side(wave, p_star, v_star, xi, sign):
     return rho, s.v + sign * w, s.model.pressure(rho, e), e
 
 
-def sample(left, right, x0, t, x):
+def sample(left, right, x0, t, x, solution=None):
     """ρ, v, p and the specific internal energy e at positions x (array) and time t > 0, for an interface
-    at x0. Each point takes the material of its side of the contact."""
-    p_star, v_star, wl, wr = star(left, right)
+    at x0. Each point takes the material of its side of the contact. `solution`: star(left, right) when
+    already computed, which a costly model reuses across samplings."""
+    p_star, v_star, wl, wr = solution or star(left, right)
     x = np.asarray(x, dtype=float)
     out = np.empty((4, x.size))
+    behind = {}  # per side: the state behind its wave, the same at every point
     for k, xk in enumerate(x.ravel()):
         xi = (xk - x0) / t
         wave, sign = (wl, -1.0) if xi < v_star else (wr, 1.0)
-        out[:, k] = _sample_side(wave, p_star, v_star, xi, sign)
+        if sign not in behind:
+            behind[sign] = wave.behind(p_star)
+        out[:, k] = _sample_side(wave, p_star, v_star, xi, sign, behind[sign])
     return tuple(row.reshape(x.shape) for row in out)
 
 

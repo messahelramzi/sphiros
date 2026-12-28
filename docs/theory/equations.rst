@@ -82,6 +82,71 @@ Equations of state
    The reference code's water in g, cm, µs: :math:`\rho_0` = 1, :math:`c_0` = 0.1484 cm/µs,
    :math:`\gamma_0` = 0.11, :math:`S_1` = 1.979, a = 3.
 
+``WaterPhaseChange``
+   Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, after the reference's
+   model, in SI units. With :math:`\theta = 1 - T/T_c`, the saturation curves are
+
+   .. math::
+
+      \ln\frac{p_\text{sat}}{p_c} = \frac{T_c}{T}\sum_{i=1}^6 a_i\theta^{m_i}, \qquad
+      \frac{\rho_l}{\rho_c} = 1 + \sum_{i=1}^6 b_i\theta^{n_i}, \qquad
+      \ln\frac{\rho_v}{\rho_c} = \sum_{i=1}^6 c_i\theta^{k_i},
+
+   with m = (1, 1.5, 3, 3.5, 4, 7.5), n = (1, 2, 5, 16, 43, 110)/3, k = (2, 4, 8, 18, 37, 71)/6 and
+   the coefficients of :confval:`eos[].psat_a1` and the keys after it. They give
+   :math:`p_\text{sat}` = 101 417 Pa, :math:`\rho_l` = 958.35 and :math:`\rho_v` = 0.5980 kg/m³ at
+   373.15 K (IAPWS: 101 418 Pa, 958.35, 0.5976). The void fraction and the vapour's mass fraction are
+
+   .. math::
+
+      \alpha = \min\Big(\max\Big(\frac{\rho - \rho_l}{\rho_v - \rho_l},\ 0\Big),\ 1\Big), \qquad
+      y = \min(\alpha\rho_v/\rho,\ 1),
+
+   and the temperature solves the energy balance
+
+   .. math::
+
+      u = (1 - y)\,e_l(T) + y\,e_v(T), \qquad e_l = C_l(T - T_0) + e_{l0}, \qquad
+      e_v = C_v(T - T_0) + e_{l0} + L_v,
+
+   by 16 safeguarded Newton iterations, a fixed count: the root lies between the vapour's and the
+   liquid's temperatures at u, each exact in its own phase; a step leaving the bracket is replaced
+   by a bisection. They reach round-off over 280–565 K in every phase; near the critical point the
+   balance has two roots, so the model is documented for 278–565 K. Then, by phase,
+
+   .. math::
+
+      p = \begin{cases}
+        K_0\big((\rho/\rho_l)^{\gamma_l} - 1\big) + p_\text{sat} & \alpha = 0 \text{ (liquid)},\\
+        p_\text{sat}(T) & 0 < \alpha < 1 \text{ (mixture)},\\
+        (\gamma_v - 1)\rho C_v T & \alpha = 1 \text{ (vapour)}.
+      \end{cases}
+
+   In the liquid :math:`c^2 = \gamma_l\tilde p/\rho + p/(\rho^2 C_l)\,\big(p_\text{sat}' -
+   \gamma_l\tilde p\,\rho_l'/\rho_l\big)` with :math:`\tilde p = K_0(\rho/\rho_l)^{\gamma_l}` and the
+   derivatives along T: the thermodynamic sound speed. In the vapour :math:`c^2 = \gamma_v p/\rho`. In
+   the mixture, Wood's formula :math:`1/(\rho c^2) = \alpha/(\rho_v c_v^2) + (1 - \alpha)/(\rho_l c_l^2)`
+   with each phase's :math:`c^2` at its saturation state. Wood's c is above the mixture's
+   thermodynamic one (the homogeneous equilibrium sound speed: at α = 0.01, 20 times lower at 550 K
+   and nearly 400 times at 300 K), which sets the waves; the code takes Wood's for the dissipation and the time step.
+
+   The pressure is continuous from the liquid into the mixture, at :math:`\rho = \rho_l`. Into the
+   vapour it jumps up from :math:`p_\text{sat}` to :math:`(\gamma_v - 1)\rho_v C_v T`: 0.1 % at
+   300 K, 0.8 % at 350 K, 15 % at 500 K and 31 % at 550 K, as the ideal-gas vapour with a constant
+   heat capacity leaves the saturation curve with rising T. Prefer the model for liquid and mixture
+   states, and for vapour at moderate temperatures.
+
+   Four differences from the reference, which it otherwise follows (user, 2026-12-28): its vapour
+   pressure :math:`(\gamma_v - 1)\rho u` counts the latent heat in u and jumps five- to sixfold at
+   the vapour boundary; its Wood formula takes the mixture density for each phase's; its balance
+   takes :math:`\rho u/\rho_l` for the liquid's energy; its :math:`\mathrm{d}\rho_l/\mathrm{d}T`
+   has a spurious :math:`\rho_c/(T - T_c)` (its sum starts at 1), which changes the liquid's
+   :math:`c^2` by up to 1.3 % at 565 K. Here the derivatives are exact. The reference parameters are the defaults:
+   :math:`\gamma_v` = 1.327, :math:`L_v` = 2.5013e6 J/kg, :math:`e_{l0}` = 617 J/kg,
+   :math:`C_v` = 1410.8 and :math:`C_l` = 4186 J/(kg K), :math:`K_0` = 3.3e8 Pa, :math:`\gamma_l` = 7.5,
+   :math:`T_0` = 273.15 K, :math:`p_c` = 2.2064e7 Pa, :math:`T_c` = 647.096 K,
+   :math:`\rho_c` = 322 kg/m³.
+
 The burn fraction
    ``JWL`` and ``JWLIsentropic`` scale their pressure by LS-DYNA's
    :math:`F = \min\big(\max\big((1 - V)/(1 - V_\text{CJ}),\ 0\big),\ 1\big)`, with
@@ -89,7 +154,9 @@ The burn fraction
    it is. It follows the current density: there is no burn history, so an explosive that expands
    back past :math:`\rho_0` loses its pressure. Without :confval:`eos[].v_cj`, F = 1.
 
-Each EOS also inverts itself, :math:`u(\rho, p)`, for the density initialiser. Where p does not
+Each EOS also inverts itself, :math:`u(\rho, p)`, for the density initialiser. ``WaterPhaseChange``
+bisects on T over [278 K, :math:`T_c`), where p rises with T at fixed ρ (below 277 K the liquid's
+density rises with T, and its pressure falls), then takes u from the balance. Where p does not
 depend on u (``Tait``, ``JWLIsentropic``, a ``JWL`` with F = 0), the initialiser keeps the given u,
 and the pressure follows the summed density.
 
