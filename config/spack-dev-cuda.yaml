@@ -4,23 +4,28 @@
 #   spack env create sphiros-dev-cuda config/spack-dev-cuda.yaml
 #   spack -e sphiros-dev-cuda install
 #
+# Spack 1.2.3 with its default recipes (spack-packages releases/v2026.06), as CI
+# (config/spack-ghci.yaml): the same versions, the git versions where those recipes lack a release,
+# and PDI from the overlay config/spack-repo. A user repos.yaml that shadows builtin breaks
+# concretization: run Spack with SPACK_DISABLE_LOCAL_CONFIG=1 then. Unlike CI, the compiler is a
+# Spack-built GCC 15.3 and Open MPI is CUDA-aware.
+#
 # Install only through Spack: no hand-built dependency. Spack RPATHs every library and SPHiros' CMake
 # RPATHs sphiros (with the PDI plugin directories and, with CUDA, the CUDA runtime): nothing needs
-# LD_LIBRARY_PATH. The versions are those of config/spack-ghci.yaml where it pins one; the other
-# pins (Open MPI, HDF5, CMake, CUDA, GCC) match one development machine and may be relaxed.
+# LD_LIBRARY_PATH.
 spack:
   concretizer:
     unify: true
 
   # The view links the roots and all their dependencies, so that PDI's CMake config finds its own
-  # (paraconf, spdlog, fmt). Where the GCC 15.3 compiler was built by a system GCC 13.3, its zlib, zstd
-  # and runtime stay out of the view, where they would clash with the GCC 15.3 builds. No gcc-runtime at
+  # (paraconf, spdlog, fmt). What the system GCC that builds GCC 15.3 compiled (its zlib, zstd and
+  # runtime) stays out of the view, where it would clash with the GCC 15.3 builds. No gcc-runtime at
   # all: every Spack library RPATHs its own, and in the view its libgomp would shadow the compiler's.
   view:
     default:
       root: .spack-env/view
       link: all
-      exclude: ['%gcc@13.3.0', 'gcc-runtime']
+      exclude: ['%gcc@:15.2', 'gcc-runtime']
 
   packages:
     c:
@@ -31,21 +36,39 @@ spack:
       prefer: [gcc@15.3.0]
     mpi:
       require: [openmpi]
+    # OpenBLAS for NumPy: left free, the concretizer may pick Arm's armpl-gcc, which does not link on x86.
+    blas:
+      require: [openblas]
+    lapack:
+      require: [openblas]
+    # CLI11's recipe has no git URL: give it one, for the git version below.
+    cli11:
+      package_attributes:
+        git: https://github.com/CLIUtils/CLI11.git
+
+  # PDI 1.13.0 and its plugins come from SPHiros's overlay (config/spack-repo), ahead of builtin.
+  repos:
+    sphiros: spack-repo/spack_repo/sphiros
 
   specs:
-  # Toolchain, CUDA 13.1, the CUDA-aware Open MPI, parallel HDF5 and the CUDA Kokkos
+  # Toolchain, CUDA 13.3, the CUDA-aware Open MPI, parallel HDF5 and the CUDA Kokkos
   - gcc@15.3.0
-  - cuda@13.1.2 +allow-unsupported-compilers
-  - openmpi@5.0.10 +cuda
+  - cuda@13.3.0 +allow-unsupported-compilers
+  # Fortran wrappers for HDF5 +fortran, and Spack's hwloc: Spack 1.2.3's recipe defaults to ~fortran and the
+  # bundled hwloc, whose OpenCL plugin fails to link with +cuda.
+  - openmpi@5.0.10 +cuda +fortran ~internal-hwloc
   - hdf5@1.14.6 +mpi +shared +cxx +fortran +hl
-  - builtin.cmake@3.31.11
+  - cmake@3.31.11
   - ninja@1.13.2
-  - kokkos@5.2.2 cxxstd=20 +cuda cuda_arch=86 ~cuda_constexpr +wrapper +openmp +serial +hwloc +tuning
-  # SPHiros's other dependencies (spec §13, the versions of config/spack-ghci.yaml)
+  # %cxx=gcc@15.3.0: with CUDA the compiler preference above is not enough, and Spack 1.2.3 built every
+  # package with the system GCC 15.2 (which the view excludes, so the view held only CUDA).
+  - kokkos@git.5.3.1=5.3.1 cxxstd=20 +cuda cuda_arch=86 ~cuda_constexpr +wrapper +openmp +serial +hwloc +tuning %cxx=gcc@15.3.0
+  # SPHiros's other dependencies (spec §13, the versions of config/spack-ghci.yaml; git versions where
+  # Spack 1.2.3's recipes lack the release)
   - arborx@2.1 cxxstd=20 +cuda cuda_arch=86 +mpi
   - pdi@1.13.0 ~python ~fortran
   - pdiplugin-decl-hdf5@1.13.0 +mpi
   - pdiplugin-mpi@1.13.0
   - yaml-cpp@0.8.0 +shared
-  - cli11@2.7.2
-  - googletest@1.17.0 +gmock +shared
+  - cli11@git.v2.7.2=2.7.2
+  - googletest@git.v1.18.0=1.18.0 +gmock +shared
