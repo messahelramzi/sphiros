@@ -1,0 +1,9 @@
+<map id="eos/burn_fraction.hpp" name="eos/burn_fraction.hpp">
+<area shape="rect" id="Node000001" title="The burn fraction of a detonation&#45;products EOS (LS&#45;DYNA&#39;s F₂, *MAT_HIGH_EXPLOSIVE_BURN): the pressure..." alt="" coords="177,5,339,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,156,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,33,123,76,121,71,229,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="181,79,335,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="261,31,261,65,255,65,255,31"/>
+<area shape="rect" id="Node000004" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003)." alt="" coords="359,79,495,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="286,28,388,71,386,76,284,33"/>
+</map>

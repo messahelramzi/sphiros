@@ -1,0 +1,48 @@
+<map id="common/periodic.hpp" name="common/periodic.hpp">
+<area shape="rect" id="Node000001" title="Periodic axes (ticket 19): the input&#39;s boundaries.periodic, and the device geometry the periodic ghos..." alt="" coords="247,5,410,31"/>
+<area shape="rect" id="Node000002" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,..." alt="" coords="139,240,326,265"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="321,45,240,241,235,239,316,43"/>
+<area shape="rect" id="Node000007" href="$periodic__ghosts_8hpp.html" title="Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the mirror..." alt="" coords="297,167,496,192"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="341,42,394,165,389,167,336,44"/>
+<area shape="rect" id="Node000008" href="$simulation__input_8hpp.html" title="What a validated input file describes (spec §10): the host&#45;side result of input::parse." alt="" coords="516,321,712,346"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="359,36,431,90,472,126,511,165,544,207,573,251,611,319,606,322,568,254,539,210,507,168,469,130,428,95,356,40"/>
+<area shape="rect" id="Node000015" href="$distributed__search_8hpp.html" title="Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send&#45;list quer..." alt="" coords="13,79,223,119"/>
+<area shape="poly" id="edge28_Node000001_Node000015" title=" " alt="" coords="286,38,170,81,168,76,284,33"/>
+<area shape="rect" id="Node000003" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="25,401,197,441"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="191,273,163,291,139,315,127,336,120,359,114,402,109,401,115,358,122,334,134,312,160,287,189,269"/>
+<area shape="rect" id="Node000006" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="149,313,317,353"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="235,279,235,313,230,313,230,279"/>
+<area shape="rect" id="Node000004" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s..." alt="" coords="173,489,351,515"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="161,445,241,487,238,492,158,450"/>
+<area shape="rect" id="Node000005" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="566,563,662,588"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="123,454,138,486,149,500,162,512,193,527,237,540,349,557,468,567,566,570,566,576,468,572,349,562,236,545,192,532,159,517,145,504,133,489,118,456"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="332,515,566,562,565,567,331,520"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="196,363,140,403,137,399,193,359"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="241,366,263,489,257,490,236,367"/>
+<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="136,348,82,361,36,380,20,392,11,406,9,422,15,440,38,471,63,488,133,512,192,530,252,544,373,562,482,570,566,572,566,577,482,575,373,567,251,549,190,535,132,517,61,493,34,475,10,443,3,422,6,404,17,388,34,375,80,356,134,343"/>
+<area shape="poly" id="edge11_Node000007_Node000002" title=" " alt="" coords="359,200,261,242,258,237,357,195"/>
+<area shape="poly" id="edge17_Node000008_Node000004" title=" " alt="" coords="509,351,394,373,346,387,313,403,295,423,281,447,267,490,262,488,276,445,290,420,310,399,344,382,393,367,508,345"/>
+<area shape="poly" id="edge27_Node000008_Node000005" title=" " alt="" coords="662,349,695,370,710,384,722,400,727,421,722,442,703,481,678,516,630,564,626,561,674,512,698,478,717,440,722,421,717,402,706,387,692,374,659,354"/>
+<area shape="rect" id="Node000009" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="711,489,874,515"/>
+<area shape="poly" id="edge13_Node000008_Node000009" title=" " alt="" coords="680,348,725,368,747,382,765,400,779,422,788,446,795,488,790,489,783,448,775,424,761,403,743,386,723,372,678,353"/>
+<area shape="rect" id="Node000010" href="$output__observer_8hpp.html" title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,..." alt="" coords="949,489,1146,515"/>
+<area shape="poly" id="edge15_Node000008_Node000010" title=" " alt="" coords="726,340,805,348,886,360,956,377,983,387,1004,399,1023,420,1036,445,1048,489,1043,490,1031,447,1018,423,1000,403,981,392,954,382,885,366,804,353,725,345"/>
+<area shape="rect" id="Node000011" href="$startup_8hpp.html" title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,..." alt="" coords="426,489,565,515"/>
+<area shape="poly" id="edge18_Node000008_Node000011" title=" " alt="" coords="571,354,538,374,511,403,501,425,497,448,497,489,491,489,491,448,496,423,506,400,535,370,568,350"/>
+<area shape="rect" id="Node000012" href="$time__loop_8hpp.html" title="The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un..." alt="" coords="833,409,990,434"/>
+<area shape="poly" id="edge20_Node000008_Node000012" title=" " alt="" coords="668,347,872,406,871,411,666,352"/>
+<area shape="rect" id="Node000013" href="$initial__particles_8hpp.html" title="The initial Particles of a Simulation (spec §10, ADR 0010): lattice regions, then the Particles of a ..." alt="" coords="521,409,707,434"/>
+<area shape="poly" id="edge24_Node000008_Node000013" title=" " alt="" coords="617,360,617,408,611,408,611,360"/>
+<area shape="rect" id="Node000014" href="$parse_8cpp.html" title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010)." alt="" coords="323,409,446,434"/>
+<area shape="poly" id="edge26_Node000008_Node000014" title=" " alt="" coords="571,353,416,411,414,406,569,348"/>
+<area shape="poly" id="edge14_Node000009_Node000005" title=" " alt="" coords="752,522,644,565,642,560,750,517"/>
+<area shape="poly" id="edge16_Node000010_Node000005" title=" " alt="" coords="965,519,663,569,662,563,964,514"/>
+<area shape="poly" id="edge19_Node000011_Node000005" title=" " alt="" coords="528,519,596,560,593,565,525,524"/>
+<area shape="poly" id="edge23_Node000012_Node000005" title=" " alt="" coords="914,448,907,483,900,501,888,517,871,528,848,537,789,553,663,572,662,567,788,548,846,532,869,523,884,513,895,498,902,482,909,447"/>
+<area shape="poly" id="edge21_Node000012_Node000009" title=" " alt="" coords="884,444,812,491,809,487,881,440"/>
+<area shape="poly" id="edge22_Node000012_Node000010" title=" " alt="" coords="945,439,1028,487,1026,491,942,443"/>
+<area shape="poly" id="edge25_Node000013_Node000005" title=" " alt="" coords="617,448,617,562,611,562,611,448"/>
+<area shape="rect" id="Node000016" href="$mpi__halo_8hpp.html" title="The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send&#45;lists from a Di..." alt="" coords="53,167,210,192"/>
+<area shape="poly" id="edge29_Node000015_Node000016" title=" " alt="" coords="126,132,132,166,127,167,121,133"/>
+<area shape="poly" id="edge30_Node000016_Node000002" title=" " alt="" coords="160,198,218,238,215,242,157,202"/>
+</map>

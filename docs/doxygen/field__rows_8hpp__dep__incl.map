@@ -1,0 +1,21 @@
+<map id="particles/field_rows.hpp" name="particles/field_rows.hpp">
+<area shape="rect" id="Node000001" title="Row access to a field View of any rank (1, 2 or 3) as a flat list of components, independent of the V..." alt="" coords="168,5,344,31"/>
+<area shape="rect" id="Node000002" href="$decomposition_8hpp.html" title="The one&#45;time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once,..." alt="" coords="103,233,291,258"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,44,233,79,212,167,201,233,196,232,207,166,228,78,242,42"/>
+<area shape="rect" id="Node000005" href="$mpi__halo_8hpp.html" title="The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send&#45;lists from a Di..." alt="" coords="243,79,400,104"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="278,39,313,77,309,80,274,43"/>
+<area shape="rect" id="Node000003" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="5,321,168,346"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="173,269,103,323,100,318,170,265"/>
+<area shape="rect" id="Node000004" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="219,401,315,427"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="206,271,234,352,261,400,257,403,230,354,201,272"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="126,349,242,399,239,404,124,354"/>
+<area shape="rect" id="Node000006" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,..." alt="" coords="236,152,423,177"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="327,117,331,152,325,152,322,118"/>
+<area shape="rect" id="Node000007" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="243,313,415,353"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="332,191,332,313,327,313,327,191"/>
+<area shape="rect" id="Node000009" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="367,225,535,265"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="360,183,423,223,420,227,357,187"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="308,366,278,403,274,399,303,363"/>
+<area shape="poly" id="edge11_Node000009_Node000004" title=" " alt="" coords="454,279,449,318,441,338,430,355,405,377,375,393,316,410,314,405,373,388,402,373,426,352,437,335,444,317,449,279"/>
+<area shape="poly" id="edge10_Node000009_Node000007" title=" " alt="" coords="414,275,358,315,355,311,411,271"/>
+</map>

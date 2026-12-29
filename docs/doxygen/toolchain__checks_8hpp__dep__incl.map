@@ -1,0 +1,5 @@
+<map id="particles/toolchain_checks.hpp" name="particles/toolchain_checks.hpp">
+<area shape="rect" id="Node000001" title="Compile&#45;time backstop for the configure&#45;time Kokkos checks (cmake/SPHirosKokkosChecks...." alt="" coords="5,5,148,45"/>
+<area shape="rect" id="Node000002" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="29,93,125,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,59,79,93,74,93,74,59"/>
+</map>

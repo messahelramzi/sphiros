@@ -1,0 +1,7 @@
+<map id="sphiros::TypeTable&lt; List, Capacity &gt;" name="sphiros::TypeTable&lt; List, Capacity &gt;">
+<area shape="rect" id="Node000001" title="Instance tables for every type of List, SPHIROS_TYPE_CAPACITY instances each by default." alt="" coords="699,68,840,108"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1detail_1_1TypeTableImpl.html" title=" " alt="" coords="443,53,649,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="663,85,698,85,698,91,663,91"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1detail_1_1TypeTableImpl.html" title="The table behind TypeTable: one TypeSlots base per type of List, Indices being 0 … size − 1." alt="" coords="5,68,228,108"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="242,85,442,85,442,91,242,91"/>
+</map>

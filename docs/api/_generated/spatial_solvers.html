@@ -1,0 +1,581 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spatial_solvers &mdash; SPHiros documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphiros.css?v=fd215c22" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="time_integrators" href="time_integrators.html" />
+    <link rel="prev" title="ghosts" href="ghosts.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            SPHiros
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user/install.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#building">Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#build-options">Build options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#checking-the-build">Checking the build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/quickstart.html">Quick start: the Sod shock tube</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#the-input">The input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#running-it">Running it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#looking-at-it">Looking at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#continuing-it">Continuing it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/running.html">Running</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#parallel-runs">Parallel runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#what-it-prints">What it prints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#errors">Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/input.html">Input reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#a-complete-file">A complete file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#simulation">simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#eos">eos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#material-models">material_models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#parts">parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#particles">particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#solver">solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#time-integration">time_integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#boundaries">boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#output">output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#checkpoint">checkpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/output.html">Output and visualisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#layout">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#paraview">ParaView</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#python">Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/checkpoint.html">Checkpoint and restart</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/checkpoint.html#writing-checkpoints">Writing checkpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/checkpoint.html#restarting">Restarting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/checkpoint.html#debugging-a-collapsing-run">Debugging a collapsing run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/examples.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/examples.html#the-examples">The examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/examples.html#test-inputs">Test inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/examples.html#validation-inputs">Validation inputs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/equations.html">Governing equations and their discretisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-euler-equations">The Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#equations-of-state">Equations of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#smoothing-length">Smoothing length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-grad-h-correction">The grad-h correction Ω</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#density-and-momentum-the-three-discretisations">Density and momentum: the three discretisations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#energy">Energy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-viscous-stress">The viscous stress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#several-parts">Several Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#density-initialiser">Density initialiser</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/kernels.html">Kernels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/kernels.html#gaussian-gaussian">Gaussian (<code class="docutils literal notranslate"><span class="pre">gaussian</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/kernels.html#cubic-spline-cubic-spline">Cubic spline (<code class="docutils literal notranslate"><span class="pre">cubic_spline</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/kernels.html#neighbours">Neighbours</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/dissipation.html">Artificial dissipation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/dissipation.html#the-viscosity-s-direction">The viscosity’s direction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/dissipation.html#the-time-step-bound">The time-step bound</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/time_integration.html">Time integration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/time_integration.html#the-leapfrog">The leapfrog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/time_integration.html#the-time-step">The time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/time_integration.html#the-rate-evaluation">The rate evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/parallel.html">Parallelism, neighbours and boundaries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#particles">Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#neighbour-search">Neighbour search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#mpi">MPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#boundaries">Boundaries</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../validation/index.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/one_d.html">One-dimensional shock tubes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#sod-examples-sod-yaml">Sod (<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-01-airair">Case 01: air–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-02-waterwater">Case 02: water–water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-03-waterair">Case 03: water–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-04-explosiveair">Case 04: explosive–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-05-explosivewater-tait">Case 05: explosive–water (Tait)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-06-explosivewater-miegruneisen">Case 06: explosive–water (Mie–Grüneisen)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-07-water-cavitation">Case 07: water cavitation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#findings">Findings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/two_d.html">Two-dimensional cases</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/two_d.html#planar-sod">Planar Sod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/two_d.html#sedovtaylor-blast-wave">Sedov–Taylor blast wave</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/two_d.html#findings">Findings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/viscous.html">Viscous flows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#viscous-shear-layer">Viscous shear layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#couette-flow">Couette flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#taylorgreen-vortex">Taylor–Green vortex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/exact.html">Exact solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/exact.html#the-riemann-problem-riemann-py">The Riemann problem (<code class="docutils literal notranslate"><span class="pre">riemann.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/exact.html#the-riemann-problem-for-any-eos-riemann-eos-py">The Riemann problem for any EOS (<code class="docutils literal notranslate"><span class="pre">riemann_eos.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/exact.html#sedovtaylor-sedov-py">Sedov–Taylor (<code class="docutils literal notranslate"><span class="pre">sedov.py</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/reproducibility.html">Reproducibility and restart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/index.html#running-the-suite">Running the suite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/index.html#the-l1-error">The L1 error</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../developer/index.html">Developer guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/architecture.html">Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#modules">Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#data">Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#a-step">A step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#decisions">Decisions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-output-field">Adding an output field</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#running-them">Running them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#writing-tests">Writing tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#validation-baselines">Validation baselines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#coverage">Coverage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#labels-and-the-cuda-check">Labels and the CUDA check</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/documentation.html">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/cpp_reference.html">C++ reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/cpp_reference.html#writing-the-comments">Writing the comments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../standards/device-code.html">Device-code standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#rules-must-a-review-blocks-on-them">Rules (MUST: a review blocks on them)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#guidance-should-flagged-not-blocking">Guidance (SHOULD: flagged, not blocking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#mechanical-enforcement">Mechanical enforcement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#ci">CI</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/decisions.html">Architecture decision records</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/glossary.html">Glossary</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/glossary.html#sphiros">SPHiros</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/contributing.html">Contributing to Sphiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/contributing.html#how-to-contribute">How to Contribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/contributing.html#reporting-issues">Reporting Issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/contributing.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common.html"><code class="docutils literal notranslate"><span class="pre">common</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-choices-hpp"><code class="docutils literal notranslate"><span class="pre">common/choices.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-dissipation-hpp"><code class="docutils literal notranslate"><span class="pre">common/dissipation.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-extension-type-hpp"><code class="docutils literal notranslate"><span class="pre">common/extension_type.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-params-hpp"><code class="docutils literal notranslate"><span class="pre">common/params.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-periodic-hpp"><code class="docutils literal notranslate"><span class="pre">common/periodic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-plane-pair-hpp"><code class="docutils literal notranslate"><span class="pre">common/plane_pair.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-real-hpp"><code class="docutils literal notranslate"><span class="pre">common/real.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-tensors-hpp"><code class="docutils literal notranslate"><span class="pre">common/tensors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-type-list-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_list.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-type-table-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_table.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="particles.html"><code class="docutils literal notranslate"><span class="pre">particles</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-field-descriptors-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_descriptors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-field-rows-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_rows.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-particles-hpp"><code class="docutils literal notranslate"><span class="pre">particles/particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-point-cloud-hpp"><code class="docutils literal notranslate"><span class="pre">particles/point_cloud.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-sort-by-part-and-cell-hpp"><code class="docutils literal notranslate"><span class="pre">particles/sort_by_part_and_cell.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eos.html"><code class="docutils literal notranslate"><span class="pre">eos</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-burn-fraction-hpp"><code class="docutils literal notranslate"><span class="pre">eos/burn_fraction.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-eos-base-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-eos-types-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-ideal-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/ideal_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-jwl-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-jwl-isentropic-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl_isentropic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-mie-gruneisen-hpp"><code class="docutils literal notranslate"><span class="pre">eos/mie_gruneisen.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-stiffened-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/stiffened_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-tait-hpp"><code class="docutils literal notranslate"><span class="pre">eos/tait.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-water-phase-change-hpp"><code class="docutils literal notranslate"><span class="pre">eos/water_phase_change.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="material_models.html"><code class="docutils literal notranslate"><span class="pre">material_models</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-inviscid-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/inviscid.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-material-model-base-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-material-model-types-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-newtonian-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/newtonian.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kernels.html"><code class="docutils literal notranslate"><span class="pre">kernels</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#kernels-cubic-spline-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/cubic_spline.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#kernels-gaussian-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/gaussian.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#kernels-kernel-base-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#kernels-kernel-types-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_types.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="neighbour_search.html"><code class="docutils literal notranslate"><span class="pre">neighbour_search</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="neighbour_search.html#neighbour-search-brute-force-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/brute_force_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="neighbour_search.html#neighbour-search-bvh-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/bvh_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="neighbour_search.html#neighbour-search-distributed-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/distributed_search.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ghosts.html"><code class="docutils literal notranslate"><span class="pre">ghosts</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-ghost-refresh-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/ghost_refresh.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-mirror-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mirror_ghosts.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-mpi-halo-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mpi_halo.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-periodic-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/periodic_ghosts.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">spatial_solvers</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spatial-solvers-density-initialiser-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/density_initialiser.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spatial-solvers-spatial-solver-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/spatial_solver.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="time_integrators.html"><code class="docutils literal notranslate"><span class="pre">time_integrators</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="time_integrators.html#time-integrators-leapfrog-hpp"><code class="docutils literal notranslate"><span class="pre">time_integrators/leapfrog.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="io.html"><code class="docutils literal notranslate"><span class="pre">io</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-reader-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-reader-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-staging-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_staging.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-writer-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-writer-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="input.html"><code class="docutils literal notranslate"><span class="pre">input</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="input.html#input-initial-particles-hpp"><code class="docutils literal notranslate"><span class="pre">input/initial_particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="input.html#input-parse-cpp"><code class="docutils literal notranslate"><span class="pre">input/parse.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="input.html#input-simulation-input-hpp"><code class="docutils literal notranslate"><span class="pre">input/simulation_input.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="driver.html"><code class="docutils literal notranslate"><span class="pre">driver</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-checkpoint-hpp"><code class="docutils literal notranslate"><span class="pre">driver/checkpoint.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-command-line-hpp"><code class="docutils literal notranslate"><span class="pre">driver/command_line.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-decomposition-hpp"><code class="docutils literal notranslate"><span class="pre">driver/decomposition.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-output-observer-hpp"><code class="docutils literal notranslate"><span class="pre">driver/output_observer.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-solver-config-hpp"><code class="docutils literal notranslate"><span class="pre">driver/solver_config.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-startup-hpp"><code class="docutils literal notranslate"><span class="pre">driver/startup.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-time-loop-hpp"><code class="docutils literal notranslate"><span class="pre">driver/time_loop.hpp</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">SPHiros</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API reference</a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">spatial_solvers</span></code></li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="spatial-solvers">
+<h1><code class="docutils literal notranslate"><span class="pre">spatial_solvers</span></code><a class="headerlink" href="#spatial-solvers" title="Link to this heading"></a></h1>
+<p>The rate evaluation (the spatial solver) and the density initialiser.</p>
+<section id="spatial-solvers-density-initialiser-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">spatial_solvers/density_initialiser.hpp</span></code><a class="headerlink" href="#spatial-solvers-density-initialiser-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16DensitySummationE">
+<span id="_CPPv3N7sphiros16DensitySummationE"></span><span id="_CPPv2N7sphiros16DensitySummationE"></span><span id="sphiros::DensitySummation"></span><span class="target" id="structsphiros_1_1DensitySummation"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DensitySummation</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros16DensitySummationE" title="Link to this definition"></a><br /></dt>
+<dd><p>The initialiser’s options (input <code class="docutils literal notranslate"><span class="pre">solver.initial_density</span></code> with method summation). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16DensitySummation7shepardE">
+<span id="_CPPv3N7sphiros16DensitySummation7shepardE"></span><span id="_CPPv2N7sphiros16DensitySummation7shepardE"></span><span id="sphiros::DensitySummation::shepard__b"></span><span class="target" id="structsphiros_1_1DensitySummation_1ac3325afb2444c8e60e584c035c736432"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">shepard</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">true</span></span><a class="headerlink" href="#_CPPv4N7sphiros16DensitySummation7shepardE" title="Link to this definition"></a><br /></dt>
+<dd><p>apply the Shepard filter after the Newton solve </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16DensitySummation9toleranceE">
+<span id="_CPPv3N7sphiros16DensitySummation9toleranceE"></span><span id="_CPPv2N7sphiros16DensitySummation9toleranceE"></span><span id="sphiros::DensitySummation::tolerance__Real"></span><span class="target" id="structsphiros_1_1DensitySummation_1a9f05e0ba748500d8f510ba63940d8506"></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tolerance</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.0e-10</span></span><a class="headerlink" href="#_CPPv4N7sphiros16DensitySummation9toleranceE" title="Link to this definition"></a><br /></dt>
+<dd><p>the relative tolerance of the Newton solve for h </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16DensitySummation14max_iterationsE">
+<span id="_CPPv3N7sphiros16DensitySummation14max_iterationsE"></span><span id="_CPPv2N7sphiros16DensitySummation14max_iterationsE"></span><span id="sphiros::DensitySummation::max_iterations__i"></span><span class="target" id="structsphiros_1_1DensitySummation_1a5dc30aa448161395345c1b9d387b4d63"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_iterations</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">50</span></span><a class="headerlink" href="#_CPPv4N7sphiros16DensitySummation14max_iterationsE" title="Link to this definition"></a><br /></dt>
+<dd><p>the Newton solve’s iteration limit </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros17initialiseDensityEiR9ParticlesI1DERK19SpatialSolverConfigI1DERK16DensitySummationRKNSt8functionIF4Real4RealEEE">
+<span id="_CPPv3I_i0_14DiscretisationI_iE0EN7sphiros17initialiseDensityER9ParticlesI1DERK19SpatialSolverConfigI1DERK16DensitySummationRKNSt8functionIF4Real4RealEEE"></span><span id="_CPPv2I_i0_14DiscretisationI_iE0EN7sphiros17initialiseDensityER9ParticlesI1DERK19SpatialSolverConfigI1DERK16DensitySummationRKNSt8functionIF4Real4RealEEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Kernel</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros14DiscretisationE" title="sphiros::Discretisation"><span class="n"><span class="pre">Discretisation</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Disc</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Search</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="neighbour_search.html#_CPPv4I_iEN7sphiros9BVHSearchE" title="sphiros::BVHSearch"><span class="n"><span class="pre">BVHSearch</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacesphiros_1ad5853a76db1b47233e9f458873d6940d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">initialiseDensity</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros17initialiseDensityEiR9ParticlesI1DERK19SpatialSolverConfigI1DERK16DensitySummationRKNSt8functionIF4Real4RealEEE" title="sphiros::initialiseDensity::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particles</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN7sphiros19SpatialSolverConfigE" title="sphiros::SpatialSolverConfig"><span class="n"><span class="pre">SpatialSolverConfig</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros17initialiseDensityEiR9ParticlesI1DERK19SpatialSolverConfigI1DERK16DensitySummationRKNSt8functionIF4Real4RealEEE" title="sphiros::initialiseDensity::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">config</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N7sphiros16DensitySummationE" title="sphiros::DensitySummation"><span class="n"><span class="pre">DensitySummation</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">options</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="p"><span class="pre">(</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">global_max</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">singleRankMax</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros17initialiseDensityEiR9ParticlesI1DERK19SpatialSolverConfigI1DERK16DensitySummationRKNSt8functionIF4Real4RealEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Runs the initialiser on the Owned <a class="reference internal" href="particles.html#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a>, with the mass factor of discretisation Disc; returns the Newton iterations taken. </p>
+<p><code class="docutils literal notranslate"><span class="pre">global_max</span></code> reduces a local maximum over ranks (identity on one rank): every rank takes the same iterations. </p>
+</dd></dl>
+
+</section>
+<section id="spatial-solvers-spatial-solver-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">spatial_solvers/spatial_solver.hpp</span></code><a class="headerlink" href="#spatial-solvers-spatial-solver-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros19SpatialSolverConfigE">
+<span id="_CPPv3I_iEN7sphiros19SpatialSolverConfigE"></span><span id="_CPPv2I_iEN7sphiros19SpatialSolverConfigE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1SpatialSolverConfig"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SpatialSolverConfig</span></span></span><a class="headerlink" href="#_CPPv4I_iEN7sphiros19SpatialSolverConfigE" title="Link to this definition"></a><br /></dt>
+<dd><p>Everything one Simulation’s Spatial solver needs, built by the driver from the input. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros19SpatialSolverConfig3eosE">
+<span id="_CPPv3N7sphiros19SpatialSolverConfig3eosE"></span><span id="_CPPv2N7sphiros19SpatialSolverConfig3eosE"></span><span id="sphiros::SpatialSolverConfig::eos__EOSTable"></span><span class="target" id="structsphiros_1_1SpatialSolverConfig_1a1e46ff152986fb41c097b835fe6f585f"></span><a class="reference internal" href="eos.html#_CPPv4N7sphiros8EOSTableE" title="sphiros::EOSTable"><span class="n"><span class="pre">EOSTable</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eos</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros19SpatialSolverConfig3eosE" title="Link to this definition"></a><br /></dt>
+<dd><p>the EOS instances, by type </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros19SpatialSolverConfig15material_modelsE">
+<span id="_CPPv3N7sphiros19SpatialSolverConfig15material_modelsE"></span><span id="_CPPv2N7sphiros19SpatialSolverConfig15material_modelsE"></span><span id="sphiros::SpatialSolverConfig::material_models__MaterialModelTable"></span><span class="target" id="structsphiros_1_1SpatialSolverConfig_1a722f73e99eecbfda64bfc7206e6f6cb9"></span><a class="reference internal" href="material_models.html#_CPPv4N7sphiros18MaterialModelTableE" title="sphiros::MaterialModelTable"><span class="n"><span class="pre">MaterialModelTable</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">material_models</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros19SpatialSolverConfig15material_modelsE" title="Link to this definition"></a><br /></dt>
+<dd><p>the material model instances, by type </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros19SpatialSolverConfig8part_eosE">
+<span id="_CPPv3N7sphiros19SpatialSolverConfig8part_eosE"></span><span id="_CPPv2N7sphiros19SpatialSolverConfig8part_eosE"></span><span id="sphiros::SpatialSolverConfig::part_eos__std::vector:TypeRef:"></span><span class="target" id="structsphiros_1_1SpatialSolverConfig_1a9d0cb2968a260771e7d26321f2ba343c"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros7TypeRefE" title="sphiros::TypeRef"><span class="n"><span class="pre">TypeRef</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">part_eos</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros19SpatialSolverConfig8part_eosE" title="Link to this definition"></a><br /></dt>
+<dd><p>indexed by part_id </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros19SpatialSolverConfig19part_material_modelE">
+<span id="_CPPv3N7sphiros19SpatialSolverConfig19part_material_modelE"></span><span id="_CPPv2N7sphiros19SpatialSolverConfig19part_material_modelE"></span><span id="sphiros::SpatialSolverConfig::part_material_model__std::vector:TypeRef:"></span><span class="target" id="structsphiros_1_1SpatialSolverConfig_1a8d90687cbc2f0f114fa3b592d5623812"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros7TypeRefE" title="sphiros::TypeRef"><span class="n"><span class="pre">TypeRef</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">part_material_model</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros19SpatialSolverConfig19part_material_modelE" title="Link to this definition"></a><br /></dt>
+<dd><p>indexed by part_id </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros19SpatialSolverConfig3etaE">
+<span id="_CPPv3N7sphiros19SpatialSolverConfig3etaE"></span><span id="_CPPv2N7sphiros19SpatialSolverConfig3etaE"></span><span id="sphiros::SpatialSolverConfig::eta__Real"></span><span class="target" id="structsphiros_1_1SpatialSolverConfig_1ac7c68f67582058f81b748cacc3f86f6c"></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eta</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.2</span></span><a class="headerlink" href="#_CPPv4N7sphiros19SpatialSolverConfig3etaE" title="Link to this definition"></a><br /></dt>
+<dd><p>the smoothing-length factor η </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros19SpatialSolverConfig11dissipationE">
+<span id="_CPPv3N7sphiros19SpatialSolverConfig11dissipationE"></span><span id="_CPPv2N7sphiros19SpatialSolverConfig11dissipationE"></span><span id="sphiros::SpatialSolverConfig::dissipation__Dissipation"></span><span class="target" id="structsphiros_1_1SpatialSolverConfig_1a5549895ce891fc9735ed46b697d1ef0f"></span><a class="reference internal" href="common.html#_CPPv4N7sphiros11DissipationE" title="sphiros::Dissipation"><span class="n"><span class="pre">Dissipation</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dissipation</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros19SpatialSolverConfig11dissipationE" title="Link to this definition"></a><br /></dt>
+<dd><p>the artificial dissipation’s coefficients </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros19SpatialSolverConfig13mirror_planesE">
+<span id="_CPPv3N7sphiros19SpatialSolverConfig13mirror_planesE"></span><span id="_CPPv2N7sphiros19SpatialSolverConfig13mirror_planesE"></span><span id="sphiros::SpatialSolverConfig::mirror_planes__std::vector:MirrorPlane:D::"></span><span class="target" id="structsphiros_1_1SpatialSolverConfig_1a4aa764e3eff73a823e256f443c91024e"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="ghosts.html#_CPPv4I_iEN7sphiros11MirrorPlaneE" title="sphiros::MirrorPlane"><span class="n"><span class="pre">MirrorPlane</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros19SpatialSolverConfigE" title="sphiros::SpatialSolverConfig::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mirror_planes</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros19SpatialSolverConfig13mirror_planesE" title="Link to this definition"></a><br /></dt>
+<dd><p>the mirror-plane boundaries </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros19SpatialSolverConfig8periodicE">
+<span id="_CPPv3N7sphiros19SpatialSolverConfig8periodicE"></span><span id="_CPPv2N7sphiros19SpatialSolverConfig8periodicE"></span><span id="sphiros::SpatialSolverConfig::periodic__std::vector:PeriodicAxis:"></span><span class="target" id="structsphiros_1_1SpatialSolverConfig_1ad9c03667b27d1dc24f28546ac8a89078"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros12PeriodicAxisE" title="sphiros::PeriodicAxis"><span class="n"><span class="pre">PeriodicAxis</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">periodic</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros19SpatialSolverConfig8periodicE" title="Link to this definition"></a><br /></dt>
+<dd><p>the periodic axes </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros19SpatialSolverConfig4commE">
+<span id="_CPPv3N7sphiros19SpatialSolverConfig4commE"></span><span id="_CPPv2N7sphiros19SpatialSolverConfig4commE"></span><span id="sphiros::SpatialSolverConfig::comm__MPI_Comm"></span><span class="target" id="structsphiros_1_1SpatialSolverConfig_1a01ec58ac55734fa4f18442ae90c46216"></span><span class="n"><span class="pre">MPI_Comm</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">comm</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">MPI_COMM_SELF</span></span><a class="headerlink" href="#_CPPv4N7sphiros19SpatialSolverConfig4commE" title="Link to this definition"></a><br /></dt>
+<dd><p>the ranks sharing the <a class="reference internal" href="particles.html#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a> (the MPI halo, spec §8) </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros9RateStatsE">
+<span id="_CPPv3N7sphiros9RateStatsE"></span><span id="_CPPv2N7sphiros9RateStatsE"></span><span id="sphiros::RateStats"></span><span class="target" id="structsphiros_1_1RateStats"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RateStats</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros9RateStatsE" title="Link to this definition"></a><br /></dt>
+<dd><p>What one rate evaluation reports to the Driver. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros9RateStats15min_h_over_vsigE">
+<span id="_CPPv3N7sphiros9RateStats15min_h_over_vsigE"></span><span id="_CPPv2N7sphiros9RateStats15min_h_over_vsigE"></span><span id="sphiros::RateStats::min_h_over_vsig__Real"></span><span class="target" id="structsphiros_1_1RateStats_1a215b6cf93b897cf04bac42f55d4b5037"></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">min_h_over_vsig</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros9RateStats15min_h_over_vsigE" title="Link to this definition"></a><br /></dt>
+<dd><p>Local minimum over Owned i of h_i / v_sig,i, with v_sig,i the largest v_sig,v over i’s pairs (self pair included, so v_sig,i ≥ 2c_i). </p>
+<p>The Driver reduces it over ranks for the CFL dt. With no Owned <a class="reference internal" href="particles.html#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a> (or c = 0 at rest) it is +∞. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros9RateStats10viscous_dtE">
+<span id="_CPPv3N7sphiros9RateStats10viscous_dtE"></span><span id="_CPPv2N7sphiros9RateStats10viscous_dtE"></span><span id="sphiros::RateStats::viscous_dt__Real"></span><span class="target" id="structsphiros_1_1RateStats_1a3f18778beb5613c4ffe7aebd84f0e620"></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">viscous_dt</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">Kokkos</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Experimental</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">infinity_v</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N7sphiros9RateStats10viscous_dtE" title="Link to this definition"></a><br /></dt>
+<dd><p>Local minimum over Owned i of the viscous bound C_ν h_i²/ν_i, with ν the kinematic viscosity of i’s material model and C_ν = 0.125. </p>
+<p>+∞ with no viscous Part (<a class="reference internal" href="material_models.html#structsphiros_1_1Inviscid"><span class="std std-ref">Inviscid</span></a> has ν = 0). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16kViscousDtFactorE">
+<span id="_CPPv3N7sphiros16kViscousDtFactorE"></span><span id="_CPPv2N7sphiros16kViscousDtFactorE"></span><span id="sphiros::kViscousDtFactor__Real"></span><span class="target" id="namespacesphiros_1aef7c710750ba8f44f96fbe2e71b6f63e"></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">kViscousDtFactor</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.125</span></span><a class="headerlink" href="#_CPPv4N7sphiros16kViscousDtFactorE" title="Link to this definition"></a><br /></dt>
+<dd><p>The viscous time-step factor C_ν of dt ≤ C_ν h²/ν. </p>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros13SpatialSolverE">
+<span id="_CPPv3I_i0_14DiscretisationI_iE0EN7sphiros13SpatialSolverE"></span><span id="_CPPv2I_i0_14DiscretisationI_iE0EN7sphiros13SpatialSolverE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Kernel</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros14DiscretisationE" title="sphiros::Discretisation"><span class="n"><span class="pre">Discretisation</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Disc</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Search</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="neighbour_search.html#_CPPv4I_iEN7sphiros9BVHSearchE" title="sphiros::BVHSearch"><span class="n"><span class="pre">BVHSearch</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classsphiros_1_1SpatialSolver"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SpatialSolver</span></span></span><a class="headerlink" href="#_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros13SpatialSolverE" title="Link to this definition"></a><br /></dt>
+<dd><p>The compressible spatial solver: computeRates runs the stages of one rate evaluation (h, the EOS, the ghost refresh, the neighbour passes for Ω, dρ/dt, dv/dt and du/dt, and the CFL bound) in place on the store, for kernel Kernel, discretisation Disc and neighbour search Search. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros13SpatialSolver13SpatialSolverERK19SpatialSolverConfigI1DE">
+<span id="_CPPv3N7sphiros13SpatialSolver13SpatialSolverERK19SpatialSolverConfigI1DE"></span><span id="_CPPv2N7sphiros13SpatialSolver13SpatialSolverERK19SpatialSolverConfigI1DE"></span><span id="sphiros::SpatialSolver::SpatialSolver__SpatialSolverConfig:D:CR"></span><span class="target" id="classsphiros_1_1SpatialSolver_1a9b92b8ebebac149eb0df3b1b0be9b70e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SpatialSolver</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN7sphiros19SpatialSolverConfigE" title="sphiros::SpatialSolverConfig"><span class="n"><span class="pre">SpatialSolverConfig</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros13SpatialSolverE" title="sphiros::SpatialSolver::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">config</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros13SpatialSolver13SpatialSolverERK19SpatialSolverConfigI1DE" title="Link to this definition"></a><br /></dt>
+<dd><p>Copies the Part tables to the device and builds the ghost refresh. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros13SpatialSolver12computeRatesER9ParticlesI1DE">
+<span id="_CPPv3N7sphiros13SpatialSolver12computeRatesER9ParticlesI1DE"></span><span id="_CPPv2N7sphiros13SpatialSolver12computeRatesER9ParticlesI1DE"></span><span id="sphiros::SpatialSolver::computeRates__Particles:D:R"></span><span class="target" id="classsphiros_1_1SpatialSolver_1a3986678f40baccbb91a0952a2e87a2d3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N7sphiros9RateStatsE" title="sphiros::RateStats"><span class="n"><span class="pre">RateStats</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeRates</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros13SpatialSolverE" title="sphiros::SpatialSolver::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particles</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros13SpatialSolver12computeRatesER9ParticlesI1DE" title="Link to this definition"></a><br /></dt>
+<dd><p>One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt, dv/dt, du/dt of the Owned <a class="reference internal" href="particles.html#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a>, and rebuilds the ghosts. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK7sphiros13SpatialSolver15fillThermoStateERK9ParticlesI1DE">
+<span id="_CPPv3NK7sphiros13SpatialSolver15fillThermoStateERK9ParticlesI1DE"></span><span id="_CPPv2NK7sphiros13SpatialSolver15fillThermoStateERK9ParticlesI1DE"></span><span id="sphiros::SpatialSolver::fillThermoState__Particles:D:CRC"></span><span class="target" id="classsphiros_1_1SpatialSolver_1a474f34c8156cc20227edca3821d1db91"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fillThermoState</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros13SpatialSolverE" title="sphiros::SpatialSolver::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particles</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK7sphiros13SpatialSolver15fillThermoStateERK9ParticlesI1DE" title="Link to this definition"></a><br /></dt>
+<dd><p>Fills temperature and void_fraction of the Owned <a class="reference internal" href="particles.html#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a> from their Parts’ EOS (0 where an EOS knows neither), when the store has the thermo group: the output writes them right after. </p>
+<p>The store is const as the observers see it; the fields are written through their View handles. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK7sphiros13SpatialSolver7projectER9ParticlesI1DE14ProjectionMode">
+<span id="_CPPv3NK7sphiros13SpatialSolver7projectER9ParticlesI1DE14ProjectionMode"></span><span id="_CPPv2NK7sphiros13SpatialSolver7projectER9ParticlesI1DE14ProjectionMode"></span><span id="sphiros::SpatialSolver::project__Particles:D:R.ProjectionModeC"></span><span class="target" id="classsphiros_1_1SpatialSolver_1a6371171d337df4bdc886054f5196202f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">project</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0_14DiscretisationI_iE0EN7sphiros13SpatialSolverE" title="sphiros::SpatialSolver::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&amp;</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros14ProjectionModeE" title="sphiros::ProjectionMode"><span class="n"><span class="pre">ProjectionMode</span></span></a><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK7sphiros13SpatialSolver7projectER9ParticlesI1DE14ProjectionMode" title="Link to this definition"></a><br /></dt>
+<dd><p>Forwards to each Part’s material model (spec §4.4). </p>
+<p><a class="reference internal" href="material_models.html#structsphiros_1_1Inviscid"><span class="std std-ref">Inviscid</span></a> has no projection, so this does nothing until a model with has_projection exists. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ghosts.html" class="btn btn-neutral float-left" title="ghosts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="time_integrators.html" class="btn btn-neutral float-right" title="time_integrators" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

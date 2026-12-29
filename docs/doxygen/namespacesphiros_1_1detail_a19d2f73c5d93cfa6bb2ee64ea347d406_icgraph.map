@@ -1,0 +1,7 @@
+<map id="sphiros::detail::separation" name="sphiros::detail::separation">
+<area shape="rect" id="Node000001" title="x_ij = x_i − x_j and r² = |x_ij|² from the position View." alt="" coords="256,45,447,70"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1BruteForcePairs.html#a70b6e9b0ae2bda99bdc2e325be1f55dc" title="Tests every j against Owned Particle i." alt="" coords="11,5,203,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="242,46,202,41,203,35,243,40"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1detail_1_1PairCallback.html#a0f8f43d399e0e1e19d0503c71b224fed" title="Calls f for the match of query predicate (Particle i) with leaf j." alt="" coords="5,69,208,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="243,74,209,79,208,73,242,69"/>
+</map>

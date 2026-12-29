@@ -1,0 +1,5 @@
+<map id="sphiros::io::VTKHDFStaging::writeFields" name="sphiros::io::VTKHDFStaging::writeFields">
+<area shape="rect" id="Node000001" title="As write, for any field io can write as point data (writablePointData): a checkpoint&#39;s fields." alt="" coords="252,5,451,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a57f5136c9eb4c9c8f4e025e00e1bff81" title="Writes the Owned Particles of particles to path: x, global id and part_id, then fields in the given o..." alt="" coords="5,5,204,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,28,204,28,204,23,238,23"/>
+</map>

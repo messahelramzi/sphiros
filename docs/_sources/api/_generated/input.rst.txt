@@ -1,0 +1,51 @@
+``input``
+=========
+
+The strict YAML parser, the parsed input and the initial Particles.
+
+``input/initial_particles.hpp``
+-------------------------------
+
+.. doxygenfunction:: sphiros::input::particleOptions
+
+.. doxygenfunction:: sphiros::input::buildParticles
+
+``input/parse.cpp``
+-------------------
+
+.. doxygenfunction:: sphiros::input::parse
+
+.. doxygenfunction:: sphiros::input::parseFile
+
+``input/simulation_input.hpp``
+------------------------------
+
+.. doxygenclass:: sphiros::input::InputError
+
+.. doxygenstruct:: sphiros::input::SimulationInfo
+
+.. doxygenstruct:: sphiros::input::PartInfo
+
+.. doxygenstruct:: sphiros::input::LatticeRegion
+
+.. doxygenstruct:: sphiros::input::FilePart
+
+.. doxygenstruct:: sphiros::input::FileSource
+
+.. doxygenenum:: sphiros::input::InitialDensityMethod
+
+.. doxygenstruct:: sphiros::input::InitialDensity
+
+.. doxygenstruct:: sphiros::input::SolverConfig
+
+.. doxygenstruct:: sphiros::input::TimeIntegration
+
+.. doxygenstruct:: sphiros::input::MirrorPlane
+
+.. doxygenstruct:: sphiros::input::Every
+
+.. doxygenstruct:: sphiros::input::OutputConfig
+
+.. doxygenstruct:: sphiros::input::CheckpointConfig
+
+.. doxygenstruct:: sphiros::input::SimulationInput

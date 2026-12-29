@@ -1,0 +1,240 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/input/simulation_input.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/input">src/input</a> - simulation_input.hpp</td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">7</td>
+            <td class="headerCovTableEntry">7</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// What a validated input file describes (spec §10): the host-side result of input::parse. Every name</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// is resolved: EOS and material-model instances live in their TypeTables and Parts refer to them by</span>
+<span id="L4"><span class="lineNum">       4</span>              : /// (tag, slot); Parts are numbered densely in input order (`part_id`).</span>
+<span id="L5"><span class="lineNum">       5</span>              : #pragma once</span>
+<span id="L6"><span class="lineNum">       6</span>              : </span>
+<span id="L7"><span class="lineNum">       7</span>              : #include &lt;cstdint&gt;</span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;map&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : #include &lt;optional&gt;</span>
+<span id="L10"><span class="lineNum">      10</span>              : #include &lt;stdexcept&gt;</span>
+<span id="L11"><span class="lineNum">      11</span>              : #include &lt;string&gt;</span>
+<span id="L12"><span class="lineNum">      12</span>              : #include &lt;vector&gt;</span>
+<span id="L13"><span class="lineNum">      13</span>              : </span>
+<span id="L14"><span class="lineNum">      14</span>              : #include &quot;common/choices.hpp&quot;</span>
+<span id="L15"><span class="lineNum">      15</span>              : #include &quot;common/dissipation.hpp&quot;</span>
+<span id="L16"><span class="lineNum">      16</span>              : #include &quot;common/periodic.hpp&quot;</span>
+<span id="L17"><span class="lineNum">      17</span>              : #include &quot;common/real.hpp&quot;</span>
+<span id="L18"><span class="lineNum">      18</span>              : #include &quot;common/type_table.hpp&quot;</span>
+<span id="L19"><span class="lineNum">      19</span>              : #include &quot;eos/eos_types.hpp&quot;</span>
+<span id="L20"><span class="lineNum">      20</span>              : #include &quot;material_models/material_model_types.hpp&quot;</span>
+<span id="L21"><span class="lineNum">      21</span>              : #include &quot;particles/field_descriptors.hpp&quot;</span>
+<span id="L22"><span class="lineNum">      22</span>              : </span>
+<span id="L23"><span class="lineNum">      23</span>              : namespace sphiros::input {</span>
+<span id="L24"><span class="lineNum">      24</span>              : </span>
+<span id="L25"><span class="lineNum">      25</span>              : /// A start-up error in the input. The message names the file, the entry and the key (spec §10).</span>
+<span id="L26"><span class="lineNum">      26</span>              : class InputError : public std::runtime_error {</span>
+<span id="L27"><span class="lineNum">      27</span>              :    public:</span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">          51 :     using std::runtime_error::runtime_error;</span></span>
+<span id="L29"><span class="lineNum">      29</span>              : };</span>
+<span id="L30"><span class="lineNum">      30</span>              : </span>
+<span id="L31"><span class="lineNum">      31</span>              : /// The `simulation` section.</span>
+<span id="L32"><span class="lineNum">      32</span>              : struct SimulationInfo {</span>
+<span id="L33"><span class="lineNum">      33</span>              :     std::string name;   ///&lt; the run's name</span>
+<span id="L34"><span class="lineNum">      34</span>              :     int dimension = 0;  ///&lt; D: 1, 2 or 3</span>
+<span id="L35"><span class="lineNum">      35</span>              :     std::string units;  ///&lt; free-text label, copied into output metadata</span>
+<span id="L36"><span class="lineNum">      36</span>              : };</span>
+<span id="L37"><span class="lineNum">      37</span>              : </span>
+<span id="L38"><span class="lineNum">      38</span>              : /// One entry of `parts`: a set of Particles sharing an EOS instance and a material model instance.</span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">         335 : struct PartInfo {</span></span>
+<span id="L40"><span class="lineNum">      40</span>              :     std::string name;                 ///&lt; the Part's name, referred to by `particles`</span>
+<span id="L41"><span class="lineNum">      41</span>              :     std::string eos_name;             ///&lt; the name of its `eos` entry</span>
+<span id="L42"><span class="lineNum">      42</span>              :     std::string material_model_name;  ///&lt; the name of its `material_models` entry</span>
+<span id="L43"><span class="lineNum">      43</span>              :     TypeRef eos;                      ///&lt; its EOS instance in SimulationInput::eos</span>
+<span id="L44"><span class="lineNum">      44</span>              :     TypeRef material_model;           ///&lt; its material model instance in SimulationInput::material_models</span>
+<span id="L45"><span class="lineNum">      45</span>              : };</span>
+<span id="L46"><span class="lineNum">      46</span>              : </span>
+<span id="L47"><span class="lineNum">      47</span>              : /// One lattice region: Particles at the cell centres lo + (i + ½)·spacing of a box (spec §10).</span>
+<span id="L48"><span class="lineNum">      48</span>              : struct LatticeRegion {</span>
+<span id="L49"><span class="lineNum">      49</span>              :     int part_id = -1;          ///&lt; the Part of its Particles</span>
+<span id="L50"><span class="lineNum">      50</span>              :     std::vector&lt;Real&gt; lo;      ///&lt; the box's lower corner, D components</span>
+<span id="L51"><span class="lineNum">      51</span>              :     std::vector&lt;Real&gt; hi;      ///&lt; the box's upper corner, D components</span>
+<span id="L52"><span class="lineNum">      52</span>              :     Real spacing = 0;          ///&lt; the lattice spacing</span>
+<span id="L53"><span class="lineNum">      53</span>              :     Real rho = 0;              ///&lt; density</span>
+<span id="L54"><span class="lineNum">      54</span>              :     Real u   = 0;  ///&lt; specific internal energy; the EOS gives the pressure</span>
+<span id="L55"><span class="lineNum">      55</span>              :     std::vector&lt;Real&gt; v;  ///&lt; D components</span>
+<span id="L56"><span class="lineNum">      56</span>              : };</span>
+<span id="L57"><span class="lineNum">      57</span>              : </span>
+<span id="L58"><span class="lineNum">      58</span>              : /// A Part of a VTKHDF initial-Particle file (ADR 0010): its constant mass.</span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          15 : struct FilePart {</span></span>
+<span id="L60"><span class="lineNum">      60</span>              :     int part_id = -1;  ///&lt; the SPHiros Part the file Part maps to</span>
+<span id="L61"><span class="lineNum">      61</span>              :     Real mass   = 0;   ///&lt; the mass of each of its Particles</span>
+<span id="L62"><span class="lineNum">      62</span>              : };</span>
+<span id="L63"><span class="lineNum">      63</span>              : </span>
+<span id="L64"><span class="lineNum">      64</span>              : /// A VTKHDF initial-Particle file (ADR 0010).</span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">          15 : struct FileSource {</span></span>
+<span id="L66"><span class="lineNum">      66</span>              :     std::string path;        ///&lt; as written in the input, relative paths resolved against its directory</span>
+<span id="L67"><span class="lineNum">      67</span>              :     std::string part_field;  ///&lt; point-data array holding each Particle's file Part id</span>
+<span id="L68"><span class="lineNum">      68</span>              :     std::map&lt;std::int64_t, FilePart&gt; part_map;  ///&lt; file Part id → its Part and mass</span>
+<span id="L69"><span class="lineNum">      69</span>              : };</span>
+<span id="L70"><span class="lineNum">      70</span>              : </span>
+<span id="L71"><span class="lineNum">      71</span>              : using sphiros::Dissipation;</span>
+<span id="L72"><span class="lineNum">      72</span>              : </span>
+<span id="L73"><span class="lineNum">      73</span>              : /// How the initial densities are set: `none` keeps the input's, `summation` recomputes them by the SPH</span>
+<span id="L74"><span class="lineNum">      74</span>              : /// density sum, consistent with h.</span>
+<span id="L75"><span class="lineNum">      75</span>              : enum class InitialDensityMethod { none, summation };</span>
+<span id="L76"><span class="lineNum">      76</span>              : </span>
+<span id="L77"><span class="lineNum">      77</span>              : /// `solver.initial_density`.</span>
+<span id="L78"><span class="lineNum">      78</span>              : struct InitialDensity {</span>
+<span id="L79"><span class="lineNum">      79</span>              :     InitialDensityMethod method = InitialDensityMethod::none;  ///&lt; none or summation</span>
+<span id="L80"><span class="lineNum">      80</span>              :     bool shepard                = true;     ///&lt; apply the Shepard filter after the Newton solve</span>
+<span id="L81"><span class="lineNum">      81</span>              :     Real tolerance              = 1.0e-10;  ///&lt; the relative tolerance of the Newton solve for h</span>
+<span id="L82"><span class="lineNum">      82</span>              :     int max_iterations          = 50;       ///&lt; the Newton solve's iteration limit</span>
+<span id="L83"><span class="lineNum">      83</span>              : };</span>
+<span id="L84"><span class="lineNum">      84</span>              : </span>
+<span id="L85"><span class="lineNum">      85</span>              : /// The `solver` section.</span>
+<span id="L86"><span class="lineNum">      86</span>              : struct SolverConfig {</span>
+<span id="L87"><span class="lineNum">      87</span>              :     Discretisation discretisation = Discretisation::number_density;  ///&lt; the SPH discretisation</span>
+<span id="L88"><span class="lineNum">      88</span>              :     int kernel                    = -1;  ///&lt; index in KernelTypes</span>
+<span id="L89"><span class="lineNum">      89</span>              :     Real eta                      = 1.2;  ///&lt; the smoothing-length factor η: h = η (m/ρ)^{1/D}</span>
+<span id="L90"><span class="lineNum">      90</span>              :     Dissipation dissipation;              ///&lt; the artificial dissipation's coefficients</span>
+<span id="L91"><span class="lineNum">      91</span>              :     InitialDensity initial_density;       ///&lt; how the initial densities are set</span>
+<span id="L92"><span class="lineNum">      92</span>              : };</span>
+<span id="L93"><span class="lineNum">      93</span>              : </span>
+<span id="L94"><span class="lineNum">      94</span>              : /// The `time_integration` section.</span>
+<span id="L95"><span class="lineNum">      95</span>              : struct TimeIntegration {</span>
+<span id="L96"><span class="lineNum">      96</span>              :     Integrator scheme = Integrator::leapfrog;  ///&lt; the time integrator</span>
+<span id="L97"><span class="lineNum">      97</span>              :     Real end_time     = 0;                     ///&lt; the time the run stops at</span>
+<span id="L98"><span class="lineNum">      98</span>              :     std::optional&lt;Real&gt; dt;   ///&lt; exactly one of dt and cfl</span>
+<span id="L99"><span class="lineNum">      99</span>              :     std::optional&lt;Real&gt; cfl;  ///&lt; the CFL number of the variable time step</span>
+<span id="L100"><span class="lineNum">     100</span>              :     std::optional&lt;std::int64_t&gt; max_steps;  ///&lt; a step limit, if any</span>
+<span id="L101"><span class="lineNum">     101</span>              :     /// A dt below this (or NaN) stops the run with a checkpoint to debug from (user, 2026-12-25).</span>
+<span id="L102"><span class="lineNum">     102</span>              :     Real dt_min = 1.0e-30;</span>
+<span id="L103"><span class="lineNum">     103</span>              : };</span>
+<span id="L104"><span class="lineNum">     104</span>              : </span>
+<span id="L105"><span class="lineNum">     105</span>              : /// One entry of `boundaries.mirror_planes`.</span>
+<span id="L106"><span class="lineNum">     106</span>              : struct MirrorPlane {</span>
+<span id="L107"><span class="lineNum">     107</span>              :     std::vector&lt;Real&gt; point;   ///&lt; a point on the plane, D components</span>
+<span id="L108"><span class="lineNum">     108</span>              :     std::vector&lt;Real&gt; normal;  ///&lt; the outward unit normal, D components</span>
+<span id="L109"><span class="lineNum">     109</span>              :     MirrorType type = MirrorType::slip;  ///&lt; slip or stick</span>
+<span id="L110"><span class="lineNum">     110</span>              :     std::vector&lt;Real&gt; velocity;  ///&lt; a stick wall's tangential velocity, D components (0 if not given)</span>
+<span id="L111"><span class="lineNum">     111</span>              : };</span>
+<span id="L112"><span class="lineNum">     112</span>              : </span>
+<span id="L113"><span class="lineNum">     113</span>              : /// Exactly one of steps and time.</span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">         304 : struct Every {</span></span>
+<span id="L115"><span class="lineNum">     115</span>              :     std::optional&lt;std::int64_t&gt; steps;  ///&lt; every this many steps</span>
+<span id="L116"><span class="lineNum">     116</span>              :     std::optional&lt;Real&gt; time;           ///&lt; at every multiple of this time</span>
+<span id="L117"><span class="lineNum">     117</span>              : };</span>
+<span id="L118"><span class="lineNum">     118</span>              : </span>
+<span id="L119"><span class="lineNum">     119</span>              : /// The `output` section.</span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">         324 : struct OutputConfig {</span></span>
+<span id="L121"><span class="lineNum">     121</span>              :     std::string prefix;  ///&lt; the files' path prefix</span>
+<span id="L122"><span class="lineNum">     122</span>              :     Every every;         ///&lt; when to write</span>
+<span id="L123"><span class="lineNum">     123</span>              :     std::vector&lt;FieldId&gt; fields;  ///&lt; selected fields; x, global id and part_id are always written</span>
+<span id="L124"><span class="lineNum">     124</span>              : };</span>
+<span id="L125"><span class="lineNum">     125</span>              : </span>
+<span id="L126"><span class="lineNum">     126</span>              : /// The `checkpoint` section.</span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">        1116 : struct CheckpointConfig {</span></span>
+<span id="L128"><span class="lineNum">     128</span>              :     std::string prefix;  ///&lt; the files' path prefix</span>
+<span id="L129"><span class="lineNum">     129</span>              :     Every every;         ///&lt; when to write (at most one of steps and time)</span>
+<span id="L130"><span class="lineNum">     130</span>              :     int keep = 2;        ///&lt; how many of the latest checkpoints are kept</span>
+<span id="L131"><span class="lineNum">     131</span>              : };</span>
+<span id="L132"><span class="lineNum">     132</span>              : </span>
+<span id="L133"><span class="lineNum">     133</span>              : /// A whole parsed and validated input file.</span>
+<span id="L134"><span class="lineNum">     134</span>              : struct SimulationInput {</span>
+<span id="L135"><span class="lineNum">     135</span>              :     std::string file;  ///&lt; label used in error messages</span>
+<span id="L136"><span class="lineNum">     136</span>              :     SimulationInfo simulation;           ///&lt; `simulation`</span>
+<span id="L137"><span class="lineNum">     137</span>              :     EOSTable eos;                        ///&lt; the `eos` instances, by type</span>
+<span id="L138"><span class="lineNum">     138</span>              :     MaterialModelTable material_models;  ///&lt; the `material_models` instances, by type</span>
+<span id="L139"><span class="lineNum">     139</span>              :     std::vector&lt;PartInfo&gt; parts;  ///&lt; indexed by part_id</span>
+<span id="L140"><span class="lineNum">     140</span>              :     std::vector&lt;LatticeRegion&gt; lattice;     ///&lt; `particles.lattice`</span>
+<span id="L141"><span class="lineNum">     141</span>              :     std::optional&lt;FileSource&gt; file_source;  ///&lt; `particles.file`</span>
+<span id="L142"><span class="lineNum">     142</span>              :     SolverConfig solver;                    ///&lt; `solver`</span>
+<span id="L143"><span class="lineNum">     143</span>              :     TimeIntegration time;                   ///&lt; `time_integration`</span>
+<span id="L144"><span class="lineNum">     144</span>              :     std::vector&lt;MirrorPlane&gt; mirror_planes;  ///&lt; `boundaries.mirror_planes`</span>
+<span id="L145"><span class="lineNum">     145</span>              :     std::vector&lt;PeriodicAxis&gt; periodic;      ///&lt; `boundaries.periodic`</span>
+<span id="L146"><span class="lineNum">     146</span>              :     std::optional&lt;OutputConfig&gt; output;          ///&lt; `output`, if given</span>
+<span id="L147"><span class="lineNum">     147</span>              :     std::optional&lt;CheckpointConfig&gt; checkpoint;  ///&lt; `checkpoint`, if given</span>
+<span id="L148"><span class="lineNum">     148</span>              : };</span>
+<span id="L149"><span class="lineNum">     149</span>              : </span>
+<span id="L150"><span class="lineNum">     150</span>              : /// Parses and validates YAML text. `file` labels error messages; `base_dir` resolves relative paths.</span>
+<span id="L151"><span class="lineNum">     151</span>              : SimulationInput parse(const std::string&amp; yaml_text, const std::string&amp; file, const std::string&amp; base_dir = &quot;.&quot;);</span>
+<span id="L152"><span class="lineNum">     152</span>              : </span>
+<span id="L153"><span class="lineNum">     153</span>              : /// Reads and parses an input file.</span>
+<span id="L154"><span class="lineNum">     154</span>              : SimulationInput parseFile(const std::string&amp; path);</span>
+<span id="L155"><span class="lineNum">     155</span>              : </span>
+<span id="L156"><span class="lineNum">     156</span>              : }  // namespace sphiros::input</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

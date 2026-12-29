@@ -1,0 +1,9 @@
+<map id="sphiros::detail::BruteForcePairs::operator()" name="sphiros::detail::BruteForcePairs::operator()">
+<area shape="rect" id="Node000001" title="Tests every j against Owned Particle i." alt="" coords="5,35,197,75"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ad2bee1c93e3be00cceee812fa49d4da1" title="The symmetric neighbour criterion d &lt; max(r_i, r_j), on squared distances (ADR 0008)." alt="" coords="245,5,449,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,41,231,36,232,42,198,46"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#a19d2f73c5d93cfa6bb2ee64ea347d406" title="x_ij = x_i − x_j and r² = |x_ij|² from the position View." alt="" coords="252,70,443,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="198,63,239,68,238,73,197,68"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#a080f70592073461348bec2622a0c32f1" title="|v|²." alt="" coords="497,70,708,95"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="443,80,483,80,483,85,443,85"/>
+</map>

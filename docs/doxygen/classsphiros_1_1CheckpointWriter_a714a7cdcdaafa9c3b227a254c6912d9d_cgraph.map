@@ -1,0 +1,24 @@
+<map id="sphiros::CheckpointWriter::observer" name="sphiros::CheckpointWriter::observer">
+<area shape="rect" id="Node000001" title="The observer for the time loop: writes when due." alt="" coords="5,124,196,164"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1CheckpointWriter.html#aec6e16aecc81220c579e0b4ae00e9a09" title="Whether a checkpoint is due at c (and, by time, moves on to the next multiple)." alt="" coords="244,70,467,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,121,288,96,289,101,185,127"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1CheckpointWriter.html#a9f2d234fb7a2b1fbf9a3014105cb5ffe" title="Writes the checkpoint of particles at clock and removes the oldest beyond keep." alt="" coords="260,184,451,224"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="187,161,257,178,256,183,186,167"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1CheckpointWriter.html#ab052b77921837af8dc09492d7a1e85e4" title="The k of the first multiple kτ after t." alt="" coords="527,5,717,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="415,67,515,46,516,51,416,73"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1CheckpointWriter.html#a52325ec4f8ef109fd026301a45f7933d" title="The tolerance on t when comparing it with a multiple of τ: 1e&#45;9 τ." alt="" coords="777,19,968,59"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="467,74,729,55,763,51,764,56,730,60,467,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="718,28,764,30,764,36,717,33"/>
+<area shape="rect" id="Node000006" href="$namespacesphiros_1_1detail.html#ae43bd5dd34ee9cba885cb989db9018bf" title="The point&#45;data fields of a checkpoint: the allocated checkpoint fields other than those io always wri..." alt="" coords="525,120,719,160"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="439,181,524,161,526,166,440,187"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1Particles.html#a31363590aabb26242e95f46de88f5503" title="the options it was built with" alt="" coords="556,184,688,224"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="451,201,542,201,542,207,451,207"/>
+<area shape="rect" id="Node000010" href="$classsphiros_1_1CheckpointWriter.html#a62c849b1b1bb6ca0dd889bfa93b6508d" title="The file of the checkpoint at step." alt="" coords="527,248,717,288"/>
+<area shape="poly" id="edge10_Node000005_Node000010" title=" " alt="" coords="440,221,526,242,524,247,439,227"/>
+<area shape="rect" id="Node000011" href="$namespacesphiros_1_1detail.html#a16196f3ce34ea55c2f9dd77dcd203867" title="A checkpoint of an evolved&#45;stress store would need history, which io does not write yet." alt="" coords="515,312,729,352"/>
+<area shape="poly" id="edge11_Node000005_Node000011" title=" " alt="" coords="387,222,445,260,516,298,534,305,532,310,514,302,442,264,384,227"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="807,108,939,148"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="719,133,793,129,793,134,719,138"/>
+<area shape="rect" id="Node000008" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11)." alt="" coords="791,173,954,198"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="719,155,789,168,788,173,718,160"/>
+</map>

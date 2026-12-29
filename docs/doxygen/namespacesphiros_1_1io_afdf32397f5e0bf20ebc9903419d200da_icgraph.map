@@ -1,0 +1,10 @@
+<map id="sphiros::io::writablePointData" name="sphiros::io::writablePointData">
+<area shape="rect" id="Node000001" title="Whether io writes a field as point data when asked: the Selectable fields (output) and the other real..." alt="" coords="499,80,713,105"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1io_1_1anonymous__namespace_02vtkhdf__writer_8cpp_03.html#ab5e4b7fe10f5895c461431b38ad41812" title="The decl_hdf5 configuration." alt="" coords="252,29,451,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="502,81,451,73,451,68,503,75"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a5b711655fa709cbf0adc55f258f2d6df" title="As write, for any field io can write as point data (writablePointData): a checkpoint&#39;s fields." alt="" coords="252,109,451,149"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="503,110,451,117,451,112,502,105"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="392,18,378,11,351,8,329,10,315,15,309,21,309,29,304,29,304,19,312,10,328,5,351,3,379,6,395,14"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a57f5136c9eb4c9c8f4e025e00e1bff81" title="Writes the Owned Particles of particles to path: x, global id and part_id, then fields in the given o..." alt="" coords="5,109,204,149"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="238,131,204,131,204,126,238,126"/>
+</map>

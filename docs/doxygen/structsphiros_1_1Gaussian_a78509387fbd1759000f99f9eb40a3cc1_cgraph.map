@@ -1,0 +1,11 @@
+<map id="sphiros::Gaussian::WImpl" name="sphiros::Gaussian::WImpl">
+<area shape="rect" id="Node000001" title="W at distance r with smoothing length h; exactly 0 for r ≥ 3h." alt="" coords="5,27,151,67"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#a699684def348aacb95087d14095a90d6" title="h^N for a small compile&#45;time N ≥ 0." alt="" coords="199,5,352,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,34,184,29,185,34,151,39"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1Gaussian.html#a2d4112f29bf5664c2b653534aa270021" title="σ_D exp(−q²) inside the support (r &lt; κh), exactly 0 at and beyond it." alt="" coords="203,55,348,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,55,190,61,189,66,150,60"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1Gaussian.html#a329e6c63414ef012d9c2307fbe211a26" title="1 / Z_D: Z_1 = √π erf 3, Z_2 = π (1 − e⁻⁹), Z_3 = π^{3/2} erf 3 − 6π e⁻⁹ (erf is not constexpr,..." alt="" coords="431,26,576,66"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="348,63,416,54,417,60,349,69"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1detail.html#a292f1d6622f4e7eed3e62b21f639f82e" title="1 inside the support (r &lt; κh), 0 at and beyond it; a select, not a branch." alt="" coords="400,91,607,116"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="349,82,387,86,386,92,348,87"/>
+</map>

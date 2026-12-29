@@ -1,0 +1,11 @@
+<map id="sphiros::PeriodicGhosts::copyHaloFields" name="sphiros::PeriodicGhosts::copyHaloFields">
+<area shape="rect" id="Node000001" title="Copies the fields of halo point point from each image&#39;s source into the image, all but x (shifted by ..." alt="" coords="5,37,180,77"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="228,5,360,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,41,214,35,215,41,181,46"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="228,69,360,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,69,215,74,214,79,180,74"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="408,69,540,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="360,87,394,87,394,92,360,92"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1Particles.html#ace2c6348bbf180c6ab1016a598c1d368" title="The View of field Id, checked against its descriptor&#39;s FieldKind." alt="" coords="588,69,720,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="540,87,574,87,574,92,540,92"/>
+</map>

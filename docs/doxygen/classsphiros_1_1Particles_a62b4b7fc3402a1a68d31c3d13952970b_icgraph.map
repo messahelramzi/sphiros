@@ -1,0 +1,20 @@
+<map id="sphiros::Particles::field" name="sphiros::Particles::field">
+<area shape="rect" id="Node000001" title="The View of field Id." alt="" coords="656,131,788,171"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#acf1d5126b3c43ed95fbef1f60434c2b4" title="Ensures room for n Particles, growing every allocated field together to max(n, kGrowthFactor × capaci..." alt="" coords="476,67,608,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="651,129,598,109,600,104,653,124"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1Particles.html#a488096cea39325cd11ca7a5bab641a4e" title="An empty store with room for capacity Particles; options selects the optional field groups." alt="" coords="476,131,608,171"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="642,153,608,153,608,148,642,148"/>
+<area shape="rect" id="Node000010" href="$classsphiros_1_1Particles.html#a06178d3cfd048b3ad94aa0e7aa45bc7e" title="Reorders the Owned Particles: the Particle in slot perm(i) moves to slot i, every allocated field tog..." alt="" coords="476,195,608,235"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="653,178,600,197,598,192,651,173"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1MirrorGhosts.html#a7066936bf5fb4a8068c5cf94da4ce47b" title="Halo point 1: appends mirror ghosts of every Particle in [0, size()) within κh_max of a plane,..." alt="" coords="250,5,411,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,66,399,48,401,43,463,61"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1PeriodicGhosts.html#a8ec0b6964569ae4443df4166cf572730" title="Halo point 1: appends the images of every Particle in [0, size()) within reach of a periodic face,..." alt="" coords="243,69,418,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="462,90,418,91,418,86,462,85"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros.html#a28fdf83df56074c32e8705d13961b322" title="Distributes the Owned Particles of every rank of comm in equal space&#45;filling&#45;curve blocks." alt="" coords="265,137,397,162"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="464,113,429,124,377,139,375,134,427,119,462,108"/>
+<area shape="rect" id="Node000006" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="5,160,185,200"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="251,162,186,171,185,166,251,157"/>
+<area shape="rect" id="Node000011" href="$namespacesphiros.html#a7b5b05e98ceeaa2faa2ed7dbbe7caddf" title="Permutes every field of the Owned Particles so they are ordered by part_id, then by the Morton code o..." alt="" coords="233,191,428,217"/>
+<area shape="poly" id="edge8_Node000010_Node000011" title=" " alt="" coords="462,213,428,212,428,206,463,208"/>
+<area shape="poly" id="edge9_Node000011_Node000006" title=" " alt="" coords="219,195,185,192,186,187,220,190"/>
+</map>

@@ -1,0 +1,32 @@
+<map id="sphiros::io::VTKHDFStaging::writeFields" name="sphiros::io::VTKHDFStaging::writeFields">
+<area shape="rect" id="Node000001" title="As write, for any field io can write as point data (writablePointData): a checkpoint&#39;s fields." alt="" coords="5,235,204,275"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="293,5,425,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,233,133,195,163,147,203,98,250,55,279,40,282,45,254,60,207,101,168,150,138,198,118,236"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros.html#a59fed797accdace99592ca131182fc73" title="The descriptor of a field." alt="" coords="557,159,699,185"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="191,232,252,220,406,196,543,179,544,184,407,201,252,225,192,237"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="293,69,425,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="121,233,175,176,211,146,251,119,280,106,282,111,253,124,214,150,178,180,125,236"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a858107161eb040eda875cbb92bae0be3" title="The persistent host mirror of view, recreated only when the store&#39;s allocation changed,..." alt="" coords="529,292,727,332"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="188,272,252,284,389,299,515,306,515,311,388,304,252,289,187,277"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="293,235,425,275"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="204,252,280,252,280,257,204,257"/>
+<area shape="rect" id="Node000010" href="$namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding (spec §11):..." alt="" coords="515,410,741,435"/>
+<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="121,273,142,303,173,338,210,373,253,399,319,421,388,432,456,436,519,434,519,439,456,441,388,438,318,426,251,404,207,377,169,342,138,306,117,276"/>
+<area shape="rect" id="Node000011" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#ae21d3791a3b9b621317c96de7fb6e7dc" title="The first n rows of a real field, row&#45;major and padded." alt="" coords="260,349,459,389"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="143,272,253,328,287,342,285,347,251,333,140,277"/>
+<area shape="rect" id="Node000013" href="$namespacesphiros_1_1io.html#afdf32397f5e0bf20ebc9903419d200da" title="Whether io writes a field as point data when asked: the Selectable fields (output) and the other real..." alt="" coords="252,465,467,490"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="118,273,139,310,169,356,207,403,254,443,281,458,279,462,250,448,204,407,164,359,134,313,114,276"/>
+<area shape="rect" id="Node000015" href="$namespacesphiros_1_1io.html#a8ebb187c1db1605f3441d9a485ca9708" title="Writes one VTKHDF file at path, replacing it. Collective over comm." alt="" coords="267,134,451,159"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="139,232,191,204,251,176,295,161,297,166,253,181,194,209,142,237"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="562,69,694,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="425,87,548,87,548,92,425,92"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1Particles.html#ace2c6348bbf180c6ab1016a598c1d368" title="The View of field Id, checked against its descriptor&#39;s FieldKind." alt="" coords="789,69,921,109"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="694,87,776,87,776,92,694,92"/>
+<area shape="poly" id="edge10_Node000011_Node000008" title=" " alt="" coords="453,347,520,332,521,338,454,352"/>
+<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="459,386,551,405,550,410,458,392"/>
+<area shape="rect" id="Node000012" href="$namespacesphiros.html#a86cb0c169b6f0484dde0b6f3d814b727" title="Number of independent components of a symmetric D×D tensor: 1, 3, 6." alt="" coords="570,357,686,382"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="459,367,556,367,556,372,459,372"/>
+<area shape="rect" id="Node000014" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11)." alt="" coords="547,465,709,490"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="467,475,533,475,533,480,467,480"/>
+<area shape="poly" id="edge16_Node000015_Node000003" title=" " alt="" coords="452,153,543,161,543,167,451,158"/>
+</map>

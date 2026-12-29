@@ -1,0 +1,11 @@
+<map id="sphiros::PeriodicGhosts::wrap" name="sphiros::PeriodicGhosts::wrap">
+<area shape="rect" id="Node000001" title="Wraps the Owned positions into their ranges along every periodic axis." alt="" coords="5,92,180,132"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1PeriodicGhosts.html#aecb275c475f74dc2c0392892deae000a" title="Whether there is any periodic axis." alt="" coords="244,5,419,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,89,227,55,250,47,251,52,229,60,142,94"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1PeriodicGhosts.html#a23316359f17b8aa92ea4b54c05ef4588" title="The periodic axes, as device data." alt="" coords="228,70,435,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="180,99,214,94,215,100,181,104"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="265,120,397,160"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="181,120,252,128,251,133,180,125"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1detail.html#a06922e4f674a38bac108c6bfca53857b" title="x wrapped into [lo, lo + L) along every periodic axis." alt="" coords="254,185,409,210"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="135,130,229,169,259,179,257,184,227,175,133,134"/>
+</map>

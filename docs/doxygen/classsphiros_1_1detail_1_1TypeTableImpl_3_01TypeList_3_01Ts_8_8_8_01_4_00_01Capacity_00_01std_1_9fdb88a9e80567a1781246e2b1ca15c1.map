@@ -1,0 +1,9 @@
+<map id="sphiros::detail::TypeTableImpl&lt; TypeList&lt; Ts... &gt;, Capacity, std::index_sequence&lt; Is... &gt; &gt;" name="sphiros::detail::TypeTableImpl&lt; TypeList&lt; Ts... &gt;, Capacity, std::index_sequence&lt; Is... &gt; &gt;">
+<area shape="rect" id="Node000001" title="The table for TypeList&lt;Ts...&gt;, with at most Capacity instances per type." alt="" coords="797,35,1025,104"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1TypeSlots.html" title=" " alt="" coords="393,8,577,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="591,30,774,44,797,47,797,52,773,49,590,35"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1detail_1_1TypeSlots.html" title="The instances of one type. I (the type&#39;s tag) only keeps the base classes of TypeTableImpl distinct." alt="" coords="5,8,189,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="203,25,393,25,393,31,203,31"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1detail_1_1TypeTableImpl.html" title="The table behind TypeTable: one TypeSlots base per type of List, Indices being 0 … size − 1." alt="" coords="373,91,596,131"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="610,119,691,120,773,112,818,101,819,107,774,117,691,125,610,124"/>
+</map>

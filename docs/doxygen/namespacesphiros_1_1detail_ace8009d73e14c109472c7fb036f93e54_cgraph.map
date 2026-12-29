@@ -1,0 +1,5 @@
+<map id="sphiros::detail::mortonKeys" name="sphiros::detail::mortonKeys">
+<area shape="rect" id="Node000001" title="The Morton keys of the n first rows of x (host) over the box [lo, hi]." alt="" coords="5,5,205,31"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ad93f9433583a3a105a78073091cc8f97" title="The Morton key of a point with coordinates already scaled to [0, 1]." alt="" coords="253,5,447,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,15,240,15,240,21,205,21"/>
+</map>

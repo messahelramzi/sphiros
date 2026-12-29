@@ -1,0 +1,11 @@
+<map id="sphiros::detail::MaterialStress::operator()" name="sphiros::detail::MaterialStress::operator()">
+<area shape="rect" id="Node000001" title="An Owned Particle: σ_dev and the heating." alt="" coords="5,47,181,87"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1MaterialStress.html#aa380aa4ffe322e9dcc7cabe852164f5e" title="∇v of i, and σ_dev(i) written." alt="" coords="229,47,405,87"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,65,215,65,215,70,182,70"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros.html#adb7cfdaedf3049ea9acb9e626e1aef91" title="σ_dev of the material&#45;model instance ref at one point." alt="" coords="457,5,639,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="405,46,474,31,475,36,406,51"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#adb24eeb672c607b9ba1e40f45cac1615" title="τ : ∇v for a symmetric τ (SymTensor order) and a full ∇v (row&#45;major)." alt="" coords="453,55,643,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="406,65,440,65,440,70,406,70"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros.html#a86cb0c169b6f0484dde0b6f3d814b727" title="Number of independent components of a symmetric D×D tensor: 1, 3, 6." alt="" coords="490,104,606,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="406,84,477,99,476,104,405,89"/>
+</map>

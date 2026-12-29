@@ -1,0 +1,9 @@
+<map id="anonymous_namespace{sphiros::cpp}::checkpointConfig" name="anonymous_namespace{sphiros::cpp}::checkpointConfig">
+<area shape="rect" id="Node000001" title="The checkpoint configuration: the input&#39;s, or for the dt_min stop alone a prefix in the working direc..." alt="" coords="564,5,759,60"/>
+<area shape="rect" id="Node000002" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="336,13,516,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="550,35,516,35,516,30,550,30"/>
+<area shape="rect" id="Node000003" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="108,13,288,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="322,35,288,35,288,30,322,30"/>
+<area shape="rect" id="Node000004" href="$sphiros_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,20,60,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,35,60,35,60,30,94,30"/>
+</map>

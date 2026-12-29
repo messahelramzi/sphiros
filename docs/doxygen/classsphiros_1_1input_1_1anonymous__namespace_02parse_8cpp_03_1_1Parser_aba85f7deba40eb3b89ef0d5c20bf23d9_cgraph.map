@@ -1,0 +1,13 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::vector" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::vector">
+<area shape="rect" id="Node000001" title="The required D&#45;component vector parent[key]." alt="" coords="5,39,200,93"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6cde7cd1afadb7f4f9d6818692575d43" title="parent[key], which must exist." alt="" coords="491,5,685,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,57,477,38,477,43,201,62"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#adfe76ccbb32b9a83010aadde19bacccd" title="A D&#45;component vector." alt="" coords="248,71,443,125"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="201,76,235,81,234,86,200,81"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#acdbf424c75363983df1dd3d5f2ab8ca4" title="Throws InputError &quot;&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;&quot; (empty parts left out)." alt="" coords="733,71,928,125"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="686,56,721,66,719,71,685,61"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="443,95,719,95,719,101,443,101"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ab67d426737f4052055b7a3e06fcaff2a" title="n as a number." alt="" coords="491,136,685,191"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="444,122,478,131,477,136,442,127"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="685,135,719,125,721,130,686,140"/>
+</map>

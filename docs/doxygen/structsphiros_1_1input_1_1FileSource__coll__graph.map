@@ -1,0 +1,17 @@
+<map id="sphiros::input::FileSource" name="sphiros::input::FileSource">
+<area shape="rect" id="Node000001" title="A VTKHDF initial&#45;Particle file (ADR 0010)." alt="" coords="70,363,255,388"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="37,239,123,265"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,275,135,337,155,361,150,364,131,340,91,278"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,101,144,141"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="79,155,82,239,77,239,73,155"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="151,232,353,272"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="240,286,205,340,180,365,176,361,201,337,235,283"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1input_1_1FilePart.html" title="A Part of a VTKHDF initial&#45;Particle file (ADR 0010): its constant mass." alt="" coords="169,109,335,134"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="255,148,255,232,249,232,249,148"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="359,109,494,134"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="406,146,371,177,328,210,290,234,287,230,325,206,367,173,403,142"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="373,5,411,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="392,44,396,77,405,93,416,107,412,110,400,96,391,78,387,45"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="442,5,481,31"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="455,44,433,109,428,108,450,43"/>
+</map>

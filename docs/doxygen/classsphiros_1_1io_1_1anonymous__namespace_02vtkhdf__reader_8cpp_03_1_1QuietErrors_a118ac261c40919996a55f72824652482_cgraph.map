@@ -1,0 +1,5 @@
+<map id="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::QuietErrors::operator=" name="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::QuietErrors::operator=">
+<area shape="rect" id="Node000001" title="not copyable: restores once" alt="" coords="5,5,221,60"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1QuietErrors.html#a65d03ae1f327d83f1d6910b9fed3d9bd" title="Saves HDF5&#39;s error handler and switches it off." alt="" coords="269,5,492,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,30,255,30,255,35,222,35"/>
+</map>

@@ -1,0 +1,44 @@
+<map id="sphiros::PeriodicGhosts::build" name="sphiros::PeriodicGhosts::build">
+<area shape="rect" id="Node000001" title="Halo point 1: appends the images of every Particle in [0, size()) within reach of a periodic face,..." alt="" coords="5,316,180,356"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1PeriodicGhosts.html#aecb275c475f74dc2c0392892deae000a" title="Whether there is any periodic axis." alt="" coords="244,5,419,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,315,109,263,133,193,172,120,197,85,226,55,233,50,236,55,230,59,201,89,176,122,138,195,114,265,101,316"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1PeriodicGhosts.html#a23316359f17b8aa92ea4b54c05ef4588" title="The periodic axes, as device data." alt="" coords="228,70,435,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="97,315,113,271,139,215,177,156,200,129,226,106,237,99,240,103,230,110,204,133,181,159,144,217,118,273,102,317"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1PeriodicGhosts.html#a001608c060abb7be0f7dbd79baaa62c4" title="Copies the fields of halo point point from each image&#39;s source into the image, all but x (shifted by ..." alt="" coords="244,120,419,160"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="103,314,151,244,186,204,226,170,237,164,239,168,230,174,189,208,155,247,107,317"/>
+<area shape="rect" id="Node000010" href="$classsphiros_1_1Particles.html#acf1d5126b3c43ed95fbef1f60434c2b4" title="Ensures room for n Particles, growing every allocated field together to max(n, kGrowthFactor × capaci..." alt="" coords="265,184,397,224"/>
+<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="114,314,164,274,227,234,251,223,253,228,229,238,167,278,118,318"/>
+<area shape="rect" id="Node000013" href="$namespacesphiros_1_1detail.html#a9ccb3c4adf8041e67f7bad6e1ae5335b" title="The number of images of a point near the axes of mask: its non&#45;empty subsets." alt="" coords="231,249,432,274"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="144,313,227,284,260,275,262,280,229,289,145,318"/>
+<area shape="rect" id="Node000014" href="$namespacesphiros_1_1detail.html#a6fd93dec3995aebcb0879110bed51be8" title="The shift of the image for the axis subset set (a subset of the near mask)." alt="" coords="235,298,427,323"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="180,324,222,320,222,325,180,329"/>
+<area shape="rect" id="Node000015" href="$classsphiros_1_1Particles.html#aaa54b50ac1e580500634399fbb82ca16" title="the number of Ghost Particles" alt="" coords="515,351,647,391"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="180,339,501,362,501,368,180,345"/>
+<area shape="rect" id="Node000016" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="515,436,647,476"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="111,354,160,404,193,429,229,448,298,466,370,474,439,473,500,467,501,472,440,478,370,479,297,472,227,453,190,434,156,408,108,358"/>
+<area shape="rect" id="Node000017" href="$namespacesphiros_1_1detail.html#a1b91c91f088244be79d6dd3034d7cad1" title="Per periodic axis k, +1 if x is within reach of its lo face, −1 if of its hi face,..." alt="" coords="238,514,425,539"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="108,355,156,422,190,460,229,492,258,507,256,512,227,497,186,464,151,426,104,358"/>
+<area shape="rect" id="Node000018" href="$namespacesphiros_1_1detail.html#aba5f01f8df776c1965772d72e0a18426" title="The bit mask of the periodic axes a point with these sides is near." alt="" coords="238,563,425,589"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="103,355,119,397,146,450,182,504,205,529,230,550,238,555,235,560,226,554,201,533,178,508,141,453,114,399,98,357"/>
+<area shape="rect" id="Node000019" href="$classsphiros_1_1Particles.html#a09b969b5703e7946aff3fa3116928aa9" title="Sets how many slots hold Owned and Ghost Particles. Throws if they exceed capacity." alt="" coords="265,399,397,439"/>
+<area shape="poly" id="edge20_Node000001_Node000019" title=" " alt="" coords="152,353,261,392,259,397,150,359"/>
+<area shape="rect" id="Node000020" href="$classsphiros_1_1Particles.html#a323412da1ab8835de6875a697c9c1571" title="Owned plus Ghost." alt="" coords="265,613,397,653"/>
+<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="101,356,115,405,140,471,178,540,202,572,230,599,254,614,251,619,226,603,198,575,173,543,135,473,110,407,96,357"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="515,111,647,151"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="419,134,501,131,501,136,419,139"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="515,175,647,215"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="420,157,502,175,501,180,418,162"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="727,172,859,212"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="647,191,713,190,713,196,647,197"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1Particles.html#ace2c6348bbf180c6ab1016a598c1d368" title="The View of field Id, checked against its descriptor&#39;s FieldKind." alt="" coords="907,204,1039,244"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="859,201,894,207,893,213,859,206"/>
+<area shape="poly" id="edge9_Node000010_Node000005" title=" " alt="" coords="397,182,501,151,502,156,398,187"/>
+<area shape="poly" id="edge12_Node000010_Node000006" title=" " alt="" coords="397,199,501,195,501,200,398,204"/>
+<area shape="rect" id="Node000011" href="$classsphiros_1_1Particles.html#a62b4b7fc3402a1a68d31c3d13952970b" title="The View of field Id." alt="" coords="727,236,859,276"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="398,212,483,224,713,247,713,252,482,229,397,217"/>
+<area shape="rect" id="Node000012" href="$namespacesphiros_1_1detail.html#a41202fbcd38d3025dbcee05f85a1b11e" title="Grows (or shrinks) the rows of view to rows, keeping its contents and trailing extents." alt="" coords="483,290,679,315"/>
+<area shape="poly" id="edge13_Node000010_Node000012" title=" " alt="" coords="399,218,436,234,460,251,484,268,519,283,517,288,481,273,457,255,433,238,397,223"/>
+<area shape="poly" id="edge11_Node000011_Node000008" title=" " alt="" coords="859,242,893,235,894,241,859,247"/>
+<area shape="poly" id="edge21_Node000019_Node000015" title=" " alt="" coords="397,403,501,383,502,389,398,409"/>
+<area shape="poly" id="edge22_Node000019_Node000016" title=" " alt="" coords="398,426,501,442,501,447,397,431"/>
+</map>

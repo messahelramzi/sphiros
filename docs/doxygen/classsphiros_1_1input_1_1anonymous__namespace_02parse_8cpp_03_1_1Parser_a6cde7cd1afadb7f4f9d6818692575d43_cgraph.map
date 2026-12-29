@@ -1,0 +1,5 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::require" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::require">
+<area shape="rect" id="Node000001" title="parent[key], which must exist." alt="" coords="5,5,200,60"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#acdbf424c75363983df1dd3d5f2ab8ca4" title="Throws InputError &quot;&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;&quot; (empty parts left out)." alt="" coords="248,5,443,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,30,234,30,234,35,200,35"/>
+</map>

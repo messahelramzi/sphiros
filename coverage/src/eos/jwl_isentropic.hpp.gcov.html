@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/eos/jwl_isentropic.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/eos">src/eos</a> - jwl_isentropic.hpp<span style="font-size: 80%;"> (source / <a href="jwl_isentropic.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">18</td>
+            <td class="headerCovTableEntry">18</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// JWL along the Chapman–Jouguet isentrope: p = F·(A e^{−R₁V} + B e^{−R₂V} + C V^{−(1+ω)}), V = ρ₀/ρ, with</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// an optional burn fraction F (spec §4.1).</span>
+<span id="L4"><span class="lineNum">       4</span>              : #pragma once</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;Kokkos_MathematicalFunctions.hpp&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : #include &lt;Kokkos_MinMax.hpp&gt;</span>
+<span id="L8"><span class="lineNum">       8</span>              : </span>
+<span id="L9"><span class="lineNum">       9</span>              : #include &lt;array&gt;</span>
+<span id="L10"><span class="lineNum">      10</span>              : </span>
+<span id="L11"><span class="lineNum">      11</span>              : #include &quot;eos/burn_fraction.hpp&quot;</span>
+<span id="L12"><span class="lineNum">      12</span>              : #include &quot;eos/eos_base.hpp&quot;</span>
+<span id="L13"><span class="lineNum">      13</span>              : </span>
+<span id="L14"><span class="lineNum">      14</span>              : namespace sphiros {</span>
+<span id="L15"><span class="lineNum">      15</span>              : </span>
+<span id="L16"><span class="lineNum">      16</span>              : /// The JWL isentrope through the CJ state: p = F·p_s(V) with p_s = A e^{−R₁V} + B e^{−R₂V} + C V^{−(1+ω)} and</span>
+<span id="L17"><span class="lineNum">      17</span>              : /// V = ρ₀/ρ. Barotropic: p does not depend on the internal energy. F is the burn fraction</span>
+<span id="L18"><span class="lineNum">      18</span>              : /// (burn_fraction.hpp), 1 unless `v_cj` &lt; 1. c² = F dp_s/dρ + F' p_s, clamped at 0, with</span>
+<span id="L19"><span class="lineNum">      19</span>              : /// dp_s/dρ = (V/ρ)(AR₁e^{−R₁V} + BR₂e^{−R₂V} + C(1+ω)V^{−(2+ω)}).</span>
+<span id="L20"><span class="lineNum">      20</span>              : struct JWLIsentropic : EOSBase&lt;JWLIsentropic&gt; {</span>
+<span id="L21"><span class="lineNum">      21</span>              :     static constexpr const char* name = &quot;JWLIsentropic&quot;;  ///&lt; the input's `type`</span>
+<span id="L22"><span class="lineNum">      22</span>              :     /// The input keys: `rho0`, `A`, `B`, `C`, `R1`, `R2`, `omega` and `v_cj` (default 1: no burn fraction).</span>
+<span id="L23"><span class="lineNum">      23</span>              :     static constexpr std::array&lt;Param, 8&gt; params{{required(&quot;rho0&quot;), required(&quot;A&quot;), required(&quot;B&quot;), required(&quot;C&quot;),</span>
+<span id="L24"><span class="lineNum">      24</span>              :                                                   required(&quot;R1&quot;), required(&quot;R2&quot;), required(&quot;omega&quot;),</span>
+<span id="L25"><span class="lineNum">      25</span>              :                                                   optional(&quot;v_cj&quot;, 1.0)}};</span>
+<span id="L26"><span class="lineNum">      26</span>              : </span>
+<span id="L27"><span class="lineNum">      27</span>              :     Real rho0  = 0;      ///&lt; the explosive's initial density ρ₀</span>
+<span id="L28"><span class="lineNum">      28</span>              :     Real A     = 0;      ///&lt; the first pressure coefficient</span>
+<span id="L29"><span class="lineNum">      29</span>              :     Real B     = 0;      ///&lt; the second pressure coefficient</span>
+<span id="L30"><span class="lineNum">      30</span>              :     Real C     = 0;      ///&lt; the power-law coefficient</span>
+<span id="L31"><span class="lineNum">      31</span>              :     Real R1    = 0;      ///&lt; the first decay rate R₁</span>
+<span id="L32"><span class="lineNum">      32</span>              :     Real R2    = 0;      ///&lt; the second decay rate R₂</span>
+<span id="L33"><span class="lineNum">      33</span>              :     Real omega = 0;      ///&lt; the Grüneisen coefficient ω</span>
+<span id="L34"><span class="lineNum">      34</span>              :     BurnFraction burn;  ///&lt; F, from `v_cj`</span>
+<span id="L35"><span class="lineNum">      35</span>              : </span>
+<span id="L36"><span class="lineNum">      36</span>              :     JWLIsentropic() = default;  ///&lt; unset parameters (all 0)</span>
+<span id="L37"><span class="lineNum">      37</span>              :     /// Values in the order of `params`.</span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">           8 :     explicit JWLIsentropic(const std::array&lt;Real, params.size()&gt;&amp; values)</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">           8 :         : rho0(values[0]),</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">           8 :           A(values[1]),</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">           8 :           B(values[2]),</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">           8 :           C(values[3]),</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">           8 :           R1(values[4]),</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">           8 :           R2(values[5]),</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">           8 :           omega(values[6]),</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">           8 :           burn(values[7]) {}</span></span>
+<span id="L47"><span class="lineNum">      47</span>              : </span>
+<span id="L48"><span class="lineNum">      48</span>              :     /// Pressure and speed of sound at density rho; the internal energy is not used.</span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">          65 :     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real /*u*/) const {</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">          65 :         const Real v     = rho0 / rho;</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          65 :         const Real e1    = A * Kokkos::exp(-R1 * v), e2 = B * Kokkos::exp(-R2 * v);</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">          65 :         const Real power = C * Kokkos::pow(v, -(1 + omega));</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          65 :         const Real ps    = e1 + e2 + power;</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">          65 :         const Real dps_drho = v / rho * (R1 * e1 + R2 * e2 + (1 + omega) * power / v);</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          65 :         const BurnValue f   = burn.at(v, rho);</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          65 :         const Real c2       = f.F * dps_drho + f.dF_drho * ps;</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          65 :         return {f.F * ps, Kokkos::sqrt(Kokkos::max(c2, Real(0)))};</span></span>
+<span id="L58"><span class="lineNum">      58</span>              :     }</span>
+<span id="L59"><span class="lineNum">      59</span>              :     /// p does not depend on the energy: the current energy u is kept.</span>
+<span id="L60"><span class="lineNum">      60</span>              :     KOKKOS_FUNCTION Real energyFromPressureImpl(Real /*rho*/, Real /*p*/, Real u) const { return u; }</span>
+<span id="L61"><span class="lineNum">      61</span>              : };</span>
+<span id="L62"><span class="lineNum">      62</span>              : </span>
+<span id="L63"><span class="lineNum">      63</span>              : static_assert(EOSType&lt;JWLIsentropic&gt;);</span>
+<span id="L64"><span class="lineNum">      64</span>              : </span>
+<span id="L65"><span class="lineNum">      65</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

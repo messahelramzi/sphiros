@@ -1,0 +1,15 @@
+<map id="sphiros::input::parse" name="sphiros::input::parse">
+<area shape="rect" id="Node000001" title="Parses and validates YAML text. file labels error messages; base_dir resolves relative paths." alt="" coords="716,80,871,105"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1input.html#af81a6e520aca68376b341b1874c4ef46" title="Reads and parses an input file." alt="" coords="491,80,668,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="702,95,668,95,668,90,702,90"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a4e2a97b116cb819c42ee20594a33f925" title="particles: lattice regions or a VTKHDF file." alt="" coords="248,29,443,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="482,80,443,74,443,69,483,75"/>
+<area shape="rect" id="Node000005" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="255,109,435,149"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="483,110,436,118,435,112,482,105"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="384,18,370,11,345,8,325,10,311,15,305,21,305,29,300,29,300,19,308,10,323,5,345,3,372,6,387,14"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="5,29,200,84"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="234,59,200,59,200,54,234,54"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="143,18,129,11,103,8,81,10,67,15,61,21,61,29,55,29,56,19,64,10,80,5,103,3,130,6,146,14"/>
+<area shape="rect" id="Node000006" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="13,109,193,149"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="242,131,193,131,193,126,242,126"/>
+</map>

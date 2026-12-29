@@ -1,0 +1,7 @@
+<map id="sphiros::io::anonymous_namespace{vtkhdf_writer::cpp}::dataset" name="sphiros::io::anonymous_namespace{vtkhdf_writer::cpp}::dataset">
+<area shape="rect" id="Node000001" title="A dataset of values, with columns columns when columns &gt; 1." alt="" coords="252,29,451,84"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="392,18,378,11,351,8,329,10,315,15,309,21,309,29,304,29,304,19,312,10,328,5,351,3,379,6,395,14"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1io_1_1anonymous__namespace_02vtkhdf__writer_8cpp_03.html#a146ffecafd5cce7f26ca74b966d1ada2" title="Rank 0&#39;s part: the file, its groups and attributes, the per&#45;piece counts and the field data." alt="" coords="5,29,204,84"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="238,59,204,59,204,54,238,54"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="146,18,131,11,105,8,83,10,69,15,62,21,62,29,57,29,57,19,66,10,82,5,105,3,132,6,148,14"/>
+</map>

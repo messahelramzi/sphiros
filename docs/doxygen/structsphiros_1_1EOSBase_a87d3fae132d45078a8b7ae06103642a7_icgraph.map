@@ -1,0 +1,9 @@
+<map id="sphiros::EOSBase::impl" name="sphiros::EOSBase::impl">
+<area shape="rect" id="Node000001" title="The derived type (CRTP)." alt="" coords="244,70,416,95"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html#a21008680f2742622ea13ad0a63923b6b" title="Specific internal energy that gives pressure p at density rho (the density initialiser)." alt="" coords="7,5,195,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="265,69,180,48,182,43,266,64"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1EOSBase.html#a618e9ba9e136d3cf689e06a4f01bf2d4" title="(p, c) from density and specific internal energy." alt="" coords="15,70,186,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="230,85,186,85,186,80,230,80"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1EOSBase.html#a5ef15c7309733aed5beeb3d299826c5a" title="T and α at (ρ, u), from thermoStateImpl where the type defines it, else {0, 0}." alt="" coords="5,120,196,160"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="266,101,182,123,180,117,265,96"/>
+</map>

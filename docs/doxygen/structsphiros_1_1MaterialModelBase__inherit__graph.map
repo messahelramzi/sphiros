@@ -1,0 +1,11 @@
+<map id="sphiros::MaterialModelBase&lt; Impl &gt;" name="sphiros::MaterialModelBase&lt; Impl &gt;">
+<area shape="rect" id="Node000001" title="CRTP base of every material model: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="119,5,321,45"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1MaterialModelBase.html" title=" " alt="" coords="5,116,208,156"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,57,128,118,125,114,189,53"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1MaterialModelBase.html" title=" " alt="" coords="232,116,435,156"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="255,52,271,67,318,114,314,118,267,71,251,56"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1Inviscid.html" title="The inviscid (Euler) fluid: σ = −pI, so the deviatoric stress is zero, nothing evolves and nothing is..." alt="" coords="43,205,170,231"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,170,109,205,104,205,104,170"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1Newtonian.html" title="The Newtonian viscous fluid of dynamic viscosity μ: τ = 2μ(D − ⅓tr(D)I), instantaneous,..." alt="" coords="260,205,407,231"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="336,170,336,205,331,205,331,170"/>
+</map>

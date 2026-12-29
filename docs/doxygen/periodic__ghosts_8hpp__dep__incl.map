@@ -1,0 +1,17 @@
+<map id="ghosts/periodic_ghosts.hpp" name="ghosts/periodic_ghosts.hpp">
+<area shape="rect" id="Node000001" title="Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the mirror..." alt="" coords="53,5,252,31"/>
+<area shape="rect" id="Node000002" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,..." alt="" coords="59,79,246,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,44,155,79,150,79,150,44"/>
+<area shape="rect" id="Node000003" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="5,240,177,280"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="140,117,120,153,106,199,97,240,92,239,101,198,116,151,135,114"/>
+<area shape="rect" id="Node000006" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="130,152,298,192"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="172,113,201,150,197,153,168,116"/>
+<area shape="rect" id="Node000004" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s..." alt="" coords="89,328,267,353"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="124,287,167,326,163,330,121,291"/>
+<area shape="rect" id="Node000005" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="130,401,226,427"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="79,293,73,323,74,338,79,352,91,368,106,381,141,399,139,404,103,385,87,371,74,355,69,339,68,323,74,292"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="181,367,181,401,175,401,175,367"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="177,202,120,242,117,238,174,198"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="210,206,183,328,178,327,204,205"/>
+<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="242,201,264,233,283,272,292,314,290,335,282,355,269,371,253,385,217,404,215,399,250,381,265,368,277,352,284,333,287,314,278,274,260,236,237,204"/>
+</map>

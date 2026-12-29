@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/eos/mie_gruneisen.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/eos">src/eos</a> - mie_gruneisen.hpp<span style="font-size: 80%;"> (source / <a href="mie_gruneisen.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">33</td>
+            <td class="headerCovTableEntry">33</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">5</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// Mie–Grüneisen EOS with a cubic shock-velocity Hugoniot, in LS-DYNA's form (*EOS_GRUNEISEN, spec §4.1).</span>
+<span id="L3"><span class="lineNum">       3</span>              : #pragma once</span>
+<span id="L4"><span class="lineNum">       4</span>              : </span>
+<span id="L5"><span class="lineNum">       5</span>              : #include &lt;Kokkos_MathematicalFunctions.hpp&gt;</span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;Kokkos_MinMax.hpp&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;array&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : </span>
+<span id="L10"><span class="lineNum">      10</span>              : #include &quot;eos/eos_base.hpp&quot;</span>
+<span id="L11"><span class="lineNum">      11</span>              : </span>
+<span id="L12"><span class="lineNum">      12</span>              : namespace sphiros {</span>
+<span id="L13"><span class="lineNum">      13</span>              : </span>
+<span id="L14"><span class="lineNum">      14</span>              : /// The Mie–Grüneisen EOS, with μ = ρ/ρ₀ − 1 and k = ρ₀c₀²: p = f(μ) + (γ₀ + aμ)ρ₀u, where in compression</span>
+<span id="L15"><span class="lineNum">      15</span>              : /// (μ &gt; 0) f = kμ(1 + (1 − γ₀/2)μ − (a/2)μ²)/D², D = 1 − (S₁ − 1)μ − S₂μ²/(1 + μ) − S₃μ³/(1 + μ)², and in</span>
+<span id="L16"><span class="lineNum">      16</span>              : /// tension f = kμ. c² = ∂p/∂ρ|_u + (p/ρ²) ∂p/∂u|_ρ = (f' + aρ₀u)/ρ₀ + p(γ₀ + aμ)ρ₀/ρ², clamped at 0.</span>
+<span id="L17"><span class="lineNum">      17</span>              : ///</span>
+<span id="L18"><span class="lineNum">      18</span>              : /// Both branches meet at μ = 0 with f = 0 and f' = k, so they are evaluated branch-free: the compression</span>
+<span id="L19"><span class="lineNum">      19</span>              : /// form at max(μ, 0) and the tension form at min(μ, 0), each 0 on the other side, and f' is the</span>
+<span id="L20"><span class="lineNum">      20</span>              : /// compression form's derivative at max(μ, 0), which is k in tension.</span>
+<span id="L21"><span class="lineNum">      21</span>              : struct MieGruneisen : EOSBase&lt;MieGruneisen&gt; {</span>
+<span id="L22"><span class="lineNum">      22</span>              :     static constexpr const char* name = &quot;MieGruneisen&quot;;  ///&lt; the input's `type`</span>
+<span id="L23"><span class="lineNum">      23</span>              :     /// The input keys: `rho0`, `c0`, `gamma0`, `S1`, and `S2`, `S3`, `a` (default 0).</span>
+<span id="L24"><span class="lineNum">      24</span>              :     static constexpr std::array&lt;Param, 7&gt; params{{required(&quot;rho0&quot;), required(&quot;c0&quot;), required(&quot;gamma0&quot;),</span>
+<span id="L25"><span class="lineNum">      25</span>              :                                                   required(&quot;S1&quot;), optional(&quot;S2&quot;, 0.0), optional(&quot;S3&quot;, 0.0),</span>
+<span id="L26"><span class="lineNum">      26</span>              :                                                   optional(&quot;a&quot;, 0.0)}};</span>
+<span id="L27"><span class="lineNum">      27</span>              : </span>
+<span id="L28"><span class="lineNum">      28</span>              :     Real rho0   = 0;  ///&lt; the reference density ρ₀</span>
+<span id="L29"><span class="lineNum">      29</span>              :     Real c0     = 0;  ///&lt; the bulk sound speed c₀ (the intercept of the shock-velocity fit)</span>
+<span id="L30"><span class="lineNum">      30</span>              :     Real gamma0 = 0;  ///&lt; the Grüneisen coefficient γ₀</span>
+<span id="L31"><span class="lineNum">      31</span>              :     Real S1     = 0;  ///&lt; the first shock-velocity slope</span>
+<span id="L32"><span class="lineNum">      32</span>              :     Real S2     = 0;  ///&lt; the second shock-velocity coefficient</span>
+<span id="L33"><span class="lineNum">      33</span>              :     Real S3     = 0;  ///&lt; the third shock-velocity coefficient</span>
+<span id="L34"><span class="lineNum">      34</span>              :     Real a      = 0;  ///&lt; the first-order volume correction to γ₀</span>
+<span id="L35"><span class="lineNum">      35</span>              : </span>
+<span id="L36"><span class="lineNum">      36</span>              :     MieGruneisen() = default;  ///&lt; unset parameters (all 0)</span>
+<span id="L37"><span class="lineNum">      37</span>              :     /// Values in the order of `params`.</span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">           8 :     explicit MieGruneisen(const std::array&lt;Real, params.size()&gt;&amp; values)</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">           4 :         : rho0(values[0]),</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">           8 :           c0(values[1]),</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">           8 :           gamma0(values[2]),</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">           8 :           S1(values[3]),</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">           8 :           S2(values[4]),</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">           8 :           S3(values[5]),</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">           4 :           a(values[6]) {}</span></span>
+<span id="L46"><span class="lineNum">      46</span>              : </span>
+<span id="L47"><span class="lineNum">      47</span>              :     /// Pressure and speed of sound at density rho and specific internal energy u.</span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">          80 :     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real u) const {</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">          80 :         const Real mu       = rho / rho0 - 1;</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">          80 :         const Real gruneisen = gamma0 + a * mu;</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          80 :         const Real p        = cold(mu) + gruneisen * rho0 * u;</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">          80 :         const Real c2       = (coldSlope(mu) + a * rho0 * u) / rho0 + p * gruneisen * rho0 / (rho * rho);</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          80 :         return {p, Kokkos::sqrt(Kokkos::max(c2, Real(0)))};</span></span>
+<span id="L54"><span class="lineNum">      54</span>              :     }</span>
+<span id="L55"><span class="lineNum">      55</span>              :     /// The specific internal energy giving pressure p at density rho; where γ₀ + aμ = 0, p does not</span>
+<span id="L56"><span class="lineNum">      56</span>              :     /// depend on the energy, and the current energy u is kept.</span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          42 :     KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p, Real u) const {</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">          42 :         const Real mu        = rho / rho0 - 1;</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          42 :         const Real gruneisen = gamma0 + a * mu;</span></span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">          42 :         const Real depends   = Real(gruneisen != 0);</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">          42 :         return depends * (p - cold(mu)) / ((gruneisen + (1 - depends)) * rho0) + (1 - depends) * u;</span></span>
+<span id="L62"><span class="lineNum">      62</span>              :     }</span>
+<span id="L63"><span class="lineNum">      63</span>              : </span>
+<span id="L64"><span class="lineNum">      64</span>              :    private:</span>
+<span id="L65"><span class="lineNum">      65</span>              :     /// The cold part f(μ): the compression form at max(μ, 0) plus the tension form at min(μ, 0).</span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">         122 :     KOKKOS_FUNCTION Real cold(Real mu) const {</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">         122 :         const Real k = rho0 * c0 * c0, mc = Kokkos::max(mu, Real(0));</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">         122 :         const Real d = denominator(mc);</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">         122 :         return k * mc * (1 + (1 - gamma0 / 2) * mc - a / 2 * mc * mc) / (d * d) + k * Kokkos::min(mu, Real(0));</span></span>
+<span id="L70"><span class="lineNum">      70</span>              :     }</span>
+<span id="L71"><span class="lineNum">      71</span>              :     /// df/dμ: the compression form's derivative at max(μ, 0), which is ρ₀c₀² at and below μ = 0.</span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">          80 :     KOKKOS_FUNCTION Real coldSlope(Real mu) const {</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">          80 :         const Real k = rho0 * c0 * c0, m = Kokkos::max(mu, Real(0));</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">          80 :         const Real n  = k * m * (1 + (1 - gamma0 / 2) * m - a / 2 * m * m);</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">          80 :         const Real dn = k * (1 + (2 - gamma0) * m - Real(1.5) * a * m * m);</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">          80 :         const Real d  = denominator(m), q = 1 + m;</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">          80 :         const Real dd = -(S1 - 1) - S2 * m * (2 + m) / (q * q) - S3 * m * m * (3 + m) / (q * q * q);</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">          80 :         return dn / (d * d) - 2 * n * dd / (d * d * d);</span></span>
+<span id="L79"><span class="lineNum">      79</span>              :     }</span>
+<span id="L80"><span class="lineNum">      80</span>              :     /// D(μ) = 1 − (S₁ − 1)μ − S₂μ²/(1 + μ) − S₃μ³/(1 + μ)².</span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         202 :     KOKKOS_FUNCTION Real denominator(Real mu) const {</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">         202 :         const Real q = 1 + mu;</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">         202 :         return 1 - (S1 - 1) * mu - S2 * mu * mu / q - S3 * mu * mu * mu / (q * q);</span></span>
+<span id="L84"><span class="lineNum">      84</span>              :     }</span>
+<span id="L85"><span class="lineNum">      85</span>              : };</span>
+<span id="L86"><span class="lineNum">      86</span>              : </span>
+<span id="L87"><span class="lineNum">      87</span>              : static_assert(EOSType&lt;MieGruneisen&gt;);</span>
+<span id="L88"><span class="lineNum">      88</span>              : </span>
+<span id="L89"><span class="lineNum">      89</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

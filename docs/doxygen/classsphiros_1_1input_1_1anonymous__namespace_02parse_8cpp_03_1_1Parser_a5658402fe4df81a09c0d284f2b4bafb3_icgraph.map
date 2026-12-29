@@ -1,0 +1,17 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::choice" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::choice">
+<area shape="rect" id="Node000001" title="parent[key] as one of options, or fallback when the key is absent (required if none)." alt="" coords="491,132,685,187"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6ea6c293e056d38bb85617a5003d37b2" title="boundaries." alt="" coords="248,29,443,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="513,129,442,98,414,87,417,82,444,93,515,124"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a56c707e934cf6896927518e147c39565" title="solver." alt="" coords="248,132,443,187"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="477,162,443,162,443,157,477,157"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ad84fc79f033fac15134355016d24a685" title="time_integration." alt="" coords="248,235,443,289"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="511,195,412,237,410,232,509,190"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="386,18,371,11,345,8,324,10,310,15,303,21,303,29,298,29,298,19,307,10,323,5,345,3,373,6,388,14"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="5,132,200,187"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="264,92,249,98,165,134,163,129,247,93,262,87"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="143,121,129,114,103,111,81,113,67,117,61,124,61,132,55,132,56,122,64,113,80,107,103,105,130,108,146,116"/>
+<area shape="poly" id="edge7_Node000004_Node000003" title=" " alt="" coords="234,162,200,162,200,157,234,157"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="386,121,371,114,345,111,324,113,310,117,303,124,303,132,298,132,298,122,307,113,323,107,345,105,373,108,388,116"/>
+<area shape="poly" id="edge10_Node000005_Node000003" title=" " alt="" coords="266,232,167,189,169,184,268,227"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="386,224,371,216,345,213,324,215,310,220,303,226,303,235,298,235,298,224,307,216,323,210,345,208,373,211,388,219"/>
+</map>

@@ -1,0 +1,24 @@
+<map id="sphiros::Particles::memberOf" name="sphiros::Particles::memberOf">
+<area shape="rect" id="Node000001" title="The one place a FieldId meets its View member. A FieldId with no branch here fails to compile." alt="" coords="725,129,857,169"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#ace2c6348bbf180c6ab1016a598c1d368" title="The View of field Id, checked against its descriptor&#39;s FieldKind." alt="" coords="545,129,677,169"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="711,152,678,152,678,147,711,147"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#a62b4b7fc3402a1a68d31c3d13952970b" title="The View of field Id." alt="" coords="185,133,317,173"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="532,153,318,155,317,150,532,148"/>
+<area shape="rect" id="Node000014" href="$classsphiros_1_1Particles.html#afe9c36f0c7e7203f061fb03a092c84ff" title="The View of field Id (const)." alt="" coords="365,187,497,227"/>
+<area shape="poly" id="edge6_Node000002_Node000014" title=" " alt="" coords="536,176,496,189,494,184,534,171"/>
+<area shape="rect" id="Node000015" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="365,69,497,109"/>
+<area shape="poly" id="edge7_Node000002_Node000015" title=" " alt="" coords="537,127,491,112,493,107,538,122"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#acf1d5126b3c43ed95fbef1f60434c2b4" title="Ensures room for n Particles, growing every allocated field together to max(n, kGrowthFactor × capaci..." alt="" coords="5,5,137,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="189,128,184,123,168,107,159,91,150,75,136,59,118,48,121,43,139,55,155,72,164,88,172,103,187,119,193,124"/>
+<area shape="rect" id="Node000011" href="$classsphiros_1_1Particles.html#a488096cea39325cd11ca7a5bab641a4e" title="An empty store with room for capacity Particles; options selects the optional field groups." alt="" coords="5,69,137,109"/>
+<area shape="poly" id="edge4_Node000003_Node000011" title=" " alt="" coords="181,131,127,112,129,107,183,126"/>
+<area shape="rect" id="Node000012" href="$classsphiros_1_1Particles.html#a06178d3cfd048b3ad94aa0e7aa45bc7e" title="Reorders the Owned Particles: the Particle in slot perm(i) moves to slot i, every allocated field tog..." alt="" coords="5,133,137,173"/>
+<area shape="poly" id="edge5_Node000003_Node000012" title=" " alt="" coords="171,156,138,156,138,151,171,151"/>
+<area shape="rect" id="Node000016" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="185,5,317,45"/>
+<area shape="poly" id="edge8_Node000015_Node000016" title=" " alt="" coords="361,67,307,48,309,43,363,62"/>
+<area shape="rect" id="Node000025" href="$classsphiros_1_1Particles.html#ac56d495ff5b92de652495041932267e8" title="forEachField on a const store." alt="" coords="185,69,317,109"/>
+<area shape="poly" id="edge12_Node000015_Node000025" title=" " alt="" coords="351,92,318,92,318,87,351,87"/>
+<area shape="poly" id="edge9_Node000016_Node000004" title=" " alt="" coords="171,28,138,28,138,23,171,23"/>
+<area shape="poly" id="edge10_Node000016_Node000011" title=" " alt="" coords="183,52,129,72,127,67,181,47"/>
+<area shape="poly" id="edge11_Node000016_Node000012" title=" " alt="" coords="193,55,187,59,172,75,164,91,155,107,139,123,121,135,118,131,136,119,150,103,159,88,168,72,184,55,189,51"/>
+</map>

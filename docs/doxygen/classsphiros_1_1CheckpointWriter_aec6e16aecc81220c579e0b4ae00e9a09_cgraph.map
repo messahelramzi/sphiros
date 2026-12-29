@@ -1,0 +1,8 @@
+<map id="sphiros::CheckpointWriter::due" name="sphiros::CheckpointWriter::due">
+<area shape="rect" id="Node000001" title="Whether a checkpoint is due at c (and, by time, moves on to the next multiple)." alt="" coords="5,42,228,67"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1CheckpointWriter.html#ab052b77921837af8dc09492d7a1e85e4" title="The k of the first multiple kτ after t." alt="" coords="276,5,467,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,39,262,35,263,41,227,45"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1CheckpointWriter.html#a52325ec4f8ef109fd026301a45f7933d" title="The tolerance on t when comparing it with a multiple of τ: 1e&#45;9 τ." alt="" coords="515,35,705,75"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="228,54,276,55,467,55,501,54,501,60,467,60,276,60,228,59"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="467,34,502,39,501,44,467,40"/>
+</map>

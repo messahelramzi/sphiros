@@ -1,0 +1,19 @@
+<map id="sphiros::CheckpointWriter&lt; D &gt;" name="sphiros::CheckpointWriter&lt; D &gt;">
+<area shape="rect" id="Node000001" title="The checkpoint observer: writes the restart files at the configured steps or times,..." alt="" coords="178,323,409,348"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1input_1_1CheckpointConfig.html" title="The checkpoint section." alt="" coords="366,212,557,252"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="420,261,314,325,311,320,417,257"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="250,116,337,141"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="296,155,296,323,291,323,291,155"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="326,146,431,209,428,214,323,151"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="59,219,245,245"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="242,149,207,167,180,194,161,221,157,217,176,191,204,163,239,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="224,5,363,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="296,59,296,116,291,116,291,59"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1input_1_1Every.html" title="Exactly one of steps and time." alt="" coords="384,116,539,141"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="464,155,464,212,459,212,459,155"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="171,254,191,276,215,296,261,320,258,325,212,301,187,280,167,257"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,116,133,141"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="67,155,68,172,73,187,90,205,113,217,110,222,87,209,68,189,62,172,62,155"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="50,13,89,38"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="72,52,72,116,67,116,67,52"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="sphiros::JWL::evalImpl" name="sphiros::JWL::evalImpl">
+<area shape="rect" id="Node000001" title="Pressure and speed of sound at density rho and specific internal energy u." alt="" coords="5,5,172,31"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1JWL.html#af2fc2ef168c2c5306cb7d7d24a9fa59d" title="g(V) = A(1 − ω/(R₁V))e^{−R₁V} + B(1 − ω/(R₂V))e^{−R₂V}, the part of p that does not depend on u." alt="" coords="220,5,356,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,15,206,15,206,21,172,21"/>
+</map>

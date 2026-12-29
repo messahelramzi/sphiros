@@ -1,0 +1,9 @@
+<map id="sphiros::Particles::forEachField" name="sphiros::Particles::forEachField">
+<area shape="rect" id="Node000001" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="5,5,137,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="185,5,317,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,23,171,23,171,28,138,28"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#ace2c6348bbf180c6ab1016a598c1d368" title="The View of field Id, checked against its descriptor&#39;s FieldKind." alt="" coords="365,5,497,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="318,23,351,23,351,28,318,28"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#afffa3d70296c4e704e38d53058ed621e" title="The one place a FieldId meets its View member. A FieldId with no branch here fails to compile." alt="" coords="545,5,677,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="498,23,531,23,531,28,498,28"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="sphiros::IdealGas" name="sphiros::IdealGas">
+<area shape="rect" id="Node000001" title="The ideal gas: p = max((γ−1)ρu, pcutoff), c = √(γp/ρ)." alt="" coords="49,176,184,201"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="5,101,228,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,141,119,176,114,176,114,141"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1EOSBase.html" title="CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="19,5,214,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="119,45,119,101,114,101,114,45"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="sphiros::detail::imageCount" name="sphiros::detail::imageCount">
+<area shape="rect" id="Node000001" title="The number of images of a point near the axes of mask: its non&#45;empty subsets." alt="" coords="228,77,429,102"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MirrorGhosts.html#a7066936bf5fb4a8068c5cf94da4ce47b" title="Halo point 1: appends mirror ghosts of every Particle in [0, size()) within κh_max of a plane,..." alt="" coords="12,5,173,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,76,167,48,168,43,268,70"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1PeriodicGhosts.html#a8ec0b6964569ae4443df4166cf572730" title="Halo point 1: appends the images of every Particle in [0, size()) within reach of a periodic face,..." alt="" coords="5,69,180,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="214,92,180,92,180,87,214,87"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#a3a9892d840c99f5967fde22b065b48c6" title="The query spheres at the periodic images of the Owned Particles within reach of a periodic face." alt="" coords="5,133,180,173"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="268,108,168,136,167,131,267,103"/>
+</map>

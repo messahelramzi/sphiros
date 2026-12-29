@@ -1,0 +1,704 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>driver &mdash; SPHiros documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphiros.css?v=fd215c22" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="prev" title="input" href="input.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            SPHiros
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user/install.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#building">Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#build-options">Build options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#checking-the-build">Checking the build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/quickstart.html">Quick start: the Sod shock tube</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#the-input">The input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#running-it">Running it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#looking-at-it">Looking at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#continuing-it">Continuing it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/running.html">Running</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#parallel-runs">Parallel runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#what-it-prints">What it prints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#errors">Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/input.html">Input reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#a-complete-file">A complete file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#simulation">simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#eos">eos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#material-models">material_models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#parts">parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#particles">particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#solver">solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#time-integration">time_integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#boundaries">boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#output">output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#checkpoint">checkpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/output.html">Output and visualisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#layout">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#paraview">ParaView</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#python">Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/checkpoint.html">Checkpoint and restart</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/checkpoint.html#writing-checkpoints">Writing checkpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/checkpoint.html#restarting">Restarting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/checkpoint.html#debugging-a-collapsing-run">Debugging a collapsing run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/examples.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/examples.html#the-examples">The examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/examples.html#test-inputs">Test inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/examples.html#validation-inputs">Validation inputs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/equations.html">Governing equations and their discretisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-euler-equations">The Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#equations-of-state">Equations of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#smoothing-length">Smoothing length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-grad-h-correction">The grad-h correction Ω</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#density-and-momentum-the-three-discretisations">Density and momentum: the three discretisations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#energy">Energy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-viscous-stress">The viscous stress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#several-parts">Several Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#density-initialiser">Density initialiser</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/kernels.html">Kernels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/kernels.html#gaussian-gaussian">Gaussian (<code class="docutils literal notranslate"><span class="pre">gaussian</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/kernels.html#cubic-spline-cubic-spline">Cubic spline (<code class="docutils literal notranslate"><span class="pre">cubic_spline</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/kernels.html#neighbours">Neighbours</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/dissipation.html">Artificial dissipation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/dissipation.html#the-viscosity-s-direction">The viscosity’s direction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/dissipation.html#the-time-step-bound">The time-step bound</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/time_integration.html">Time integration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/time_integration.html#the-leapfrog">The leapfrog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/time_integration.html#the-time-step">The time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/time_integration.html#the-rate-evaluation">The rate evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/parallel.html">Parallelism, neighbours and boundaries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#particles">Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#neighbour-search">Neighbour search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#mpi">MPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#boundaries">Boundaries</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../validation/index.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/one_d.html">One-dimensional shock tubes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#sod-examples-sod-yaml">Sod (<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-01-airair">Case 01: air–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-02-waterwater">Case 02: water–water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-03-waterair">Case 03: water–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-04-explosiveair">Case 04: explosive–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-05-explosivewater-tait">Case 05: explosive–water (Tait)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-06-explosivewater-miegruneisen">Case 06: explosive–water (Mie–Grüneisen)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-07-water-cavitation">Case 07: water cavitation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#findings">Findings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/two_d.html">Two-dimensional cases</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/two_d.html#planar-sod">Planar Sod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/two_d.html#sedovtaylor-blast-wave">Sedov–Taylor blast wave</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/two_d.html#findings">Findings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/viscous.html">Viscous flows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#viscous-shear-layer">Viscous shear layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#couette-flow">Couette flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#taylorgreen-vortex">Taylor–Green vortex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/exact.html">Exact solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/exact.html#the-riemann-problem-riemann-py">The Riemann problem (<code class="docutils literal notranslate"><span class="pre">riemann.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/exact.html#the-riemann-problem-for-any-eos-riemann-eos-py">The Riemann problem for any EOS (<code class="docutils literal notranslate"><span class="pre">riemann_eos.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/exact.html#sedovtaylor-sedov-py">Sedov–Taylor (<code class="docutils literal notranslate"><span class="pre">sedov.py</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/reproducibility.html">Reproducibility and restart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/index.html#running-the-suite">Running the suite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/index.html#the-l1-error">The L1 error</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../developer/index.html">Developer guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/architecture.html">Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#modules">Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#data">Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#a-step">A step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#decisions">Decisions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-output-field">Adding an output field</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#running-them">Running them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#writing-tests">Writing tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#validation-baselines">Validation baselines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#coverage">Coverage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#labels-and-the-cuda-check">Labels and the CUDA check</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/documentation.html">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/cpp_reference.html">C++ reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/cpp_reference.html#writing-the-comments">Writing the comments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../standards/device-code.html">Device-code standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#rules-must-a-review-blocks-on-them">Rules (MUST: a review blocks on them)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#guidance-should-flagged-not-blocking">Guidance (SHOULD: flagged, not blocking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#mechanical-enforcement">Mechanical enforcement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#ci">CI</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/decisions.html">Architecture decision records</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/glossary.html">Glossary</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/glossary.html#sphiros">SPHiros</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/contributing.html">Contributing to Sphiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/contributing.html#how-to-contribute">How to Contribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/contributing.html#reporting-issues">Reporting Issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/contributing.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common.html"><code class="docutils literal notranslate"><span class="pre">common</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-choices-hpp"><code class="docutils literal notranslate"><span class="pre">common/choices.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-dissipation-hpp"><code class="docutils literal notranslate"><span class="pre">common/dissipation.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-extension-type-hpp"><code class="docutils literal notranslate"><span class="pre">common/extension_type.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-params-hpp"><code class="docutils literal notranslate"><span class="pre">common/params.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-periodic-hpp"><code class="docutils literal notranslate"><span class="pre">common/periodic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-plane-pair-hpp"><code class="docutils literal notranslate"><span class="pre">common/plane_pair.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-real-hpp"><code class="docutils literal notranslate"><span class="pre">common/real.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-tensors-hpp"><code class="docutils literal notranslate"><span class="pre">common/tensors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-type-list-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_list.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-type-table-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_table.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="particles.html"><code class="docutils literal notranslate"><span class="pre">particles</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-field-descriptors-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_descriptors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-field-rows-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_rows.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-particles-hpp"><code class="docutils literal notranslate"><span class="pre">particles/particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-point-cloud-hpp"><code class="docutils literal notranslate"><span class="pre">particles/point_cloud.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-sort-by-part-and-cell-hpp"><code class="docutils literal notranslate"><span class="pre">particles/sort_by_part_and_cell.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eos.html"><code class="docutils literal notranslate"><span class="pre">eos</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-burn-fraction-hpp"><code class="docutils literal notranslate"><span class="pre">eos/burn_fraction.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-eos-base-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-eos-types-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-ideal-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/ideal_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-jwl-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-jwl-isentropic-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl_isentropic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-mie-gruneisen-hpp"><code class="docutils literal notranslate"><span class="pre">eos/mie_gruneisen.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-stiffened-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/stiffened_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-tait-hpp"><code class="docutils literal notranslate"><span class="pre">eos/tait.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-water-phase-change-hpp"><code class="docutils literal notranslate"><span class="pre">eos/water_phase_change.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="material_models.html"><code class="docutils literal notranslate"><span class="pre">material_models</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-inviscid-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/inviscid.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-material-model-base-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-material-model-types-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-newtonian-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/newtonian.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kernels.html"><code class="docutils literal notranslate"><span class="pre">kernels</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#kernels-cubic-spline-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/cubic_spline.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#kernels-gaussian-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/gaussian.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#kernels-kernel-base-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#kernels-kernel-types-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_types.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="neighbour_search.html"><code class="docutils literal notranslate"><span class="pre">neighbour_search</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="neighbour_search.html#neighbour-search-brute-force-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/brute_force_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="neighbour_search.html#neighbour-search-bvh-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/bvh_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="neighbour_search.html#neighbour-search-distributed-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/distributed_search.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ghosts.html"><code class="docutils literal notranslate"><span class="pre">ghosts</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-ghost-refresh-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/ghost_refresh.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-mirror-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mirror_ghosts.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-mpi-halo-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mpi_halo.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-periodic-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/periodic_ghosts.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="spatial_solvers.html"><code class="docutils literal notranslate"><span class="pre">spatial_solvers</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="spatial_solvers.html#spatial-solvers-density-initialiser-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/density_initialiser.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="spatial_solvers.html#spatial-solvers-spatial-solver-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/spatial_solver.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="time_integrators.html"><code class="docutils literal notranslate"><span class="pre">time_integrators</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="time_integrators.html#time-integrators-leapfrog-hpp"><code class="docutils literal notranslate"><span class="pre">time_integrators/leapfrog.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="io.html"><code class="docutils literal notranslate"><span class="pre">io</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-reader-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-reader-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-staging-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_staging.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-writer-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-writer-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="input.html"><code class="docutils literal notranslate"><span class="pre">input</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="input.html#input-initial-particles-hpp"><code class="docutils literal notranslate"><span class="pre">input/initial_particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="input.html#input-parse-cpp"><code class="docutils literal notranslate"><span class="pre">input/parse.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="input.html#input-simulation-input-hpp"><code class="docutils literal notranslate"><span class="pre">input/simulation_input.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">driver</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#driver-checkpoint-hpp"><code class="docutils literal notranslate"><span class="pre">driver/checkpoint.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#driver-command-line-hpp"><code class="docutils literal notranslate"><span class="pre">driver/command_line.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#driver-decomposition-hpp"><code class="docutils literal notranslate"><span class="pre">driver/decomposition.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#driver-output-observer-hpp"><code class="docutils literal notranslate"><span class="pre">driver/output_observer.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#driver-solver-config-hpp"><code class="docutils literal notranslate"><span class="pre">driver/solver_config.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#driver-startup-hpp"><code class="docutils literal notranslate"><span class="pre">driver/startup.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#driver-time-loop-hpp"><code class="docutils literal notranslate"><span class="pre">driver/time_loop.hpp</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">SPHiros</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API reference</a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">driver</span></code></li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="driver">
+<h1><code class="docutils literal notranslate"><span class="pre">driver</span></code><a class="headerlink" href="#driver" title="Link to this heading"></a></h1>
+<p>The time loop, the start-up dispatch, the partition, observers, checkpoints and the command line.</p>
+<section id="driver-checkpoint-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">driver/checkpoint.hpp</span></code><a class="headerlink" href="#driver-checkpoint-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros16CheckpointWriterE">
+<span id="_CPPv3I_iEN7sphiros16CheckpointWriterE"></span><span id="_CPPv2I_iEN7sphiros16CheckpointWriterE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classsphiros_1_1CheckpointWriter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CheckpointWriter</span></span></span><a class="headerlink" href="#_CPPv4I_iEN7sphiros16CheckpointWriterE" title="Link to this definition"></a><br /></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">checkpoint</span></code> observer: writes the restart files at the configured steps or times, every rank its own <a class="reference internal" href="particles.html#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a> into one VTKHDF file per checkpoint, and deletes all but the <code class="docutils literal notranslate"><span class="pre">keep</span></code> latest. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16CheckpointWriter16CheckpointWriterEN5input16CheckpointConfigENSt6stringE8MPI_CommRKNSt8optionalI5ClockEE">
+<span id="_CPPv3N7sphiros16CheckpointWriter16CheckpointWriterEN5input16CheckpointConfigENSt6stringE8MPI_CommRKNSt8optionalI5ClockEE"></span><span id="_CPPv2N7sphiros16CheckpointWriter16CheckpointWriterEN5input16CheckpointConfigENSt6stringE8MPI_CommRKNSt8optionalI5ClockEE"></span><span id="sphiros::CheckpointWriter::CheckpointWriter__input::CheckpointConfig.ss.MPI_Comm.std::optional:Clock:CR"></span><span class="target" id="classsphiros_1_1CheckpointWriter_1a02476fe16165eac52ecd1c79d033ccc1"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CheckpointWriter</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="input.html#_CPPv4N7sphiros5input16CheckpointConfigE" title="sphiros::input::CheckpointConfig"><span class="n"><span class="pre">CheckpointConfig</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">config</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">units</span></span>, <span class="n"><span class="pre">MPI_Comm</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">comm</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">resume</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nullopt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros16CheckpointWriter16CheckpointWriterEN5input16CheckpointConfigENSt6stringE8MPI_CommRKNSt8optionalI5ClockEE" title="Link to this definition"></a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">resume</span></code> is the checkpoint’s clock after a restart (none at a cold start): the earlier checkpoints of the prefix up to its step then count towards <code class="docutils literal notranslate"><span class="pre">keep</span></code>. </p>
+<p>Rank 0 creates the prefix’s directory. Collective over <code class="docutils literal notranslate"><span class="pre">comm</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16CheckpointWriter16CheckpointWriterERK16CheckpointWriter">
+<span id="_CPPv3N7sphiros16CheckpointWriter16CheckpointWriterERK16CheckpointWriter"></span><span id="_CPPv2N7sphiros16CheckpointWriter16CheckpointWriterERK16CheckpointWriter"></span><span id="sphiros::CheckpointWriter::CheckpointWriter__CheckpointWriterCR"></span><span class="target" id="classsphiros_1_1CheckpointWriter_1ac8521958dc1e07466f06f1b0a8780dfe"></span><span class="sig-name descname"><span class="n"><span class="pre">CheckpointWriter</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N7sphiros16CheckpointWriter16CheckpointWriterERK16CheckpointWriter" title="sphiros::CheckpointWriter::CheckpointWriter"><span class="n"><span class="pre">CheckpointWriter</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N7sphiros16CheckpointWriter16CheckpointWriterERK16CheckpointWriter" title="Link to this definition"></a><br /></dt>
+<dd><p>not copyable: <a class="reference internal" href="#classsphiros_1_1CheckpointWriter_1a714a7cdcdaafa9c3b227a254c6912d9d"><span class="std std-ref">observer()</span></a> captures this </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16CheckpointWriteraSERK16CheckpointWriter">
+<span id="_CPPv3N7sphiros16CheckpointWriteraSERK16CheckpointWriter"></span><span id="_CPPv2N7sphiros16CheckpointWriteraSERK16CheckpointWriter"></span><span id="sphiros::CheckpointWriter::assign-operator__CheckpointWriterCR"></span><span class="target" id="classsphiros_1_1CheckpointWriter_1af7503e11f96a8f91aade90fc5042ecb1"></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros16CheckpointWriterE" title="sphiros::CheckpointWriter"><span class="n"><span class="pre">CheckpointWriter</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN7sphiros16CheckpointWriterE" title="sphiros::CheckpointWriter"><span class="n"><span class="pre">CheckpointWriter</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N7sphiros16CheckpointWriteraSERK16CheckpointWriter" title="Link to this definition"></a><br /></dt>
+<dd><p>not copyable: <a class="reference internal" href="#classsphiros_1_1CheckpointWriter_1a714a7cdcdaafa9c3b227a254c6912d9d"><span class="std std-ref">observer()</span></a> captures this </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK7sphiros16CheckpointWriter4pathENSt7int64_tE">
+<span id="_CPPv3NK7sphiros16CheckpointWriter4pathENSt7int64_tE"></span><span id="_CPPv2NK7sphiros16CheckpointWriter4pathENSt7int64_tE"></span><span id="sphiros::CheckpointWriter::path__std::int64_tC"></span><span class="target" id="classsphiros_1_1CheckpointWriter_1a62c849b1b1bb6ca0dd889bfa93b6508d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">path</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">step</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK7sphiros16CheckpointWriter4pathENSt7int64_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>The file of the checkpoint at <code class="docutils literal notranslate"><span class="pre">step</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16CheckpointWriter5writeERK9ParticlesI1DERK5Clock">
+<span id="_CPPv3N7sphiros16CheckpointWriter5writeERK9ParticlesI1DERK5Clock"></span><span id="_CPPv2N7sphiros16CheckpointWriter5writeERK9ParticlesI1DERK5Clock"></span><span id="sphiros::CheckpointWriter::write__Particles:D:CR.ClockCR"></span><span class="target" id="classsphiros_1_1CheckpointWriter_1a9f2d234fb7a2b1fbf9a3014105cb5ffe"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros16CheckpointWriterE" title="sphiros::CheckpointWriter::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particles</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">clock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros16CheckpointWriter5writeERK9ParticlesI1DERK5Clock" title="Link to this definition"></a><br /></dt>
+<dd><p>Writes the checkpoint of <code class="docutils literal notranslate"><span class="pre">particles</span></code> at <code class="docutils literal notranslate"><span class="pre">clock</span></code> and removes the oldest beyond <code class="docutils literal notranslate"><span class="pre">keep</span></code>. </p>
+<p>Returns its path. Collective over <code class="docutils literal notranslate"><span class="pre">comm</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16CheckpointWriter8observerEv">
+<span id="_CPPv3N7sphiros16CheckpointWriter8observerEv"></span><span id="_CPPv2N7sphiros16CheckpointWriter8observerEv"></span><span id="sphiros::CheckpointWriter::observer"></span><span class="target" id="classsphiros_1_1CheckpointWriter_1a714a7cdcdaafa9c3b227a254c6912d9d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN7sphiros8ObserverE" title="sphiros::Observer"><span class="n"><span class="pre">Observer</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros16CheckpointWriterE" title="sphiros::CheckpointWriter::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">observer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros16CheckpointWriter8observerEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The observer for the time loop: writes when due. </p>
+<p>It never asks the loop to land on a time. The writer must outlive it. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros8RestoredE">
+<span id="_CPPv3I_iEN7sphiros8RestoredE"></span><span id="_CPPv2I_iEN7sphiros8RestoredE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1Restored"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Restored</span></span></span><a class="headerlink" href="#_CPPv4I_iEN7sphiros8RestoredE" title="Link to this definition"></a><br /></dt>
+<dd><p>What a restart starts from. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Restored9particlesE">
+<span id="_CPPv3N7sphiros8Restored9particlesE"></span><span id="_CPPv2N7sphiros8Restored9particlesE"></span><span id="sphiros::Restored::particles__Particles:D:"></span><span class="target" id="structsphiros_1_1Restored_1a2fe856acdfb2578150afde164dadb80d"></span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros8RestoredE" title="sphiros::Restored::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">particles</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros8Restored9particlesE" title="Link to this definition"></a><br /></dt>
+<dd><p>this rank’s block of the checkpoint’s <a class="reference internal" href="particles.html#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a>, before the partition </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Restored5clockE">
+<span id="_CPPv3N7sphiros8Restored5clockE"></span><span id="_CPPv2N7sphiros8Restored5clockE"></span><span id="sphiros::Restored::clock__Clock"></span><span class="target" id="structsphiros_1_1Restored_1a13376944e4671fed442f90b2bc524d28"></span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clock</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros8Restored5clockE" title="Link to this definition"></a><br /></dt>
+<dd><p>the clock at the checkpoint’s tⁿ </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros14readCheckpointE8RestoredI1DERKNSt6stringERK15ParticleOptions8MPI_Comm">
+<span id="_CPPv3I_iEN7sphiros14readCheckpointERKNSt6stringERK15ParticleOptions8MPI_Comm"></span><span id="_CPPv2I_iEN7sphiros14readCheckpointERKNSt6stringERK15ParticleOptions8MPI_Comm"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacesphiros_1aefb0d502bf93229171715a27d9701902"></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros8RestoredE" title="sphiros::Restored"><span class="n"><span class="pre">Restored</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros14readCheckpointE8RestoredI1DERKNSt6stringERK15ParticleOptions8MPI_Comm" title="sphiros::readCheckpoint::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">readCheckpoint</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">path</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="particles.html#_CPPv4N7sphiros15ParticleOptionsE" title="sphiros::ParticleOptions"><span class="n"><span class="pre">ParticleOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">options</span></span>, <span class="n"><span class="pre">MPI_Comm</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">comm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_iEN7sphiros14readCheckpointE8RestoredI1DERKNSt6stringERK15ParticleOptions8MPI_Comm" title="Link to this definition"></a><br /></dt>
+<dd><p>Reads this rank’s contiguous block of the checkpoint at <code class="docutils literal notranslate"><span class="pre">path</span></code> into a store with <code class="docutils literal notranslate"><span class="pre">options</span></code> (the input’s): every checkpoint field and the clock, bit for bit. </p>
+<p>The blocks are the partition’s equal blocks, whatever the rank count that wrote the file. Derived fields are left unset: the restart’s first update reads none of them. Throws <a class="reference internal" href="io.html#classsphiros_1_1io_1_1FileError"><span class="std std-ref">io::FileError</span></a> if the file is not a checkpoint of this dimension or lacks a field. Every rank reads; no communication. </p>
+</dd></dl>
+
+</section>
+<section id="driver-command-line-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">driver/command_line.hpp</span></code><a class="headerlink" href="#driver-command-line-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros6driver11CommandLineE">
+<span id="_CPPv3N7sphiros6driver11CommandLineE"></span><span id="_CPPv2N7sphiros6driver11CommandLineE"></span><span id="sphiros::driver::CommandLine"></span><span class="target" id="structsphiros_1_1driver_1_1CommandLine"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CommandLine</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros6driver11CommandLineE" title="Link to this definition"></a><br /></dt>
+<dd><p>The parsed command line. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros6driver11CommandLine5inputE">
+<span id="_CPPv3N7sphiros6driver11CommandLine5inputE"></span><span id="_CPPv2N7sphiros6driver11CommandLine5inputE"></span><span id="sphiros::driver::CommandLine::input__ss"></span><span class="target" id="structsphiros_1_1driver_1_1CommandLine_1ab104cdf4134092879557fbc2d8fa42bb"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">input</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros6driver11CommandLine5inputE" title="Link to this definition"></a><br /></dt>
+<dd><p>the input file (YAML) </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros6driver11CommandLine7restartE">
+<span id="_CPPv3N7sphiros6driver11CommandLine7restartE"></span><span id="_CPPv2N7sphiros6driver11CommandLine7restartE"></span><span id="sphiros::driver::CommandLine::restart__std::optional:ss:"></span><span class="target" id="structsphiros_1_1driver_1_1CommandLine_1ad9c5e46a319bd0fb8b13779b36b8a593"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">restart</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros6driver11CommandLine7restartE" title="Link to this definition"></a><br /></dt>
+<dd><p>the checkpoint to restart from (&amp;#8212;restart), if any </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros6driver18makeCommandLineAppER11CommandLine">
+<span id="_CPPv3N7sphiros6driver18makeCommandLineAppER11CommandLine"></span><span id="_CPPv2N7sphiros6driver18makeCommandLineAppER11CommandLine"></span><span id="sphiros::driver::makeCommandLineApp__CommandLineR"></span><span class="target" id="namespacesphiros_1_1driver_1a028a7fec5ee358851bd17502c72f51d7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">CLI</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">App</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">driver</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">makeCommandLineApp</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N7sphiros6driver11CommandLineE" title="sphiros::driver::CommandLine"><span class="n"><span class="pre">CommandLine</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">out</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros6driver18makeCommandLineAppER11CommandLine" title="Link to this definition"></a><br /></dt>
+<dd><p>A CLI11 app that fills <code class="docutils literal notranslate"><span class="pre">out</span></code> when it parses; the caller keeps <code class="docutils literal notranslate"><span class="pre">out</span></code> alive and turns CLI::ParseError into the exit status with app.exit(e) (which also prints &amp;#8212;help). </p>
+</dd></dl>
+
+</section>
+<section id="driver-decomposition-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">driver/decomposition.hpp</span></code><a class="headerlink" href="#driver-decomposition-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros9partitionEvR9ParticlesI1DE8MPI_Comm">
+<span id="_CPPv3I_iEN7sphiros9partitionER9ParticlesI1DE8MPI_Comm"></span><span id="_CPPv2I_iEN7sphiros9partitionER9ParticlesI1DE8MPI_Comm"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacesphiros_1a28fdf83df56074c32e8705d13961b322"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">partition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros9partitionEvR9ParticlesI1DE8MPI_Comm" title="sphiros::partition::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particles</span></span>, <span class="n"><span class="pre">MPI_Comm</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">comm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_iEN7sphiros9partitionEvR9ParticlesI1DE8MPI_Comm" title="Link to this definition"></a><br /></dt>
+<dd><p>Distributes the Owned <a class="reference internal" href="particles.html#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a> of every rank of <code class="docutils literal notranslate"><span class="pre">comm</span></code> in equal space-filling-curve blocks. </p>
+<p>Collective. Every rank must hold the same <a class="reference internal" href="particles.html#structsphiros_1_1ParticleOptions"><span class="std std-ref">ParticleOptions</span></a> and no ghosts (std::invalid_argument on every rank otherwise). </p>
+</dd></dl>
+
+</section>
+<section id="driver-output-observer-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">driver/output_observer.hpp</span></code><a class="headerlink" href="#driver-output-observer-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros12OutputWriterE">
+<span id="_CPPv3I_iEN7sphiros12OutputWriterE"></span><span id="_CPPv2I_iEN7sphiros12OutputWriterE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classsphiros_1_1OutputWriter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">OutputWriter</span></span></span><a class="headerlink" href="#_CPPv4I_iEN7sphiros12OutputWriterE" title="Link to this definition"></a><br /></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">output</span></code> observer: writes <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;_NNNNNN.vtkhdf</span></code> at the configured steps or times, every rank its own <a class="reference internal" href="particles.html#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a> into one file, and keeps the <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;.vtkhdf.series</span></code> index up to date. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros12OutputWriter12OutputWriterEN5input12OutputConfigENSt6stringERK9ParticlesI1DE8MPI_CommRKNSt8optionalI5ClockEE">
+<span id="_CPPv3N7sphiros12OutputWriter12OutputWriterEN5input12OutputConfigENSt6stringERK9ParticlesI1DE8MPI_CommRKNSt8optionalI5ClockEE"></span><span id="_CPPv2N7sphiros12OutputWriter12OutputWriterEN5input12OutputConfigENSt6stringERK9ParticlesI1DE8MPI_CommRKNSt8optionalI5ClockEE"></span><span id="sphiros::OutputWriter::OutputWriter__input::OutputConfig.ss.Particles:D:CR.MPI_Comm.std::optional:Clock:CR"></span><span class="target" id="classsphiros_1_1OutputWriter_1a4e0e5a7864203535b287512a0926ba16"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">OutputWriter</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="input.html#_CPPv4N7sphiros5input12OutputConfigE" title="sphiros::input::OutputConfig"><span class="n"><span class="pre">OutputConfig</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">config</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">units</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros12OutputWriterE" title="sphiros::OutputWriter::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particles</span></span>, <span class="n"><span class="pre">MPI_Comm</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">comm</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">resume</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nullopt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros12OutputWriter12OutputWriterEN5input12OutputConfigENSt6stringERK9ParticlesI1DE8MPI_CommRKNSt8optionalI5ClockEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Checks the selected fields against the store’s groups (a start-up error, not a mid-run one), and rank 0 creates the prefix’s directory. </p>
+<p><code class="docutils literal notranslate"><span class="pre">resume</span></code> is the checkpoint’s clock after a restart (none at a cold start). Collective over <code class="docutils literal notranslate"><span class="pre">comm</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros12OutputWriter12OutputWriterERK12OutputWriter">
+<span id="_CPPv3N7sphiros12OutputWriter12OutputWriterERK12OutputWriter"></span><span id="_CPPv2N7sphiros12OutputWriter12OutputWriterERK12OutputWriter"></span><span id="sphiros::OutputWriter::OutputWriter__OutputWriterCR"></span><span class="target" id="classsphiros_1_1OutputWriter_1a32f33a21ee4a848edfb051c4352e9f54"></span><span class="sig-name descname"><span class="n"><span class="pre">OutputWriter</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N7sphiros12OutputWriter12OutputWriterERK12OutputWriter" title="sphiros::OutputWriter::OutputWriter"><span class="n"><span class="pre">OutputWriter</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N7sphiros12OutputWriter12OutputWriterERK12OutputWriter" title="Link to this definition"></a><br /></dt>
+<dd><p>not copyable: <a class="reference internal" href="#classsphiros_1_1OutputWriter_1a5579ddd8fe6d26dde20cca8827da0960"><span class="std std-ref">observer()</span></a> captures this </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros12OutputWriteraSERK12OutputWriter">
+<span id="_CPPv3N7sphiros12OutputWriteraSERK12OutputWriter"></span><span id="_CPPv2N7sphiros12OutputWriteraSERK12OutputWriter"></span><span id="sphiros::OutputWriter::assign-operator__OutputWriterCR"></span><span class="target" id="classsphiros_1_1OutputWriter_1abd72195dfb697f4f7c74319d3988c4b3"></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros12OutputWriterE" title="sphiros::OutputWriter"><span class="n"><span class="pre">OutputWriter</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN7sphiros12OutputWriterE" title="sphiros::OutputWriter"><span class="n"><span class="pre">OutputWriter</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N7sphiros12OutputWriteraSERK12OutputWriter" title="Link to this definition"></a><br /></dt>
+<dd><p>not copyable: <a class="reference internal" href="#classsphiros_1_1OutputWriter_1a5579ddd8fe6d26dde20cca8827da0960"><span class="std std-ref">observer()</span></a> captures this </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros12OutputWriter8observerEv">
+<span id="_CPPv3N7sphiros12OutputWriter8observerEv"></span><span id="_CPPv2N7sphiros12OutputWriter8observerEv"></span><span id="sphiros::OutputWriter::observer"></span><span class="target" id="classsphiros_1_1OutputWriter_1a5579ddd8fe6d26dde20cca8827da0960"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN7sphiros8ObserverE" title="sphiros::Observer"><span class="n"><span class="pre">Observer</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros12OutputWriterE" title="sphiros::OutputWriter::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">observer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros12OutputWriter8observerEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The observer for the time loop. The writer must outlive it. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros12OutputWriter15beforeEachWriteENSt8functionIFvRK9ParticlesI1DEEEE">
+<span id="_CPPv3N7sphiros12OutputWriter15beforeEachWriteENSt8functionIFvRK9ParticlesI1DEEEE"></span><span id="_CPPv2N7sphiros12OutputWriter15beforeEachWriteENSt8functionIFvRK9ParticlesI1DEEEE"></span><span class="target" id="classsphiros_1_1OutputWriter_1ac8da9f0103b82406a92e14d837cb0a83"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">beforeEachWrite</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros12OutputWriterE" title="sphiros::OutputWriter::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">prepare</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros12OutputWriter15beforeEachWriteENSt8functionIFvRK9ParticlesI1DEEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Calls <code class="docutils literal notranslate"><span class="pre">prepare</span></code> before each write, to fill the fields computed only for output (the thermo group). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK7sphiros12OutputWriter5filesEv">
+<span id="_CPPv3NK7sphiros12OutputWriter5filesEv"></span><span id="_CPPv2NK7sphiros12OutputWriter5filesEv"></span><span id="sphiros::OutputWriter::filesC"></span><span class="target" id="classsphiros_1_1OutputWriter_1afdbaef44a9456a109780f35d31c5b4dc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">pair</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">files</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK7sphiros12OutputWriter5filesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The files the series lists, in order, with their times: those written so far (after a restart, also the earlier ones, which only rank 0 reads back from the series). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="driver-solver-config-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">driver/solver_config.hpp</span></code><a class="headerlink" href="#driver-solver-config-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros19spatialSolverConfigE19SpatialSolverConfigI1DERKN5input15SimulationInputE8MPI_Comm">
+<span id="_CPPv3I_iEN7sphiros19spatialSolverConfigERKN5input15SimulationInputE8MPI_Comm"></span><span id="_CPPv2I_iEN7sphiros19spatialSolverConfigERKN5input15SimulationInputE8MPI_Comm"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacesphiros_1aec2e692067dff7589e1ddb23c3d6ea5b"></span><a class="reference internal" href="spatial_solvers.html#_CPPv4I_iEN7sphiros19SpatialSolverConfigE" title="sphiros::SpatialSolverConfig"><span class="n"><span class="pre">SpatialSolverConfig</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros19spatialSolverConfigE19SpatialSolverConfigI1DERKN5input15SimulationInputE8MPI_Comm" title="sphiros::spatialSolverConfig::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">spatialSolverConfig</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="input.html#_CPPv4N7sphiros5input15SimulationInputE" title="sphiros::input::SimulationInput"><span class="n"><span class="pre">SimulationInput</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">in</span></span>, <span class="n"><span class="pre">MPI_Comm</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">comm</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">MPI_COMM_SELF</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_iEN7sphiros19spatialSolverConfigE19SpatialSolverConfigI1DERKN5input15SimulationInputE8MPI_Comm" title="Link to this definition"></a><br /></dt>
+<dd><p>The Part → EOS and material-model maps, η, the dissipation coefficients and the mirror planes of <code class="docutils literal notranslate"><span class="pre">in</span></code>, for the ranks of <code class="docutils literal notranslate"><span class="pre">comm</span></code>. </p>
+<p>Throws std::invalid_argument if D is not the input’s dimension. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros16densitySummationERKN5input15SimulationInputE">
+<span id="_CPPv3N7sphiros16densitySummationERKN5input15SimulationInputE"></span><span id="_CPPv2N7sphiros16densitySummationERKN5input15SimulationInputE"></span><span id="sphiros::densitySummation__input::SimulationInputCR"></span><span class="target" id="namespacesphiros_1a55286da6f658d2e7dc1c8b945f6e4202"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="spatial_solvers.html#_CPPv4N7sphiros16DensitySummationE" title="sphiros::DensitySummation"><span class="n"><span class="pre">DensitySummation</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">densitySummation</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="input.html#_CPPv4N7sphiros5input15SimulationInputE" title="sphiros::input::SimulationInput"><span class="n"><span class="pre">SimulationInput</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">in</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros16densitySummationERKN5input15SimulationInputE" title="Link to this definition"></a><br /></dt>
+<dd><p>The density initialiser’s options of <code class="docutils literal notranslate"><span class="pre">in</span></code> (meaningful when its method is summation). </p>
+</dd></dl>
+
+</section>
+<section id="driver-startup-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">driver/startup.hpp</span></code><a class="headerlink" href="#driver-startup-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros6driver15BuiltFromConfigE">
+<span id="_CPPv3N7sphiros6driver15BuiltFromConfigE"></span><span id="_CPPv2N7sphiros6driver15BuiltFromConfigE"></span><span id="sphiros::driver::BuiltFromConfig"></span><span class="target" id="structsphiros_1_1driver_1_1BuiltFromConfig"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BuiltFromConfig</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros6driver15BuiltFromConfigE" title="Link to this definition"></a><br /></dt>
+<dd><p>What this build instantiates, from the CMake options (sphiros_config.hpp). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros6driver15BuiltFromConfig9dimensionE">
+<span id="_CPPv3I_iEN7sphiros6driver15BuiltFromConfig9dimensionE"></span><span id="_CPPv2I_iEN7sphiros6driver15BuiltFromConfig9dimensionE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1driver_1_1BuiltFromConfig_1a593789e7e84eeb0d04db1dc2a0eba669"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dimension</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros6driver15BuiltFromConfig9dimensionE" title="sphiros::driver::BuiltFromConfig::dimension::D"><span class="n"><span class="pre">D</span></span></a><span class="w"> </span><span class="o"><span class="pre">==</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="w"> </span><span class="o"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="n"><span class="pre">SPHIROS_ENABLE_DIMENSION_1</span></span><span class="p"><span class="pre">)</span></span><span class="w"> </span><span class="o"><span class="pre">||</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros6driver15BuiltFromConfig9dimensionE" title="sphiros::driver::BuiltFromConfig::dimension::D"><span class="n"><span class="pre">D</span></span></a><span class="w"> </span><span class="o"><span class="pre">==</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><span class="w"> </span><span class="o"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="n"><span class="pre">SPHIROS_ENABLE_DIMENSION_2</span></span><span class="p"><span class="pre">)</span></span><span class="w"> </span><span class="o"><span class="pre">||</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros6driver15BuiltFromConfig9dimensionE" title="sphiros::driver::BuiltFromConfig::dimension::D"><span class="n"><span class="pre">D</span></span></a><span class="w"> </span><span class="o"><span class="pre">==</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="w"> </span><span class="o"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="n"><span class="pre">SPHIROS_ENABLE_DIMENSION_3</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv4I_iEN7sphiros6driver15BuiltFromConfig9dimensionE" title="Link to this definition"></a><br /></dt>
+<dd><p>Whether dimension D is built. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN7sphiros6driver15BuiltFromConfig6kernelE">
+<span id="_CPPv3I0EN7sphiros6driver15BuiltFromConfig6kernelE"></span><span id="_CPPv2I0EN7sphiros6driver15BuiltFromConfig6kernelE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">K</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1driver_1_1BuiltFromConfig_1ae9efbcb0a71cee4af88ff211347fbb38"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kernel</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">is_same_v</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN7sphiros6driver15BuiltFromConfig6kernelE" title="sphiros::driver::BuiltFromConfig::kernel::K"><span class="n"><span class="pre">K</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="kernels.html#_CPPv4N7sphiros8GaussianE" title="sphiros::Gaussian"><span class="n"><span class="pre">Gaussian</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="o"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="n"><span class="pre">SPHIROS_ENABLE_KERNEL_GAUSSIAN</span></span><span class="p"><span class="pre">)</span></span><span class="w"> </span><span class="o"><span class="pre">||</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">is_same_v</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN7sphiros6driver15BuiltFromConfig6kernelE" title="sphiros::driver::BuiltFromConfig::kernel::K"><span class="n"><span class="pre">K</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="kernels.html#_CPPv4N7sphiros11CubicSplineE" title="sphiros::CubicSpline"><span class="n"><span class="pre">CubicSpline</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="o"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="n"><span class="pre">SPHIROS_ENABLE_KERNEL_CUBICSPLINE</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv4I0EN7sphiros6driver15BuiltFromConfig6kernelE" title="Link to this definition"></a><br /></dt>
+<dd><p>Whether kernel K is built. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN7sphiros6driver8dispatchEvRKN5input15SimulationInputERR1F">
+<span id="_CPPv3I00EN7sphiros6driver8dispatchERKN5input15SimulationInputERR1F"></span><span id="_CPPv2I00EN7sphiros6driver8dispatchERKN5input15SimulationInputERR1F"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Built</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N7sphiros6driver15BuiltFromConfigE" title="sphiros::driver::BuiltFromConfig"><span class="n"><span class="pre">BuiltFromConfig</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacesphiros_1_1driver_1a0c01c3c2d3ff24cdd33a4e4e1630276f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">driver</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">dispatch</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="input.html#_CPPv4N7sphiros5input15SimulationInputE" title="sphiros::input::SimulationInput"><span class="n"><span class="pre">SimulationInput</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">in</span></span>, <a class="reference internal" href="#_CPPv4I00EN7sphiros6driver8dispatchEvRKN5input15SimulationInputERR1F" title="sphiros::driver::dispatch::F"><span class="n"><span class="pre">F</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I00EN7sphiros6driver8dispatchEvRKN5input15SimulationInputERR1F" title="Link to this definition"></a><br /></dt>
+<dd><p>Calls f.template operator()&lt;D, Kernel, <a class="reference internal" href="common.html#namespacesphiros_1a856520db8397d2ceb713739fcf5b25e1"><span class="std std-ref">Discretisation</span></a>, <a class="reference internal" href="common.html#namespacesphiros_1a322b60cd90d501a9a7388fa44f121c49"><span class="std std-ref">Integrator</span></a>&gt;() for the input’s choices. </p>
+</dd></dl>
+
+</section>
+<section id="driver-time-loop-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">driver/time_loop.hpp</span></code><a class="headerlink" href="#driver-time-loop-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros8ObserverE">
+<span id="_CPPv3I_iEN7sphiros8ObserverE"></span><span id="_CPPv2I_iEN7sphiros8ObserverE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1Observer"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Observer</span></span></span><a class="headerlink" href="#_CPPv4I_iEN7sphiros8ObserverE" title="Link to this definition"></a><br /></dt>
+<dd><p>Called at every tⁿ with the store and the clock (output, checkpoints, diagnostics). </p>
+<p><code class="docutils literal notranslate"><a class="reference internal" href="#structsphiros_1_1Observer_1a716daec484010937c5e833378444ebde"><span class="std std-ref"><span class="pre">next_time</span></span></a></code>, when set, gives the next time after clock.time it must observe at exactly, and the loop shortens dt to land there; empty, or a time not after clock.time, asks for nothing. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN7sphiros8Observer8ObserverE1F">
+<span id="_CPPv3I0EN7sphiros8Observer8ObserverE1F"></span><span id="_CPPv2I0EN7sphiros8Observer8ObserverE1F"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1Observer_1ad624c717929064e3dcbc76bdb5851c6b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Observer</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN7sphiros8Observer8ObserverE1F" title="sphiros::Observer::Observer::F"><span class="n"><span class="pre">F</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN7sphiros8Observer8ObserverE1F" title="Link to this definition"></a><br /></dt>
+<dd><p>An observer that only observes, from any callable taking the store and the clock. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Observer8ObserverENSt8functionIFvRK9ParticlesI1DERK5ClockEEENSt8functionIFNSt8optionalI4RealEERK5ClockEEE">
+<span id="_CPPv3N7sphiros8Observer8ObserverENSt8functionIFvRK9ParticlesI1DERK5ClockEEENSt8functionIFNSt8optionalI4RealEERK5ClockEEE"></span><span id="_CPPv2N7sphiros8Observer8ObserverENSt8functionIFvRK9ParticlesI1DERK5ClockEEENSt8functionIFNSt8optionalI4RealEERK5ClockEEE"></span><span class="target" id="structsphiros_1_1Observer_1a93ad79d52cb824cd29cb6ef0834f5341"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Observer</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros8ObserverE" title="sphiros::Observer::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">f</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">next</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros8Observer8ObserverENSt8functionIFvRK9ParticlesI1DERK5ClockEEENSt8functionIFNSt8optionalI4RealEERK5ClockEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>An observer that also asks the time loop to land on the times <code class="docutils literal notranslate"><span class="pre">next</span></code> gives. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Observer7observeE">
+<span id="_CPPv3N7sphiros8Observer7observeE"></span><span id="_CPPv2N7sphiros8Observer7observeE"></span><span class="target" id="structsphiros_1_1Observer_1ab53d76b0cb78cc750a2d5a9210e7428d"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros8ObserverE" title="sphiros::Observer::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">observe</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros8Observer7observeE" title="Link to this definition"></a><br /></dt>
+<dd><p>called at every tⁿ </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Observer9next_timeE">
+<span id="_CPPv3N7sphiros8Observer9next_timeE"></span><span id="_CPPv2N7sphiros8Observer9next_timeE"></span><span class="target" id="structsphiros_1_1Observer_1a716daec484010937c5e833378444ebde"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">next_time</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros8Observer9next_timeE" title="Link to this definition"></a><br /></dt>
+<dd><p>the next time to land on, or empty </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros14DtBelowMinimumE">
+<span id="_CPPv3N7sphiros14DtBelowMinimumE"></span><span id="_CPPv2N7sphiros14DtBelowMinimumE"></span><span id="sphiros::DtBelowMinimum"></span><span class="target" id="structsphiros_1_1DtBelowMinimum"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DtBelowMinimum</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">runtime_error</span></span><a class="headerlink" href="#_CPPv4N7sphiros14DtBelowMinimumE" title="Link to this definition"></a><br /></dt>
+<dd><p>Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user, 2026-12-25). </p>
+<p>It is thrown after the observers at tⁿ, before the update, so the store still holds the state at <code class="docutils literal notranslate"><a class="reference internal" href="#structsphiros_1_1DtBelowMinimum_1a5a224269895428ca36f6fff00f2b71d0"><span class="std std-ref"><span class="pre">clock</span></span></a></code>: the Driver writes a checkpoint of it to debug from, and stops. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros14DtBelowMinimum14DtBelowMinimumERK5Clock4Real4Real">
+<span id="_CPPv3N7sphiros14DtBelowMinimum14DtBelowMinimumERK5Clock4Real4Real"></span><span id="_CPPv2N7sphiros14DtBelowMinimum14DtBelowMinimumERK5Clock4Real4Real"></span><span id="sphiros::DtBelowMinimum::DtBelowMinimum__ClockCR.Real.Real"></span><span class="target" id="structsphiros_1_1DtBelowMinimum_1ae629fe2b3a5b2184febca3be23746102"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DtBelowMinimum</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">c</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">dt_n</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">dt_min</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros14DtBelowMinimum14DtBelowMinimumERK5Clock4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>The error for dt_n at clock c, below dt_min (or not finite). </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros14DtBelowMinimum5clockE">
+<span id="_CPPv3N7sphiros14DtBelowMinimum5clockE"></span><span id="_CPPv2N7sphiros14DtBelowMinimum5clockE"></span><span id="sphiros::DtBelowMinimum::clock__Clock"></span><span class="target" id="structsphiros_1_1DtBelowMinimum_1a5a224269895428ca36f6fff00f2b71d0"></span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clock</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros14DtBelowMinimum5clockE" title="Link to this definition"></a><br /></dt>
+<dd><p>the clock at tⁿ, the state the store still holds </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros14DtBelowMinimum2dtE">
+<span id="_CPPv3N7sphiros14DtBelowMinimum2dtE"></span><span id="_CPPv2N7sphiros14DtBelowMinimum2dtE"></span><span id="sphiros::DtBelowMinimum::dt__Real"></span><span class="target" id="structsphiros_1_1DtBelowMinimum_1aed65a8cffffbd60d75b462143ec4e913"></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dt</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros14DtBelowMinimum2dtE" title="Link to this definition"></a><br /></dt>
+<dd><p>the offending dt_n </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE">
+<span id="_CPPv3I_i0EN7sphiros11runTimeLoopER9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE"></span><span id="_CPPv2I_i0EN7sphiros11runTimeLoopER9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Solver</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacesphiros_1a594bee90924c24b319dff85fbbab6b34"></span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">runTimeLoop</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE" title="sphiros::runTimeLoop::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particles</span></span>, <a class="reference internal" href="#_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE" title="sphiros::runTimeLoop::Solver"><span class="n"><span class="pre">Solver</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">solver</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="input.html#_CPPv4N7sphiros5input15TimeIntegrationE" title="sphiros::input::TimeIntegration"><span class="n"><span class="pre">TimeIntegration</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">time</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros8ObserverE" title="sphiros::Observer"><span class="n"><span class="pre">Observer</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE" title="sphiros::runTimeLoop::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">observers</span></span>, <span class="n"><span class="pre">MPI_Comm</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">comm</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">resume</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nullopt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Runs the Simulation from t⁰ = 0, or from <code class="docutils literal notranslate"><span class="pre">resume</span></code> (a restart, spec §6.1): the clock a checkpoint saved at the observe point of step n, with the store holding that checkpoint’s fields. </p>
+<p>A resumed run makes no extra rate evaluation and does not observe tⁿ again: it chooses dt_n from the saved CFL bound and goes on with step n’s update. Returns the final clock. <code class="docutils literal notranslate"><span class="pre">time</span></code> must hold exactly one of dt and cfl (input checks it). Throws <a class="reference internal" href="#structsphiros_1_1DtBelowMinimum"><span class="std std-ref">DtBelowMinimum</span></a> (see there). The update reads no Derived field (only the half steps, the rates, v and x), so a store restored without them is complete. </p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="input.html" class="btn btn-neutral float-left" title="input" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

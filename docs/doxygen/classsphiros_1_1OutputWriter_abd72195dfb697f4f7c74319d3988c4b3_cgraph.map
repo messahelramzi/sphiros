@@ -1,0 +1,7 @@
+<map id="sphiros::OutputWriter::operator=" name="sphiros::OutputWriter::operator=">
+<area shape="rect" id="Node000001" title="not copyable: observer() captures this" alt="" coords="5,5,167,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1OutputWriter.html#a4e0e5a7864203535b287512a0926ba16" title="Checks the selected fields against the store&#39;s groups (a start&#45;up error, not a mid&#45;run one),..." alt="" coords="215,5,376,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,23,201,23,201,28,167,28"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="424,5,556,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,23,410,23,410,28,376,28"/>
+</map>

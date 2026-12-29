@@ -1,0 +1,7 @@
+<map id="common/tensors.hpp" name="common/tensors.hpp">
+<area shape="rect" id="Node000001" title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a..." alt="" coords="74,5,233,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,141,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,33,98,72,95,68,139,29"/>
+<area shape="rect" id="Node000003" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003)." alt="" coords="165,79,301,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,29,212,68,208,72,164,33"/>
+</map>

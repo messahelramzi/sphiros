@@ -1,0 +1,26 @@
+<map id="sphiros::detail::constant" name="sphiros::detail::constant">
+<area shape="rect" id="Node000001" title="A constant." alt="" coords="1008,157,1187,182"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1WaterPhaseChange.html#a15430569e803dc89503cd8c63644d323" title="The energy balance&#39;s u(T) at density ρ." alt="" coords="507,120,709,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="994,166,709,149,710,143,994,161"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1WaterPhaseChange.html#ac6908ee92d57d7376ff2612898cc0bbf" title="u giving pressure p at density ρ: bisection on T over [278 K, T_c), where p increases with T at fixed..." alt="" coords="256,63,459,103"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="1034,156,960,140,824,120,689,105,459,89,459,84,689,100,825,115,960,135,1035,151"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1WaterPhaseChange.html#a84942ede59b29af2b86719e86feff8d6" title="T at (ρ, u), with round&#45;off over 278–565 K." alt="" coords="256,171,459,211"/>
+<area shape="poly" id="edge15_Node000001_Node000004" title=" " alt="" coords="1064,191,1016,214,961,232,891,243,820,248,749,249,679,246,550,232,445,213,446,208,551,227,680,241,749,244,820,243,891,238,959,227,1014,209,1062,186"/>
+<area shape="rect" id="Node000006" href="$structsphiros_1_1WaterPhaseChange.html#a9eebd47b5595e373f9b0a7b10f69915e" title="T and α at (ρ, u)." alt="" coords="5,228,208,268"/>
+<area shape="poly" id="edge16_Node000001_Node000006" title=" " alt="" coords="1073,193,1023,227,993,244,961,256,859,279,755,293,649,300,546,300,448,296,357,288,208,269,209,264,357,283,448,291,546,295,649,294,754,288,858,274,959,251,991,239,1021,223,1070,189"/>
+<area shape="rect" id="Node000007" href="$structsphiros_1_1WaterPhaseChange.html#a224a5d03623e64a6953a9d92a69a718d" title="p and c at (ρ, T): the phase from α at T, selected by masks." alt="" coords="507,5,709,45"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="1073,149,1024,105,993,84,959,66,897,47,831,34,768,27,709,25,710,19,768,22,832,29,898,41,961,62,995,79,1027,101,1077,145"/>
+<area shape="rect" id="Node000008" href="$structsphiros_1_1WaterPhaseChange.html#a417287fee388f5ad01729f5e75fa7498" title="p_sat, ρ_l and ρ_v at T." alt="" coords="757,177,960,217"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="995,184,960,188,960,183,994,179"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="506,119,445,105,446,100,507,114"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="496,165,457,173,456,168,495,160"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1WaterPhaseChange.html#ab6294e20072fab994579f4f21f31b0d5" title="p and c at (ρ, u)." alt="" coords="5,85,208,125"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="284,169,165,128,167,123,286,164"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="257,216,195,231,194,225,255,211"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="507,51,446,65,445,60,506,46"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="493,28,378,35,257,53,202,69,153,88,151,83,201,64,255,48,378,30,493,23"/>
+<area shape="poly" id="edge11_Node000008_Node000002" title=" " alt="" coords="757,177,695,163,697,157,758,172"/>
+<area shape="poly" id="edge13_Node000008_Node000004" title=" " alt="" coords="743,198,459,195,459,189,744,193"/>
+<area shape="poly" id="edge14_Node000008_Node000006" title=" " alt="" coords="744,208,208,244,208,239,744,202"/>
+<area shape="poly" id="edge12_Node000008_Node000007" title=" " alt="" coords="816,172,637,48,640,43,819,167"/>
+</map>

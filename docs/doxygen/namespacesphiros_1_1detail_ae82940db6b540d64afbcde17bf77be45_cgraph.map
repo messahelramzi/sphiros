@@ -1,0 +1,5 @@
+<map id="sphiros::detail::checkPartIds" name="sphiros::detail::checkPartIds">
+<area shape="rect" id="Node000001" title="Throws std::out_of_range if any Owned Particle&#39;s part_id is outside [0, n_parts)." alt="" coords="5,13,209,38"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#a32b7d8046c896b30eb93acdf2437266c" title="Every Owned Particle&#39;s part_id indexes the Part tables (an out&#45;of&#45;range id would read past them)." alt="" coords="257,5,440,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,23,243,23,243,28,210,28"/>
+</map>

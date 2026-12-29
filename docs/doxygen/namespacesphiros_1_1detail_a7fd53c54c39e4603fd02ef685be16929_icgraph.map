@@ -1,0 +1,9 @@
+<map id="sphiros::detail::globalMaxH" name="sphiros::detail::globalMaxH">
+<area shape="rect" id="Node000001" title="The largest h of the Owned Particles of every rank in comm." alt="" coords="677,13,877,38"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1GhostRefresh.html#ad5d45068cc9065df5de27acd6088ca4d" title="Halo point 1: wraps the Owned positions into the periodic ranges, then rebuilds every ghost from scra..." alt="" coords="464,5,629,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="664,28,629,28,629,23,664,23"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros.html#ad5853a76db1b47233e9f458873d6940d" title="Runs the initialiser on the Owned Particles, with the mass factor of discretisation Disc; returns the..." alt="" coords="233,13,416,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="450,28,416,28,416,23,450,23"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="5,5,185,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,28,185,28,185,23,220,23"/>
+</map>

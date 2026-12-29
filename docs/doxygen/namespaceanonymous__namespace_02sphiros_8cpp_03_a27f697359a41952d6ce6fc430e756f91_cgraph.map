@@ -1,0 +1,5 @@
+<map id="anonymous_namespace{sphiros::cpp}::agreeOnFailure" name="anonymous_namespace{sphiros::cpp}::agreeOnFailure">
+<area shape="rect" id="Node000001" title="Runs a step that may fail on some ranks only (rank 0&#39;s file read and Particle creation),..." alt="" coords="5,13,228,53"/>
+<area shape="rect" id="Node000002" href="$structanonymous__namespace_02sphiros_8cpp_03_1_1FailedElsewhere.html#a2c70bc7d36d359738ba6098ab62d2d1c" title="The error a rank reports for a failure on another rank." alt="" coords="276,5,505,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,30,263,30,263,35,228,35"/>
+</map>

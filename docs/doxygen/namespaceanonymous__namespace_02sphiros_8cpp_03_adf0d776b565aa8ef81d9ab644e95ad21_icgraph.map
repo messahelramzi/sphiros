@@ -1,0 +1,5 @@
+<map id="anonymous_namespace{sphiros::cpp}::run" name="anonymous_namespace{sphiros::cpp}::run">
+<area shape="rect" id="Node000001" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="108,5,288,45"/>
+<area shape="rect" id="Node000002" href="$sphiros_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,13,60,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,28,60,28,60,23,94,23"/>
+</map>

@@ -1,0 +1,57 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::parseSolver" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::parseSolver">
+<area shape="rect" id="Node000001" title="solver." alt="" coords="5,370,200,425"/>
+<area shape="poly" id="edge21_Node000001_Node000001" title=" " alt="" coords="55,370,56,360,64,351,80,346,103,344,130,347,146,355,143,359,129,352,103,349,81,351,67,356,61,362,61,370"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a8b96c48e3d83e5bb1aee984a41040f03" title="n as true or false." alt="" coords="757,6,952,61"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,369,121,312,147,238,165,200,188,163,215,129,246,100,304,63,367,37,433,19,500,8,567,3,631,3,744,12,744,17,631,9,567,9,501,14,434,24,368,42,306,68,250,104,219,132,192,166,170,203,152,241,126,314,111,371"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a05a7093e8f5d27ffcf1b844b0e40887f" title="Fails on any key of n that is not in allowed (n must be a map)." alt="" coords="248,161,443,216"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="127,368,181,314,246,254,289,221,293,226,250,258,184,318,131,372"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#aa3d6e8c0c929afea1c7514a24419b1a8" title="Fails unless n is a map." alt="" coords="503,68,697,122"/>
+<area shape="poly" id="edge37_Node000001_Node000006" title=" " alt="" coords="109,369,125,320,153,259,193,197,218,169,247,146,304,116,366,98,430,88,489,85,489,91,430,94,368,103,306,121,249,151,222,173,197,200,158,261,130,322,114,371"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a5658402fe4df81a09c0d284f2b4bafb3" title="parent[key] as one of options, or fallback when the key is absent (required if none)." alt="" coords="248,269,443,324"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="168,368,266,327,268,331,170,373"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ae5714815c1d7acb2208529120ce30e07" title="The required string parent[key]." alt="" coords="503,337,697,392"/>
+<area shape="poly" id="edge38_Node000001_Node000008" title=" " alt="" coords="200,389,489,369,489,374,201,394"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6cde7cd1afadb7f4f9d6818692575d43" title="parent[key], which must exist." alt="" coords="757,557,952,612"/>
+<area shape="poly" id="edge36_Node000001_Node000009" title=" " alt="" coords="158,423,249,466,368,518,421,537,491,555,556,567,621,574,744,582,743,587,621,580,555,572,490,560,419,542,366,523,247,471,155,427"/>
+<area shape="rect" id="Node000010" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a0da8407e56edea12477f87274856a67f" title="The index in the kernel list of the kernel whose snake_case name is value." alt="" coords="248,402,443,457"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="201,408,235,412,234,418,200,413"/>
+<area shape="rect" id="Node000012" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a70c91b36f625b478848ad864b3d6b853" title="The required number parent[key], which must be &gt; 0." alt="" coords="248,670,443,725"/>
+<area shape="poly" id="edge22_Node000001_Node000012" title=" " alt="" coords="123,424,177,505,250,601,305,659,301,662,246,605,173,509,119,427"/>
+<area shape="rect" id="Node000015" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ab67d426737f4052055b7a3e06fcaff2a" title="n as a number." alt="" coords="757,780,952,834"/>
+<area shape="poly" id="edge35_Node000001_Node000015" title=" " alt="" coords="110,425,122,489,147,573,165,618,188,661,216,701,250,736,304,774,365,802,430,821,497,832,564,837,629,836,743,826,744,831,629,841,564,842,497,837,429,826,363,807,302,779,246,740,212,704,184,664,161,620,142,575,117,490,105,426"/>
+<area shape="rect" id="Node000016" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a84106bb43e6c82ca2b6623a58e6b8b77" title="The required integer parent[key], which must be &gt;= 1." alt="" coords="503,892,697,946"/>
+<area shape="poly" id="edge30_Node000001_Node000016" title=" " alt="" coords="106,425,108,513,114,571,125,635,143,700,169,763,204,821,225,847,250,870,276,889,304,904,365,923,429,930,489,931,489,936,428,936,364,928,302,908,273,893,246,874,222,851,200,824,164,766,138,702,120,636,109,572,103,513,100,425"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#acdbf424c75363983df1dd3d5f2ab8ca4" title="Throws InputError &quot;&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;&quot; (empty parts left out)." alt="" coords="1000,402,1195,457"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="924,59,954,82,983,119,1008,159,1048,243,1075,324,1091,388,1086,389,1070,325,1043,245,1004,161,979,122,950,86,921,63"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="443,177,553,176,685,186,755,198,824,215,891,240,953,271,990,298,1022,328,1072,389,1068,393,1018,332,986,302,951,276,889,245,822,221,754,203,685,191,553,181,443,183"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03.html#a371bbe0ea69fa2987be258cafe01b8f7" title="The items separated by commas, for error messages." alt="" coords="491,272,709,312"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="415,214,538,265,536,269,413,218"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="420,159,511,125,513,130,421,164"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="553,273,550,263,558,253,574,248,600,246,629,249,645,256,643,261,628,254,600,251,575,253,561,258,555,264,558,271"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="698,82,759,82,826,90,893,108,924,122,954,140,983,165,1009,195,1030,228,1049,263,1075,331,1091,388,1086,390,1070,332,1044,265,1026,231,1005,198,979,169,950,144,922,126,891,113,825,95,759,88,698,87"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="397,267,442,248,490,234,551,223,600,218,649,222,710,234,807,265,900,307,982,352,1047,392,1044,397,980,357,898,312,805,270,709,239,648,227,600,224,552,228,491,239,444,253,399,271"/>
+<area shape="poly" id="edge11_Node000007_Node000005" title=" " alt="" coords="443,292,477,292,477,297,443,298"/>
+<area shape="poly" id="edge12_Node000007_Node000008" title=" " alt="" coords="444,320,490,332,489,337,442,325"/>
+<area shape="poly" id="edge13_Node000008_Node000003" title=" " alt="" coords="698,374,986,413,986,418,698,380"/>
+<area shape="poly" id="edge14_Node000008_Node000009" title=" " alt="" coords="636,390,711,453,815,546,811,550,708,457,633,394"/>
+<area shape="poly" id="edge15_Node000009_Node000003" title=" " alt="" coords="897,554,1040,462,1043,467,900,559"/>
+<area shape="poly" id="edge17_Node000010_Node000003" title=" " alt="" coords="443,427,986,427,986,432,443,432"/>
+<area shape="poly" id="edge18_Node000010_Node000005" title=" " alt="" coords="376,400,427,360,489,322,505,315,507,320,492,327,430,364,379,404"/>
+<area shape="rect" id="Node000011" href="$namespacesphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03.html#a1fdfa04b5dcad5deffae771403078520" title="CamelCase type name → snake_case input name (CubicSpline → cubic_spline)." alt="" coords="503,492,697,546"/>
+<area shape="poly" id="edge19_Node000010_Node000011" title=" " alt="" coords="425,455,509,485,508,490,423,460"/>
+<area shape="poly" id="edge20_Node000011_Node000011" title=" " alt="" coords="551,492,551,481,560,473,576,467,600,465,629,468,645,476,642,481,627,473,600,470,577,472,563,477,556,484,556,492"/>
+<area shape="poly" id="edge23_Node000012_Node000003" title=" " alt="" coords="385,723,434,752,491,775,552,789,600,794,649,790,709,775,785,748,840,717,890,677,950,621,986,583,1019,542,1071,467,1075,470,1024,546,990,587,954,625,894,681,843,722,787,753,710,780,649,795,600,800,551,794,490,780,432,757,382,727"/>
+<area shape="rect" id="Node000013" href="$namespacesphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03.html#a69a8cdf6b8439b825ab6ea9773704727" title="x in the shortest form that reads back exactly, for error messages." alt="" coords="491,726,709,766"/>
+<area shape="poly" id="edge24_Node000012_Node000013" title=" " alt="" coords="444,713,481,721,480,726,443,719"/>
+<area shape="rect" id="Node000014" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#aca8863dfe07eff546c6211ee67c4d15d" title="The required number parent[key]." alt="" coords="503,622,697,677"/>
+<area shape="poly" id="edge26_Node000012_Node000014" title=" " alt="" coords="443,677,489,668,490,673,444,682"/>
+<area shape="poly" id="edge25_Node000013_Node000013" title=" " alt="" coords="553,726,550,716,558,707,574,701,600,699,629,702,645,709,643,714,628,707,600,704,575,706,561,711,555,717,558,725"/>
+<area shape="poly" id="edge29_Node000014_Node000009" title=" " alt="" coords="697,622,743,610,744,615,698,627"/>
+<area shape="poly" id="edge27_Node000014_Node000015" title=" " alt="" coords="685,675,711,687,768,727,817,768,813,772,765,731,708,692,683,679"/>
+<area shape="poly" id="edge28_Node000015_Node000003" title=" " alt="" coords="926,777,950,758,978,725,1003,688,1042,608,1069,532,1085,470,1090,471,1074,534,1047,610,1008,690,983,728,954,762,929,782"/>
+<area shape="poly" id="edge31_Node000016_Node000003" title=" " alt="" coords="682,944,746,958,817,963,853,961,887,954,920,942,950,924,976,893,1000,845,1022,785,1041,717,1070,579,1088,470,1093,471,1075,580,1046,719,1027,787,1005,847,981,896,954,928,923,947,889,959,853,966,817,968,745,963,681,949"/>
+<area shape="poly" id="edge34_Node000016_Node000009" title=" " alt="" coords="620,890,707,776,823,621,827,624,711,779,625,893"/>
+<area shape="rect" id="Node000017" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ad42e852adfb8cb3caba45122194bf8dc" title="n as an integer." alt="" coords="757,858,952,913"/>
+<area shape="poly" id="edge32_Node000016_Node000017" title=" " alt="" coords="697,904,743,898,744,903,698,909"/>
+<area shape="poly" id="edge33_Node000017_Node000003" title=" " alt="" coords="937,856,950,845,985,802,1014,753,1037,701,1055,648,1079,548,1090,470,1096,471,1085,549,1061,650,1042,703,1019,755,990,805,954,849,941,860"/>
+</map>

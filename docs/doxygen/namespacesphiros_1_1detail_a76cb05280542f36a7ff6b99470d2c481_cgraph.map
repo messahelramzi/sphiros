@@ -1,0 +1,5 @@
+<map id="sphiros::detail::minViscousDt" name="sphiros::detail::minViscousDt">
+<area shape="rect" id="Node000001" title="min over the first n Owned Particles of C_ν h_i²/ν_i (+∞ where ν_i = 0)." alt="" coords="5,5,217,31"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros.html#a8da040f9bd1ccb68b5d68a32a9013052" title="Kinematic viscosity of the material&#45;model instance ref at density rho (0 for Inviscid)." alt="" coords="265,5,467,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,15,252,15,252,21,217,21"/>
+</map>

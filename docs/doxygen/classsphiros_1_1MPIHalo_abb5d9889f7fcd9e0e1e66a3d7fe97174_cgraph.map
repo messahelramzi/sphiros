@@ -1,0 +1,22 @@
+<map id="sphiros::MPIHalo::exchange" name="sphiros::MPIHalo::exchange">
+<area shape="rect" id="Node000001" title="Packs the fields of halo point point for the send&#45;lists, exchanges them with the neighbour ranks and ..." alt="" coords="5,185,208,210"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="290,5,422,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,183,171,122,210,86,255,55,276,44,278,49,257,60,214,91,175,126,120,186"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#aa4b945c8a90d318db2818f16db663426" title="Throws std::runtime_error &quot;&lt;where&gt;: &lt;what&gt; failed&quot; unless code is MPI_SUCCESS." alt="" coords="264,70,448,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="124,182,180,145,255,106,280,97,281,102,257,110,183,149,127,187"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="290,120,422,160"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="162,182,276,156,277,161,163,187"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1MPIHalo.html#a1ac7c80466354f165c250c73ad4f94b6" title="Grows a buffer (never shrinks it), so steady steps allocate nothing." alt="" coords="263,185,449,210"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="208,195,250,195,250,200,208,200"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1MPIHalo.html#ab745abe139d29f93a933f6b490cb8fff" title="Bytes of one field&#39;s row, rounded up to whole buffer words." alt="" coords="256,234,456,259"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="172,207,278,229,277,234,171,213"/>
+<area shape="rect" id="Node000010" href="$namespacesphiros.html#aef10277e0ae99971373a6f4b776ca7a7" title="Components per row: the product of the extents after the first." alt="" coords="504,259,687,285"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="128,208,184,241,219,257,257,269,316,280,377,284,490,282,490,287,376,290,315,285,255,275,217,262,181,246,125,213"/>
+<area shape="rect" id="Node000011" href="$classsphiros_1_1MPIHalo.html#aa97f9703b4ffc1122ae1136ef07be320" title="The buffer MPI reads or writes: the device View itself with GPU&#45;aware MPI, else its persistent host m..." alt="" coords="269,335,443,361"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="122,208,178,259,216,288,257,314,292,329,290,333,255,318,213,292,175,263,119,212"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="529,120,661,160"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="422,137,515,137,515,143,422,143"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1Particles.html#ace2c6348bbf180c6ab1016a598c1d368" title="The View of field Id, checked against its descriptor&#39;s FieldKind." alt="" coords="735,120,867,160"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="661,137,721,137,721,143,661,143"/>
+<area shape="poly" id="edge8_Node000009_Node000010" title=" " alt="" coords="457,255,490,258,490,264,456,260"/>
+</map>

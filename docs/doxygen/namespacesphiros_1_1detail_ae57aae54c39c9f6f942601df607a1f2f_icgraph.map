@@ -1,0 +1,7 @@
+<map id="sphiros::detail::reflectRows" name="sphiros::detail::reflectRows">
+<area shape="rect" id="Node000001" title="M ← R M with R = I − 2·in_set·nnᵀ (in_set = 0 leaves M unchanged); M is D×D row&#45;major." alt="" coords="256,45,455,70"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1ReflectStress.html#a157341d82d0dddc0684f7c9287a313b4" title="Writes mirror ghost g from its source." alt="" coords="23,5,190,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,46,190,39,190,33,243,40"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1detail_1_1ReflectVelocityGradient.html#a9dd204432fb5a0dd14d986ec07308c64" title="Writes mirror ghost g from its source." alt="" coords="5,69,208,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="243,74,209,79,208,74,243,69"/>
+</map>

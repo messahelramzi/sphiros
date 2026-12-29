@@ -1,0 +1,5 @@
+/* SPHiros documentation: small adjustments to the Read the Docs theme. */
+.wy-nav-content { max-width: 960px; }
+table.sphiros-numbers td, table.sphiros-numbers th { text-align: right; font-variant-numeric: tabular-nums; }
+table.sphiros-numbers td:first-child, table.sphiros-numbers th:first-child { text-align: left; }
+.rst-content dl.cpp { margin-bottom: 1.2em; }

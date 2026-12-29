@@ -1,0 +1,16 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::vector" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::vector">
+<area shape="rect" id="Node000001" title="The required D&#45;component vector parent[key]." alt="" coords="733,81,928,136"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6ea6c293e056d38bb85617a5003d37b2" title="boundaries." alt="" coords="248,29,443,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="719,97,685,93,442,68,443,63,686,87,720,91"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ac900f0fd3080c6dae5f56ffae37a703b" title="One lattice region." alt="" coords="491,125,685,180"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="720,131,686,138,685,132,719,126"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="386,18,371,11,345,8,324,10,310,15,303,21,303,29,298,29,298,19,307,10,323,5,345,3,373,6,388,14"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="5,81,200,136"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="235,83,201,90,200,85,234,78"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="143,70,129,63,103,60,81,62,67,67,61,73,61,81,55,81,56,71,64,62,80,57,103,55,130,58,146,66"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="629,114,614,107,588,104,566,106,552,111,546,117,546,125,541,125,541,115,549,106,565,101,588,99,615,102,631,110"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a4e2a97b116cb819c42ee20594a33f925" title="particles: lattice regions or a VTKHDF file." alt="" coords="248,132,443,187"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="477,158,443,159,443,154,477,153"/>
+<area shape="poly" id="edge9_Node000005_Node000003" title=" " alt="" coords="234,139,200,132,201,126,235,134"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="386,121,371,114,345,111,324,113,310,117,303,124,303,132,298,132,298,122,307,113,323,107,345,105,373,108,388,116"/>
+</map>

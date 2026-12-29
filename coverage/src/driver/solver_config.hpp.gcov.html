@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/driver/solver_config.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/driver">src/driver</a> - solver_config.hpp<span style="font-size: 80%;"> (source / <a href="solver_config.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryLo">74.2&nbsp;%</td>
+            <td class="headerCovTableEntry">31</td>
+            <td class="headerCovTableEntry">23</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryLo">66.7&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">2</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// From the parsed input to the Spatial solver's config (spec §4.4): the one place `input` meets</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// `spatial_solvers`, so neither depends on the other.</span>
+<span id="L4"><span class="lineNum">       4</span>              : #pragma once</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;mpi.h&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;stdexcept&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : #include &lt;string&gt;</span>
+<span id="L10"><span class="lineNum">      10</span>              : </span>
+<span id="L11"><span class="lineNum">      11</span>              : #include &quot;input/simulation_input.hpp&quot;</span>
+<span id="L12"><span class="lineNum">      12</span>              : #include &quot;spatial_solvers/density_initialiser.hpp&quot;</span>
+<span id="L13"><span class="lineNum">      13</span>              : #include &quot;spatial_solvers/spatial_solver.hpp&quot;</span>
+<span id="L14"><span class="lineNum">      14</span>              : </span>
+<span id="L15"><span class="lineNum">      15</span>              : namespace sphiros {</span>
+<span id="L16"><span class="lineNum">      16</span>              : </span>
+<span id="L17"><span class="lineNum">      17</span>              : /// The Part → EOS and material-model maps, η, the dissipation coefficients and the mirror planes of</span>
+<span id="L18"><span class="lineNum">      18</span>              : /// `in`, for the ranks of `comm`. Throws std::invalid_argument if D is not the input's dimension.</span>
+<span id="L19"><span class="lineNum">      19</span>              : template &lt;int D&gt;</span>
+<span id="L20"><span class="lineNum">      20</span> <span class="tlaGNC">         121 : SpatialSolverConfig&lt;D&gt; spatialSolverConfig(const input::SimulationInput&amp; in, MPI_Comm comm = MPI_COMM_SELF) {</span></span>
+<span id="L21"><span class="lineNum">      21</span> <span class="tlaGNC">         121 :     if (in.simulation.dimension != D)</span></span>
+<span id="L22"><span class="lineNum">      22</span> <span class="tlaGNC">           5 :         throw std::invalid_argument(&quot;spatialSolverConfig&lt;&quot; + std::to_string(D) + &quot;&gt;: the input is &quot; +</span></span>
+<span id="L23"><span class="lineNum">      23</span> <span class="tlaGNC">           1 :                                     std::to_string(in.simulation.dimension) + &quot;D&quot;);</span></span>
+<span id="L24"><span class="lineNum">      24</span> <span class="tlaGNC">         120 :     SpatialSolverConfig&lt;D&gt; cfg;</span></span>
+<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">         120 :     cfg.comm            = comm;</span></span>
+<span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">         120 :     cfg.eos             = in.eos;</span></span>
+<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">         120 :     cfg.material_models = in.material_models;</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">         361 :     for (const auto&amp; part : in.parts) {</span></span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">         241 :         cfg.part_eos.push_back(part.eos);</span></span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">         241 :         cfg.part_material_model.push_back(part.material_model);</span></span>
+<span id="L31"><span class="lineNum">      31</span>              :     }</span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">         120 :     cfg.eta         = in.solver.eta;</span></span>
+<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">         120 :     cfg.dissipation = in.solver.dissipation;</span></span>
+<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">         464 :     for (const auto&amp; plane : in.mirror_planes) {</span></span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">         344 :         MirrorPlane&lt;D&gt; p;</span></span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">         896 :         for (int k = 0; k &lt; D; ++k) {</span></span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">         552 :             p.point[k]  = plane.point[k];</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">         552 :             p.normal[k] = plane.normal[k];</span></span>
+<span id="L39"><span class="lineNum">      39</span>              :         }</span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">         344 :         p.type = plane.type;</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         896 :         for (int k = 0; k &lt; D &amp;&amp; k &lt; static_cast&lt;int&gt;(plane.velocity.size()); ++k) p.velocity[k] = plane.velocity[k];</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         344 :         cfg.mirror_planes.push_back(p);</span></span>
+<span id="L43"><span class="lineNum">      43</span>              :     }</span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         120 :     cfg.periodic = in.periodic;</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         120 :     return cfg;</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L47"><span class="lineNum">      47</span>              : </span>
+<span id="L48"><span class="lineNum">      48</span>              : /// The density initialiser's options of `in` (meaningful when its method is summation).</span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaUNC">           0 : inline DensitySummation densitySummation(const input::SimulationInput&amp; in) {</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaUNC">           0 :     const auto&amp; init = in.solver.initial_density;</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaUNC">           0 :     DensitySummation options;</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaUNC">           0 :     options.shepard        = init.shepard;</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaUNC">           0 :     options.tolerance      = init.tolerance;</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaUNC">           0 :     options.max_iterations = init.max_iterations;</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaUNC">           0 :     return options;</span></span>
+<span id="L56"><span class="lineNum">      56</span>              : }</span>
+<span id="L57"><span class="lineNum">      57</span>              : </span>
+<span id="L58"><span class="lineNum">      58</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<map id="sphiros::SpatialSolver::computeRates" name="sphiros::SpatialSolver::computeRates">
+<area shape="rect" id="Node000001" title="One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,..." alt="" coords="5,72,168,112"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="231,40,363,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,77,218,69,218,75,169,82"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1SpatialSolver.html#a6e4f2c4949c55c8c65ae918e33b5b20a" title="The stages of computeRates; Gradient adds ∇v (passes A and 6), stage 7 and pass B&#39;s stress terms." alt="" coords="216,104,379,144"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,102,203,107,202,112,168,107"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#ae82940db6b540d64afbcde17bf77be45" title="Throws std::out_of_range if any Owned Particle&#39;s part_id is outside [0, n_parts)." alt="" coords="433,13,637,38"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="355,102,377,90,391,79,400,68,410,57,425,47,441,40,444,45,428,52,414,61,404,72,395,83,380,94,357,106"/>
+<area shape="rect" id="Node000006" href="$namespacesphiros_1_1detail.html#aa47caac1df495abef69be94a39be0770" title="min over the first n Owned Particles of h_i / v_sig,i." alt="" coords="427,62,643,87"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="378,105,459,88,460,93,379,110"/>
+<area shape="rect" id="Node000007" href="$namespacesphiros_1_1detail.html#a76cb05280542f36a7ff6b99470d2c481" title="min over the first n Owned Particles of C_ν h_i²/ν_i (+∞ where ν_i = 0)." alt="" coords="429,111,641,137"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="379,121,415,121,415,127,379,127"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="469,161,601,201"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="379,141,456,160,455,165,378,146"/>
+<area shape="rect" id="Node000010" href="$classsphiros_1_1Particles.html#a323412da1ab8835de6875a697c9c1571" title="Owned plus Ghost." alt="" coords="469,225,601,265"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="324,142,371,177,428,211,456,223,454,227,425,216,368,181,321,146"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1detail.html#a32b7d8046c896b30eb93acdf2437266c" title="Every Owned Particle&#39;s part_id indexes the Part tables (an out&#45;of&#45;range id would read past them)." alt="" coords="700,5,883,45"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="637,23,686,23,686,28,637,28"/>
+<area shape="rect" id="Node000008" href="$namespacesphiros.html#a8da040f9bd1ccb68b5d68a32a9013052" title="Kinematic viscosity of the material&#45;model instance ref at density rho (0 for Inviscid)." alt="" coords="691,111,892,137"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="641,121,677,121,677,127,641,127"/>
+</map>

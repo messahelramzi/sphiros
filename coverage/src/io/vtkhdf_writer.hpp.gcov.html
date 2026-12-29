@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/io/vtkhdf_writer.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/io">src/io</a> - vtkhdf_writer.hpp<span style="font-size: 80%;"> (source / <a href="vtkhdf_writer.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">8</td>
+            <td class="headerCovTableEntry">8</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell per</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// Particle, one piece per rank (empty pieces allowed).</span>
+<span id="L4"><span class="lineNum">       4</span>              : ///</span>
+<span id="L5"><span class="lineNum">       5</span>              : ///  1. Rank 0 writes the skeleton with the HDF5 C API: the VTKHDF group, its Type/Version string</span>
+<span id="L6"><span class="lineNum">       6</span>              : ///     attributes (PDI 1.13 cannot write strings), the `units` label, the per-piece counts and the</span>
+<span id="L7"><span class="lineNum">       7</span>              : ///     TimeValue / Step field data. These are a few numbers per rank, gathered to rank 0.</span>
+<span id="L8"><span class="lineNum">       8</span>              : ///  2. PDI decl_hdf5 writes every per-point dataset in parallel into that file: Points, Connectivity,</span>
+<span id="L9"><span class="lineNum">       9</span>              : ///     Offsets, Types and the point data, each rank at the offsets computed here (MPI_Exscan).</span>
+<span id="L10"><span class="lineNum">      10</span>              : ///</span>
+<span id="L11"><span class="lineNum">      11</span>              : /// The staging to host (persistent mirrors, LayoutLeft → row-major, vectors padded to 3, symmetric</span>
+<span id="L12"><span class="lineNum">      12</span>              : /// tensors to 6 and full tensors to 9) is in vtkhdf_staging.hpp; this interface takes host arrays.</span>
+<span id="L13"><span class="lineNum">      13</span>              : #pragma once</span>
+<span id="L14"><span class="lineNum">      14</span>              : </span>
+<span id="L15"><span class="lineNum">      15</span>              : #include &lt;mpi.h&gt;</span>
+<span id="L16"><span class="lineNum">      16</span>              : </span>
+<span id="L17"><span class="lineNum">      17</span>              : #include &lt;cstddef&gt;</span>
+<span id="L18"><span class="lineNum">      18</span>              : #include &lt;cstdint&gt;</span>
+<span id="L19"><span class="lineNum">      19</span>              : #include &lt;string&gt;</span>
+<span id="L20"><span class="lineNum">      20</span>              : #include &lt;utility&gt;</span>
+<span id="L21"><span class="lineNum">      21</span>              : #include &lt;vector&gt;</span>
+<span id="L22"><span class="lineNum">      22</span>              : </span>
+<span id="L23"><span class="lineNum">      23</span>              : #include &quot;particles/field_descriptors.hpp&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>              : </span>
+<span id="L25"><span class="lineNum">      25</span>              : namespace sphiros::io {</span>
+<span id="L26"><span class="lineNum">      26</span>              : </span>
+<span id="L27"><span class="lineNum">      27</span>              : /// PDI for the process: initialised with io's configuration, finalised on destruction. Create one</span>
+<span id="L28"><span class="lineNum">      28</span>              : /// after MPI_Init and before any write; destroy it before MPI_Finalize. Only one may exist at a time.</span>
+<span id="L29"><span class="lineNum">      29</span>              : class PdiSession {</span>
+<span id="L30"><span class="lineNum">      30</span>              :    public:</span>
+<span id="L31"><span class="lineNum">      31</span>              :     PdiSession();   ///&lt; initialises PDI with io's configuration</span>
+<span id="L32"><span class="lineNum">      32</span>              :     ~PdiSession();  ///&lt; finalises PDI</span>
+<span id="L33"><span class="lineNum">      33</span>              :     PdiSession(const PdiSession&amp;)            = delete;  ///&lt; not copyable: one session per process</span>
+<span id="L34"><span class="lineNum">      34</span>              :     PdiSession&amp; operator=(const PdiSession&amp;) = delete;  ///&lt; not copyable: one session per process</span>
+<span id="L35"><span class="lineNum">      35</span>              : };</span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : /// One point-data array of this rank's piece: n rows of `components` doubles, row-major. `components`</span>
+<span id="L38"><span class="lineNum">      38</span>              : /// is 1, 3, 6 or 9, matching the field's kind (scalar, vector, symmetric tensor, full tensor).</span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">        3363 : struct PointArray {</span></span>
+<span id="L40"><span class="lineNum">      40</span>              :     std::string name;                ///&lt; the array's name in the file</span>
+<span id="L41"><span class="lineNum">      41</span>              :     int components = 1;              ///&lt; doubles per row: 1, 3, 6 or 9</span>
+<span id="L42"><span class="lineNum">      42</span>              :     const double* values = nullptr;  ///&lt; n × components, row-major</span>
+<span id="L43"><span class="lineNum">      43</span>              : };</span>
+<span id="L44"><span class="lineNum">      44</span>              : </span>
+<span id="L45"><span class="lineNum">      45</span>              : /// This rank's piece: n Particles, their positions padded to 3 components, global ids, part ids and the</span>
+<span id="L46"><span class="lineNum">      46</span>              : /// selected point-data arrays (the same names, in the same order, on every rank).</span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">         135 : struct Piece {</span></span>
+<span id="L48"><span class="lineNum">      48</span>              :     std::size_t n = 0;                          ///&lt; the number of Particles</span>
+<span id="L49"><span class="lineNum">      49</span>              :     const double* points            = nullptr;  ///&lt; n × 3</span>
+<span id="L50"><span class="lineNum">      50</span>              :     const std::int64_t* global_id   = nullptr;  ///&lt; n global ids</span>
+<span id="L51"><span class="lineNum">      51</span>              :     const std::int32_t* part_id     = nullptr;  ///&lt; n Part ids</span>
+<span id="L52"><span class="lineNum">      52</span>              :     std::vector&lt;PointArray&gt; arrays;             ///&lt; the selected point-data arrays</span>
+<span id="L53"><span class="lineNum">      53</span>              : };</span>
+<span id="L54"><span class="lineNum">      54</span>              : </span>
+<span id="L55"><span class="lineNum">      55</span>              : /// The point-data components VTKHDF stores for a real field of the given kind, after padding (spec §11):</span>
+<span id="L56"><span class="lineNum">      56</span>              : /// a vector 3, a symmetric tensor 6, the full tensor 9, a scalar 1.</span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">        2919 : constexpr int paddedComponents(FieldKind kind) {</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">       18216 :     return kind == FieldKind::Vector ? 3 : kind == FieldKind::SymTensor ? 6 : kind == FieldKind::Tensor ? 9 : 1;</span></span>
+<span id="L59"><span class="lineNum">      59</span>              : }</span>
+<span id="L60"><span class="lineNum">      60</span>              : </span>
+<span id="L61"><span class="lineNum">      61</span>              : /// What the file records about the step: TimeValue, Step and the Units attribute, plus any further</span>
+<span id="L62"><span class="lineNum">      62</span>              : /// FieldData scalars (a checkpoint's clock, spec §11).</span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">        1102 : struct StepInfo {</span></span>
+<span id="L64"><span class="lineNum">      64</span>              :     double time       = 0;  ///&lt; TimeValue</span>
+<span id="L65"><span class="lineNum">      65</span>              :     std::int64_t step = 0;  ///&lt; Step</span>
+<span id="L66"><span class="lineNum">      66</span>              :     std::string units;      ///&lt; the Units attribute</span>
+<span id="L67"><span class="lineNum">      67</span>              :     std::vector&lt;std::pair&lt;std::string, double&gt;&gt; field_data;  ///&lt; further FieldData scalars, name and value</span>
+<span id="L68"><span class="lineNum">      68</span>              : };</span>
+<span id="L69"><span class="lineNum">      69</span>              : </span>
+<span id="L70"><span class="lineNum">      70</span>              : /// Whether io writes a field as point data when asked: the Selectable fields (output) and the other</span>
+<span id="L71"><span class="lineNum">      71</span>              : /// real fields a checkpoint holds (the half-step values). x, global id and part_id are always written;</span>
+<span id="L72"><span class="lineNum">      72</span>              : /// history is not written yet (solids, after Sod).</span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">       10574 : constexpr bool writablePointData(const FieldDescriptor&amp; f) {</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">       10574 :     const bool real = f.kind == FieldKind::Scalar || f.kind == FieldKind::Vector || f.kind == FieldKind::SymTensor ||</span></span>
+<span id="L75"><span class="lineNum">      75</span>              :                       f.kind == FieldKind::Tensor;</span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">       10574 :     return real &amp;&amp; (f.output == OutputFlag::Selectable || (f.output == OutputFlag::Never &amp;&amp; inCheckpoint(f.field_class)));</span></span>
+<span id="L77"><span class="lineNum">      77</span>              : }</span>
+<span id="L78"><span class="lineNum">      78</span>              : </span>
+<span id="L79"><span class="lineNum">      79</span>              : /// Writes one VTKHDF file at `path`, replacing it. Collective over `comm`.</span>
+<span id="L80"><span class="lineNum">      80</span>              : void writeVTKHDF(const std::string&amp; path, const Piece&amp; piece, const StepInfo&amp; info, MPI_Comm comm);</span>
+<span id="L81"><span class="lineNum">      81</span>              : </span>
+<span id="L82"><span class="lineNum">      82</span>              : }  // namespace sphiros::io</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+<map id="sphiros::WaterPhaseChange::energy" name="sphiros::WaterPhaseChange::energy">
+<area shape="rect" id="Node000001" title="The energy balance&#39;s u(T) at density ρ." alt="" coords="5,69,208,109"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ae109deb2863ca01dc0ac2443ad9d0819" title="A constant." alt="" coords="507,5,685,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,66,200,47,255,31,316,22,378,16,493,12,493,17,379,21,317,27,257,37,202,52,153,71"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#a8287d2173a92181e45c244098f660733" title="min(a, 1); the derivative is zero where the bound holds." alt="" coords="280,47,435,72"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,74,266,67,267,73,208,79"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1WaterPhaseChange.html#a417287fee388f5ad01729f5e75fa7498" title="p_sat, ρ_l and ρ_v at T." alt="" coords="256,97,459,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="208,97,243,101,242,107,208,103"/>
+<area shape="rect" id="Node000007" href="$structsphiros_1_1WaterPhaseChange.html#a899b36e187ebf64389859c2d66075b2b" title="α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) at the saturation state s." alt="" coords="256,161,459,201"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="156,106,257,146,278,154,277,159,255,151,154,111"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="426,94,457,81,481,65,505,48,539,33,541,38,508,52,484,69,460,86,429,99"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1detail.html#a36ef097d713736afb0a00be97ab227ba" title="exp." alt="" coords="523,63,669,88"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="458,97,508,88,509,93,459,102"/>
+<area shape="rect" id="Node000006" href="$namespacesphiros_1_1detail.html#a347ede6c709ce69f793b049f9ff8dffb" title="a^n for a &gt; 0 and a constant exponent n." alt="" coords="521,112,671,137"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="459,117,508,119,507,124,459,123"/>
+<area shape="rect" id="Node000008" href="$namespacesphiros_1_1detail.html#a6e9629bc9f0f808f9dabb9c94222ea1e" title="a clamped to [0, 1]; the derivative is zero where the clamp holds." alt="" coords="507,168,685,193"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="459,178,493,178,493,183,459,183"/>
+</map>

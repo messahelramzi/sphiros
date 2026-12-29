@@ -1,0 +1,34 @@
+<map id="sphiros::SpatialSolverConfig&lt; D &gt;" name="sphiros::SpatialSolverConfig&lt; D &gt;">
+<area shape="rect" id="Node000001" title="Everything one Simulation&#39;s Spatial solver needs, built by the driver from the input." alt="" coords="1149,247,1393,273"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1TypeTable.html" title=" " alt="" coords="794,48,935,88"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="950,79,1037,100,1083,116,1127,136,1168,162,1206,193,1260,245,1257,249,1203,197,1165,167,1124,141,1081,121,1035,106,948,84"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1detail_1_1TypeTableImpl.html" title="The table behind TypeTable: one TypeSlots base per type of List, Indices being 0 … size − 1." alt="" coords="329,5,552,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="566,30,750,47,794,53,793,58,749,52,566,35"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1TypeTable.html" title="Instance tables for every type of List, SPHIROS_TYPE_CAPACITY instances each by default." alt="" coords="370,76,511,116"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="525,88,793,70,794,75,525,93"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1TypeTable.html" title=" " alt="" coords="773,140,956,180"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="525,106,773,144,773,149,525,111"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1detail_1_1TypeTableImpl.html" title=" " alt="" coords="5,61,212,131"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="226,93,370,93,370,99,226,99"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="970,162,1047,171,1126,188,1195,215,1250,245,1248,249,1193,220,1125,193,1046,176,969,167"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1detail_1_1TypeTableImpl.html" title="The table behind TypeTable: one TypeSlots base per type of List, Indices being 0 … size − 1." alt="" coords="329,145,552,185"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="566,161,773,158,773,164,566,166"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="788,209,941,249"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="955,233,1149,248,1149,253,955,239"/>
+<area shape="rect" id="Node000010" href="$structsphiros_1_1TypeRef.html" title="One instance in a TypeTable: the type&#39;s tag in its list, and its slot in that type&#39;s table." alt="" coords="376,210,505,235"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="519,221,788,225,788,231,519,227"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="376,337,505,362"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="491,330,575,303,787,245,789,251,577,308,493,335"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="785,324,945,364"/>
+<area shape="poly" id="edge14_Node000014_Node000011" title=" " alt="" coords="519,347,749,345,784,344,784,350,749,351,519,352"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="788,388,941,428"/>
+<area shape="poly" id="edge17_Node000015_Node000011" title=" " alt="" coords="508,363,576,376,687,391,788,400,787,405,686,396,576,381,507,368"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="89,337,128,362"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="142,347,376,347,376,352,142,352"/>
+<area shape="rect" id="Node000013" href="$structsphiros_1_1Dissipation.html" title="The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength a..." alt="" coords="789,274,940,299"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="954,287,1037,287,1125,283,1210,270,1211,275,1126,288,1037,293,954,293"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="958,339,1040,331,1125,316,1190,294,1244,270,1246,275,1192,299,1126,321,1041,337,959,344"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="955,402,1039,391,1083,380,1124,366,1165,344,1202,318,1256,271,1259,275,1205,323,1167,349,1126,370,1084,385,1040,396,956,408"/>
+<area shape="rect" id="Node000016" href="$structsphiros_1_1PeriodicAxis.html" title="One periodic axis: positions along axis (0 = x, 1 = y, 2 = z) repeat with period hi − lo." alt="" coords="362,443,519,469"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="534,462,638,464,694,460,749,452,788,441,824,426,826,431,790,446,750,457,694,465,638,469,533,467"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="sphiros::CheckpointWriter::due" name="sphiros::CheckpointWriter::due">
+<area shape="rect" id="Node000001" title="Whether a checkpoint is due at c (and, by time, moves on to the next multiple)." alt="" coords="244,13,467,38"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1CheckpointWriter.html#a714a7cdcdaafa9c3b227a254c6912d9d" title="The observer for the time loop: writes when due." alt="" coords="5,5,196,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,28,196,28,196,23,230,23"/>
+</map>

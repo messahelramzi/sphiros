@@ -1,0 +1,7 @@
+<map id="sphiros::detail::checkpointFields" name="sphiros::detail::checkpointFields">
+<area shape="rect" id="Node000001" title="The point&#45;data fields of a checkpoint: the allocated checkpoint fields other than those io always wri..." alt="" coords="5,35,199,75"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="262,5,394,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,39,248,33,249,38,199,45"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11)." alt="" coords="247,70,409,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,64,233,68,232,74,198,69"/>
+</map>

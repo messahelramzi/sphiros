@@ -1,0 +1,11 @@
+<map id="sphiros::input::particleOptions" name="sphiros::input::particleOptions">
+<area shape="rect" id="Node000001" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output..." alt="" coords="5,63,172,103"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1input_1_1detail.html#a673a7df7cd86d81820fbae43452b37a7" title="Adds to o the field groups and history size the material model with tag tag needs." alt="" coords="224,5,379,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,60,213,46,214,52,164,65"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros.html#a59fed797accdace99592ca131182fc73" title="The descriptor of a field." alt="" coords="230,70,373,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,80,216,80,216,85,172,85"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1input_1_1detail.html#a505eb8d391c06edb48a68ce89ace6864" title="Whether the EOS type with tag tag knows T and α (hasThermoState)." alt="" coords="220,120,383,160"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="164,100,214,114,213,119,163,105"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros.html#a7142340a7dd3d68ee40c4249db69704d" title="Whether an EOS type knows T and α (defines thermoStateImpl): only then does a run hold the output fie..." alt="" coords="431,127,615,153"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="383,137,417,137,417,143,383,143"/>
+</map>

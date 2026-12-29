@@ -1,0 +1,10 @@
+<map id="sphiros::io::VTKHDFStaging::mirror" name="sphiros::io::VTKHDFStaging::mirror">
+<area shape="rect" id="Node000001" title="The persistent host mirror of view, recreated only when the store&#39;s allocation changed,..." alt="" coords="745,35,944,75"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#ae21d3791a3b9b621317c96de7fb6e7dc" title="The first n rows of a real field, row&#45;major and padded." alt="" coords="499,5,697,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="732,44,697,40,698,35,732,39"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a5b711655fa709cbf0adc55f258f2d6df" title="As write, for any field io can write as point data (writablePointData): a checkpoint&#39;s fields." alt="" coords="252,35,451,75"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="732,60,697,60,499,60,451,59,451,54,499,55,697,55,732,54"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="486,41,451,45,451,40,485,36"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a57f5136c9eb4c9c8f4e025e00e1bff81" title="Writes the Owned Particles of particles to path: x, global id and part_id, then fields in the given o..." alt="" coords="5,35,204,75"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="238,57,204,57,204,52,238,52"/>
+</map>

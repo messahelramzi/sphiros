@@ -1,0 +1,5 @@
+<map id="sphiros::detail::ViewFor&lt; D, FieldKind::Tensor &gt;" name="sphiros::detail::ViewFor&lt; D, FieldKind::Tensor &gt;">
+<area shape="rect" id="Node000001" title="Tensor fields: D × D components per Particle." alt="" coords="5,116,185,156"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1ViewFor.html" title="The View type of a field of kind K in dimension D, as type." alt="" coords="8,5,183,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,59,98,116,93,116,93,59"/>
+</map>

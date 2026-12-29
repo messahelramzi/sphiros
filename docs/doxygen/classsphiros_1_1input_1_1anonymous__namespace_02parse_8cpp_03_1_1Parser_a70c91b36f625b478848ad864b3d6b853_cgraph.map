@@ -1,0 +1,16 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::positive" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::positive">
+<area shape="rect" id="Node000001" title="The required number parent[key], which must be &gt; 0." alt="" coords="5,56,200,111"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#acdbf424c75363983df1dd3d5f2ab8ca4" title="Throws InputError &quot;&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;&quot; (empty parts left out)." alt="" coords="757,50,952,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,54,202,37,247,25,376,6,478,4,580,15,710,36,751,44,750,49,709,41,580,21,478,10,377,12,249,30,203,42,161,59"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03.html#a69a8cdf6b8439b825ab6ea9773704727" title="x in the shortest form that reads back exactly, for error messages." alt="" coords="248,64,467,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,81,235,81,235,86,200,86"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#aca8863dfe07eff546c6211ee67c4d15d" title="The required number parent[key]." alt="" coords="260,128,455,183"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="201,109,248,122,246,127,199,114"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="310,64,307,54,315,45,332,39,357,37,387,40,403,47,401,52,385,45,357,42,333,44,318,49,313,55,315,62"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ab67d426737f4052055b7a3e06fcaff2a" title="n as a number." alt="" coords="515,50,709,104"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="446,126,509,106,511,111,447,131"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6cde7cd1afadb7f4f9d6818692575d43" title="parent[key], which must exist." alt="" coords="515,128,709,183"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="455,153,501,153,501,158,455,158"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="710,74,743,74,743,80,710,80"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="696,126,756,106,758,111,698,131"/>
+</map>

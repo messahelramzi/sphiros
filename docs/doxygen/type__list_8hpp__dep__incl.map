@@ -1,0 +1,31 @@
+<map id="common/type_list.hpp" name="common/type_list.hpp">
+<area shape="rect" id="Node000001" title="Closed compile&#45;time type lists (ADR 0004)." alt="" coords="285,5,452,31"/>
+<area shape="rect" id="Node000002" href="$type__table_8hpp.html" title="Per&#45;type, fixed&#45;capacity instance tables for the mixed&#45;per&#45;Particle families (EOS,..." alt="" coords="204,79,384,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="349,42,308,80,304,77,345,38"/>
+<area shape="rect" id="Node000003" href="$eos__types_8hpp.html" title="The closed list of EOS types in this build (ADR 0004)." alt="" coords="79,159,221,185"/>
+<area shape="poly" id="edge15_Node000001_Node000003" title=" " alt="" coords="280,37,234,54,193,81,178,99,167,121,155,160,149,159,162,119,173,96,190,77,231,49,278,32"/>
+<area shape="rect" id="Node000015" href="$material__model__types_8hpp.html" title="The closed list of material&#45;model types in this build (ADR 0004)." alt="" coords="348,152,539,192"/>
+<area shape="poly" id="edge19_Node000001_Node000015" title=" " alt="" coords="383,42,436,151,432,153,378,44"/>
+<area shape="rect" id="Node000016" href="$kernel__types_8hpp.html" title="The closed list of kernel types in this build (ADR 0004)." alt="" coords="542,247,726,273"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="401,36,473,84,514,116,553,150,598,202,629,246,625,249,594,205,549,154,511,120,470,89,399,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="262,113,173,161,170,157,260,108"/>
+<area shape="rect" id="Node000004" href="$simulation__input_8hpp.html" title="What a validated input file describes (spec §10): the host&#45;side result of input::parse." alt="" coords="321,247,517,273"/>
+<area shape="poly" id="edge9_Node000002_Node000004" title=" " alt="" coords="303,116,316,153,337,190,369,222,401,245,398,249,365,226,333,194,311,155,298,118"/>
+<area shape="rect" id="Node000013" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="5,328,177,368"/>
+<area shape="poly" id="edge13_Node000002_Node000013" title=" " alt="" coords="195,109,117,127,87,140,68,154,57,174,51,197,50,221,53,245,67,291,83,327,78,329,62,293,48,246,45,221,46,196,52,172,64,150,84,135,116,122,194,104"/>
+<area shape="rect" id="Node000014" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="129,240,297,280"/>
+<area shape="poly" id="edge14_Node000002_Node000014" title=" " alt="" coords="285,117,224,241,220,239,280,115"/>
+<area shape="poly" id="edge10_Node000002_Node000015" title=" " alt="" coords="330,108,409,149,406,154,327,113"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="200,186,384,245,382,250,198,191"/>
+<area shape="poly" id="edge6_Node000003_Node000013" title=" " alt="" coords="139,198,119,241,106,288,97,328,92,327,100,286,114,239,134,195"/>
+<area shape="poly" id="edge7_Node000003_Node000014" title=" " alt="" coords="169,194,201,238,196,241,164,197"/>
+<area shape="rect" id="Node000009" href="$startup_8hpp.html" title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,..." alt="" coords="549,335,687,361"/>
+<area shape="poly" id="edge4_Node000004_Node000009" title=" " alt="" coords="460,276,592,333,590,338,458,281"/>
+<area shape="rect" id="Node000012" href="$parse_8cpp.html" title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010)." alt="" coords="373,335,495,361"/>
+<area shape="poly" id="edge5_Node000004_Node000012" title=" " alt="" coords="426,286,435,334,429,335,421,287"/>
+<area shape="poly" id="edge8_Node000014_Node000013" title=" " alt="" coords="176,290,120,330,117,326,173,286"/>
+<area shape="poly" id="edge11_Node000015_Node000004" title=" " alt="" coords="437,206,425,248,420,246,432,205"/>
+<area shape="poly" id="edge12_Node000015_Node000014" title=" " alt="" coords="381,199,264,242,262,237,379,194"/>
+<area shape="poly" id="edge17_Node000016_Node000009" title=" " alt="" coords="632,287,623,335,618,334,627,286"/>
+<area shape="poly" id="edge18_Node000016_Node000012" title=" " alt="" coords="596,281,462,338,460,333,593,276"/>
+</map>

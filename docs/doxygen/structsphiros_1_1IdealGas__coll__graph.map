@@ -1,0 +1,15 @@
+<map id="sphiros::IdealGas" name="sphiros::IdealGas">
+<area shape="rect" id="Node000001" title="The ideal gas: p = max((γ−1)ρu, pcutoff), c = √(γp/ρ)." alt="" coords="153,308,288,333"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="5,205,228,230"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,238,211,306,207,310,137,242"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1EOSBase.html" title="CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="19,101,214,127"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="119,141,119,205,114,205,114,141"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="253,197,399,237"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="298,249,234,310,231,306,295,245"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1Param.html" title="One scalar parameter: its input key, its default when the input may leave it out, and the lowest valu..." alt="" coords="252,101,371,127"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="318,140,326,197,321,197,312,141"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="395,101,518,127"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="438,138,397,175,361,199,358,195,394,171,435,134"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="437,5,476,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="459,45,459,101,454,101,454,45"/>
+</map>

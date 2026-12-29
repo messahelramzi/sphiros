@@ -1,0 +1,38 @@
+``material_models``
+===================
+
+The material models, their base, concept and type list.
+
+``material_models/inviscid.hpp``
+--------------------------------
+
+.. doxygenstruct:: sphiros::Inviscid
+
+``material_models/material_model_base.hpp``
+-------------------------------------------
+
+.. doxygenstruct:: sphiros::MaterialState
+
+.. doxygenstruct:: sphiros::MaterialModelBase
+
+.. doxygenconcept:: sphiros::MaterialModelType
+
+``material_models/material_model_types.hpp``
+--------------------------------------------
+
+.. doxygentypedef:: sphiros::MaterialModelTypeList
+
+.. doxygentypedef:: sphiros::MaterialModelTypes
+
+.. doxygentypedef:: sphiros::MaterialModelTable
+
+.. doxygenfunction:: sphiros::deviatoricStress
+
+.. doxygenfunction:: sphiros::effectiveSoundSpeed
+
+.. doxygenfunction:: sphiros::kinematicViscosity
+
+``material_models/newtonian.hpp``
+---------------------------------
+
+.. doxygenstruct:: sphiros::Newtonian

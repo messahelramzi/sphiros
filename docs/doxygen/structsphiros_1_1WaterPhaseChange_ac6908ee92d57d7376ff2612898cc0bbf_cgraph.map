@@ -1,0 +1,28 @@
+<map id="sphiros::WaterPhaseChange::energyFromPressureImpl" name="sphiros::WaterPhaseChange::energyFromPressureImpl">
+<area shape="rect" id="Node000001" title="u giving pressure p at density ρ: bisection on T over [278 K, T_c), where p increases with T at fixed..." alt="" coords="5,102,208,142"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ae109deb2863ca01dc0ac2443ad9d0819" title="A constant." alt="" coords="757,38,936,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,99,197,76,255,55,380,22,480,6,581,5,710,16,790,32,789,37,709,21,581,10,480,11,381,27,257,60,199,81,148,104"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1WaterPhaseChange.html#a15430569e803dc89503cd8c63644d323" title="The energy balance&#39;s u(T) at density ρ." alt="" coords="256,70,459,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,106,242,102,243,107,208,111"/>
+<area shape="rect" id="Node000010" href="$structsphiros_1_1WaterPhaseChange.html#a224a5d03623e64a6953a9d92a69a718d" title="p and c at (ρ, T): the phase from α at T, selected by masks." alt="" coords="256,134,459,174"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="208,132,243,136,242,142,208,137"/>
+<area shape="rect" id="Node000011" href="$structsphiros_1_1WaterPhaseChange.html#a68c404f1c09744b73b59beabeae3beca" title="The highest T the solves take: just below T_c, where θ = 0." alt="" coords="256,198,459,238"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="153,139,257,183,278,191,276,196,255,188,151,144"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="407,67,454,51,506,39,567,32,629,30,744,36,743,41,629,36,568,38,507,44,456,56,408,72"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#a8287d2173a92181e45c244098f660733" title="min(a, 1); the derivative is zero where the bound holds." alt="" coords="531,54,685,80"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="459,78,517,72,517,78,459,83"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1WaterPhaseChange.html#a417287fee388f5ad01729f5e75fa7498" title="p_sat, ρ_l and ρ_v at T." alt="" coords="507,155,709,195"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="424,107,460,119,540,148,539,153,458,124,422,112"/>
+<area shape="rect" id="Node000008" href="$structsphiros_1_1WaterPhaseChange.html#a899b36e187ebf64389859c2d66075b2b" title="α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) at the saturation state s." alt="" coords="507,219,709,259"/>
+<area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="441,107,460,120,478,141,485,163,492,185,509,205,515,210,512,214,505,209,487,187,480,165,473,144,457,123,439,112"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="666,152,708,134,813,69,816,73,711,139,668,157"/>
+<area shape="rect" id="Node000006" href="$namespacesphiros_1_1detail.html#a36ef097d713736afb0a00be97ab227ba" title="exp." alt="" coords="773,121,920,146"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="709,155,759,146,760,151,710,160"/>
+<area shape="rect" id="Node000007" href="$namespacesphiros_1_1detail.html#a347ede6c709ce69f793b049f9ff8dffb" title="a^n for a &gt; 0 and a constant exponent n." alt="" coords="772,170,921,196"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="710,176,758,177,758,183,709,181"/>
+<area shape="rect" id="Node000009" href="$namespacesphiros_1_1detail.html#a6e9629bc9f0f808f9dabb9c94222ea1e" title="a clamped to [0, 1]; the derivative is zero where the clamp holds." alt="" coords="757,226,936,252"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="709,236,743,236,743,242,709,242"/>
+<area shape="poly" id="edge12_Node000010_Node000002" title=" " alt="" coords="459,136,579,115,709,88,793,65,794,70,710,93,580,121,459,141"/>
+<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="459,159,493,162,493,168,459,165"/>
+<area shape="poly" id="edge14_Node000010_Node000008" title=" " alt="" coords="426,171,460,183,508,204,528,212,527,217,506,209,458,188,424,176"/>
+</map>

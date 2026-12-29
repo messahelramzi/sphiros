@@ -1,0 +1,13 @@
+<map id="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::Reader::readWhole" name="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::Reader::readWhole">
+<area shape="rect" id="Node000001" title="A whole one&#45; or two&#45;dimensional dataset as doubles, with its shape." alt="" coords="1008,89,1211,144"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a37a481cdfcae1bb66fe725cf729e73dc" title="Opens the file and its VTKHDF group, checks the type, and reads the point count." alt="" coords="757,56,960,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="994,104,960,99,960,94,995,99"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a5bd7349323d2fdb896f9f8d983d7c0dc" title="Phase 2: the data, all of it or a block." alt="" coords="5,71,208,125"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="994,124,960,125,750,125,542,121,208,106,208,101,542,115,750,120,960,119,994,119"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#ad275cbc8499144d54bb57b67f1cdc048" title="Phase 1: the global point count." alt="" coords="507,5,709,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="743,63,709,56,710,51,744,58"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="744,88,208,99,208,93,744,83"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a41ad2c10aec059daba4a982d45c9442b" title="Rows range of a per&#45;point dataset (expected_rows rows in all) as doubles; cols is set." alt="" coords="256,5,459,60"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="493,35,459,35,459,30,493,30"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="244,65,209,74,207,69,242,60"/>
+</map>

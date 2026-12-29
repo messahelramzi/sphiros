@@ -1,0 +1,25 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::parseSimulation" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::parseSimulation">
+<area shape="rect" id="Node000001" title="simulation: name, dimension, units." alt="" coords="5,261,200,316"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="55,261,56,251,64,242,80,237,103,235,130,238,146,246,143,250,129,243,103,240,81,242,67,247,61,253,61,261"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a05a7093e8f5d27ffcf1b844b0e40887f" title="Fails on any key of n that is not in allowed (n must be a map)." alt="" coords="248,103,443,157"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,259,290,163,292,167,147,263"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#acdbf424c75363983df1dd3d5f2ab8ca4" title="Throws InputError &quot;&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;&quot; (empty parts left out)." alt="" coords="757,228,952,283"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="187,259,248,246,381,234,515,231,639,235,744,242,743,247,639,240,515,237,381,239,248,251,188,264"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ad42e852adfb8cb3caba45122194bf8dc" title="n as an integer." alt="" coords="248,261,443,316"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="200,286,234,286,234,291,200,291"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6cde7cd1afadb7f4f9d6818692575d43" title="parent[key], which must exist." alt="" coords="503,327,697,381"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="196,313,248,325,373,340,489,348,489,353,372,346,248,330,195,318"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ae5714815c1d7acb2208529120ce30e07" title="The required string parent[key]." alt="" coords="248,392,443,447"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="150,314,249,370,275,383,272,388,247,375,148,318"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="375,100,426,62,457,44,490,31,551,13,603,3,627,3,653,8,711,31,736,48,759,69,797,118,824,169,843,214,838,216,820,171,792,120,755,73,733,53,708,36,651,13,627,9,603,9,553,18,492,36,459,49,429,66,378,104"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03.html#a371bbe0ea69fa2987be258cafe01b8f7" title="The items separated by commas, for error messages." alt="" coords="491,70,709,110"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="443,112,477,106,478,112,443,117"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#aa3d6e8c0c929afea1c7514a24419b1a8" title="Fails unless n is a map." alt="" coords="503,135,697,189"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="443,139,489,145,489,151,443,145"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="553,70,550,60,558,51,574,45,600,43,629,46,645,53,643,58,628,51,600,49,575,50,561,55,555,61,558,69"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="676,187,768,221,766,226,674,192"/>
+<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="443,279,744,260,744,265,443,285"/>
+<area shape="poly" id="edge12_Node000007_Node000003" title=" " alt="" coords="670,324,770,285,772,290,672,329"/>
+<area shape="poly" id="edge14_Node000008_Node000003" title=" " alt="" coords="443,427,505,429,573,425,642,413,708,391,743,371,774,346,824,292,828,295,778,350,746,376,710,396,643,418,573,430,505,434,443,433"/>
+<area shape="poly" id="edge15_Node000008_Node000007" title=" " alt="" coords="442,392,488,380,490,385,444,397"/>
+</map>

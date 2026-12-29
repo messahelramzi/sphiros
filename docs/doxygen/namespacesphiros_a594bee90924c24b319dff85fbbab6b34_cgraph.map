@@ -1,0 +1,9 @@
+<map id="sphiros::runTimeLoop" name="sphiros::runTimeLoop">
+<area shape="rect" id="Node000001" title="Runs the Simulation from t⁰ = 0, or from resume (a restart, spec §6.1): the clock a checkpoint saved ..." alt="" coords="5,31,168,56"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#aa528ea23a1664712e6bc9a6aafd14ecf" title="The fixed dt, or the smaller of cfl × the CFL bound and the viscous bound of the latest evaluation (a..." alt="" coords="230,5,413,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,32,216,27,217,32,169,37"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#aefdf19fbf0ea2f17e76322653e0a63db" title="Records the global time&#45;step bounds of an evaluation&#39;s stats in the clock." alt="" coords="216,55,427,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,49,203,53,202,58,168,54"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#a32c86aa754972a6659e41c9604e0f3fb" title="The global minimum of a local h/v_sig bound." alt="" coords="475,55,661,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="427,65,461,65,461,70,427,70"/>
+</map>

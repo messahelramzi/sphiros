@@ -1,0 +1,7 @@
+<map id="sphiros::detail::ReflectStress::operator()" name="sphiros::detail::ReflectStress::operator()">
+<area shape="rect" id="Node000001" title="Writes mirror ghost g from its source." alt="" coords="5,35,172,75"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#aeefd8a9ab349ada07829d487090ab397" title="M ← M R." alt="" coords="238,5,401,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,41,224,35,224,40,173,47"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#ae57aae54c39c9f6f942601df607a1f2f" title="M ← R M with R = I − 2·in_set·nnᵀ (in_set = 0 leaves M unchanged); M is D×D row&#45;major." alt="" coords="220,70,419,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,62,207,66,206,72,172,67"/>
+</map>

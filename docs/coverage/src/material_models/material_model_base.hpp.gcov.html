@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/material_models/material_model_base.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/material_models">src/material_models</a> - material_model_base.hpp</td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry">4</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The material-model extension point (spec §4.2, ticket 18): per-point device functions only, called by</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// the Spatial solver's stage 7 and pass B (DEV-03). σ = −pI + σ_dev; the model supplies σ_dev.</span>
+<span id="L4"><span class="lineNum">       4</span>              : #pragma once</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;Kokkos_Macros.hpp&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;array&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : #include &lt;concepts&gt;</span>
+<span id="L10"><span class="lineNum">      10</span>              : #include &lt;type_traits&gt;</span>
+<span id="L11"><span class="lineNum">      11</span>              : </span>
+<span id="L12"><span class="lineNum">      12</span>              : #include &quot;common/choices.hpp&quot;</span>
+<span id="L13"><span class="lineNum">      13</span>              : #include &quot;common/extension_type.hpp&quot;</span>
+<span id="L14"><span class="lineNum">      14</span>              : #include &quot;common/params.hpp&quot;</span>
+<span id="L15"><span class="lineNum">      15</span>              : #include &quot;common/real.hpp&quot;</span>
+<span id="L16"><span class="lineNum">      16</span>              : #include &quot;common/tensors.hpp&quot;</span>
+<span id="L17"><span class="lineNum">      17</span>              : </span>
+<span id="L18"><span class="lineNum">      18</span>              : namespace sphiros {</span>
+<span id="L19"><span class="lineNum">      19</span>              : </span>
+<span id="L20"><span class="lineNum">      20</span>              : /// The per-Particle state a material model reads: density, EOS pressure, evolved deviatoric stress s</span>
+<span id="L21"><span class="lineNum">      21</span>              : /// (zero unless the model has_evolved_stress). History variables join it with the first J2 model.</span>
+<span id="L22"><span class="lineNum">      22</span>              : template &lt;int D&gt;</span>
+<span id="L23"><span class="lineNum">      23</span>              : struct MaterialState {</span>
+<span id="L24"><span class="lineNum">      24</span>              :     Real rho = 0;      ///&lt; density</span>
+<span id="L25"><span class="lineNum">      25</span>              :     Real p   = 0;      ///&lt; the EOS pressure</span>
+<span id="L26"><span class="lineNum">      26</span>              :     SymTensor&lt;D&gt; s{};  ///&lt; the evolved deviatoric stress</span>
+<span id="L27"><span class="lineNum">      27</span>              : };</span>
+<span id="L28"><span class="lineNum">      28</span>              : </span>
+<span id="L29"><span class="lineNum">      29</span>              : </span>
+<span id="L30"><span class="lineNum">      30</span>              : /// CRTP base of every material model: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06).</span>
+<span id="L31"><span class="lineNum">      31</span>              : template &lt;class Impl&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>              : struct MaterialModelBase {</span>
+<span id="L33"><span class="lineNum">      33</span>              :     /// σ_dev from the state and the full velocity gradient ∇v (row-major D×D). Always required.</span>
+<span id="L34"><span class="lineNum">      34</span>              :     template &lt;int D&gt;</span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">        4217 :     KOKKOS_FUNCTION SymTensor&lt;D&gt; deviatoricStress(const MaterialState&lt;D&gt;&amp; state, const Tensor&lt;D&gt;&amp; grad_v) const {</span></span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">           6 :         return impl().template deviatoricStressImpl&lt;D&gt;(state, grad_v);</span></span>
+<span id="L37"><span class="lineNum">      37</span>              :     }</span>
+<span id="L38"><span class="lineNum">      38</span>              :     /// Jaumann rate ds/dt. Required when Impl::has_evolved_stress.</span>
+<span id="L39"><span class="lineNum">      39</span>              :     template &lt;int D&gt;</span>
+<span id="L40"><span class="lineNum">      40</span>              :     KOKKOS_FUNCTION SymTensor&lt;D&gt; deviatoricRate(const MaterialState&lt;D&gt;&amp; state, const Tensor&lt;D&gt;&amp; grad_v) const {</span>
+<span id="L41"><span class="lineNum">      41</span>              :         return impl().template deviatoricRateImpl&lt;D&gt;(state, grad_v);</span>
+<span id="L42"><span class="lineNum">      42</span>              :     }</span>
+<span id="L43"><span class="lineNum">      43</span>              :     /// Returns s to the admissible set (for example a J2 radial return). Required when Impl::has_projection.</span>
+<span id="L44"><span class="lineNum">      44</span>              :     template &lt;int D&gt;</span>
+<span id="L45"><span class="lineNum">      45</span>              :     KOKKOS_FUNCTION void project(MaterialState&lt;D&gt;&amp; state, ProjectionMode mode) const {</span>
+<span id="L46"><span class="lineNum">      46</span>              :         impl().template projectImpl&lt;D&gt;(state, mode);</span>
+<span id="L47"><span class="lineNum">      47</span>              :     }</span>
+<span id="L48"><span class="lineNum">      48</span>              :     /// Signal speed for the CFL estimate and v_sig; c_eos unless Impl defines effectiveSoundSpeedImpl</span>
+<span id="L49"><span class="lineNum">      49</span>              :     /// (a solid returns √(c² + 4G/(3ρ))).</span>
+<span id="L50"><span class="lineNum">      50</span>              :     KOKKOS_FUNCTION Real effectiveSoundSpeed(Real c_eos, Real rho) const {</span>
+<span id="L51"><span class="lineNum">      51</span>              :         if constexpr (requires(const Impl&amp; m) { m.effectiveSoundSpeedImpl(c_eos, rho); })</span>
+<span id="L52"><span class="lineNum">      52</span>              :             return impl().effectiveSoundSpeedImpl(c_eos, rho);</span>
+<span id="L53"><span class="lineNum">      53</span>              :         else</span>
+<span id="L54"><span class="lineNum">      54</span>              :             return c_eos;</span>
+<span id="L55"><span class="lineNum">      55</span>              :     }</span>
+<span id="L56"><span class="lineNum">      56</span>              :     /// Kinematic viscosity ν for the viscous time-step bound dt ≤ C_ν h²/ν; 0 unless Impl defines</span>
+<span id="L57"><span class="lineNum">      57</span>              :     /// kinematicViscosityImpl (a Newtonian fluid returns μ/ρ).</span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">        4213 :     KOKKOS_FUNCTION Real kinematicViscosity(Real rho) const {</span></span>
+<span id="L59"><span class="lineNum">      59</span>              :         if constexpr (requires(const Impl&amp; m) { m.kinematicViscosityImpl(rho); })</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">        4214 :             return impl().kinematicViscosityImpl(rho);</span></span>
+<span id="L61"><span class="lineNum">      61</span>              :         else</span>
+<span id="L62"><span class="lineNum">      62</span>              :             return Real(0);</span>
+<span id="L63"><span class="lineNum">      63</span>              :     }</span>
+<span id="L64"><span class="lineNum">      64</span>              : </span>
+<span id="L65"><span class="lineNum">      65</span>              :    private:</span>
+<span id="L66"><span class="lineNum">      66</span>              :     /// The derived type (CRTP).</span>
+<span id="L67"><span class="lineNum">      67</span>              :     KOKKOS_FUNCTION const Impl&amp; impl() const { return static_cast&lt;const Impl&amp;&gt;(*this); }</span>
+<span id="L68"><span class="lineNum">      68</span>              : };</span>
+<span id="L69"><span class="lineNum">      69</span>              : </span>
+<span id="L70"><span class="lineNum">      70</span>              : namespace detail {</span>
+<span id="L71"><span class="lineNum">      71</span>              : /// What a material model provides in dimension D. Checks the Impl methods, not the base forwarders: a</span>
+<span id="L72"><span class="lineNum">      72</span>              : /// forwarder's declared return type would satisfy a requires-expression even when Impl lacks the method.</span>
+<span id="L73"><span class="lineNum">      73</span>              : template &lt;class T, int D&gt;</span>
+<span id="L74"><span class="lineNum">      74</span>              : concept MaterialModelInD = requires(const T&amp; m, MaterialState&lt;D&gt;&amp; state, const Tensor&lt;D&gt;&amp; grad_v) {</span>
+<span id="L75"><span class="lineNum">      75</span>              :     { m.template deviatoricStressImpl&lt;D&gt;(state, grad_v) } -&gt; std::same_as&lt;SymTensor&lt;D&gt;&gt;;</span>
+<span id="L76"><span class="lineNum">      76</span>              : } &amp;&amp; (!T::has_evolved_stress || requires(const T&amp; m, const MaterialState&lt;D&gt;&amp; state, const Tensor&lt;D&gt;&amp; grad_v) {</span>
+<span id="L77"><span class="lineNum">      77</span>              :          { m.template deviatoricRateImpl&lt;D&gt;(state, grad_v) } -&gt; std::same_as&lt;SymTensor&lt;D&gt;&gt;;</span>
+<span id="L78"><span class="lineNum">      78</span>              :      }) &amp;&amp; (!T::has_projection || requires(const T&amp; m, MaterialState&lt;D&gt;&amp; state) {</span>
+<span id="L79"><span class="lineNum">      79</span>              :          m.template projectImpl&lt;D&gt;(state, ProjectionMode::update);</span>
+<span id="L80"><span class="lineNum">      80</span>              :      });</span>
+<span id="L81"><span class="lineNum">      81</span>              : }  // namespace detail</span>
+<span id="L82"><span class="lineNum">      82</span>              : </span>
+<span id="L83"><span class="lineNum">      83</span>              : /// Requirements on every entry of the material-model type list (DEV-02, DEV-04; ADR 0004).</span>
+<span id="L84"><span class="lineNum">      84</span>              : template &lt;class T&gt;</span>
+<span id="L85"><span class="lineNum">      85</span>              : concept MaterialModelType = ExtensionType&lt;T, MaterialModelBase&gt; &amp;&amp; requires(const T&amp; m, Real c_eos, Real rho) {</span>
+<span id="L86"><span class="lineNum">      86</span>              :     { T::has_evolved_stress } -&gt; std::convertible_to&lt;bool&gt;;</span>
+<span id="L87"><span class="lineNum">      87</span>              :     { T::has_projection } -&gt; std::convertible_to&lt;bool&gt;;</span>
+<span id="L88"><span class="lineNum">      88</span>              :     { T::n_hist } -&gt; std::convertible_to&lt;int&gt;;</span>
+<span id="L89"><span class="lineNum">      89</span>              :     { m.effectiveSoundSpeed(c_eos, rho) } -&gt; std::same_as&lt;Real&gt;;</span>
+<span id="L90"><span class="lineNum">      90</span>              : } &amp;&amp; detail::MaterialModelInD&lt;T, 1&gt; &amp;&amp; detail::MaterialModelInD&lt;T, 2&gt; &amp;&amp; detail::MaterialModelInD&lt;T, 3&gt;;</span>
+<span id="L91"><span class="lineNum">      91</span>              : </span>
+<span id="L92"><span class="lineNum">      92</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

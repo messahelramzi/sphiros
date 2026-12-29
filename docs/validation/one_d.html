@@ -1,0 +1,1549 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One-dimensional shock tubes &mdash; SPHiros documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=fd215c22" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Two-dimensional cases" href="two_d.html" />
+    <link rel="prev" title="Validation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            SPHiros
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../user/index.html">User guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user/install.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#building">Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#build-options">Build options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#checking-the-build">Checking the build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/quickstart.html">Quick start: the Sod shock tube</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/quickstart.html#the-input">The input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/quickstart.html#running-it">Running it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/quickstart.html#looking-at-it">Looking at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/quickstart.html#continuing-it">Continuing it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/running.html">Running</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/running.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/running.html#parallel-runs">Parallel runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/running.html#what-it-prints">What it prints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/running.html#errors">Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/input.html">Input reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#a-complete-file">A complete file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#simulation">simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#eos">eos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#material-models">material_models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#parts">parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#particles">particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#solver">solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#time-integration">time_integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#boundaries">boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#output">output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#checkpoint">checkpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/output.html">Output and visualisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/output.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/output.html#layout">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/output.html#paraview">ParaView</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/output.html#python">Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/checkpoint.html">Checkpoint and restart</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/checkpoint.html#writing-checkpoints">Writing checkpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/checkpoint.html#restarting">Restarting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/checkpoint.html#debugging-a-collapsing-run">Debugging a collapsing run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/examples.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/examples.html#the-examples">The examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/examples.html#test-inputs">Test inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/examples.html#validation-inputs">Validation inputs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/equations.html">Governing equations and their discretisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#the-euler-equations">The Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#equations-of-state">Equations of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#smoothing-length">Smoothing length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#the-grad-h-correction">The grad-h correction Ω</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#density-and-momentum-the-three-discretisations">Density and momentum: the three discretisations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#energy">Energy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#the-viscous-stress">The viscous stress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#several-parts">Several Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#density-initialiser">Density initialiser</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/kernels.html">Kernels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kernels.html#gaussian-gaussian">Gaussian (<code class="docutils literal notranslate"><span class="pre">gaussian</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kernels.html#cubic-spline-cubic-spline">Cubic spline (<code class="docutils literal notranslate"><span class="pre">cubic_spline</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kernels.html#neighbours">Neighbours</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/dissipation.html">Artificial dissipation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/dissipation.html#the-viscosity-s-direction">The viscosity’s direction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/dissipation.html#the-time-step-bound">The time-step bound</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/time_integration.html">Time integration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/time_integration.html#the-leapfrog">The leapfrog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/time_integration.html#the-time-step">The time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/time_integration.html#the-rate-evaluation">The rate evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/parallel.html">Parallelism, neighbours and boundaries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/parallel.html#particles">Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/parallel.html#neighbour-search">Neighbour search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/parallel.html#mpi">MPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/parallel.html#boundaries">Boundaries</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Validation</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">One-dimensional shock tubes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#sod-examples-sod-yaml">Sod (<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#case-01-airair">Case 01: air–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#case-02-waterwater">Case 02: water–water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#case-03-waterair">Case 03: water–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#case-04-explosiveair">Case 04: explosive–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#case-05-explosivewater-tait">Case 05: explosive–water (Tait)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#case-06-explosivewater-miegruneisen">Case 06: explosive–water (Mie–Grüneisen)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#case-07-water-cavitation">Case 07: water cavitation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#findings">Findings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="two_d.html">Two-dimensional cases</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="two_d.html#planar-sod">Planar Sod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="two_d.html#sedovtaylor-blast-wave">Sedov–Taylor blast wave</a></li>
+<li class="toctree-l3"><a class="reference internal" href="two_d.html#findings">Findings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="viscous.html">Viscous flows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="viscous.html#viscous-shear-layer">Viscous shear layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="viscous.html#couette-flow">Couette flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="viscous.html#taylorgreen-vortex">Taylor–Green vortex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="viscous.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="exact.html">Exact solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="exact.html#the-riemann-problem-riemann-py">The Riemann problem (<code class="docutils literal notranslate"><span class="pre">riemann.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exact.html#the-riemann-problem-for-any-eos-riemann-eos-py">The Riemann problem for any EOS (<code class="docutils literal notranslate"><span class="pre">riemann_eos.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exact.html#sedovtaylor-sedov-py">Sedov–Taylor (<code class="docutils literal notranslate"><span class="pre">sedov.py</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reproducibility.html">Reproducibility and restart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#running-the-suite">Running the suite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#the-l1-error">The L1 error</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developer/index.html">Developer guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/architecture.html">Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#modules">Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#data">Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#a-step">A step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#decisions">Decisions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-output-field">Adding an output field</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#running-them">Running them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#writing-tests">Writing tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#validation-baselines">Validation baselines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#coverage">Coverage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#labels-and-the-cuda-check">Labels and the CUDA check</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/documentation.html">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/cpp_reference.html">C++ reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/cpp_reference.html#writing-the-comments">Writing the comments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../standards/device-code.html">Device-code standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#rules-must-a-review-blocks-on-them">Rules (MUST: a review blocks on them)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#guidance-should-flagged-not-blocking">Guidance (SHOULD: flagged, not blocking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#mechanical-enforcement">Mechanical enforcement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#ci">CI</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/decisions.html">Architecture decision records</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/glossary.html">Glossary</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHiros</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/contributing.html">Contributing to Sphiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/contributing.html#how-to-contribute">How to Contribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/contributing.html#reporting-issues">Reporting Issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/contributing.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/common.html"><code class="docutils literal notranslate"><span class="pre">common</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-choices-hpp"><code class="docutils literal notranslate"><span class="pre">common/choices.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-dissipation-hpp"><code class="docutils literal notranslate"><span class="pre">common/dissipation.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-extension-type-hpp"><code class="docutils literal notranslate"><span class="pre">common/extension_type.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-params-hpp"><code class="docutils literal notranslate"><span class="pre">common/params.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-periodic-hpp"><code class="docutils literal notranslate"><span class="pre">common/periodic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-plane-pair-hpp"><code class="docutils literal notranslate"><span class="pre">common/plane_pair.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-real-hpp"><code class="docutils literal notranslate"><span class="pre">common/real.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-tensors-hpp"><code class="docutils literal notranslate"><span class="pre">common/tensors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-type-list-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_list.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-type-table-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_table.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/particles.html"><code class="docutils literal notranslate"><span class="pre">particles</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-field-descriptors-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_descriptors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-field-rows-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_rows.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-particles-hpp"><code class="docutils literal notranslate"><span class="pre">particles/particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-point-cloud-hpp"><code class="docutils literal notranslate"><span class="pre">particles/point_cloud.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-sort-by-part-and-cell-hpp"><code class="docutils literal notranslate"><span class="pre">particles/sort_by_part_and_cell.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/eos.html"><code class="docutils literal notranslate"><span class="pre">eos</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-burn-fraction-hpp"><code class="docutils literal notranslate"><span class="pre">eos/burn_fraction.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-eos-base-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-eos-types-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-ideal-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/ideal_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-jwl-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-jwl-isentropic-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl_isentropic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-mie-gruneisen-hpp"><code class="docutils literal notranslate"><span class="pre">eos/mie_gruneisen.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-stiffened-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/stiffened_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-tait-hpp"><code class="docutils literal notranslate"><span class="pre">eos/tait.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-water-phase-change-hpp"><code class="docutils literal notranslate"><span class="pre">eos/water_phase_change.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/material_models.html"><code class="docutils literal notranslate"><span class="pre">material_models</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-inviscid-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/inviscid.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-material-model-base-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-material-model-types-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-newtonian-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/newtonian.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/kernels.html"><code class="docutils literal notranslate"><span class="pre">kernels</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-cubic-spline-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/cubic_spline.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-gaussian-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/gaussian.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-kernel-base-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-kernel-types-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_types.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/neighbour_search.html"><code class="docutils literal notranslate"><span class="pre">neighbour_search</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/neighbour_search.html#neighbour-search-brute-force-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/brute_force_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/neighbour_search.html#neighbour-search-bvh-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/bvh_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/neighbour_search.html#neighbour-search-distributed-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/distributed_search.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/ghosts.html"><code class="docutils literal notranslate"><span class="pre">ghosts</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-ghost-refresh-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/ghost_refresh.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-mirror-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mirror_ghosts.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-mpi-halo-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mpi_halo.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-periodic-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/periodic_ghosts.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/spatial_solvers.html"><code class="docutils literal notranslate"><span class="pre">spatial_solvers</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/spatial_solvers.html#spatial-solvers-density-initialiser-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/density_initialiser.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/spatial_solvers.html#spatial-solvers-spatial-solver-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/spatial_solver.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/time_integrators.html"><code class="docutils literal notranslate"><span class="pre">time_integrators</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/time_integrators.html#time-integrators-leapfrog-hpp"><code class="docutils literal notranslate"><span class="pre">time_integrators/leapfrog.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/io.html"><code class="docutils literal notranslate"><span class="pre">io</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-reader-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-reader-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-staging-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_staging.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-writer-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-writer-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/input.html"><code class="docutils literal notranslate"><span class="pre">input</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/input.html#input-initial-particles-hpp"><code class="docutils literal notranslate"><span class="pre">input/initial_particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/input.html#input-parse-cpp"><code class="docutils literal notranslate"><span class="pre">input/parse.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/input.html#input-simulation-input-hpp"><code class="docutils literal notranslate"><span class="pre">input/simulation_input.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/driver.html"><code class="docutils literal notranslate"><span class="pre">driver</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-checkpoint-hpp"><code class="docutils literal notranslate"><span class="pre">driver/checkpoint.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-command-line-hpp"><code class="docutils literal notranslate"><span class="pre">driver/command_line.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-decomposition-hpp"><code class="docutils literal notranslate"><span class="pre">driver/decomposition.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-output-observer-hpp"><code class="docutils literal notranslate"><span class="pre">driver/output_observer.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-solver-config-hpp"><code class="docutils literal notranslate"><span class="pre">driver/solver_config.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-startup-hpp"><code class="docutils literal notranslate"><span class="pre">driver/startup.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-time-loop-hpp"><code class="docutils literal notranslate"><span class="pre">driver/time_loop.hpp</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">SPHiros</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Validation</a></li>
+      <li class="breadcrumb-item active">One-dimensional shock tubes</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="one-dimensional-shock-tubes">
+<h1>One-dimensional shock tubes<a class="headerlink" href="#one-dimensional-shock-tubes" title="Link to this heading"></a></h1>
+<p>Eight Riemann problems: six two-material shock tubes (cases 01–03: air–air, water–water and
+water–air; cases 04–06: a detonation-products explosive against air, Tait water and Grüneisen water),
+hot water pulled apart until it cavitates (case 07, a ladder of 1000 to 8000 Particles), and
+<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code> itself. Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
+450 to 3600, its own layout with every spacing divided by 2, 4, 8), with slip walls at both ends.
+The cases and the gates are in <code class="docutils literal notranslate"><span class="pre">tests/validation/cases_1d.py</span></code> and <code class="docutils literal notranslate"><span class="pre">test_gates_1d.py</span></code>. Every
+gated run, with each discretisation, starts with the initial density smoothing
+(<code class="docutils literal notranslate"><span class="pre">initial_density:</span> <span class="pre">{method:</span> <span class="pre">summation,</span> <span class="pre">shepard:</span> <span class="pre">true}</span></code>); the runs without it are reported. Cases
+01–03 and Sod have the closed-form exact solution of stiffened gases; cases 04–06 the general-EOS
+solver of <a class="reference internal" href="exact.html"><span class="doc">Exact solutions</span></a>.</p>
+<p>The tables give the L1 error of each field per resolution and the observed order (bold).</p>
+<section id="sod-examples-sod-yaml">
+<h2>Sod (<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code>)<a class="headerlink" href="#sod-examples-sod-yaml" title="Link to this heading"></a></h2>
+<p>γ = 1.4; ρ = 1, p = 1 on the left, ρ = 0.125, p = 0.1 on the right of x = 0.5, at rest; t = 0.2;
+CFL 0.3. Equal Particle masses, so the left side has eight times as many Particles.</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>N</p></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>450</p></td>
+<td><p>7.290e-03</p></td>
+<td><p>1.894e-02</p></td>
+<td><p>6.752e-03</p></td>
+<td><p>3.241e-02</p></td>
+</tr>
+<tr class="row-odd"><td><p>900</p></td>
+<td><p>4.050e-03</p></td>
+<td><p>9.631e-03</p></td>
+<td><p>3.400e-03</p></td>
+<td><p>1.978e-02</p></td>
+</tr>
+<tr class="row-even"><td><p>1800</p></td>
+<td><p>2.383e-03</p></td>
+<td><p>4.835e-03</p></td>
+<td><p>1.709e-03</p></td>
+<td><p>1.251e-02</p></td>
+</tr>
+<tr class="row-odd"><td><p>3600</p></td>
+<td><p>1.464e-03</p></td>
+<td><p>2.262e-03</p></td>
+<td><p>8.824e-04</p></td>
+<td><p>7.961e-03</p></td>
+</tr>
+<tr class="row-even"><td><p>order</p></td>
+<td><p><strong>0.77</strong></p></td>
+<td><p><strong>1.02</strong></p></td>
+<td><p><strong>0.98</strong></p></td>
+<td><p><strong>0.67</strong></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/sod_ladder_profiles.svg"><img alt="../_images/sod_ladder_profiles.svg" src="../_images/sod_ladder_profiles.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sod at t = 0.2 at 450, 900, 1800 and 3600 Particles against the exact solution.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/order_sod.svg"><img alt="../_images/order_sod.svg" src="../_images/order_sod.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">L1 against N. Solid lines are gated (ρ, p); the dashed grey line is order 0.5.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="case-01-airair">
+<h2>Case 01: air–air<a class="headerlink" href="#case-01-airair" title="Link to this heading"></a></h2>
+<p>γ = 5/3; the Sod states (ρ, p = 1, 1 | 0.125, 0.1) at x = 0.5; equal spacing on both sides, so the
+masses jump at the contact; t = 0.2. A fixed time step dt = 1e-4 at 400 Particles, halved with each
+refinement: a fixed 1e-4 would break the CFL limit at 3200 Particles (dt v<sub>sig</sub>/h ≈ 0.7 at the
+contact) and the run blows up; halving keeps the 400 rung’s 0.08.</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>N</p></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>3.475e-03</p></td>
+<td><p>7.703e-03</p></td>
+<td><p>4.929e-03</p></td>
+<td><p>1.552e-02</p></td>
+</tr>
+<tr class="row-odd"><td><p>800</p></td>
+<td><p>1.921e-03</p></td>
+<td><p>3.992e-03</p></td>
+<td><p>2.442e-03</p></td>
+<td><p>9.750e-03</p></td>
+</tr>
+<tr class="row-even"><td><p>1600</p></td>
+<td><p>1.439e-03</p></td>
+<td><p>2.036e-03</p></td>
+<td><p>1.251e-03</p></td>
+<td><p>6.495e-03</p></td>
+</tr>
+<tr class="row-odd"><td><p>3200</p></td>
+<td><p>1.172e-03</p></td>
+<td><p>9.824e-04</p></td>
+<td><p>6.472e-04</p></td>
+<td><p>4.753e-03</p></td>
+</tr>
+<tr class="row-even"><td><p>order</p></td>
+<td><p><strong>0.51</strong></p></td>
+<td><p><strong>0.99</strong></p></td>
+<td><p><strong>0.98</strong></p></td>
+<td><p><strong>0.57</strong></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../_images/01_air_air_profiles.svg"><img alt="../_images/01_air_air_profiles.svg" src="../_images/01_air_air_profiles.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 01 at t = 0.2, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../_images/order_01_air_air.svg"><img alt="../_images/order_01_air_air.svg" src="../_images/order_01_air_air.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The density converges slowly at the contact (order 0.51, falling from rung to rung): the mass jump
+with equal spacing leaves a density blip there, the classic SPH contact error.</p>
+</section>
+<section id="case-02-waterwater">
+<h2>Case 02: water–water<a class="headerlink" href="#case-02-waterwater" title="Link to this heading"></a></h2>
+<p>Stiffened gas (γ = 7.15, <img class="math" src="../_images/math/b4c4f2ca5d8a8d44c90056a58bba56a636584960.svg" alt="p_\infty" style="vertical-align: -3px"/> = 3309), ρ = 1 on both sides, p = 1000 | 1 at x = 2.5 in
+[0, 5]; t = 0.01; CFL 0.3.</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>N</p></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>1.323e-03</p></td>
+<td><p>1.097e-01</p></td>
+<td><p>1.786e+01</p></td>
+<td><p>2.846e+00</p></td>
+</tr>
+<tr class="row-odd"><td><p>800</p></td>
+<td><p>8.928e-04</p></td>
+<td><p>6.965e-02</p></td>
+<td><p>1.130e+01</p></td>
+<td><p>1.997e+00</p></td>
+</tr>
+<tr class="row-even"><td><p>1600</p></td>
+<td><p>5.972e-04</p></td>
+<td><p>4.315e-02</p></td>
+<td><p>6.997e+00</p></td>
+<td><p>1.403e+00</p></td>
+</tr>
+<tr class="row-odd"><td><p>3200</p></td>
+<td><p>3.970e-04</p></td>
+<td><p>2.585e-02</p></td>
+<td><p>4.197e+00</p></td>
+<td><p>9.906e-01</p></td>
+</tr>
+<tr class="row-even"><td><p>order</p></td>
+<td><p><strong>0.58</strong></p></td>
+<td><p><strong>0.69</strong></p></td>
+<td><p><strong>0.70</strong></p></td>
+<td><p><strong>0.51</strong></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../_images/02_water_water_profiles.svg"><img alt="../_images/02_water_water_profiles.svg" src="../_images/02_water_water_profiles.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 02 at t = 0.01, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="../_images/order_02_water_water.svg"><img alt="../_images/order_02_water_water.svg" src="../_images/order_02_water_water.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="case-03-waterair">
+<h2>Case 03: water–air<a class="headerlink" href="#case-03-waterair" title="Link to this heading"></a></h2>
+<p>Water (stiffened gas, γ = 4.4, <img class="math" src="../_images/math/b4c4f2ca5d8a8d44c90056a58bba56a636584960.svg" alt="p_\infty" style="vertical-align: -3px"/> = 6e8, ρ = 1000, p = 1e9) against air (γ = 1.4,
+ρ = 50, p = 1e5) at x = 0.7: a density ratio of 20 and a pressure ratio of 10<sup>4</sup> across a
+material interface; t = 2.29e-4; CFL 0.3.</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>N</p></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>9.230e+00</p></td>
+<td><p>1.173e+01</p></td>
+<td><p>5.230e+06</p></td>
+<td><p>1.130e+04</p></td>
+</tr>
+<tr class="row-odd"><td><p>800</p></td>
+<td><p>6.017e+00</p></td>
+<td><p>7.326e+00</p></td>
+<td><p>2.806e+06</p></td>
+<td><p>7.513e+03</p></td>
+</tr>
+<tr class="row-even"><td><p>1600</p></td>
+<td><p>4.508e+00</p></td>
+<td><p>4.789e+00</p></td>
+<td><p>1.554e+06</p></td>
+<td><p>4.587e+03</p></td>
+</tr>
+<tr class="row-odd"><td><p>3200</p></td>
+<td><p>3.127e+00</p></td>
+<td><p>3.285e+00</p></td>
+<td><p>8.923e+05</p></td>
+<td><p>3.350e+03</p></td>
+</tr>
+<tr class="row-even"><td><p>order</p></td>
+<td><p><strong>0.51</strong></p></td>
+<td><p><strong>0.61</strong></p></td>
+<td><p><strong>0.85</strong></p></td>
+<td><p><strong>0.60</strong></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="../_images/03_water_air_profiles.svg"><img alt="../_images/03_water_air_profiles.svg" src="../_images/03_water_air_profiles.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 03 at t = 2.29e-4, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="../_images/order_03_water_air.svg"><img alt="../_images/order_03_water_air.svg" src="../_images/order_03_water_air.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="case-04-explosiveair">
+<h2>Case 04: explosive–air<a class="headerlink" href="#case-04-explosiveair" title="Link to this heading"></a></h2>
+<p>TNT detonation products (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>, the reference code’s parameters in g, cm, s: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1.63,
+A = 5.484e12, B = 9.375e10 dyn/cm², <img class="math" src="../_images/math/63c79260d29558d5c3a395f2900a180083dd7f53.svg" alt="R_1" style="vertical-align: -3px"/> = 4.94, <img class="math" src="../_images/math/e728c022b42a6a0d8d11f13d0b0c9de81284100b.svg" alt="R_2" style="vertical-align: -3px"/> = 1.21, ω = 0.28) at ρ = 1.63,
+u = 4.2181595e10 erg/g (p = 7.78e10 dyn/cm², 0.078 Mbar) in [0, 200] cm, against air (γ = 1.4,
+ρ = 1.2e-3, p = 1e6 dyn/cm²) in [200, 400] cm: a density ratio of 1358 and a pressure ratio of 78 000;
+t = 3e-4 s. A fixed time step, dt = 2e-8 s at 400 Particles, halved with each refinement: the CFL
+bound h/v<sub>sig</sub> does not limit the acceleration of the light air Particles at the interface, and
+with CFL 0.3 they overshoot by orders of magnitude in the first steps and the run breaks.</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>N</p></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>7.820e-03</p></td>
+<td><p>4.219e+04</p></td>
+<td><p>1.171e+08</p></td>
+<td><p>6.952e+10</p></td>
+</tr>
+<tr class="row-odd"><td><p>800</p></td>
+<td><p>4.934e-03</p></td>
+<td><p>2.017e+04</p></td>
+<td><p>6.121e+07</p></td>
+<td><p>3.072e+10</p></td>
+</tr>
+<tr class="row-even"><td><p>1600</p></td>
+<td><p>2.790e-03</p></td>
+<td><p>8.931e+03</p></td>
+<td><p>3.065e+07</p></td>
+<td><p>1.163e+10</p></td>
+</tr>
+<tr class="row-odd"><td><p>3200</p></td>
+<td><p>1.404e-03</p></td>
+<td><p>3.679e+03</p></td>
+<td><p>1.520e+07</p></td>
+<td><p>3.817e+09</p></td>
+</tr>
+<tr class="row-even"><td><p>order</p></td>
+<td><p><strong>0.83</strong></p></td>
+<td><p><strong>1.17</strong></p></td>
+<td><p><strong>0.98</strong></p></td>
+<td><p><strong>1.40</strong></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="../_images/04_explosive_air_profiles.svg"><img alt="../_images/04_explosive_air_profiles.svg" src="../_images/04_explosive_air_profiles.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 04 at t = 3e-4 s, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="../_images/order_04_explosive_air.svg"><img alt="../_images/order_04_explosive_air.svg" src="../_images/order_04_explosive_air.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="case-05-explosivewater-tait">
+<h2>Case 05: explosive–water (Tait)<a class="headerlink" href="#case-05-explosivewater-tait" title="Link to this heading"></a></h2>
+<p>The reference code’s case 05 (<code class="docutils literal notranslate"><span class="pre">examples/explosive_water.yaml</span></code> at 400 Particles): the TNT of case 04
+against water at rest (<code class="docutils literal notranslate"><span class="pre">Tait</span></code>: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1, B = 3.31e9 dyn/cm², γ = 7.15, A = 1e6 dyn/cm²,
+<img class="math" src="../_images/math/317519d2ec7ccacd6d116f9afb2cee709894ba83.svg" alt="p_\text{cutoff}" style="vertical-align: -3px"/> = 220.2726 dyn/cm²) at ρ = 1, u = 0; t = 4e-4 s; CFL 0.3. Tait is barotropic, so
+the water’s u evolves but its pressure follows ρ alone.</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>N</p></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>4.208e-03</p></td>
+<td><p>7.236e+02</p></td>
+<td><p>2.929e+08</p></td>
+<td><p>4.971e+08</p></td>
+</tr>
+<tr class="row-odd"><td><p>800</p></td>
+<td><p>2.553e-03</p></td>
+<td><p>4.111e+02</p></td>
+<td><p>1.688e+08</p></td>
+<td><p>3.656e+08</p></td>
+</tr>
+<tr class="row-even"><td><p>1600</p></td>
+<td><p>1.769e-03</p></td>
+<td><p>2.531e+02</p></td>
+<td><p>1.060e+08</p></td>
+<td><p>2.693e+08</p></td>
+</tr>
+<tr class="row-odd"><td><p>3200</p></td>
+<td><p>1.097e-03</p></td>
+<td><p>1.483e+02</p></td>
+<td><p>5.720e+07</p></td>
+<td><p>1.929e+08</p></td>
+</tr>
+<tr class="row-even"><td><p>order</p></td>
+<td><p><strong>0.64</strong></p></td>
+<td><p><strong>0.76</strong></p></td>
+<td><p><strong>0.77</strong></p></td>
+<td><p><strong>0.45</strong></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="../_images/05_explosive_water_tait_profiles.svg"><img alt="../_images/05_explosive_water_tait_profiles.svg" src="../_images/05_explosive_water_tait_profiles.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 05 at t = 4e-4 s, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="../_images/order_05_explosive_water_tait.svg"><img alt="../_images/order_05_explosive_water_tait.svg" src="../_images/order_05_explosive_water_tait.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="case-06-explosivewater-miegruneisen">
+<h2>Case 06: explosive–water (Mie–Grüneisen)<a class="headerlink" href="#case-06-explosivewater-miegruneisen" title="Link to this heading"></a></h2>
+<p>The reference code’s case 06, in g, cm, µs (pressures in Mbar): an explosive (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>,
+<img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1.7, A = 5.4094, B = 0.093726 Mbar, <img class="math" src="../_images/math/63c79260d29558d5c3a395f2900a180083dd7f53.svg" alt="R_1" style="vertical-align: -3px"/> = 4.5, <img class="math" src="../_images/math/e728c022b42a6a0d8d11f13d0b0c9de81284100b.svg" alt="R_2" style="vertical-align: -3px"/> = 1.1, ω = 0.35) at
+ρ = 1.7 with <img class="math" src="../_images/math/a2604909bdeb513c99740e964d8e2a40162529c9.svg" alt="\rho_0 u" style="vertical-align: -3px"/> = 0.08 Mbar in [0, 200] cm, against water (<code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>,
+<img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1, <img class="math" src="../_images/math/94000293727447fcd5795272b1e3b79df9a523f4.svg" alt="c_0" style="vertical-align: -3px"/> = 0.1484 cm/µs, <img class="math" src="../_images/math/95ab11137d0b6d56f9af9452b7f49e26149010a8.svg" alt="\gamma_0" style="vertical-align: -3px"/> = 0.11, <img class="math" src="../_images/math/ff72dfc227e041bd65172422d196f3612765a42f.svg" alt="S_1" style="vertical-align: -3px"/> = 1.979, a = 3) at ρ = 1,
+u = 0, p = 0 in [200, 400] cm; t = 350 µs; CFL 0.3.</p>
+<p>The end times of cases 04–06 are not the reference code’s: each is about three quarters of the time
+the fastest wave takes to reach a wall (5.2e-4 s, 4.1e-4 s and 459 µs), so the exact solution of the
+Riemann problem still holds at t_end.</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>N</p></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>5.797e-03</p></td>
+<td><p>6.721e-04</p></td>
+<td><p>3.248e-04</p></td>
+<td><p>5.085e-04</p></td>
+</tr>
+<tr class="row-odd"><td><p>800</p></td>
+<td><p>3.481e-03</p></td>
+<td><p>3.394e-04</p></td>
+<td><p>1.603e-04</p></td>
+<td><p>3.475e-04</p></td>
+</tr>
+<tr class="row-even"><td><p>1600</p></td>
+<td><p>2.178e-03</p></td>
+<td><p>1.762e-04</p></td>
+<td><p>8.108e-05</p></td>
+<td><p>2.397e-04</p></td>
+</tr>
+<tr class="row-odd"><td><p>3200</p></td>
+<td><p>1.426e-03</p></td>
+<td><p>9.823e-05</p></td>
+<td><p>4.378e-05</p></td>
+<td><p>1.673e-04</p></td>
+</tr>
+<tr class="row-even"><td><p>order</p></td>
+<td><p><strong>0.67</strong></p></td>
+<td><p><strong>0.93</strong></p></td>
+<td><p><strong>0.97</strong></p></td>
+<td><p><strong>0.53</strong></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="../_images/06_explosive_water_gruneisen_profiles.svg"><img alt="../_images/06_explosive_water_gruneisen_profiles.svg" src="../_images/06_explosive_water_gruneisen_profiles.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 06 at t = 350 µs, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="../_images/order_06_explosive_water_gruneisen.svg"><img alt="../_images/order_06_explosive_water_gruneisen.svg" src="../_images/order_06_explosive_water_gruneisen.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="case-07-water-cavitation">
+<h2>Case 07: water cavitation<a class="headerlink" href="#case-07-water-cavitation" title="Link to this heading"></a></h2>
+<p>Hot water (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>, the reference’s parameters) at 550 K, compressed to
+<img class="math" src="../_images/math/eb2088f96ac60effee9373f6de4a2f0d63bb8946.svg" alt="p = p_\text{sat} + 1" style="vertical-align: -3px"/> MPa (ρ = 756.27 kg/m³, u = 1.1595e6 J/kg), fills [−1, 1] m; the left
+half moves at −10 m/s, the right half at +10 m/s. Each side rarefies: a liquid fan at
+<img class="math" src="../_images/math/6ff06300f919bb8978e760ae504e0912fc7ed9fe.svg" alt="c_l" style="vertical-align: -3px"/> ≈ 1820 m/s down to <img class="math" src="../_images/math/0c2d05b43b00079b4b28969e012b53e968c6fedf.svg" alt="p_\text{sat}" style="vertical-align: -3px"/>, then a narrow fan into the liquid–vapour
+mixture, which leaves a cavity at rest around x = 0, void fraction 0.181 and p = 5.76 MPa; t = 4e-4 s;
+CFL 0.3. The exact solution is the general-EOS solver’s with the mixture’s thermodynamic sound
+speed (the homogeneous equilibrium one, about 51 m/s there): it sets the characteristics, while the
+code takes Wood’s (about 1000 m/s at α = 0.01) for its dissipation and time step.</p>
+<p>The water pushes into the slip walls, and their own waves would spoil the exact solution there, so
+the errors are measured in <img class="math" src="../_images/math/a8d5a96b6bacbf211b9659104fe170e8694c148c.svg" alt="|x| \le 0.05" style="vertical-align: -4px"/> m alone, the cavity and its edges: the walls’
+waves reach it only after 5.2e-4 s. The cavity is narrow (±0.022 m at t_end, against the liquid
+fan’s ±0.73 m), because the mixture’s sound speed is 36 times below the liquid’s.</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>N</p></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1000</p></td>
+<td><p>2.685e+01</p></td>
+<td><p>1.672e+00</p></td>
+<td><p>8.565e+04</p></td>
+<td><p>3.685e+02</p></td>
+</tr>
+<tr class="row-odd"><td><p>2000</p></td>
+<td><p>1.854e+01</p></td>
+<td><p>1.223e+00</p></td>
+<td><p>6.036e+04</p></td>
+<td><p>2.481e+02</p></td>
+</tr>
+<tr class="row-even"><td><p>4000</p></td>
+<td><p>1.267e+01</p></td>
+<td><p>8.766e-01</p></td>
+<td><p>4.154e+04</p></td>
+<td><p>1.695e+02</p></td>
+</tr>
+<tr class="row-odd"><td><p>8000</p></td>
+<td><p>8.709e+00</p></td>
+<td><p>6.235e-01</p></td>
+<td><p>2.980e+04</p></td>
+<td><p>1.171e+02</p></td>
+</tr>
+<tr class="row-even"><td><p>order</p></td>
+<td><p><strong>0.54</strong></p></td>
+<td><p><strong>0.47</strong></p></td>
+<td><p><strong>0.51</strong></p></td>
+<td><p><strong>0.55</strong></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="../_images/07_water_cavitation_profiles.svg"><img alt="../_images/07_water_cavitation_profiles.svg" src="../_images/07_water_cavitation_profiles.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 07 at t = 4e-4 s in <img class="math" src="../_images/math/a8d5a96b6bacbf211b9659104fe170e8694c148c.svg" alt="|x| \le 0.05" style="vertical-align: -4px"/> m, at 1000, 2000, 4000 and 8000 Particles.</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="../_images/order_07_water_cavitation.svg"><img alt="../_images/order_07_water_cavitation.svg" src="../_images/order_07_water_cavitation.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The cavity forms at every rung: its void fraction is 0.146 at 1000 Particles and 0.157 at 2000
+against the exact 0.181, its edges smeared over about 17 mm at 2000. ρ and p converge at order 0.54
+and 0.51, just above the
+gates’ 0.5, likely held back by the cavity’s edge, where the sound speed drops from the liquid’s
+1820 m/s to the mixture’s 51 m/s and the dissipation, scaled by Wood’s c, spreads it. Each discretisation
+gives nearly the same errors, as every Particle has the same mass.</p>
+</section>
+<section id="findings">
+<h2>Findings<a class="headerlink" href="#findings" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Every gate passes.</strong> Observed orders (ρ, p): Sod 0.77, 0.98; case 01 0.51, 0.98; case 02 0.58,
+0.70; case 03 0.51, 0.85; case 04 0.83, 0.98; case 05 0.64, 0.77; case 06 0.68, 0.97; case 07
+0.54, 0.51.</p></li>
+<li><p><strong>The explosive cases</strong> converge at least as well as the stiffened-gas ones, with the internal
+energy the slowest field (order 0.46 on case 05, where it carries the contact’s start-up error, and
+0.53 on case 06; it is not gated). Case 04’s mass ratio of 1358 runs only with a time step small
+enough for the interface acceleration.</p></li>
+<li><p><strong>Conductivity between Parts</strong> (cases 02, 03). With <code class="docutils literal notranslate"><span class="pre">conductivity_across_parts:</span> <span class="pre">false</span></code>, every L1 of cases 02
+and 03 is lower on every rung; on case 03 at 3200 Particles, ρ 0.53 against 3.1, u 2.7e2 against
+3.4e3, p 6.3e5 against 8.9e5, and the orders rise to about 1. It is the recommended setting for
+multi-material runs; the default stays <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></li>
+<li><p><strong>The initial density smoothing</strong> (<code class="docutils literal notranslate"><span class="pre">initial_density:</span> <span class="pre">summation</span></code>), with which every gated run
+starts, is neutral for <code class="docutils literal notranslate"><span class="pre">number_density</span></code> on cases 01–06 (every L1 within 3 % at 3200 Particles)
+and better on Sod (v 20 % lower at 3600). Its <code class="docutils literal notranslate"><span class="pre">number_density</span></code> sum is weighted by the Particle’s
+own mass, as Ω is; <code class="docutils literal notranslate"><span class="pre">mass</span></code> and <code class="docutils literal notranslate"><span class="pre">volume</span></code> weight it by the neighbours’ masses, which smears a
+contact’s mass jump (below).</p></li>
+</ul>
+<p>The runs without the smoothing and with <code class="docutils literal notranslate"><span class="pre">conductivity_across_parts:</span> <span class="pre">false</span></code> are in the suite’s
+report for cases 01–03 and Sod; only the defaults and the discretisations below are gated.</p>
+</section>
+<section id="the-three-discretisations">
+<span id="validation-discretisations"></span><h2>The three discretisations<a class="headerlink" href="#the-three-discretisations" title="Link to this heading"></a></h2>
+<p>Every case also runs with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code> and <code class="docutils literal notranslate"><span class="pre">volume</span></code> (<a class="reference internal" href="../theory/equations.html"><span class="doc">Governing equations and their discretisation</span></a>), with
+the same gates and baselines of their own. The tables give each discretisation’s L1 at the finest
+rung and its observed orders, and the figures each one’s profiles (the figures above are
+<code class="docutils literal notranslate"><span class="pre">number_density</span></code>’s); every run starts with the initial density smoothing.</p>
+<p class="rubric">Sod (equal masses)</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>discretisation</p></th>
+<th class="head"></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">number_density</span></code></p></td>
+<td><p>L1, N = 3600</p></td>
+<td><p>1.464e-03</p></td>
+<td><p>2.262e-03</p></td>
+<td><p>8.824e-04</p></td>
+<td><p>7.961e-03</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.77</p></td>
+<td><p>1.02</p></td>
+<td><p>0.98</p></td>
+<td><p>0.67</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>L1, N = 3600</p></td>
+<td><p>1.464e-03</p></td>
+<td><p>2.262e-03</p></td>
+<td><p>8.824e-04</p></td>
+<td><p>7.961e-03</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.77</p></td>
+<td><p>1.02</p></td>
+<td><p>0.98</p></td>
+<td><p>0.67</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>L1, N = 3600</p></td>
+<td><p>1.565e-03</p></td>
+<td><p>2.583e-03</p></td>
+<td><p>1.073e-03</p></td>
+<td><p>8.275e-03</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.71</p></td>
+<td><p>0.95</p></td>
+<td><p>0.90</p></td>
+<td><p>0.64</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="../_images/sod_ladder_profiles_mass.svg"><img alt="../_images/sod_ladder_profiles_mass.svg" src="../_images/sod_ladder_profiles_mass.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sod with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id18">
+<a class="reference internal image-reference" href="../_images/sod_ladder_profiles_volume.svg"><img alt="../_images/sod_ladder_profiles_volume.svg" src="../_images/sod_ladder_profiles_volume.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sod with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">Case 01: air–air (masses 8:1 across the contact)</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>discretisation</p></th>
+<th class="head"></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">number_density</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.172e-03</p></td>
+<td><p>9.824e-04</p></td>
+<td><p>6.472e-04</p></td>
+<td><p>4.753e-03</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.51</p></td>
+<td><p>0.99</p></td>
+<td><p>0.98</p></td>
+<td><p>0.57</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.812e-03</p></td>
+<td><p>1.512e-03</p></td>
+<td><p>7.702e-04</p></td>
+<td><p>6.701e-03</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.69</p></td>
+<td><p>1.01</p></td>
+<td><p>1.00</p></td>
+<td><p>0.67</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.848e-03</p></td>
+<td><p>1.450e-03</p></td>
+<td><p>7.418e-04</p></td>
+<td><p>6.510e-03</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.68</p></td>
+<td><p>0.96</p></td>
+<td><p>0.97</p></td>
+<td><p>0.62</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id19">
+<a class="reference internal image-reference" href="../_images/01_air_air_profiles_mass.svg"><img alt="../_images/01_air_air_profiles_mass.svg" src="../_images/01_air_air_profiles_mass.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 01 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id20">
+<a class="reference internal image-reference" href="../_images/01_air_air_profiles_volume.svg"><img alt="../_images/01_air_air_profiles_volume.svg" src="../_images/01_air_air_profiles_volume.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 01 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">Case 02: water–water (equal masses)</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>discretisation</p></th>
+<th class="head"></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">number_density</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>3.970e-04</p></td>
+<td><p>2.585e-02</p></td>
+<td><p>4.197e+00</p></td>
+<td><p>9.906e-01</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.58</p></td>
+<td><p>0.69</p></td>
+<td><p>0.70</p></td>
+<td><p>0.51</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>3.970e-04</p></td>
+<td><p>2.585e-02</p></td>
+<td><p>4.197e+00</p></td>
+<td><p>9.906e-01</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.58</p></td>
+<td><p>0.69</p></td>
+<td><p>0.70</p></td>
+<td><p>0.51</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>3.987e-04</p></td>
+<td><p>2.596e-02</p></td>
+<td><p>4.216e+00</p></td>
+<td><p>9.984e-01</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.58</p></td>
+<td><p>0.69</p></td>
+<td><p>0.69</p></td>
+<td><p>0.50</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id21">
+<a class="reference internal image-reference" href="../_images/02_water_water_profiles_mass.svg"><img alt="../_images/02_water_water_profiles_mass.svg" src="../_images/02_water_water_profiles_mass.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 02 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id21" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id22">
+<a class="reference internal image-reference" href="../_images/02_water_water_profiles_volume.svg"><img alt="../_images/02_water_water_profiles_volume.svg" src="../_images/02_water_water_profiles_volume.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 02 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id22" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">Case 03: water–air (masses 20:1)</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>discretisation</p></th>
+<th class="head"></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">number_density</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>3.127e+00</p></td>
+<td><p>3.285e+00</p></td>
+<td><p>8.923e+05</p></td>
+<td><p>3.350e+03</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.51</p></td>
+<td><p>0.61</p></td>
+<td><p>0.85</p></td>
+<td><p>0.60</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>3.074e+00</p></td>
+<td><p>3.639e+00</p></td>
+<td><p>7.758e+05</p></td>
+<td><p>3.817e+03</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.66</p></td>
+<td><p>0.67</p></td>
+<td><p>0.80</p></td>
+<td><p>0.67</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>4.250e+00</p></td>
+<td><p>4.718e+00</p></td>
+<td><p>9.761e+05</p></td>
+<td><p>4.486e+03</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.60</p></td>
+<td><p>0.68</p></td>
+<td><p>0.84</p></td>
+<td><p>0.73</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id23">
+<a class="reference internal image-reference" href="../_images/03_water_air_profiles_mass.svg"><img alt="../_images/03_water_air_profiles_mass.svg" src="../_images/03_water_air_profiles_mass.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 03 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id23" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id24">
+<a class="reference internal image-reference" href="../_images/03_water_air_profiles_volume.svg"><img alt="../_images/03_water_air_profiles_volume.svg" src="../_images/03_water_air_profiles_volume.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 03 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id24" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">Case 04: explosive–air (masses 1358:1)</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>discretisation</p></th>
+<th class="head"></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">number_density</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.404e-03</p></td>
+<td><p>3.679e+03</p></td>
+<td><p>1.520e+07</p></td>
+<td><p>3.817e+09</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.83</p></td>
+<td><p>1.17</p></td>
+<td><p>0.98</p></td>
+<td><p>1.40</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>3.774e-03</p></td>
+<td><p>4.592e+04</p></td>
+<td><p>7.288e+07</p></td>
+<td><p>1.439e+10</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.79</p></td>
+<td><p>0.11</p></td>
+<td><p>0.89</p></td>
+<td><p>0.44</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>5.386e-03</p></td>
+<td><p>9.398e+03</p></td>
+<td><p>1.025e+08</p></td>
+<td><p>2.628e+09</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.77</p></td>
+<td><p>0.77</p></td>
+<td><p>1.04</p></td>
+<td><p>1.09</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id25">
+<a class="reference internal image-reference" href="../_images/04_explosive_air_profiles_mass.svg"><img alt="../_images/04_explosive_air_profiles_mass.svg" src="../_images/04_explosive_air_profiles_mass.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 04 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id25" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id26">
+<a class="reference internal image-reference" href="../_images/04_explosive_air_profiles_volume.svg"><img alt="../_images/04_explosive_air_profiles_volume.svg" src="../_images/04_explosive_air_profiles_volume.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 04 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id26" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">Case 05: explosive–water, Tait (masses 1.63:1)</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>discretisation</p></th>
+<th class="head"></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">number_density</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.097e-03</p></td>
+<td><p>1.483e+02</p></td>
+<td><p>5.720e+07</p></td>
+<td><p>1.929e+08</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.64</p></td>
+<td><p>0.76</p></td>
+<td><p>0.77</p></td>
+<td><p>0.45</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.057e-03</p></td>
+<td><p>1.536e+02</p></td>
+<td><p>5.787e+07</p></td>
+<td><p>2.091e+08</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.63</p></td>
+<td><p>0.79</p></td>
+<td><p>0.79</p></td>
+<td><p>0.56</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.212e-03</p></td>
+<td><p>1.645e+02</p></td>
+<td><p>7.854e+07</p></td>
+<td><p>2.129e+08</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.56</p></td>
+<td><p>0.75</p></td>
+<td><p>0.65</p></td>
+<td><p>0.50</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id27">
+<a class="reference internal image-reference" href="../_images/05_explosive_water_tait_profiles_mass.svg"><img alt="../_images/05_explosive_water_tait_profiles_mass.svg" src="../_images/05_explosive_water_tait_profiles_mass.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 05 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id27" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id28">
+<a class="reference internal image-reference" href="../_images/05_explosive_water_tait_profiles_volume.svg"><img alt="../_images/05_explosive_water_tait_profiles_volume.svg" src="../_images/05_explosive_water_tait_profiles_volume.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 05 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id28" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">Case 06: explosive–water, Mie–Grüneisen (masses 1.7:1)</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>discretisation</p></th>
+<th class="head"></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">number_density</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.426e-03</p></td>
+<td><p>9.823e-05</p></td>
+<td><p>4.378e-05</p></td>
+<td><p>1.673e-04</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.67</p></td>
+<td><p>0.93</p></td>
+<td><p>0.97</p></td>
+<td><p>0.53</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.450e-03</p></td>
+<td><p>1.102e-04</p></td>
+<td><p>4.244e-05</p></td>
+<td><p>1.658e-04</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.65</p></td>
+<td><p>0.90</p></td>
+<td><p>0.91</p></td>
+<td><p>0.53</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>L1, N = 3200</p></td>
+<td><p>1.443e-03</p></td>
+<td><p>1.009e-04</p></td>
+<td><p>4.845e-05</p></td>
+<td><p>1.678e-04</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.66</p></td>
+<td><p>0.94</p></td>
+<td><p>0.86</p></td>
+<td><p>0.52</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id29">
+<a class="reference internal image-reference" href="../_images/06_explosive_water_gruneisen_profiles_mass.svg"><img alt="../_images/06_explosive_water_gruneisen_profiles_mass.svg" src="../_images/06_explosive_water_gruneisen_profiles_mass.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 06 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id29" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id30">
+<a class="reference internal image-reference" href="../_images/06_explosive_water_gruneisen_profiles_volume.svg"><img alt="../_images/06_explosive_water_gruneisen_profiles_volume.svg" src="../_images/06_explosive_water_gruneisen_profiles_volume.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 06 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id30" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">Case 07: water cavitation (equal masses)</p>
+<table class="sphiros-numbers docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>discretisation</p></th>
+<th class="head"></th>
+<th class="head"><p>ρ</p></th>
+<th class="head"><p>v</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>u</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">number_density</span></code></p></td>
+<td><p>L1, N = 8000</p></td>
+<td><p>8.709e+00</p></td>
+<td><p>6.235e-01</p></td>
+<td><p>2.980e+04</p></td>
+<td><p>1.171e+02</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.54</p></td>
+<td><p>0.47</p></td>
+<td><p>0.51</p></td>
+<td><p>0.55</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>L1, N = 8000</p></td>
+<td><p>8.709e+00</p></td>
+<td><p>6.235e-01</p></td>
+<td><p>2.980e+04</p></td>
+<td><p>1.171e+02</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.54</p></td>
+<td><p>0.47</p></td>
+<td><p>0.51</p></td>
+<td><p>0.55</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>L1, N = 8000</p></td>
+<td><p>8.779e+00</p></td>
+<td><p>6.260e-01</p></td>
+<td><p>2.984e+04</p></td>
+<td><p>1.180e+02</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>order</p></td>
+<td><p>0.55</p></td>
+<td><p>0.47</p></td>
+<td><p>0.52</p></td>
+<td><p>0.56</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id31">
+<a class="reference internal image-reference" href="../_images/07_water_cavitation_profiles_mass.svg"><img alt="../_images/07_water_cavitation_profiles_mass.svg" src="../_images/07_water_cavitation_profiles_mass.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 07 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id31" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id32">
+<a class="reference internal image-reference" href="../_images/07_water_cavitation_profiles_volume.svg"><img alt="../_images/07_water_cavitation_profiles_volume.svg" src="../_images/07_water_cavitation_profiles_volume.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Case 07 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id32" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>Equal masses make the forms agree.</strong> On Sod and case 02 every Particle has the same mass, and
+<code class="docutils literal notranslate"><span class="pre">mass</span></code> gives exactly the <code class="docutils literal notranslate"><span class="pre">number_density</span></code> errors; <code class="docutils literal notranslate"><span class="pre">volume</span></code> differs only slightly (its weights
+are volumes, which the densities make unequal).</p></li>
+<li><p><strong>Across a mass jump ``number_density`` is the most accurate</strong> on case 01 (ρ L1 1.2e-3 against
+1.8e-3 for <code class="docutils literal notranslate"><span class="pre">mass</span></code> and <code class="docutils literal notranslate"><span class="pre">volume</span></code> at 3200 Particles) and comparable on case 03, which is why it
+is the default.</p></li>
+<li><p><strong>The smoothing costs ``mass`` and ``volume`` accuracy at large mass jumps</strong>: on case 01 their L1
+in v at 3200 Particles are 55 % and 42 % higher than without it, and on case 04 (masses 1358:1)
+<code class="docutils literal notranslate"><span class="pre">mass</span></code>’s v is five times higher, its v order falling to 0.11 (ρ and p, gated, stay at 0.79 and
+0.89). On case 03 it helps <code class="docutils literal notranslate"><span class="pre">volume</span></code>: ρ converges at order 0.60 with it, 0.40 without (the
+contact error stalls at the finest rung).</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Validation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="two_d.html" class="btn btn-neutral float-right" title="Two-dimensional cases" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

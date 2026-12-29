@@ -1,0 +1,9 @@
+<map id="sphiros::driver::detail::withDimension" name="sphiros::driver::detail::withDimension">
+<area shape="rect" id="Node000001" title="Dispatches dimension D, if Built has it, on to the kernel." alt="" coords="688,5,848,45"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1driver.html#a0c01c3c2d3ff24cdd33a4e4e1630276f" title="Calls f.template operator()&lt;D, Kernel, Discretisation, Integrator&gt;() for the input&#39;s choices." alt="" coords="461,13,640,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="674,28,640,28,640,23,674,23"/>
+<area shape="rect" id="Node000003" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="233,5,413,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="448,28,414,28,414,23,448,23"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="5,5,185,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="219,28,185,28,185,23,219,23"/>
+</map>

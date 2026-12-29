@@ -1,0 +1,5 @@
+<map id="sphiros::MPIHalo::rowBytes" name="sphiros::MPIHalo::rowBytes">
+<area shape="rect" id="Node000001" title="Bytes of one field&#39;s row, rounded up to whole buffer words." alt="" coords="5,5,205,31"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros.html#aef10277e0ae99971373a6f4b776ca7a7" title="Components per row: the product of the extents after the first." alt="" coords="253,5,436,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,15,239,15,239,21,206,21"/>
+</map>

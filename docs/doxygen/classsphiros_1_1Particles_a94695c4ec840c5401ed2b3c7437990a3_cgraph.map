@@ -1,0 +1,5 @@
+<map id="sphiros::Particles::assignGlobalIds" name="sphiros::Particles::assignGlobalIds">
+<area shape="rect" id="Node000001" title="Gives each Owned Particle its permanent int64 global id, rank_offset + local index." alt="" coords="5,5,139,45"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#a08f6a984a4fd998878b2a08d4f1e16d4" title="gid(i) = offset + i for i in [0, n)." alt="" coords="187,13,412,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,23,173,23,173,28,139,28"/>
+</map>

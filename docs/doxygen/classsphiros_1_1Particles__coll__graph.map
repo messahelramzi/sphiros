@@ -1,0 +1,7 @@
+<map id="sphiros::Particles&lt; D &gt;" name="sphiros::Particles&lt; D &gt;">
+<area shape="rect" id="Node000001" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP..." alt="" coords="127,101,299,127"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1ParticleFields.html" title="Every field of the store, one named View each." alt="" coords="5,5,208,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,38,202,99,198,103,128,42"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1ParticleOptions.html" title="Which optional field groups to allocate; each is allocated for every Particle or for none." alt="" coords="233,5,407,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="298,42,228,103,225,99,295,38"/>
+</map>

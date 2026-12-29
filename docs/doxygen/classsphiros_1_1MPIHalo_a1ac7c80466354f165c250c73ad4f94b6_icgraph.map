@@ -1,0 +1,7 @@
+<map id="sphiros::MPIHalo::growTo" name="sphiros::MPIHalo::growTo">
+<area shape="rect" id="Node000001" title="Grows a buffer (never shrinks it), so steady steps allocate nothing." alt="" coords="488,5,673,31"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MPIHalo.html#abb5d9889f7fcd9e0e1e66a3d7fe97174" title="Packs the fields of halo point point for the send&#45;lists, exchanges them with the neighbour ranks and ..." alt="" coords="237,5,440,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="474,21,440,21,440,15,474,15"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1MPIHalo.html#a50742ff1ab928a4ff2151698bdb1ea5c" title="Halo point 2: Ω (and ∇v) of the MPI ghosts of the last build, in place." alt="" coords="5,5,189,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="224,21,189,21,189,15,224,15"/>
+</map>

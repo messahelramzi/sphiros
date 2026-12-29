@@ -1,0 +1,11 @@
+<map id="sphiros::TypeTable&lt; List, Capacity &gt;" name="sphiros::TypeTable&lt; List, Capacity &gt;">
+<area shape="rect" id="Node000001" title="Instance tables for every type of List, SPHIROS_TYPE_CAPACITY instances each by default." alt="" coords="699,68,840,108"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1TypeTable.html" title=" " alt="" coords="1078,36,1219,76"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="853,78,1077,59,1078,65,854,84"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1TypeTable.html" title=" " alt="" coords="1057,100,1240,140"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="854,104,864,105,964,114,1057,117,1057,123,964,119,864,111,853,109"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1detail_1_1TypeTableImpl.html" title=" " alt="" coords="443,53,649,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="663,85,698,85,698,91,663,91"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1detail_1_1TypeTableImpl.html" title="The table behind TypeTable: one TypeSlots base per type of List, Indices being 0 … size − 1." alt="" coords="5,68,228,108"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="242,85,442,85,442,91,242,91"/>
+</map>

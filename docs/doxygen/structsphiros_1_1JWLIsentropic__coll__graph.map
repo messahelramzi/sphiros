@@ -1,0 +1,17 @@
+<map id="sphiros::JWLIsentropic" name="sphiros::JWLIsentropic">
+<area shape="rect" id="Node000001" title="The JWL isentrope through the CJ state: p = F·p_s(V) with p_s = A e^{−R₁V} + B e^{−R₂V}..." alt="" coords="913,73,1079,98"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="555,15,808,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="803,40,890,55,952,70,951,75,889,60,802,45"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1EOSBase.html" title="CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="161,15,356,41"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="370,25,555,25,555,31,370,31"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="608,65,755,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="769,83,913,83,913,88,769,88"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1Param.html" title="One scalar parameter: its input key, its default when the input may leave it out, and the lowest valu..." alt="" coords="199,71,318,97"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="332,82,608,82,608,88,332,87"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="197,125,320,150"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="334,130,530,111,607,98,608,103,531,116,334,135"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,125,44,150"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="58,135,197,135,197,140,58,140"/>
+<area shape="rect" id="Node000008" href="$structsphiros_1_1BurnFraction.html" title="The burn fraction for a Chapman–Jouguet relative volume V_CJ; V_CJ &gt;= 1 (the default) turns it off,..." alt="" coords="602,130,761,155"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="774,129,889,111,951,95,952,101,890,116,775,135"/>
+</map>

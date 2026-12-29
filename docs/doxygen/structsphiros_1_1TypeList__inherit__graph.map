@@ -1,0 +1,11 @@
+<map id="sphiros::TypeList&lt; Ts &gt;" name="sphiros::TypeList&lt; Ts &gt;">
+<area shape="rect" id="Node000001" title="A closed list of types, known at compile time; a type&#39;s index in it is its tag." alt="" coords="5,128,179,153"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1TypeList.html" title=" " alt="" coords="291,121,432,161"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,138,291,138,291,143,193,143"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1TypeList.html" title=" " alt="" coords="740,5,988,89"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="438,114,455,110,603,81,740,60,740,65,603,86,457,115,439,120"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1TypeList.html" title=" " alt="" coords="791,113,937,168"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="446,138,791,138,791,143,446,143"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1TypeList.html" title=" " alt="" coords="793,192,935,247"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="438,162,457,166,547,183,638,195,793,212,793,217,637,201,546,188,455,171,437,167"/>
+</map>

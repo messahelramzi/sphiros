@@ -1,0 +1,31 @@
+<map id="sphiros::EOSBase&lt; Impl &gt;" name="sphiros::EOSBase&lt; Impl &gt;">
+<area shape="rect" id="Node000001" title="CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="5,181,200,206"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="429,21,652,46"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,167,159,113,189,85,223,63,273,43,326,31,379,25,429,23,429,29,379,30,327,37,275,49,225,68,192,89,163,116,121,170"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="446,74,635,99"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="131,171,173,144,223,121,279,106,338,96,446,85,446,91,338,101,281,111,225,127,175,149,133,175"/>
+<area shape="rect" id="Node000006" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="414,127,667,153"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="174,175,224,167,414,146,414,151,224,172,175,181"/>
+<area shape="rect" id="Node000008" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="413,177,668,202"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="214,190,389,189,413,189,413,194,389,195,214,196"/>
+<area shape="rect" id="Node000010" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="437,227,645,267"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="165,207,224,219,334,232,437,240,436,245,333,237,224,224,164,212"/>
+<area shape="rect" id="Node000012" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="447,291,635,317"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="132,212,174,241,225,266,281,281,339,292,447,301,446,307,338,297,280,286,223,270,172,246,129,217"/>
+<area shape="rect" id="Node000014" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="427,341,654,381"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="120,216,162,274,191,303,225,326,274,345,326,358,378,364,427,366,427,371,377,369,325,363,272,350,223,330,188,307,158,277,116,219"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1IdealGas.html" title="The ideal gas: p = max((γ−1)ρu, pcutoff), c = √(γp/ρ)." alt="" coords="751,21,886,46"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="665,31,751,31,751,36,665,36"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1JWL.html" title="The Jones–Wilkins–Lee EOS: p = F·(g(V) + ωρu) with g(V) = A(1 − ω/(R₁V))e^{−R₁V} + B(1 − ω/(R₂V))e^{−..." alt="" coords="768,74,869,99"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="649,84,768,84,768,89,649,89"/>
+<area shape="rect" id="Node000007" href="$structsphiros_1_1JWLIsentropic.html" title="The JWL isentrope through the CJ state: p = F·p_s(V) with p_s = A e^{−R₁V} + B e^{−R₂V}..." alt="" coords="736,127,901,153"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="681,137,736,137,736,143,681,143"/>
+<area shape="rect" id="Node000009" href="$structsphiros_1_1MieGruneisen.html" title="The Mie–Grüneisen EOS, with μ = ρ/ρ₀ − 1 and k = ρ₀c₀²: p = f(μ) + (γ₀ + aμ)ρ₀u, where in compression..." alt="" coords="735,177,902,202"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="682,187,735,187,735,192,682,192"/>
+<area shape="rect" id="Node000011" href="$structsphiros_1_1StiffenedGas.html" title="The stiffened gas: p = max((γ−1)ρu − γp∞, pcutoff), c = √(γ(p+p∞)/ρ)." alt="" coords="739,234,899,259"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="658,244,739,244,739,249,658,249"/>
+<area shape="rect" id="Node000013" href="$structsphiros_1_1Tait.html" title="The Tait EOS of a weakly compressible liquid: p = max(B((ρ/ρ₀)^γ − 1) + A, pcutoff)." alt="" coords="769,291,869,317"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="649,301,769,301,769,307,649,307"/>
+<area shape="rect" id="Node000015" href="$structsphiros_1_1WaterPhaseChange.html" title="Water as liquid, liquid–vapour mixture at saturation, or vapour (build ticket 20),..." alt="" coords="717,349,920,374"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="668,359,717,359,717,364,668,364"/>
+</map>

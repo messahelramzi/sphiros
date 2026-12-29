@@ -1,0 +1,5 @@
+<map id="sphiros::SpatialSolver::evaluate" name="sphiros::SpatialSolver::evaluate">
+<area shape="rect" id="Node000001" title="The stages of computeRates; Gradient adds ∇v (passes A and 6), stage 7 and pass B&#39;s stress terms." alt="" coords="216,5,379,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1SpatialSolver.html#a3986678f40baccbb91a0952a2e87a2d3" title="One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,..." alt="" coords="5,5,168,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,28,168,28,168,23,202,23"/>
+</map>

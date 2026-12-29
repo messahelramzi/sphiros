@@ -1,0 +1,7 @@
+<map id="sphiros::detail::checkpointFields" name="sphiros::detail::checkpointFields">
+<area shape="rect" id="Node000001" title="The point&#45;data fields of a checkpoint: the allocated checkpoint fields other than those io always wri..." alt="" coords="483,5,676,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1CheckpointWriter.html#a9f2d234fb7a2b1fbf9a3014105cb5ffe" title="Writes the checkpoint of particles at clock and removes the oldest beyond keep." alt="" coords="244,5,435,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="469,28,435,28,435,23,469,23"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1CheckpointWriter.html#a714a7cdcdaafa9c3b227a254c6912d9d" title="The observer for the time loop: writes when due." alt="" coords="5,5,196,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="230,28,196,28,196,23,230,23"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="sphiros::planePair" name="sphiros::planePair">
+<area shape="rect" id="Node000001" title="Classifies two planes from the cosine of the angle between their unit normals, within 1e&#45;9." alt="" coords="491,61,628,86"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MirrorGhosts.html#a88c2a6d8fc755db2fad4872e3ab13832" title="Throws std::invalid_argument if a normal is not unit length, if two planes are neither orthogonal nor..." alt="" coords="265,5,426,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="488,60,425,46,427,41,489,55"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6ea6c293e056d38bb85617a5003d37b2" title="boundaries." alt="" coords="248,94,443,149"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="489,92,444,102,442,97,488,86"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="381,83,368,75,345,73,326,75,314,79,309,86,309,94,303,94,304,84,311,75,325,69,345,67,370,70,383,78"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="5,94,200,149"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="234,124,200,124,200,119,234,119"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="143,83,129,76,103,73,81,75,67,79,61,86,61,94,55,94,56,84,64,75,80,69,103,67,130,70,146,78"/>
+</map>

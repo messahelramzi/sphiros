@@ -1,0 +1,5 @@
+<map id="sphiros::OutputWriter::due" name="sphiros::OutputWriter::due">
+<area shape="rect" id="Node000001" title="Whether an output is due at c: a multiple of every.steps, or a time on a multiple of every...." alt="" coords="5,13,199,38"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1OutputWriter.html#af586ad5848109a223d1f7ad49bb633c6" title="The tolerance of &quot;t is at k·every&quot;: the loop lands on k·every exactly, this absorbs rounding." alt="" coords="247,5,408,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,23,233,23,233,28,199,28"/>
+</map>

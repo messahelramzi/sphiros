@@ -1,0 +1,28 @@
+``kernels``
+===========
+
+The smoothing kernels, their base, concept and type list.
+
+``kernels/cubic_spline.hpp``
+----------------------------
+
+.. doxygenstruct:: sphiros::CubicSpline
+
+``kernels/gaussian.hpp``
+------------------------
+
+.. doxygenstruct:: sphiros::Gaussian
+
+``kernels/kernel_base.hpp``
+---------------------------
+
+.. doxygenstruct:: sphiros::KernelBase
+
+.. doxygenconcept:: sphiros::KernelType
+
+``kernels/kernel_types.hpp``
+----------------------------
+
+.. doxygentypedef:: sphiros::KernelTypeList
+
+.. doxygentypedef:: sphiros::KernelTypes

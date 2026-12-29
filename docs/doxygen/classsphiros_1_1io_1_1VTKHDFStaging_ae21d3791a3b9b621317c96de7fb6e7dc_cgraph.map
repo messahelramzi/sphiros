@@ -1,0 +1,9 @@
+<map id="sphiros::io::VTKHDFStaging::stage" name="sphiros::io::VTKHDFStaging::stage">
+<area shape="rect" id="Node000001" title="The first n rows of a real field, row&#45;major and padded." alt="" coords="5,63,204,103"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a858107161eb040eda875cbb92bae0be3" title="The persistent host mirror of view, recreated only when the store&#39;s allocation changed,..." alt="" coords="266,5,465,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,60,260,46,261,51,197,65"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros.html#a86cb0c169b6f0484dde0b6f3d814b727" title="Number of independent components of a symmetric D×D tensor: 1, 3, 6." alt="" coords="307,70,423,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,80,294,80,294,85,204,85"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding (spec §11):..." alt="" coords="252,119,479,145"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="205,99,285,114,284,119,204,104"/>
+</map>

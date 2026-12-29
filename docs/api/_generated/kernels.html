@@ -1,0 +1,612 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kernels &mdash; SPHiros documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphiros.css?v=fd215c22" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="neighbour_search" href="neighbour_search.html" />
+    <link rel="prev" title="material_models" href="material_models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            SPHiros
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user/install.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#building">Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#build-options">Build options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#checking-the-build">Checking the build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/install.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/quickstart.html">Quick start: the Sod shock tube</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#the-input">The input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#running-it">Running it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#looking-at-it">Looking at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/quickstart.html#continuing-it">Continuing it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/running.html">Running</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#parallel-runs">Parallel runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#what-it-prints">What it prints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/running.html#errors">Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/input.html">Input reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#a-complete-file">A complete file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#simulation">simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#eos">eos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#material-models">material_models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#parts">parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#particles">particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#solver">solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#time-integration">time_integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#boundaries">boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#output">output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/input.html#checkpoint">checkpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/output.html">Output and visualisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#layout">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#paraview">ParaView</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/output.html#python">Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/checkpoint.html">Checkpoint and restart</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/checkpoint.html#writing-checkpoints">Writing checkpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/checkpoint.html#restarting">Restarting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/checkpoint.html#debugging-a-collapsing-run">Debugging a collapsing run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../user/examples.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user/examples.html#the-examples">The examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/examples.html#test-inputs">Test inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user/examples.html#validation-inputs">Validation inputs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/equations.html">Governing equations and their discretisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-euler-equations">The Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#equations-of-state">Equations of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#smoothing-length">Smoothing length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-grad-h-correction">The grad-h correction Ω</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#density-and-momentum-the-three-discretisations">Density and momentum: the three discretisations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#energy">Energy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-viscous-stress">The viscous stress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#several-parts">Several Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#density-initialiser">Density initialiser</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/kernels.html">Kernels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/kernels.html#gaussian-gaussian">Gaussian (<code class="docutils literal notranslate"><span class="pre">gaussian</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/kernels.html#cubic-spline-cubic-spline">Cubic spline (<code class="docutils literal notranslate"><span class="pre">cubic_spline</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/kernels.html#neighbours">Neighbours</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/dissipation.html">Artificial dissipation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/dissipation.html#the-viscosity-s-direction">The viscosity’s direction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/dissipation.html#the-time-step-bound">The time-step bound</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/time_integration.html">Time integration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/time_integration.html#the-leapfrog">The leapfrog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/time_integration.html#the-time-step">The time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/time_integration.html#the-rate-evaluation">The rate evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/parallel.html">Parallelism, neighbours and boundaries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#particles">Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#neighbour-search">Neighbour search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#mpi">MPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/parallel.html#boundaries">Boundaries</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../validation/index.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/one_d.html">One-dimensional shock tubes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#sod-examples-sod-yaml">Sod (<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-01-airair">Case 01: air–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-02-waterwater">Case 02: water–water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-03-waterair">Case 03: water–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-04-explosiveair">Case 04: explosive–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-05-explosivewater-tait">Case 05: explosive–water (Tait)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-06-explosivewater-miegruneisen">Case 06: explosive–water (Mie–Grüneisen)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#case-07-water-cavitation">Case 07: water cavitation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#findings">Findings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/one_d.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/two_d.html">Two-dimensional cases</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/two_d.html#planar-sod">Planar Sod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/two_d.html#sedovtaylor-blast-wave">Sedov–Taylor blast wave</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/two_d.html#findings">Findings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/viscous.html">Viscous flows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#viscous-shear-layer">Viscous shear layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#couette-flow">Couette flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#taylorgreen-vortex">Taylor–Green vortex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/viscous.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/exact.html">Exact solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/exact.html#the-riemann-problem-riemann-py">The Riemann problem (<code class="docutils literal notranslate"><span class="pre">riemann.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/exact.html#the-riemann-problem-for-any-eos-riemann-eos-py">The Riemann problem for any EOS (<code class="docutils literal notranslate"><span class="pre">riemann_eos.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/exact.html#sedovtaylor-sedov-py">Sedov–Taylor (<code class="docutils literal notranslate"><span class="pre">sedov.py</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/reproducibility.html">Reproducibility and restart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/index.html#running-the-suite">Running the suite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/index.html#the-l1-error">The L1 error</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../developer/index.html">Developer guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/architecture.html">Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#modules">Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#data">Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#a-step">A step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#decisions">Decisions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-output-field">Adding an output field</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#running-them">Running them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#writing-tests">Writing tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#validation-baselines">Validation baselines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#coverage">Coverage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#labels-and-the-cuda-check">Labels and the CUDA check</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/documentation.html">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/cpp_reference.html">C++ reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/cpp_reference.html#writing-the-comments">Writing the comments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../standards/device-code.html">Device-code standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#rules-must-a-review-blocks-on-them">Rules (MUST: a review blocks on them)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#guidance-should-flagged-not-blocking">Guidance (SHOULD: flagged, not blocking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#mechanical-enforcement">Mechanical enforcement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#ci">CI</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/decisions.html">Architecture decision records</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/glossary.html">Glossary</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/glossary.html#sphiros">SPHiros</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/contributing.html">Contributing to Sphiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/contributing.html#how-to-contribute">How to Contribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/contributing.html#reporting-issues">Reporting Issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/contributing.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common.html"><code class="docutils literal notranslate"><span class="pre">common</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-choices-hpp"><code class="docutils literal notranslate"><span class="pre">common/choices.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-dissipation-hpp"><code class="docutils literal notranslate"><span class="pre">common/dissipation.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-extension-type-hpp"><code class="docutils literal notranslate"><span class="pre">common/extension_type.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-params-hpp"><code class="docutils literal notranslate"><span class="pre">common/params.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-periodic-hpp"><code class="docutils literal notranslate"><span class="pre">common/periodic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-plane-pair-hpp"><code class="docutils literal notranslate"><span class="pre">common/plane_pair.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-real-hpp"><code class="docutils literal notranslate"><span class="pre">common/real.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-tensors-hpp"><code class="docutils literal notranslate"><span class="pre">common/tensors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-type-list-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_list.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="common.html#common-type-table-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_table.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="particles.html"><code class="docutils literal notranslate"><span class="pre">particles</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-field-descriptors-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_descriptors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-field-rows-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_rows.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-particles-hpp"><code class="docutils literal notranslate"><span class="pre">particles/particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-point-cloud-hpp"><code class="docutils literal notranslate"><span class="pre">particles/point_cloud.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="particles.html#particles-sort-by-part-and-cell-hpp"><code class="docutils literal notranslate"><span class="pre">particles/sort_by_part_and_cell.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eos.html"><code class="docutils literal notranslate"><span class="pre">eos</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-burn-fraction-hpp"><code class="docutils literal notranslate"><span class="pre">eos/burn_fraction.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-eos-base-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-eos-types-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-ideal-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/ideal_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-jwl-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-jwl-isentropic-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl_isentropic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-mie-gruneisen-hpp"><code class="docutils literal notranslate"><span class="pre">eos/mie_gruneisen.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-stiffened-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/stiffened_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-tait-hpp"><code class="docutils literal notranslate"><span class="pre">eos/tait.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="eos.html#eos-water-phase-change-hpp"><code class="docutils literal notranslate"><span class="pre">eos/water_phase_change.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="material_models.html"><code class="docutils literal notranslate"><span class="pre">material_models</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-inviscid-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/inviscid.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-material-model-base-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-material-model-types-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="material_models.html#material-models-newtonian-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/newtonian.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">kernels</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#kernels-cubic-spline-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/cubic_spline.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#kernels-gaussian-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/gaussian.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#kernels-kernel-base-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#kernels-kernel-types-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_types.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="neighbour_search.html"><code class="docutils literal notranslate"><span class="pre">neighbour_search</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="neighbour_search.html#neighbour-search-brute-force-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/brute_force_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="neighbour_search.html#neighbour-search-bvh-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/bvh_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="neighbour_search.html#neighbour-search-distributed-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/distributed_search.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ghosts.html"><code class="docutils literal notranslate"><span class="pre">ghosts</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-ghost-refresh-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/ghost_refresh.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-mirror-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mirror_ghosts.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-mpi-halo-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mpi_halo.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ghosts.html#ghosts-periodic-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/periodic_ghosts.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="spatial_solvers.html"><code class="docutils literal notranslate"><span class="pre">spatial_solvers</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="spatial_solvers.html#spatial-solvers-density-initialiser-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/density_initialiser.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="spatial_solvers.html#spatial-solvers-spatial-solver-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/spatial_solver.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="time_integrators.html"><code class="docutils literal notranslate"><span class="pre">time_integrators</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="time_integrators.html#time-integrators-leapfrog-hpp"><code class="docutils literal notranslate"><span class="pre">time_integrators/leapfrog.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="io.html"><code class="docutils literal notranslate"><span class="pre">io</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-reader-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-reader-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-staging-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_staging.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-writer-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="io.html#io-vtkhdf-writer-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="input.html"><code class="docutils literal notranslate"><span class="pre">input</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="input.html#input-initial-particles-hpp"><code class="docutils literal notranslate"><span class="pre">input/initial_particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="input.html#input-parse-cpp"><code class="docutils literal notranslate"><span class="pre">input/parse.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="input.html#input-simulation-input-hpp"><code class="docutils literal notranslate"><span class="pre">input/simulation_input.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="driver.html"><code class="docutils literal notranslate"><span class="pre">driver</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-checkpoint-hpp"><code class="docutils literal notranslate"><span class="pre">driver/checkpoint.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-command-line-hpp"><code class="docutils literal notranslate"><span class="pre">driver/command_line.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-decomposition-hpp"><code class="docutils literal notranslate"><span class="pre">driver/decomposition.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-output-observer-hpp"><code class="docutils literal notranslate"><span class="pre">driver/output_observer.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-solver-config-hpp"><code class="docutils literal notranslate"><span class="pre">driver/solver_config.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-startup-hpp"><code class="docutils literal notranslate"><span class="pre">driver/startup.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="driver.html#driver-time-loop-hpp"><code class="docutils literal notranslate"><span class="pre">driver/time_loop.hpp</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">SPHiros</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API reference</a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">kernels</span></code></li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="kernels">
+<h1><code class="docutils literal notranslate"><span class="pre">kernels</span></code><a class="headerlink" href="#kernels" title="Link to this heading"></a></h1>
+<p>The smoothing kernels, their base, concept and type list.</p>
+<section id="kernels-cubic-spline-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">kernels/cubic_spline.hpp</span></code><a class="headerlink" href="#kernels-cubic-spline-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros11CubicSplineE">
+<span id="_CPPv3N7sphiros11CubicSplineE"></span><span id="_CPPv2N7sphiros11CubicSplineE"></span><span id="sphiros::CubicSpline"></span><span class="target" id="structsphiros_1_1CubicSpline"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CubicSpline</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4I0EN7sphiros10KernelBaseE" title="sphiros::KernelBase"><span class="n"><span class="pre">KernelBase</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N7sphiros11CubicSplineE" title="sphiros::CubicSpline"><span class="n"><span class="pre">CubicSpline</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N7sphiros11CubicSplineE" title="Link to this definition"></a><br /></dt>
+<dd><p>The cubic B-spline kernel W = σ_D / h^D · f(q), q = r/h, with support radius 2h. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros11CubicSpline11CubicSplineEv">
+<span id="_CPPv3N7sphiros11CubicSpline11CubicSplineEv"></span><span id="_CPPv2N7sphiros11CubicSpline11CubicSplineEv"></span><span id="sphiros::CubicSpline::CubicSpline"></span><span class="target" id="structsphiros_1_1CubicSpline_1a37bc72b0c56221f2c6d6dc1124abdf05"></span><span class="sig-name descname"><span class="n"><span class="pre">CubicSpline</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N7sphiros11CubicSpline11CubicSplineEv" title="Link to this definition"></a><br /></dt>
+<dd><p>the kernel has no state </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros11CubicSpline11CubicSplineERKNSt5arrayI4RealXL0EEEE">
+<span id="_CPPv3N7sphiros11CubicSpline11CubicSplineERKNSt5arrayI4RealXL0EEEE"></span><span id="_CPPv2N7sphiros11CubicSpline11CubicSplineERKNSt5arrayI4RealX0EEE"></span><span id="sphiros::CubicSpline::CubicSpline__std::array:Real.0:CR"></span><span class="target" id="structsphiros_1_1CubicSpline_1ab30f3198dc7876993a6a0d3d5d90bef7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CubicSpline</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros11CubicSpline11CubicSplineERKNSt5arrayI4RealXL0EEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>From the (empty) parameter values, as every extension type. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iENK7sphiros11CubicSpline5WImplE4Real4Real4Real">
+<span id="_CPPv3I_iENK7sphiros11CubicSpline5WImplE4Real4Real"></span><span id="_CPPv2I_iENK7sphiros11CubicSpline5WImplE4Real4Real"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1CubicSpline_1ad7d5c25aebc999b150d42be7f34238e0"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">WImpl</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_iENK7sphiros11CubicSpline5WImplE4Real4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>W at distance r with smoothing length h; exactly 0 for r ≥ 2h. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iENK7sphiros11CubicSpline15gradWFactorImplE4Real4Real4Real">
+<span id="_CPPv3I_iENK7sphiros11CubicSpline15gradWFactorImplE4Real4Real"></span><span id="_CPPv2I_iENK7sphiros11CubicSpline15gradWFactorImplE4Real4Real"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1CubicSpline_1a165f2a151cfbbcf40c82ae6d6144e439"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gradWFactorImpl</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_iENK7sphiros11CubicSpline15gradWFactorImplE4Real4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>F = σ_D / h^{D+2} · f′(q)/q, with f′/q = −3 + 9q/4 on [0, 1) (finite at q = 0, no division) and −3(2 − q)²/(4q) on [1, 2); the two arms are blended by a mask. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iENK7sphiros11CubicSpline8dWdhImplE4Real4Real4Real">
+<span id="_CPPv3I_iENK7sphiros11CubicSpline8dWdhImplE4Real4Real"></span><span id="_CPPv2I_iENK7sphiros11CubicSpline8dWdhImplE4Real4Real"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1CubicSpline_1a9be304c19d3ecdd726cba248becad7f9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dWdhImpl</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_iENK7sphiros11CubicSpline8dWdhImplE4Real4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>∂W/∂h = −σ_D / h^{D+1} · (D f + q f′), for the grad-h factor Ω. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros11CubicSpline5sigmaE4Realv">
+<span id="_CPPv3I_iEN7sphiros11CubicSpline5sigmaEv"></span><span id="_CPPv2I_iEN7sphiros11CubicSpline5sigmaEv"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1CubicSpline_1ab36a5ed68261289824e5a7f303d151bc"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sigma</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_iEN7sphiros11CubicSpline5sigmaE4Realv" title="Link to this definition"></a><br /></dt>
+<dd><p>The normalisation σ_D: 2/3, 10/(7π), 1/π for D = 1, 2, 3. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros11CubicSpline4nameE">
+<span id="_CPPv3N7sphiros11CubicSpline4nameE"></span><span id="_CPPv2N7sphiros11CubicSpline4nameE"></span><span id="sphiros::CubicSpline::name__cCP"></span><span class="target" id="structsphiros_1_1CubicSpline_1a1f31838839feb53539dc45abd26b0c15"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;CubicSpline&quot;</span></span><a class="headerlink" href="#_CPPv4N7sphiros11CubicSpline4nameE" title="Link to this definition"></a><br /></dt>
+<dd><p>the input’s <code class="docutils literal notranslate"><span class="pre">type</span></code> is cubic_spline </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros11CubicSpline6paramsE">
+<span id="_CPPv3N7sphiros11CubicSpline6paramsE"></span><span id="_CPPv2N7sphiros11CubicSpline6paramsE"></span><span id="sphiros::CubicSpline::params__std::array:Param.0:"></span><span class="target" id="structsphiros_1_1CubicSpline_1af09f0182a0882df017879a6ea8624d0e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros5ParamE" title="sphiros::Param"><span class="n"><span class="pre">Param</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">params</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N7sphiros11CubicSpline6paramsE" title="Link to this definition"></a><br /></dt>
+<dd><p>no parameters </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros11CubicSpline5kappaE">
+<span id="_CPPv3N7sphiros11CubicSpline5kappaE"></span><span id="_CPPv2N7sphiros11CubicSpline5kappaE"></span><span id="sphiros::CubicSpline::kappa__Real"></span><span class="target" id="structsphiros_1_1CubicSpline_1a44a6436e567232c1911f803d47c3c2a9"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kappa</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2.0</span></span><a class="headerlink" href="#_CPPv4N7sphiros11CubicSpline5kappaE" title="Link to this definition"></a><br /></dt>
+<dd><p>the support radius in units of h </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="kernels-gaussian-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">kernels/gaussian.hpp</span></code><a class="headerlink" href="#kernels-gaussian-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8GaussianE">
+<span id="_CPPv3N7sphiros8GaussianE"></span><span id="_CPPv2N7sphiros8GaussianE"></span><span id="sphiros::Gaussian"></span><span class="target" id="structsphiros_1_1Gaussian"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Gaussian</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4I0EN7sphiros10KernelBaseE" title="sphiros::KernelBase"><span class="n"><span class="pre">KernelBase</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N7sphiros8GaussianE" title="sphiros::Gaussian"><span class="n"><span class="pre">Gaussian</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N7sphiros8GaussianE" title="Link to this definition"></a><br /></dt>
+<dd><p>The <a class="reference internal" href="#structsphiros_1_1Gaussian"><span class="std std-ref">Gaussian</span></a> kernel W = σ_D / h^D · exp(−q²), q = r/h, truncated at 3h and renormalised over that support. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Gaussian8GaussianEv">
+<span id="_CPPv3N7sphiros8Gaussian8GaussianEv"></span><span id="_CPPv2N7sphiros8Gaussian8GaussianEv"></span><span id="sphiros::Gaussian::Gaussian"></span><span class="target" id="structsphiros_1_1Gaussian_1a5690ca6dadbfc2024047084b7d71b36e"></span><span class="sig-name descname"><span class="n"><span class="pre">Gaussian</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N7sphiros8Gaussian8GaussianEv" title="Link to this definition"></a><br /></dt>
+<dd><p>the kernel has no state </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Gaussian8GaussianERKNSt5arrayI4RealXL0EEEE">
+<span id="_CPPv3N7sphiros8Gaussian8GaussianERKNSt5arrayI4RealXL0EEEE"></span><span id="_CPPv2N7sphiros8Gaussian8GaussianERKNSt5arrayI4RealX0EEE"></span><span id="sphiros::Gaussian::Gaussian__std::array:Real.0:CR"></span><span class="target" id="structsphiros_1_1Gaussian_1a57b5dfa2025c158f4d07f320c09b70c8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Gaussian</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros8Gaussian8GaussianERKNSt5arrayI4RealXL0EEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>From the (empty) parameter values, as every extension type. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iENK7sphiros8Gaussian5WImplE4Real4Real4Real">
+<span id="_CPPv3I_iENK7sphiros8Gaussian5WImplE4Real4Real"></span><span id="_CPPv2I_iENK7sphiros8Gaussian5WImplE4Real4Real"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1Gaussian_1a78509387fbd1759000f99f9eb40a3cc1"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">WImpl</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_iENK7sphiros8Gaussian5WImplE4Real4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>W at distance r with smoothing length h; exactly 0 for r ≥ 3h. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iENK7sphiros8Gaussian15gradWFactorImplE4Real4Real4Real">
+<span id="_CPPv3I_iENK7sphiros8Gaussian15gradWFactorImplE4Real4Real"></span><span id="_CPPv2I_iENK7sphiros8Gaussian15gradWFactorImplE4Real4Real"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1Gaussian_1ac5181b814af2e6b997e65e1dabe53a84"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gradWFactorImpl</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_iENK7sphiros8Gaussian15gradWFactorImplE4Real4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>F of ∇W = F · x_ij: −2 σ_D / h^{D+2} · exp(−q²). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iENK7sphiros8Gaussian8dWdhImplE4Real4Real4Real">
+<span id="_CPPv3I_iENK7sphiros8Gaussian8dWdhImplE4Real4Real"></span><span id="_CPPv2I_iENK7sphiros8Gaussian8dWdhImplE4Real4Real"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1Gaussian_1ab9d50c125936dc1c9b18ffcb5c32a05a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dWdhImpl</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_iENK7sphiros8Gaussian8dWdhImplE4Real4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>∂W/∂h = σ_D / h^{D+1} · exp(−q²) (2q² − D), for the grad-h factor Ω. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN7sphiros8Gaussian5sigmaE4Realv">
+<span id="_CPPv3I_iEN7sphiros8Gaussian5sigmaEv"></span><span id="_CPPv2I_iEN7sphiros8Gaussian5sigmaEv"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1Gaussian_1a329e6c63414ef012d9c2307fbe211a26"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sigma</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_iEN7sphiros8Gaussian5sigmaE4Realv" title="Link to this definition"></a><br /></dt>
+<dd><p>1 / Z_D: Z_1 = √π erf 3, Z_2 = π (1 − e⁻⁹), Z_3 = π^{3/2} erf 3 − 6π e⁻⁹ (erf is not constexpr, so the values are literals; kernel_reference_values.cpp recomputes them). </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Gaussian4nameE">
+<span id="_CPPv3N7sphiros8Gaussian4nameE"></span><span id="_CPPv2N7sphiros8Gaussian4nameE"></span><span id="sphiros::Gaussian::name__cCP"></span><span class="target" id="structsphiros_1_1Gaussian_1a9a7977e87740440de824dbfcea2e411a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;Gaussian&quot;</span></span><a class="headerlink" href="#_CPPv4N7sphiros8Gaussian4nameE" title="Link to this definition"></a><br /></dt>
+<dd><p>the input’s <code class="docutils literal notranslate"><span class="pre">type</span></code> is gaussian </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Gaussian6paramsE">
+<span id="_CPPv3N7sphiros8Gaussian6paramsE"></span><span id="_CPPv2N7sphiros8Gaussian6paramsE"></span><span id="sphiros::Gaussian::params__std::array:Param.0:"></span><span class="target" id="structsphiros_1_1Gaussian_1a9706622bd1ea4dd01c39f604d3248422"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common.html#_CPPv4N7sphiros5ParamE" title="sphiros::Param"><span class="n"><span class="pre">Param</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">params</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N7sphiros8Gaussian6paramsE" title="Link to this definition"></a><br /></dt>
+<dd><p>no parameters </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros8Gaussian5kappaE">
+<span id="_CPPv3N7sphiros8Gaussian5kappaE"></span><span id="_CPPv2N7sphiros8Gaussian5kappaE"></span><span id="sphiros::Gaussian::kappa__Real"></span><span class="target" id="structsphiros_1_1Gaussian_1a597a042781e6ea0e6b766c833d5c632c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kappa</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3.0</span></span><a class="headerlink" href="#_CPPv4N7sphiros8Gaussian5kappaE" title="Link to this definition"></a><br /></dt>
+<dd><p>the support radius in units of h </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="kernels-kernel-base-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">kernels/kernel_base.hpp</span></code><a class="headerlink" href="#kernels-kernel-base-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN7sphiros10KernelBaseE">
+<span id="_CPPv3I0EN7sphiros10KernelBaseE"></span><span id="_CPPv2I0EN7sphiros10KernelBaseE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Impl</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1KernelBase"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KernelBase</span></span></span><a class="headerlink" href="#_CPPv4I0EN7sphiros10KernelBaseE" title="Link to this definition"></a><br /></dt>
+<dd><p>CRTP base of every kernel type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iENK7sphiros10KernelBase1WE4Real4Real4Real">
+<span id="_CPPv3I_iENK7sphiros10KernelBase1WE4Real4Real"></span><span id="_CPPv2I_iENK7sphiros10KernelBase1WE4Real4Real"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1KernelBase_1a200f82943e66fb02090cfbb0b529d52f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">W</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_iENK7sphiros10KernelBase1WE4Real4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>The kernel W(r, h) in dimension D. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iENK7sphiros10KernelBase11gradWFactorE4Real4Real4Real">
+<span id="_CPPv3I_iENK7sphiros10KernelBase11gradWFactorE4Real4Real"></span><span id="_CPPv2I_iENK7sphiros10KernelBase11gradWFactorE4Real4Real"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1KernelBase_1a6cec583bc821d27be3663cf773f5f4ce"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gradWFactor</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_iENK7sphiros10KernelBase11gradWFactorE4Real4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>F such that ∇_i W(r_ij, h) = F · x_ij. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_iENK7sphiros10KernelBase4dWdhE4Real4Real4Real">
+<span id="_CPPv3I_iENK7sphiros10KernelBase4dWdhE4Real4Real"></span><span id="_CPPv2I_iENK7sphiros10KernelBase4dWdhE4Real4Real"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structsphiros_1_1KernelBase_1abea0004f7808d64ae042d1f20ba3327b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dWdh</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <a class="reference internal" href="common.html#_CPPv4N7sphiros4RealE" title="sphiros::Real"><span class="n"><span class="pre">Real</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">h</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_iENK7sphiros10KernelBase4dWdhE4Real4Real4Real" title="Link to this definition"></a><br /></dt>
+<dd><p>∂W/∂h at fixed r. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp concept">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN7sphiros10KernelTypeE">
+<span id="_CPPv3I0EN7sphiros10KernelTypeE"></span><span id="_CPPv2I0EN7sphiros10KernelTypeE"></span><span class="target" id="conceptsphiros_1_1KernelType"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KernelType</span></span></span><a class="headerlink" href="#_CPPv4I0EN7sphiros10KernelTypeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;kernels/kernel_base.hpp&gt;</em></div>
+<p>Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05; ADR 0004). </p>
+<p>The Impl methods are checked directly, for D = 1, 2, 3; κ must be a positive compile-time constant. </p>
+</dd></dl>
+
+</section>
+<section id="kernels-kernel-types-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">kernels/kernel_types.hpp</span></code><a class="headerlink" href="#kernels-kernel-types-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4I_Dp10KernelTypeEN7sphiros14KernelTypeListE">
+<span id="_CPPv3I_Dp10KernelTypeEN7sphiros14KernelTypeListE"></span><span id="_CPPv2I_Dp10KernelTypeEN7sphiros14KernelTypeListE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN7sphiros10KernelTypeE" title="sphiros::KernelType"><span class="n"><span class="pre">KernelType</span></span></a><span class="p"><span class="pre">...</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ts</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacesphiros_1a26ed4b56c066e6da3dca89d9260a3ba2"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">KernelTypeList</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="common.html#_CPPv4IDpEN7sphiros8TypeListE" title="sphiros::TypeList"><span class="n"><span class="pre">TypeList</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_Dp10KernelTypeEN7sphiros14KernelTypeListE" title="sphiros::KernelTypeList::Ts"><span class="n"><span class="pre">Ts</span></span></a><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I_Dp10KernelTypeEN7sphiros14KernelTypeListE" title="Link to this definition"></a><br /></dt>
+<dd><p>A <a class="reference internal" href="common.html#structsphiros_1_1TypeList"><span class="std std-ref">TypeList</span></a> whose every entry satisfies <a class="reference internal" href="#conceptsphiros_1_1KernelType"><span class="std std-ref">KernelType</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros11KernelTypesE">
+<span id="_CPPv3N7sphiros11KernelTypesE"></span><span id="_CPPv2N7sphiros11KernelTypesE"></span><span class="target" id="namespacesphiros_1ae42307080a729b1c7a1329b7aa23df9c"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">KernelTypes</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_Dp10KernelTypeEN7sphiros14KernelTypeListE" title="sphiros::KernelTypeList"><span class="n"><span class="pre">KernelTypeList</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N7sphiros8GaussianE" title="sphiros::Gaussian"><span class="n"><span class="pre">Gaussian</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N7sphiros11CubicSplineE" title="sphiros::CubicSpline"><span class="n"><span class="pre">CubicSpline</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N7sphiros11KernelTypesE" title="Link to this definition"></a><br /></dt>
+<dd><p>Every kernel of this build; a kernel’s index here is solver.kernel’s value. </p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="material_models.html" class="btn btn-neutral float-left" title="material_models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="neighbour_search.html" class="btn btn-neutral float-right" title="neighbour_search" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

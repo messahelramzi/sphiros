@@ -1,0 +1,10 @@
+<map id="sphiros::MieGruneisen::evalImpl" name="sphiros::MieGruneisen::evalImpl">
+<area shape="rect" id="Node000001" title="Pressure and speed of sound at density rho and specific internal energy u." alt="" coords="5,37,172,77"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1MieGruneisen.html#a748f14f28d39766d00b24e1143452cca" title="The cold part f(μ): the compression form at max(μ, 0) plus the tension form at min(μ,..." alt="" coords="220,5,387,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,42,206,37,207,42,173,48"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1MieGruneisen.html#a4afccad590df608c1e26330fd454bdec" title="df/dμ: the compression form&#39;s derivative at max(μ, 0), which is ρ₀c₀² at and below μ = 0." alt="" coords="220,69,387,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="173,67,207,72,206,77,172,72"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1MieGruneisen.html#a06f3431e845ab7d4bb554d391b91c500" title="D(μ) = 1 − (S₁ − 1)μ − S₂μ²/(1 + μ) − S₃μ³/(1 + μ)²." alt="" coords="435,37,601,77"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="388,35,421,40,420,45,387,40"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="387,74,420,69,421,74,388,80"/>
+</map>

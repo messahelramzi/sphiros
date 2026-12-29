@@ -1,0 +1,27 @@
+<map id="sphiros::initialiseDensity" name="sphiros::initialiseDensity">
+<area shape="rect" id="Node000001" title="Runs the initialiser on the Owned Particles, with the mass factor of discretisation Disc; returns the..." alt="" coords="5,178,188,203"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#a32b7d8046c896b30eb93acdf2437266c" title="Every Owned Particle&#39;s part_id indexes the Part tables (an out&#45;of&#45;range id would read past them)." alt="" coords="256,5,439,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,176,156,118,193,84,235,55,248,48,250,53,237,60,197,88,160,122,110,180"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros.html#a002323c9310c37d319f11d3d79364996" title="u with p = EOS(ρ, u) for the EOS instance ref: the density initialiser keeps p (spec §7...." alt="" coords="242,70,453,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,176,169,145,235,112,280,97,282,102,237,117,172,149,119,180"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1GhostRefresh.html#ad5d45068cc9065df5de27acd6088ca4d" title="Halo point 1: wraps the Owned positions into the periodic ranges, then rebuilds every ghost from scra..." alt="" coords="265,171,430,211"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="188,188,251,188,251,193,188,193"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="781,160,913,200"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="141,175,186,164,236,156,383,147,529,148,662,157,768,167,767,173,662,162,529,154,383,152,236,161,187,170,142,180"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1Particles.html#a09b969b5703e7946aff3fa3116928aa9" title="Sets how many slots hold Owned and Ghost Particles. Throws if they exceed capacity." alt="" coords="541,272,673,312"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="151,201,237,220,527,276,526,281,235,225,150,206"/>
+<area shape="rect" id="Node000010" href="$namespacesphiros_1_1detail.html#a7e0d28445ebb8f2a52eaecc9b8d77e6a" title="The maximum over the ranks of a single&#45;rank run: the local maximum itself." alt="" coords="236,286,459,311"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="119,201,172,232,237,264,282,280,280,285,235,269,169,237,117,206"/>
+<area shape="rect" id="Node000011" href="$namespacesphiros_1_1detail.html#a1551b4a1bfd29531dcc8d2905789eef5" title="A host vector of TypeRefs as a device View." alt="" coords="257,335,437,361"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="109,202,159,261,196,294,237,322,252,328,249,333,235,326,193,298,156,264,105,205"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1detail.html#a7fd53c54c39e4603fd02ef685be16929" title="The largest h of the Owned Particles of every rank in comm." alt="" coords="507,222,707,247"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="431,202,519,217,518,222,430,207"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="430,186,767,179,767,184,430,192"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="415,208,460,227,484,243,508,258,528,266,526,271,505,262,481,247,457,232,413,213"/>
+<area shape="rect" id="Node000006" href="$namespacesphiros_1_1detail.html#aa4b945c8a90d318db2818f16db663426" title="Throws std::runtime_error &quot;&lt;where&gt;: &lt;what&gt; failed&quot; unless code is MPI_SUCCESS." alt="" coords="755,225,939,250"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="707,233,741,233,741,239,707,238"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="662,219,767,195,768,201,664,225"/>
+<area shape="poly" id="edge10_Node000008_Node000007" title=" " alt="" coords="672,273,705,258,720,247,729,235,738,223,753,211,767,204,769,208,756,216,742,227,733,239,723,250,708,262,674,278"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1Particles.html#aaa54b50ac1e580500634399fbb82ca16" title="the number of Ghost Particles" alt="" coords="781,275,913,315"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="673,290,767,291,767,296,673,295"/>
+</map>

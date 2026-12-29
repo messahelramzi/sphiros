@@ -1,0 +1,5 @@
+<map id="sphiros::OutputWriter::OutputWriter" name="sphiros::OutputWriter::OutputWriter">
+<area shape="rect" id="Node000001" title="Checks the selected fields against the store&#39;s groups (a start&#45;up error, not a mid&#45;run one),..." alt="" coords="5,5,167,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="215,5,347,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,23,201,23,201,28,167,28"/>
+</map>

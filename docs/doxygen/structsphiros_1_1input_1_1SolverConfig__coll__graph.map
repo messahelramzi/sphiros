@@ -1,0 +1,7 @@
+<map id="sphiros::input::SolverConfig" name="sphiros::input::SolverConfig">
+<area shape="rect" id="Node000001" title="The solver section." alt="" coords="82,101,282,127"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1Dissipation.html" title="The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength a..." alt="" coords="5,5,156,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,38,171,99,168,103,102,42"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1input_1_1InitialDensity.html" title="solver.initial_density." alt="" coords="181,5,386,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="267,43,232,79,201,103,197,99,228,75,263,39"/>
+</map>

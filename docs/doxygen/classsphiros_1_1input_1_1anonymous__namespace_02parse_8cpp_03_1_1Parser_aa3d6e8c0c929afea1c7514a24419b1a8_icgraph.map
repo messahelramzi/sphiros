@@ -1,0 +1,63 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::requireMap" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::requireMap">
+<area shape="rect" id="Node000001" title="Fails unless n is a map." alt="" coords="1219,732,1413,787"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a05a7093e8f5d27ffcf1b844b0e40887f" title="Fails on any key of n that is not in allowed (n must be a map)." alt="" coords="976,463,1171,518"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1279,724,1097,520,1101,516,1283,720"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a40b09be5605ef65242d4ece16cca497a" title="Parses the list section (eos or material_models) into the table and by_name." alt="" coords="248,66,443,120"/>
+<area shape="poly" id="edge42_Node000001_Node000005" title=" " alt="" coords="1305,719,1272,582,1243,491,1204,394,1153,295,1091,202,1055,159,1016,120,973,85,927,55,863,28,794,13,723,8,653,12,585,22,521,36,416,68,414,63,520,31,584,16,652,6,723,3,795,7,864,23,929,51,976,81,1020,116,1059,156,1096,199,1158,293,1208,392,1248,490,1277,581,1310,718"/>
+<area shape="rect" id="Node000011" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#aa98d8161b264367c12a37f0c56ee09c7" title="particles.file." alt="" coords="733,938,928,992"/>
+<area shape="poly" id="edge41_Node000001_Node000011" title=" " alt="" coords="1254,796,1172,837,1035,894,911,940,909,935,1033,889,1170,832,1252,791"/>
+<area shape="rect" id="Node000014" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#aebb825e87cbc8150b89bb87b341ed061" title="parts, after eos and material_models." alt="" coords="733,732,928,787"/>
+<area shape="poly" id="edge43_Node000001_Node000014" title=" " alt="" coords="1205,762,928,762,928,757,1205,757"/>
+<area shape="rect" id="Node000016" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a56c707e934cf6896927518e147c39565" title="solver." alt="" coords="733,835,928,890"/>
+<area shape="poly" id="edge44_Node000001_Node000016" title=" " alt="" coords="1206,786,929,844,928,839,1204,780"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a449fb202096ce387310e4dc8612e7806" title="Adds an instance of type T, its parameters read from n (defaults filled in), to the table." alt="" coords="733,66,928,120"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1062,450,1047,384,1021,303,981,217,956,178,926,141,902,122,905,118,930,138,960,174,986,215,1026,301,1052,383,1068,449"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="5,478,200,532"/>
+<area shape="poly" id="edge40_Node000002_Node000006" title=" " alt="" coords="1014,459,972,439,927,423,738,372,659,353,585,341,511,337,434,343,348,361,249,391,213,408,180,431,129,479,125,476,177,427,210,404,247,386,346,356,433,338,511,332,586,336,660,348,739,367,929,418,974,434,1016,454"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6ea6c293e056d38bb85617a5003d37b2" title="boundaries." alt="" coords="248,528,443,583"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="962,485,862,481,743,482,616,489,491,506,450,517,410,531,408,526,448,512,490,501,616,484,743,477,862,476,962,480"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ac334cf3772fd5354b6bae1b73342c1cc" title="checkpoint." alt="" coords="491,540,685,595"/>
+<area shape="poly" id="edge10_Node000002_Node000008" title=" " alt="" coords="963,508,734,544,686,552,685,547,733,538,962,503"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#affd49a4a23b592fb963debeb9fd6b0fc" title="The every of output or checkpoint." alt="" coords="733,578,928,632"/>
+<area shape="poly" id="edge13_Node000002_Node000009" title=" " alt="" coords="1003,526,891,580,888,575,1001,521"/>
+<area shape="rect" id="Node000010" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a3d86fb585c23b69f7e6e8ea1cf26d848" title="output." alt="" coords="491,643,685,698"/>
+<area shape="poly" id="edge26_Node000002_Node000010" title=" " alt="" coords="1050,531,1028,560,1000,592,967,622,929,646,869,668,805,680,742,684,685,683,685,678,742,679,804,674,867,663,927,641,964,618,996,589,1024,557,1046,527"/>
+<area shape="poly" id="edge19_Node000002_Node000011" title=" " alt="" coords="1069,532,1055,607,1029,704,1011,756,988,808,962,858,930,904,911,924,889,940,886,935,907,920,926,901,957,855,984,806,1006,754,1024,702,1050,606,1064,531"/>
+<area shape="rect" id="Node000012" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ac900f0fd3080c6dae5f56ffae37a703b" title="One lattice region." alt="" coords="733,220,928,275"/>
+<area shape="poly" id="edge21_Node000002_Node000012" title=" " alt="" coords="1048,452,998,375,964,333,926,296,898,277,901,273,930,292,968,330,1002,371,1053,449"/>
+<area shape="rect" id="Node000013" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a4e2a97b116cb819c42ee20594a33f925" title="particles: lattice regions or a VTKHDF file." alt="" coords="491,182,685,236"/>
+<area shape="poly" id="edge27_Node000002_Node000013" title=" " alt="" coords="1064,450,1051,388,1026,314,1008,277,985,242,958,211,927,186,895,170,861,161,826,156,790,156,720,167,658,184,657,179,718,161,789,151,826,151,862,155,897,165,929,181,962,207,990,239,1012,274,1031,312,1056,386,1069,449"/>
+<area shape="poly" id="edge28_Node000002_Node000014" title=" " alt="" coords="1051,531,999,608,966,651,930,691,877,734,874,730,926,687,962,647,995,605,1046,528"/>
+<area shape="rect" id="Node000015" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#aa3e2f2bd09de1a5f503a1684472661da" title="simulation: name, dimension, units." alt="" coords="248,271,443,326"/>
+<area shape="poly" id="edge31_Node000002_Node000015" title=" " alt="" coords="1044,453,994,396,962,369,927,347,866,323,802,306,736,294,671,287,547,283,443,289,443,284,547,278,671,281,737,289,803,301,868,318,929,343,966,364,998,392,1048,450"/>
+<area shape="poly" id="edge34_Node000002_Node000016" title=" " alt="" coords="1064,532,1045,589,1017,659,978,733,930,801,910,821,887,837,884,833,906,817,926,798,974,730,1012,657,1040,587,1058,530"/>
+<area shape="rect" id="Node000017" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ad84fc79f033fac15134355016d24a685" title="time_integration." alt="" coords="248,426,443,480"/>
+<area shape="poly" id="edge37_Node000002_Node000017" title=" " alt="" coords="984,462,928,449,797,436,665,434,544,438,443,445,443,440,544,432,665,428,797,431,928,444,985,456"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a7a6e71ec00e205f25f3729d325cbbb7f" title="Builds the instance named by type from the family&#39;s type list." alt="" coords="491,66,685,120"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="719,96,686,96,686,90,719,90"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="477,96,443,96,443,90,477,90"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="304,131,276,160,250,192,204,269,165,350,115,479,110,477,160,348,199,267,246,189,272,156,300,128"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="143,467,129,459,103,456,81,458,67,463,61,469,61,477,55,477,56,467,64,458,80,453,103,451,130,454,146,462"/>
+<area shape="poly" id="edge9_Node000007_Node000006" title=" " alt="" coords="234,535,200,528,201,523,235,530"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="386,517,371,510,345,507,324,509,310,514,303,520,303,528,298,528,298,518,307,509,323,504,345,502,373,505,388,513"/>
+<area shape="poly" id="edge12_Node000008_Node000006" title=" " alt="" coords="478,598,424,606,365,610,306,608,247,597,216,585,185,569,135,535,138,530,188,565,218,580,249,592,306,603,365,605,423,601,477,593"/>
+<area shape="poly" id="edge11_Node000008_Node000008" title=" " alt="" coords="629,529,614,522,588,519,566,521,552,526,546,532,546,540,541,540,541,530,549,521,565,516,588,514,615,517,631,525"/>
+<area shape="poly" id="edge14_Node000009_Node000008" title=" " alt="" coords="719,591,685,585,686,580,720,585"/>
+<area shape="poly" id="edge15_Node000009_Node000009" title=" " alt="" coords="871,567,857,559,831,556,809,558,795,563,789,569,789,577,783,577,784,567,792,558,808,553,831,551,858,554,874,562"/>
+<area shape="poly" id="edge16_Node000009_Node000010" title=" " alt="" coords="721,637,686,647,685,641,719,632"/>
+<area shape="poly" id="edge18_Node000010_Node000006" title=" " alt="" coords="477,668,364,652,304,637,247,617,213,599,181,578,130,535,133,531,185,574,216,595,249,612,306,632,365,647,478,663"/>
+<area shape="poly" id="edge17_Node000010_Node000010" title=" " alt="" coords="629,632,614,624,588,622,566,623,552,628,546,635,546,643,541,643,541,633,549,624,565,618,588,616,615,619,631,627"/>
+<area shape="poly" id="edge20_Node000011_Node000011" title=" " alt="" coords="871,927,857,919,831,916,809,918,795,923,789,929,789,937,783,937,784,927,792,918,808,913,831,911,858,914,874,922"/>
+<area shape="poly" id="edge22_Node000012_Node000012" title=" " alt="" coords="871,209,857,202,831,199,809,201,795,206,789,212,789,220,783,220,784,210,792,201,808,196,831,194,858,197,874,205"/>
+<area shape="poly" id="edge23_Node000012_Node000013" title=" " alt="" coords="719,233,685,227,686,222,720,227"/>
+<area shape="poly" id="edge25_Node000013_Node000006" title=" " alt="" coords="477,194,421,192,362,197,303,211,249,237,219,261,193,290,171,323,153,357,127,425,112,478,107,477,122,423,148,355,167,320,189,287,216,257,247,232,301,206,361,192,421,187,477,189"/>
+<area shape="poly" id="edge24_Node000013_Node000013" title=" " alt="" coords="629,171,614,163,588,160,566,162,552,167,546,173,546,181,541,181,541,171,549,162,565,157,588,155,615,158,631,166"/>
+<area shape="poly" id="edge30_Node000014_Node000006" title=" " alt="" coords="720,767,615,763,493,749,430,737,366,720,305,698,247,670,205,640,169,604,139,566,118,534,122,531,144,563,173,600,208,636,249,665,307,693,368,715,431,732,494,744,616,758,720,761"/>
+<area shape="poly" id="edge29_Node000014_Node000014" title=" " alt="" coords="871,721,857,714,831,711,809,713,795,718,789,724,789,732,783,732,784,722,792,713,808,708,831,706,858,709,874,717"/>
+<area shape="poly" id="edge33_Node000015_Node000006" title=" " alt="" coords="268,335,250,347,212,379,178,414,126,479,122,475,174,411,209,375,246,343,265,330"/>
+<area shape="poly" id="edge32_Node000015_Node000015" title=" " alt="" coords="386,260,371,252,345,250,324,251,310,256,303,263,303,271,298,271,298,261,307,252,323,246,345,244,373,247,388,255"/>
+<area shape="poly" id="edge36_Node000016_Node000006" title=" " alt="" coords="720,867,613,861,489,842,426,826,363,804,302,777,246,743,220,721,196,695,156,637,128,580,110,534,115,532,133,578,161,634,200,691,223,717,250,739,305,772,365,799,427,821,491,836,614,855,720,862"/>
+<area shape="poly" id="edge35_Node000016_Node000016" title=" " alt="" coords="871,824,857,816,831,814,809,815,795,820,789,827,789,835,783,835,784,825,792,816,808,810,831,808,858,811,874,819"/>
+<area shape="poly" id="edge39_Node000017_Node000006" title=" " alt="" coords="235,479,201,487,200,481,234,474"/>
+<area shape="poly" id="edge38_Node000017_Node000017" title=" " alt="" coords="386,415,371,407,345,404,324,406,310,411,303,417,303,425,298,425,298,415,307,406,323,401,345,399,373,402,388,410"/>
+</map>

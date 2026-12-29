@@ -1,0 +1,17 @@
+<map id="common/plane_pair.hpp" name="common/plane_pair.hpp">
+<area shape="rect" id="Node000001" title="How two mirror planes meet (spec §8), shared by input (which rejects oblique pairs at start&#45;up) and g..." alt="" coords="99,5,277,31"/>
+<area shape="rect" id="Node000002" href="$mirror__ghosts_8hpp.html" title="Mirror&#45;plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the gh..." alt="" coords="5,79,192,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,41,115,81,112,76,161,37"/>
+<area shape="rect" id="Node000009" href="$parse_8cpp.html" title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010)." alt="" coords="216,79,339,104"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="215,37,264,76,261,81,211,41"/>
+<area shape="rect" id="Node000003" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,..." alt="" coords="5,225,192,251"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="80,116,68,133,59,153,57,172,64,192,88,224,84,227,60,194,52,173,53,151,63,131,76,113"/>
+<area shape="rect" id="Node000008" href="$periodic__ghosts_8hpp.html" title="Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the mirror..." alt="" coords="67,152,266,177"/>
+<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="121,112,158,150,154,154,117,116"/>
+<area shape="rect" id="Node000004" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="13,387,185,427"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="84,263,67,299,63,319,67,338,76,363,88,385,83,388,71,365,61,339,58,319,61,298,79,261"/>
+<area shape="rect" id="Node000007" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="76,299,244,339"/>
+<area shape="poly" id="edge4_Node000003_Node000007" title=" " alt="" coords="118,260,147,297,143,300,114,263"/>
+<area shape="poly" id="edge5_Node000007_Node000004" title=" " alt="" coords="141,352,114,388,110,385,136,348"/>
+<area shape="poly" id="edge7_Node000008_Node000003" title=" " alt="" coords="148,189,112,227,108,223,144,185"/>
+</map>

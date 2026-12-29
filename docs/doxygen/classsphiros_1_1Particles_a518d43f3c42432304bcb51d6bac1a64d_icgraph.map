@@ -1,0 +1,5 @@
+<map id="sphiros::Particles::capacity" name="sphiros::Particles::capacity">
+<area shape="rect" id="Node000001" title="the rows allocated per field" alt="" coords="185,5,317,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a488096cea39325cd11ca7a5bab641a4e" title="An empty store with room for capacity Particles; options selects the optional field groups." alt="" coords="5,5,137,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,28,138,28,138,23,171,23"/>
+</map>

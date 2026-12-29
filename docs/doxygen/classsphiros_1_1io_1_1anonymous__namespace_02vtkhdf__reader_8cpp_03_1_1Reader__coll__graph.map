@@ -1,0 +1,9 @@
+<map id="sphiros::io::anonymous_namespace{vtkhdf_reader.cpp}::Reader" name="sphiros::io::anonymous_namespace{vtkhdf_reader.cpp}::Reader">
+<area shape="rect" id="Node000001" title="Reads one VTKHDF UnstructuredGrid file in two phases: the point count, then a block of rows." alt="" coords="49,220,287,275"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,109,118,135"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,144,150,218,146,222,90,148"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="77,59,77,109,72,109,72,59"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1QuietErrors.html" title="Silences HDF5&#39;s automatic error printing while a reader runs; the reader reports errors itself." alt="" coords="143,95,380,149"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="235,162,190,221,186,218,231,158"/>
+</map>

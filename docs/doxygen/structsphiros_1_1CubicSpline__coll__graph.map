@@ -1,0 +1,15 @@
+<map id="sphiros::CubicSpline" name="sphiros::CubicSpline">
+<area shape="rect" id="Node000001" title="The cubic B&#45;spline kernel W = σ_D / h^D · f(q), q = r/h, with support radius 2h." alt="" coords="89,323,243,348"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1KernelBase.html" title=" " alt="" coords="5,212,156,252"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,261,158,321,154,324,104,264"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1KernelBase.html" title="CRTP base of every kernel type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="5,101,156,141"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="83,155,83,212,78,212,78,155"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="181,212,327,252"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="230,265,178,324,174,321,226,261"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1Param.html" title="One scalar parameter: its input key, its default when the input may leave it out, and the lowest valu..." alt="" coords="187,109,305,134"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="251,147,255,212,250,212,245,148"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="330,109,453,134"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="374,146,328,190,291,214,288,210,324,186,370,142"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="372,5,411,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="394,45,394,109,389,109,389,45"/>
+</map>

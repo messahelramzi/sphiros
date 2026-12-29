@@ -1,0 +1,15 @@
+<map id="sphiros::MieGruneisen" name="sphiros::MieGruneisen">
+<area shape="rect" id="Node000001" title="The Mie–Grüneisen EOS, with μ = ρ/ρ₀ − 1 and k = ρ₀c₀²: p = f(μ) + (γ₀ + aμ)ρ₀u, where in compression..." alt="" coords="161,308,328,333"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="5,205,260,230"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,237,234,306,230,310,154,241"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1EOSBase.html" title="CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="35,101,230,127"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="135,141,135,205,130,205,130,141"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="285,197,431,237"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="328,249,259,310,256,306,324,245"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1Param.html" title="One scalar parameter: its input key, its default when the input may leave it out, and the lowest valu..." alt="" coords="276,101,395,127"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="343,139,356,196,351,198,338,141"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="419,101,542,127"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="463,139,425,175,391,199,388,195,422,171,460,135"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="461,5,500,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="483,45,483,101,478,101,478,45"/>
+</map>

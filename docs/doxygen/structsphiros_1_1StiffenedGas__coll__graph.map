@@ -1,0 +1,15 @@
+<map id="sphiros::StiffenedGas" name="sphiros::StiffenedGas">
+<area shape="rect" id="Node000001" title="The stiffened gas: p = max((γ−1)ρu − γp∞, pcutoff), c = √(γ(p+p∞)/ρ)." alt="" coords="129,308,289,333"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="5,197,213,237"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,246,200,306,196,310,136,249"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1EOSBase.html" title="CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="12,101,207,127"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="112,141,112,197,107,197,107,141"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="237,197,384,237"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="283,249,223,310,219,306,280,246"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1Param.html" title="One scalar parameter: its input key, its default when the input may leave it out, and the lowest valu..." alt="" coords="241,101,359,127"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="305,140,311,197,306,197,300,141"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="384,101,507,127"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="426,138,383,175,346,200,343,195,380,171,423,134"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="426,5,465,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="448,45,448,101,443,101,443,45"/>
+</map>

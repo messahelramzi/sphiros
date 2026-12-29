@@ -1,0 +1,7 @@
+<map id="sphiros::StiffenedGas" name="sphiros::StiffenedGas">
+<area shape="rect" id="Node000001" title="The stiffened gas: p = max((γ−1)ρu − γp∞, pcutoff), c = √(γ(p+p∞)/ρ)." alt="" coords="29,191,189,216"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="5,101,213,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,155,112,190,107,190,107,155"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1EOSBase.html" title="CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="12,5,207,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="112,45,112,101,107,101,107,45"/>
+</map>

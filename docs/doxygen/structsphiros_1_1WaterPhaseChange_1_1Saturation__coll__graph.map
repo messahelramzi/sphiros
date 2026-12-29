@@ -1,0 +1,5 @@
+<map id="sphiros::WaterPhaseChange::Saturation" name="sphiros::WaterPhaseChange::Saturation">
+<area shape="rect" id="Node000001" title="The saturation state at T, with derivatives along T." alt="" coords="5,141,208,181"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1Dual.html" title="A value and its derivative along one variable (forward&#45;mode differentiation), for Newton&#39;s slope." alt="" coords="31,5,183,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,44,109,141,104,141,104,44"/>
+</map>

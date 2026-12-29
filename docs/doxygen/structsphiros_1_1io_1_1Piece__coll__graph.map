@@ -1,0 +1,13 @@
+<map id="sphiros::io::Piece" name="sphiros::io::Piece">
+<area shape="rect" id="Node000001" title="This rank&#39;s piece: n Particles, their positions padded to 3 components, global ids,..." alt="" coords="107,308,239,333"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="97,197,250,237"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,251,176,308,171,308,171,251"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1io_1_1PointArray.html" title="One point&#45;data array of this rank&#39;s piece: n rows of components doubles, row&#45;major." alt="" coords="5,101,171,127"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,136,159,195,155,199,105,139"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="45,5,131,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="91,45,91,101,85,101,85,45"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="195,101,325,127"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="244,139,213,175,192,199,188,195,209,172,239,135"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="241,5,279,31"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="263,45,263,101,257,101,257,45"/>
+</map>

@@ -1,0 +1,84 @@
+``common``
+==========
+
+``Real``, small tensors, ``TypeList`` and ``TypeTable``, parameter declarations, the dissipation settings.
+
+``common/choices.hpp``
+----------------------
+
+.. doxygenenum:: sphiros::Discretisation
+
+.. doxygenenum:: sphiros::Integrator
+
+.. doxygenenum:: sphiros::ProjectionMode
+
+.. doxygenenum:: sphiros::MirrorType
+
+``common/dissipation.hpp``
+--------------------------
+
+.. doxygenenum:: sphiros::Viscosity
+
+.. doxygenstruct:: sphiros::Dissipation
+
+.. doxygenstruct:: sphiros::input::Dissipation
+
+``common/extension_type.hpp``
+-----------------------------
+
+.. doxygenconcept:: sphiros::ExtensionType
+
+``common/params.hpp``
+---------------------
+
+.. doxygenstruct:: sphiros::Param
+
+.. doxygenfunction:: sphiros::required
+
+.. doxygenfunction:: sphiros::requiredAtLeast
+
+.. doxygenfunction:: sphiros::optional
+
+``common/periodic.hpp``
+-----------------------
+
+.. doxygenstruct:: sphiros::PeriodicAxis
+
+``common/plane_pair.hpp``
+-------------------------
+
+.. doxygenenum:: sphiros::PlanePair
+
+.. doxygenfunction:: sphiros::planePair
+
+``common/real.hpp``
+-------------------
+
+.. doxygentypedef:: sphiros::Real
+
+``common/tensors.hpp``
+----------------------
+
+.. doxygentypedef:: sphiros::Vec
+
+.. doxygenfunction:: sphiros::NSym
+
+.. doxygentypedef:: sphiros::SymTensor
+
+.. doxygentypedef:: sphiros::Tensor
+
+``common/type_list.hpp``
+------------------------
+
+.. doxygenstruct:: sphiros::TypeList
+
+.. doxygentypedef:: sphiros::TypeAt
+
+.. doxygenvariable:: sphiros::kTagOf
+
+``common/type_table.hpp``
+-------------------------
+
+.. doxygenstruct:: sphiros::TypeRef
+
+.. doxygenclass:: sphiros::TypeTable

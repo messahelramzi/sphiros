@@ -1,0 +1,8 @@
+<map id="spatial_solvers/density_initialiser.hpp" name="spatial_solvers/density_initialiser.hpp">
+<area shape="rect" id="Node000001" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="71,5,243,45"/>
+<area shape="rect" id="Node000002" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s..." alt="" coords="5,93,184,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,58,106,95,102,91,131,55"/>
+<area shape="rect" id="Node000003" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="109,167,205,192"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="184,56,198,86,201,103,199,119,186,147,170,168,166,165,181,144,193,118,195,103,193,87,179,58"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,127,149,165,145,168,112,131"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="sphiros::PeriodicGhosts::update" name="sphiros::PeriodicGhosts::update">
+<area shape="rect" id="Node000001" title="Halo point 2: Ω (and ∇v) of every image from its source, unchanged." alt="" coords="5,69,180,109"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1PeriodicGhosts.html#a001608c060abb7be0f7dbd79baaa62c4" title="Copies the fields of halo point point from each image&#39;s source into the image, all but x (shifted by ..." alt="" coords="228,37,403,77"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,74,214,69,215,74,181,79"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1Particles.html#a323412da1ab8835de6875a697c9c1571" title="Owned plus Ghost." alt="" coords="249,101,381,141"/>
+<area shape="poly" id="edge5_Node000001_Node000008" title=" " alt="" coords="181,99,236,107,235,113,180,105"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="451,5,583,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,41,437,35,438,41,404,46"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="451,69,583,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="404,69,438,74,437,79,403,74"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="631,69,763,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="583,87,617,87,617,92,583,92"/>
+</map>

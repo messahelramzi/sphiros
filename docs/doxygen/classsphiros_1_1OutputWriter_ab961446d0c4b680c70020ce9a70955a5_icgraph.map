@@ -1,0 +1,7 @@
+<map id="sphiros::OutputWriter::due" name="sphiros::OutputWriter::due">
+<area shape="rect" id="Node000001" title="Whether an output is due at c: a multiple of every.steps, or a time on a multiple of every...." alt="" coords="424,13,617,38"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1OutputWriter.html#aaf7ef469e4052d51ad7cd45dc3982425" title="Writes the next file if one is due, and rank 0 rewrites the series index." alt="" coords="215,5,376,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="410,28,376,28,376,23,410,23"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1OutputWriter.html#a5579ddd8fe6d26dde20cca8827da0960" title="The observer for the time loop. The writer must outlive it." alt="" coords="5,5,167,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="200,28,167,28,167,23,200,23"/>
+</map>

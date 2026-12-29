@@ -1,0 +1,7 @@
+<map id="sphiros::detail::MaterialStress::stress" name="sphiros::detail::MaterialStress::stress">
+<area shape="rect" id="Node000001" title="∇v of i, and σ_dev(i) written." alt="" coords="229,37,405,77"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1MaterialStress.html#abfea38d4a4b5dbe960597b510087c76f" title="A ghost: σ_dev." alt="" coords="5,5,181,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,45,181,41,182,35,216,40"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1detail_1_1MaterialStress.html#a379b0bbf7b41f65c82913660d5945ebd" title="An Owned Particle: σ_dev and the heating." alt="" coords="5,69,181,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,74,182,79,181,74,215,69"/>
+</map>

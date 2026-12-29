@@ -1,0 +1,9 @@
+<map id="sphiros::KernelBase::impl" name="sphiros::KernelBase::impl">
+<area shape="rect" id="Node000001" title="The derived type (CRTP)." alt="" coords="224,69,375,109"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1KernelBase.html#abea0004f7808d64ae042d1f20ba3327b" title="∂W/∂h at fixed r." alt="" coords="15,5,166,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,68,156,48,157,43,221,63"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1KernelBase.html#a6cec583bc821d27be3663cf773f5f4ce" title="F such that ∇_i W(r_ij, h) = F · x_ij." alt="" coords="15,69,166,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="210,92,166,92,166,87,210,87"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1KernelBase.html#a200f82943e66fb02090cfbb0b529d52f" title="The kernel W(r, h) in dimension D." alt="" coords="5,134,176,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="214,116,139,136,137,131,212,110"/>
+</map>

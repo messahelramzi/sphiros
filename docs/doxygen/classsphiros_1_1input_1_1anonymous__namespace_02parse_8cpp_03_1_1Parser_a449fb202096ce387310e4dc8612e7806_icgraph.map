@@ -1,0 +1,10 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::addInstance" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::addInstance">
+<area shape="rect" id="Node000001" title="Adds an instance of type T, its parameters read from n (defaults filled in), to the table." alt="" coords="733,29,928,84"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a7a6e71ec00e205f25f3729d325cbbb7f" title="Builds the instance named by type from the family&#39;s type list." alt="" coords="491,29,685,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="719,59,686,59,686,54,719,54"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a40b09be5605ef65242d4ece16cca497a" title="Parses the list section (eos or material_models) into the table and by_name." alt="" coords="248,29,443,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="477,59,443,59,443,54,477,54"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="5,29,200,84"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="234,59,200,59,200,54,234,54"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="143,18,129,11,103,8,81,10,67,15,61,21,61,29,55,29,56,19,64,10,80,5,103,3,130,6,146,14"/>
+</map>

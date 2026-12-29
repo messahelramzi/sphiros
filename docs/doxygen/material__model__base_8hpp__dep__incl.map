@@ -1,0 +1,15 @@
+<map id="material_models/material_model_base.hpp" name="material_models/material_model_base.hpp">
+<area shape="rect" id="Node000001" title="The material&#45;model extension point (spec §4.2, ticket 18): per&#45;point device functions only,..." alt="" coords="163,5,353,45"/>
+<area shape="rect" id="Node000002" href="$inviscid_8hpp.html" title="Inviscid (Euler) material model: σ = −pI, so σ_dev = 0, nothing evolves and nothing is projected." alt="" coords="5,93,220,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,54,135,95,133,91,210,49"/>
+<area shape="rect" id="Node000003" href="$material__model__types_8hpp.html" title="The closed list of material&#45;model types in this build (ADR 0004)." alt="" coords="163,167,353,207"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="261,59,261,167,255,167,255,59"/>
+<area shape="rect" id="Node000015" href="$newtonian_8hpp.html" title="Newtonian viscous fluid (ticket 19): σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v..." alt="" coords="295,93,527,119"/>
+<area shape="poly" id="edge6_Node000001_Node000015" title=" " alt="" coords="308,49,390,91,387,96,306,54"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="147,123,224,164,222,169,145,128"/>
+<area shape="rect" id="Node000004" href="$simulation__input_8hpp.html" title="What a validated input file describes (spec §10): the host&#45;side result of input::parse." alt="" coords="57,262,253,287"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="226,218,171,264,168,259,223,214"/>
+<area shape="rect" id="Node000013" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="278,255,446,295"/>
+<area shape="poly" id="edge4_Node000003_Node000013" title=" " alt="" coords="293,214,341,252,337,257,290,218"/>
+<area shape="poly" id="edge7_Node000015_Node000003" title=" " alt="" coords="378,127,296,169,294,164,376,123"/>
+</map>

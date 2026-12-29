@@ -1,0 +1,10 @@
+<map id="sphiros::input::particleOptions" name="sphiros::input::particleOptions">
+<area shape="rect" id="Node000001" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output..." alt="" coords="715,23,881,63"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1input.html#a9e19485bf38b1aa23f633dfdada14639" title="Builds the initial Particles from the lattice regions and, when the input names one,..." alt="" coords="461,5,667,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="701,35,666,32,667,26,701,30"/>
+<area shape="rect" id="Node000003" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="233,23,413,63"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="701,46,414,46,414,41,701,41"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="448,33,414,37,413,31,447,28"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="5,23,185,63"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="219,46,185,46,185,41,219,41"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="sphiros::Gaussian" name="sphiros::Gaussian">
+<area shape="rect" id="Node000001" title="The Gaussian kernel W = σ_D / h^D · exp(−q²), q = r/h, truncated at 3h and renormalised over that sup..." alt="" coords="12,205,149,231"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1KernelBase.html" title=" " alt="" coords="5,116,156,156"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,170,83,205,78,205,78,170"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1KernelBase.html" title="CRTP base of every kernel type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="5,5,156,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="83,59,83,116,78,116,78,59"/>
+</map>

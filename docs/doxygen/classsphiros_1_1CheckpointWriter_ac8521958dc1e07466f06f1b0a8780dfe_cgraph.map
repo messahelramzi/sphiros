@@ -1,0 +1,15 @@
+<map id="sphiros::CheckpointWriter::CheckpointWriter" name="sphiros::CheckpointWriter::CheckpointWriter">
+<area shape="rect" id="Node000001" title="not copyable: observer() captures this" alt="" coords="5,69,196,109"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1CheckpointWriter.html#a02476fe16165eac52ecd1c79d033ccc1" title="resume is the checkpoint&#39;s clock after a restart (none at a cold start): the earlier checkpoints of t..." alt="" coords="244,69,435,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,87,230,87,230,92,196,92"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1CheckpointWriter.html#ac5e9ba527dffbc32f5facd2bcf8cbc7f" title="The prefix&#39;s checkpoints up to step, oldest first, so that keep counts them." alt="" coords="487,5,678,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="415,67,492,46,494,51,417,72"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1detail.html#acb8947723057f72aa93f13b5d2234290" title="Rank 0 creates the parent directory of prefix (if it has one); every rank throws if it could not." alt="" coords="483,69,683,109"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="435,87,469,87,469,92,435,92"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1CheckpointWriter.html#ab052b77921837af8dc09492d7a1e85e4" title="The k of the first multiple kτ after t." alt="" coords="487,133,678,173"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="417,107,494,127,492,132,415,112"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1CheckpointWriter.html#a62c849b1b1bb6ca0dd889bfa93b6508d" title="The file of the checkpoint at step." alt="" coords="731,5,921,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="678,23,717,23,717,28,678,28"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1CheckpointWriter.html#a52325ec4f8ef109fd026301a45f7933d" title="The tolerance on t when comparing it with a multiple of τ: 1e&#45;9 τ." alt="" coords="731,133,921,173"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="678,151,717,151,717,156,678,156"/>
+</map>

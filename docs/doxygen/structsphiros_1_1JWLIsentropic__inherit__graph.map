@@ -1,0 +1,7 @@
+<map id="sphiros::JWLIsentropic" name="sphiros::JWLIsentropic">
+<area shape="rect" id="Node000001" title="The JWL isentrope through the CJ state: p = F·p_s(V) with p_s = A e^{−R₁V} + B e^{−R₂V}..." alt="" coords="49,176,215,201"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="5,101,259,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,141,135,176,129,176,129,141"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1EOSBase.html" title="CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="35,5,229,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="135,45,135,101,129,101,129,45"/>
+</map>

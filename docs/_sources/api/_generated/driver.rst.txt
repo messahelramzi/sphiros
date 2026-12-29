@@ -1,0 +1,53 @@
+``driver``
+==========
+
+The time loop, the start-up dispatch, the partition, observers, checkpoints and the command line.
+
+``driver/checkpoint.hpp``
+-------------------------
+
+.. doxygenclass:: sphiros::CheckpointWriter
+
+.. doxygenstruct:: sphiros::Restored
+
+.. doxygenfunction:: sphiros::readCheckpoint
+
+``driver/command_line.hpp``
+---------------------------
+
+.. doxygenstruct:: sphiros::driver::CommandLine
+
+.. doxygenfunction:: sphiros::driver::makeCommandLineApp
+
+``driver/decomposition.hpp``
+----------------------------
+
+.. doxygenfunction:: sphiros::partition
+
+``driver/output_observer.hpp``
+------------------------------
+
+.. doxygenclass:: sphiros::OutputWriter
+
+``driver/solver_config.hpp``
+----------------------------
+
+.. doxygenfunction:: sphiros::spatialSolverConfig
+
+.. doxygenfunction:: sphiros::densitySummation
+
+``driver/startup.hpp``
+----------------------
+
+.. doxygenstruct:: sphiros::driver::BuiltFromConfig
+
+.. doxygenfunction:: sphiros::driver::dispatch
+
+``driver/time_loop.hpp``
+------------------------
+
+.. doxygenstruct:: sphiros::Observer
+
+.. doxygenstruct:: sphiros::DtBelowMinimum
+
+.. doxygenfunction:: sphiros::runTimeLoop

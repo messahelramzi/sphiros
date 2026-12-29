@@ -1,0 +1,7 @@
+<map id="sphiros::input::SimulationInfo" name="sphiros::input::SimulationInfo">
+<area shape="rect" id="Node000001" title="The simulation section." alt="" coords="5,211,219,236"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="69,95,155,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,134,115,210,109,210,109,134"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="43,5,181,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,59,115,94,109,94,109,59"/>
+</map>

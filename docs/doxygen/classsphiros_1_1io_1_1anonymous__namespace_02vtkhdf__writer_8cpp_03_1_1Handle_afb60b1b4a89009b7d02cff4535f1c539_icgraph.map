@@ -1,0 +1,9 @@
+<map id="sphiros::io::anonymous_namespace{vtkhdf_writer::cpp}::Handle::Handle" name="sphiros::io::anonymous_namespace{vtkhdf_writer::cpp}::Handle::Handle">
+<area shape="rect" id="Node000001" title="Owns id, closed with close (negative: nothing to close)." alt="" coords="252,84,451,139"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__writer_8cpp_03_1_1Handle.html#ac425e92f10a89d14bc73648762146566" title="not copyable: one owner per identifier" alt="" coords="5,5,204,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,82,190,63,192,58,253,77"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__writer_8cpp_03_1_1Handle.html#a0143f77fc5faa3a8035e2554c527fdd7" title="As above, throwing &quot;cannot &lt;what&gt;&quot; when the identifier is invalid." alt="" coords="5,84,204,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="238,114,204,114,204,109,238,109"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__writer_8cpp_03_1_1Handle.html#a8a734be3a9ca80d8d10da73a34e4d3bb" title="not copyable: one owner per identifier" alt="" coords="5,163,204,217"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="253,145,192,165,190,160,251,140"/>
+</map>

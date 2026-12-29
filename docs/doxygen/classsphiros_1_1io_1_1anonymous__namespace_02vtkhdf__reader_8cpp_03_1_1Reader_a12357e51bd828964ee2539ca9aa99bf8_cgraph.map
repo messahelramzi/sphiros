@@ -1,0 +1,14 @@
+<map id="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::Reader::readWhole" name="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::Reader::readWhole">
+<area shape="rect" id="Node000001" title="A whole one&#45; or two&#45;dimensional dataset as doubles, with its shape." alt="" coords="5,100,208,155"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a18992cf2c25448f8b3db893c855721cc" title="Throws FileError &quot;&lt;path&gt;: &lt;what&gt;&quot;." alt="" coords="507,5,709,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,98,199,72,255,51,315,39,377,31,493,26,493,31,377,36,316,44,257,57,202,77,153,102"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Handle.html#a10af358ebb325af67a55ec8001b1c846" title="the identifier" alt="" coords="507,87,709,141"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,130,328,133,459,130,493,127,493,132,459,135,328,139,208,136"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a9c38f8d7ef552ddcf354656495f793f6" title="The shape (rows, cols) of a one&#45; or two&#45;dimensional dataset&#39;s space; cols is 1 for 1&#45;D." alt="" coords="256,67,459,121"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="208,111,242,107,243,112,209,117"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Handle.html#aa38ce7582f8401f5d17daaea6cb0f605" title="whether HDF5 returned a valid identifier" alt="" coords="507,171,709,225"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="209,139,493,179,493,185,208,144"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="458,67,493,58,494,63,459,72"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="459,99,493,102,493,108,459,105"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="426,119,530,163,528,168,423,124"/>
+</map>

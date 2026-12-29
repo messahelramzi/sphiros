@@ -1,0 +1,9 @@
+<map id="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::Reader::shape" name="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::Reader::shape">
+<area shape="rect" id="Node000001" title="The shape (rows, cols) of a one&#45; or two&#45;dimensional dataset&#39;s space; cols is 1 for 1&#45;D." alt="" coords="5,84,208,139"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a18992cf2c25448f8b3db893c855721cc" title="Throws FileError &quot;&lt;path&gt;: &lt;what&gt;&quot;." alt="" coords="256,5,459,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,81,256,62,258,67,195,86"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Handle.html#a10af358ebb325af67a55ec8001b1c846" title="the identifier" alt="" coords="256,84,459,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,109,242,109,242,114,208,114"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Handle.html#aa38ce7582f8401f5d17daaea6cb0f605" title="whether HDF5 returned a valid identifier" alt="" coords="256,163,459,217"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="195,136,258,156,256,161,194,141"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="sphiros::CheckpointWriter::slack" name="sphiros::CheckpointWriter::slack">
+<area shape="rect" id="Node000001" title="The tolerance on t when comparing it with a multiple of τ: 1e&#45;9 τ." alt="" coords="753,39,944,79"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1CheckpointWriter.html#aec6e16aecc81220c579e0b4ae00e9a09" title="Whether a checkpoint is due at c (and, by time, moves on to the next multiple)." alt="" coords="244,17,467,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="739,55,467,39,467,33,740,50"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1CheckpointWriter.html#ab052b77921837af8dc09492d7a1e85e4" title="The k of the first multiple kτ after t." alt="" coords="515,67,705,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="740,74,706,78,705,73,739,69"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1CheckpointWriter.html#a714a7cdcdaafa9c3b227a254c6912d9d" title="The observer for the time loop: writes when due." alt="" coords="5,5,196,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="230,30,196,29,196,24,230,25"/>
+<area shape="poly" id="edge7_Node000004_Node000002" title=" " alt="" coords="507,66,412,45,413,39,508,61"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1CheckpointWriter.html#a02476fe16165eac52ecd1c79d033ccc1" title="resume is the checkpoint&#39;s clock after a restart (none at a cold start): the earlier checkpoints of t..." alt="" coords="260,69,451,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="501,90,451,91,451,86,501,85"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1CheckpointWriter.html#ac8521958dc1e07466f06f1b0a8780dfe" title="not copyable: observer() captures this" alt="" coords="5,69,196,109"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="246,92,196,92,196,87,246,87"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1CheckpointWriter.html#af7503e11f96a8f91aade90fc5042ecb1" title="not copyable: observer() captures this" alt="" coords="5,133,196,173"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="262,115,181,136,180,131,261,110"/>
+</map>

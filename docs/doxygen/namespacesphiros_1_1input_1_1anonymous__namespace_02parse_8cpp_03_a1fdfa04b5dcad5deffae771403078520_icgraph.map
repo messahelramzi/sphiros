@@ -1,0 +1,12 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::snakeCase" name="sphiros::input::anonymous_namespace{parse::cpp}::snakeCase">
+<area shape="rect" id="Node000001" title="CamelCase type name → snake_case input name (CubicSpline → cubic_spline)." alt="" coords="733,29,928,84"/>
+<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="871,18,857,11,831,8,809,10,795,15,789,21,789,29,783,29,784,19,792,10,808,5,831,3,858,6,874,14"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a0da8407e56edea12477f87274856a67f" title="The index in the kernel list of the kernel whose snake_case name is value." alt="" coords="491,29,685,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="719,59,686,59,686,54,719,54"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a56c707e934cf6896927518e147c39565" title="solver." alt="" coords="248,29,443,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="477,59,443,59,443,54,477,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="386,18,371,11,345,8,324,10,310,15,303,21,303,29,298,29,298,19,307,10,323,5,345,3,373,6,388,14"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="5,29,200,84"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="234,59,200,59,200,54,234,54"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="143,18,129,11,103,8,81,10,67,15,61,21,61,29,55,29,56,19,64,10,80,5,103,3,130,6,146,14"/>
+</map>

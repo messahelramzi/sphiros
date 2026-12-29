@@ -1,0 +1,277 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/neighbour_search/distributed_search.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/neighbour_search">src/neighbour_search</a> - distributed_search.hpp<span style="font-size: 80%;"> (source / <a href="distributed_search.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">96.2&nbsp;%</td>
+            <td class="headerCovTableEntry">79</td>
+            <td class="headerCovTableEntry">76</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
+            <td class="headerCovTableEntry">20</td>
+            <td class="headerCovTableEntry">10</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send-list</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// query of the MPI halo, built once per step at halo point 1.</span>
+<span id="L4"><span class="lineNum">       4</span>              : ///</span>
+<span id="L5"><span class="lineNum">       5</span>              : ///  - Leaves are the Owned Particles of every rank, Sphere{x_j, κh_j}, each valued by its (owner rank,</span>
+<span id="L6"><span class="lineNum">       6</span>              : ///    local index) packed into one 64-bit integer (PairValueIndex needs an integral index).</span>
+<span id="L7"><span class="lineNum">       7</span>              : ///  - Each Owned Particle queries with SymmetricSphere{x_i, κh_i}: the same exact criterion</span>
+<span id="L8"><span class="lineNum">       8</span>              : ///    d &lt; max(κh_i, κh_j) as the local BVH (bvh_search.hpp).</span>
+<span id="L9"><span class="lineNum">       9</span>              : ///  - With periodic axes, each Owned Particle within `reach` of a periodic face also queries at each of</span>
+<span id="L10"><span class="lineNum">      10</span>              : ///    its images' positions (x_i shifted by ±L, common/periodic.hpp), so this rank receives the remote</span>
+<span id="L11"><span class="lineNum">      11</span>              : ///    Particles its periodic images need.</span>
+<span id="L12"><span class="lineNum">      12</span>              : ///  - The matches on other ranks are kept, sorted by (rank, index) and deduplicated on the device.</span>
+<span id="L13"><span class="lineNum">      13</span>              : ///</span>
+<span id="L14"><span class="lineNum">      14</span>              : /// ArborX appears only in this module (DEV-07).</span>
+<span id="L15"><span class="lineNum">      15</span>              : #pragma once</span>
+<span id="L16"><span class="lineNum">      16</span>              : </span>
+<span id="L17"><span class="lineNum">      17</span>              : #include &lt;mpi.h&gt;</span>
+<span id="L18"><span class="lineNum">      18</span>              : </span>
+<span id="L19"><span class="lineNum">      19</span>              : #include &lt;ArborX.hpp&gt;</span>
+<span id="L20"><span class="lineNum">      20</span>              : #include &lt;ArborX_DistributedTree.hpp&gt;</span>
+<span id="L21"><span class="lineNum">      21</span>              : #include &lt;Kokkos_Core.hpp&gt;</span>
+<span id="L22"><span class="lineNum">      22</span>              : #include &lt;Kokkos_Sort.hpp&gt;</span>
+<span id="L23"><span class="lineNum">      23</span>              : #include &lt;Kokkos_StdAlgorithms.hpp&gt;</span>
+<span id="L24"><span class="lineNum">      24</span>              : </span>
+<span id="L25"><span class="lineNum">      25</span>              : #include &lt;climits&gt;</span>
+<span id="L26"><span class="lineNum">      26</span>              : #include &lt;cstddef&gt;</span>
+<span id="L27"><span class="lineNum">      27</span>              : #include &lt;cstdint&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>              : #include &lt;stdexcept&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>              : #include &lt;utility&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>              : </span>
+<span id="L31"><span class="lineNum">      31</span>              : #include &quot;common/periodic.hpp&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>              : #include &quot;neighbour_search/bvh_search.hpp&quot;</span>
+<span id="L33"><span class="lineNum">      33</span>              : #include &quot;particles/particles.hpp&quot;</span>
+<span id="L34"><span class="lineNum">      34</span>              : </span>
+<span id="L35"><span class="lineNum">      35</span>              : namespace sphiros {</span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : /// (owner rank, index on the owner) of a remote Particle, packed as rank · 2³² + index.</span>
+<span id="L38"><span class="lineNum">      38</span>              : using RemoteKey = std::int64_t;</span>
+<span id="L39"><span class="lineNum">      39</span>              : /// The key of Particle `index` on `rank`.</span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">       47040 : KOKKOS_INLINE_FUNCTION RemoteKey remoteKey(int rank, int index) {</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">       47040 :     return (static_cast&lt;RemoteKey&gt;(rank) &lt;&lt; 32) | static_cast&lt;RemoteKey&gt;(static_cast&lt;std::uint32_t&gt;(index));</span></span>
+<span id="L42"><span class="lineNum">      42</span>              : }</span>
+<span id="L43"><span class="lineNum">      43</span>              : /// The owner rank of a key.</span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">      114589 : KOKKOS_INLINE_FUNCTION int remoteRank(RemoteKey key) { return static_cast&lt;int&gt;(key &gt;&gt; 32); }</span></span>
+<span id="L45"><span class="lineNum">      45</span>              : /// The index on the owner of a key.</span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">       19469 : KOKKOS_INLINE_FUNCTION int remoteIndex(RemoteKey key) { return static_cast&lt;int&gt;(key &amp; 0xffffffff); }</span></span>
+<span id="L47"><span class="lineNum">      47</span>              : </span>
+<span id="L48"><span class="lineNum">      48</span>              : namespace detail {</span>
+<span id="L49"><span class="lineNum">      49</span>              : </span>
+<span id="L50"><span class="lineNum">      50</span>              : /// The distributed tree's values: Owned Particle j of this rank as (Sphere{x_j, κh_j}, its key).</span>
+<span id="L51"><span class="lineNum">      51</span>              : template &lt;int D&gt;</span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">      190512 : struct OwnedLeaves {</span></span>
+<span id="L53"><span class="lineNum">      53</span>              :     LeafSphere&lt;D&gt; leaf;    ///&lt; the spheres of this rank's Particles</span>
+<span id="L54"><span class="lineNum">      54</span>              :     std::size_t n_owned;   ///&lt; the number of Owned Particles, the values</span>
+<span id="L55"><span class="lineNum">      55</span>              :     int rank;              ///&lt; this rank, for each value's key</span>
+<span id="L56"><span class="lineNum">      56</span>              : };</span>
+<span id="L57"><span class="lineNum">      57</span>              : </span>
+<span id="L58"><span class="lineNum">      58</span>              : /// Explicit query spheres: the shifted queries of the periodic images.</span>
+<span id="L59"><span class="lineNum">      59</span>              : template &lt;int D&gt;</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">        1660 : struct SphereQueries {</span></span>
+<span id="L61"><span class="lineNum">      61</span>              :     Kokkos::View&lt;const SymmetricSphere&lt;D&gt;*&gt; spheres;  ///&lt; the queries</span>
+<span id="L62"><span class="lineNum">      62</span>              : };</span>
+<span id="L63"><span class="lineNum">      63</span>              : </span>
+<span id="L64"><span class="lineNum">      64</span>              : }  // namespace detail</span>
+<span id="L65"><span class="lineNum">      65</span>              : }  // namespace sphiros</span>
+<span id="L66"><span class="lineNum">      66</span>              : </span>
+<span id="L67"><span class="lineNum">      67</span>              : // ArborX trait specialisations: their scopes are outside src/, so Doxygen cannot place them.</span>
+<span id="L68"><span class="lineNum">      68</span>              : /// \cond</span>
+<span id="L69"><span class="lineNum">      69</span>              : template &lt;int D&gt;</span>
+<span id="L70"><span class="lineNum">      70</span>              : struct ArborX::AccessTraits&lt;sphiros::detail::SphereQueries&lt;D&gt;&gt; {</span>
+<span id="L71"><span class="lineNum">      71</span>              :     using memory_space = Kokkos::DefaultExecutionSpace::memory_space;</span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">        1070 :     static KOKKOS_FUNCTION std::size_t size(const sphiros::detail::SphereQueries&lt;D&gt;&amp; q) { return q.spheres.extent(0); }</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaUNC">           0 :     static KOKKOS_FUNCTION auto get(const sphiros::detail::SphereQueries&lt;D&gt;&amp; q, std::size_t i) {</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaUNC">           0 :         return ArborX::intersects(q.spheres(i));</span></span>
+<span id="L75"><span class="lineNum">      75</span>              :     }</span>
+<span id="L76"><span class="lineNum">      76</span>              : };</span>
+<span id="L77"><span class="lineNum">      77</span>              : template &lt;int D&gt;</span>
+<span id="L78"><span class="lineNum">      78</span>              : struct ArborX::AccessTraits&lt;sphiros::detail::OwnedLeaves&lt;D&gt;&gt; {</span>
+<span id="L79"><span class="lineNum">      79</span>              :     using memory_space = Kokkos::DefaultExecutionSpace::memory_space;</span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">       31752 :     static KOKKOS_FUNCTION std::size_t size(const sphiros::detail::OwnedLeaves&lt;D&gt;&amp; l) { return l.n_owned; }</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">       47040 :     static KOKKOS_FUNCTION auto get(const sphiros::detail::OwnedLeaves&lt;D&gt;&amp; l, std::size_t j) {</span></span>
+<span id="L82"><span class="lineNum">      82</span>              :         return ArborX::PairValueIndex&lt;ArborX::Sphere&lt;D, sphiros::Real&gt;, sphiros::RemoteKey&gt;{</span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">       47040 :             l.leaf(static_cast&lt;int&gt;(j)), sphiros::remoteKey(l.rank, static_cast&lt;int&gt;(j))};</span></span>
+<span id="L84"><span class="lineNum">      84</span>              :     }</span>
+<span id="L85"><span class="lineNum">      85</span>              : };</span>
+<span id="L86"><span class="lineNum">      86</span>              : /// \endcond</span>
+<span id="L87"><span class="lineNum">      87</span>              : </span>
+<span id="L88"><span class="lineNum">      88</span>              : namespace sphiros {</span>
+<span id="L89"><span class="lineNum">      89</span>              : </span>
+<span id="L90"><span class="lineNum">      90</span>              : namespace detail {</span>
+<span id="L91"><span class="lineNum">      91</span>              : </span>
+<span id="L92"><span class="lineNum">      92</span>              : /// The query spheres at the periodic images of the Owned Particles within `reach` of a periodic face.</span>
+<span id="L93"><span class="lineNum">      93</span>              : template &lt;int D&gt;</span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">         120 : Kokkos::View&lt;SymmetricSphere&lt;D&gt;*&gt; periodicQueries(const Particles&lt;D&gt;&amp; particles, Real kappa, const PeriodicBox&amp; box,</span></span>
+<span id="L95"><span class="lineNum">      95</span>              :                                                   Real reach) {</span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">         120 :     const std::size_t n = particles.n_owned();</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">         240 :     Kokkos::View&lt;int*&gt; offset(Kokkos::view_alloc(Kokkos::WithoutInitializing, &quot;sphiros::periodicQueries::offset&quot;), n);</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">         120 :     const Kokkos::View&lt;const Real* [D]&gt; x = particles.x;</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         120 :     const Kokkos::View&lt;const Real*&gt; h     = particles.h;</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">         120 :     std::size_t total                     = 0;</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">         120 :     Kokkos::parallel_scan(</span></span>
+<span id="L102"><span class="lineNum">     102</span>              :         &quot;sphiros::periodicQueries::count&quot;, n,</span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">         240 :         KOKKOS_LAMBDA(const std::size_t i, std::size_t&amp; running, const bool final) {</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">       11200 :             if (final) offset(i) = static_cast&lt;int&gt;(running);</span></span>
+<span id="L105"><span class="lineNum">     105</span>              :             Vec&lt;D&gt; xi;</span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">       33600 :             for (int a = 0; a &lt; D; ++a) xi[a] = x(i, a);</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">       11200 :             running += static_cast&lt;std::size_t&gt;(imageCount(nearMask(box, nearFaces&lt;D&gt;(box, xi, reach))));</span></span>
+<span id="L108"><span class="lineNum">     108</span>              :         },</span>
+<span id="L109"><span class="lineNum">     109</span>              :         total);</span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">         240 :     Kokkos::View&lt;SymmetricSphere&lt;D&gt;*&gt; spheres(</span></span>
+<span id="L111"><span class="lineNum">     111</span>              :         Kokkos::view_alloc(Kokkos::WithoutInitializing, &quot;sphiros::periodicQueries::spheres&quot;), total);</span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">         120 :     Kokkos::parallel_for(</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">         240 :         &quot;sphiros::periodicQueries::spheres&quot;, n, KOKKOS_LAMBDA(const std::size_t i) {</span></span>
+<span id="L114"><span class="lineNum">     114</span>              :             Vec&lt;D&gt; xi;</span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">       16800 :             for (int a = 0; a &lt; D; ++a) xi[a] = x(i, a);</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">        5600 :             const Kokkos::Array&lt;int, 3&gt; side = nearFaces&lt;D&gt;(box, xi, reach);</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">        5600 :             const std::uint32_t mask         = nearMask(box, side);</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">        5600 :             int slot                         = offset(i);</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">       44800 :             for (std::uint32_t set = 1; set &lt; 8u; ++set) {</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">       39200 :                 if ((set &amp; mask) != set) continue;  // the one data-dependent write</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">        3240 :                 const Vec&lt;D&gt; shift = imageShift&lt;D&gt;(box, side, set);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">        3240 :                 ArborX::Point&lt;D, Real&gt; c;</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">        9720 :                 for (int a = 0; a &lt; D; ++a) c[a] = xi[a] + shift[a];</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">        3240 :                 spheres(slot++) = SymmetricSphere&lt;D&gt;{c, kappa * h(i)};</span></span>
+<span id="L125"><span class="lineNum">     125</span>              :             }</span>
+<span id="L126"><span class="lineNum">     126</span>              :         });</span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">         120 :     return spheres;</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">         120 : }</span></span>
+<span id="L129"><span class="lineNum">     129</span>              : </span>
+<span id="L130"><span class="lineNum">     130</span>              : /// The matches of `values` on other ranks than `rank`, sorted and unique.</span>
+<span id="L131"><span class="lineNum">     131</span>              : template &lt;class Values&gt;</span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">       15876 : Kokkos::View&lt;RemoteKey*&gt; remoteKeys(const Values&amp; values, int rank) {</span></span>
+<span id="L133"><span class="lineNum">     133</span>              :     using ExecutionSpace = Kokkos::DefaultExecutionSpace;</span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">       15876 :     const ExecutionSpace space;</span></span>
+<span id="L135"><span class="lineNum">     135</span>              :     // Keep the remote matches (a scan, so the kernel is branch-free apart from the write).</span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">       15876 :     const std::size_t n_matches = values.extent(0);</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">       31752 :     Kokkos::View&lt;RemoteKey*&gt; keys(Kokkos::view_alloc(Kokkos::WithoutInitializing, &quot;sphiros::remoteNeighbours::keys&quot;),</span></span>
+<span id="L138"><span class="lineNum">     138</span>              :                                   n_matches);</span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">       15876 :     std::size_t n_remote = 0;</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">       15876 :     Kokkos::parallel_scan(</span></span>
+<span id="L141"><span class="lineNum">     141</span>              :         &quot;sphiros::remoteNeighbours::remote&quot;, n_matches,</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">    53834112 :         KOKKOS_LAMBDA(const std::size_t k, std::size_t&amp; running, const bool final) {</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">      318272 :             const RemoteKey key = values(k).index;</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">      318272 :             const bool remote   = remoteRank(key) != rank;</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">    27219452 :             if (final &amp;&amp; remote) keys(running) = key;</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">      318272 :             running += static_cast&lt;std::size_t&gt;(remote);</span></span>
+<span id="L147"><span class="lineNum">     147</span>              :         },</span>
+<span id="L148"><span class="lineNum">     148</span>              :         n_remote);</span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">       15876 :     Kokkos::resize(keys, n_remote);</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">       15876 :     Kokkos::sort(space, keys);</span></span>
+<span id="L151"><span class="lineNum">     151</span>              :     namespace KE        = Kokkos::Experimental;</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">       15876 :     const auto last     = KE::unique(space, keys);</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">       15876 :     const auto n_unique = static_cast&lt;std::size_t&gt;(KE::distance(KE::begin(keys), last));</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">       15876 :     Kokkos::resize(keys, n_unique);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">       15876 :     return keys;</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">       15876 : }</span></span>
+<span id="L157"><span class="lineNum">     157</span>              : </span>
+<span id="L158"><span class="lineNum">     158</span>              : }  // namespace detail</span>
+<span id="L159"><span class="lineNum">     159</span>              : </span>
+<span id="L160"><span class="lineNum">     160</span>              : /// The Owned Particles of other ranks that are symmetric neighbours of this rank's Owned Particles</span>
+<span id="L161"><span class="lineNum">     161</span>              : /// (and, with periodic axes, of their periodic images within `reach` of a face), as sorted, unique</span>
+<span id="L162"><span class="lineNum">     162</span>              : /// keys. Collective over `comm`; reads x and h of the Owned Particles only.</span>
+<span id="L163"><span class="lineNum">     163</span>              : template &lt;int D&gt;</span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">       15876 : Kokkos::View&lt;RemoteKey*&gt; remoteNeighbours(const Particles&lt;D&gt;&amp; particles, Real kappa, MPI_Comm comm,</span></span>
+<span id="L165"><span class="lineNum">     165</span>              :                                           const detail::PeriodicBox&amp; box = {}, Real reach = 0) {</span>
+<span id="L166"><span class="lineNum">     166</span>              :     using ExecutionSpace = Kokkos::DefaultExecutionSpace;</span>
+<span id="L167"><span class="lineNum">     167</span>              :     using MemorySpace    = ExecutionSpace::memory_space;</span>
+<span id="L168"><span class="lineNum">     168</span>              :     using Value          = ArborX::PairValueIndex&lt;ArborX::Sphere&lt;D, Real&gt;, RemoteKey&gt;;</span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">       15876 :     if (particles.n_owned() &gt; static_cast&lt;std::size_t&gt;(INT_MAX))</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaUNC">           0 :         throw std::length_error(&quot;remoteNeighbours: more than INT_MAX Owned Particles on one rank&quot;);</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">       15876 :     int rank = 0;</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">       15876 :     MPI_Comm_rank(comm, &amp;rank);</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">       15876 :     const ExecutionSpace space;</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">       15876 :     const detail::LeafSphere&lt;D&gt; leaf{particles.x, particles.h, kappa};</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">       31752 :     const ArborX::DistributedTree&lt;MemorySpace, Value&gt; tree(comm, space,</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">       15876 :                                                             detail::OwnedLeaves&lt;D&gt;{leaf, particles.n_owned(), rank});</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">       31752 :     Kokkos::View&lt;Value*, MemorySpace&gt; values(&quot;sphiros::remoteNeighbours::values&quot;, 0);</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">       15876 :     Kokkos::View&lt;int*, MemorySpace&gt; offsets(&quot;sphiros::remoteNeighbours::offsets&quot;, 0);</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">       15876 :     tree.query(space, detail::OwnedQueries&lt;D&gt;{leaf, particles.n_owned()}, values, offsets);</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">       15876 :     if (box.count == 0) return detail::remoteKeys(values, rank);</span></span>
+<span id="L181"><span class="lineNum">     181</span>              : </span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">         120 :     const auto shifted = detail::periodicQueries&lt;D&gt;(particles, kappa, box, reach);</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">         240 :     Kokkos::View&lt;Value*, MemorySpace&gt; more(&quot;sphiros::remoteNeighbours::periodic_values&quot;, 0);</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">         120 :     Kokkos::View&lt;int*, MemorySpace&gt; more_offsets(&quot;sphiros::remoteNeighbours::periodic_offsets&quot;, 0);</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">         120 :     tree.query(space, detail::SphereQueries&lt;D&gt;{shifted}, more, more_offsets);</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">         120 :     Kokkos::View&lt;Value*, MemorySpace&gt; all(Kokkos::view_alloc(Kokkos::WithoutInitializing, &quot;sphiros::remoteNeighbours::all&quot;),</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">         120 :                                           values.extent(0) + more.extent(0));</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">         240 :     Kokkos::deep_copy(Kokkos::subview(all, std::make_pair(std::size_t{0}, values.extent(0))), values);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">         120 :     Kokkos::deep_copy(Kokkos::subview(all, std::make_pair(values.extent(0), all.extent(0))), more);</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">         120 :     return detail::remoteKeys(all, rank);</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">       79620 : }</span></span>
+<span id="L192"><span class="lineNum">     192</span>              : </span>
+<span id="L193"><span class="lineNum">     193</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

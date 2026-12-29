@@ -1,0 +1,7 @@
+<map id="sphiros::detail::ReflectVelocityGradient::operator()" name="sphiros::detail::ReflectVelocityGradient::operator()">
+<area shape="rect" id="Node000001" title="Writes mirror ghost g from its source." alt="" coords="5,35,208,75"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#aeefd8a9ab349ada07829d487090ab397" title="M ← M R." alt="" coords="274,5,437,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,40,260,34,260,39,208,45"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#ae57aae54c39c9f6f942601df607a1f2f" title="M ← R M with R = I − 2·in_set·nnᵀ (in_set = 0 leaves M unchanged); M is D×D row&#45;major." alt="" coords="256,70,455,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,63,243,67,242,73,208,69"/>
+</map>

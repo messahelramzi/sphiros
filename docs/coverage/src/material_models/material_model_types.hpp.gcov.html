@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/material_models/material_model_types.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/material_models">src/material_models</a> - material_model_types.hpp<span style="font-size: 80%;"> (source / <a href="material_model_types.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">83.3&nbsp;%</td>
+            <td class="headerCovTableEntry">12</td>
+            <td class="headerCovTableEntry">10</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The closed list of material-model types in this build (ADR 0004). To add a type: write its class,</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// satisfying MaterialModelType, and add it here. Its index in the list is its tag.</span>
+<span id="L4"><span class="lineNum">       4</span>              : #pragma once</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;Kokkos_Macros.hpp&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;type_traits&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : </span>
+<span id="L10"><span class="lineNum">      10</span>              : #include &quot;common/type_list.hpp&quot;</span>
+<span id="L11"><span class="lineNum">      11</span>              : #include &quot;common/type_table.hpp&quot;</span>
+<span id="L12"><span class="lineNum">      12</span>              : #include &quot;material_models/inviscid.hpp&quot;</span>
+<span id="L13"><span class="lineNum">      13</span>              : #include &quot;material_models/material_model_base.hpp&quot;</span>
+<span id="L14"><span class="lineNum">      14</span>              : #include &quot;material_models/newtonian.hpp&quot;</span>
+<span id="L15"><span class="lineNum">      15</span>              : </span>
+<span id="L16"><span class="lineNum">      16</span>              : namespace sphiros {</span>
+<span id="L17"><span class="lineNum">      17</span>              : </span>
+<span id="L18"><span class="lineNum">      18</span>              : /// A TypeList whose every entry satisfies MaterialModelType.</span>
+<span id="L19"><span class="lineNum">      19</span>              : template &lt;MaterialModelType... Ts&gt;</span>
+<span id="L20"><span class="lineNum">      20</span>              : using MaterialModelTypeList = TypeList&lt;Ts...&gt;;</span>
+<span id="L21"><span class="lineNum">      21</span>              : </span>
+<span id="L22"><span class="lineNum">      22</span>              : /// Every material model of this build; a model's index here is its tag.</span>
+<span id="L23"><span class="lineNum">      23</span>              : using MaterialModelTypes = MaterialModelTypeList&lt;Inviscid, Newtonian&gt;;</span>
+<span id="L24"><span class="lineNum">      24</span>              : </span>
+<span id="L25"><span class="lineNum">      25</span>              : /// Every material-model instance of a Simulation, captured by value into stage 7 and pass B.</span>
+<span id="L26"><span class="lineNum">      26</span>              : using MaterialModelTable = TypeTable&lt;MaterialModelTypes&gt;;</span>
+<span id="L27"><span class="lineNum">      27</span>              : static_assert(std::is_trivially_copyable_v&lt;MaterialModelTable&gt;, &quot;MaterialModelTable is captured by value (DEV-02)&quot;);</span>
+<span id="L28"><span class="lineNum">      28</span>              : </span>
+<span id="L29"><span class="lineNum">      29</span>              : namespace detail {</span>
+<span id="L30"><span class="lineNum">      30</span>              : /// The visitor that asks a material model instance for the deviatoric stress.</span>
+<span id="L31"><span class="lineNum">      31</span>              : template &lt;int D&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>              : struct DeviatoricStress {</span>
+<span id="L33"><span class="lineNum">      33</span>              :     const MaterialState&lt;D&gt;&amp; state;  ///&lt; the Particle's state</span>
+<span id="L34"><span class="lineNum">      34</span>              :     const Tensor&lt;D&gt;&amp; grad_v;        ///&lt; its velocity gradient</span>
+<span id="L35"><span class="lineNum">      35</span>              :     /// σ_dev from `model`.</span>
+<span id="L36"><span class="lineNum">      36</span>              :     template &lt;class Model&gt;</span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">           1 :     KOKKOS_FUNCTION SymTensor&lt;D&gt; operator()(const Model&amp; model) const {</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">           2 :         return model.template deviatoricStress&lt;D&gt;(state, grad_v);</span></span>
+<span id="L39"><span class="lineNum">      39</span>              :     }</span>
+<span id="L40"><span class="lineNum">      40</span>              : };</span>
+<span id="L41"><span class="lineNum">      41</span>              : /// The visitor that asks a material model instance for its effective sound speed.</span>
+<span id="L42"><span class="lineNum">      42</span>              : struct EffectiveSoundSpeed {</span>
+<span id="L43"><span class="lineNum">      43</span>              :     Real c_eos;  ///&lt; the EOS sound speed</span>
+<span id="L44"><span class="lineNum">      44</span>              :     Real rho;    ///&lt; density</span>
+<span id="L45"><span class="lineNum">      45</span>              :     /// The sound speed `model` uses in the signal velocity and the CFL bound.</span>
+<span id="L46"><span class="lineNum">      46</span>              :     template &lt;class Model&gt;</span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">     3747744 :     KOKKOS_FUNCTION Real operator()(const Model&amp; model) const {</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">     3747744 :         return model.effectiveSoundSpeed(c_eos, rho);</span></span>
+<span id="L49"><span class="lineNum">      49</span>              :     }</span>
+<span id="L50"><span class="lineNum">      50</span>              : };</span>
+<span id="L51"><span class="lineNum">      51</span>              : /// The visitor that asks a material model instance for its kinematic viscosity.</span>
+<span id="L52"><span class="lineNum">      52</span>              : struct KinematicViscosity {</span>
+<span id="L53"><span class="lineNum">      53</span>              :     Real rho;  ///&lt; density</span>
+<span id="L54"><span class="lineNum">      54</span>              :     /// ν of `model` at density rho.</span>
+<span id="L55"><span class="lineNum">      55</span>              :     template &lt;class Model&gt;</span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">        4213 :     KOKKOS_FUNCTION Real operator()(const Model&amp; model) const {</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">           2 :         return model.kinematicViscosity(rho);</span></span>
+<span id="L58"><span class="lineNum">      58</span>              :     }</span>
+<span id="L59"><span class="lineNum">      59</span>              : };</span>
+<span id="L60"><span class="lineNum">      60</span>              : }  // namespace detail</span>
+<span id="L61"><span class="lineNum">      61</span>              : </span>
+<span id="L62"><span class="lineNum">      62</span>              : /// σ_dev of the material-model instance `ref` at one point.</span>
+<span id="L63"><span class="lineNum">      63</span>              : template &lt;int D&gt;</span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">        4238 : KOKKOS_INLINE_FUNCTION SymTensor&lt;D&gt; deviatoricStress(const MaterialModelTable&amp; table, TypeRef ref,</span></span>
+<span id="L65"><span class="lineNum">      65</span>              :                                                      const MaterialState&lt;D&gt;&amp; state, const Tensor&lt;D&gt;&amp; grad_v) {</span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">        4238 :     return table.visit(ref, detail::DeviatoricStress&lt;D&gt;{state, grad_v});</span></span>
+<span id="L67"><span class="lineNum">      67</span>              : }</span>
+<span id="L68"><span class="lineNum">      68</span>              : </span>
+<span id="L69"><span class="lineNum">      69</span>              : /// Signal speed of the material-model instance `ref` at one point.</span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaUNC">           0 : KOKKOS_INLINE_FUNCTION Real effectiveSoundSpeed(const MaterialModelTable&amp; table, TypeRef ref, Real c_eos, Real rho) {</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaUNC">           0 :     return table.visit(ref, detail::EffectiveSoundSpeed{c_eos, rho});</span></span>
+<span id="L72"><span class="lineNum">      72</span>              : }</span>
+<span id="L73"><span class="lineNum">      73</span>              : </span>
+<span id="L74"><span class="lineNum">      74</span>              : /// Kinematic viscosity of the material-model instance `ref` at density rho (0 for Inviscid).</span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">        4214 : KOKKOS_INLINE_FUNCTION Real kinematicViscosity(const MaterialModelTable&amp; table, TypeRef ref, Real rho) {</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        4214 :     return table.visit(ref, detail::KinematicViscosity{rho});</span></span>
+<span id="L77"><span class="lineNum">      77</span>              : }</span>
+<span id="L78"><span class="lineNum">      78</span>              : </span>
+<span id="L79"><span class="lineNum">      79</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

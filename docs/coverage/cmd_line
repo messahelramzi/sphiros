@@ -1,0 +1,1 @@
+genhtml /home/runner/work/sphiros/sphiros/build-debug/coverage/coverage.info --synthesize-missing --ignore-errors unused,source,inconsistent,inconsistent --prefix /home/runner/work/sphiros/sphiros --title 'SPHiros 0.1.0' --legend --quiet --output-directory /home/runner/work/sphiros/sphiros/build-debug/coverage/html

@@ -1,0 +1,26 @@
+<map id="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::Reader::count" name="sphiros::io::anonymous_namespace{vtkhdf_reader::cpp}::Reader::count">
+<area shape="rect" id="Node000001" title="Phase 1: the global point count." alt="" coords="5,172,208,227"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a37a481cdfcae1bb66fe725cf729e73dc" title="Opens the file and its VTKHDF group, checks the type, and reads the point count." alt="" coords="256,172,459,227"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,197,242,197,242,202,208,202"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a18992cf2c25448f8b3db893c855721cc" title="Throws FileError &quot;&lt;path&gt;: &lt;what&gt;&quot;." alt="" coords="1023,5,1225,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="383,170,437,123,470,98,506,78,569,53,635,34,702,21,770,13,899,9,1009,15,1009,21,899,15,771,19,703,27,636,39,570,58,508,83,473,103,440,127,387,174"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Handle.html#a10af358ebb325af67a55ec8001b1c846" title="the identifier" alt="" coords="1023,111,1225,165"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="444,224,553,251,619,262,688,269,760,272,833,268,905,257,974,236,989,227,998,216,1007,204,1021,191,1053,170,1056,174,1024,195,1011,207,1002,219,992,231,976,240,906,262,834,274,760,277,688,275,618,267,552,256,443,229"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a12357e51bd828964ee2539ca9aa99bf8" title="A whole one&#45; or two&#45;dimensional dataset as doubles, with its shape." alt="" coords="507,93,709,148"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="444,169,507,150,508,155,446,174"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Handle.html#aa38ce7582f8401f5d17daaea6cb0f605" title="whether HDF5 returned a valid identifier" alt="" coords="1023,205,1225,260"/>
+<area shape="poly" id="edge16_Node000002_Node000007" title=" " alt="" coords="381,225,403,253,433,283,468,311,508,332,575,356,634,372,688,381,739,383,790,378,844,368,974,331,1004,319,1033,303,1082,267,1085,271,1036,308,1006,324,976,337,846,373,791,383,739,388,687,386,633,377,574,361,506,336,465,315,430,287,399,256,376,229"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a4343ec566a4af1cd8be98a8b99664bb5" title="A string attribute, fixed&#45;length or variable&#45;length." alt="" coords="757,172,975,227"/>
+<area shape="poly" id="edge12_Node000002_Node000008" title=" " alt="" coords="459,197,744,197,744,202,459,202"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="660,91,706,70,757,54,821,42,886,34,1009,28,1009,33,887,39,822,47,758,59,708,75,662,96"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="695,91,757,78,866,67,914,69,975,78,1016,89,1055,103,1053,108,1014,94,974,83,914,74,866,72,758,83,696,96"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Reader.html#a9c38f8d7ef552ddcf354656495f793f6" title="The shape (rows, cols) of a one&#45; or two&#45;dimensional dataset&#39;s space; cols is 1 for 1&#45;D." alt="" coords="765,93,967,148"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="710,118,751,118,751,123,710,123"/>
+<area shape="poly" id="edge11_Node000005_Node000007" title=" " alt="" coords="635,146,688,195,722,218,758,235,821,251,886,257,950,257,1009,251,1009,257,950,262,886,263,820,256,756,241,719,223,685,199,631,150"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="946,91,1030,62,1031,67,948,96"/>
+<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="968,125,1009,128,1009,133,967,130"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="948,146,976,157,1060,197,1058,202,974,162,946,151"/>
+<area shape="poly" id="edge13_Node000008_Node000003" title=" " alt="" coords="953,170,973,157,988,143,997,128,1006,113,1021,96,1061,65,1064,70,1024,100,1011,116,1002,131,992,146,976,161,955,174"/>
+<area shape="poly" id="edge14_Node000008_Node000004" title=" " alt="" coords="974,171,1009,163,1010,168,976,176"/>
+<area shape="poly" id="edge15_Node000008_Node000007" title=" " alt="" coords="975,211,1010,215,1009,221,975,216"/>
+</map>

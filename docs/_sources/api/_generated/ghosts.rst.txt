@@ -1,0 +1,26 @@
+``ghosts``
+==========
+
+Ghost Particles: the MPI halo, mirror planes and the ghost refresh.
+
+``ghosts/ghost_refresh.hpp``
+----------------------------
+
+.. doxygenclass:: sphiros::GhostRefresh
+
+``ghosts/mirror_ghosts.hpp``
+----------------------------
+
+.. doxygenstruct:: sphiros::MirrorPlane
+
+.. doxygenclass:: sphiros::MirrorGhosts
+
+``ghosts/mpi_halo.hpp``
+-----------------------
+
+.. doxygenclass:: sphiros::MPIHalo
+
+``ghosts/periodic_ghosts.hpp``
+------------------------------
+
+.. doxygenclass:: sphiros::PeriodicGhosts

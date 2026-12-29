@@ -1,0 +1,9 @@
+<map id="ghosts/mpi_check.hpp" name="ghosts/mpi_check.hpp">
+<area shape="rect" id="Node000001" title="MPI return&#45;code checks for the MPI halo and the one&#45;time partition." alt="" coords="49,5,215,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,64,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,33,63,72,60,68,115,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="89,79,175,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="135,31,135,65,129,65,129,31"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="200,79,259,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,29,204,68,201,72,146,33"/>
+</map>

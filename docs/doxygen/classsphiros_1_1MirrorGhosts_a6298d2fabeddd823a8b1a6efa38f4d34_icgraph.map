@@ -1,0 +1,7 @@
+<map id="sphiros::MirrorGhosts::copyHaloFields" name="sphiros::MirrorGhosts::copyHaloFields">
+<area shape="rect" id="Node000001" title="Copies the fields of halo point point from each mirror ghost&#39;s source into the ghost." alt="" coords="215,37,376,77"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MirrorGhosts.html#a7066936bf5fb4a8068c5cf94da4ce47b" title="Halo point 1: appends mirror ghosts of every Particle in [0, size()) within κh_max of a plane,..." alt="" coords="5,5,167,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,46,166,40,167,35,201,40"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1MirrorGhosts.html#ab17473185a2642b22dfbca92d3219611" title="Halo point 2: Ω (and ∇v, reflected) of every mirror ghost from its source, after the sources (Owned a..." alt="" coords="5,69,167,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,74,167,80,166,74,200,69"/>
+</map>

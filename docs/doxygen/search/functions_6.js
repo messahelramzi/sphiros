@@ -1,0 +1,12 @@
+var searchData=
+[
+  ['gaussian_0',['Gaussian',['../structsphiros_1_1Gaussian.html#a5690ca6dadbfc2024047084b7d71b36e',1,'sphiros::Gaussian::Gaussian()=default'],['../structsphiros_1_1Gaussian.html#a57b5dfa2025c158f4d07f320c09b70c8',1,'sphiros::Gaussian::Gaussian(const std::array&lt; Real, 0 &gt; &amp;)']]],
+  ['get_1',['get',['../classsphiros_1_1detail_1_1TypeTableImpl_3_01TypeList_3_01Ts_8_8_8_01_4_00_01Capacity_00_01std_1_1a49e0679333958482ad076940bac65e.html#a316691f892a4a14d0412dedceda8b499',1,'sphiros::detail::TypeTableImpl&lt; TypeList&lt; Ts... &gt;, Capacity, std::index_sequence&lt; Is... &gt; &gt;::get()'],['../classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__reader_8cpp_03_1_1Handle.html#a10af358ebb325af67a55ec8001b1c846',1,'sphiros::io::anonymous_namespace{vtkhdf_reader.cpp}::Handle::get()'],['../classsphiros_1_1io_1_1anonymous__namespace_02vtkhdf__writer_8cpp_03_1_1Handle.html#a509e3796ed771e0c71cdcb59885a139d',1,'sphiros::io::anonymous_namespace{vtkhdf_writer.cpp}::Handle::get()']]],
+  ['ghostcount_2',['ghostCount',['../classsphiros_1_1MPIHalo.html#a26fb0342b88c9873f3527e3d125c137e',1,'sphiros::MPIHalo']]],
+  ['ghostrefresh_3',['GhostRefresh',['../classsphiros_1_1GhostRefresh.html#afbaeb4a3c980f1c24341f9d48b3d9c0f',1,'sphiros::GhostRefresh::GhostRefresh(const std::vector&lt; MirrorPlane&lt; D &gt; &gt; &amp;mirror_planes, MPI_Comm comm=MPI_COMM_SELF)'],['../classsphiros_1_1GhostRefresh.html#a4ab2ddc320f4340bc897a3e6fef9d0be',1,'sphiros::GhostRefresh::GhostRefresh(const std::vector&lt; MirrorPlane&lt; D &gt; &gt; &amp;mirror_planes, const std::vector&lt; PeriodicAxis &gt; &amp;periodic, MPI_Comm comm=MPI_COMM_SELF)']]],
+  ['globalmaxh_4',['globalMaxH',['../namespacesphiros_1_1detail.html#a7fd53c54c39e4603fd02ef685be16929',1,'sphiros::detail']]],
+  ['globalmin_5',['globalMin',['../namespacesphiros_1_1detail.html#a32c86aa754972a6659e41c9604e0f3fb',1,'sphiros::detail']]],
+  ['gradwfactor_6',['gradWFactor',['../structsphiros_1_1KernelBase.html#a6cec583bc821d27be3663cf773f5f4ce',1,'sphiros::KernelBase']]],
+  ['gradwfactorimpl_7',['gradWFactorImpl',['../structsphiros_1_1CubicSpline.html#a165f2a151cfbbcf40c82ae6d6144e439',1,'sphiros::CubicSpline::gradWFactorImpl()'],['../structsphiros_1_1Gaussian.html#ac5181b814af2e6b997e65e1dabe53a84',1,'sphiros::Gaussian::gradWFactorImpl()']]],
+  ['growto_8',['growTo',['../classsphiros_1_1MPIHalo.html#a1ac7c80466354f165c250c73ad4f94b6',1,'sphiros::MPIHalo']]]
+];

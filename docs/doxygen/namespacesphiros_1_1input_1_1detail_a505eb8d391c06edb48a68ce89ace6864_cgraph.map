@@ -1,0 +1,5 @@
+<map id="sphiros::input::detail::eosHasThermoState" name="sphiros::input::detail::eosHasThermoState">
+<area shape="rect" id="Node000001" title="Whether the EOS type with tag tag knows T and α (hasThermoState)." alt="" coords="5,5,168,45"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros.html#a7142340a7dd3d68ee40c4249db69704d" title="Whether an EOS type knows T and α (defines thermoStateImpl): only then does a run hold the output fie..." alt="" coords="216,13,400,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,23,202,23,202,28,168,28"/>
+</map>

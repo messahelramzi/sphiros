@@ -1,0 +1,5 @@
+<map id="sphiros::Leapfrog::advance" name="sphiros::Leapfrog::advance">
+<area shape="rect" id="Node000001" title="Update to f^{n+½} with dt_n, project(update), drift x to x^{n+1}, and record dt_n as the clock&#39;s dt_p..." alt="" coords="5,5,148,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="196,5,328,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,23,182,23,182,28,148,28"/>
+</map>

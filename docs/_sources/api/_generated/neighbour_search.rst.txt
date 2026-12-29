@@ -1,0 +1,33 @@
+``neighbour_search``
+====================
+
+Exact symmetric neighbour search: the ArborX BVH, the distributed tree for MPI send-lists, and the brute force for tests.
+
+``neighbour_search/brute_force_search.hpp``
+-------------------------------------------
+
+.. doxygenclass:: sphiros::BruteForceSearch
+
+``neighbour_search/bvh_search.hpp``
+-----------------------------------
+
+.. doxygenstruct:: sphiros::SymmetricSphere
+
+.. doxygenfunction:: sphiros::intersects(const SymmetricSphere< D > &s, const ArborX::Box< D, Real > &box)
+
+.. doxygenfunction:: sphiros::intersects(const SymmetricSphere< D > &s, const ArborX::Sphere< D, Real > &leaf)
+
+.. doxygenclass:: sphiros::BVHSearch
+
+``neighbour_search/distributed_search.hpp``
+-------------------------------------------
+
+.. doxygentypedef:: sphiros::RemoteKey
+
+.. doxygenfunction:: sphiros::remoteKey
+
+.. doxygenfunction:: sphiros::remoteRank
+
+.. doxygenfunction:: sphiros::remoteIndex
+
+.. doxygenfunction:: sphiros::remoteNeighbours

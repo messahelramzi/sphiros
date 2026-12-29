@@ -1,0 +1,9 @@
+<map id="sphiros::CubicSpline::sigma" name="sphiros::CubicSpline::sigma">
+<area shape="rect" id="Node000001" title="The normalisation σ_D: 2/3, 10/(7π), 1/π for D = 1, 2, 3." alt="" coords="207,69,360,109"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1CubicSpline.html#a9be304c19d3ecdd726cba248becad7f9" title="∂W/∂h = −σ_D / h^{D+1} · (D f + q f′), for the grad&#45;h factor Ω." alt="" coords="5,5,159,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,68,145,48,146,43,207,63"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1CubicSpline.html#a165f2a151cfbbcf40c82ae6d6144e439" title="F = σ_D / h^{D+2} · f′(q)/q, with f′/q = −3 + 9q/4 on [0, 1) (finite at q = 0, no division) and −3(2 ..." alt="" coords="5,69,159,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="193,92,159,92,159,87,193,87"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1CubicSpline.html#ad7d5c25aebc999b150d42be7f34238e0" title="W at distance r with smoothing length h; exactly 0 for r ≥ 2h." alt="" coords="5,133,159,173"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="207,116,146,136,145,131,206,111"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="sphiros::input::parseFile" name="sphiros::input::parseFile">
+<area shape="rect" id="Node000001" title="Reads and parses an input file." alt="" coords="593,80,771,105"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a4e2a97b116cb819c42ee20594a33f925" title="particles: lattice regions or a VTKHDF file." alt="" coords="351,29,545,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="585,80,545,74,546,69,586,75"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="358,109,538,149"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="586,110,538,118,538,112,585,105"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="487,18,473,11,448,8,427,10,414,15,408,21,408,29,403,29,403,19,411,10,426,5,448,3,474,6,489,14"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="108,29,303,84"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="337,59,303,59,303,54,337,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="233,18,223,11,205,8,190,10,181,15,177,21,177,29,171,29,171,19,177,10,189,5,205,3,225,6,236,13"/>
+<area shape="rect" id="Node000005" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="115,109,295,149"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="344,131,295,131,295,126,344,126"/>
+<area shape="rect" id="Node000006" href="$sphiros_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,116,60,141"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="101,131,60,131,60,126,101,126"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="sphiros::detail::ViewFor&lt; D, FieldKind::SymTensor &gt;" name="sphiros::detail::ViewFor&lt; D, FieldKind::SymTensor &gt;">
+<area shape="rect" id="Node000001" title="SymTensor fields: the NSym(D) independent components per Particle." alt="" coords="5,116,215,156"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1ViewFor.html" title="The View type of a field of kind K in dimension D, as type." alt="" coords="23,5,197,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,59,113,116,107,116,107,59"/>
+</map>

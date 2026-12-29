@@ -1,0 +1,22 @@
+<map id="sphiros::Particles::setCounts" name="sphiros::Particles::setCounts">
+<area shape="rect" id="Node000001" title="Sets how many slots hold Owned and Ghost Particles. Throws if they exceed capacity." alt="" coords="937,156,1069,196"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MirrorGhosts.html#a7066936bf5fb4a8068c5cf94da4ce47b" title="Halo point 1: appends mirror ghosts of every Particle in [0, size()) within κh_max of a plane,..." alt="" coords="721,5,883,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="977,147,938,102,888,60,866,48,869,43,891,55,942,98,981,143"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1PeriodicGhosts.html#a8ec0b6964569ae4443df4166cf572730" title="Halo point 1: appends the images of every Particle in [0, size()) within reach of a periodic face,..." alt="" coords="715,69,889,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="942,153,848,112,851,107,945,148"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1input.html#a9e19485bf38b1aa23f633dfdada14639" title="Builds the initial Particles from the lattice regions and, when the input names one,..." alt="" coords="461,153,667,178"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="924,176,889,175,667,170,667,164,889,169,924,170"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1GhostRefresh.html#ad5d45068cc9065df5de27acd6088ca4d" title="Halo point 1: wraps the Owned positions into the periodic ranges, then rebuilds every ghost from scra..." alt="" coords="719,184,885,224"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="924,190,885,195,884,190,923,184"/>
+<area shape="rect" id="Node000009" href="$namespacesphiros.html#ad5853a76db1b47233e9f458873d6940d" title="Runs the initialiser on the Owned Particles, with the mass factor of discretisation Disc; returns the..." alt="" coords="473,221,655,246"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="963,206,929,224,890,239,830,249,768,253,655,249,656,243,768,248,829,244,889,233,926,220,961,201"/>
+<area shape="rect" id="Node000010" href="$namespacesphiros.html#a28fdf83df56074c32e8705d13961b322" title="Distributes the Owned Particles of every rank of comm in equal space&#45;filling&#45;curve blocks." alt="" coords="498,270,630,295"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="973,207,935,236,890,260,823,278,753,288,687,291,630,290,630,285,687,286,753,283,822,273,888,255,933,232,970,203"/>
+<area shape="rect" id="Node000005" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="233,213,413,253"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="505,184,396,216,394,211,504,179"/>
+<area shape="rect" id="Node000006" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="5,213,185,253"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="219,236,185,236,185,231,219,231"/>
+<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="706,219,656,225,655,219,705,213"/>
+<area shape="poly" id="edge8_Node000009_Node000005" title=" " alt="" coords="459,236,413,236,413,231,459,231"/>
+<area shape="poly" id="edge11_Node000010_Node000005" title=" " alt="" coords="487,270,413,254,414,249,488,265"/>
+</map>

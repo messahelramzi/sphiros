@@ -1,0 +1,9 @@
+<map id="sphiros::detail::assignGlobalIds" name="sphiros::detail::assignGlobalIds">
+<area shape="rect" id="Node000001" title="gid(i) = offset + i for i in [0, n)." alt="" coords="668,13,893,38"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a94695c4ec840c5401ed2b3c7437990a3" title="Gives each Owned Particle its permanent int64 global id, rank_offset + local index." alt="" coords="487,5,620,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="654,28,620,28,620,23,654,23"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1input.html#a9e19485bf38b1aa23f633dfdada14639" title="Builds the initial Particles from the lattice regions and, when the input names one,..." alt="" coords="233,13,439,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="473,28,439,28,439,23,473,23"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="5,5,185,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,28,186,28,186,23,220,23"/>
+</map>

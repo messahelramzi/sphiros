@@ -1,0 +1,74 @@
+``eos``
+=======
+
+The equations of state, their CRTP base, the ``EOSType`` concept and the type list.
+
+``eos/burn_fraction.hpp``
+-------------------------
+
+.. doxygenstruct:: sphiros::BurnValue
+
+.. doxygenstruct:: sphiros::BurnFraction
+
+``eos/eos_base.hpp``
+--------------------
+
+.. doxygenstruct:: sphiros::PressureSound
+
+.. doxygenstruct:: sphiros::ThermoState
+
+.. doxygenfunction:: sphiros::hasThermoState
+
+.. doxygenstruct:: sphiros::EOSBase
+
+.. doxygenconcept:: sphiros::EOSType
+
+``eos/eos_types.hpp``
+---------------------
+
+.. doxygentypedef:: sphiros::EOSTypeList
+
+.. doxygentypedef:: sphiros::EOSTypes
+
+.. doxygentypedef:: sphiros::EOSTable
+
+.. doxygenfunction:: sphiros::thermoState
+
+.. doxygenfunction:: sphiros::evalEOS
+
+.. doxygenfunction:: sphiros::energyFromPressure
+
+``eos/ideal_gas.hpp``
+---------------------
+
+.. doxygenstruct:: sphiros::IdealGas
+
+``eos/jwl.hpp``
+---------------
+
+.. doxygenstruct:: sphiros::JWL
+
+``eos/jwl_isentropic.hpp``
+--------------------------
+
+.. doxygenstruct:: sphiros::JWLIsentropic
+
+``eos/mie_gruneisen.hpp``
+-------------------------
+
+.. doxygenstruct:: sphiros::MieGruneisen
+
+``eos/stiffened_gas.hpp``
+-------------------------
+
+.. doxygenstruct:: sphiros::StiffenedGas
+
+``eos/tait.hpp``
+----------------
+
+.. doxygenstruct:: sphiros::Tait
+
+``eos/water_phase_change.hpp``
+------------------------------
+
+.. doxygenstruct:: sphiros::WaterPhaseChange

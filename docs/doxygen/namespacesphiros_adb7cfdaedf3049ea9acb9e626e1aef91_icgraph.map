@@ -1,0 +1,11 @@
+<map id="sphiros::deviatoricStress" name="sphiros::deviatoricStress">
+<area shape="rect" id="Node000001" title="σ_dev of the material&#45;model instance ref at one point." alt="" coords="467,45,649,70"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1DeviatoricStress.html#a42789a39e9f2f879959bd1b1a172d01d" title="σ_dev from model." alt="" coords="229,5,419,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="453,46,419,41,419,36,454,40"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1detail_1_1MaterialStress.html#aa380aa4ffe322e9dcc7cabe852164f5e" title="∇v of i, and σ_dev(i) written." alt="" coords="236,69,412,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="453,74,413,80,412,75,453,69"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1detail_1_1MaterialStress.html#abfea38d4a4b5dbe960597b510087c76f" title="A ghost: σ_dev." alt="" coords="5,37,181,77"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="222,78,181,72,182,67,223,73"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1detail_1_1MaterialStress.html#a379b0bbf7b41f65c82913660d5945ebd" title="An Owned Particle: σ_dev and the heating." alt="" coords="5,101,181,141"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="223,106,182,112,181,106,222,101"/>
+</map>

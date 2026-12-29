@@ -1,0 +1,15 @@
+<map id="sphiros::CheckpointWriter::write" name="sphiros::CheckpointWriter::write">
+<area shape="rect" id="Node000001" title="Writes the checkpoint of particles at clock and removes the oldest beyond keep." alt="" coords="5,129,196,169"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ae43bd5dd34ee9cba885cb989db9018bf" title="The point&#45;data fields of a checkpoint: the allocated checkpoint fields other than those io always wri..." alt="" coords="255,33,448,73"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,127,243,83,265,75,267,80,245,88,144,132"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1Particles.html#a31363590aabb26242e95f46de88f5503" title="the options it was built with" alt="" coords="285,97,417,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="196,135,271,125,272,130,196,140"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1CheckpointWriter.html#a62c849b1b1bb6ca0dd889bfa93b6508d" title="The file of the checkpoint at step." alt="" coords="256,161,447,201"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="196,159,243,165,242,170,196,164"/>
+<area shape="rect" id="Node000007" href="$namespacesphiros_1_1detail.html#a16196f3ce34ea55c2f9dd77dcd203867" title="A checkpoint of an evolved&#45;stress store would need history, which io does not write yet." alt="" coords="244,225,459,265"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="144,167,245,211,267,219,265,224,243,216,142,172"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="522,5,654,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="448,39,508,32,508,37,448,45"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11)." alt="" coords="507,70,669,95"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="449,63,493,68,493,74,448,68"/>
+</map>

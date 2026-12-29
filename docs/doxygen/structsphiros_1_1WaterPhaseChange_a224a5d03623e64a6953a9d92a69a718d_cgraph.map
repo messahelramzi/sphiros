@@ -1,0 +1,16 @@
+<map id="sphiros::WaterPhaseChange::pressureSound" name="sphiros::WaterPhaseChange::pressureSound">
+<area shape="rect" id="Node000001" title="p and c at (ρ, T): the phase from α at T, selected by masks." alt="" coords="5,55,208,95"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ae109deb2863ca01dc0ac2443ad9d0819" title="A constant." alt="" coords="507,5,685,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,53,256,41,379,27,493,19,493,25,379,32,256,46,191,58"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1WaterPhaseChange.html#a417287fee388f5ad01729f5e75fa7498" title="p_sat, ρ_l and ρ_v at T." alt="" coords="256,55,459,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,73,242,73,242,78,208,78"/>
+<area shape="rect" id="Node000006" href="$structsphiros_1_1WaterPhaseChange.html#a899b36e187ebf64389859c2d66075b2b" title="α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) at the saturation state s." alt="" coords="256,133,459,173"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="173,93,280,126,278,131,172,98"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="441,53,529,31,530,36,442,58"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#a36ef097d713736afb0a00be97ab227ba" title="exp." alt="" coords="523,55,669,80"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="459,69,509,68,509,73,459,75"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1detail.html#a347ede6c709ce69f793b049f9ff8dffb" title="a^n for a &gt; 0 and a constant exponent n." alt="" coords="521,104,671,129"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="459,90,509,99,508,104,458,95"/>
+<area shape="rect" id="Node000007" href="$namespacesphiros_1_1detail.html#a6e9629bc9f0f808f9dabb9c94222ea1e" title="a clamped to [0, 1]; the derivative is zero where the clamp holds." alt="" coords="507,153,685,179"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="459,156,493,158,493,163,459,161"/>
+</map>

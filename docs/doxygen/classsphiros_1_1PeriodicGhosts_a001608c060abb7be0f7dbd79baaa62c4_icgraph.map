@@ -1,0 +1,7 @@
+<map id="sphiros::PeriodicGhosts::copyHaloFields" name="sphiros::PeriodicGhosts::copyHaloFields">
+<area shape="rect" id="Node000001" title="Copies the fields of halo point point from each image&#39;s source into the image, all but x (shifted by ..." alt="" coords="228,37,403,77"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1PeriodicGhosts.html#a8ec0b6964569ae4443df4166cf572730" title="Halo point 1: appends the images of every Particle in [0, size()) within reach of a periodic face,..." alt="" coords="5,5,180,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,45,180,40,180,35,215,40"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1PeriodicGhosts.html#ab5f51c3e8c424c63277f0cd351206759" title="Halo point 2: Ω (and ∇v) of every image from its source, unchanged." alt="" coords="5,69,180,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,74,180,79,180,74,214,69"/>
+</map>

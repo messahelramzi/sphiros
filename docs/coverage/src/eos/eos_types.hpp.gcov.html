@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/eos/eos_types.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/eos">src/eos</a> - eos_types.hpp<span style="font-size: 80%;"> (source / <a href="eos_types.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">83.3&nbsp;%</td>
+            <td class="headerCovTableEntry">12</td>
+            <td class="headerCovTableEntry">10</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">90.9&nbsp;%</td>
+            <td class="headerCovTableEntry">11</td>
+            <td class="headerCovTableEntry">10</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The closed list of EOS types in this build (ADR 0004). To add a type: write its class, satisfying</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// EOSType, and add it here. Its index in the list is its tag.</span>
+<span id="L4"><span class="lineNum">       4</span>              : #pragma once</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;Kokkos_Macros.hpp&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;type_traits&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : </span>
+<span id="L10"><span class="lineNum">      10</span>              : #include &quot;common/type_list.hpp&quot;</span>
+<span id="L11"><span class="lineNum">      11</span>              : #include &quot;common/type_table.hpp&quot;</span>
+<span id="L12"><span class="lineNum">      12</span>              : #include &quot;eos/eos_base.hpp&quot;</span>
+<span id="L13"><span class="lineNum">      13</span>              : #include &quot;eos/ideal_gas.hpp&quot;</span>
+<span id="L14"><span class="lineNum">      14</span>              : #include &quot;eos/jwl.hpp&quot;</span>
+<span id="L15"><span class="lineNum">      15</span>              : #include &quot;eos/jwl_isentropic.hpp&quot;</span>
+<span id="L16"><span class="lineNum">      16</span>              : #include &quot;eos/mie_gruneisen.hpp&quot;</span>
+<span id="L17"><span class="lineNum">      17</span>              : #include &quot;eos/stiffened_gas.hpp&quot;</span>
+<span id="L18"><span class="lineNum">      18</span>              : #include &quot;eos/tait.hpp&quot;</span>
+<span id="L19"><span class="lineNum">      19</span>              : #include &quot;eos/water_phase_change.hpp&quot;</span>
+<span id="L20"><span class="lineNum">      20</span>              : </span>
+<span id="L21"><span class="lineNum">      21</span>              : namespace sphiros {</span>
+<span id="L22"><span class="lineNum">      22</span>              : </span>
+<span id="L23"><span class="lineNum">      23</span>              : /// A TypeList whose every entry satisfies EOSType.</span>
+<span id="L24"><span class="lineNum">      24</span>              : template &lt;EOSType... Ts&gt;</span>
+<span id="L25"><span class="lineNum">      25</span>              : using EOSTypeList = TypeList&lt;Ts...&gt;;</span>
+<span id="L26"><span class="lineNum">      26</span>              : </span>
+<span id="L27"><span class="lineNum">      27</span>              : /// Every EOS type of this build; a type's index here is its tag in the input and the files.</span>
+<span id="L28"><span class="lineNum">      28</span>              : using EOSTypes = EOSTypeList&lt;IdealGas, StiffenedGas, Tait, JWL, JWLIsentropic, MieGruneisen, WaterPhaseChange&gt;;</span>
+<span id="L29"><span class="lineNum">      29</span>              : </span>
+<span id="L30"><span class="lineNum">      30</span>              : /// Every EOS instance of a Simulation, captured by value into the EOS stage.</span>
+<span id="L31"><span class="lineNum">      31</span>              : using EOSTable = TypeTable&lt;EOSTypes&gt;;</span>
+<span id="L32"><span class="lineNum">      32</span>              : static_assert(std::is_trivially_copyable_v&lt;EOSTable&gt;, &quot;EOSTable is captured by value (DEV-02)&quot;);</span>
+<span id="L33"><span class="lineNum">      33</span>              : </span>
+<span id="L34"><span class="lineNum">      34</span>              : namespace detail {</span>
+<span id="L35"><span class="lineNum">      35</span>              : /// The visitor that evaluates an EOS instance at (ρ, u).</span>
+<span id="L36"><span class="lineNum">      36</span>              : struct EvalEOS {</span>
+<span id="L37"><span class="lineNum">      37</span>              :     Real rho;  ///&lt; density</span>
+<span id="L38"><span class="lineNum">      38</span>              :     Real u;    ///&lt; specific internal energy</span>
+<span id="L39"><span class="lineNum">      39</span>              :     /// p and c of `eos` at (rho, u).</span>
+<span id="L40"><span class="lineNum">      40</span>              :     template &lt;class EOS&gt;</span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">     2306675 :     KOKKOS_FUNCTION PressureSound operator()(const EOS&amp; eos) const {</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">     4613350 :         return eos.eval(rho, u);</span></span>
+<span id="L43"><span class="lineNum">      43</span>              :     }</span>
+<span id="L44"><span class="lineNum">      44</span>              : };</span>
+<span id="L45"><span class="lineNum">      45</span>              : </span>
+<span id="L46"><span class="lineNum">      46</span>              : /// The visitor that inverts an EOS instance: u from (ρ, p), or the current u where p does not depend on it.</span>
+<span id="L47"><span class="lineNum">      47</span>              : struct EnergyFromPressure {</span>
+<span id="L48"><span class="lineNum">      48</span>              :     Real rho;  ///&lt; density</span>
+<span id="L49"><span class="lineNum">      49</span>              :     Real p;    ///&lt; pressure</span>
+<span id="L50"><span class="lineNum">      50</span>              :     Real u;    ///&lt; the current specific internal energy</span>
+<span id="L51"><span class="lineNum">      51</span>              :     /// The specific internal energy giving p at rho for `eos`.</span>
+<span id="L52"><span class="lineNum">      52</span>              :     template &lt;class EOS&gt;</span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">         120 :     KOKKOS_FUNCTION Real operator()(const EOS&amp; eos) const {</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">         120 :         return eos.energyFromPressure(rho, p, u);</span></span>
+<span id="L55"><span class="lineNum">      55</span>              :     }</span>
+<span id="L56"><span class="lineNum">      56</span>              : };</span>
+<span id="L57"><span class="lineNum">      57</span>              : /// The visitor that asks an EOS instance for T and α (0 for an EOS that knows neither).</span>
+<span id="L58"><span class="lineNum">      58</span>              : struct ThermoStateOf {</span>
+<span id="L59"><span class="lineNum">      59</span>              :     Real rho;  ///&lt; density</span>
+<span id="L60"><span class="lineNum">      60</span>              :     Real u;    ///&lt; specific internal energy</span>
+<span id="L61"><span class="lineNum">      61</span>              :     /// T and α of `eos` at (rho, u).</span>
+<span id="L62"><span class="lineNum">      62</span>              :     template &lt;class EOS&gt;</span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaUNC">           0 :     KOKKOS_FUNCTION ThermoState operator()(const EOS&amp; eos) const {</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaUNC">           0 :         return eos.thermoState(rho, u);</span></span>
+<span id="L65"><span class="lineNum">      65</span>              :     }</span>
+<span id="L66"><span class="lineNum">      66</span>              : };</span>
+<span id="L67"><span class="lineNum">      67</span>              : }  // namespace detail</span>
+<span id="L68"><span class="lineNum">      68</span>              : </span>
+<span id="L69"><span class="lineNum">      69</span>              : /// (T, α) of the EOS instance `ref` at one point, for the output fields temperature and void_fraction.</span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">         240 : KOKKOS_INLINE_FUNCTION ThermoState thermoState(const EOSTable&amp; table, TypeRef ref, Real rho, Real u) {</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">         240 :     return table.visit(ref, detail::ThermoStateOf{rho, u});</span></span>
+<span id="L72"><span class="lineNum">      72</span>              : }</span>
+<span id="L73"><span class="lineNum">      73</span>              : </span>
+<span id="L74"><span class="lineNum">      74</span>              : /// (p, c) of the EOS instance `ref` at one point; the per-Particle dispatch of the EOS stage.</span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">       24085 : KOKKOS_INLINE_FUNCTION PressureSound evalEOS(const EOSTable&amp; table, TypeRef ref, Real rho, Real u) {</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">       24085 :     return table.visit(ref, detail::EvalEOS{rho, u});</span></span>
+<span id="L77"><span class="lineNum">      77</span>              : }</span>
+<span id="L78"><span class="lineNum">      78</span>              : </span>
+<span id="L79"><span class="lineNum">      79</span>              : /// u with p = EOS(ρ, u) for the EOS instance `ref`: the density initialiser keeps p (spec §7.5). Where p</span>
+<span id="L80"><span class="lineNum">      80</span>              : /// does not depend on the energy, the current energy u is kept.</span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         496 : KOKKOS_INLINE_FUNCTION Real energyFromPressure(const EOSTable&amp; table, TypeRef ref, Real rho, Real p, Real u) {</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">         496 :     return table.visit(ref, detail::EnergyFromPressure{rho, p, u});</span></span>
+<span id="L83"><span class="lineNum">      83</span>              : }</span>
+<span id="L84"><span class="lineNum">      84</span>              : </span>
+<span id="L85"><span class="lineNum">      85</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

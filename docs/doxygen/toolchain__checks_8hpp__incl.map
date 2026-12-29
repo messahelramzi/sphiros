@@ -1,0 +1,5 @@
+<map id="particles/toolchain_checks.hpp" name="particles/toolchain_checks.hpp">
+<area shape="rect" id="Node000001" title="Compile&#45;time backstop for the configure&#45;time Kokkos checks (cmake/SPHirosKokkosChecks...." alt="" coords="9,5,152,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,156,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,46,83,79,78,79,78,46"/>
+</map>

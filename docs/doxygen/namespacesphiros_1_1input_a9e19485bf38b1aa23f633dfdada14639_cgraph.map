@@ -1,0 +1,32 @@
+<map id="sphiros::input::buildParticles" name="sphiros::input::buildParticles">
+<area shape="rect" id="Node000001" title="Builds the initial Particles from the lattice regions and, when the input names one,..." alt="" coords="5,191,211,217"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a94695c4ec840c5401ed2b3c7437990a3" title="Gives each Owned Particle its permanent int64 global id, rank_offset + local index." alt="" coords="275,5,409,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,189,175,130,214,95,257,62,278,49,281,54,260,66,218,99,179,134,123,193"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1input_1_1detail.html#a03d2b4f333ff69d69cad0e4d99293145" title="Cells of a lattice region along each axis (input validated that each is a whole number)." alt="" coords="509,63,663,103"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="122,189,179,146,217,123,258,105,318,90,380,80,495,75,495,81,381,86,319,95,260,111,219,128,182,151,125,193"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1input_1_1detail.html#a8601891db5a72cc20cb3fccf0715308c" title="The number of Particles of a lattice region." alt="" coords="265,120,419,160"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="155,189,254,161,256,166,156,194"/>
+<area shape="rect" id="Node000006" href="$namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output..." alt="" coords="259,184,425,224"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="211,201,245,201,245,207,211,207"/>
+<area shape="rect" id="Node000011" href="$namespacesphiros.html#a8b15988a5b6bfcc4454852d5e18444d2" title="A parameter the input must give." alt="" coords="277,249,407,274"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="161,214,277,243,276,248,160,219"/>
+<area shape="rect" id="Node000012" href="$classsphiros_1_1Particles.html#a09b969b5703e7946aff3fa3116928aa9" title="Sets how many slots hold Owned and Ghost Particles. Throws if they exceed capacity." alt="" coords="276,303,408,343"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="133,215,260,283,284,294,281,299,257,288,131,219"/>
+<area shape="rect" id="Node000015" href="$structsphiros_1_1PointCloud.html#afa5d85476f10300e2abc7770bbb91614" title="the number of points" alt="" coords="269,367,415,407"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="121,215,176,279,216,318,260,352,270,358,267,363,257,357,212,322,172,283,117,218"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#a08f6a984a4fd998878b2a08d4f1e16d4" title="gid(i) = offset + i for i in [0, n)." alt="" coords="473,13,699,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="409,23,460,23,460,28,409,28"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="419,119,495,101,496,107,420,124"/>
+<area shape="rect" id="Node000007" href="$namespacesphiros_1_1input_1_1detail.html#a673a7df7cd86d81820fbae43452b37a7" title="Adds to o the field groups and history size the material model with tag tag needs." alt="" coords="509,127,663,167"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="425,182,495,165,496,170,426,187"/>
+<area shape="rect" id="Node000008" href="$namespacesphiros.html#a59fed797accdace99592ca131182fc73" title="The descriptor of a field." alt="" coords="515,191,657,217"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="425,201,501,201,501,207,425,207"/>
+<area shape="rect" id="Node000009" href="$namespacesphiros_1_1input_1_1detail.html#a505eb8d391c06edb48a68ce89ace6864" title="Whether the EOS type with tag tag knows T and α (hasThermoState)." alt="" coords="505,241,667,281"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="426,221,492,237,491,242,425,226"/>
+<area shape="rect" id="Node000010" href="$namespacesphiros.html#a7142340a7dd3d68ee40c4249db69704d" title="Whether an EOS type knows T and α (defines thermoStateImpl): only then does a run hold the output fie..." alt="" coords="747,249,931,274"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="667,259,733,259,733,264,667,264"/>
+<area shape="rect" id="Node000013" href="$classsphiros_1_1Particles.html#aaa54b50ac1e580500634399fbb82ca16" title="the number of Ghost Particles" alt="" coords="520,305,652,345"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="408,321,507,322,506,327,408,326"/>
+<area shape="rect" id="Node000014" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="520,369,652,409"/>
+<area shape="poly" id="edge14_Node000012_Node000014" title=" " alt="" coords="409,338,508,365,506,370,407,343"/>
+</map>

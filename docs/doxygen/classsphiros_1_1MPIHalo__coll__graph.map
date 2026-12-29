@@ -1,0 +1,9 @@
+<map id="sphiros::MPIHalo&lt; D &gt;" name="sphiros::MPIHalo&lt; D &gt;">
+<area shape="rect" id="Node000001" title="The MPI halo: copies the Owned Particles other ranks need into their ghost slots, over send&#45;lists bui..." alt="" coords="5,353,176,379"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="21,197,160,223"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,236,93,353,88,353,88,236"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="26,101,155,127"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,141,93,197,88,197,88,141"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="71,5,110,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="93,45,93,101,88,101,88,45"/>
+</map>

@@ -1,0 +1,26 @@
+<map id="sphiros::MPIHalo::update" name="sphiros::MPIHalo::update">
+<area shape="rect" id="Node000001" title="Halo point 2: Ω (and ∇v) of the MPI ghosts of the last build, in place." alt="" coords="5,242,189,267"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MPIHalo.html#abb5d9889f7fcd9e0e1e66a3d7fe97174" title="Packs the fields of halo point point for the send&#45;lists, exchanges them with the neighbour ranks and ..." alt="" coords="237,185,440,210"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,239,270,211,272,216,152,245"/>
+<area shape="rect" id="Node000013" href="$classsphiros_1_1Particles.html#aaa54b50ac1e580500634399fbb82ca16" title="the number of Ghost Particles" alt="" coords="273,235,405,275"/>
+<area shape="poly" id="edge11_Node000001_Node000013" title=" " alt="" coords="190,252,259,252,259,257,190,257"/>
+<area shape="rect" id="Node000014" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="273,299,405,339"/>
+<area shape="poly" id="edge12_Node000001_Node000014" title=" " alt="" coords="147,265,260,295,259,300,146,270"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="522,5,654,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="348,183,403,122,442,86,487,55,508,44,510,49,489,60,446,91,407,126,352,186"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#aa4b945c8a90d318db2818f16db663426" title="Throws std::runtime_error &quot;&lt;where&gt;: &lt;what&gt; failed&quot; unless code is MPI_SUCCESS." alt="" coords="496,70,680,95"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="356,182,412,145,487,106,512,97,513,102,489,110,415,149,359,187"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="522,120,654,160"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="394,182,508,156,509,161,395,187"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1MPIHalo.html#a1ac7c80466354f165c250c73ad4f94b6" title="Grows a buffer (never shrinks it), so steady steps allocate nothing." alt="" coords="495,185,681,210"/>
+<area shape="poly" id="edge6_Node000002_Node000009" title=" " alt="" coords="440,195,482,195,482,200,440,200"/>
+<area shape="rect" id="Node000010" href="$classsphiros_1_1MPIHalo.html#ab745abe139d29f93a933f6b490cb8fff" title="Bytes of one field&#39;s row, rounded up to whole buffer words." alt="" coords="488,234,688,259"/>
+<area shape="poly" id="edge7_Node000002_Node000010" title=" " alt="" coords="404,207,510,229,509,234,403,213"/>
+<area shape="rect" id="Node000011" href="$namespacesphiros.html#aef10277e0ae99971373a6f4b776ca7a7" title="Components per row: the product of the extents after the first." alt="" coords="736,259,919,285"/>
+<area shape="poly" id="edge9_Node000002_Node000011" title=" " alt="" coords="412,208,441,220,457,233,466,247,474,260,489,270,522,281,557,289,629,295,697,292,757,284,758,290,698,298,629,301,557,294,521,286,487,274,470,263,461,250,453,237,439,225,410,212"/>
+<area shape="rect" id="Node000012" href="$classsphiros_1_1MPIHalo.html#aa97f9703b4ffc1122ae1136ef07be320" title="The buffer MPI reads or writes: the device View itself with GPU&#45;aware MPI, else its persistent host m..." alt="" coords="501,335,675,361"/>
+<area shape="poly" id="edge10_Node000002_Node000012" title=" " alt="" coords="420,208,442,221,460,244,467,268,473,292,490,314,511,328,508,332,486,318,468,294,462,270,456,246,438,225,417,212"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="761,120,893,160"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="654,137,747,137,747,143,654,143"/>
+<area shape="poly" id="edge8_Node000010_Node000011" title=" " alt="" coords="689,255,722,258,722,264,688,260"/>
+</map>

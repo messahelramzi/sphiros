@@ -1,0 +1,7 @@
+<map id="sphiros::OutputWriter::OutputWriter" name="sphiros::OutputWriter::OutputWriter">
+<area shape="rect" id="Node000001" title="Checks the selected fields against the store&#39;s groups (a start&#45;up error, not a mid&#45;run one),..." alt="" coords="215,37,376,77"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1OutputWriter.html#abd72195dfb697f4f7c74319d3988c4b3" title="not copyable: observer() captures this" alt="" coords="5,5,167,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,46,166,40,167,35,201,40"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1OutputWriter.html#a32f33a21ee4a848edfb051c4352e9f54" title="not copyable: observer() captures this" alt="" coords="5,69,167,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,74,167,80,166,74,200,69"/>
+</map>

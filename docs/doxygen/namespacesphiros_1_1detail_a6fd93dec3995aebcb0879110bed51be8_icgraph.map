@@ -1,0 +1,7 @@
+<map id="sphiros::detail::imageShift" name="sphiros::detail::imageShift">
+<area shape="rect" id="Node000001" title="The shift of the image for the axis subset set (a subset of the near mask)." alt="" coords="228,45,420,70"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1PeriodicGhosts.html#a8ec0b6964569ae4443df4166cf572730" title="Halo point 1: appends the images of every Particle in [0, size()) within reach of a periodic face,..." alt="" coords="5,5,180,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,45,180,40,181,35,219,40"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#a3a9892d840c99f5967fde22b065b48c6" title="The query spheres at the periodic images of the Owned Particles within reach of a periodic face." alt="" coords="5,69,180,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,75,181,80,180,75,218,69"/>
+</map>

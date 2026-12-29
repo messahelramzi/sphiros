@@ -1,0 +1,11 @@
+<map id="sphiros::detail::squaredNorm" name="sphiros::detail::squaredNorm">
+<area shape="rect" id="Node000001" title="|v|²." alt="" coords="495,31,705,56"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros.html#af4e33421297e126bcafe6ceee3e0264c" title="Leaves: the exact symmetric criterion, the same expression the brute&#45;force backend uses." alt="" coords="281,5,422,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="480,34,422,28,422,23,481,29"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#a19d2f73c5d93cfa6bb2ee64ea347d406" title="x_ij = x_i − x_j and r² = |x_ij|² from the position View." alt="" coords="256,55,447,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="481,57,447,61,447,55,481,52"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1detail_1_1BruteForcePairs.html#a70b6e9b0ae2bda99bdc2e325be1f55dc" title="Tests every j against Owned Particle i." alt="" coords="11,15,203,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="242,56,202,51,203,45,243,50"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1detail_1_1PairCallback.html#a0f8f43d399e0e1e19d0503c71b224fed" title="Calls f for the match of query predicate (Particle i) with leaf j." alt="" coords="5,79,208,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="243,84,209,89,208,83,242,79"/>
+</map>

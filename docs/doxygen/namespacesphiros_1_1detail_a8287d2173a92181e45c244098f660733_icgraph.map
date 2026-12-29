@@ -1,0 +1,13 @@
+<map id="sphiros::detail::min1" name="sphiros::detail::min1">
+<area shape="rect" id="Node000001" title="min(a, 1); the derivative is zero where the bound holds." alt="" coords="757,45,912,70"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1WaterPhaseChange.html#a15430569e803dc89503cd8c63644d323" title="The energy balance&#39;s u(T) at density ρ." alt="" coords="507,37,709,77"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="743,60,710,60,710,55,743,55"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1WaterPhaseChange.html#ac6908ee92d57d7376ff2612898cc0bbf" title="u giving pressure p at density ρ: bisection on T over [278 K, T_c), where p increases with T at fixed..." alt="" coords="256,5,459,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="493,45,458,41,459,36,493,40"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1WaterPhaseChange.html#a84942ede59b29af2b86719e86feff8d6" title="T at (ρ, u), with round&#45;off over 278–565 K." alt="" coords="256,69,459,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="493,75,459,79,458,74,493,69"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1WaterPhaseChange.html#ab6294e20072fab994579f4f21f31b0d5" title="p and c at (ρ, u)." alt="" coords="5,37,208,77"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="242,77,208,73,208,68,243,72"/>
+<area shape="rect" id="Node000006" href="$structsphiros_1_1WaterPhaseChange.html#a9eebd47b5595e373f9b0a7b10f69915e" title="T and α at (ρ, u)." alt="" coords="5,101,208,141"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="243,107,208,111,208,106,242,101"/>
+</map>

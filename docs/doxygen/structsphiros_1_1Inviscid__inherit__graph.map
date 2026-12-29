@@ -1,0 +1,7 @@
+<map id="sphiros::Inviscid" name="sphiros::Inviscid">
+<area shape="rect" id="Node000001" title="The inviscid (Euler) fluid: σ = −pI, so the deviatoric stress is zero, nothing evolves and nothing is..." alt="" coords="43,205,170,231"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1MaterialModelBase.html" title=" " alt="" coords="5,116,208,156"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,170,109,205,104,205,104,170"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1MaterialModelBase.html" title="CRTP base of every material model: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="5,5,208,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,59,109,116,104,116,104,59"/>
+</map>

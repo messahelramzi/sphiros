@@ -1,0 +1,5 @@
+<map id="sphiros::io::PdiSession::PdiSession" name="sphiros::io::PdiSession::PdiSession">
+<area shape="rect" id="Node000001" title="not copyable: one session per process" alt="" coords="5,5,172,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1io_1_1PdiSession.html#a8cbc74f78245b4bc21c7a54915030a8b" title="initialises PDI with io&#39;s configuration" alt="" coords="220,5,387,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,23,206,23,206,28,173,28"/>
+</map>

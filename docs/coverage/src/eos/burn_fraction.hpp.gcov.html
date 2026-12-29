@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/eos/burn_fraction.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/eos">src/eos</a> - burn_fraction.hpp<span style="font-size: 80%;"> (source / <a href="burn_fraction.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">5</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The burn fraction of a detonation-products EOS (LS-DYNA's F₂, *MAT_HIGH_EXPLOSIVE_BURN): the</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// pressure is scaled by F = clamp((1 − V)/(1 − V_CJ), 0, 1) with V = ρ₀/ρ the relative volume, so the</span>
+<span id="L4"><span class="lineNum">       4</span>              : /// explosive takes up pressure as it is compressed and is fully burnt at the Chapman–Jouguet volume. It is</span>
+<span id="L5"><span class="lineNum">       5</span>              : /// stateless: F follows the current density, and an expanding Particle unburns (spec §4.1; ticket 18).</span>
+<span id="L6"><span class="lineNum">       6</span>              : #pragma once</span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;Kokkos_Macros.hpp&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : #include &lt;Kokkos_MinMax.hpp&gt;</span>
+<span id="L10"><span class="lineNum">      10</span>              : </span>
+<span id="L11"><span class="lineNum">      11</span>              : #include &quot;common/real.hpp&quot;</span>
+<span id="L12"><span class="lineNum">      12</span>              : </span>
+<span id="L13"><span class="lineNum">      13</span>              : namespace sphiros {</span>
+<span id="L14"><span class="lineNum">      14</span>              : </span>
+<span id="L15"><span class="lineNum">      15</span>              : /// F and its density derivative at one point.</span>
+<span id="L16"><span class="lineNum">      16</span>              : struct BurnValue {</span>
+<span id="L17"><span class="lineNum">      17</span>              :     Real F;        ///&lt; the burn fraction</span>
+<span id="L18"><span class="lineNum">      18</span>              :     Real dF_drho;  ///&lt; dF/dρ (0 where F is clamped)</span>
+<span id="L19"><span class="lineNum">      19</span>              : };</span>
+<span id="L20"><span class="lineNum">      20</span>              : </span>
+<span id="L21"><span class="lineNum">      21</span>              : /// The burn fraction for a Chapman–Jouguet relative volume V_CJ; V_CJ &gt;= 1 (the default) turns it off,</span>
+<span id="L22"><span class="lineNum">      22</span>              : /// F = 1. Branch-free: without a burn fraction the scale is 0 and the floor 1, so F = 1.</span>
+<span id="L23"><span class="lineNum">      23</span>              : struct BurnFraction {</span>
+<span id="L24"><span class="lineNum">      24</span>              :     Real scale = 0;  ///&lt; 1/(1 − V_CJ), or 0 without a burn fraction</span>
+<span id="L25"><span class="lineNum">      25</span>              :     Real floor = 1;  ///&lt; the lowest F: 0, or 1 without a burn fraction</span>
+<span id="L26"><span class="lineNum">      26</span>              : </span>
+<span id="L27"><span class="lineNum">      27</span>              :     BurnFraction() = default;  ///&lt; no burn fraction</span>
+<span id="L28"><span class="lineNum">      28</span>              :     /// The burn fraction of V_CJ, off for V_CJ &gt;= 1.</span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">          21 :     explicit BurnFraction(Real v_cj) : scale(v_cj &lt; 1 ? 1 / (1 - v_cj) : 0), floor(v_cj &lt; 1 ? 0 : 1) {}</span></span>
+<span id="L30"><span class="lineNum">      30</span>              : </span>
+<span id="L31"><span class="lineNum">      31</span>              :     /// F and dF/dρ at relative volume v = ρ₀/ρ and density rho.</span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">         198 :     KOKKOS_FUNCTION BurnValue at(Real v, Real rho) const {</span></span>
+<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">         198 :         const Real raw    = (1 - v) * scale;</span></span>
+<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">         315 :         const Real inside = Real(raw &gt; floor) * Real(raw &lt; 1);  // 1 where F is not clamped</span></span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">         281 :         return {Kokkos::min(Kokkos::max(raw, floor), Real(1)), inside * scale * v / rho};</span></span>
+<span id="L36"><span class="lineNum">      36</span>              :     }</span>
+<span id="L37"><span class="lineNum">      37</span>              : };</span>
+<span id="L38"><span class="lineNum">      38</span>              : </span>
+<span id="L39"><span class="lineNum">      39</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/io/vtkhdf_reader.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/io">src/io</a> - vtkhdf_reader.cpp<span style="font-size: 80%;"> (source / <a href="vtkhdf_reader.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">93.4&nbsp;%</td>
+            <td class="headerCovTableEntry">136</td>
+            <td class="headerCovTableEntry">127</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">12</td>
+            <td class="headerCovTableEntry">12</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// VTKHDF reading through the HDF5 C API (ADR 0010). Serial: the rank that creates the initial Particles</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// reads the whole file; the one-time partition distributes them (ADR 0009).</span>
+<span id="L4"><span class="lineNum">       4</span>              : #include &quot;io/vtkhdf_reader.hpp&quot;</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;hdf5.h&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;cmath&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : #include &lt;cstdint&gt;</span>
+<span id="L10"><span class="lineNum">      10</span>              : #include &lt;optional&gt;</span>
+<span id="L11"><span class="lineNum">      11</span>              : #include &lt;string&gt;</span>
+<span id="L12"><span class="lineNum">      12</span>              : #include &lt;utility&gt;</span>
+<span id="L13"><span class="lineNum">      13</span>              : #include &lt;vector&gt;</span>
+<span id="L14"><span class="lineNum">      14</span>              : </span>
+<span id="L15"><span class="lineNum">      15</span>              : namespace sphiros::io {</span>
+<span id="L16"><span class="lineNum">      16</span>              : namespace {</span>
+<span id="L17"><span class="lineNum">      17</span>              : </span>
+<span id="L18"><span class="lineNum">      18</span>              : /// Closes an HDF5 identifier on scope exit.</span>
+<span id="L19"><span class="lineNum">      19</span>              : class Handle {</span>
+<span id="L20"><span class="lineNum">      20</span>              :    public:</span>
+<span id="L21"><span class="lineNum">      21</span>              :     /// Owns `id`, closed with `close` (negative: nothing to close).</span>
+<span id="L22"><span class="lineNum">      22</span> <span class="tlaGNC">         364 :     Handle(hid_t id, herr_t (*close)(hid_t)) : id_(id), close_(close) {}</span></span>
+<span id="L23"><span class="lineNum">      23</span>              :     Handle(const Handle&amp;)            = delete;  ///&lt; not copyable: one owner per identifier</span>
+<span id="L24"><span class="lineNum">      24</span>              :     Handle&amp; operator=(const Handle&amp;) = delete;  ///&lt; not copyable: one owner per identifier</span>
+<span id="L25"><span class="lineNum">      25</span>              :     /// Closes the identifier, if valid.</span>
+<span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">        6036 :     ~Handle() {</span></span>
+<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">        6033 :         if (id_ &gt;= 0) close_(id_);</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">         364 :     }</span></span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">         276 :     hid_t get() const { return id_; }         ///&lt; the identifier</span></span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">        1906 :     bool valid() const { return id_ &gt;= 0; }   ///&lt; whether HDF5 returned a valid identifier</span></span>
+<span id="L31"><span class="lineNum">      31</span>              : </span>
+<span id="L32"><span class="lineNum">      32</span>              :    private:</span>
+<span id="L33"><span class="lineNum">      33</span>              :     hid_t id_;                ///&lt; the identifier (negative: invalid)</span>
+<span id="L34"><span class="lineNum">      34</span>              :     herr_t (*close_)(hid_t);  ///&lt; the HDF5 function that closes it</span>
+<span id="L35"><span class="lineNum">      35</span>              : };</span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : /// Silences HDF5's automatic error printing while a reader runs; the reader reports errors itself.</span>
+<span id="L38"><span class="lineNum">      38</span>              : class QuietErrors {</span>
+<span id="L39"><span class="lineNum">      39</span>              :    public:</span>
+<span id="L40"><span class="lineNum">      40</span>              :     /// Saves HDF5's error handler and switches it off.</span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         183 :     QuietErrors() {</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         183 :         H5Eget_auto2(H5E_DEFAULT, &amp;func_, &amp;data_);</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">         183 :         H5Eset_auto2(H5E_DEFAULT, nullptr, nullptr);</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         183 :     }</span></span>
+<span id="L45"><span class="lineNum">      45</span>              :     QuietErrors(const QuietErrors&amp;)            = delete;  ///&lt; not copyable: restores once</span>
+<span id="L46"><span class="lineNum">      46</span>              :     QuietErrors&amp; operator=(const QuietErrors&amp;) = delete;  ///&lt; not copyable: restores once</span>
+<span id="L47"><span class="lineNum">      47</span>              :     /// Restores the saved error handler.</span>
+<span id="L48"><span class="lineNum">      48</span>              :     ~QuietErrors() { H5Eset_auto2(H5E_DEFAULT, func_, data_); }</span>
+<span id="L49"><span class="lineNum">      49</span>              : </span>
+<span id="L50"><span class="lineNum">      50</span>              :    private:</span>
+<span id="L51"><span class="lineNum">      51</span>              :     H5E_auto2_t func_ = nullptr;  ///&lt; the saved error handler</span>
+<span id="L52"><span class="lineNum">      52</span>              :     void* data_       = nullptr;  ///&lt; the saved handler's client data</span>
+<span id="L53"><span class="lineNum">      53</span>              : };</span>
+<span id="L54"><span class="lineNum">      54</span>              : </span>
+<span id="L55"><span class="lineNum">      55</span>              : /// Reads one VTKHDF UnstructuredGrid file in two phases: the point count, then a block of rows.</span>
+<span id="L56"><span class="lineNum">      56</span>              : class Reader {</span>
+<span id="L57"><span class="lineNum">      57</span>              :    public:</span>
+<span id="L58"><span class="lineNum">      58</span>              :     /// A reader of the file at `path`; nothing is opened yet.</span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">         183 :     explicit Reader(std::string path) : path_(std::move(path)) {}</span></span>
+<span id="L60"><span class="lineNum">      60</span>              : </span>
+<span id="L61"><span class="lineNum">      61</span>              :     /// Phase 1: the global point count.</span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          87 :     std::size_t count() {</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">          87 :         open();</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          87 :         return count_;</span></span>
+<span id="L65"><span class="lineNum">      65</span>              :     }</span>
+<span id="L66"><span class="lineNum">      66</span>              : </span>
+<span id="L67"><span class="lineNum">      67</span>              :     /// Phase 2: the data, all of it or a block.</span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">          96 :     PointCloud read(std::optional&lt;RowRange&gt; rows) {</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">          96 :         open();</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">          92 :         const RowRange range = rows.value_or(RowRange{0, count_});</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">          92 :         if (range.first &gt; count_ || range.count &gt; count_ - range.first)</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaUNC">           0 :             fail(&quot;rows [&quot; + std::to_string(range.first) + &quot;, &quot; + std::to_string(range.first + range.count) +</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaUNC">           0 :                  &quot;) lie outside the &quot; + std::to_string(count_) + &quot; points&quot;);</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">          92 :         PointCloud cloud;</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">          92 :         std::size_t cols = 0;</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">          92 :         cloud.points = readDataset(root_-&gt;get(), &quot;Points&quot;, &quot;Points&quot;, range, cols, count_);</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">          92 :         if (cols != 3) fail(&quot;Points has &quot; + std::to_string(cols) + &quot; columns, expected 3&quot;);</span></span>
+<span id="L78"><span class="lineNum">      78</span>              : </span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">          92 :         const Handle data(H5Gopen2(root_-&gt;get(), &quot;PointData&quot;, H5P_DEFAULT), H5Gclose);</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">          92 :         if (data.valid())</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">        1129 :             for (const std::string&amp; name : linkNames(data.get(), &quot;PointData&quot;)) {</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">        1037 :                 PointCloud::Array array;</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">        1037 :                 std::size_t components = 0;</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">        2074 :                 array.values           = readDataset(data.get(), name, &quot;PointData/&quot; + name, range, components, count_);</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">        1037 :                 array.components       = static_cast&lt;int&gt;(components);</span></span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">        1037 :                 cloud.point_data[name] = std::move(array);</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">        1129 :             }</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">          92 :         const Handle field(H5Gopen2(root_-&gt;get(), &quot;FieldData&quot;, H5P_DEFAULT), H5Gclose);</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">          92 :         if (field.valid())</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">         687 :             for (const std::string&amp; name : linkNames(field.get(), &quot;FieldData&quot;)) {</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">         598 :                 std::size_t rows_all = 0, cols_all = 0;</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">         598 :                 cloud.field_data[name] = readWhole(field.get(), name, &quot;FieldData/&quot; + name, rows_all, cols_all);</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">          89 :             }</span></span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">          92 :         return cloud;</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">         184 :     }</span></span>
+<span id="L96"><span class="lineNum">      96</span>              : </span>
+<span id="L97"><span class="lineNum">      97</span>              :    private:</span>
+<span id="L98"><span class="lineNum">      98</span>              :     std::string path_;            ///&lt; the file</span>
+<span id="L99"><span class="lineNum">      99</span>              :     QuietErrors quiet_;           ///&lt; HDF5's error printing is off while the reader lives</span>
+<span id="L100"><span class="lineNum">     100</span>              :     std::optional&lt;Handle&gt; file_;  ///&lt; the open file, after open()</span>
+<span id="L101"><span class="lineNum">     101</span>              :     std::optional&lt;Handle&gt; root_;  ///&lt; its VTKHDF group, after open()</span>
+<span id="L102"><span class="lineNum">     102</span>              :     std::size_t count_ = 0;       ///&lt; the global point count, after open()</span>
+<span id="L103"><span class="lineNum">     103</span>              : </span>
+<span id="L104"><span class="lineNum">     104</span>              :     /// Opens the file and its VTKHDF group, checks the type, and reads the point count.</span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">         183 :     void open() {</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">         183 :         if (root_) return;</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">         183 :         file_.emplace(H5Fopen(path_.c_str(), H5F_ACC_RDONLY, H5P_DEFAULT), H5Fclose);</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">         185 :         if (!file_-&gt;valid()) fail(&quot;cannot open as HDF5&quot;);</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">         181 :         Handle&amp; group = root_.emplace(H5Gopen2(file_-&gt;get(), &quot;VTKHDF&quot;, H5P_DEFAULT), H5Gclose);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">         181 :         if (!group.valid()) fail(&quot;no VTKHDF group&quot;);</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">         181 :         const hid_t root = group.get();</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">         181 :         const std::string type = stringAttribute(root, &quot;Type&quot;);</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">         184 :         if (type != &quot;UnstructuredGrid&quot;) fail(&quot;VTKHDF Type is '&quot; + type + &quot;', expected 'UnstructuredGrid'&quot;);</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">         181 :         if (H5Lexists(root, &quot;Steps&quot;, H5P_DEFAULT) &gt; 0) fail(&quot;a time series (VTKHDF Steps group); give a single-step file&quot;);</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">         179 :         std::size_t pieces = 0, count_cols = 0;</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">         360 :         const std::vector&lt;double&gt; per_piece = readWhole(root, &quot;NumberOfPoints&quot;, &quot;NumberOfPoints&quot;, pieces, count_cols);</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">         179 :         if (count_cols != 1) fail(&quot;NumberOfPoints is not one-dimensional&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">         498 :         for (const double c : per_piece) {</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">         319 :             if (!(c &gt;= 0) || c != std::floor(c)) fail(&quot;NumberOfPoints holds &quot; + std::to_string(c) + &quot;, not a count&quot;);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">         319 :             count_ += static_cast&lt;std::size_t&gt;(c);</span></span>
+<span id="L121"><span class="lineNum">     121</span>              :         }</span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">         179 :     }</span></span>
+<span id="L123"><span class="lineNum">     123</span>              : </span>
+<span id="L124"><span class="lineNum">     124</span>              :     /// Throws FileError &quot;&lt;path&gt;: &lt;what&gt;&quot;.</span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">           8 :     [[noreturn]] void fail(const std::string&amp; what) const { throw FileError(path_ + &quot;: &quot; + what); }</span></span>
+<span id="L126"><span class="lineNum">     126</span>              : </span>
+<span id="L127"><span class="lineNum">     127</span>              :     /// The shape (rows, cols) of a one- or two-dimensional dataset's space; cols is 1 for 1-D.</span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">        1906 :     void shape(const Handle&amp; space, const std::string&amp; label, std::size_t&amp; rows, std::size_t&amp; cols) const {</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">        1906 :         if (!space.valid()) fail(&quot;cannot read the shape of &quot; + label);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">        1906 :         const int rank = H5Sget_simple_extent_ndims(space.get());</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">        1906 :         if (rank &lt; 1 || rank &gt; 2) fail(label + &quot; has rank &quot; + std::to_string(rank) + &quot;, expected 1 or 2&quot;);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">        1906 :         hsize_t dims[2] = {0, 1};</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">        1906 :         H5Sget_simple_extent_dims(space.get(), dims, nullptr);</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">        1906 :         rows = static_cast&lt;std::size_t&gt;(dims[0]);</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">        1906 :         cols = rank == 2 ? static_cast&lt;std::size_t&gt;(dims[1]) : 1;</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">        1906 :     }</span></span>
+<span id="L137"><span class="lineNum">     137</span>              : </span>
+<span id="L138"><span class="lineNum">     138</span>              :     /// A whole one- or two-dimensional dataset as doubles, with its shape.</span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">         777 :     std::vector&lt;double&gt; readWhole(hid_t group, const std::string&amp; name, const std::string&amp; label, std::size_t&amp; rows,</span></span>
+<span id="L140"><span class="lineNum">     140</span>              :                                   std::size_t&amp; cols) const {</span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">         777 :         const Handle set(H5Dopen2(group, name.c_str(), H5P_DEFAULT), H5Dclose);</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">         777 :         if (!set.valid()) fail(&quot;no dataset &quot; + label);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">         777 :         const Handle space(H5Dget_space(set.get()), H5Sclose);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">         777 :         shape(space, label, rows, cols);</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">         777 :         std::vector&lt;double&gt; values(rows * cols);</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">         777 :         if (!values.empty() &amp;&amp; H5Dread(set.get(), H5T_NATIVE_DOUBLE, H5S_ALL, H5S_ALL, H5P_DEFAULT, values.data()) &lt; 0)</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaUNC">           0 :             fail(&quot;cannot read &quot; + label + &quot; as numbers&quot;);</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         777 :         return values;</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">        1554 :     }</span></span>
+<span id="L150"><span class="lineNum">     150</span>              : </span>
+<span id="L151"><span class="lineNum">     151</span>              :     /// Rows `range` of a per-point dataset (expected_rows rows in all) as doubles; cols is set.</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">        1129 :     std::vector&lt;double&gt; readDataset(hid_t group, const std::string&amp; name, const std::string&amp; label,</span></span>
+<span id="L153"><span class="lineNum">     153</span>              :                                     const RowRange&amp; range, std::size_t&amp; cols, std::size_t expected_rows) const {</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">        1129 :         const Handle set(H5Dopen2(group, name.c_str(), H5P_DEFAULT), H5Dclose);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">        1129 :         if (!set.valid()) fail(&quot;no dataset &quot; + label);</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">        1129 :         const Handle space(H5Dget_space(set.get()), H5Sclose);</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">        1129 :         std::size_t rows = 0;</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">        1129 :         shape(space, label, rows, cols);</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">        1129 :         if (rows != expected_rows)</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaUNC">           0 :             fail(label + &quot; has &quot; + std::to_string(rows) + &quot; rows, expected &quot; + std::to_string(expected_rows));</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">        1129 :         std::vector&lt;double&gt; values(range.count * cols);</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">        1129 :         if (values.empty()) return values;</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">        1129 :         const int rank        = H5Sget_simple_extent_ndims(space.get());</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">        1129 :         const hsize_t start[2] = {range.first, 0}, count[2] = {range.count, cols};</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">        1129 :         if (H5Sselect_hyperslab(space.get(), H5S_SELECT_SET, start, nullptr, count, nullptr) &lt; 0)</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaUNC">           0 :             fail(&quot;cannot select rows of &quot; + label);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">        1129 :         const Handle memory(H5Screate_simple(rank, count, nullptr), H5Sclose);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">        1129 :         if (H5Dread(set.get(), H5T_NATIVE_DOUBLE, memory.get(), space.get(), H5P_DEFAULT, values.data()) &lt; 0)</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaUNC">           0 :             fail(&quot;cannot read &quot; + label + &quot; as numbers&quot;);</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">        1129 :         return values;</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">        3387 :     }</span></span>
+<span id="L172"><span class="lineNum">     172</span>              : </span>
+<span id="L173"><span class="lineNum">     173</span>              :     /// A string attribute, fixed-length or variable-length.</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">         181 :     std::string stringAttribute(hid_t object, const char* name) const {</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">         181 :         const Handle attr(H5Aopen(object, name, H5P_DEFAULT), H5Aclose);</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">         181 :         if (!attr.valid()) fail(std::string(&quot;no VTKHDF attribute &quot;) + name);</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">         181 :         const Handle type(H5Aget_type(attr.get()), H5Tclose);</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">         181 :         const Handle space(H5Aget_space(attr.get()), H5Sclose);</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">         181 :         if (!type.valid() || !space.valid() || H5Sget_simple_extent_npoints(space.get()) != 1)</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaUNC">           0 :             fail(std::string(&quot;VTKHDF attribute &quot;) + name + &quot; is not a single string&quot;);</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">         181 :         if (H5Tget_class(type.get()) != H5T_STRING) fail(std::string(&quot;VTKHDF attribute &quot;) + name + &quot; is not a string&quot;);</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">         181 :         if (H5Tis_variable_str(type.get()) &gt; 0) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           4 :             char* value = nullptr;</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">           4 :             const Handle mem(H5Tcopy(H5T_C_S1), H5Tclose);</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">           4 :             H5Tset_size(mem.get(), H5T_VARIABLE);</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">           4 :             if (H5Aread(attr.get(), mem.get(), &amp;value) &lt; 0) fail(std::string(&quot;cannot read attribute &quot;) + name);</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">           8 :             std::string out = value ? value : &quot;&quot;;</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           4 :             H5free_memory(value);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">           4 :             return out;</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           8 :         }</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">         177 :         const std::size_t size = H5Tget_size(type.get());</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">         177 :         std::string out(size, '\0');</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">         177 :         if (H5Aread(attr.get(), type.get(), out.data()) &lt; 0) fail(std::string(&quot;cannot read attribute &quot;) + name);</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">         177 :         return out.substr(0, out.find('\0'));</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">         720 :     }</span></span>
+<span id="L196"><span class="lineNum">     196</span>              : </span>
+<span id="L197"><span class="lineNum">     197</span>              :     /// The names of a group's links, in name order.</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">         181 :     std::vector&lt;std::string&gt; linkNames(hid_t group, const std::string&amp; label) const {</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">         181 :         H5G_info_t info{};</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">         181 :         if (H5Gget_info(group, &amp;info) &lt; 0) fail(&quot;cannot list &quot; + label);</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">         181 :         std::vector&lt;std::string&gt; names;</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">        1816 :         for (hsize_t k = 0; k &lt; info.nlinks; ++k) {</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">        1635 :             const ssize_t size = H5Lget_name_by_idx(group, &quot;.&quot;, H5_INDEX_NAME, H5_ITER_INC, k, nullptr, 0, H5P_DEFAULT);</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">        1635 :             if (size &lt; 0) fail(&quot;cannot list &quot; + label);</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">        1635 :             std::string name(static_cast&lt;std::size_t&gt;(size) + 1, '\0');</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">        1635 :             if (H5Lget_name_by_idx(group, &quot;.&quot;, H5_INDEX_NAME, H5_ITER_INC, k, name.data(), name.size(), H5P_DEFAULT) &lt; 0)</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaUNC">           0 :                 fail(&quot;cannot list &quot; + label);</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">        1635 :             name.resize(static_cast&lt;std::size_t&gt;(size));</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">        1635 :             names.push_back(std::move(name));</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">        1635 :         }</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">         181 :         return names;</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaUNC">           0 :     }</span></span>
+<span id="L213"><span class="lineNum">     213</span>              : };</span>
+<span id="L214"><span class="lineNum">     214</span>              : </span>
+<span id="L215"><span class="lineNum">     215</span>              : }  // namespace</span>
+<span id="L216"><span class="lineNum">     216</span>              : </span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">         174 : std::size_t countVTKHDFPoints(const std::string&amp; path) { return Reader(path).count(); }</span></span>
+<span id="L218"><span class="lineNum">     218</span>              : </span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">          96 : PointCloud readVTKHDF(const std::string&amp; path, std::optional&lt;RowRange&gt; rows) { return Reader(path).read(rows); }</span></span>
+<span id="L220"><span class="lineNum">     220</span>              : </span>
+<span id="L221"><span class="lineNum">     221</span>              : }  // namespace sphiros::io</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

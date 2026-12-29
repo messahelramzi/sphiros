@@ -1,0 +1,11 @@
+<map id="sphiros::Gaussian::sigma" name="sphiros::Gaussian::sigma">
+<area shape="rect" id="Node000001" title="1 / Z_D: Z_1 = √π erf 3, Z_2 = π (1 − e⁻⁹), Z_3 = π^{3/2} erf 3 − 6π e⁻⁹ (erf is not constexpr,..." alt="" coords="392,69,537,109"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1Gaussian.html#a2d4112f29bf5664c2b653534aa270021" title="σ_D exp(−q²) inside the support (r &lt; κh), exactly 0 at and beyond it." alt="" coords="199,69,344,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="378,92,345,92,345,87,378,87"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1Gaussian.html#ab9d50c125936dc1c9b18ffcb5c32a05a" title="∂W/∂h = σ_D / h^{D+1} · exp(−q²) (2q² − D), for the grad&#45;h factor Ω." alt="" coords="5,5,151,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="196,67,138,48,140,43,198,62"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1Gaussian.html#ac5181b814af2e6b997e65e1dabe53a84" title="F of ∇W = F · x_ij: −2 σ_D / h^{D+2} · exp(−q²)." alt="" coords="5,69,151,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="185,92,151,92,151,87,185,87"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1Gaussian.html#a78509387fbd1759000f99f9eb40a3cc1" title="W at distance r with smoothing length h; exactly 0 for r ≥ 3h." alt="" coords="5,133,151,173"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="198,116,140,136,138,131,196,111"/>
+</map>

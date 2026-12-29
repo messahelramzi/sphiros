@@ -1,0 +1,57 @@
+``particles``
+=============
+
+The ``Particles<D>`` store, the field descriptors, the (Part, cell) sort and the host ``PointCloud``.
+
+``particles/field_descriptors.hpp``
+-----------------------------------
+
+.. doxygenenum:: sphiros::FieldClass
+
+.. doxygenenum:: sphiros::HaloPoint
+
+.. doxygenenum:: sphiros::OutputFlag
+
+.. doxygenenum:: sphiros::FieldGroup
+
+.. doxygenenum:: sphiros::FieldKind
+
+.. doxygenenum:: sphiros::FieldId
+
+.. doxygenstruct:: sphiros::FieldDescriptor
+
+.. doxygenfunction:: sphiros::inCheckpoint
+
+.. doxygenvariable:: sphiros::kFieldCount
+
+.. doxygenvariable:: sphiros::kFieldDescriptors
+
+.. doxygenfunction:: sphiros::descriptor
+
+.. doxygenfunction:: sphiros::descriptorsIndexedById
+
+``particles/field_rows.hpp``
+----------------------------
+
+.. doxygenfunction:: sphiros::rowComponents
+
+.. doxygenfunction:: sphiros::rowElement
+
+``particles/particles.hpp``
+---------------------------
+
+.. doxygenstruct:: sphiros::ParticleOptions
+
+.. doxygenstruct:: sphiros::ParticleFields
+
+.. doxygenclass:: sphiros::Particles
+
+``particles/point_cloud.hpp``
+-----------------------------
+
+.. doxygenstruct:: sphiros::PointCloud
+
+``particles/sort_by_part_and_cell.hpp``
+---------------------------------------
+
+.. doxygenfunction:: sphiros::sortByPartAndCell

@@ -1,0 +1,5 @@
+<map id="sphiros::CheckpointWriter::nextMultiple" name="sphiros::CheckpointWriter::nextMultiple">
+<area shape="rect" id="Node000001" title="The k of the first multiple kτ after t." alt="" coords="5,5,196,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1CheckpointWriter.html#a52325ec4f8ef109fd026301a45f7933d" title="The tolerance on t when comparing it with a multiple of τ: 1e&#45;9 τ." alt="" coords="244,5,435,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,23,230,23,230,28,196,28"/>
+</map>

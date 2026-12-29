@@ -1,0 +1,14 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::parseEvery" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::parseEvery">
+<area shape="rect" id="Node000001" title="The every of output or checkpoint." alt="" coords="491,81,685,136"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="629,70,614,63,588,60,566,62,552,67,546,73,546,81,541,81,541,71,549,62,565,57,588,55,615,58,631,66"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ac334cf3772fd5354b6bae1b73342c1cc" title="checkpoint." alt="" coords="248,29,443,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="477,88,442,80,443,75,478,82"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a3d86fb585c23b69f7e6e8ea1cf26d848" title="output." alt="" coords="248,132,443,187"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="478,134,443,142,442,136,477,129"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="386,18,371,11,345,8,324,10,310,15,303,21,303,29,298,29,298,19,307,10,323,5,345,3,373,6,388,14"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="5,81,200,136"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="235,83,201,90,200,85,234,78"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="143,70,129,63,103,60,81,62,67,67,61,73,61,81,55,81,56,71,64,62,80,57,103,55,130,58,146,66"/>
+<area shape="poly" id="edge8_Node000004_Node000003" title=" " alt="" coords="234,139,200,132,201,126,235,134"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="386,121,371,114,345,111,324,113,310,117,303,124,303,132,298,132,298,122,307,113,323,107,345,105,373,108,388,116"/>
+</map>

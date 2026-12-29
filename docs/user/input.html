@@ -1,0 +1,2071 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input reference &mdash; SPHiros documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=fd215c22" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Output and visualisation" href="output.html" />
+    <link rel="prev" title="Running" href="running.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            SPHiros
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">User guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="install.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="install.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="install.html#building">Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="install.html#build-options">Build options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="install.html#checking-the-build">Checking the build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="install.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html">Quick start: the Sod shock tube</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#the-input">The input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#running-it">Running it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#looking-at-it">Looking at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart.html#continuing-it">Continuing it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="running.html">Running</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="running.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="running.html#parallel-runs">Parallel runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="running.html#what-it-prints">What it prints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="running.html#errors">Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Input reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#a-complete-file">A complete file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#simulation">simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#eos">eos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#material-models">material_models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parts">parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#particles">particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#solver">solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#time-integration">time_integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#boundaries">boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#output">output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checkpoint">checkpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="output.html">Output and visualisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="output.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="output.html#layout">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="output.html#paraview">ParaView</a></li>
+<li class="toctree-l3"><a class="reference internal" href="output.html#python">Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="checkpoint.html">Checkpoint and restart</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="checkpoint.html#writing-checkpoints">Writing checkpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checkpoint.html#restarting">Restarting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="checkpoint.html#debugging-a-collapsing-run">Debugging a collapsing run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="examples.html#the-examples">The examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples.html#test-inputs">Test inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="examples.html#validation-inputs">Validation inputs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/equations.html">Governing equations and their discretisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#the-euler-equations">The Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#equations-of-state">Equations of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#smoothing-length">Smoothing length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#the-grad-h-correction">The grad-h correction Ω</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#density-and-momentum-the-three-discretisations">Density and momentum: the three discretisations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#energy">Energy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#the-viscous-stress">The viscous stress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#several-parts">Several Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#density-initialiser">Density initialiser</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/kernels.html">Kernels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kernels.html#gaussian-gaussian">Gaussian (<code class="docutils literal notranslate"><span class="pre">gaussian</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kernels.html#cubic-spline-cubic-spline">Cubic spline (<code class="docutils literal notranslate"><span class="pre">cubic_spline</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kernels.html#neighbours">Neighbours</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/dissipation.html">Artificial dissipation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/dissipation.html#the-viscosity-s-direction">The viscosity’s direction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/dissipation.html#the-time-step-bound">The time-step bound</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/time_integration.html">Time integration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/time_integration.html#the-leapfrog">The leapfrog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/time_integration.html#the-time-step">The time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/time_integration.html#the-rate-evaluation">The rate evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/parallel.html">Parallelism, neighbours and boundaries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/parallel.html#particles">Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/parallel.html#neighbour-search">Neighbour search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/parallel.html#mpi">MPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/parallel.html#boundaries">Boundaries</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../validation/index.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/one_d.html">One-dimensional shock tubes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#sod-examples-sod-yaml">Sod (<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-01-airair">Case 01: air–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-02-waterwater">Case 02: water–water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-03-waterair">Case 03: water–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-04-explosiveair">Case 04: explosive–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-05-explosivewater-tait">Case 05: explosive–water (Tait)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-06-explosivewater-miegruneisen">Case 06: explosive–water (Mie–Grüneisen)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-07-water-cavitation">Case 07: water cavitation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#findings">Findings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/two_d.html">Two-dimensional cases</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../validation/two_d.html#planar-sod">Planar Sod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/two_d.html#sedovtaylor-blast-wave">Sedov–Taylor blast wave</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/two_d.html#findings">Findings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/viscous.html">Viscous flows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../validation/viscous.html#viscous-shear-layer">Viscous shear layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/viscous.html#couette-flow">Couette flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/viscous.html#taylorgreen-vortex">Taylor–Green vortex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/viscous.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/exact.html">Exact solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../validation/exact.html#the-riemann-problem-riemann-py">The Riemann problem (<code class="docutils literal notranslate"><span class="pre">riemann.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/exact.html#the-riemann-problem-for-any-eos-riemann-eos-py">The Riemann problem for any EOS (<code class="docutils literal notranslate"><span class="pre">riemann_eos.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/exact.html#sedovtaylor-sedov-py">Sedov–Taylor (<code class="docutils literal notranslate"><span class="pre">sedov.py</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/reproducibility.html">Reproducibility and restart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/index.html#running-the-suite">Running the suite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/index.html#the-l1-error">The L1 error</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developer/index.html">Developer guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/architecture.html">Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#modules">Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#data">Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#a-step">A step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#decisions">Decisions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-output-field">Adding an output field</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#running-them">Running them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#writing-tests">Writing tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#validation-baselines">Validation baselines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#coverage">Coverage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#labels-and-the-cuda-check">Labels and the CUDA check</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/documentation.html">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/cpp_reference.html">C++ reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/cpp_reference.html#writing-the-comments">Writing the comments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../standards/device-code.html">Device-code standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#rules-must-a-review-blocks-on-them">Rules (MUST: a review blocks on them)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#guidance-should-flagged-not-blocking">Guidance (SHOULD: flagged, not blocking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#mechanical-enforcement">Mechanical enforcement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#ci">CI</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/decisions.html">Architecture decision records</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/glossary.html">Glossary</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHiros</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/contributing.html">Contributing to Sphiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/contributing.html#how-to-contribute">How to Contribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/contributing.html#reporting-issues">Reporting Issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/contributing.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/common.html"><code class="docutils literal notranslate"><span class="pre">common</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-choices-hpp"><code class="docutils literal notranslate"><span class="pre">common/choices.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-dissipation-hpp"><code class="docutils literal notranslate"><span class="pre">common/dissipation.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-extension-type-hpp"><code class="docutils literal notranslate"><span class="pre">common/extension_type.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-params-hpp"><code class="docutils literal notranslate"><span class="pre">common/params.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-periodic-hpp"><code class="docutils literal notranslate"><span class="pre">common/periodic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-plane-pair-hpp"><code class="docutils literal notranslate"><span class="pre">common/plane_pair.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-real-hpp"><code class="docutils literal notranslate"><span class="pre">common/real.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-tensors-hpp"><code class="docutils literal notranslate"><span class="pre">common/tensors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-type-list-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_list.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-type-table-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_table.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/particles.html"><code class="docutils literal notranslate"><span class="pre">particles</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-field-descriptors-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_descriptors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-field-rows-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_rows.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-particles-hpp"><code class="docutils literal notranslate"><span class="pre">particles/particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-point-cloud-hpp"><code class="docutils literal notranslate"><span class="pre">particles/point_cloud.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-sort-by-part-and-cell-hpp"><code class="docutils literal notranslate"><span class="pre">particles/sort_by_part_and_cell.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/eos.html"><code class="docutils literal notranslate"><span class="pre">eos</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-burn-fraction-hpp"><code class="docutils literal notranslate"><span class="pre">eos/burn_fraction.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-eos-base-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-eos-types-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-ideal-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/ideal_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-jwl-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-jwl-isentropic-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl_isentropic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-mie-gruneisen-hpp"><code class="docutils literal notranslate"><span class="pre">eos/mie_gruneisen.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-stiffened-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/stiffened_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-tait-hpp"><code class="docutils literal notranslate"><span class="pre">eos/tait.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-water-phase-change-hpp"><code class="docutils literal notranslate"><span class="pre">eos/water_phase_change.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/material_models.html"><code class="docutils literal notranslate"><span class="pre">material_models</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-inviscid-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/inviscid.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-material-model-base-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-material-model-types-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-newtonian-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/newtonian.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/kernels.html"><code class="docutils literal notranslate"><span class="pre">kernels</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-cubic-spline-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/cubic_spline.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-gaussian-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/gaussian.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-kernel-base-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-kernel-types-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_types.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/neighbour_search.html"><code class="docutils literal notranslate"><span class="pre">neighbour_search</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/neighbour_search.html#neighbour-search-brute-force-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/brute_force_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/neighbour_search.html#neighbour-search-bvh-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/bvh_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/neighbour_search.html#neighbour-search-distributed-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/distributed_search.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/ghosts.html"><code class="docutils literal notranslate"><span class="pre">ghosts</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-ghost-refresh-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/ghost_refresh.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-mirror-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mirror_ghosts.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-mpi-halo-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mpi_halo.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-periodic-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/periodic_ghosts.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/spatial_solvers.html"><code class="docutils literal notranslate"><span class="pre">spatial_solvers</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/spatial_solvers.html#spatial-solvers-density-initialiser-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/density_initialiser.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/spatial_solvers.html#spatial-solvers-spatial-solver-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/spatial_solver.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/time_integrators.html"><code class="docutils literal notranslate"><span class="pre">time_integrators</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/time_integrators.html#time-integrators-leapfrog-hpp"><code class="docutils literal notranslate"><span class="pre">time_integrators/leapfrog.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/io.html"><code class="docutils literal notranslate"><span class="pre">io</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-reader-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-reader-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-staging-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_staging.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-writer-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-writer-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/input.html"><code class="docutils literal notranslate"><span class="pre">input</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/input.html#input-initial-particles-hpp"><code class="docutils literal notranslate"><span class="pre">input/initial_particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/input.html#input-parse-cpp"><code class="docutils literal notranslate"><span class="pre">input/parse.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/input.html#input-simulation-input-hpp"><code class="docutils literal notranslate"><span class="pre">input/simulation_input.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/driver.html"><code class="docutils literal notranslate"><span class="pre">driver</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-checkpoint-hpp"><code class="docutils literal notranslate"><span class="pre">driver/checkpoint.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-command-line-hpp"><code class="docutils literal notranslate"><span class="pre">driver/command_line.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-decomposition-hpp"><code class="docutils literal notranslate"><span class="pre">driver/decomposition.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-output-observer-hpp"><code class="docutils literal notranslate"><span class="pre">driver/output_observer.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-solver-config-hpp"><code class="docutils literal notranslate"><span class="pre">driver/solver_config.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-startup-hpp"><code class="docutils literal notranslate"><span class="pre">driver/startup.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-time-loop-hpp"><code class="docutils literal notranslate"><span class="pre">driver/time_loop.hpp</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">SPHiros</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">User guide</a></li>
+      <li class="breadcrumb-item active">Input reference</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="input-reference">
+<span id="id1"></span><h1>Input reference<a class="headerlink" href="#input-reference" title="Link to this heading"></a></h1>
+<p>A run is described by one YAML file, given on the command line (<a class="reference internal" href="running.html"><span class="doc">Running</span></a>). Parsing is
+<strong>strict</strong>: an unknown section or key, a missing required key, an unknown type name, a value of the
+wrong kind and a reference to a name that does not exist are all start-up errors. Every message names
+the file, the entry and the key, for example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sod.yaml: parts[1] &#39;right&#39;: eos: no EOS named &#39;air&#39;
+</pre></div>
+</div>
+<p>Every key the parser accepts is listed on this page, under its path in the file: <code class="docutils literal notranslate"><span class="pre">a.b</span></code> is key
+<code class="docutils literal notranslate"><span class="pre">b</span></code> of the map <code class="docutils literal notranslate"><span class="pre">a</span></code>, and <code class="docutils literal notranslate"><span class="pre">a[]</span></code> is an item of the list <code class="docutils literal notranslate"><span class="pre">a</span></code>. The test <code class="docutils literal notranslate"><span class="pre">docs_input_reference</span></code>
+fails if a key is missing here, or if this page documents one the parser does not accept.</p>
+<nav class="contents local" id="sections">
+<p class="topic-title">Sections</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#a-complete-file" id="id2">A complete file</a></p></li>
+<li><p><a class="reference internal" href="#conventions" id="id3">Conventions</a></p></li>
+<li><p><a class="reference internal" href="#simulation" id="id4">simulation</a></p></li>
+<li><p><a class="reference internal" href="#eos" id="id5">eos</a></p></li>
+<li><p><a class="reference internal" href="#material-models" id="id6">material_models</a></p></li>
+<li><p><a class="reference internal" href="#parts" id="id7">parts</a></p></li>
+<li><p><a class="reference internal" href="#particles" id="id8">particles</a></p></li>
+<li><p><a class="reference internal" href="#solver" id="id9">solver</a></p></li>
+<li><p><a class="reference internal" href="#time-integration" id="id10">time_integration</a></p></li>
+<li><p><a class="reference internal" href="#boundaries" id="id11">boundaries</a></p></li>
+<li><p><a class="reference internal" href="#output" id="id12">output</a></p></li>
+<li><p><a class="reference internal" href="#checkpoint" id="id13">checkpoint</a></p></li>
+</ul>
+</nav>
+<section id="a-complete-file">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">A complete file</a><a class="headerlink" href="#a-complete-file" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code>, the 1D Sod shock tube, uses every section:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1D Sod shock tube (spec §10, §15). Left state ρ = 1, p = 1; right state ρ = 0.125, p = 0.1; γ = 1.4.</span>
+<span class="c1"># States are given as density and internal energy, u = p / ((γ − 1) ρ): 2.5 on the left, 2.0 on the right.</span>
+<span class="c1"># Equal Particle masses: 400 Particles at spacing 0.00125 on the left, 50 at 0.01 on the right.</span>
+<span class="nt">simulation</span><span class="p">:</span><span class="w">       </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">sod</span><span class="p p-Indicator">,</span><span class="nt"> dimension</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> units</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;SI&quot;</span><span class="p p-Indicator">}</span>
+<span class="nt">eos</span><span class="p">:</span><span class="w">              </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">gas</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">IdealGas</span><span class="p p-Indicator">,</span><span class="nt"> gamma</span><span class="p">:</span><span class="w"> </span><span class="nv">1.4</span><span class="p p-Indicator">,</span><span class="nt"> pcutoff</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0e-6</span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="nt">material_models</span><span class="p">:</span><span class="w">  </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">inviscid</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Inviscid</span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="nt">parts</span><span class="p">:</span><span class="w">            </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">left</span><span class="p p-Indicator">,</span><span class="nt">  eos</span><span class="p">:</span><span class="w"> </span><span class="nv">gas</span><span class="p p-Indicator">,</span><span class="nt"> material_model</span><span class="p">:</span><span class="w"> </span><span class="nv">inviscid</span><span class="p p-Indicator">},</span>
+<span class="w">                    </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">right</span><span class="p p-Indicator">,</span><span class="nt"> eos</span><span class="p">:</span><span class="w"> </span><span class="nv">gas</span><span class="p p-Indicator">,</span><span class="nt"> material_model</span><span class="p">:</span><span class="w"> </span><span class="nv">inviscid</span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="nt">particles</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">lattice</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">part</span><span class="p">:</span><span class="w"> </span><span class="nv">left</span><span class="p p-Indicator">,</span><span class="nt">  box</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">0.0</span><span class="p p-Indicator">],</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.5</span><span class="p p-Indicator">]],</span><span class="nt"> spacing</span><span class="p">:</span><span class="w"> </span><span class="nv">0.00125</span><span class="p p-Indicator">,</span><span class="nt"> state</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">rho</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">,</span><span class="nt">   u</span><span class="p">:</span><span class="w"> </span><span class="nv">2.5</span><span class="p p-Indicator">,</span><span class="nt"> v</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">]}}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">part</span><span class="p">:</span><span class="w"> </span><span class="nv">right</span><span class="p p-Indicator">,</span><span class="nt"> box</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">0.5</span><span class="p p-Indicator">],</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.0</span><span class="p p-Indicator">]],</span><span class="nt"> spacing</span><span class="p">:</span><span class="w"> </span><span class="nv">0.01</span><span class="p p-Indicator">,</span><span class="nt">    state</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">rho</span><span class="p">:</span><span class="w"> </span><span class="nv">0.125</span><span class="p p-Indicator">,</span><span class="nt"> u</span><span class="p">:</span><span class="w"> </span><span class="nv">2.0</span><span class="p p-Indicator">,</span><span class="nt"> v</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">]}}</span>
+<span class="nt">solver</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">formulation</span><span class="p">:</span><span class="w">     </span><span class="l l-Scalar l-Scalar-Plain">compressible</span>
+<span class="w">  </span><span class="nt">discretisation</span><span class="p">:</span><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">number_density</span>
+<span class="w">  </span><span class="nt">kernel</span><span class="p">:</span><span class="w">          </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="nv">gaussian</span><span class="p p-Indicator">,</span><span class="nt"> eta</span><span class="p">:</span><span class="w"> </span><span class="nv">1.2</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">dissipation</span><span class="p">:</span><span class="w">     </span><span class="p p-Indicator">{</span><span class="nt">alpha_rho</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="nt"> beta_rho</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">,</span><span class="nt"> alpha_v</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">,</span><span class="nt"> beta_v</span><span class="p">:</span><span class="w"> </span><span class="nv">2.0</span><span class="p p-Indicator">,</span>
+<span class="nt">                    alpha_u</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="nt"> beta_u</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">,</span><span class="nt"> conductivity_across_parts</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">initial_density</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="nv">none</span><span class="p p-Indicator">}</span>
+<span class="nt">time_integration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">scheme</span><span class="p">:</span><span class="w"> </span><span class="nv">leapfrog</span><span class="p p-Indicator">,</span><span class="nt"> cfl</span><span class="p">:</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="nt"> end_time</span><span class="p">:</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">}</span>
+<span class="nt">boundaries</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">mirror_planes</span><span class="p">:</span><span class="w">  </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">point</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">],</span><span class="nt"> normal</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">-1.0</span><span class="p p-Indicator">],</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">slip</span><span class="p p-Indicator">},</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">point</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.0</span><span class="p p-Indicator">],</span><span class="nt"> normal</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.0</span><span class="p p-Indicator">],</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">slip</span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="nt">output</span><span class="p">:</span><span class="w">           </span><span class="p p-Indicator">{</span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="nv">out/sod</span><span class="p p-Indicator">,</span><span class="nt"> every</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="nv">0.01</span><span class="p p-Indicator">},</span><span class="nt"> fields</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">rho</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">u</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">v</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">h</span><span class="p p-Indicator">]}</span>
+<span class="nt">checkpoint</span><span class="p">:</span><span class="w">       </span><span class="p p-Indicator">{</span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="nv">chk/sod</span><span class="p p-Indicator">,</span><span class="nt"> every</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">steps</span><span class="p">:</span><span class="w"> </span><span class="nv">500</span><span class="p p-Indicator">},</span><span class="nt"> keep</span><span class="p">:</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="conventions">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Conventions</a><a class="headerlink" href="#conventions" title="Link to this heading"></a></h2>
+<p><strong>States are density and specific internal energy.</strong> Input never gives a pressure: the Part’s EOS
+computes it. To start from a pressure, convert it yourself; for an ideal gas
+<img class="math" src="../_images/math/588da316af348f147c58a4d63dab9aabb2f8b581.svg" alt="u = p / ((\gamma - 1)\rho)" style="vertical-align: -4px"/>.</p>
+<p><strong>Vectors have D components</strong>, D being <a class="reference internal" href="#confval-simulation.dimension"><code class="xref std std-confval docutils literal notranslate"><span class="pre">simulation.dimension</span></code></a>. A box is a pair of vectors
+<code class="docutils literal notranslate"><span class="pre">[[lo...],</span> <span class="pre">[hi...]]</span></code>. A vector of the wrong length is an error.</p>
+<p><strong>Units.</strong> SPHiros does no unit conversion: give every value in one consistent system.
+<a class="reference internal" href="#confval-simulation.units"><code class="xref std std-confval docutils literal notranslate"><span class="pre">simulation.units</span></code></a> is only a label, copied into the output.</p>
+<p><strong>Numbers.</strong> A real may be written as an integer (<code class="docutils literal notranslate"><span class="pre">1</span></code> for <code class="docutils literal notranslate"><span class="pre">1.0</span></code>); an integer key refuses
+<code class="docutils literal notranslate"><span class="pre">1.5</span></code>. Booleans are <code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
+</section>
+<section id="simulation">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">simulation</a><a class="headerlink" href="#simulation" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-simulation">
+<span class="sig-name descname"><span class="pre">simulation</span></span><a class="headerlink" href="#confval-simulation" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map, required</dd>
+</dl>
+<p>The Simulation’s identity and dimension.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-simulation.name">
+<span class="sig-name descname"><span class="pre">simulation.name</span></span><a class="headerlink" href="#confval-simulation.name" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>A name for the run. It is also the prefix of the checkpoint written when a run stops on
+<a class="reference internal" href="#confval-time_integration.dt_min"><code class="xref std std-confval docutils literal notranslate"><span class="pre">time_integration.dt_min</span></code></a> without a <a class="reference internal" href="#confval-checkpoint"><code class="xref std std-confval docutils literal notranslate"><span class="pre">checkpoint</span></code></a> section
+(<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_checkpoint</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-simulation.dimension">
+<span class="sig-name descname"><span class="pre">simulation.dimension</span></span><a class="headerlink" href="#confval-simulation.dimension" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">integer, required</dd>
+</dl>
+<p>The spatial dimension D: <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code> or <code class="docutils literal notranslate"><span class="pre">3</span></code>. Never inferred from the Particles. An executable
+built with a reduced <code class="docutils literal notranslate"><span class="pre">SPHIROS_DIMENSIONS</span></code> refuses the others (<a class="reference internal" href="install.html"><span class="doc">Installation</span></a>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-simulation.units">
+<span class="sig-name descname"><span class="pre">simulation.units</span></span><a class="headerlink" href="#confval-simulation.units" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">empty</dd>
+</dl>
+<p>A free-text label for the unit system (<code class="docutils literal notranslate"><span class="pre">&quot;SI&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cgs&quot;</span></code>), written to the <code class="docutils literal notranslate"><span class="pre">Units</span></code> attribute of
+every output file. Nothing is converted.</p>
+</dd></dl>
+
+</section>
+<section id="eos">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">eos</a><a class="headerlink" href="#eos" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos">
+<span class="sig-name descname"><span class="pre">eos</span></span><a class="headerlink" href="#confval-eos" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">list of maps, required</dd>
+</dl>
+<p>The equations of state, each a named instance that Parts refer to by name. Several Parts may
+share one instance.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.name">
+<span class="sig-name descname"><span class="pre">eos[].name</span></span><a class="headerlink" href="#confval-eos-.name" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The instance’s name, unique among the EOS.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.type">
+<span class="sig-name descname"><span class="pre">eos[].type</span></span><a class="headerlink" href="#confval-eos-.type" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The EOS type. The parameters it accepts are below; any other key is an error.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">IdealGas</span></code></dt><dd><p><img class="math" src="../_images/math/3e1063a36893a5e1b29b701a92bc3deab97a9d02.svg" alt="p = (\gamma - 1)\rho u" style="vertical-align: -4px"/>, clamped below at <code class="docutils literal notranslate"><span class="pre">pcutoff</span></code>;
+<img class="math" src="../_images/math/f901c82838e296353bc8179b55088592a63d679d.svg" alt="c = \sqrt{\gamma p / \rho}" style="vertical-align: -5px"/>. Parameters <code class="docutils literal notranslate"><span class="pre">gamma</span></code> (required) and <code class="docutils literal notranslate"><span class="pre">pcutoff</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">StiffenedGas</span></code></dt><dd><p><img class="math" src="../_images/math/67286c34ad9a86938aecbf32f7a9b31b616aa181.svg" alt="p = (\gamma - 1)\rho u - \gamma p_\infty" style="vertical-align: -4px"/>, clamped below at <code class="docutils literal notranslate"><span class="pre">pcutoff</span></code>;
+<img class="math" src="../_images/math/363c8488cf4fe9c6dd82b9c40fa5931b1ae42e15.svg" alt="c = \sqrt{\gamma (p + p_\infty) / \rho}" style="vertical-align: -5px"/>. Parameters <code class="docutils literal notranslate"><span class="pre">gamma</span></code> and <code class="docutils literal notranslate"><span class="pre">pinf</span></code> (required)
+and <code class="docutils literal notranslate"><span class="pre">pcutoff</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Tait</span></code></dt><dd><p>A weakly compressible liquid, <img class="math" src="../_images/math/3d84af2792eff9e078cb286c8167278834e5d602.svg" alt="p = B\big((\rho/\rho_0)^\gamma - 1\big) + A" style="vertical-align: -6px"/>, clamped below at
+<code class="docutils literal notranslate"><span class="pre">pcutoff</span></code>; <img class="math" src="../_images/math/27cb10a9e0fc118a00fa9aad2375c9d89deec428.svg" alt="c = \sqrt{\gamma B (\rho/\rho_0)^\gamma / \rho}" style="vertical-align: -5px"/>. Barotropic: p does not depend
+on u. Parameters <code class="docutils literal notranslate"><span class="pre">rho0</span></code>, <code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma</span></code> (required), <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">pcutoff</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">JWL</span></code></dt><dd><p>Detonation products, <img class="math" src="../_images/math/9bea31eda7a940c1077266bb9f3e34e00b0eb09e.svg" alt="p = F\,\big(A(1 - \tfrac{\omega}{R_1 V})e^{-R_1 V}
++ B(1 - \tfrac{\omega}{R_2 V})e^{-R_2 V} + \omega\rho u\big)" style="vertical-align: -8px"/> with <img class="math" src="../_images/math/3053604ebe8b5873f3fd78ca928fd654de05260c.svg" alt="V = \rho_0/\rho" style="vertical-align: -4px"/>, and F the
+burn fraction (<code class="docutils literal notranslate"><span class="pre">v_cj</span></code>). Parameters <code class="docutils literal notranslate"><span class="pre">rho0</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">R1</span></code>, <code class="docutils literal notranslate"><span class="pre">R2</span></code>, <code class="docutils literal notranslate"><span class="pre">omega</span></code>
+(required) and <code class="docutils literal notranslate"><span class="pre">v_cj</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code></dt><dd><p>Detonation products along the Chapman–Jouguet isentrope, <img class="math" src="../_images/math/7013f91b225ede196205bb78cecf275b874c263c.svg" alt="p = F\,\big(A e^{-R_1 V}
++ B e^{-R_2 V} + C V^{-(1+\omega)}\big)" style="vertical-align: -6px"/>. Barotropic. Parameters <code class="docutils literal notranslate"><span class="pre">rho0</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>,
+<code class="docutils literal notranslate"><span class="pre">R1</span></code>, <code class="docutils literal notranslate"><span class="pre">R2</span></code>, <code class="docutils literal notranslate"><span class="pre">omega</span></code> (required) and <code class="docutils literal notranslate"><span class="pre">v_cj</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code></dt><dd><p>A solid or liquid under shock, in LS-DYNA’s form with <img class="math" src="../_images/math/82425a3d4c14851ae54085a7d9ca7eaeb08e6638.svg" alt="\mu = \rho/\rho_0 - 1" style="vertical-align: -4px"/>: in
+compression <img class="math" src="../_images/math/82688760e3c2b8858b792f3fb3792be102c08cc7.svg" alt="p = \rho_0 c_0^2\mu\big(1 + (1 - \tfrac{\gamma_0}{2})\mu - \tfrac{a}{2}\mu^2\big)/D^2
++ (\gamma_0 + a\mu)\rho_0 u" style="vertical-align: -6px"/>, <img class="math" src="../_images/math/dd4a5f1aef1624491ef93a48d7b2771289586865.svg" alt="D = 1 - (S_1 - 1)\mu - S_2\tfrac{\mu^2}{1+\mu}
+- S_3\tfrac{\mu^3}{(1+\mu)^2}" style="vertical-align: -9px"/>; in tension <img class="math" src="../_images/math/ed90c3a4d9ac20bf275b77c2c39a823d3d36a261.svg" alt="p = \rho_0 c_0^2\mu + (\gamma_0 + a\mu)\rho_0 u" style="vertical-align: -4px"/>.
+Parameters <code class="docutils literal notranslate"><span class="pre">rho0</span></code>, <code class="docutils literal notranslate"><span class="pre">c0</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma0</span></code>, <code class="docutils literal notranslate"><span class="pre">S1</span></code> (required), <code class="docutils literal notranslate"><span class="pre">S2</span></code>, <code class="docutils literal notranslate"><span class="pre">S3</span></code> and <code class="docutils literal notranslate"><span class="pre">a</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code></dt><dd><p>Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, in SI units. The
+temperature T solves the energy balance at every evaluation; then
+<img class="math" src="../_images/math/511995b39ac298942c5d2fdec5c9550276220dd5.svg" alt="p = K_0\big((\rho/\rho_l)^{\gamma_l} - 1\big) + p_\text{sat}" style="vertical-align: -6px"/> in the liquid,
+<img class="math" src="../_images/math/1a464e8f909770b81258388c791c77294256b4be.svg" alt="p_\text{sat}(T)" style="vertical-align: -4px"/> in the mixture and <img class="math" src="../_images/math/eecf3d2b1f3dbcb4687ebfc4d400f1531311d742.svg" alt="(\gamma_v - 1)\rho C_v T" style="vertical-align: -4px"/> in the vapour, with
+the saturation curves of water. Every parameter has the reference’s default: give none for water.
+The output fields <code class="docutils literal notranslate"><span class="pre">temperature</span></code> and <code class="docutils literal notranslate"><span class="pre">void_fraction</span></code> show the state. Valid from 278 to 565 K.</p>
+</dd>
+</dl>
+<p>The formulas, the sound speeds and the reference parameter sets are in
+<a class="reference internal" href="../theory/equations.html"><span class="doc">Governing equations and their discretisation</span></a>. Every EOS works in the units of the input: give its parameters in
+the units of the states.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.gamma">
+<span class="sig-name descname"><span class="pre">eos[].gamma</span></span><a class="headerlink" href="#confval-eos-.gamma" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The ratio of specific heats γ (<code class="docutils literal notranslate"><span class="pre">IdealGas</span></code>, <code class="docutils literal notranslate"><span class="pre">StiffenedGas</span></code>); the exponent γ (<code class="docutils literal notranslate"><span class="pre">Tait</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.pinf">
+<span class="sig-name descname"><span class="pre">eos[].pinf</span></span><a class="headerlink" href="#confval-eos-.pinf" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The stiffening pressure <img class="math" src="../_images/math/b4c4f2ca5d8a8d44c90056a58bba56a636584960.svg" alt="p_\infty" style="vertical-align: -3px"/> (<code class="docutils literal notranslate"><span class="pre">StiffenedGas</span></code> only).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.pcutoff">
+<span class="sig-name descname"><span class="pre">eos[].pcutoff</span></span><a class="headerlink" href="#confval-eos-.pcutoff" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">0</span></code></dd>
+</dl>
+<p>The floor of the pressure: the EOS returns <img class="math" src="../_images/math/ea2400cb3f4ea3a45e784af4e0d995b118a585ac.svg" alt="\max(p, p_\text{cutoff})" style="vertical-align: -4px"/> (<code class="docutils literal notranslate"><span class="pre">IdealGas</span></code>,
+<code class="docutils literal notranslate"><span class="pre">StiffenedGas</span></code>, <code class="docutils literal notranslate"><span class="pre">Tait</span></code>). <code class="docutils literal notranslate"><span class="pre">Tait</span></code>’s sound speed is that of the unclamped pressure.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rho0">
+<span class="sig-name descname"><span class="pre">eos[].rho0</span></span><a class="headerlink" href="#confval-eos-.rho0" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The reference density <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> (<code class="docutils literal notranslate"><span class="pre">Tait</span></code>, <code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>); the explosive’s initial
+density (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>, <code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.A">
+<span class="sig-name descname"><span class="pre">eos[].A</span></span><a class="headerlink" href="#confval-eos-.A" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">0</span></code> for <code class="docutils literal notranslate"><span class="pre">Tait</span></code>; required for <code class="docutils literal notranslate"><span class="pre">JWL</span></code> and <code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code></dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">Tait</span></code>: the pressure at <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/>. <code class="docutils literal notranslate"><span class="pre">JWL</span></code>, <code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code>: the first pressure
+coefficient.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.B">
+<span class="sig-name descname"><span class="pre">eos[].B</span></span><a class="headerlink" href="#confval-eos-.B" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">Tait</span></code>: the stiffness. <code class="docutils literal notranslate"><span class="pre">JWL</span></code>, <code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code>: the second pressure coefficient.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.C">
+<span class="sig-name descname"><span class="pre">eos[].C</span></span><a class="headerlink" href="#confval-eos-.C" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The power-law coefficient (<code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.R1">
+<span class="sig-name descname"><span class="pre">eos[].R1</span></span><a class="headerlink" href="#confval-eos-.R1" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The first decay rate <img class="math" src="../_images/math/63c79260d29558d5c3a395f2900a180083dd7f53.svg" alt="R_1" style="vertical-align: -3px"/> (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>, <code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.R2">
+<span class="sig-name descname"><span class="pre">eos[].R2</span></span><a class="headerlink" href="#confval-eos-.R2" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The second decay rate <img class="math" src="../_images/math/e728c022b42a6a0d8d11f13d0b0c9de81284100b.svg" alt="R_2" style="vertical-align: -3px"/> (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>, <code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.omega">
+<span class="sig-name descname"><span class="pre">eos[].omega</span></span><a class="headerlink" href="#confval-eos-.omega" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The Grüneisen coefficient ω (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>, <code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.v_cj">
+<span class="sig-name descname"><span class="pre">eos[].v_cj</span></span><a class="headerlink" href="#confval-eos-.v_cj" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1</span></code></dd>
+</dl>
+<p>The relative volume <img class="math" src="../_images/math/32cbd91b7bde147c1abc2abe00f24e2b65603c4f.svg" alt="V_\text{CJ} = \rho_0/\rho_\text{CJ}" style="vertical-align: -4px"/> of the Chapman–Jouguet state, which
+turns on the burn fraction <img class="math" src="../_images/math/2827dbd5c61cee6d3273bcddc6076e79d92e9918.svg" alt="F = \min\big(\max\big((1 - V)/(1 - V_\text{CJ}),\ 0\big),\ 1\big)" style="vertical-align: -6px"/>
+(<code class="docutils literal notranslate"><span class="pre">JWL</span></code>, <code class="docutils literal notranslate"><span class="pre">JWLIsentropic</span></code>): the pressure is <img class="math" src="../_images/math/cfefbdd0fda49b3ccd4a1baa11c346a115422d29.svg" alt="F" style="vertical-align: 0px"/> times the products’, so the explosive takes
+up pressure as it is compressed and is fully burnt at <img class="math" src="../_images/math/de141a61f43a22d4eec63e5b52367a5d526504f5.svg" alt="V_\text{CJ}" style="vertical-align: -3px"/>. F follows the current
+density, with no history: an explosive that expands past <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> returns to F = 0. The
+default <code class="docutils literal notranslate"><span class="pre">1</span></code> (and any value from 1 up) turns it off, F = 1. Where F = 0, the density
+initialiser keeps the given u.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.c0">
+<span class="sig-name descname"><span class="pre">eos[].c0</span></span><a class="headerlink" href="#confval-eos-.c0" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The bulk sound speed <img class="math" src="../_images/math/94000293727447fcd5795272b1e3b79df9a523f4.svg" alt="c_0" style="vertical-align: -3px"/>, the intercept of the shock-velocity fit
+<img class="math" src="../_images/math/28a24c76cd8ab8526d38a014af422f1ead816880.svg" alt="U_s = c_0 + S_1 u_p + \dots" style="vertical-align: -5px"/> (<code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.gamma0">
+<span class="sig-name descname"><span class="pre">eos[].gamma0</span></span><a class="headerlink" href="#confval-eos-.gamma0" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The Grüneisen coefficient <img class="math" src="../_images/math/95ab11137d0b6d56f9af9452b7f49e26149010a8.svg" alt="\gamma_0" style="vertical-align: -3px"/> (<code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.S1">
+<span class="sig-name descname"><span class="pre">eos[].S1</span></span><a class="headerlink" href="#confval-eos-.S1" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The first slope of the shock-velocity fit (<code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.S2">
+<span class="sig-name descname"><span class="pre">eos[].S2</span></span><a class="headerlink" href="#confval-eos-.S2" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">0</span></code></dd>
+</dl>
+<p>The second coefficient of the shock-velocity fit (<code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.S3">
+<span class="sig-name descname"><span class="pre">eos[].S3</span></span><a class="headerlink" href="#confval-eos-.S3" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">0</span></code></dd>
+</dl>
+<p>The third coefficient of the shock-velocity fit (<code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.a">
+<span class="sig-name descname"><span class="pre">eos[].a</span></span><a class="headerlink" href="#confval-eos-.a" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">0</span></code></dd>
+</dl>
+<p>The first-order volume correction to <img class="math" src="../_images/math/95ab11137d0b6d56f9af9452b7f49e26149010a8.svg" alt="\gamma_0" style="vertical-align: -3px"/> (<code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>). With a &gt; 0 the Grüneisen
+factor <img class="math" src="../_images/math/55a6d69b5ca55e2aebf43bb485b932cda9982c0b.svg" alt="\gamma_0 + a\mu" style="vertical-align: -3px"/> falls to 0 in tension, at <img class="math" src="../_images/math/d03949a1ce5642eedb5743e7bd58f9cc00358b77.svg" alt="\mu = -\gamma_0/a" style="vertical-align: -4px"/> (ρ ≈ 0.963
+<img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> for the reference water, a = 3): there p stops depending on u, and below it c² may
+turn negative and is clamped at 0. Keep such a material out of deep tension, or use a = 0.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.gamma_v">
+<span class="sig-name descname"><span class="pre">eos[].gamma_v</span></span><a class="headerlink" href="#confval-eos-.gamma_v" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.327</span></code></dd>
+</dl>
+<p>The vapour’s ratio of heat capacities <img class="math" src="../_images/math/04b96c82b947612e2efb1bc03cac45a4521ef519.svg" alt="\gamma_v" style="vertical-align: -3px"/>. (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.Lv0">
+<span class="sig-name descname"><span class="pre">eos[].Lv0</span></span><a class="headerlink" href="#confval-eos-.Lv0" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">2.5013e6</span></code></dd>
+</dl>
+<p>The latent heat of vaporisation <img class="math" src="../_images/math/db6e43b9db596bf7a4c72be26b9cc4f961ebdabe.svg" alt="L_v" style="vertical-align: -3px"/> at <img class="math" src="../_images/math/df07fba87a22454171d103ff8673efa0c96d594a.svg" alt="T_0" style="vertical-align: -3px"/>, J/kg. (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.el0">
+<span class="sig-name descname"><span class="pre">eos[].el0</span></span><a class="headerlink" href="#confval-eos-.el0" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">617</span></code></dd>
+</dl>
+<p>The liquid’s specific internal energy <img class="math" src="../_images/math/aa0f11004c3ba4a8df31abc108fcdcfbbbd5aa63.svg" alt="e_{l0}" style="vertical-align: -3px"/> at <img class="math" src="../_images/math/df07fba87a22454171d103ff8673efa0c96d594a.svg" alt="T_0" style="vertical-align: -3px"/>, J/kg. (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.cv_v">
+<span class="sig-name descname"><span class="pre">eos[].cv_v</span></span><a class="headerlink" href="#confval-eos-.cv_v" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1410.8</span></code></dd>
+</dl>
+<p>The vapour’s heat capacity <img class="math" src="../_images/math/e4238f3aff7a791f7192d871f62419a9aede3bf8.svg" alt="C_v" style="vertical-align: -3px"/>, J/(kg K). (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.K0">
+<span class="sig-name descname"><span class="pre">eos[].K0</span></span><a class="headerlink" href="#confval-eos-.K0" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">3.3e8</span></code></dd>
+</dl>
+<p>The liquid’s stiffness <img class="math" src="../_images/math/bdac790e526cd5bf09bd3b363de1dbe55564d898.svg" alt="K_0" style="vertical-align: -3px"/>, Pa. (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.gamma_l">
+<span class="sig-name descname"><span class="pre">eos[].gamma_l</span></span><a class="headerlink" href="#confval-eos-.gamma_l" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">7.5</span></code></dd>
+</dl>
+<p>The liquid’s exponent <img class="math" src="../_images/math/b47c74d55b8ebbafcdb867b8022f5d245a80c1f9.svg" alt="\gamma_l" style="vertical-align: -3px"/>. (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.cv_l">
+<span class="sig-name descname"><span class="pre">eos[].cv_l</span></span><a class="headerlink" href="#confval-eos-.cv_l" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">4186</span></code></dd>
+</dl>
+<p>The liquid’s heat capacity <img class="math" src="../_images/math/bb08ef7afdfbfcea5c789ae0dbc6badac9aef5ce.svg" alt="C_l" style="vertical-align: -3px"/>, J/(kg K). (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.T0">
+<span class="sig-name descname"><span class="pre">eos[].T0</span></span><a class="headerlink" href="#confval-eos-.T0" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">273.15</span></code></dd>
+</dl>
+<p>The reference temperature <img class="math" src="../_images/math/df07fba87a22454171d103ff8673efa0c96d594a.svg" alt="T_0" style="vertical-align: -3px"/>, K, of the phases’ energies. (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.pc">
+<span class="sig-name descname"><span class="pre">eos[].pc</span></span><a class="headerlink" href="#confval-eos-.pc" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">2.2064e7</span></code></dd>
+</dl>
+<p>The critical pressure <img class="math" src="../_images/math/0350b31efdc668f965f098238ec2d503e10f37d9.svg" alt="p_c" style="vertical-align: -3px"/>, Pa. (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.Tc">
+<span class="sig-name descname"><span class="pre">eos[].Tc</span></span><a class="headerlink" href="#confval-eos-.Tc" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">647.096</span></code></dd>
+</dl>
+<p>The critical temperature <img class="math" src="../_images/math/6ed09004bf1fb0bfd15e761be92b57c460402354.svg" alt="T_c" style="vertical-align: -3px"/>, K. (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhoc">
+<span class="sig-name descname"><span class="pre">eos[].rhoc</span></span><a class="headerlink" href="#confval-eos-.rhoc" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">322</span></code></dd>
+</dl>
+<p>The critical density <img class="math" src="../_images/math/eb7f32e116154ef3e1fbf69e7373f4d0da92e15d.svg" alt="\rho_c" style="vertical-align: -3px"/>, kg/m³. (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>)</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.psat_a1">
+<span class="sig-name descname"><span class="pre">eos[].psat_a1</span></span><a class="headerlink" href="#confval-eos-.psat_a1" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-7.85823</span></code></dd>
+</dl>
+<p>Coefficient 1 of <img class="math" src="../_images/math/5a16644d921eb30a474b6773cf8c5c8b9b08308c.svg" alt="\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}" style="vertical-align: -5px"/>, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.psat_a2">
+<span class="sig-name descname"><span class="pre">eos[].psat_a2</span></span><a class="headerlink" href="#confval-eos-.psat_a2" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.83991</span></code></dd>
+</dl>
+<p>Coefficient 2 of <img class="math" src="../_images/math/5a16644d921eb30a474b6773cf8c5c8b9b08308c.svg" alt="\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}" style="vertical-align: -5px"/>, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.psat_a3">
+<span class="sig-name descname"><span class="pre">eos[].psat_a3</span></span><a class="headerlink" href="#confval-eos-.psat_a3" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-11.7811</span></code></dd>
+</dl>
+<p>Coefficient 3 of <img class="math" src="../_images/math/5a16644d921eb30a474b6773cf8c5c8b9b08308c.svg" alt="\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}" style="vertical-align: -5px"/>, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.psat_a4">
+<span class="sig-name descname"><span class="pre">eos[].psat_a4</span></span><a class="headerlink" href="#confval-eos-.psat_a4" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">22.6705</span></code></dd>
+</dl>
+<p>Coefficient 4 of <img class="math" src="../_images/math/5a16644d921eb30a474b6773cf8c5c8b9b08308c.svg" alt="\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}" style="vertical-align: -5px"/>, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.psat_a5">
+<span class="sig-name descname"><span class="pre">eos[].psat_a5</span></span><a class="headerlink" href="#confval-eos-.psat_a5" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-15.9393</span></code></dd>
+</dl>
+<p>Coefficient 5 of <img class="math" src="../_images/math/5a16644d921eb30a474b6773cf8c5c8b9b08308c.svg" alt="\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}" style="vertical-align: -5px"/>, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.psat_a6">
+<span class="sig-name descname"><span class="pre">eos[].psat_a6</span></span><a class="headerlink" href="#confval-eos-.psat_a6" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.77516</span></code></dd>
+</dl>
+<p>Coefficient 6 of <img class="math" src="../_images/math/5a16644d921eb30a474b6773cf8c5c8b9b08308c.svg" alt="\ln(p_\text{sat}/p_c) = (T_c/T)\sum_i a_i\theta^{m_i}" style="vertical-align: -5px"/>, m = (1, 1.5, 3, 3.5, 4, 7.5), θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhol_b1">
+<span class="sig-name descname"><span class="pre">eos[].rhol_b1</span></span><a class="headerlink" href="#confval-eos-.rhol_b1" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.99206</span></code></dd>
+</dl>
+<p>Coefficient 1 of <img class="math" src="../_images/math/70cd5fd84fb638c6c6528b25b62114bad4a4459f.svg" alt="\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}" style="vertical-align: -5px"/>, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhol_b2">
+<span class="sig-name descname"><span class="pre">eos[].rhol_b2</span></span><a class="headerlink" href="#confval-eos-.rhol_b2" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.10123</span></code></dd>
+</dl>
+<p>Coefficient 2 of <img class="math" src="../_images/math/70cd5fd84fb638c6c6528b25b62114bad4a4459f.svg" alt="\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}" style="vertical-align: -5px"/>, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhol_b3">
+<span class="sig-name descname"><span class="pre">eos[].rhol_b3</span></span><a class="headerlink" href="#confval-eos-.rhol_b3" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-0.512506</span></code></dd>
+</dl>
+<p>Coefficient 3 of <img class="math" src="../_images/math/70cd5fd84fb638c6c6528b25b62114bad4a4459f.svg" alt="\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}" style="vertical-align: -5px"/>, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhol_b4">
+<span class="sig-name descname"><span class="pre">eos[].rhol_b4</span></span><a class="headerlink" href="#confval-eos-.rhol_b4" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-1.75263</span></code></dd>
+</dl>
+<p>Coefficient 4 of <img class="math" src="../_images/math/70cd5fd84fb638c6c6528b25b62114bad4a4459f.svg" alt="\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}" style="vertical-align: -5px"/>, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhol_b5">
+<span class="sig-name descname"><span class="pre">eos[].rhol_b5</span></span><a class="headerlink" href="#confval-eos-.rhol_b5" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-45.4485</span></code></dd>
+</dl>
+<p>Coefficient 5 of <img class="math" src="../_images/math/70cd5fd84fb638c6c6528b25b62114bad4a4459f.svg" alt="\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}" style="vertical-align: -5px"/>, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhol_b6">
+<span class="sig-name descname"><span class="pre">eos[].rhol_b6</span></span><a class="headerlink" href="#confval-eos-.rhol_b6" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-6.75615e5</span></code></dd>
+</dl>
+<p>Coefficient 6 of <img class="math" src="../_images/math/70cd5fd84fb638c6c6528b25b62114bad4a4459f.svg" alt="\rho_l/\rho_c = 1 + \sum_i b_i\theta^{n_i}" style="vertical-align: -5px"/>, n = (1, 2, 5, 16, 43, 110)/3, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhov_c1">
+<span class="sig-name descname"><span class="pre">eos[].rhov_c1</span></span><a class="headerlink" href="#confval-eos-.rhov_c1" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-2.02957</span></code></dd>
+</dl>
+<p>Coefficient 1 of <img class="math" src="../_images/math/721f74b19cb9dfe1c59c7b333cc549558d96be13.svg" alt="\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}" style="vertical-align: -5px"/>, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhov_c2">
+<span class="sig-name descname"><span class="pre">eos[].rhov_c2</span></span><a class="headerlink" href="#confval-eos-.rhov_c2" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-2.68781</span></code></dd>
+</dl>
+<p>Coefficient 2 of <img class="math" src="../_images/math/721f74b19cb9dfe1c59c7b333cc549558d96be13.svg" alt="\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}" style="vertical-align: -5px"/>, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhov_c3">
+<span class="sig-name descname"><span class="pre">eos[].rhov_c3</span></span><a class="headerlink" href="#confval-eos-.rhov_c3" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-5.38107</span></code></dd>
+</dl>
+<p>Coefficient 3 of <img class="math" src="../_images/math/721f74b19cb9dfe1c59c7b333cc549558d96be13.svg" alt="\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}" style="vertical-align: -5px"/>, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhov_c4">
+<span class="sig-name descname"><span class="pre">eos[].rhov_c4</span></span><a class="headerlink" href="#confval-eos-.rhov_c4" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-17.3151</span></code></dd>
+</dl>
+<p>Coefficient 4 of <img class="math" src="../_images/math/721f74b19cb9dfe1c59c7b333cc549558d96be13.svg" alt="\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}" style="vertical-align: -5px"/>, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhov_c5">
+<span class="sig-name descname"><span class="pre">eos[].rhov_c5</span></span><a class="headerlink" href="#confval-eos-.rhov_c5" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-44.6384</span></code></dd>
+</dl>
+<p>Coefficient 5 of <img class="math" src="../_images/math/721f74b19cb9dfe1c59c7b333cc549558d96be13.svg" alt="\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}" style="vertical-align: -5px"/>, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-eos-.rhov_c6">
+<span class="sig-name descname"><span class="pre">eos[].rhov_c6</span></span><a class="headerlink" href="#confval-eos-.rhov_c6" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">-64.3486</span></code></dd>
+</dl>
+<p>Coefficient 6 of <img class="math" src="../_images/math/721f74b19cb9dfe1c59c7b333cc549558d96be13.svg" alt="\ln(\rho_v/\rho_c) = \sum_i c_i\theta^{k_i}" style="vertical-align: -5px"/>, k = (2, 4, 8, 18, 37, 71)/6, θ = 1 − T/T_c (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>).</p>
+</dd></dl>
+
+</section>
+<section id="material-models">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">material_models</a><a class="headerlink" href="#material-models" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-material_models">
+<span class="sig-name descname"><span class="pre">material_models</span></span><a class="headerlink" href="#confval-material_models" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">list of maps, required</dd>
+</dl>
+<p>The material models, named instances like the EOS. They give the deviatoric stress (zero for a
+fluid).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-material_models-.name">
+<span class="sig-name descname"><span class="pre">material_models[].name</span></span><a class="headerlink" href="#confval-material_models-.name" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The instance’s name, unique among the material models.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-material_models-.type">
+<span class="sig-name descname"><span class="pre">material_models[].type</span></span><a class="headerlink" href="#confval-material_models-.type" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The model type:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">Inviscid</span></code></dt><dd><p>An Euler fluid: no deviatoric stress. No parameters.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Newtonian</span></code></dt><dd><p>A Newtonian viscous fluid (the Navier–Stokes equations): τ = 2μ(D − ⅓ tr D I), with D the
+symmetric part of ∇v (<a class="reference internal" href="../theory/equations.html#theory-viscous-stress"><span class="std std-ref">The viscous stress</span></a>). Parameter <a class="reference internal" href="#confval-material_models-.mu"><code class="xref std std-confval docutils literal notranslate"><span class="pre">material_models[].mu</span></code></a>.
+The time step is also bounded by 0.125 h²ρ/μ.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-material_models-.mu">
+<span class="sig-name descname"><span class="pre">material_models[].mu</span></span><a class="headerlink" href="#confval-material_models-.mu" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">number ≥ 0, required</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">Newtonian</span></code>: the dynamic viscosity μ, in Pa·s for SI units. 0 gives an Euler fluid computed the Newtonian way.</p>
+</dd></dl>
+
+</section>
+<section id="parts">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">parts</a><a class="headerlink" href="#parts" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-parts">
+<span class="sig-name descname"><span class="pre">parts</span></span><a class="headerlink" href="#confval-parts" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">list of maps, required</dd>
+</dl>
+<p>The Parts: groups of Particles sharing an EOS instance and a material model. At least one is
+required. Particles carry their Part as <code class="docutils literal notranslate"><span class="pre">part_id</span></code>, the Part’s index in this list (from 0).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-parts-.name">
+<span class="sig-name descname"><span class="pre">parts[].name</span></span><a class="headerlink" href="#confval-parts-.name" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The Part’s name, unique among the Parts; <a class="reference internal" href="#confval-particles.lattice-.part"><code class="xref std std-confval docutils literal notranslate"><span class="pre">particles.lattice[].part</span></code></a> and
+<a class="reference internal" href="#confval-particles.file.part_map.-id-.part"><code class="xref std std-confval docutils literal notranslate"><span class="pre">particles.file.part_map.&lt;id&gt;.part</span></code></a> refer to it.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-parts-.eos">
+<span class="sig-name descname"><span class="pre">parts[].eos</span></span><a class="headerlink" href="#confval-parts-.eos" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The name of an <a class="reference internal" href="#confval-eos"><code class="xref std std-confval docutils literal notranslate"><span class="pre">eos</span></code></a> instance.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-parts-.material_model">
+<span class="sig-name descname"><span class="pre">parts[].material_model</span></span><a class="headerlink" href="#confval-parts-.material_model" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The name of a <a class="reference internal" href="#confval-material_models"><code class="xref std std-confval docutils literal notranslate"><span class="pre">material_models</span></code></a> instance.</p>
+</dd></dl>
+
+</section>
+<section id="particles">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">particles</a><a class="headerlink" href="#particles" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles">
+<span class="sig-name descname"><span class="pre">particles</span></span><a class="headerlink" href="#confval-particles" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map, required</dd>
+</dl>
+<p>The initial Particles: a list of lattice regions, a file, or both.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.lattice">
+<span class="sig-name descname"><span class="pre">particles.lattice</span></span><a class="headerlink" href="#confval-particles.lattice" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">list of maps</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none (give <code class="docutils literal notranslate"><span class="pre">lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code> or both)</dd>
+</dl>
+<p>Regular lattices, one per region. Each region fills its box with cubic cells of side
+<a class="reference internal" href="#confval-particles.lattice-.spacing"><code class="xref std std-confval docutils literal notranslate"><span class="pre">particles.lattice[].spacing</span></code></a>, one Particle at the centre of each cell, of mass
+<img class="math" src="../_images/math/a9da9609f42bc805bdbe9639ee3fd191100453e5.svg" alt="\rho\,\Delta x^D" style="vertical-align: -3px"/>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.lattice-.part">
+<span class="sig-name descname"><span class="pre">particles.lattice[].part</span></span><a class="headerlink" href="#confval-particles.lattice-.part" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The Part of the region’s Particles.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.lattice-.box">
+<span class="sig-name descname"><span class="pre">particles.lattice[].box</span></span><a class="headerlink" href="#confval-particles.lattice-.box" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">[[lo...], [hi...]], required</dd>
+</dl>
+<p>The region’s corners. Along every axis, hi must exceed lo, and hi − lo must be a whole number of
+spacings (to a relative 1e-9).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.lattice-.spacing">
+<span class="sig-name descname"><span class="pre">particles.lattice[].spacing</span></span><a class="headerlink" href="#confval-particles.lattice-.spacing" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0, required</dd>
+</dl>
+<p>The cell side <img class="math" src="../_images/math/ddb2b20835e37989371c421e517e9d9160ad24cd.svg" alt="\Delta x" style="vertical-align: 0px"/>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.lattice-.state">
+<span class="sig-name descname"><span class="pre">particles.lattice[].state</span></span><a class="headerlink" href="#confval-particles.lattice-.state" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map, required</dd>
+</dl>
+<p>The uniform initial state of the region.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.lattice-.state.rho">
+<span class="sig-name descname"><span class="pre">particles.lattice[].state.rho</span></span><a class="headerlink" href="#confval-particles.lattice-.state.rho" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0, required</dd>
+</dl>
+<p>The density ρ.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.lattice-.state.u">
+<span class="sig-name descname"><span class="pre">particles.lattice[].state.u</span></span><a class="headerlink" href="#confval-particles.lattice-.state.u" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real, required</dd>
+</dl>
+<p>The specific internal energy u.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.lattice-.state.v">
+<span class="sig-name descname"><span class="pre">particles.lattice[].state.v</span></span><a class="headerlink" href="#confval-particles.lattice-.state.v" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">vector</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">zero</dd>
+</dl>
+<p>The velocity.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.file">
+<span class="sig-name descname"><span class="pre">particles.file</span></span><a class="headerlink" href="#confval-particles.file" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none (give <code class="docutils literal notranslate"><span class="pre">lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code> or both)</dd>
+</dl>
+<p>Particles read from a VTKHDF <code class="docutils literal notranslate"><span class="pre">UnstructuredGrid</span></code> of vertex cells (the layout SPHiros writes,
+<a class="reference internal" href="output.html"><span class="doc">Output and visualisation</span></a>), by rank 0, then distributed. Its point data must hold <code class="docutils literal notranslate"><span class="pre">rho</span></code> and <code class="docutils literal notranslate"><span class="pre">u</span></code> (and may
+hold <code class="docutils literal notranslate"><span class="pre">v</span></code>, zero if absent) and an integer array naming each point’s Part. A pressure array is
+not read.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.file.path">
+<span class="sig-name descname"><span class="pre">particles.file.path</span></span><a class="headerlink" href="#confval-particles.file.path" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The file. A relative path is relative to the input file’s directory.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.file.part_field">
+<span class="sig-name descname"><span class="pre">particles.file.part_field</span></span><a class="headerlink" href="#confval-particles.file.part_field" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The name of the integer point-data array that holds each point’s file Part id.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.file.part_map">
+<span class="sig-name descname"><span class="pre">particles.file.part_map</span></span><a class="headerlink" href="#confval-particles.file.part_map" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map, required</dd>
+</dl>
+<p>Maps each file Part id (an integer key) to a Part and the mass of its Particles. At least one
+entry is required; a point whose id is not mapped is an error.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.file.part_map.-id-.part">
+<span class="sig-name descname"><span class="pre">particles.file.part_map.&lt;id&gt;.part</span></span><a class="headerlink" href="#confval-particles.file.part_map.-id-.part" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The Part the points with this id belong to.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-particles.file.part_map.-id-.mass">
+<span class="sig-name descname"><span class="pre">particles.file.part_map.&lt;id&gt;.mass</span></span><a class="headerlink" href="#confval-particles.file.part_map.-id-.mass" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0, required</dd>
+</dl>
+<p>The mass of each of those Particles. The mass is constant per Part: two ids mapped to one Part
+must give the same mass.</p>
+</dd></dl>
+
+</section>
+<section id="solver">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">solver</a><a class="headerlink" href="#solver" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver">
+<span class="sig-name descname"><span class="pre">solver</span></span><a class="headerlink" href="#confval-solver" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map, required</dd>
+</dl>
+<p>The spatial discretisation (<a class="reference internal" href="../theory/equations.html"><span class="doc">Governing equations and their discretisation</span></a>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.formulation">
+<span class="sig-name descname"><span class="pre">solver.formulation</span></span><a class="headerlink" href="#confval-solver.formulation" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">compressible</span></code></dd>
+</dl>
+<p>The formulation. Only <code class="docutils literal notranslate"><span class="pre">compressible</span></code> exists.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.discretisation">
+<span class="sig-name descname"><span class="pre">solver.discretisation</span></span><a class="headerlink" href="#confval-solver.discretisation" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">number_density</span></code></dd>
+</dl>
+<p>The SPH discretisation: <code class="docutils literal notranslate"><span class="pre">number_density</span></code>, <code class="docutils literal notranslate"><span class="pre">mass</span></code> or <code class="docutils literal notranslate"><span class="pre">volume</span></code>: the matched density equation,
+momentum equation and Ω mass factor (<a class="reference internal" href="../theory/equations.html"><span class="doc">Governing equations and their discretisation</span></a>), also used by the density
+initialiser. They differ only across Parts of different mass; the validation compares them
+(<a class="reference internal" href="../validation/index.html"><span class="doc">Validation</span></a>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.kernel">
+<span class="sig-name descname"><span class="pre">solver.kernel</span></span><a class="headerlink" href="#confval-solver.kernel" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map, required</dd>
+</dl>
+<p>The smoothing kernel (<a class="reference internal" href="../theory/kernels.html"><span class="doc">Kernels</span></a>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.kernel.type">
+<span class="sig-name descname"><span class="pre">solver.kernel.type</span></span><a class="headerlink" href="#confval-solver.kernel.type" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">gaussian</span></code> (support 3h, renormalised over it) or <code class="docutils literal notranslate"><span class="pre">cubic_spline</span></code> (support 2h).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.kernel.eta">
+<span class="sig-name descname"><span class="pre">solver.kernel.eta</span></span><a class="headerlink" href="#confval-solver.kernel.eta" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.2</span></code></dd>
+</dl>
+<p>The smoothing-length factor η: <img class="math" src="../_images/math/70ec023a5e4712978488d525411f76296135ecf0.svg" alt="h_i = \eta\,(m_i/\rho_i)^{1/D}" style="vertical-align: -4px"/>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.dissipation">
+<span class="sig-name descname"><span class="pre">solver.dissipation</span></span><a class="headerlink" href="#confval-solver.dissipation" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">the values listed under each key</dd>
+</dl>
+<p>The Price/Zisis artificial dissipation of density, momentum and energy
+(<a class="reference internal" href="../theory/dissipation.html"><span class="doc">Artificial dissipation</span></a>). Each key is optional. The α set the strengths and the β the
+signal velocities; a term with α = 0 is switched off.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.dissipation.alpha_rho">
+<span class="sig-name descname"><span class="pre">solver.dissipation.alpha_rho</span></span><a class="headerlink" href="#confval-solver.dissipation.alpha_rho" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">0.5</span></code></dd>
+</dl>
+<p>α<sub>ρ</sub>, artificial density diffusion, driven by the pressure difference.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.dissipation.beta_rho">
+<span class="sig-name descname"><span class="pre">solver.dissipation.beta_rho</span></span><a class="headerlink" href="#confval-solver.dissipation.beta_rho" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.0</span></code></dd>
+</dl>
+<p>β<sub>ρ</sub>, in the density term’s signal velocity.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.dissipation.alpha_v">
+<span class="sig-name descname"><span class="pre">solver.dissipation.alpha_v</span></span><a class="headerlink" href="#confval-solver.dissipation.alpha_v" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.0</span></code></dd>
+</dl>
+<p>α<sub>v</sub>, artificial viscosity.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.dissipation.beta_v">
+<span class="sig-name descname"><span class="pre">solver.dissipation.beta_v</span></span><a class="headerlink" href="#confval-solver.dissipation.beta_v" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">2.0</span></code></dd>
+</dl>
+<p>β<sub>v</sub>, in the viscosity’s signal velocity (and the CFL estimate’s).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.dissipation.alpha_u">
+<span class="sig-name descname"><span class="pre">solver.dissipation.alpha_u</span></span><a class="headerlink" href="#confval-solver.dissipation.alpha_u" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">0.5</span></code></dd>
+</dl>
+<p>α<sub>u</sub>, artificial conductivity.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.dissipation.beta_u">
+<span class="sig-name descname"><span class="pre">solver.dissipation.beta_u</span></span><a class="headerlink" href="#confval-solver.dissipation.beta_u" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.0</span></code></dd>
+</dl>
+<p>β<sub>u</sub>, in the conductivity’s signal velocity.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.dissipation.conductivity_across_parts">
+<span class="sig-name descname"><span class="pre">solver.dissipation.conductivity_across_parts</span></span><a class="headerlink" href="#confval-solver.dissipation.conductivity_across_parts" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">boolean</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">true</span></code></dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">false</span></code> drops the conductivity between Particles of different Parts.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.dissipation.viscosity">
+<span class="sig-name descname"><span class="pre">solver.dissipation.viscosity</span></span><a class="headerlink" href="#confval-solver.dissipation.viscosity" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">radial</span></code></dd>
+</dl>
+<p>The direction of the viscous force. <code class="docutils literal notranslate"><span class="pre">radial</span></code> projects it on the line between the Particles and
+conserves total energy in every dimension. <code class="docutils literal notranslate"><span class="pre">full</span></code> uses the full relative velocity: identical in 1D, but in 2D and 3D shear loses kinetic energy without
+heating (<a class="reference internal" href="../theory/dissipation.html#theory-viscosity"><span class="std std-ref">The viscosity’s direction</span></a>).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.initial_density">
+<span class="sig-name descname"><span class="pre">solver.initial_density</span></span><a class="headerlink" href="#confval-solver.initial_density" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">{method:</span> <span class="pre">none}</span></code></dd>
+</dl>
+<p>An optional start-up pass that replaces the given densities by kernel sums consistent with the
+smoothing lengths (<a class="reference internal" href="../theory/equations.html#theory-density-initialiser"><span class="std std-ref">Density initialiser</span></a>). It keeps each Particle’s initial pressure:
+u is recomputed from the EOS at the new density. It is skipped at a restart.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.initial_density.method">
+<span class="sig-name descname"><span class="pre">solver.initial_density.method</span></span><a class="headerlink" href="#confval-solver.initial_density.method" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">none</span></code> (no other key is accepted) or <code class="docutils literal notranslate"><span class="pre">summation</span></code>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.initial_density.shepard">
+<span class="sig-name descname"><span class="pre">solver.initial_density.shepard</span></span><a class="headerlink" href="#confval-solver.initial_density.shepard" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">boolean</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">true</span></code></dd>
+</dl>
+<p>With <code class="docutils literal notranslate"><span class="pre">summation</span></code>: apply the Shepard filter after the Newton solve.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.initial_density.tolerance">
+<span class="sig-name descname"><span class="pre">solver.initial_density.tolerance</span></span><a class="headerlink" href="#confval-solver.initial_density.tolerance" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.0e-10</span></code></dd>
+</dl>
+<p>With <code class="docutils literal notranslate"><span class="pre">summation</span></code>: the relative tolerance of the Newton solve for h.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-solver.initial_density.max_iterations">
+<span class="sig-name descname"><span class="pre">solver.initial_density.max_iterations</span></span><a class="headerlink" href="#confval-solver.initial_density.max_iterations" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">integer &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">50</span></code></dd>
+</dl>
+<p>With <code class="docutils literal notranslate"><span class="pre">summation</span></code>: the iteration limit. Not converging within it is a start-up error.</p>
+</dd></dl>
+
+</section>
+<section id="time-integration">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">time_integration</a><a class="headerlink" href="#time-integration" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-time_integration">
+<span class="sig-name descname"><span class="pre">time_integration</span></span><a class="headerlink" href="#confval-time_integration" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map, required</dd>
+</dl>
+<p>The time loop (<a class="reference internal" href="../theory/time_integration.html"><span class="doc">Time integration</span></a>). Give exactly one of
+<a class="reference internal" href="#confval-time_integration.dt"><code class="xref std std-confval docutils literal notranslate"><span class="pre">time_integration.dt</span></code></a> and <a class="reference internal" href="#confval-time_integration.cfl"><code class="xref std std-confval docutils literal notranslate"><span class="pre">time_integration.cfl</span></code></a>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-time_integration.scheme">
+<span class="sig-name descname"><span class="pre">time_integration.scheme</span></span><a class="headerlink" href="#confval-time_integration.scheme" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">leapfrog</span></code></dd>
+</dl>
+<p>The integrator. Only <code class="docutils literal notranslate"><span class="pre">leapfrog</span></code> (Liu’s leapfrog, with a variable time step) exists.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-time_integration.end_time">
+<span class="sig-name descname"><span class="pre">time_integration.end_time</span></span><a class="headerlink" href="#confval-time_integration.end_time" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0, required</dd>
+</dl>
+<p>The final time. The last step is shortened to land on it exactly, and the final state is
+evaluated and observed there.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-time_integration.dt">
+<span class="sig-name descname"><span class="pre">time_integration.dt</span></span><a class="headerlink" href="#confval-time_integration.dt" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none (give exactly one of <code class="docutils literal notranslate"><span class="pre">dt</span></code> and <code class="docutils literal notranslate"><span class="pre">cfl</span></code>)</dd>
+</dl>
+<p>A fixed time step.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-time_integration.cfl">
+<span class="sig-name descname"><span class="pre">time_integration.cfl</span></span><a class="headerlink" href="#confval-time_integration.cfl" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none (give exactly one of <code class="docutils literal notranslate"><span class="pre">dt</span></code> and <code class="docutils literal notranslate"><span class="pre">cfl</span></code>)</dd>
+</dl>
+<p>A variable time step: <img class="math" src="../_images/math/40608aa7c10aeefb28d0f4d2d12548e1f919b187.svg" alt="\Delta t = C \min_i h_i / v_{\text{sig},i}" style="vertical-align: -5px"/> over every Particle of
+every rank, C being this value. 0.3 is a safe choice.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-time_integration.max_steps">
+<span class="sig-name descname"><span class="pre">time_integration.max_steps</span></span><a class="headerlink" href="#confval-time_integration.max_steps" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">integer &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">no limit</dd>
+</dl>
+<p>Stop after this many steps, before <code class="docutils literal notranslate"><span class="pre">end_time</span></code> if need be.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-time_integration.dt_min">
+<span class="sig-name descname"><span class="pre">time_integration.dt_min</span></span><a class="headerlink" href="#confval-time_integration.dt_min" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">1.0e-30</span></code></dd>
+</dl>
+<p>A time step below this, or one that is not finite, stops the run with an error and a checkpoint
+of the state at the current time to restart from and debug (<a class="reference internal" href="checkpoint.html"><span class="doc">Checkpoint and restart</span></a>). The default only
+catches a collapsed step.</p>
+</dd></dl>
+
+</section>
+<section id="boundaries">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">boundaries</a><a class="headerlink" href="#boundaries" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-boundaries">
+<span class="sig-name descname"><span class="pre">boundaries</span></span><a class="headerlink" href="#confval-boundaries" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none (free boundaries)</dd>
+</dl>
+<p>The boundary conditions.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-boundaries.mirror_planes">
+<span class="sig-name descname"><span class="pre">boundaries.mirror_planes</span></span><a class="headerlink" href="#confval-boundaries.mirror_planes" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">list of maps</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none</dd>
+</dl>
+<p>Mirror planes: every Particle within a kernel support of a plane is reflected across it into a
+Ghost Particle, which closes the domain there. In 2D and 3D the corners where planes meet are
+mirrored too. Planes must be pairwise orthogonal or parallel.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-boundaries.mirror_planes-.point">
+<span class="sig-name descname"><span class="pre">boundaries.mirror_planes[].point</span></span><a class="headerlink" href="#confval-boundaries.mirror_planes-.point" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">vector, required</dd>
+</dl>
+<p>A point of the plane.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-boundaries.mirror_planes-.normal">
+<span class="sig-name descname"><span class="pre">boundaries.mirror_planes[].normal</span></span><a class="headerlink" href="#confval-boundaries.mirror_planes-.normal" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">vector, required</dd>
+</dl>
+<p>The plane’s outward normal, pointing out of the fluid. It is normalised to unit length; it must
+not be zero.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-boundaries.mirror_planes-.type">
+<span class="sig-name descname"><span class="pre">boundaries.mirror_planes[].type</span></span><a class="headerlink" href="#confval-boundaries.mirror_planes-.type" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">slip</span></code> reflects the normal velocity component (a free-slip wall); <code class="docutils literal notranslate"><span class="pre">stick</span></code> gives the ghost
+the opposite velocity (a no-slip wall), or <img class="math" src="../_images/math/bc01c0a8bb41c37f56c35fa9060bf94b737afc07.svg" alt="2\mathbf{v}_w - \mathbf{v}" style="vertical-align: -3px"/> for a moving wall.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-boundaries.mirror_planes-.velocity">
+<span class="sig-name descname"><span class="pre">boundaries.mirror_planes[].velocity</span></span><a class="headerlink" href="#confval-boundaries.mirror_planes-.velocity" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">vector</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">0 (a fixed wall)</dd>
+</dl>
+<p>A <code class="docutils literal notranslate"><span class="pre">stick</span></code> plane’s own velocity <img class="math" src="../_images/math/6a3531445a32b63d99c21bb4d3a26eaed690e3fd.svg" alt="\mathbf{v}_w" style="vertical-align: -3px"/>, which must be tangential to it: a moving
+no-slip wall, as the upper wall of Couette flow. A <code class="docutils literal notranslate"><span class="pre">slip</span></code> plane takes none. A moving wall may
+meet only <code class="docutils literal notranslate"><span class="pre">slip</span></code> planes whose normal is orthogonal to its velocity (elsewhere the corner image
+would depend on the order of the reflections).</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-boundaries.periodic">
+<span class="sig-name descname"><span class="pre">boundaries.periodic</span></span><a class="headerlink" href="#confval-boundaries.periodic" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">list of maps</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none</dd>
+</dl>
+<p>Periodic axes, one entry per axis. A Particle within a kernel support of either end of the range
+gets an image shifted by the period across it, and corner images where two periodic axes meet;
+Particles that leave the range re-enter at the other end. Mirror planes may close the other axes
+(periodic in x with walls in y), but no plane may cross a periodic axis. The range must be at least
+two kernel supports long (2κh_max), so that no Particle sees both a neighbour and its image; a run
+whose h grows past that stops with an error. Works on any number of ranks.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">boundaries</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">periodic</span><span class="p">:</span><span class="w">      </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">axis</span><span class="p">:</span><span class="w"> </span><span class="nv">x</span><span class="p p-Indicator">,</span><span class="nt"> range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.4</span><span class="p p-Indicator">]}</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">mirror_planes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">point</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">],</span><span class="nt"> normal</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-1.0</span><span class="p p-Indicator">],</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">stick</span><span class="p p-Indicator">},</span>
+<span class="w">                   </span><span class="p p-Indicator">{</span><span class="nt">point</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">],</span><span class="nt"> normal</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">],</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">stick</span><span class="p p-Indicator">,</span><span class="nt"> velocity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]}</span><span class="w"> </span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-boundaries.periodic-.axis">
+<span class="sig-name descname"><span class="pre">boundaries.periodic[].axis</span></span><a class="headerlink" href="#confval-boundaries.periodic-.axis" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> or <code class="docutils literal notranslate"><span class="pre">z</span></code>, one of the simulation’s dimensions; each axis at most once.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-boundaries.periodic-.range">
+<span class="sig-name descname"><span class="pre">boundaries.periodic[].range</span></span><a class="headerlink" href="#confval-boundaries.periodic-.range" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">[lo, hi], required</dd>
+</dl>
+<p>The period’s range along the axis, with hi &gt; lo; positions wrap into [lo, hi).</p>
+</dd></dl>
+
+</section>
+<section id="output">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">output</a><a class="headerlink" href="#output" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-output">
+<span class="sig-name descname"><span class="pre">output</span></span><a class="headerlink" href="#confval-output" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">no output</dd>
+</dl>
+<p>The output files (<a class="reference internal" href="output.html"><span class="doc">Output and visualisation</span></a>): one VTKHDF file per output time, <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;_NNNNNN.vtkhdf</span></code>,
+and the ParaView index <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;.vtkhdf.series</span></code>. Positions, <code class="docutils literal notranslate"><span class="pre">global_id</span></code> and <code class="docutils literal notranslate"><span class="pre">part_id</span></code> are
+always written.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-output.prefix">
+<span class="sig-name descname"><span class="pre">output.prefix</span></span><a class="headerlink" href="#confval-output.prefix" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The path prefix of the files, for example <code class="docutils literal notranslate"><span class="pre">out/sod</span></code>. Its directory is created.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-output.every">
+<span class="sig-name descname"><span class="pre">output.every</span></span><a class="headerlink" href="#confval-output.every" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map, required</dd>
+</dl>
+<p>When to write: exactly one of <a class="reference internal" href="#confval-output.every.steps"><code class="xref std std-confval docutils literal notranslate"><span class="pre">output.every.steps</span></code></a> and <a class="reference internal" href="#confval-output.every.time"><code class="xref std std-confval docutils literal notranslate"><span class="pre">output.every.time</span></code></a>.
+Both schedules include the initial state (step 0, time 0). The final state is written only if it
+falls on the schedule: choose <code class="docutils literal notranslate"><span class="pre">end_time</span></code> as a multiple of <a class="reference internal" href="#confval-output.every.time"><code class="xref std std-confval docutils literal notranslate"><span class="pre">output.every.time</span></code></a> to get
+it.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-output.every.steps">
+<span class="sig-name descname"><span class="pre">output.every.steps</span></span><a class="headerlink" href="#confval-output.every.steps" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">integer &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none (give exactly one of <code class="docutils literal notranslate"><span class="pre">steps</span></code> and <code class="docutils literal notranslate"><span class="pre">time</span></code>)</dd>
+</dl>
+<p>Write when the step number is a multiple of this.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-output.every.time">
+<span class="sig-name descname"><span class="pre">output.every.time</span></span><a class="headerlink" href="#confval-output.every.time" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none (give exactly one of <code class="docutils literal notranslate"><span class="pre">steps</span></code> and <code class="docutils literal notranslate"><span class="pre">time</span></code>)</dd>
+</dl>
+<p>Write at every multiple of this time. The time step is shortened to land on each of them exactly.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-output.fields">
+<span class="sig-name descname"><span class="pre">output.fields</span></span><a class="headerlink" href="#confval-output.fields" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">list of names</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">[v,</span> <span class="pre">rho,</span> <span class="pre">u,</span> <span class="pre">h,</span> <span class="pre">p,</span> <span class="pre">c,</span> <span class="pre">omega]</span></code></dd>
+</dl>
+<p>The point-data fields to write:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>Particle mass m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">v</span></code></p></td>
+<td><p>velocity</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rho</span></code></p></td>
+<td><p>density ρ</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">u</span></code></p></td>
+<td><p>specific internal energy u</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">h</span></code></p></td>
+<td><p>smoothing length h</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p</span></code></p></td>
+<td><p>pressure p (from the EOS)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">c</span></code></p></td>
+<td><p>sound speed c (from the EOS)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">omega</span></code></p></td>
+<td><p>the grad-h correction Ω</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dvdt</span></code></p></td>
+<td><p>acceleration</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">drhodt</span></code></p></td>
+<td><p>density rate</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dudt</span></code></p></td>
+<td><p>internal-energy rate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grad_v</span></code></p></td>
+<td><p>velocity gradient (when a material model needs it)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma_dev</span></code></p></td>
+<td><p>deviatoric stress (likewise)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">s</span></code></p></td>
+<td><p>evolved deviatoric stress (solids)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dsdt</span></code></p></td>
+<td><p>its rate (solids)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+<td><p>temperature T (from the EOS; 0 on Parts whose EOS has none)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">void_fraction</span></code></p></td>
+<td><p>void fraction α, 0 liquid, 1 vapour (likewise)</p></td>
+</tr>
+</tbody>
+</table>
+<p>A field that the run does not hold (<code class="docutils literal notranslate"><span class="pre">grad_v</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma_dev</span></code>, <code class="docutils literal notranslate"><span class="pre">s</span></code> and <code class="docutils literal notranslate"><span class="pre">dsdt</span></code> with only
+<code class="docutils literal notranslate"><span class="pre">Inviscid</span></code> Parts) is a start-up error. <code class="docutils literal notranslate"><span class="pre">temperature</span></code> and <code class="docutils literal notranslate"><span class="pre">void_fraction</span></code> are computed only
+for the writes, from each Part’s EOS (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code> knows them). They are held only when
+some Part’s EOS gives them: otherwise they are left out of the files, with a notice, and nothing
+is allocated for them.</p>
+</dd></dl>
+
+</section>
+<section id="checkpoint">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">checkpoint</a><a class="headerlink" href="#checkpoint" title="Link to this heading"></a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-checkpoint">
+<span class="sig-name descname"><span class="pre">checkpoint</span></span><a class="headerlink" href="#confval-checkpoint" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">no checkpoints</dd>
+</dl>
+<p>Checkpoints to restart from (<a class="reference internal" href="checkpoint.html"><span class="doc">Checkpoint and restart</span></a>): <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;_SSSSSSSS.vtkhdf</span></code>, SSSSSSSS being the
+step. A restart reproduces the uninterrupted run.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-checkpoint.prefix">
+<span class="sig-name descname"><span class="pre">checkpoint.prefix</span></span><a class="headerlink" href="#confval-checkpoint.prefix" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">string, required</dd>
+</dl>
+<p>The path prefix of the checkpoint files. Its directory is created.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-checkpoint.every">
+<span class="sig-name descname"><span class="pre">checkpoint.every</span></span><a class="headerlink" href="#confval-checkpoint.every" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">map, required</dd>
+</dl>
+<p>When to write: exactly one of <a class="reference internal" href="#confval-checkpoint.every.steps"><code class="xref std std-confval docutils literal notranslate"><span class="pre">checkpoint.every.steps</span></code></a> and
+<a class="reference internal" href="#confval-checkpoint.every.time"><code class="xref std std-confval docutils literal notranslate"><span class="pre">checkpoint.every.time</span></code></a>. No checkpoint is written at the initial time; checkpoints never
+shorten the time step.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-checkpoint.every.steps">
+<span class="sig-name descname"><span class="pre">checkpoint.every.steps</span></span><a class="headerlink" href="#confval-checkpoint.every.steps" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">integer &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none (give exactly one of <code class="docutils literal notranslate"><span class="pre">steps</span></code> and <code class="docutils literal notranslate"><span class="pre">time</span></code>)</dd>
+</dl>
+<p>Write at steps n, 2n, 3n, …</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-checkpoint.every.time">
+<span class="sig-name descname"><span class="pre">checkpoint.every.time</span></span><a class="headerlink" href="#confval-checkpoint.every.time" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">real &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">none (give exactly one of <code class="docutils literal notranslate"><span class="pre">steps</span></code> and <code class="docutils literal notranslate"><span class="pre">time</span></code>)</dd>
+</dl>
+<p>Write at the first step at or after each multiple of this time.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-checkpoint.keep">
+<span class="sig-name descname"><span class="pre">checkpoint.keep</span></span><a class="headerlink" href="#confval-checkpoint.keep" title="Link to this definition"></a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd">integer &gt; 0</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">2</span></code></dd>
+</dl>
+<p>How many of the latest checkpoints to keep; older ones of the prefix are deleted.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="running.html" class="btn btn-neutral float-left" title="Running" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="output.html" class="btn btn-neutral float-right" title="Output and visualisation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

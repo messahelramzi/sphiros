@@ -1,0 +1,9 @@
+<map id="sphiros::driver::detail::withDiscretisation" name="sphiros::driver::detail::withDiscretisation">
+<area shape="rect" id="Node000001" title="Dispatches on the input&#39;s discretisation, then on the integrator." alt="" coords="648,5,808,45"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1driver_1_1detail.html#a996b56a4c3fb39907704c08d27258136" title="Dispatches on the input&#39;s kernel (refusing one Built leaves out), then on the discretisation." alt="" coords="440,5,600,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="634,28,600,28,600,23,634,23"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1driver_1_1detail.html#a0e82e4677231574d23382d8351296d26" title="Dispatches dimension D, if Built has it, on to the kernel." alt="" coords="232,5,392,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="426,28,392,28,392,23,426,23"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1driver.html#a0c01c3c2d3ff24cdd33a4e4e1630276f" title="Calls f.template operator()&lt;D, Kernel, Discretisation, Integrator&gt;() for the input&#39;s choices." alt="" coords="5,13,184,38"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="218,28,184,28,184,23,218,23"/>
+</map>

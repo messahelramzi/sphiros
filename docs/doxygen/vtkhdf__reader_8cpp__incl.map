@@ -1,0 +1,32 @@
+<map id="io/vtkhdf_reader.cpp" name="io/vtkhdf_reader.cpp">
+<area shape="rect" id="Node000001" title="VTKHDF reading through the HDF5 C API (ADR 0010)." alt="" coords="513,5,668,31"/>
+<area shape="rect" id="Node000002" href="$vtkhdf__reader_8hpp.html" title="Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial&#45;Particle files and checkpoi..." alt="" coords="218,79,374,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="544,33,357,78,356,73,543,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="444,152,519,177"/>
+<area shape="poly" id="edge14_Node000001_Node000004" title=" " alt="" coords="582,32,539,80,498,141,493,138,535,77,578,29"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,225,64,251"/>
+<area shape="poly" id="edge15_Node000001_Node000006" title=" " alt="" coords="514,26,369,43,286,59,206,81,130,107,101,124,70,154,52,183,42,213,37,211,47,180,66,150,98,120,128,102,205,76,285,54,368,38,513,21"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="395,225,458,251"/>
+<area shape="poly" id="edge17_Node000001_Node000009" title=" " alt="" coords="592,32,575,99,558,141,533,179,504,204,472,222,469,218,501,200,529,176,553,138,570,97,586,30"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="594,79,657,104"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="599,30,616,65,611,67,594,32"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="681,79,743,104"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="612,28,682,69,679,74,609,33"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="768,79,835,104"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="625,28,756,72,754,77,624,33"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="859,79,919,104"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="642,28,847,76,845,81,641,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="93,225,163,251"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="218,99,189,106,160,117,134,132,113,153,107,167,107,182,117,212,112,214,102,183,102,166,108,151,131,128,158,112,187,101,217,94"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="327,102,439,145,438,149,325,107"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="333,152,419,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="311,102,355,141,351,145,307,106"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="220,107,159,124,128,138,100,154,71,183,49,215,45,212,66,180,97,150,126,133,157,119,219,101"/>
+<area shape="rect" id="Node000007" href="$point__cloud_8hpp.html" title="Host arrays of Particles as a file holds them (ADR 0010): io reads a VTKHDF file into a PointCloud,..." alt="" coords="123,152,309,177"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="285,106,241,145,237,141,281,102"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="204,179,155,219,151,214,200,175"/>
+<area shape="poly" id="edge9_Node000007_Node000006" title=" " alt="" coords="188,180,78,223,76,218,186,175"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="191,225,241,251"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="219,178,219,212,213,212,213,178"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="251,175,383,219,382,224,249,180"/>
+</map>

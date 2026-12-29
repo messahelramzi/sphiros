@@ -1,0 +1,24 @@
+<map id="sphiros::sortByPartAndCell" name="sphiros::sortByPartAndCell">
+<area shape="rect" id="Node000001" title="Permutes every field of the Owned Particles so they are ordered by part_id, then by the Morton code o..." alt="" coords="5,63,200,88"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#a6418afea26af14d39e28087f21702a9f" title="Interleaves the low bits bits of each coordinate, axis 0 the lowest: a Morton (Z&#45;order) code." alt="" coords="248,5,417,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,60,267,31,268,37,155,65"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="267,55,399,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,73,253,73,253,78,200,78"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#a06178d3cfd048b3ad94aa0e7aa45bc7e" title="Reorders the Owned Particles: the Particle in slot perm(i) moves to slot i, every allocated field tog..." alt="" coords="267,119,399,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="150,86,254,115,253,120,149,91"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="505,33,637,73"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="388,117,501,75,503,80,390,122"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1Particles.html#a62b4b7fc3402a1a68d31c3d13952970b" title="The View of field Id." alt="" coords="764,83,896,123"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="398,132,750,106,750,112,399,137"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="505,147,637,187"/>
+<area shape="poly" id="edge7_Node000004_Node000009" title=" " alt="" coords="399,144,492,155,491,161,399,150"/>
+<area shape="rect" id="Node000011" href="$namespacesphiros_1_1detail.html#a828c98e183135b112f1212d3a3d5d7c1" title="view(i, ...) = old view(perm(i), ...) for i in [0, n)." alt="" coords="465,212,677,237"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="374,157,466,197,496,206,495,211,464,202,372,162"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1Particles.html#ace2c6348bbf180c6ab1016a598c1d368" title="The View of field Id, checked against its descriptor&#39;s FieldKind." alt="" coords="983,115,1115,155"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="897,110,970,121,969,126,896,116"/>
+<area shape="rect" id="Node000010" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="764,147,896,187"/>
+<area shape="poly" id="edge8_Node000009_Node000010" title=" " alt="" coords="638,165,750,165,750,170,638,170"/>
+<area shape="poly" id="edge9_Node000010_Node000007" title=" " alt="" coords="896,155,969,144,970,150,897,160"/>
+<area shape="rect" id="Node000012" href="$namespacesphiros_1_1detail.html#ae51707faee344b30589d430e3c0102b0" title="A View of type V with rows rows; a rank&#45;2 dynamic View (history) also gets columns columns." alt="" coords="725,212,935,237"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="678,222,712,222,712,227,678,227"/>
+</map>

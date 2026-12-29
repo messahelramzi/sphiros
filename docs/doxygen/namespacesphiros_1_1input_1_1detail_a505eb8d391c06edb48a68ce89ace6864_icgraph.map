@@ -1,0 +1,10 @@
+<map id="sphiros::input::detail::eosHasThermoState" name="sphiros::input::detail::eosHasThermoState">
+<area shape="rect" id="Node000001" title="Whether the EOS type with tag tag knows T and α (hasThermoState)." alt="" coords="701,23,864,63"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output..." alt="" coords="487,23,653,63"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="687,46,653,46,653,41,687,41"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1input.html#a9e19485bf38b1aa23f633dfdada14639" title="Builds the initial Particles from the lattice regions and, when the input names one,..." alt="" coords="233,5,439,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="473,35,438,32,439,26,473,30"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="5,23,185,63"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="473,46,186,46,186,41,473,41"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,33,186,37,185,31,219,28"/>
+</map>

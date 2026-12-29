@@ -1,0 +1,9 @@
+<map id="sphiros::detail::mortonKey" name="sphiros::detail::mortonKey">
+<area shape="rect" id="Node000001" title="The Morton key of a point with coordinates already scaled to [0, 1]." alt="" coords="661,13,855,38"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ace8009d73e14c109472c7fb036f93e54" title="The Morton keys of the n first rows of x (host) over the box [lo, hi]." alt="" coords="413,13,613,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="647,28,614,28,614,23,647,23"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros.html#a28fdf83df56074c32e8705d13961b322" title="Distributes the Owned Particles of every rank of comm in equal space&#45;filling&#45;curve blocks." alt="" coords="233,13,365,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,28,366,28,366,23,400,23"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="5,5,185,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,28,186,28,186,23,220,23"/>
+</map>

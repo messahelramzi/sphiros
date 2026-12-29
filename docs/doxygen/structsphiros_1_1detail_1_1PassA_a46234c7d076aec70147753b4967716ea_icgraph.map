@@ -1,0 +1,5 @@
+<map id="sphiros::detail::PassA::addGradient" name="sphiros::detail::PassA::addGradient">
+<area shape="rect" id="Node000001" title="grad_sum(i) += weight v_ij ⊗ x_ij, with weight = w_j F_i (∇W_ij(h_i) = F_i x_ij)." alt="" coords="213,5,373,45"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1PassA.html#a08347599829b00009df06d41cb1ca13b" title="Adds neighbour j&#39;s terms to i." alt="" coords="5,5,165,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,28,166,28,166,23,200,23"/>
+</map>

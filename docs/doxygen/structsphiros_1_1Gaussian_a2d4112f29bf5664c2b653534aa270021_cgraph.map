@@ -1,0 +1,7 @@
+<map id="sphiros::Gaussian::maskedExp" name="sphiros::Gaussian::maskedExp">
+<area shape="rect" id="Node000001" title="σ_D exp(−q²) inside the support (r &lt; κh), exactly 0 at and beyond it." alt="" coords="5,35,151,75"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1Gaussian.html#a329e6c63414ef012d9c2307fbe211a26" title="1 / Z_D: Z_1 = √π erf 3, Z_2 = π (1 − e⁻⁹), Z_3 = π^{3/2} erf 3 − 6π e⁻⁹ (erf is not constexpr,..." alt="" coords="229,5,375,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,42,215,34,216,39,152,48"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#a292f1d6622f4e7eed3e62b21f639f82e" title="1 inside the support (r &lt; κh), 0 at and beyond it; a select, not a branch." alt="" coords="199,70,405,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,61,187,66,186,71,151,66"/>
+</map>

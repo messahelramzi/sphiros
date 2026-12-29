@@ -1,0 +1,7 @@
+<map id="sphiros::CubicSpline::f" name="sphiros::CubicSpline::f">
+<area shape="rect" id="Node000001" title="f(q) = (2 − q)₊³ / 4 − (1 − q)₊³." alt="" coords="5,45,172,70"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1CubicSpline.html#af1c055126096d7db7f30ed705f27d07e" title="(1 − q)₊." alt="" coords="220,5,373,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,42,206,37,207,42,172,47"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1CubicSpline.html#aaeab593f4cd1497c2c9a9bae43b96408" title="(2 − q)₊." alt="" coords="220,69,373,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,67,207,73,206,78,171,73"/>
+</map>

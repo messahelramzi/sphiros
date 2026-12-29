@@ -1,0 +1,24 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::requireSeq" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::requireSeq">
+<area shape="rect" id="Node000001" title="parent[key], which must exist and be a list." alt="" coords="491,211,685,265"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6ea6c293e056d38bb85617a5003d37b2" title="boundaries." alt="" coords="248,29,443,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="554,202,504,149,474,122,441,98,422,86,424,82,444,93,477,117,508,145,558,198"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a40b09be5605ef65242d4ece16cca497a" title="Parses the list section (eos or material_models) into the table and by_name." alt="" coords="248,108,443,163"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="513,208,442,176,414,165,417,160,444,172,515,203"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a3d86fb585c23b69f7e6e8ea1cf26d848" title="output." alt="" coords="248,211,443,265"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="477,241,443,241,443,235,477,235"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a4e2a97b116cb819c42ee20594a33f925" title="particles: lattice regions or a VTKHDF file." alt="" coords="248,313,443,368"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="511,273,412,316,410,311,509,268"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#aebb825e87cbc8150b89bb87b341ed061" title="parts, after eos and material_models." alt="" coords="248,416,443,471"/>
+<area shape="poly" id="edge13_Node000001_Node000007" title=" " alt="" coords="554,277,504,328,444,381,393,418,390,414,441,377,500,325,550,274"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="386,18,371,11,345,8,324,10,310,15,303,21,303,29,298,29,298,19,307,10,323,5,345,3,373,6,388,14"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a429a575a6532a4c489380cdc3004a144" title="Parses and validates the whole document." alt="" coords="5,211,200,265"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="257,93,250,98,213,125,180,155,128,212,124,209,176,151,210,121,246,93,254,88"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="143,200,129,192,103,189,81,191,67,196,61,202,61,211,55,211,56,200,64,192,80,186,103,184,130,187,146,195"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="264,170,249,176,165,213,163,208,247,172,262,165"/>
+<area shape="poly" id="edge9_Node000005_Node000003" title=" " alt="" coords="234,241,200,241,200,235,234,235"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="386,200,371,192,345,189,324,191,310,196,303,202,303,211,298,211,298,200,307,192,323,186,345,184,373,187,388,195"/>
+<area shape="poly" id="edge12_Node000006_Node000003" title=" " alt="" coords="266,310,167,268,169,263,268,305"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="386,302,371,295,345,292,324,294,310,299,303,305,303,313,298,313,298,303,307,294,323,289,345,287,373,290,388,298"/>
+<area shape="poly" id="edge15_Node000007_Node000003" title=" " alt="" coords="286,410,246,381,180,322,127,267,131,264,184,318,250,377,289,406"/>
+<area shape="poly" id="edge14_Node000007_Node000007" title=" " alt="" coords="386,405,371,398,345,395,324,397,310,401,303,408,303,416,298,416,298,406,307,397,323,391,345,389,373,392,388,400"/>
+</map>

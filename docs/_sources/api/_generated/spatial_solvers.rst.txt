@@ -1,0 +1,22 @@
+``spatial_solvers``
+===================
+
+The rate evaluation (the spatial solver) and the density initialiser.
+
+``spatial_solvers/density_initialiser.hpp``
+-------------------------------------------
+
+.. doxygenstruct:: sphiros::DensitySummation
+
+.. doxygenfunction:: sphiros::initialiseDensity
+
+``spatial_solvers/spatial_solver.hpp``
+--------------------------------------
+
+.. doxygenstruct:: sphiros::SpatialSolverConfig
+
+.. doxygenstruct:: sphiros::RateStats
+
+.. doxygenvariable:: sphiros::kViscousDtFactor
+
+.. doxygenclass:: sphiros::SpatialSolver

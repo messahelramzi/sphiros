@@ -1,0 +1,9 @@
+<map id="sphiros::driver::detail::withKernel" name="sphiros::driver::detail::withKernel">
+<area shape="rect" id="Node000001" title="Dispatches on the input&#39;s kernel (refusing one Built leaves out), then on the discretisation." alt="" coords="5,37,165,77"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1driver_1_1detail.html#ad68d3f3ab4688967bd69100a51e9a8cc" title="Throws InputError: what (at where in the input) is not built; option is the CMake option to change." alt="" coords="213,5,373,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,42,199,37,200,42,166,48"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1driver_1_1detail.html#aa34c6f2dc860149f48e5fe0ab91d6714" title="Dispatches on the input&#39;s discretisation, then on the integrator." alt="" coords="213,69,373,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="166,67,200,72,199,78,165,72"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1driver_1_1detail.html#a7d82e7396d5c7c8cdc7db51963b627b4" title="The last dispatch step: calls f.operator()&lt;D, K, Disc, I&gt;() with the input&#39;s integrator I." alt="" coords="421,69,581,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="373,87,407,87,407,92,373,92"/>
+</map>

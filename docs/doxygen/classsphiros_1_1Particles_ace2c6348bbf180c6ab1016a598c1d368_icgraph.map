@@ -1,0 +1,41 @@
+<map id="sphiros::Particles::fieldOf" name="sphiros::Particles::fieldOf">
+<area shape="rect" id="Node000001" title="The View of field Id, checked against its descriptor&#39;s FieldKind." alt="" coords="859,133,991,173"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a62b4b7fc3402a1a68d31c3d13952970b" title="The View of field Id." alt="" coords="499,69,631,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="845,132,810,124,716,108,631,98,631,93,717,103,811,119,846,127"/>
+<area shape="rect" id="Node000013" href="$classsphiros_1_1Particles.html#afe9c36f0c7e7203f061fb03a092c84ff" title="The View of field Id (const)." alt="" coords="679,197,811,237"/>
+<area shape="poly" id="edge9_Node000001_Node000013" title=" " alt="" coords="856,180,802,200,801,195,854,175"/>
+<area shape="rect" id="Node000014" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="679,133,811,173"/>
+<area shape="poly" id="edge10_Node000001_Node000014" title=" " alt="" coords="845,156,811,156,811,151,845,151"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#acf1d5126b3c43ed95fbef1f60434c2b4" title="Ensures room for n Particles, growing every allocated field together to max(n, kGrowthFactor × capaci..." alt="" coords="283,197,415,237"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="506,119,500,123,486,140,478,155,469,171,452,188,417,205,414,201,449,183,464,168,473,153,482,137,497,119,503,115"/>
+<area shape="rect" id="Node000010" href="$classsphiros_1_1Particles.html#a488096cea39325cd11ca7a5bab641a4e" title="An empty store with room for capacity Particles; options selects the optional field groups." alt="" coords="283,69,415,109"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="485,92,416,92,416,87,485,87"/>
+<area shape="rect" id="Node000011" href="$classsphiros_1_1Particles.html#a06178d3cfd048b3ad94aa0e7aa45bc7e" title="Reorders the Owned Particles: the Particle in slot perm(i) moves to slot i, every allocated field tog..." alt="" coords="283,5,415,45"/>
+<area shape="poly" id="edge7_Node000002_Node000011" title=" " alt="" coords="484,68,415,47,416,42,486,63"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1MirrorGhosts.html#a7066936bf5fb4a8068c5cf94da4ce47b" title="Halo point 1: appends mirror ghosts of every Particle in [0, size()) within κh_max of a plane,..." alt="" coords="22,277,183,317"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="273,244,249,252,164,280,163,275,247,247,271,239"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1PeriodicGhosts.html#a8ec0b6964569ae4443df4166cf572730" title="Halo point 1: appends the images of every Particle in [0, size()) within reach of a periodic face,..." alt="" coords="15,165,190,205"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="270,210,190,199,191,194,270,204"/>
+<area shape="rect" id="Node000006" href="$namespacesphiros.html#a28fdf83df56074c32e8705d13961b322" title="Distributes the Owned Particles of every rank of comm in equal space&#45;filling&#45;curve blocks." alt="" coords="37,367,169,393"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="272,238,250,251,233,270,226,289,218,310,202,331,171,354,140,370,137,365,169,349,198,327,213,307,221,287,229,267,246,247,269,234"/>
+<area shape="rect" id="Node000012" href="$namespacesphiros.html#a7b5b05e98ceeaa2faa2ed7dbbe7caddf" title="Permutes every field of the Owned Particles so they are ordered by part_id, then by the Morton code o..." alt="" coords="5,13,200,38"/>
+<area shape="poly" id="edge8_Node000011_Node000012" title=" " alt="" coords="270,28,200,28,200,23,270,23"/>
+<area shape="rect" id="Node000015" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="499,197,631,237"/>
+<area shape="poly" id="edge11_Node000014_Node000015" title=" " alt="" coords="676,180,622,200,621,195,674,175"/>
+<area shape="rect" id="Node000024" href="$classsphiros_1_1Particles.html#ac56d495ff5b92de652495041932267e8" title="forEachField on a const store." alt="" coords="499,133,631,173"/>
+<area shape="poly" id="edge22_Node000014_Node000024" title=" " alt="" coords="665,156,631,156,631,151,665,151"/>
+<area shape="poly" id="edge16_Node000015_Node000003" title=" " alt="" coords="485,220,416,220,416,215,485,215"/>
+<area shape="poly" id="edge19_Node000015_Node000006" title=" " alt="" coords="559,251,547,294,526,344,495,392,475,413,452,430,409,449,364,456,317,456,271,448,187,423,126,395,129,390,189,418,272,443,317,450,363,451,408,444,449,426,472,409,491,389,521,342,542,293,554,250"/>
+<area shape="poly" id="edge18_Node000015_Node000010" title=" " alt="" coords="503,192,497,187,482,170,473,154,464,138,449,124,414,106,417,101,452,119,469,135,478,151,486,167,500,183,506,188"/>
+<area shape="poly" id="edge20_Node000015_Node000011" title=" " alt="" coords="500,190,497,187,484,170,478,153,473,121,468,89,461,74,449,59,433,48,415,39,417,34,436,43,452,55,466,72,474,88,479,120,483,152,489,167,501,184,504,187"/>
+<area shape="rect" id="Node000016" href="$classsphiros_1_1MirrorGhosts.html#a6298d2fabeddd823a8b1a6efa38f4d34" title="Copies the fields of halo point point from each mirror ghost&#39;s source into the ghost." alt="" coords="269,325,430,365"/>
+<area shape="poly" id="edge12_Node000015_Node000016" title=" " alt="" coords="536,249,498,284,452,316,426,328,424,323,449,311,495,280,533,245"/>
+<area shape="rect" id="Node000018" href="$classsphiros_1_1PeriodicGhosts.html#a001608c060abb7be0f7dbd79baaa62c4" title="Copies the fields of halo point point from each image&#39;s source into the image, all but x (shifted by ..." alt="" coords="262,133,437,173"/>
+<area shape="poly" id="edge14_Node000015_Node000018" title=" " alt="" coords="485,196,417,176,418,171,486,191"/>
+<area shape="rect" id="Node000020" href="$classsphiros_1_1MPIHalo.html#abb5d9889f7fcd9e0e1e66a3d7fe97174" title="Packs the fields of halo point point for the send&#45;lists, exchanges them with the neighbour ranks and ..." alt="" coords="248,390,451,415"/>
+<area shape="poly" id="edge17_Node000015_Node000020" title=" " alt="" coords="551,251,513,317,485,351,452,380,427,392,425,388,449,375,481,347,509,314,547,249"/>
+<area shape="rect" id="Node000022" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a5b711655fa709cbf0adc55f258f2d6df" title="As write, for any field io can write as point data (writablePointData): a checkpoint&#39;s fields." alt="" coords="250,261,449,301"/>
+<area shape="poly" id="edge21_Node000015_Node000022" title=" " alt="" coords="486,243,418,264,417,259,485,238"/>
+<area shape="poly" id="edge13_Node000016_Node000004" title=" " alt="" coords="254,330,183,316,184,310,255,324"/>
+<area shape="poly" id="edge15_Node000018_Node000005" title=" " alt="" coords="249,169,190,177,190,171,248,164"/>
+</map>

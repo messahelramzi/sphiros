@@ -1,0 +1,7 @@
+<map id="sphiros::remoteRank" name="sphiros::remoteRank">
+<area shape="rect" id="Node000001" title="The owner rank of a key." alt="" coords="256,42,413,67"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MPIHalo.html#a36ea416ec5935848320c14c6811ba557" title="Halo point 1&#39;s set&#45;up: which remote Particles this rank needs, sent to their owners as their send&#45;lis..." alt="" coords="5,5,208,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="242,45,208,41,209,36,243,40"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#a70387421c0e18bdffc8f196e8bc7f125" title="The matches of values on other ranks than rank, sorted and unique." alt="" coords="7,70,207,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="243,69,207,73,206,68,242,63"/>
+</map>

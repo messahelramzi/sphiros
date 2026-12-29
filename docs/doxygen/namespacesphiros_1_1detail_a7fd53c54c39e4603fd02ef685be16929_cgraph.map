@@ -1,0 +1,7 @@
+<map id="sphiros::detail::globalMaxH" name="sphiros::detail::globalMaxH">
+<area shape="rect" id="Node000001" title="The largest h of the Owned Particles of every rank in comm." alt="" coords="5,35,205,60"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#aa4b945c8a90d318db2818f16db663426" title="Throws std::runtime_error &quot;&lt;where&gt;: &lt;what&gt; failed&quot; unless code is MPI_SUCCESS." alt="" coords="253,5,437,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,32,240,28,240,34,206,38"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="279,55,411,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,56,266,63,265,69,205,62"/>
+</map>

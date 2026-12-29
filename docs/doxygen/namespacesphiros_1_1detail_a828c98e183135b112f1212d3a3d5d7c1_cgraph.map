@@ -1,0 +1,5 @@
+<map id="sphiros::detail::permuteRows" name="sphiros::detail::permuteRows">
+<area shape="rect" id="Node000001" title="view(i, ...) = old view(perm(i), ...) for i in [0, n)." alt="" coords="5,5,217,31"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ae51707faee344b30589d430e3c0102b0" title="A View of type V with rows rows; a rank&#45;2 dynamic View (history) also gets columns columns." alt="" coords="265,5,475,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,15,252,15,252,21,218,21"/>
+</map>

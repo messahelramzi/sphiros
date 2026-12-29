@@ -1,0 +1,14 @@
+<map id="sphiros::MirrorGhosts::update" name="sphiros::MirrorGhosts::update">
+<area shape="rect" id="Node000001" title="Halo point 2: Ω (and ∇v, reflected) of every mirror ghost from its source, after the sources (Owned a..." alt="" coords="5,63,167,103"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="424,5,556,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,60,214,48,316,35,410,27,410,32,316,40,215,53,160,65"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1MirrorGhosts.html#a6298d2fabeddd823a8b1a6efa38f4d34" title="Copies the fields of halo point point from each mirror ghost&#39;s source into the ghost." alt="" coords="215,63,376,103"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,80,201,80,201,85,167,85"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1Particles.html#a323412da1ab8835de6875a697c9c1571" title="Owned plus Ghost." alt="" coords="229,127,361,167"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="153,100,217,120,216,125,151,105"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="363,60,410,46,412,51,365,65"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#a217cf2d97a9fd2c5df2aa31c3763564f" title="Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(de..." alt="" coords="424,69,556,109"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="377,83,410,84,410,89,376,88"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1Particles.html#a05a264dc2c79af71f11bba4af34b6fe9" title="Calls f(descriptor, view) for every field I, in order." alt="" coords="604,69,736,109"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="556,87,590,87,590,92,556,92"/>
+</map>

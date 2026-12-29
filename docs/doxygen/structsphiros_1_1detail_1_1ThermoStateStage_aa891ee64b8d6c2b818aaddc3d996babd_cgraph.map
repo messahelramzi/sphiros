@@ -1,0 +1,5 @@
+<map id="sphiros::detail::ThermoStateStage::operator()" name="sphiros::detail::ThermoStateStage::operator()">
+<area shape="rect" id="Node000001" title="T and α of Particle i." alt="" coords="5,5,212,45"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros.html#a42662fd9c6ff7b1e4ca67c7bbaa84d8c" title="(T, α) of the EOS instance ref at one point, for the output fields temperature and void_fraction." alt="" coords="260,13,419,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,23,246,23,246,28,213,28"/>
+</map>

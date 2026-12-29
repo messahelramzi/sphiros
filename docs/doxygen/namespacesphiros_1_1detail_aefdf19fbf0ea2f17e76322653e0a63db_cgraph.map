@@ -1,0 +1,5 @@
+<map id="sphiros::detail::recordBounds" name="sphiros::detail::recordBounds">
+<area shape="rect" id="Node000001" title="Records the global time&#45;step bounds of an evaluation&#39;s stats in the clock." alt="" coords="5,5,216,31"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#a32c86aa754972a6659e41c9604e0f3fb" title="The global minimum of a local h/v_sig bound." alt="" coords="264,5,451,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,15,250,15,250,21,216,21"/>
+</map>

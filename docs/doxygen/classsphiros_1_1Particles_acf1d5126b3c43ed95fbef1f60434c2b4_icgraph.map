@@ -1,0 +1,13 @@
+<map id="sphiros::Particles::ensureCapacity" name="sphiros::Particles::ensureCapacity">
+<area shape="rect" id="Node000001" title="Ensures room for n Particles, growing every allocated field together to max(n, kGrowthFactor × capaci..." alt="" coords="684,69,816,109"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MirrorGhosts.html#a7066936bf5fb4a8068c5cf94da4ce47b" title="Halo point 1: appends mirror ghosts of every Particle in [0, size()) within κh_max of a plane,..." alt="" coords="468,5,629,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="672,68,611,48,613,43,674,63"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1PeriodicGhosts.html#a8ec0b6964569ae4443df4166cf572730" title="Halo point 1: appends the images of every Particle in [0, size()) within reach of a periodic face,..." alt="" coords="461,69,636,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="670,92,636,92,636,87,670,87"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros.html#a28fdf83df56074c32e8705d13961b322" title="Distributes the Owned Particles of every rank of comm in equal space&#45;filling&#45;curve blocks." alt="" coords="483,134,615,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="671,114,595,136,594,131,670,109"/>
+<area shape="rect" id="Node000005" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="233,127,413,167"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="469,149,413,149,413,144,469,144"/>
+<area shape="rect" id="Node000006" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="5,127,185,167"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="219,149,185,149,185,144,219,144"/>
+</map>

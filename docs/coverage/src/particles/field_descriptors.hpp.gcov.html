@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/particles/field_descriptors.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/particles">src/particles</a> - field_descriptors.hpp</td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// Host-side field descriptors of the Particle store (spec §3, ADR 0003). They drive the halo</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// exchange, output and restart, so none of those modules hard-codes field names.</span>
+<span id="L4"><span class="lineNum">       4</span>              : #pragma once</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;array&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : #include &lt;cstddef&gt;</span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;string_view&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : </span>
+<span id="L10"><span class="lineNum">      10</span>              : #include &quot;common/tensors.hpp&quot;</span>
+<span id="L11"><span class="lineNum">      11</span>              : </span>
+<span id="L12"><span class="lineNum">      12</span>              : namespace sphiros {</span>
+<span id="L13"><span class="lineNum">      13</span>              : </span>
+<span id="L14"><span class="lineNum">      14</span>              : /// Every field has exactly one class (spec §3).</span>
+<span id="L15"><span class="lineNum">      15</span>              : enum class FieldClass {</span>
+<span id="L16"><span class="lineNum">      16</span>              :     Constant,   ///&lt; m, part_id, global id: set once.</span>
+<span id="L17"><span class="lineNum">      17</span>              :     Evolved,    ///&lt; x, v, rho, u (+ s, history): advanced by the time integrator.</span>
+<span id="L18"><span class="lineNum">      18</span>              :     CrossStep,  ///&lt; Leapfrog half-step values, kept across steps, owned slots only.</span>
+<span id="L19"><span class="lineNum">      19</span>              :     Derived,    ///&lt; Recomputed every step from the evolved state.</span>
+<span id="L20"><span class="lineNum">      20</span>              :     Rate,       ///&lt; Time derivatives of the Owned Particles, kept as Liu's previous rates. Only dsdt is</span>
+<span id="L21"><span class="lineNum">      21</span>              :                 ///&lt; also written on ghost slots (spec §6.3 stage 7, read by pass B); it is never carried in a halo.</span>
+<span id="L22"><span class="lineNum">      22</span>              : };</span>
+<span id="L23"><span class="lineNum">      23</span>              : </span>
+<span id="L24"><span class="lineNum">      24</span>              : /// Where the ghost refresh carries a field (spec §6.3 stages 3 and 6).</span>
+<span id="L25"><span class="lineNum">      25</span>              : enum class HaloPoint { None, One, Two };</span>
+<span id="L26"><span class="lineNum">      26</span>              : </span>
+<span id="L27"><span class="lineNum">      27</span>              : /// Whether output may write a field: Always (x, global id, part_id, spec §11), when selected, or never.</span>
+<span id="L28"><span class="lineNum">      28</span>              : enum class OutputFlag { Never, Selectable, Always };</span>
+<span id="L29"><span class="lineNum">      29</span>              : </span>
+<span id="L30"><span class="lineNum">      30</span>              : /// The optional groups are allocated for every Particle or for none (spec §3).</span>
+<span id="L31"><span class="lineNum">      31</span>              : enum class FieldGroup {</span>
+<span id="L32"><span class="lineNum">      32</span>              :     Core,           ///&lt; Always allocated.</span>
+<span id="L33"><span class="lineNum">      33</span>              :     Gradient,       ///&lt; grad_v, sigma_dev: when any Part's material model is not Inviscid.</span>
+<span id="L34"><span class="lineNum">      34</span>              :     EvolvedStress,  ///&lt; s, history, s_half, dsdt: when any material model has_evolved_stress.</span>
+<span id="L35"><span class="lineNum">      35</span>              :     Thermo,         ///&lt; temperature, void_fraction: when output selects either; filled just before a write.</span>
+<span id="L36"><span class="lineNum">      36</span>              : };</span>
+<span id="L37"><span class="lineNum">      37</span>              : </span>
+<span id="L38"><span class="lineNum">      38</span>              : /// Shape and element type of a field's View (see Particles&lt;D&gt;::ViewFor).</span>
+<span id="L39"><span class="lineNum">      39</span>              : enum class FieldKind {</span>
+<span id="L40"><span class="lineNum">      40</span>              :     Int,        ///&lt; View&lt;int*&gt;</span>
+<span id="L41"><span class="lineNum">      41</span>              :     GlobalId,   ///&lt; View&lt;std::int64_t*&gt;</span>
+<span id="L42"><span class="lineNum">      42</span>              :     Scalar,     ///&lt; View&lt;Real*&gt;</span>
+<span id="L43"><span class="lineNum">      43</span>              :     Vector,     ///&lt; View&lt;Real*[D]&gt;</span>
+<span id="L44"><span class="lineNum">      44</span>              :     SymTensor,  ///&lt; View&lt;Real*[NSym(D)]&gt;</span>
+<span id="L45"><span class="lineNum">      45</span>              :     Tensor,     ///&lt; View&lt;Real*[D][D]&gt;, the full velocity gradient</span>
+<span id="L46"><span class="lineNum">      46</span>              :     History,    ///&lt; View&lt;Real**&gt;(n, n_hist_max)</span>
+<span id="L47"><span class="lineNum">      47</span>              : };</span>
+<span id="L48"><span class="lineNum">      48</span>              : </span>
+<span id="L49"><span class="lineNum">      49</span>              : /// One entry per field, in a fixed order; FieldId indexes kFieldDescriptors.</span>
+<span id="L50"><span class="lineNum">      50</span>              : enum class FieldId {</span>
+<span id="L51"><span class="lineNum">      51</span>              :     mass, part_id, global_id,</span>
+<span id="L52"><span class="lineNum">      52</span>              :     x, v, rho, u, s, history,</span>
+<span id="L53"><span class="lineNum">      53</span>              :     rho_half, u_half, v_half, s_half,</span>
+<span id="L54"><span class="lineNum">      54</span>              :     h, p, c, omega, grad_v, sigma_dev, temperature, void_fraction,</span>
+<span id="L55"><span class="lineNum">      55</span>              :     dvdt, drhodt, dudt, dsdt,</span>
+<span id="L56"><span class="lineNum">      56</span>              :     Count</span>
+<span id="L57"><span class="lineNum">      57</span>              : };</span>
+<span id="L58"><span class="lineNum">      58</span>              : </span>
+<span id="L59"><span class="lineNum">      59</span>              : /// What the code knows about one Particle field: the single source for allocation, halo exchange,</span>
+<span id="L60"><span class="lineNum">      60</span>              : /// output and checkpoints.</span>
+<span id="L61"><span class="lineNum">      61</span>              : struct FieldDescriptor {</span>
+<span id="L62"><span class="lineNum">      62</span>              :     FieldId id;              ///&lt; the field</span>
+<span id="L63"><span class="lineNum">      63</span>              :     std::string_view name;   ///&lt; Also the View label and the output/input key.</span>
+<span id="L64"><span class="lineNum">      64</span>              :     FieldClass field_class;  ///&lt; constant, evolved, cross-step, derived or rate</span>
+<span id="L65"><span class="lineNum">      65</span>              :     FieldKind kind;          ///&lt; scalar, vector, symmetric or full tensor, integer</span>
+<span id="L66"><span class="lineNum">      66</span>              :     FieldGroup group;        ///&lt; the group that decides whether it is allocated</span>
+<span id="L67"><span class="lineNum">      67</span>              :     HaloPoint halo;          ///&lt; the halo point that copies it to ghosts, if any</span>
+<span id="L68"><span class="lineNum">      68</span>              :     OutputFlag output;       ///&lt; whether output may select it</span>
+<span id="L69"><span class="lineNum">      69</span>              : };</span>
+<span id="L70"><span class="lineNum">      70</span>              : </span>
+<span id="L71"><span class="lineNum">      71</span>              : /// Checkpoints hold every constant, evolved and cross-step field and the previous rates (spec §11).</span>
+<span id="L72"><span class="lineNum">      72</span>              : constexpr bool inCheckpoint(FieldClass field_class) { return field_class != FieldClass::Derived; }</span>
+<span id="L73"><span class="lineNum">      73</span>              : </span>
+<span id="L74"><span class="lineNum">      74</span>              : /// The number of fields.</span>
+<span id="L75"><span class="lineNum">      75</span>              : inline constexpr std::size_t kFieldCount = static_cast&lt;std::size_t&gt;(FieldId::Count);</span>
+<span id="L76"><span class="lineNum">      76</span>              : </span>
+<span id="L77"><span class="lineNum">      77</span>              : /// Every field's descriptor, indexed by FieldId.</span>
+<span id="L78"><span class="lineNum">      78</span>              : // clang-format off</span>
+<span id="L79"><span class="lineNum">      79</span>              : inline constexpr std::array&lt;FieldDescriptor, kFieldCount&gt; kFieldDescriptors{{</span>
+<span id="L80"><span class="lineNum">      80</span>              :     // id                   name         class                  kind                  group                     halo            output</span>
+<span id="L81"><span class="lineNum">      81</span>              :     {FieldId::mass,      &quot;mass&quot;,      FieldClass::Constant,  FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},</span>
+<span id="L82"><span class="lineNum">      82</span>              :     {FieldId::part_id,   &quot;part_id&quot;,   FieldClass::Constant,  FieldKind::Int,       FieldGroup::Core,          HaloPoint::One,  OutputFlag::Always},</span>
+<span id="L83"><span class="lineNum">      83</span>              :     {FieldId::global_id, &quot;global_id&quot;, FieldClass::Constant,  FieldKind::GlobalId,  FieldGroup::Core,          HaloPoint::One,  OutputFlag::Always},</span>
+<span id="L84"><span class="lineNum">      84</span>              :     {FieldId::x,         &quot;x&quot;,         FieldClass::Evolved,   FieldKind::Vector,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Always},</span>
+<span id="L85"><span class="lineNum">      85</span>              :     {FieldId::v,         &quot;v&quot;,         FieldClass::Evolved,   FieldKind::Vector,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},</span>
+<span id="L86"><span class="lineNum">      86</span>              :     {FieldId::rho,       &quot;rho&quot;,       FieldClass::Evolved,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},</span>
+<span id="L87"><span class="lineNum">      87</span>              :     {FieldId::u,         &quot;u&quot;,         FieldClass::Evolved,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},</span>
+<span id="L88"><span class="lineNum">      88</span>              :     {FieldId::s,         &quot;s&quot;,         FieldClass::Evolved,   FieldKind::SymTensor, FieldGroup::EvolvedStress, HaloPoint::One,  OutputFlag::Selectable},</span>
+<span id="L89"><span class="lineNum">      89</span>              :     {FieldId::history,   &quot;history&quot;,   FieldClass::Evolved,   FieldKind::History,   FieldGroup::EvolvedStress, HaloPoint::One,  OutputFlag::Never},</span>
+<span id="L90"><span class="lineNum">      90</span>              :     {FieldId::rho_half,  &quot;rho_half&quot;,  FieldClass::CrossStep, FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Never},</span>
+<span id="L91"><span class="lineNum">      91</span>              :     {FieldId::u_half,    &quot;u_half&quot;,    FieldClass::CrossStep, FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Never},</span>
+<span id="L92"><span class="lineNum">      92</span>              :     {FieldId::v_half,    &quot;v_half&quot;,    FieldClass::CrossStep, FieldKind::Vector,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Never},</span>
+<span id="L93"><span class="lineNum">      93</span>              :     {FieldId::s_half,    &quot;s_half&quot;,    FieldClass::CrossStep, FieldKind::SymTensor, FieldGroup::EvolvedStress, HaloPoint::None, OutputFlag::Never},</span>
+<span id="L94"><span class="lineNum">      94</span>              :     {FieldId::h,         &quot;h&quot;,         FieldClass::Derived,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},</span>
+<span id="L95"><span class="lineNum">      95</span>              :     {FieldId::p,         &quot;p&quot;,         FieldClass::Derived,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},</span>
+<span id="L96"><span class="lineNum">      96</span>              :     {FieldId::c,         &quot;c&quot;,         FieldClass::Derived,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},</span>
+<span id="L97"><span class="lineNum">      97</span>              :     {FieldId::omega,     &quot;omega&quot;,     FieldClass::Derived,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::Two,  OutputFlag::Selectable},</span>
+<span id="L98"><span class="lineNum">      98</span>              :     {FieldId::grad_v,    &quot;grad_v&quot;,    FieldClass::Derived,   FieldKind::Tensor,    FieldGroup::Gradient,      HaloPoint::Two,  OutputFlag::Selectable},</span>
+<span id="L99"><span class="lineNum">      99</span>              :     {FieldId::sigma_dev, &quot;sigma_dev&quot;, FieldClass::Derived,   FieldKind::SymTensor, FieldGroup::Gradient,      HaloPoint::None, OutputFlag::Selectable},</span>
+<span id="L100"><span class="lineNum">     100</span>              :     {FieldId::temperature,   &quot;temperature&quot;,   FieldClass::Derived, FieldKind::Scalar, FieldGroup::Thermo, HaloPoint::None, OutputFlag::Selectable},</span>
+<span id="L101"><span class="lineNum">     101</span>              :     {FieldId::void_fraction, &quot;void_fraction&quot;, FieldClass::Derived, FieldKind::Scalar, FieldGroup::Thermo, HaloPoint::None, OutputFlag::Selectable},</span>
+<span id="L102"><span class="lineNum">     102</span>              :     {FieldId::dvdt,      &quot;dvdt&quot;,      FieldClass::Rate,      FieldKind::Vector,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},</span>
+<span id="L103"><span class="lineNum">     103</span>              :     {FieldId::drhodt,    &quot;drhodt&quot;,    FieldClass::Rate,      FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},</span>
+<span id="L104"><span class="lineNum">     104</span>              :     {FieldId::dudt,      &quot;dudt&quot;,      FieldClass::Rate,      FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},</span>
+<span id="L105"><span class="lineNum">     105</span>              :     {FieldId::dsdt,      &quot;dsdt&quot;,      FieldClass::Rate,      FieldKind::SymTensor, FieldGroup::EvolvedStress, HaloPoint::None, OutputFlag::Selectable},</span>
+<span id="L106"><span class="lineNum">     106</span>              : }};</span>
+<span id="L107"><span class="lineNum">     107</span>              : // clang-format on</span>
+<span id="L108"><span class="lineNum">     108</span>              : </span>
+<span id="L109"><span class="lineNum">     109</span>              : /// The descriptor of a field.</span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">       12647 : constexpr const FieldDescriptor&amp; descriptor(FieldId id) { return kFieldDescriptors[static_cast&lt;std::size_t&gt;(id)]; }</span></span>
+<span id="L111"><span class="lineNum">     111</span>              : </span>
+<span id="L112"><span class="lineNum">     112</span>              : /// The descriptor array is indexed by FieldId: every id appears once, in enum order.</span>
+<span id="L113"><span class="lineNum">     113</span>              : constexpr bool descriptorsIndexedById() {</span>
+<span id="L114"><span class="lineNum">     114</span>              :     for (std::size_t i = 0; i &lt; kFieldCount; ++i)</span>
+<span id="L115"><span class="lineNum">     115</span>              :         if (static_cast&lt;std::size_t&gt;(kFieldDescriptors[i].id) != i) return false;</span>
+<span id="L116"><span class="lineNum">     116</span>              :     return true;</span>
+<span id="L117"><span class="lineNum">     117</span>              : }</span>
+<span id="L118"><span class="lineNum">     118</span>              : static_assert(descriptorsIndexedById(), &quot;kFieldDescriptors must list every FieldId once, in enum order&quot;);</span>
+<span id="L119"><span class="lineNum">     119</span>              : </span>
+<span id="L120"><span class="lineNum">     120</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

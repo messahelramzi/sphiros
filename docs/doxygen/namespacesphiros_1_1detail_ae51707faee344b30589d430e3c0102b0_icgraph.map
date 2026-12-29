@@ -1,0 +1,11 @@
+<map id="sphiros::detail::allocateRows" name="sphiros::detail::allocateRows">
+<area shape="rect" id="Node000001" title="A View of type V with rows rows; a rank&#45;2 dynamic View (history) also gets columns columns." alt="" coords="688,42,897,67"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a488096cea39325cd11ca7a5bab641a4e" title="An empty store with room for capacity Particles; options selects the optional field groups." alt="" coords="468,5,600,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="674,44,600,35,600,30,675,39"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#a828c98e183135b112f1212d3a3d5d7c1" title="view(i, ...) = old view(perm(i), ...) for i in [0, n)." alt="" coords="428,70,640,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="675,70,641,74,640,69,674,65"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1Particles.html#a06178d3cfd048b3ad94aa0e7aa45bc7e" title="Reorders the Owned Particles: the Particle in slot perm(i) moves to slot i, every allocated field tog..." alt="" coords="248,63,380,103"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="414,85,380,85,380,80,414,80"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros.html#a7b5b05e98ceeaa2faa2ed7dbbe7caddf" title="Permutes every field of the Owned Particles so they are ordered by part_id, then by the Morton code o..." alt="" coords="5,70,200,95"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="234,85,200,85,200,80,234,80"/>
+</map>

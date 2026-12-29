@@ -1,0 +1,33 @@
+<map id="eos/ideal_gas.hpp" name="eos/ideal_gas.hpp">
+<area shape="rect" id="Node000001" title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ) (spec §4.1)." alt="" coords="350,5,489,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,260,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="374,33,193,78,192,73,373,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="285,79,439,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="412,33,382,70,378,66,408,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="478,225,534,251"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="429,30,454,78,482,150,501,212,496,213,477,152,449,80,424,32"/>
+<area shape="rect" id="Node000005" href="$eos__base_8hpp.html" title="The EOS extension point (spec §4, §4.1; ADR 0002): per&#45;point device functions only." alt="" coords="722,79,861,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="480,28,718,73,717,79,479,33"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="722,106,656,125,622,138,590,154,553,184,524,216,520,212,549,180,587,150,620,133,654,120,721,101"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="1136,152,1287,177"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="859,101,1131,147,1130,152,858,107"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="558,225,638,251"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="722,98,691,105,659,115,629,131,605,154,598,167,595,181,595,212,590,212,590,181,593,165,601,150,626,127,657,110,689,99,721,93"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="757,225,849,251"/>
+<area shape="poly" id="edge8_Node000005_Node000008" title=" " alt="" coords="807,103,825,124,841,151,843,169,840,186,824,216,820,213,835,184,838,168,835,153,821,127,803,106"/>
+<area shape="rect" id="Node000009" href="$extension__type_8hpp.html" title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b..." alt="" coords="615,152,826,177"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="782,106,744,144,740,140,778,102"/>
+<area shape="rect" id="Node000011" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003)." alt="" coords="874,225,1010,251"/>
+<area shape="poly" id="edge18_Node000005_Node000011" title=" " alt="" coords="807,102,860,150,923,213,920,217,856,154,803,106"/>
+<area shape="rect" id="Node000012" href="$params_8hpp.html" title="Named scalar parameters of an extension type (ADR 0004)." alt="" coords="951,152,1111,177"/>
+<area shape="poly" id="edge15_Node000005_Node000012" title=" " alt="" coords="831,101,980,145,978,151,829,107"/>
+<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="687,180,548,226,546,221,685,175"/>
+<area shape="poly" id="edge11_Node000009_Node000007" title=" " alt="" coords="702,180,631,221,628,216,700,175"/>
+<area shape="poly" id="edge13_Node000009_Node000008" title=" " alt="" coords="736,175,781,214,778,218,732,179"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="663,225,733,251"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="719,178,708,213,703,211,714,177"/>
+<area shape="poly" id="edge14_Node000009_Node000011" title=" " alt="" coords="757,175,894,219,893,224,755,180"/>
+<area shape="poly" id="edge17_Node000012_Node000011" title=" " alt="" coords="1019,179,969,219,966,214,1015,175"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="1034,225,1093,251"/>
+<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="1039,177,1055,212,1050,214,1034,179"/>
+</map>

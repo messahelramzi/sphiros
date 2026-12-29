@@ -1,0 +1,5 @@
+<map id="sphiros::detail::DeviatoricStress::operator()" name="sphiros::detail::DeviatoricStress::operator()">
+<area shape="rect" id="Node000001" title="σ_dev from model." alt="" coords="5,5,195,45"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros.html#adb7cfdaedf3049ea9acb9e626e1aef91" title="σ_dev of the material&#45;model instance ref at one point." alt="" coords="243,13,425,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,23,229,23,229,28,195,28"/>
+</map>

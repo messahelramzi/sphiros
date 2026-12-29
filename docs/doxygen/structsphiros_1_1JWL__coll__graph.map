@@ -1,0 +1,17 @@
+<map id="sphiros::JWL" name="sphiros::JWL">
+<area shape="rect" id="Node000001" title="The Jones–Wilkins–Lee EOS: p = F·(g(V) + ωρu) with g(V) = A(1 − ω/(R₁V))e^{−R₁V} + B(1 − ω/(R₂V))e^{−..." alt="" coords="244,308,345,333"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="8,205,197,230"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,234,274,306,272,310,135,239"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1EOSBase.html" title="CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV&#45;06)." alt="" coords="5,101,200,127"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="105,141,105,205,100,205,100,141"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="221,197,368,237"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="297,251,297,308,292,308,292,251"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1Param.html" title="One scalar parameter: its input key, its default when the input may leave it out, and the lowest valu..." alt="" coords="230,101,349,127"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="293,140,296,197,291,197,288,141"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="373,101,496,127"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="415,138,370,175,331,200,328,195,366,171,411,134"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="415,5,454,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="437,45,437,101,432,101,432,45"/>
+<area shape="rect" id="Node000008" href="$structsphiros_1_1BurnFraction.html" title="The burn fraction for a Chapman–Jouguet relative volume V_CJ; V_CJ &gt;= 1 (the default) turns it off,..." alt="" coords="393,205,551,230"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="442,239,359,286,316,310,314,306,356,282,439,234"/>
+</map>

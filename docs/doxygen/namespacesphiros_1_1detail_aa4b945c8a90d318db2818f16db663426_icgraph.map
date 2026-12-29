@@ -1,0 +1,25 @@
+<map id="sphiros::detail::checkMPI" name="sphiros::detail::checkMPI">
+<area shape="rect" id="Node000001" title="Throws std::runtime_error &quot;&lt;where&gt;: &lt;what&gt; failed&quot; unless code is MPI_SUCCESS." alt="" coords="964,145,1148,170"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MPIHalo.html#a36ea416ec5935848320c14c6811ba557" title="Halo point 1&#39;s set&#45;up: which remote Particles this rank needs, sent to their owners as their send&#45;lis..." alt="" coords="705,5,907,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1029,138,978,98,915,60,886,48,888,43,917,55,981,94,1032,134"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1MPIHalo.html#abb5d9889f7fcd9e0e1e66a3d7fe97174" title="Packs the fields of halo point point for the send&#45;lists, exchanges them with the neighbour ranks and ..." alt="" coords="705,70,907,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1010,142,915,109,871,98,872,93,917,104,1012,137"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1detail.html#aa7f4790b0b2bb5bf01293b2883fce5df" title="Sends rows of view to their new places: local row send_rows[j] goes to the rank and slot its position..." alt="" coords="696,119,916,145"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="950,149,916,146,916,140,951,144"/>
+<area shape="rect" id="Node000006" href="$namespacesphiros.html#a28fdf83df56074c32e8705d13961b322" title="Distributes the Owned Particles of every rank of comm in equal space&#45;filling&#45;curve blocks." alt="" coords="490,163,622,189"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="950,164,622,176,622,171,950,159"/>
+<area shape="rect" id="Node000010" href="$namespacesphiros_1_1detail.html#a7fd53c54c39e4603fd02ef685be16929" title="The largest h of the Owned Particles of every rank in comm." alt="" coords="706,221,906,246"/>
+<area shape="poly" id="edge7_Node000001_Node000010" title=" " alt="" coords="1003,177,917,204,852,223,851,218,915,199,1002,172"/>
+<area shape="rect" id="Node000013" href="$classsphiros_1_1MPIHalo.html#af35df5bb125d81f60aa429bf8962ac95" title="MPI_COMM_SELF makes no MPI call at all, so single&#45;rank code needs no MPI_Init." alt="" coords="709,270,903,295"/>
+<area shape="poly" id="edge11_Node000001_Node000013" title=" " alt="" coords="1033,181,982,222,951,243,917,261,885,272,883,267,915,256,948,239,979,218,1030,177"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1MPIHalo.html#a50742ff1ab928a4ff2151698bdb1ea5c" title="Halo point 2: Ω (and ∇v) of the MPI ghosts of the last build, in place." alt="" coords="464,70,648,95"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="691,85,648,85,648,80,691,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="720,150,623,167,622,162,719,144"/>
+<area shape="rect" id="Node000007" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="5,185,185,225"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="476,184,186,202,185,197,476,178"/>
+<area shape="rect" id="Node000011" href="$classsphiros_1_1GhostRefresh.html#ad5d45068cc9065df5de27acd6088ca4d" title="Halo point 1: wraps the Owned positions into the periodic ranges, then rebuilds every ghost from scra..." alt="" coords="473,213,639,253"/>
+<area shape="poly" id="edge8_Node000010_Node000011" title=" " alt="" coords="692,236,639,236,639,231,692,231"/>
+<area shape="rect" id="Node000012" href="$namespacesphiros.html#ad5853a76db1b47233e9f458873d6940d" title="Runs the initialiser on the Owned Particles, with the mass factor of discretisation Disc; returns the..." alt="" coords="233,218,416,243"/>
+<area shape="poly" id="edge9_Node000011_Node000012" title=" " alt="" coords="459,235,416,234,416,229,459,230"/>
+<area shape="poly" id="edge10_Node000012_Node000007" title=" " alt="" coords="219,222,185,218,186,213,220,216"/>
+</map>

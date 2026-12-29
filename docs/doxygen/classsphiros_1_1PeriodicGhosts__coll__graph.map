@@ -1,0 +1,5 @@
+<map id="sphiros::PeriodicGhosts&lt; D &gt;" name="sphiros::PeriodicGhosts&lt; D &gt;">
+<area shape="rect" id="Node000001" title="The periodic provider: builds periodic images after the Particles already in the store and refreshes ..." alt="" coords="5,101,220,127"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1detail_1_1PeriodicBox.html" title="The periodic axes as plain device data (trivially copyable, captured by value)." alt="" coords="13,5,212,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,45,115,101,110,101,110,45"/>
+</map>

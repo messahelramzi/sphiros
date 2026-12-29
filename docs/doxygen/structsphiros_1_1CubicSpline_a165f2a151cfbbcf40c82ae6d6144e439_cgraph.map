@@ -1,0 +1,9 @@
+<map id="sphiros::CubicSpline::gradWFactorImpl" name="sphiros::CubicSpline::gradWFactorImpl">
+<area shape="rect" id="Node000001" title="F = σ_D / h^{D+2} · f′(q)/q, with f′/q = −3 + 9q/4 on [0, 1) (finite at q = 0, no division) and −3(2 ..." alt="" coords="5,55,159,95"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#a699684def348aacb95087d14095a90d6" title="h^N for a small compile&#45;time N ≥ 0." alt="" coords="207,5,360,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,53,224,32,225,37,154,58"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1CubicSpline.html#ab36a5ed68261289824e5a7f303d151bc" title="The normalisation σ_D: 2/3, 10/(7π), 1/π for D = 1, 2, 3." alt="" coords="207,55,360,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,73,193,73,193,78,159,78"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1CubicSpline.html#aaeab593f4cd1497c2c9a9bae43b96408" title="(2 − q)₊." alt="" coords="207,119,360,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="146,93,208,113,206,118,145,98"/>
+</map>

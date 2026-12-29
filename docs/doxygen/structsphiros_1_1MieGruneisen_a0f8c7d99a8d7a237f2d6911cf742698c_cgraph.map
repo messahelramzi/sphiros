@@ -1,0 +1,7 @@
+<map id="sphiros::MieGruneisen::energyFromPressureImpl" name="sphiros::MieGruneisen::energyFromPressureImpl">
+<area shape="rect" id="Node000001" title="The specific internal energy giving pressure p at density rho; where γ₀ + aμ = 0, p does not depend o..." alt="" coords="5,5,199,45"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1MieGruneisen.html#a748f14f28d39766d00b24e1143452cca" title="The cold part f(μ): the compression form at max(μ, 0) plus the tension form at min(μ,..." alt="" coords="247,5,413,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,23,233,23,233,28,199,28"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1MieGruneisen.html#a06f3431e845ab7d4bb554d391b91c500" title="D(μ) = 1 − (S₁ − 1)μ − S₂μ²/(1 + μ) − S₃μ³/(1 + μ)²." alt="" coords="461,5,628,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="414,23,447,23,447,28,414,28"/>
+</map>

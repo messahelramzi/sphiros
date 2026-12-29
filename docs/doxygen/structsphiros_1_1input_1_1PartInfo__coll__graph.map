@@ -1,0 +1,9 @@
+<map id="sphiros::input::PartInfo" name="sphiros::input::PartInfo">
+<area shape="rect" id="Node000001" title="One entry of parts: a set of Particles sharing an EOS instance and a material model instance." alt="" coords="84,231,252,256"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,95,118,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,133,67,170,70,188,78,205,92,219,109,228,107,233,89,223,74,208,65,190,62,170,65,133"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="77,59,77,94,72,94,72,59"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1TypeRef.html" title="One instance in a TypeTable: the type&#39;s tag in its list, and its slot in that type&#39;s table." alt="" coords="197,95,326,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="262,135,253,171,245,191,234,208,219,223,201,233,198,228,215,218,230,205,241,188,248,170,256,133"/>
+</map>

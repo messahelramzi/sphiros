@@ -1,0 +1,5 @@
+<map id="sphiros::EOSBase::thermoState" name="sphiros::EOSBase::thermoState">
+<area shape="rect" id="Node000001" title="T and α at (ρ, u), from thermoStateImpl where the type defines it, else {0, 0}." alt="" coords="5,5,196,45"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1EOSBase.html#a87d3fae132d45078a8b7ae06103642a7" title="The derived type (CRTP)." alt="" coords="244,13,416,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,23,230,23,230,28,196,28"/>
+</map>

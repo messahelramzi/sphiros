@@ -1,0 +1,59 @@
+<map id="io/vtkhdf_staging.hpp" name="io/vtkhdf_staging.hpp">
+<area shape="rect" id="Node000001" title="Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persiste..." alt="" coords="888,5,1051,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="1153,152,1212,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="988,29,1155,142,1152,146,985,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,139,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="888,23,775,27,631,37,474,54,317,81,204,114,111,149,110,144,202,109,315,76,473,49,631,32,774,22,888,18"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="1477,79,1523,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1051,23,1238,43,1348,57,1458,76,1464,77,1463,83,1457,81,1347,63,1237,48,1051,28"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="1328,225,1384,251"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1052,20,1102,25,1157,36,1214,52,1267,76,1291,92,1308,107,1336,151,1348,181,1355,211,1350,212,1343,183,1331,153,1304,111,1288,96,1264,81,1212,57,1156,41,1101,31,1051,25"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="601,152,668,177"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="936,33,809,81,670,148,667,143,807,76,934,28"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="163,152,250,177"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="888,22,786,25,661,34,524,52,389,81,347,95,306,113,238,148,236,143,304,108,345,90,387,76,523,47,660,29,786,20,888,16"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="777,152,836,177"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="909,33,865,51,845,64,827,80,814,108,809,138,804,137,809,107,823,77,841,60,862,46,907,28"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="274,152,366,177"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="888,26,646,45,525,61,476,70,440,81,412,94,386,110,344,144,341,140,383,106,410,89,438,76,475,65,524,55,645,40,888,21"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1237,152,1299,177"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="995,28,1097,76,1234,143,1232,148,1095,81,993,33"/>
+<area shape="rect" id="Node000011" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003)." alt="" coords="1201,299,1337,324"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1051,24,1193,44,1258,59,1303,76,1356,112,1378,132,1396,153,1409,175,1414,199,1411,225,1398,252,1372,279,1339,296,1337,292,1369,275,1394,249,1406,223,1409,199,1404,177,1392,156,1374,136,1353,116,1300,81,1256,64,1192,50,1051,30"/>
+<area shape="rect" id="Node000012" href="$tensors_8hpp.html" title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a..." alt="" coords="1110,225,1269,251"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1051,22,1119,35,1192,58,1227,74,1260,95,1290,120,1314,151,1320,163,1319,175,1305,195,1280,211,1249,224,1247,219,1277,207,1301,191,1314,173,1314,164,1310,153,1286,124,1257,99,1225,79,1190,63,1118,40,1050,28"/>
+<area shape="rect" id="Node000014" href="$vtkhdf__writer_8hpp.html" title="VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell pe..." alt="" coords="837,79,989,104"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="962,33,933,69,929,66,958,29"/>
+<area shape="rect" id="Node000017" href="$field__descriptors_8hpp.html" title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003)." alt="" coords="911,152,1129,177"/>
+<area shape="poly" id="edge26_Node000001_Node000017" title=" " alt="" coords="979,29,1004,78,1019,138,1014,139,999,80,974,32"/>
+<area shape="rect" id="Node000019" href="$particles_8hpp.html" title="The single struct&#45;of&#45;arrays Particle store (spec §3, ADR 0003)." alt="" coords="451,79,618,104"/>
+<area shape="poly" id="edge27_Node000001_Node000019" title=" " alt="" coords="900,33,618,79,618,74,899,28"/>
+<area shape="poly" id="edge13_Node000012_Node000011" title=" " alt="" coords="1204,249,1248,288,1244,292,1200,253"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="1041,299,1177,324"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="1178,253,1134,292,1131,288,1175,249"/>
+<area shape="poly" id="edge15_Node000014_Node000002" title=" " alt="" coords="959,102,1141,149,1139,154,957,107"/>
+<area shape="poly" id="edge17_Node000014_Node000006" title=" " alt="" coords="869,107,682,154,681,149,868,101"/>
+<area shape="poly" id="edge18_Node000014_Node000008" title=" " alt="" coords="898,106,837,147,834,142,895,102"/>
+<area shape="poly" id="edge20_Node000014_Node000010" title=" " alt="" coords="980,101,1223,149,1222,155,979,107"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="838,225,909,251"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="913,105,883,213,878,211,907,104"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="693,152,753,177"/>
+<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="884,107,767,150,765,145,882,102"/>
+<area shape="poly" id="edge21_Node000014_Node000017" title=" " alt="" coords="932,102,993,142,990,147,929,106"/>
+<area shape="poly" id="edge22_Node000017_Node000005" title=" " alt="" coords="1075,175,1315,225,1314,231,1073,180"/>
+<area shape="poly" id="edge25_Node000017_Node000012" title=" " alt="" coords="1048,175,1150,217,1148,222,1046,180"/>
+<area shape="poly" id="edge23_Node000017_Node000015" title=" " alt="" coords="998,180,911,222,908,217,995,175"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="971,225,1069,251"/>
+<area shape="poly" id="edge24_Node000017_Node000018" title=" " alt="" coords="1023,178,1023,212,1017,212,1017,178"/>
+<area shape="poly" id="edge28_Node000019_Node000003" title=" " alt="" coords="461,107,153,154,152,148,460,101"/>
+<area shape="poly" id="edge31_Node000019_Node000006" title=" " alt="" coords="552,102,609,142,606,146,549,106"/>
+<area shape="poly" id="edge32_Node000019_Node000007" title=" " alt="" coords="483,107,264,154,263,148,481,101"/>
+<area shape="poly" id="edge33_Node000019_Node000008" title=" " alt="" coords="580,101,765,149,765,150,764,155,763,155,578,107"/>
+<area shape="poly" id="edge34_Node000019_Node000009" title=" " alt="" coords="501,107,369,150,367,145,499,101"/>
+<area shape="poly" id="edge36_Node000019_Node000011" title=" " alt="" coords="516,106,495,121,477,139,467,158,467,167,471,176,493,197,523,215,558,230,599,243,693,261,798,274,1013,286,1188,296,1187,301,1012,291,797,279,692,267,597,248,556,235,520,219,490,201,467,179,462,168,461,157,472,136,492,117,513,102"/>
+<area shape="poly" id="edge30_Node000019_Node000015" title=" " alt="" coords="520,106,501,121,485,139,477,159,477,167,482,176,505,192,540,205,583,216,633,223,736,232,824,234,824,240,736,237,632,229,582,221,538,211,502,197,478,179,472,169,471,158,480,137,498,117,516,102"/>
+<area shape="poly" id="edge35_Node000019_Node000016" title=" " alt="" coords="566,102,681,145,679,150,564,107"/>
+<area shape="poly" id="edge37_Node000019_Node000017" title=" " alt="" coords="613,101,929,147,928,153,612,107"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="492,152,577,177"/>
+<area shape="poly" id="edge29_Node000019_Node000020" title=" " alt="" coords="537,104,537,138,532,138,532,104"/>
+</map>

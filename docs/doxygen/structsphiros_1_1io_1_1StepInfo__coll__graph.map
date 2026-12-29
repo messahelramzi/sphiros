@@ -1,0 +1,18 @@
+<map id="sphiros::io::StepInfo" name="sphiros::io::StepInfo">
+<area shape="rect" id="Node000001" title="What the file records about the step: TimeValue, Step and the Units attribute, plus any further Field..." alt="" coords="313,432,464,457"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="364,95,451,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="430,130,436,143,460,217,470,278,469,308,464,339,436,409,426,423,413,434,409,430,422,420,432,407,458,337,464,307,465,278,454,218,432,145,425,133"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="227,191,385,231"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="383,131,367,146,324,192,320,189,363,142,380,127"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="338,5,477,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="410,59,410,94,405,94,405,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="214,321,398,361"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="332,370,381,430,377,434,328,374"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="309,244,309,321,303,321,303,244"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="104,95,249,120"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="175,133,176,150,183,165,203,183,227,195,225,200,200,187,179,168,171,151,170,134"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="5,198,135,223"/>
+<area shape="poly" id="edge7_Node000004_Node000009" title=" " alt="" coords="85,233,108,266,141,295,176,313,215,325,213,330,174,318,138,300,104,269,81,236"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="41,95,80,120"/>
+<area shape="poly" id="edge8_Node000009_Node000010" title=" " alt="" coords="66,133,72,198,66,198,60,134"/>
+</map>

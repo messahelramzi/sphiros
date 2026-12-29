@@ -1,0 +1,10 @@
+<map id="sphiros::input::anonymous_namespace{parse::cpp}::Parser::real" name="sphiros::input::anonymous_namespace{parse::cpp}::Parser::real">
+<area shape="rect" id="Node000001" title="The required number parent[key]." alt="" coords="5,45,200,100"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#ab67d426737f4052055b7a3e06fcaff2a" title="n as a number." alt="" coords="248,5,443,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,54,234,48,235,54,201,59"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#a6cde7cd1afadb7f4f9d6818692575d43" title="parent[key], which must exist." alt="" coords="248,84,443,139"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="201,86,235,91,234,96,200,91"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1input_1_1anonymous__namespace_02parse_8cpp_03_1_1Parser.html#acdbf424c75363983df1dd3d5f2ab8ca4" title="Throws InputError &quot;&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;&quot; (empty parts left out)." alt="" coords="491,45,685,100"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="443,46,478,52,477,57,442,51"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="442,93,477,88,478,93,443,98"/>
+</map>

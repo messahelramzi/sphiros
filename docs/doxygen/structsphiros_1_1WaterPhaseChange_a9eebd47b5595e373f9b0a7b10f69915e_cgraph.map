@@ -1,0 +1,30 @@
+<map id="sphiros::WaterPhaseChange::thermoStateImpl" name="sphiros::WaterPhaseChange::thermoStateImpl">
+<area shape="rect" id="Node000001" title="T and α at (ρ, u)." alt="" coords="5,253,208,293"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ae109deb2863ca01dc0ac2443ad9d0819" title="A constant." alt="" coords="1008,116,1187,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,251,183,203,255,152,321,113,375,86,432,66,506,47,633,19,734,4,784,3,836,8,894,19,961,37,994,50,1025,68,1074,105,1071,109,1022,72,991,55,959,42,893,24,835,13,783,9,735,9,634,25,507,53,433,71,377,91,324,118,257,156,186,207,131,255"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1WaterPhaseChange.html#a417287fee388f5ad01729f5e75fa7498" title="p_sat, ρ_l and ρ_v at T." alt="" coords="757,313,960,353"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,278,744,321,743,326,208,283"/>
+<area shape="rect" id="Node000006" href="$structsphiros_1_1WaterPhaseChange.html#a84942ede59b29af2b86719e86feff8d6" title="T at (ρ, u), with round&#45;off over 278–565 K." alt="" coords="256,166,459,206"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="165,250,284,208,286,213,166,255"/>
+<area shape="rect" id="Node000011" href="$structsphiros_1_1WaterPhaseChange.html#a899b36e187ebf64389859c2d66075b2b" title="α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) at the saturation state s." alt="" coords="757,249,960,289"/>
+<area shape="poly" id="edge17_Node000001_Node000011" title=" " alt="" coords="208,270,744,267,744,272,208,275"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="937,310,958,299,998,264,1033,225,1081,152,1085,155,1037,228,1002,268,962,303,940,315"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#a36ef097d713736afb0a00be97ab227ba" title="exp." alt="" coords="1024,344,1171,369"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="960,340,1011,345,1010,351,960,346"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros_1_1detail.html#a347ede6c709ce69f793b049f9ff8dffb" title="a^n for a &gt; 0 and a constant exponent n." alt="" coords="1023,295,1172,320"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="960,319,1009,314,1009,319,960,325"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="381,164,436,125,470,105,506,90,630,54,682,45,731,40,780,41,833,46,961,69,1015,86,1062,107,1060,112,1013,91,959,74,832,52,780,46,731,46,682,50,631,59,508,95,472,110,438,129,384,168"/>
+<area shape="poly" id="edge15_Node000006_Node000003" title=" " alt="" coords="401,204,451,226,508,248,629,282,744,309,743,314,628,288,506,253,449,231,399,209"/>
+<area shape="rect" id="Node000007" href="$structsphiros_1_1WaterPhaseChange.html#a33611ed10faa4812c805a0fbdfe56b9b" title="T clamped into [t_min, upperT()]." alt="" coords="507,134,709,174"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="458,171,493,166,494,171,459,176"/>
+<area shape="rect" id="Node000008" href="$structsphiros_1_1WaterPhaseChange.html#a68c404f1c09744b73b59beabeae3beca" title="The highest T the solves take: just below T_c, where θ = 0." alt="" coords="757,83,960,123"/>
+<area shape="poly" id="edge16_Node000006_Node000008" title=" " alt="" coords="394,164,446,139,506,120,566,108,628,101,743,97,744,102,628,107,567,113,507,125,448,144,396,168"/>
+<area shape="rect" id="Node000009" href="$structsphiros_1_1WaterPhaseChange.html#a15430569e803dc89503cd8c63644d323" title="The energy balance&#39;s u(T) at density ρ." alt="" coords="507,198,709,238"/>
+<area shape="poly" id="edge10_Node000006_Node000009" title=" " alt="" coords="459,196,494,201,493,206,458,202"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="707,131,745,124,746,129,708,137"/>
+<area shape="poly" id="edge11_Node000009_Node000002" title=" " alt="" coords="709,214,830,204,895,195,959,182,1012,165,1058,145,1060,150,1013,170,961,187,896,201,831,210,710,219"/>
+<area shape="poly" id="edge13_Node000009_Node000003" title=" " alt="" coords="673,236,711,254,726,266,735,277,745,288,759,298,771,305,769,310,756,303,741,292,731,281,722,270,708,259,671,241"/>
+<area shape="rect" id="Node000010" href="$namespacesphiros_1_1detail.html#a8287d2173a92181e45c244098f660733" title="min(a, 1); the derivative is zero where the bound holds." alt="" coords="781,148,936,173"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="695,195,789,174,790,179,697,201"/>
+<area shape="poly" id="edge14_Node000009_Node000011" title=" " alt="" coords="708,235,746,243,745,249,707,241"/>
+</map>

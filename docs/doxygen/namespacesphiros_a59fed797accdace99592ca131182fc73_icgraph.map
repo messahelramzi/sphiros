@@ -1,0 +1,18 @@
+<map id="sphiros::descriptor" name="sphiros::descriptor">
+<area shape="rect" id="Node000001" title="The descriptor of a field." alt="" coords="737,135,880,160"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output..." alt="" coords="514,45,681,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="762,132,649,87,651,82,764,127"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a57f5136c9eb4c9c8f4e025e00e1bff81" title="Writes the Owned Particles of particles to path: x, global id and part_id, then fields in the given o..." alt="" coords="5,118,204,158"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="723,147,689,146,204,141,204,135,689,141,724,142"/>
+<area shape="rect" id="Node000008" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a5b711655fa709cbf0adc55f258f2d6df" title="As write, for any field io can write as point data (writablePointData): a checkpoint&#39;s fields." alt="" coords="255,159,454,199"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="724,156,454,175,454,170,724,151"/>
+<area shape="rect" id="Node000009" href="$namespacesphiros_1_1io.html#a8ebb187c1db1605f3441d9a485ca9708" title="Writes one VTKHDF file at path, replacing it. Collective over comm." alt="" coords="505,211,689,236"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="762,167,690,194,636,213,634,208,688,189,760,162"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros_1_1input.html#a9e19485bf38b1aa23f633dfdada14639" title="Builds the initial Particles from the lattice regions and, when the input names one,..." alt="" coords="252,5,457,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="500,49,421,33,422,28,501,43"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="15,33,195,73"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="500,65,195,58,195,52,500,60"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="249,35,195,43,195,38,249,30"/>
+<area shape="poly" id="edge7_Node000008_Node000007" title=" " alt="" coords="241,163,204,157,205,152,242,158"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="513,211,454,200,455,195,514,206"/>
+</map>

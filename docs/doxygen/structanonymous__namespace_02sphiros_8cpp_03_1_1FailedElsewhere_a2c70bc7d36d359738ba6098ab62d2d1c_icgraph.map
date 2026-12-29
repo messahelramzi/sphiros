@@ -1,0 +1,9 @@
+<map id="anonymous_namespace{sphiros::cpp}::FailedElsewhere::FailedElsewhere" name="anonymous_namespace{sphiros::cpp}::FailedElsewhere::FailedElsewhere">
+<area shape="rect" id="Node000001" title="The error a rank reports for a failure on another rank." alt="" coords="732,5,961,60"/>
+<area shape="rect" id="Node000002" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#a27f697359a41952d6ce6fc430e756f91" title="Runs a step that may fail on some ranks only (rank 0&#39;s file read and Particle creation),..." alt="" coords="461,13,684,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="718,35,684,35,684,30,718,30"/>
+<area shape="rect" id="Node000003" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="233,13,413,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="448,35,413,35,413,30,448,30"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="5,13,185,53"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="219,35,185,35,185,30,219,30"/>
+</map>

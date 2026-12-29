@@ -1,0 +1,9 @@
+<map id="sphiros::WaterPhaseChange::clampT" name="sphiros::WaterPhaseChange::clampT">
+<area shape="rect" id="Node000001" title="T clamped into [t_min, upperT()]." alt="" coords="507,37,709,77"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1WaterPhaseChange.html#a84942ede59b29af2b86719e86feff8d6" title="T at (ρ, u), with round&#45;off over 278–565 K." alt="" coords="256,37,459,77"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="493,60,459,60,459,55,493,55"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1WaterPhaseChange.html#ab6294e20072fab994579f4f21f31b0d5" title="p and c at (ρ, u)." alt="" coords="5,5,208,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="242,45,208,41,208,36,243,40"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1WaterPhaseChange.html#a9eebd47b5595e373f9b0a7b10f69915e" title="T and α at (ρ, u)." alt="" coords="5,69,208,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="243,75,208,79,208,74,242,69"/>
+</map>

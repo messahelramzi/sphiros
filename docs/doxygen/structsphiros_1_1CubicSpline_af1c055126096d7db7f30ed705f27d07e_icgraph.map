@@ -1,0 +1,12 @@
+<map id="sphiros::CubicSpline::oneMinusQ" name="sphiros::CubicSpline::oneMinusQ">
+<area shape="rect" id="Node000001" title="(1 − q)₊." alt="" coords="421,35,575,75"/>
+<area shape="rect" id="Node000002" href="$structsphiros_1_1CubicSpline.html#a40a42a4de7420cc2e707bae93bf882eb" title="f(q) = (2 − q)₊³ / 4 − (1 − q)₊³." alt="" coords="207,70,373,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="408,70,374,74,373,69,407,64"/>
+<area shape="rect" id="Node000005" href="$structsphiros_1_1CubicSpline.html#a9bd9b1006df26df4f09727d2613cfa25" title="f′(q) = −3(2 − q)₊² / 4 + 3(1 − q)₊²." alt="" coords="213,5,367,45"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="407,45,367,39,367,33,408,39"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1CubicSpline.html#a9be304c19d3ecdd726cba248becad7f9" title="∂W/∂h = −σ_D / h^{D+1} · (D f + q f′), for the grad&#45;h factor Ω." alt="" coords="5,5,159,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,69,154,48,156,43,231,64"/>
+<area shape="rect" id="Node000004" href="$structsphiros_1_1CubicSpline.html#ad7d5c25aebc999b150d42be7f34238e0" title="W at distance r with smoothing length h; exactly 0 for r ≥ 2h." alt="" coords="5,69,159,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="193,88,159,90,159,84,193,83"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="199,28,159,28,159,23,199,23"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="sphiros::OutputWriter::observer" name="sphiros::OutputWriter::observer">
+<area shape="rect" id="Node000001" title="The observer for the time loop. The writer must outlive it." alt="" coords="5,37,167,77"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1OutputWriter.html#a8e308a7640a405d7c13793216800cbc4" title="The next output time after c.time: the next multiple of every.time." alt="" coords="215,5,376,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,42,201,37,202,42,168,48"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1OutputWriter.html#aaf7ef469e4052d51ad7cd45dc3982425" title="Writes the next file if one is due, and rank 0 rewrites the series index." alt="" coords="215,69,376,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="168,67,202,72,201,78,167,72"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1OutputWriter.html#af586ad5848109a223d1f7ad49bb633c6" title="The tolerance of &quot;t is at k·every&quot;: the loop lands on k·every exactly, this absorbs rounding." alt="" coords="665,28,827,68"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,27,651,41,651,46,376,32"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1OutputWriter.html#ab961446d0c4b680c70020ce9a70955a5" title="Whether an output is due at c: a multiple of every.steps, or a time on a multiple of every...." alt="" coords="424,63,617,89"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="376,82,410,80,411,85,377,87"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1OutputWriter.html#a5b8ce01fc44e0e0e827b1e7cc38a9e96" title="Rank 0: writes &lt;prefix&gt;.vtkhdf.series through a temporary file and a rename." alt="" coords="440,113,601,153"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="377,102,427,112,426,118,376,108"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="617,61,651,57,652,62,618,67"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1OutputWriter.html#ac5cc789cdb80936bcaf3494448e45117" title="s with &quot; and \ escaped for a JSON string." alt="" coords="665,113,827,153"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="602,131,651,131,651,136,602,136"/>
+</map>

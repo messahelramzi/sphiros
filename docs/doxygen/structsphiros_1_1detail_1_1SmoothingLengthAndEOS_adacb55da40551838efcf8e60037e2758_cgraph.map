@@ -1,0 +1,5 @@
+<map id="sphiros::detail::SmoothingLengthAndEOS::operator()" name="sphiros::detail::SmoothingLengthAndEOS::operator()">
+<area shape="rect" id="Node000001" title="h, p and c of Particle i." alt="" coords="5,5,197,45"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros.html#aa8d25f874933abad615d22c1c8ef7fb8" title="(p, c) of the EOS instance ref at one point; the per&#45;Particle dispatch of the EOS stage." alt="" coords="245,13,376,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,23,232,23,232,28,198,28"/>
+</map>

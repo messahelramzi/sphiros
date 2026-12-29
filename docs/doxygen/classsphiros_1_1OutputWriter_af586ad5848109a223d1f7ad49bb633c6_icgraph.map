@@ -1,0 +1,14 @@
+<map id="sphiros::OutputWriter::slack" name="sphiros::OutputWriter::slack">
+<area shape="rect" id="Node000001" title="The tolerance of &quot;t is at k·every&quot;: the loop lands on k·every exactly, this absorbs rounding." alt="" coords="665,67,827,107"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1OutputWriter.html#ab961446d0c4b680c70020ce9a70955a5" title="Whether an output is due at c: a multiple of every.steps, or a time on a multiple of every...." alt="" coords="424,17,617,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="653,66,571,45,572,40,654,61"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1OutputWriter.html#a8e308a7640a405d7c13793216800cbc4" title="The next output time after c.time: the next multiple of every.time." alt="" coords="215,69,376,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="651,90,376,92,376,86,651,85"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1OutputWriter.html#a20df6ba118ddcf8856a3015c93777b75" title="The number of outputs up to and including start, and the series entries up to then." alt="" coords="440,124,601,164"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="654,113,600,127,599,121,653,108"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1OutputWriter.html#aaf7ef469e4052d51ad7cd45dc3982425" title="Writes the next file if one is due, and rank 0 rewrites the series index." alt="" coords="215,5,376,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="410,30,376,29,376,24,410,25"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1OutputWriter.html#a5579ddd8fe6d26dde20cca8827da0960" title="The observer for the time loop. The writer must outlive it." alt="" coords="5,37,167,77"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="201,42,167,48,166,42,200,37"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="200,78,166,72,167,67,201,72"/>
+</map>

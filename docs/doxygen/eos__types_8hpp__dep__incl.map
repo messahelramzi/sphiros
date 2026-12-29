@@ -1,0 +1,38 @@
+<map id="eos/eos_types.hpp" name="eos/eos_types.hpp">
+<area shape="rect" id="Node000001" title="The closed list of EOS types in this build (ADR 0004)." alt="" coords="965,5,1107,31"/>
+<area shape="rect" id="Node000002" href="$simulation__input_8hpp.html" title="What a validated input file describes (spec §10): the host&#45;side result of input::parse." alt="" coords="539,86,735,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="965,36,696,89,695,83,964,31"/>
+<area shape="rect" id="Node000011" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="1071,167,1243,207"/>
+<area shape="poly" id="edge18_Node000001_Node000011" title=" " alt="" coords="1080,34,1109,52,1134,77,1146,99,1154,123,1160,166,1154,167,1149,125,1141,101,1130,80,1106,56,1077,39"/>
+<area shape="rect" id="Node000012" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="952,79,1120,119"/>
+<area shape="poly" id="edge21_Node000001_Node000012" title=" " alt="" coords="1039,44,1039,79,1033,79,1033,44"/>
+<area shape="rect" id="Node000003" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="556,255,719,280"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="640,125,640,255,635,255,635,125"/>
+<area shape="rect" id="Node000004" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="708,328,804,353"/>
+<area shape="poly" id="edge17_Node000002_Node000004" title=" " alt="" coords="579,118,499,144,458,161,421,181,391,203,373,227,369,239,370,251,374,264,383,278,405,294,438,307,526,325,624,333,708,336,708,342,624,339,525,330,436,312,402,299,379,282,369,267,364,252,364,238,368,224,388,199,418,176,456,156,497,139,577,113"/>
+<area shape="rect" id="Node000005" href="$output__observer_8hpp.html" title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,..." alt="" coords="793,255,991,280"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="738,112,795,132,822,146,847,165,865,186,878,211,892,254,887,255,874,213,861,189,844,169,819,151,793,137,736,117"/>
+<area shape="rect" id="Node000006" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s..." alt="" coords="1015,255,1193,280"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="700,112,785,135,878,164,993,211,1082,252,1079,257,991,216,876,169,784,140,699,117"/>
+<area shape="rect" id="Node000007" href="$startup_8hpp.html" title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,..." alt="" coords="393,255,532,280"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="617,123,477,256,473,253,614,119"/>
+<area shape="rect" id="Node000008" href="$time__loop_8hpp.html" title="The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un..." alt="" coords="676,174,833,199"/>
+<area shape="poly" id="edge10_Node000002_Node000008" title=" " alt="" coords="666,117,740,172,737,176,663,122"/>
+<area shape="rect" id="Node000009" href="$initial__particles_8hpp.html" title="The initial Particles of a Simulation (spec §10, ADR 0010): lattice regions, then the Particles of a ..." alt="" coords="152,174,339,199"/>
+<area shape="poly" id="edge14_Node000002_Node000009" title=" " alt="" coords="572,117,298,177,297,171,571,112"/>
+<area shape="rect" id="Node000010" href="$parse_8cpp.html" title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010)." alt="" coords="5,174,128,199"/>
+<area shape="poly" id="edge16_Node000002_Node000010" title=" " alt="" coords="526,114,345,136,141,169,109,177,107,171,139,164,344,131,525,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="670,285,738,325,735,330,667,289"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="860,289,779,330,777,325,857,284"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="1035,285,805,332,804,327,1034,280"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="523,281,709,325,708,330,522,286"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="727,209,656,257,653,252,724,205"/>
+<area shape="poly" id="edge13_Node000008_Node000004" title=" " alt="" coords="758,213,759,328,753,328,752,213"/>
+<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="788,204,873,252,870,257,785,208"/>
+<area shape="poly" id="edge15_Node000009_Node000004" title=" " alt="" coords="263,208,295,245,316,263,339,278,369,289,409,299,511,315,708,334,707,339,510,320,408,304,367,294,336,282,312,267,291,249,259,212"/>
+<area shape="poly" id="edge20_Node000011_Node000004" title=" " alt="" coords="1191,215,1204,231,1212,248,1215,265,1207,282,1186,293,1148,303,1037,319,804,339,804,334,1036,314,1147,298,1184,288,1203,278,1210,265,1207,250,1199,234,1187,219"/>
+<area shape="poly" id="edge19_Node000011_Node000006" title=" " alt="" coords="1139,219,1114,256,1110,253,1135,216"/>
+<area shape="poly" id="edge24_Node000012_Node000004" title=" " alt="" coords="1135,102,1169,109,1202,122,1233,140,1258,165,1273,197,1271,228,1255,256,1228,282,1195,299,1149,313,1031,331,906,339,804,342,804,337,906,334,1031,325,1148,308,1193,294,1225,278,1251,253,1266,226,1268,198,1254,168,1230,144,1200,126,1167,114,1134,107"/>
+<area shape="poly" id="edge22_Node000012_Node000006" title=" " alt="" coords="1042,132,1050,168,1062,206,1078,231,1095,253,1091,256,1074,235,1058,208,1045,170,1037,133"/>
+<area shape="poly" id="edge23_Node000012_Node000011" title=" " alt="" coords="1075,124,1132,164,1129,169,1072,129"/>
+</map>

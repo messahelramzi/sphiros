@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - SPHiros 0.1.0 - src/eos/tait.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory src/eos">src/eos</a> - tait.hpp<span style="font-size: 80%;"> (source / <a href="tait.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">SPHiros 0.1.0</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">5</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ) (spec §4.1).</span>
+<span id="L3"><span class="lineNum">       3</span>              : #pragma once</span>
+<span id="L4"><span class="lineNum">       4</span>              : </span>
+<span id="L5"><span class="lineNum">       5</span>              : #include &lt;Kokkos_MathematicalFunctions.hpp&gt;</span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;Kokkos_MinMax.hpp&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;array&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : </span>
+<span id="L10"><span class="lineNum">      10</span>              : #include &quot;eos/eos_base.hpp&quot;</span>
+<span id="L11"><span class="lineNum">      11</span>              : </span>
+<span id="L12"><span class="lineNum">      12</span>              : namespace sphiros {</span>
+<span id="L13"><span class="lineNum">      13</span>              : </span>
+<span id="L14"><span class="lineNum">      14</span>              : /// The Tait EOS of a weakly compressible liquid: p = max(B((ρ/ρ₀)^γ − 1) + A, pcutoff). Barotropic: p</span>
+<span id="L15"><span class="lineNum">      15</span>              : /// does not depend on the internal energy. c is that of the unclamped p, √(γB(ρ/ρ₀)^γ/ρ), so a clamped</span>
+<span id="L16"><span class="lineNum">      16</span>              : /// Particle still carries sound.</span>
+<span id="L17"><span class="lineNum">      17</span>              : struct Tait : EOSBase&lt;Tait&gt; {</span>
+<span id="L18"><span class="lineNum">      18</span>              :     static constexpr const char* name = &quot;Tait&quot;;  ///&lt; the input's `type`</span>
+<span id="L19"><span class="lineNum">      19</span>              :     /// The input keys: `rho0`, `B`, `gamma`, `A` (default 0) and `pcutoff` (default 0).</span>
+<span id="L20"><span class="lineNum">      20</span>              :     static constexpr std::array&lt;Param, 5&gt; params{</span>
+<span id="L21"><span class="lineNum">      21</span>              :         {required(&quot;rho0&quot;), required(&quot;B&quot;), required(&quot;gamma&quot;), optional(&quot;A&quot;, 0.0), optional(&quot;pcutoff&quot;, 0.0)}};</span>
+<span id="L22"><span class="lineNum">      22</span>              : </span>
+<span id="L23"><span class="lineNum">      23</span>              :     Real rho0    = 0;  ///&lt; the reference density ρ₀</span>
+<span id="L24"><span class="lineNum">      24</span>              :     Real B       = 0;  ///&lt; the stiffness B</span>
+<span id="L25"><span class="lineNum">      25</span>              :     Real gamma   = 0;  ///&lt; the exponent γ</span>
+<span id="L26"><span class="lineNum">      26</span>              :     Real A       = 0;  ///&lt; the pressure A at ρ₀</span>
+<span id="L27"><span class="lineNum">      27</span>              :     Real pcutoff = 0;  ///&lt; the lowest pressure returned</span>
+<span id="L28"><span class="lineNum">      28</span>              : </span>
+<span id="L29"><span class="lineNum">      29</span>              :     Tait() = default;  ///&lt; unset parameters (all 0)</span>
+<span id="L30"><span class="lineNum">      30</span>              :     /// Values in the order of `params`.</span>
+<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">           6 :     explicit Tait(const std::array&lt;Real, params.size()&gt;&amp; values)</span></span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">           6 :         : rho0(values[0]), B(values[1]), gamma(values[2]), A(values[3]), pcutoff(values[4]) {}</span></span>
+<span id="L33"><span class="lineNum">      33</span>              : </span>
+<span id="L34"><span class="lineNum">      34</span>              :     /// Pressure and speed of sound at density rho; the internal energy is not used.</span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">          74 :     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real /*u*/) const {</span></span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">          74 :         const Real stiff = B * Kokkos::pow(rho / rho0, gamma);</span></span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">          74 :         return {Kokkos::max(stiff - B + A, pcutoff), Kokkos::sqrt(gamma * stiff / rho)};</span></span>
+<span id="L38"><span class="lineNum">      38</span>              :     }</span>
+<span id="L39"><span class="lineNum">      39</span>              :     /// p does not depend on the energy: the current energy u is kept.</span>
+<span id="L40"><span class="lineNum">      40</span>              :     KOKKOS_FUNCTION Real energyFromPressureImpl(Real /*rho*/, Real /*p*/, Real u) const { return u; }</span>
+<span id="L41"><span class="lineNum">      41</span>              : };</span>
+<span id="L42"><span class="lineNum">      42</span>              : </span>
+<span id="L43"><span class="lineNum">      43</span>              : static_assert(EOSType&lt;Tait&gt;);</span>
+<span id="L44"><span class="lineNum">      44</span>              : </span>
+<span id="L45"><span class="lineNum">      45</span>              : }  // namespace sphiros</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.2-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

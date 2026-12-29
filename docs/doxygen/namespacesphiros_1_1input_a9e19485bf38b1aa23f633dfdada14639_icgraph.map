@@ -1,0 +1,9 @@
+<map id="sphiros::input::buildParticles" name="sphiros::input::buildParticles">
+<area shape="rect" id="Node000001" title="Builds the initial Particles from the lattice regions and, when the input names one,..." alt="" coords="564,13,769,38"/>
+<area shape="rect" id="Node000002" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="336,5,516,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="550,28,516,28,516,23,550,23"/>
+<area shape="rect" id="Node000003" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="108,5,288,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="322,28,288,28,288,23,322,23"/>
+<area shape="rect" id="Node000004" href="$sphiros_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,13,60,38"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,28,60,28,60,23,94,23"/>
+</map>

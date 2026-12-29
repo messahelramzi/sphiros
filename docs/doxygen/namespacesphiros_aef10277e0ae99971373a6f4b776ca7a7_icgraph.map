@@ -1,0 +1,16 @@
+<map id="sphiros::rowComponents" name="sphiros::rowComponents">
+<area shape="rect" id="Node000001" title="Components per row: the product of the extents after the first." alt="" coords="756,35,939,60"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1MPIHalo.html#abb5d9889f7fcd9e0e1e66a3d7fe97174" title="Packs the fields of halo point point for the send&#45;lists, exchanges them with the neighbour ranks and ..." alt="" coords="237,5,440,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="776,35,708,25,568,17,440,17,440,12,568,12,708,19,776,29"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros_1_1detail.html#aa7f4790b0b2bb5bf01293b2883fce5df" title="Sends rows of view to their new places: local row send_rows[j] goes to the rank and slot its position..." alt="" coords="488,84,708,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="770,65,664,87,663,81,769,60"/>
+<area shape="rect" id="Node000009" href="$classsphiros_1_1MPIHalo.html#ab745abe139d29f93a933f6b490cb8fff" title="Bytes of one field&#39;s row, rounded up to whole buffer words." alt="" coords="498,35,698,60"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="742,50,698,50,698,45,742,45"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1MPIHalo.html#a50742ff1ab928a4ff2151698bdb1ea5c" title="Halo point 2: Ω (and ∇v) of the MPI ghosts of the last build, in place." alt="" coords="5,5,189,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="224,21,189,21,189,15,224,15"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros.html#a28fdf83df56074c32e8705d13961b322" title="Distributes the Owned Particles of every rank of comm in equal space&#45;filling&#45;curve blocks." alt="" coords="273,84,405,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="474,99,405,99,405,94,474,94"/>
+<area shape="rect" id="Node000006" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="7,77,187,117"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="258,99,188,99,188,94,258,94"/>
+<area shape="poly" id="edge7_Node000009_Node000002" title=" " alt="" coords="484,37,440,32,440,27,485,32"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="sphiros::OutputWriter::observe" name="sphiros::OutputWriter::observe">
+<area shape="rect" id="Node000001" title="Writes the next file if one is due, and rank 0 rewrites the series index." alt="" coords="5,39,167,79"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1OutputWriter.html#ab961446d0c4b680c70020ce9a70955a5" title="Whether an output is due at c: a multiple of every.steps, or a time on a multiple of every...." alt="" coords="215,15,408,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,45,204,40,205,45,167,50"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1OutputWriter.html#a5b8ce01fc44e0e0e827b1e7cc38a9e96" title="Rank 0: writes &lt;prefix&gt;.vtkhdf.series through a temporary file and a rename." alt="" coords="231,67,392,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="167,66,217,72,216,78,167,71"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1OutputWriter.html#af586ad5848109a223d1f7ad49bb633c6" title="The tolerance of &quot;t is at k·every&quot;: the loop lands on k·every exactly, this absorbs rounding." alt="" coords="456,5,617,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="408,24,442,24,442,29,408,30"/>
+<area shape="rect" id="Node000005" href="$classsphiros_1_1OutputWriter.html#ac5cc789cdb80936bcaf3494448e45117" title="s with &quot; and \ escaped for a JSON string." alt="" coords="456,69,617,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="392,85,442,86,442,91,392,90"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="sphiros::detail::refuseEvolvedStress" name="sphiros::detail::refuseEvolvedStress">
+<area shape="rect" id="Node000001" title="A checkpoint of an evolved&#45;stress store would need history, which io does not write yet." alt="" coords="711,39,925,79"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros.html#aefb0d502bf93229171715a27d9701902" title="Reads this rank&#39;s contiguous block of the checkpoint at path into a store with options (the input&#39;s):..." alt="" coords="478,15,657,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="697,47,656,42,657,36,697,41"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1CheckpointWriter.html#a9f2d234fb7a2b1fbf9a3014105cb5ffe" title="Writes the checkpoint of particles at clock and removes the oldest beyond keep." alt="" coords="472,67,663,107"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="697,75,663,79,663,73,697,70"/>
+<area shape="rect" id="Node000003" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="239,5,419,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="464,30,419,29,419,24,464,24"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="5,5,185,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="225,28,186,28,186,23,225,23"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1CheckpointWriter.html#a714a7cdcdaafa9c3b227a254c6912d9d" title="The observer for the time loop: writes when due." alt="" coords="233,69,424,109"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="458,91,424,91,424,86,458,85"/>
+</map>

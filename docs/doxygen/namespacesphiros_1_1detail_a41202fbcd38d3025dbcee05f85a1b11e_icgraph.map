@@ -1,0 +1,13 @@
+<map id="sphiros::detail::resizeRows" name="sphiros::detail::resizeRows">
+<area shape="rect" id="Node000001" title="Grows (or shrinks) the rows of view to rows, keeping its contents and trailing extents." alt="" coords="636,77,832,102"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#acf1d5126b3c43ed95fbef1f60434c2b4" title="Ensures room for n Particles, growing every allocated field together to max(n, kGrowthFactor × capaci..." alt="" coords="456,69,588,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="622,92,589,92,589,87,622,87"/>
+<area shape="rect" id="Node000003" href="$classsphiros_1_1MirrorGhosts.html#a7066936bf5fb4a8068c5cf94da4ce47b" title="Halo point 1: appends mirror ghosts of every Particle in [0, size()) within κh_max of a plane,..." alt="" coords="240,5,401,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="444,68,383,48,385,43,446,63"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1PeriodicGhosts.html#a8ec0b6964569ae4443df4166cf572730" title="Halo point 1: appends the images of every Particle in [0, size()) within reach of a periodic face,..." alt="" coords="233,69,408,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="442,92,408,92,408,87,442,87"/>
+<area shape="rect" id="Node000005" href="$namespacesphiros.html#a28fdf83df56074c32e8705d13961b322" title="Distributes the Owned Particles of every rank of comm in equal space&#45;filling&#45;curve blocks." alt="" coords="255,134,387,159"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="443,114,367,136,366,131,442,109"/>
+<area shape="rect" id="Node000006" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="5,127,185,167"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="241,149,185,149,185,144,241,144"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="sphiros::MPIHalo::MPIHalo" name="sphiros::MPIHalo::MPIHalo">
+<area shape="rect" id="Node000001" title="MPI_COMM_SELF makes no MPI call at all, so single&#45;rank code needs no MPI_Init." alt="" coords="5,5,199,31"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#aa4b945c8a90d318db2818f16db663426" title="Throws std::runtime_error &quot;&lt;where&gt;: &lt;what&gt; failed&quot; unless code is MPI_SUCCESS." alt="" coords="247,5,431,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,15,233,15,233,21,199,21"/>
+</map>

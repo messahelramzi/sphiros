@@ -1,0 +1,43 @@
+``io``
+======
+
+VTKHDF files: the writer, the reader and the host staging.
+
+``io/vtkhdf_reader.cpp``
+------------------------
+
+.. doxygenfunction:: sphiros::io::countVTKHDFPoints
+
+.. doxygenfunction:: sphiros::io::readVTKHDF
+
+``io/vtkhdf_reader.hpp``
+------------------------
+
+.. doxygenclass:: sphiros::io::FileError
+
+.. doxygenstruct:: sphiros::io::RowRange
+
+``io/vtkhdf_staging.hpp``
+-------------------------
+
+.. doxygenclass:: sphiros::io::VTKHDFStaging
+
+``io/vtkhdf_writer.cpp``
+------------------------
+
+.. doxygenfunction:: sphiros::io::writeVTKHDF
+
+``io/vtkhdf_writer.hpp``
+------------------------
+
+.. doxygenclass:: sphiros::io::PdiSession
+
+.. doxygenstruct:: sphiros::io::PointArray
+
+.. doxygenstruct:: sphiros::io::Piece
+
+.. doxygenfunction:: sphiros::io::paddedComponents
+
+.. doxygenstruct:: sphiros::io::StepInfo
+
+.. doxygenfunction:: sphiros::io::writablePointData
