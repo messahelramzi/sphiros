@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td class="headerValue">2026-12-29 08:46:52</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -92,12 +92,12 @@
 <span id="L22"><span class="lineNum">      22</span>              : </span>
 <span id="L23"><span class="lineNum">      23</span>              :     IdealGas() = default;  ///&lt; unset parameters (all 0)</span>
 <span id="L24"><span class="lineNum">      24</span>              :     /// Values in the order of `params`.</span>
-<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">         258 :     explicit IdealGas(const std::array&lt;Real, params.size()&gt;&amp; values) : gamma(values[0]), pcutoff(values[1]) {}</span></span>
+<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">         259 :     explicit IdealGas(const std::array&lt;Real, params.size()&gt;&amp; values) : gamma(values[0]), pcutoff(values[1]) {}</span></span>
 <span id="L26"><span class="lineNum">      26</span>              : </span>
 <span id="L27"><span class="lineNum">      27</span>              :     /// Pressure and speed of sound at density rho and specific internal energy u.</span>
-<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">     2296954 :     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real u) const {</span></span>
-<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">     2296954 :         const Real p = Kokkos::max((gamma - 1) * rho * u, pcutoff);</span></span>
-<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">     2296954 :         return {p, Kokkos::sqrt(gamma * p / rho)};</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">     2296956 :     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real u) const {</span></span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">     2296956 :         const Real p = Kokkos::max((gamma - 1) * rho * u, pcutoff);</span></span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">     2296956 :         return {p, Kokkos::sqrt(gamma * p / rho)};</span></span>
 <span id="L31"><span class="lineNum">      31</span>              :     }</span>
 <span id="L32"><span class="lineNum">      32</span>              :     /// The specific internal energy giving pressure p at density rho (the inverse of evalImpl's p); the</span>
 <span id="L33"><span class="lineNum">      33</span>              :     /// current energy is not needed.</span>

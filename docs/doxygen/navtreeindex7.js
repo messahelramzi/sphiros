@@ -1,5 +1,9 @@
 var NAVTREEINDEX7 =
 {
+"structsphiros_1_1detail_1_1Kick.html#a3fcd8d76f011d924f58950fc93e8e914":[1,0,1,0,9,10],
+"structsphiros_1_1detail_1_1Kick.html#a3fcd8d76f011d924f58950fc93e8e914":[3,0,1,0,9,10],
+"structsphiros_1_1detail_1_1Kick.html#a6a08b280a4e3a71be6eb8c9f9a50b3a4":[1,0,1,0,9,5],
+"structsphiros_1_1detail_1_1Kick.html#a6a08b280a4e3a71be6eb8c9f9a50b3a4":[3,0,1,0,9,5],
 "structsphiros_1_1detail_1_1Kick.html#a6f6d0a7c41dfe0fde3113d4e2cf8445e":[1,0,1,0,9,7],
 "structsphiros_1_1detail_1_1Kick.html#a6f6d0a7c41dfe0fde3113d4e2cf8445e":[3,0,1,0,9,7],
 "structsphiros_1_1detail_1_1Kick.html#a70f65fd021774c5e1168d9d74a428eac":[1,0,1,0,9,3],
@@ -245,9 +249,5 @@ var NAVTREEINDEX7 =
 "structsphiros_1_1detail_1_1ReflectStress.html#a7634d492009d7b066c250caf22b3363a":[1,0,1,0,27,2],
 "structsphiros_1_1detail_1_1ReflectStress.html#a7634d492009d7b066c250caf22b3363a":[3,0,1,0,27,2],
 "structsphiros_1_1detail_1_1ReflectStress.html#a824fdc050f453e01d636e09815c3d414":[1,0,1,0,27,5],
-"structsphiros_1_1detail_1_1ReflectStress.html#a824fdc050f453e01d636e09815c3d414":[3,0,1,0,27,5],
-"structsphiros_1_1detail_1_1ReflectStress.html#aa67cdb745ba9edb03c2ef2e88822cd87":[1,0,1,0,27,3],
-"structsphiros_1_1detail_1_1ReflectStress.html#aa67cdb745ba9edb03c2ef2e88822cd87":[3,0,1,0,27,3],
-"structsphiros_1_1detail_1_1ReflectStress.html#ae1fd1781cc5273b5fd1495fb96c3348d":[1,0,1,0,27,1],
-"structsphiros_1_1detail_1_1ReflectStress.html#ae1fd1781cc5273b5fd1495fb96c3348d":[3,0,1,0,27,1]
+"structsphiros_1_1detail_1_1ReflectStress.html#a824fdc050f453e01d636e09815c3d414":[3,0,1,0,27,5]
 };

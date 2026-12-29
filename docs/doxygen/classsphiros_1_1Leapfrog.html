@@ -141,7 +141,7 @@ Public Member Functions</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int D&gt;<br />
 class sphiros::Leapfrog&lt; D &gt;</div><p>Liu's leapfrog with a variable dt: <a class="el" href="#a074b62c21e54e3af076b7cbe1d5aa1ff" title="Cold start at t⁰: f^{−½} = f⁰, dt_{−1} = 0, and one rate evaluation for f&#39;⁰ and the first CFL estimat...">start()</a> makes the cold-start evaluation, then each step <a class="el" href="#ae60c654aa50f4f0080d6b2d02cbdc416" title="Predict fⁿ from f^{n−½} and the previous rates, project(predict), and evaluate the rates at tⁿ.">evaluate()</a> predicts fⁿ and computes the rates at tⁿ, and <a class="el" href="#a12f0bbc2b57391bd70c2b1ae9e2e7c30" title="Update to f^{n+½} with dt_n, project(update), drift x to x^{n+1}, and record dt_n as the clock&#39;s dt_p...">advance()</a> makes the update and the drift. </p>
 
-<p class="definition">Definition at line <a class="el" href="leapfrog_8hpp_source.html#l00098">98</a> of file <a class="el" href="leapfrog_8hpp_source.html">leapfrog.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leapfrog_8hpp_source.html#l00099">99</a> of file <a class="el" href="leapfrog_8hpp_source.html">leapfrog.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a12f0bbc2b57391bd70c2b1ae9e2e7c30" name="a12f0bbc2b57391bd70c2b1ae9e2e7c30"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a12f0bbc2b57391bd70c2b1ae9e2e7c30">&#9670;&#160;</a></span>advance()</h2>
@@ -187,9 +187,9 @@ template&lt;RateEvaluation&lt; D &gt; Solver&gt; </div>
 <p>Update to f^{n+½} with dt_n, project(update), drift x to x^{n+1}, and record dt_n as the clock's dt_previous. </p>
 <p>The Driver moves time and step on. </p>
 
-<p class="definition">Definition at line <a class="el" href="leapfrog_8hpp_source.html#l00128">128</a> of file <a class="el" href="leapfrog_8hpp_source.html">leapfrog.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leapfrog_8hpp_source.html#l00131">131</a> of file <a class="el" href="leapfrog_8hpp_source.html">leapfrog.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00151">sphiros::ParticleFields&lt; D &gt;::drhodt</a>, <a class="el" href="leapfrog_8hpp_source.html#l00036">sphiros::Clock::dt_previous</a>, <a class="el" href="particles_8hpp_source.html#l00152">sphiros::ParticleFields&lt; D &gt;::dudt</a>, <a class="el" href="particles_8hpp_source.html#l00150">sphiros::ParticleFields&lt; D &gt;::dvdt</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00131">sphiros::ParticleFields&lt; D &gt;::rho</a>, <a class="el" href="particles_8hpp_source.html#l00136">sphiros::ParticleFields&lt; D &gt;::rho_half</a>, <a class="el" href="particles_8hpp_source.html#l00132">sphiros::ParticleFields&lt; D &gt;::u</a>, <a class="el" href="particles_8hpp_source.html#l00137">sphiros::ParticleFields&lt; D &gt;::u_half</a>, <a class="el" href="choices_8hpp_source.html#l00018">sphiros::update</a>, <a class="el" href="particles_8hpp_source.html#l00130">sphiros::ParticleFields&lt; D &gt;::v</a>, <a class="el" href="particles_8hpp_source.html#l00138">sphiros::ParticleFields&lt; D &gt;::v_half</a>, and <a class="el" href="particles_8hpp_source.html#l00129">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00152">sphiros::ParticleFields&lt; D &gt;::drhodt</a>, <a class="el" href="leapfrog_8hpp_source.html#l00037">sphiros::Clock::dt_previous</a>, <a class="el" href="particles_8hpp_source.html#l00153">sphiros::ParticleFields&lt; D &gt;::dudt</a>, <a class="el" href="particles_8hpp_source.html#l00151">sphiros::ParticleFields&lt; D &gt;::dvdt</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00132">sphiros::ParticleFields&lt; D &gt;::rho</a>, <a class="el" href="particles_8hpp_source.html#l00137">sphiros::ParticleFields&lt; D &gt;::rho_half</a>, <a class="el" href="particles_8hpp_source.html#l00133">sphiros::ParticleFields&lt; D &gt;::u</a>, <a class="el" href="particles_8hpp_source.html#l00138">sphiros::ParticleFields&lt; D &gt;::u_half</a>, <a class="el" href="choices_8hpp_source.html#l00018">sphiros::update</a>, <a class="el" href="particles_8hpp_source.html#l00131">sphiros::ParticleFields&lt; D &gt;::v</a>, <a class="el" href="particles_8hpp_source.html#l00139">sphiros::ParticleFields&lt; D &gt;::v_half</a>, and <a class="el" href="particles_8hpp_source.html#l00130">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -236,9 +236,9 @@ template&lt;RateEvaluation&lt; D &gt; Solver&gt; </div>
 
 <p>Predict fⁿ from f^{n−½} and the previous rates, project(predict), and evaluate the rates at tⁿ. </p>
 
-<p class="definition">Definition at line <a class="el" href="leapfrog_8hpp_source.html#l00116">116</a> of file <a class="el" href="leapfrog_8hpp_source.html">leapfrog.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leapfrog_8hpp_source.html#l00118">118</a> of file <a class="el" href="leapfrog_8hpp_source.html">leapfrog.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, and <a class="el" href="choices_8hpp_source.html#l00018">sphiros::predict</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, and <a class="el" href="choices_8hpp_source.html#l00018">sphiros::predict</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -286,9 +286,9 @@ template&lt;RateEvaluation&lt; D &gt; Solver&gt; </div>
 <p>Cold start at t⁰: f^{−½} = f⁰, dt_{−1} = 0, and one rate evaluation for f'⁰ and the first CFL estimate. </p>
 <p>Returns that evaluation's stats. </p>
 
-<p class="definition">Definition at line <a class="el" href="leapfrog_8hpp_source.html#l00103">103</a> of file <a class="el" href="leapfrog_8hpp_source.html">leapfrog.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leapfrog_8hpp_source.html#l00104">104</a> of file <a class="el" href="leapfrog_8hpp_source.html">leapfrog.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00188">sphiros::Particles&lt; D &gt;::allocated()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00036">sphiros::Clock::dt_previous</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00034">sphiros::EvolvedStress</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00131">sphiros::ParticleFields&lt; D &gt;::rho</a>, <a class="el" href="particles_8hpp_source.html#l00136">sphiros::ParticleFields&lt; D &gt;::rho_half</a>, <a class="el" href="particles_8hpp_source.html#l00132">sphiros::ParticleFields&lt; D &gt;::u</a>, <a class="el" href="particles_8hpp_source.html#l00137">sphiros::ParticleFields&lt; D &gt;::u_half</a>, <a class="el" href="particles_8hpp_source.html#l00130">sphiros::ParticleFields&lt; D &gt;::v</a>, and <a class="el" href="particles_8hpp_source.html#l00138">sphiros::ParticleFields&lt; D &gt;::v_half</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00189">sphiros::Particles&lt; D &gt;::allocated()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00037">sphiros::Clock::dt_previous</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00034">sphiros::EvolvedStress</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00132">sphiros::ParticleFields&lt; D &gt;::rho</a>, <a class="el" href="particles_8hpp_source.html#l00137">sphiros::ParticleFields&lt; D &gt;::rho_half</a>, <a class="el" href="particles_8hpp_source.html#l00133">sphiros::ParticleFields&lt; D &gt;::u</a>, <a class="el" href="particles_8hpp_source.html#l00138">sphiros::ParticleFields&lt; D &gt;::u_half</a>, <a class="el" href="particles_8hpp_source.html#l00131">sphiros::ParticleFields&lt; D &gt;::v</a>, and <a class="el" href="particles_8hpp_source.html#l00139">sphiros::ParticleFields&lt; D &gt;::v_half</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

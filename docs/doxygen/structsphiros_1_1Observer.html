@@ -146,7 +146,7 @@ Public Attributes</h2></td></tr>
 struct sphiros::Observer&lt; D &gt;</div><p>Called at every tⁿ with the store and the clock (output, checkpoints, diagnostics). </p>
 <p><span class="tt"><a class="el" href="#a716daec484010937c5e833378444ebde" title="the next time to land on, or empty">next_time</a></span>, when set, gives the next time after clock.time it must observe at exactly, and the loop shortens dt to land there; empty, or a time not after clock.time, asks for nothing. </p>
 
-<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00038">38</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00039">39</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad624c717929064e3dcbc76bdb5851c6b" name="ad624c717929064e3dcbc76bdb5851c6b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad624c717929064e3dcbc76bdb5851c6b">&#9670;&#160;</a></span>Observer() <span class="overload">[1/2]</span></h2>
@@ -178,9 +178,9 @@ requires std::is_invocable_v&lt;F&amp;, const <a class="el" href="classsphiros_1
 
 <p>An observer that only observes, from any callable taking the store and the clock. </p>
 
-<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00045">45</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00046">46</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="time__loop_8hpp_source.html#l00039">observe</a>.</p>
+<p class="reference">References <a class="el" href="time__loop_8hpp_source.html#l00040">observe</a>.</p>
 
 </div>
 </div>
@@ -215,9 +215,9 @@ template&lt;int D&gt; </div>
 
 <p>An observer that also asks the time loop to land on the times <span class="tt">next</span> gives. </p>
 
-<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00047">47</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00048">48</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="time__loop_8hpp_source.html#l00040">next_time</a>, and <a class="el" href="time__loop_8hpp_source.html#l00039">observe</a>.</p>
+<p class="reference">References <a class="el" href="time__loop_8hpp_source.html#l00041">next_time</a>, and <a class="el" href="time__loop_8hpp_source.html#l00040">observe</a>.</p>
 
 </div>
 </div>
@@ -238,9 +238,9 @@ template&lt;int D&gt; </div>
 
 <p>the next time to land on, or empty </p>
 
-<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00040">40</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00041">41</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="time__loop_8hpp_source.html#l00047">Observer()</a>, and <a class="el" href="output__observer_8hpp_source.html#l00073">sphiros::OutputWriter&lt; D &gt;::observer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="time__loop_8hpp_source.html#l00048">Observer()</a>, and <a class="el" href="output__observer_8hpp_source.html#l00074">sphiros::OutputWriter&lt; D &gt;::observer()</a>.</p>
 
 </div>
 </div>
@@ -260,9 +260,9 @@ template&lt;int D&gt; </div>
 
 <p>called at every tⁿ </p>
 
-<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00039">39</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00040">40</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="time__loop_8hpp_source.html#l00045">Observer()</a>, and <a class="el" href="time__loop_8hpp_source.html#l00047">Observer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="time__loop_8hpp_source.html#l00046">Observer()</a>, and <a class="el" href="time__loop_8hpp_source.html#l00048">Observer()</a>.</p>
 
 </div>
 </div>

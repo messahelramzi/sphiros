@@ -9,6 +9,7 @@ How SPHiros is built inside, how to extend it, how it is tested, and the decisio
    architecture
    extending
    testing
+   profiling
    documentation
    cpp_reference
    ../standards/device-code

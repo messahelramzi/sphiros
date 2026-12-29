@@ -91,9 +91,11 @@ var searchData=
   ['pressurefactor_88',['pressureFactor',['../namespacesphiros_1_1detail.html#aadd1b249a3e43190e926df01ad97d8d7',1,'sphiros::detail']]],
   ['pressuresound_89',['PressureSound',['../structsphiros_1_1PressureSound.html',1,'sphiros']]],
   ['pressuresound_90',['pressureSound',['../structsphiros_1_1WaterPhaseChange.html#a224a5d03623e64a6953a9d92a69a718d',1,'sphiros::WaterPhaseChange']]],
-  ['project_91',['project',['../structsphiros_1_1MaterialModelBase.html#a76efc65819d35a57177dab9c2766e500',1,'sphiros::MaterialModelBase::project()'],['../classsphiros_1_1SpatialSolver.html#a6371171d337df4bdc886054f5196202f',1,'sphiros::SpatialSolver::project()']]],
-  ['projectionmode_92',['ProjectionMode',['../namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6',1,'sphiros']]],
-  ['psat_93',['psat',['../structsphiros_1_1WaterPhaseChange_1_1Saturation.html#aedd69e9804a98aba9c199709465a2f00',1,'sphiros::WaterPhaseChange::Saturation']]],
-  ['psat_5fa_94',['psat_a',['../structsphiros_1_1WaterPhaseChange.html#a5f6ad0f07537bf1d3e237ce5b6bf6f61',1,'sphiros::WaterPhaseChange']]],
-  ['psat_5fm_95',['psat_m',['../structsphiros_1_1WaterPhaseChange.html#a6635a2a9e0584798337079e6c83c54a4',1,'sphiros::WaterPhaseChange']]]
+  ['profiling_2ehpp_91',['profiling.hpp',['../profiling_8hpp.html',1,'']]],
+  ['profilingregion_92',['ProfilingRegion',['../namespacesphiros.html#a34eecbf6e2ebf14d5fe38f4bc608b948',1,'sphiros']]],
+  ['project_93',['project',['../structsphiros_1_1MaterialModelBase.html#a76efc65819d35a57177dab9c2766e500',1,'sphiros::MaterialModelBase::project()'],['../classsphiros_1_1SpatialSolver.html#a6371171d337df4bdc886054f5196202f',1,'sphiros::SpatialSolver::project()']]],
+  ['projectionmode_94',['ProjectionMode',['../namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6',1,'sphiros']]],
+  ['psat_95',['psat',['../structsphiros_1_1WaterPhaseChange_1_1Saturation.html#aedd69e9804a98aba9c199709465a2f00',1,'sphiros::WaterPhaseChange::Saturation']]],
+  ['psat_5fa_96',['psat_a',['../structsphiros_1_1WaterPhaseChange.html#a5f6ad0f07537bf1d3e237ce5b6bf6f61',1,'sphiros::WaterPhaseChange']]],
+  ['psat_5fm_97',['psat_m',['../structsphiros_1_1WaterPhaseChange.html#a6635a2a9e0584798337079e6c83c54a4',1,'sphiros::WaterPhaseChange']]]
 ];

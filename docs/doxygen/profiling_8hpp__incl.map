@@ -1,0 +1,5 @@
+<map id="common/profiling.hpp" name="common/profiling.hpp">
+<area shape="rect" id="Node000001" title="Profiling regions for Kokkos Tools (space&#45;time&#45;stack, the kernel timer, ...): every phase of the prog..." alt="" coords="51,5,215,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,260,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,31,135,65,130,65,130,31"/>
+</map>

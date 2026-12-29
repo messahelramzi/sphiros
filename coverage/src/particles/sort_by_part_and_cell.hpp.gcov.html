@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">97.4&nbsp;%</td>
+            <td class="headerCovTableEntry">39</td>
             <td class="headerCovTableEntry">38</td>
-            <td class="headerCovTableEntry">37</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td class="headerValue">2026-12-29 08:46:52</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -85,74 +85,76 @@
 <span id="L15"><span class="lineNum">      15</span>              : #include &lt;string&gt;</span>
 <span id="L16"><span class="lineNum">      16</span>              : #include &lt;vector&gt;</span>
 <span id="L17"><span class="lineNum">      17</span>              : </span>
-<span id="L18"><span class="lineNum">      18</span>              : #include &quot;common/real.hpp&quot;</span>
-<span id="L19"><span class="lineNum">      19</span>              : #include &quot;particles/particles.hpp&quot;</span>
-<span id="L20"><span class="lineNum">      20</span>              : </span>
-<span id="L21"><span class="lineNum">      21</span>              : namespace sphiros {</span>
-<span id="L22"><span class="lineNum">      22</span>              : </span>
-<span id="L23"><span class="lineNum">      23</span>              : namespace detail {</span>
-<span id="L24"><span class="lineNum">      24</span>              : </span>
-<span id="L25"><span class="lineNum">      25</span>              : /// Interleaves the low `bits` bits of each coordinate, axis 0 the lowest: a Morton (Z-order) code.</span>
-<span id="L26"><span class="lineNum">      26</span>              : template &lt;int D&gt;</span>
-<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">       13108 : std::uint64_t morton(const std::uint32_t (&amp;cell)[D], int bits) {</span></span>
-<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">       13108 :     std::uint64_t code = 0;</span></span>
-<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">      288376 :     for (int b = 0; b &lt; bits; ++b)</span></span>
-<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">      697977 :         for (int k = 0; k &lt; D; ++k) code |= static_cast&lt;std::uint64_t&gt;((cell[k] &gt;&gt; b) &amp; 1u) &lt;&lt; (b * D + k);</span></span>
-<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">       13108 :     return code;</span></span>
-<span id="L32"><span class="lineNum">      32</span>              : }</span>
-<span id="L33"><span class="lineNum">      33</span>              : </span>
-<span id="L34"><span class="lineNum">      34</span>              : }  // namespace detail</span>
-<span id="L35"><span class="lineNum">      35</span>              : </span>
-<span id="L36"><span class="lineNum">      36</span>              : /// Permutes every field of the Owned Particles so they are ordered by part_id, then by the Morton code</span>
-<span id="L37"><span class="lineNum">      37</span>              : /// of their cell in a 2²¹-per-axis grid over the Owned Particles' bounding box. A stable sort: ties</span>
-<span id="L38"><span class="lineNum">      38</span>              : /// keep their order. Host-side, at start-up only.</span>
-<span id="L39"><span class="lineNum">      39</span>              : template &lt;int D&gt;</span>
-<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">         122 : void sortByPartAndCell(Particles&lt;D&gt;&amp; particles) {</span></span>
-<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         122 :     constexpr int bits  = 21;</span></span>
-<span id="L42"><span class="lineNum">      42</span>              :     static_assert(bits * D &lt;= 64, &quot;the Morton code must fit in 64 bits&quot;);</span>
-<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">         122 :     const std::size_t n = particles.n_owned();</span></span>
-<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         122 :     if (n == 0) return;</span></span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         122 :     const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, particles.x);</span></span>
-<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">         122 :     const auto part = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, particles.part_id);</span></span>
-<span id="L47"><span class="lineNum">      47</span>              : </span>
-<span id="L48"><span class="lineNum">      48</span>              :     Real lo[D], hi[D];</span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">         299 :     for (int k = 0; k &lt; D; ++k) {</span></span>
-<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">         177 :         lo[k] = std::numeric_limits&lt;Real&gt;::max();</span></span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">         177 :         hi[k] = std::numeric_limits&lt;Real&gt;::lowest();</span></span>
-<span id="L52"><span class="lineNum">      52</span>              :     }</span>
-<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">       13230 :     for (std::size_t i = 0; i &lt; n; ++i)</span></span>
-<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">       33237 :         for (int k = 0; k &lt; D; ++k) {</span></span>
-<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">       20129 :             if (!std::isfinite(x(i, k)))</span></span>
-<span id="L56"><span class="lineNum">      56</span> <span class="tlaUNC">           0 :                 throw std::invalid_argument(&quot;sortByPartAndCell: Particle &quot; + std::to_string(i) +</span></span>
-<span id="L57"><span class="lineNum">      57</span>              :                                             &quot; has a non-finite position&quot;);</span>
-<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">       20129 :             lo[k] = std::min(lo[k], x(i, k));</span></span>
-<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">       27933 :             hi[k] = std::max(hi[k], x(i, k));</span></span>
-<span id="L60"><span class="lineNum">      60</span>              :         }</span>
-<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">         122 :     constexpr Real top = static_cast&lt;Real&gt;((1u &lt;&lt; bits) - 1);</span></span>
-<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">         122 :     std::vector&lt;std::uint64_t&gt; code(n);</span></span>
-<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">       13230 :     for (std::size_t i = 0; i &lt; n; ++i) {</span></span>
-<span id="L64"><span class="lineNum">      64</span>              :         std::uint32_t cell[D];</span>
-<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">       33237 :         for (int k = 0; k &lt; D; ++k) {</span></span>
-<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">       20129 :             const Real extent = hi[k] - lo[k];</span></span>
-<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">       20129 :             const Real s      = extent &gt; 0 ? (x(i, k) - lo[k]) / extent : 0;</span></span>
-<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">       40258 :             cell[k]           = static_cast&lt;std::uint32_t&gt;(std::clamp(s * top, Real(0), top));</span></span>
-<span id="L69"><span class="lineNum">      69</span>              :         }</span>
-<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">       13108 :         code[i] = detail::morton&lt;D&gt;(cell, bits);</span></span>
-<span id="L71"><span class="lineNum">      71</span>              :     }</span>
-<span id="L72"><span class="lineNum">      72</span>              : </span>
-<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">         122 :     std::vector&lt;int&gt; order(n);</span></span>
-<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">         122 :     std::iota(order.begin(), order.end(), 0);</span></span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">       59383 :     std::stable_sort(order.begin(), order.end(), [&amp;](int a, int b) {</span></span>
-<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">       59139 :         return part(a) != part(b) ? part(a) &lt; part(b) : code[a] &lt; code[b];</span></span>
-<span id="L77"><span class="lineNum">      77</span>              :     });</span>
-<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">         122 :     Kokkos::View&lt;int*&gt; perm(&quot;sort_by_part_and_cell&quot;, n);</span></span>
-<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">         122 :     auto host_perm = Kokkos::create_mirror_view(perm);</span></span>
-<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">       13230 :     for (std::size_t i = 0; i &lt; n; ++i) host_perm(i) = order[i];</span></span>
-<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         122 :     Kokkos::deep_copy(perm, host_perm);</span></span>
-<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">         244 :     particles.permute(perm);</span></span>
-<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">         122 : }</span></span>
-<span id="L84"><span class="lineNum">      84</span>              : </span>
-<span id="L85"><span class="lineNum">      85</span>              : }  // namespace sphiros</span>
+<span id="L18"><span class="lineNum">      18</span>              : #include &quot;common/profiling.hpp&quot;</span>
+<span id="L19"><span class="lineNum">      19</span>              : #include &quot;common/real.hpp&quot;</span>
+<span id="L20"><span class="lineNum">      20</span>              : #include &quot;particles/particles.hpp&quot;</span>
+<span id="L21"><span class="lineNum">      21</span>              : </span>
+<span id="L22"><span class="lineNum">      22</span>              : namespace sphiros {</span>
+<span id="L23"><span class="lineNum">      23</span>              : </span>
+<span id="L24"><span class="lineNum">      24</span>              : namespace detail {</span>
+<span id="L25"><span class="lineNum">      25</span>              : </span>
+<span id="L26"><span class="lineNum">      26</span>              : /// Interleaves the low `bits` bits of each coordinate, axis 0 the lowest: a Morton (Z-order) code.</span>
+<span id="L27"><span class="lineNum">      27</span>              : template &lt;int D&gt;</span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">       13108 : std::uint64_t morton(const std::uint32_t (&amp;cell)[D], int bits) {</span></span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">       13108 :     std::uint64_t code = 0;</span></span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">      288376 :     for (int b = 0; b &lt; bits; ++b)</span></span>
+<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">      697977 :         for (int k = 0; k &lt; D; ++k) code |= static_cast&lt;std::uint64_t&gt;((cell[k] &gt;&gt; b) &amp; 1u) &lt;&lt; (b * D + k);</span></span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">       13108 :     return code;</span></span>
+<span id="L33"><span class="lineNum">      33</span>              : }</span>
+<span id="L34"><span class="lineNum">      34</span>              : </span>
+<span id="L35"><span class="lineNum">      35</span>              : }  // namespace detail</span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : /// Permutes every field of the Owned Particles so they are ordered by part_id, then by the Morton code</span>
+<span id="L38"><span class="lineNum">      38</span>              : /// of their cell in a 2²¹-per-axis grid over the Owned Particles' bounding box. A stable sort: ties</span>
+<span id="L39"><span class="lineNum">      39</span>              : /// keep their order. Host-side, at start-up only.</span>
+<span id="L40"><span class="lineNum">      40</span>              : template &lt;int D&gt;</span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         122 : void sortByPartAndCell(Particles&lt;D&gt;&amp; particles) {</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         244 :     const ProfilingRegion region(&quot;sphiros::sortByPartAndCell&quot;);</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">         122 :     constexpr int bits  = 21;</span></span>
+<span id="L44"><span class="lineNum">      44</span>              :     static_assert(bits * D &lt;= 64, &quot;the Morton code must fit in 64 bits&quot;);</span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         122 :     const std::size_t n = particles.n_owned();</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">         122 :     if (n == 0) return;</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">         122 :     const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, particles.x);</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">         122 :     const auto part = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, particles.part_id);</span></span>
+<span id="L49"><span class="lineNum">      49</span>              : </span>
+<span id="L50"><span class="lineNum">      50</span>              :     Real lo[D], hi[D];</span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">         299 :     for (int k = 0; k &lt; D; ++k) {</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">         177 :         lo[k] = std::numeric_limits&lt;Real&gt;::max();</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">         177 :         hi[k] = std::numeric_limits&lt;Real&gt;::lowest();</span></span>
+<span id="L54"><span class="lineNum">      54</span>              :     }</span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">       13230 :     for (std::size_t i = 0; i &lt; n; ++i)</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">       33237 :         for (int k = 0; k &lt; D; ++k) {</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">       20129 :             if (!std::isfinite(x(i, k)))</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaUNC">           0 :                 throw std::invalid_argument(&quot;sortByPartAndCell: Particle &quot; + std::to_string(i) +</span></span>
+<span id="L59"><span class="lineNum">      59</span>              :                                             &quot; has a non-finite position&quot;);</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">       20129 :             lo[k] = std::min(lo[k], x(i, k));</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">       27933 :             hi[k] = std::max(hi[k], x(i, k));</span></span>
+<span id="L62"><span class="lineNum">      62</span>              :         }</span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">         122 :     constexpr Real top = static_cast&lt;Real&gt;((1u &lt;&lt; bits) - 1);</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">         122 :     std::vector&lt;std::uint64_t&gt; code(n);</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">       13230 :     for (std::size_t i = 0; i &lt; n; ++i) {</span></span>
+<span id="L66"><span class="lineNum">      66</span>              :         std::uint32_t cell[D];</span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">       33237 :         for (int k = 0; k &lt; D; ++k) {</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">       20129 :             const Real extent = hi[k] - lo[k];</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">       20129 :             const Real s      = extent &gt; 0 ? (x(i, k) - lo[k]) / extent : 0;</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">       40258 :             cell[k]           = static_cast&lt;std::uint32_t&gt;(std::clamp(s * top, Real(0), top));</span></span>
+<span id="L71"><span class="lineNum">      71</span>              :         }</span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">       13108 :         code[i] = detail::morton&lt;D&gt;(cell, bits);</span></span>
+<span id="L73"><span class="lineNum">      73</span>              :     }</span>
+<span id="L74"><span class="lineNum">      74</span>              : </span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">         122 :     std::vector&lt;int&gt; order(n);</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">         122 :     std::iota(order.begin(), order.end(), 0);</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">       59383 :     std::stable_sort(order.begin(), order.end(), [&amp;](int a, int b) {</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">       59139 :         return part(a) != part(b) ? part(a) &lt; part(b) : code[a] &lt; code[b];</span></span>
+<span id="L79"><span class="lineNum">      79</span>              :     });</span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">         122 :     Kokkos::View&lt;int*&gt; perm(&quot;sort_by_part_and_cell&quot;, n);</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         122 :     auto host_perm = Kokkos::create_mirror_view(perm);</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">       13230 :     for (std::size_t i = 0; i &lt; n; ++i) host_perm(i) = order[i];</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">         122 :     Kokkos::deep_copy(perm, host_perm);</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">         244 :     particles.permute(perm);</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">         122 : }</span></span>
+<span id="L86"><span class="lineNum">      86</span>              : </span>
+<span id="L87"><span class="lineNum">      87</span>              : }  // namespace sphiros</span>
         </pre>
               </td>
             </tr>

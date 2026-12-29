@@ -159,11 +159,11 @@ template&lt;class F&gt; </div>
 
 <p>Runs a step that may fail on some ranks only (rank 0's file read and Particle creation), then agrees on the outcome, so that every rank leaves together before the next collective. </p>
 
-<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00067">67</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00068">68</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sphiros_8cpp_source.html#l00061">anonymous_namespace{sphiros.cpp}::FailedElsewhere::FailedElsewhere()</a>.</p>
+<p class="reference">References <a class="el" href="sphiros_8cpp_source.html#l00062">anonymous_namespace{sphiros.cpp}::FailedElsewhere::FailedElsewhere()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">startUp()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -194,11 +194,11 @@ Here is the caller graph for this function:</div>
 
 <p>The checkpoint configuration: the input's, or for the dt_min stop alone a prefix in the working directory named after the Simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00082">82</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00083">83</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="simulation__input_8hpp_source.html#l00147">sphiros::input::SimulationInput::checkpoint</a>, <a class="el" href="simulation__input_8hpp_source.html#l00033">sphiros::input::SimulationInfo::name</a>, <a class="el" href="simulation__input_8hpp_source.html#l00128">sphiros::input::CheckpointConfig::prefix</a>, and <a class="el" href="simulation__input_8hpp_source.html#l00136">sphiros::input::SimulationInput::simulation</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">startUp()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -224,11 +224,11 @@ Here is the caller graph for this function:</div>
 
 <p>The input name of a discretisation, for the start-up summary. </p>
 
-<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00048">48</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00049">49</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="choices_8hpp_source.html#l00011">sphiros::mass</a>, <a class="el" href="choices_8hpp_source.html#l00011">sphiros::number_density</a>, and <a class="el" href="choices_8hpp_source.html#l00011">sphiros::volume</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">startUp()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -259,11 +259,11 @@ Here is the caller graph for this function:</div>
 <p>Runs startUp on every rank and agrees on the outcome of the start-up, so all ranks fail together (no rank waits in a collective for one that stopped). </p>
 <p>The error is printed once, by the lowest failing rank. A failure inside the time loop aborts the job instead (startUp). </p>
 
-<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00194">194</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00198">198</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sphiros_8cpp_source.html#l00091">startUp()</a>.</p>
+<p class="reference">References <a class="el" href="sphiros_8cpp_source.html#l00092">startUp()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00211">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00215">main()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -299,11 +299,11 @@ Here is the caller graph for this function:</div>
 <p>Start-up on this rank. </p>
 <p>Throws on an input or file error. At a cold start rank 0 alone reads the file and creates the initial Particles; at a restart every rank reads its block of the checkpoint. </p>
 
-<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00091">91</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sphiros_8cpp_source.html#l00092">92</a> of file <a class="el" href="sphiros_8cpp_source.html">sphiros.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sphiros_8cpp_source.html#l00067">agreeOnFailure()</a>, <a class="el" href="initial__particles_8hpp_source.html#l00080">sphiros::input::buildParticles()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00147">sphiros::input::SimulationInput::checkpoint</a>, <a class="el" href="sphiros_8cpp_source.html#l00082">checkpointConfig()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00188">sphiros::Restored&lt; D &gt;::clock</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00390">sphiros::detail::countBadPartIds()</a>, <a class="el" href="solver__config_8hpp_source.html#l00049">sphiros::densitySummation()</a>, <a class="el" href="sphiros_8cpp_source.html#l00048">discretisationName()</a>, <a class="el" href="startup_8hpp_source.html#l00083">sphiros::driver::dispatch()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00135">sphiros::input::SimulationInput::file</a>, <a class="el" href="simulation__input_8hpp_source.html#l00141">sphiros::input::SimulationInput::file_source</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00471">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::fillThermoState()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00091">sphiros::input::SolverConfig::initial_density</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>, <a class="el" href="command__line_8hpp_source.html#l00015">sphiros::driver::CommandLine::input</a>, <a class="el" href="choices_8hpp_source.html#l00014">sphiros::leapfrog</a>, <a class="el" href="simulation__input_8hpp_source.html#l00079">sphiros::input::InitialDensity::method</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00033">sphiros::input::SimulationInfo::name</a>, <a class="el" href="simulation__input_8hpp_source.html#l00146">sphiros::input::SimulationInput::output</a>, <a class="el" href="parse_8cpp_source.html#l00604">sphiros::input::parseFile()</a>, <a class="el" href="particles_8hpp_source.html#l00126">sphiros::ParticleFields&lt; D &gt;::part_id</a>, <a class="el" href="initial__particles_8hpp_source.html#l00062">sphiros::input::particleOptions()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00187">sphiros::Restored&lt; D &gt;::particles</a>, <a class="el" href="decomposition_8hpp_source.html#l00109">sphiros::partition()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00139">sphiros::input::SimulationInput::parts</a>, <a class="el" href="checkpoint_8hpp_source.html#l00197">sphiros::readCheckpoint()</a>, <a class="el" href="vtkhdf__reader_8cpp_source.html#l00219">sphiros::io::readVTKHDF()</a>, <a class="el" href="command__line_8hpp_source.html#l00016">sphiros::driver::CommandLine::restart</a>, <a class="el" href="time__loop_8hpp_source.html#l00102">sphiros::runTimeLoop()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00136">sphiros::input::SimulationInput::simulation</a>, <a class="el" href="simulation__input_8hpp_source.html#l00142">sphiros::input::SimulationInput::solver</a>, <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00040">sphiros::sortByPartAndCell()</a>, <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00035">sphiros::Clock::step</a>, <a class="el" href="simulation__input_8hpp_source.html#l00075">sphiros::input::summation</a>, <a class="el" href="leapfrog_8hpp_source.html#l00034">sphiros::Clock::time</a>, <a class="el" href="simulation__input_8hpp_source.html#l00143">sphiros::input::SimulationInput::time</a>, and <a class="el" href="simulation__input_8hpp_source.html#l00035">sphiros::input::SimulationInfo::units</a>.</p>
+<p class="reference">References <a class="el" href="sphiros_8cpp_source.html#l00068">agreeOnFailure()</a>, <a class="el" href="initial__particles_8hpp_source.html#l00080">sphiros::input::buildParticles()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00147">sphiros::input::SimulationInput::checkpoint</a>, <a class="el" href="sphiros_8cpp_source.html#l00083">checkpointConfig()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00190">sphiros::Restored&lt; D &gt;::clock</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00391">sphiros::detail::countBadPartIds()</a>, <a class="el" href="solver__config_8hpp_source.html#l00049">sphiros::densitySummation()</a>, <a class="el" href="sphiros_8cpp_source.html#l00049">discretisationName()</a>, <a class="el" href="startup_8hpp_source.html#l00083">sphiros::driver::dispatch()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00135">sphiros::input::SimulationInput::file</a>, <a class="el" href="simulation__input_8hpp_source.html#l00141">sphiros::input::SimulationInput::file_source</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00473">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::fillThermoState()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00091">sphiros::input::SolverConfig::initial_density</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>, <a class="el" href="command__line_8hpp_source.html#l00015">sphiros::driver::CommandLine::input</a>, <a class="el" href="choices_8hpp_source.html#l00014">sphiros::leapfrog</a>, <a class="el" href="simulation__input_8hpp_source.html#l00079">sphiros::input::InitialDensity::method</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00033">sphiros::input::SimulationInfo::name</a>, <a class="el" href="simulation__input_8hpp_source.html#l00146">sphiros::input::SimulationInput::output</a>, <a class="el" href="parse_8cpp_source.html#l00604">sphiros::input::parseFile()</a>, <a class="el" href="particles_8hpp_source.html#l00127">sphiros::ParticleFields&lt; D &gt;::part_id</a>, <a class="el" href="initial__particles_8hpp_source.html#l00062">sphiros::input::particleOptions()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00189">sphiros::Restored&lt; D &gt;::particles</a>, <a class="el" href="decomposition_8hpp_source.html#l00110">sphiros::partition()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00139">sphiros::input::SimulationInput::parts</a>, <a class="el" href="checkpoint_8hpp_source.html#l00199">sphiros::readCheckpoint()</a>, <a class="el" href="vtkhdf__reader_8cpp_source.html#l00219">sphiros::io::readVTKHDF()</a>, <a class="el" href="command__line_8hpp_source.html#l00016">sphiros::driver::CommandLine::restart</a>, <a class="el" href="time__loop_8hpp_source.html#l00103">sphiros::runTimeLoop()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00136">sphiros::input::SimulationInput::simulation</a>, <a class="el" href="simulation__input_8hpp_source.html#l00142">sphiros::input::SimulationInput::solver</a>, <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00041">sphiros::sortByPartAndCell()</a>, <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00036">sphiros::Clock::step</a>, <a class="el" href="simulation__input_8hpp_source.html#l00075">sphiros::input::summation</a>, <a class="el" href="leapfrog_8hpp_source.html#l00035">sphiros::Clock::time</a>, <a class="el" href="simulation__input_8hpp_source.html#l00143">sphiros::input::SimulationInput::time</a>, and <a class="el" href="simulation__input_8hpp_source.html#l00035">sphiros::input::SimulationInfo::units</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00194">run()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00198">run()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

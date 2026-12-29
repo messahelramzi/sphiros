@@ -1,5 +1,9 @@
 var NAVTREEINDEX4 =
 {
+"stiffened__gas_8hpp.html":[4,0,3,7],
+"stiffened__gas_8hpp_source.html":[4,0,3,7],
+"structanonymous__namespace_02sphiros_8cpp_03_1_1FailedElsewhere.html":[1,0,0,0],
+"structanonymous__namespace_02sphiros_8cpp_03_1_1FailedElsewhere.html":[3,0,0,0],
 "structanonymous__namespace_02sphiros_8cpp_03_1_1FailedElsewhere.html#a2c70bc7d36d359738ba6098ab62d2d1c":[1,0,0,0,0],
 "structanonymous__namespace_02sphiros_8cpp_03_1_1FailedElsewhere.html#a2c70bc7d36d359738ba6098ab62d2d1c":[3,0,0,0,0],
 "structsphiros_1_1BurnFraction.html":[1,0,1,5],
@@ -245,9 +249,5 @@ var NAVTREEINDEX4 =
 "structsphiros_1_1KernelBase.html#a6cec583bc821d27be3663cf773f5f4ce":[1,0,1,22,1],
 "structsphiros_1_1KernelBase.html#a6cec583bc821d27be3663cf773f5f4ce":[3,0,1,22,1],
 "structsphiros_1_1KernelBase.html#a9d2abd7604869dda953016115a708269":[1,0,1,22,2],
-"structsphiros_1_1KernelBase.html#a9d2abd7604869dda953016115a708269":[3,0,1,22,2],
-"structsphiros_1_1KernelBase.html#abea0004f7808d64ae042d1f20ba3327b":[1,0,1,22,0],
-"structsphiros_1_1KernelBase.html#abea0004f7808d64ae042d1f20ba3327b":[3,0,1,22,0],
-"structsphiros_1_1MaterialModelBase.html":[1,0,1,24],
-"structsphiros_1_1MaterialModelBase.html":[3,0,1,24]
+"structsphiros_1_1KernelBase.html#a9d2abd7604869dda953016115a708269":[3,0,1,22,2]
 };

@@ -170,7 +170,7 @@ Public Attributes</h2></td></tr>
 struct sphiros::detail::MaterialStress&lt; D &gt;</div><p>Stage 7 (gradient group): σ_dev of every Particle, <a class="el" href="structsphiros_1_1detail_1_1MaterialStress_1_1Owned.html" title="Owned Particles: σ_dev and the heating.">Owned</a> and ghost, from its Part's material model and its own ∇v. </p>
 <p>Tag <a class="el" href="structsphiros_1_1detail_1_1MaterialStress_1_1Owned.html" title="Owned Particles: σ_dev and the heating.">Owned</a> also adds the stress heating τ_i:∇v_i/ρ_i to du_i/dt. </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00217">217</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00218">218</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="abfea38d4a4b5dbe960597b510087c76f" name="abfea38d4a4b5dbe960597b510087c76f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abfea38d4a4b5dbe960597b510087c76f">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
@@ -203,9 +203,9 @@ template&lt;int D&gt; </div>
 
 <p>A ghost: σ_dev. </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00245">245</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00246">246</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="spatial__solver_8hpp_source.html#l00229">stress()</a>.</p>
+<p class="reference">References <a class="el" href="spatial__solver_8hpp_source.html#l00230">stress()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -245,9 +245,9 @@ template&lt;int D&gt; </div>
 
 <p>An <a class="el" href="structsphiros_1_1detail_1_1MaterialStress_1_1Owned.html" title="Owned Particles: σ_dev and the heating.">Owned</a> Particle: σ_dev and the heating. </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00240">240</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00241">241</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="spatial__solver_8hpp_source.html#l00227">dudt</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00220">rho</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00229">stress()</a>.</p>
+<p class="reference">References <a class="el" href="spatial__solver_8hpp_source.html#l00228">dudt</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00221">rho</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00230">stress()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -287,11 +287,11 @@ template&lt;int D&gt; </div>
 
 <p>∇v of i, and σ_dev(i) written. </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00229">229</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00230">230</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="material__model__types_8hpp_source.html#l00064">sphiros::deviatoricStress()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00205">sphiros::detail::doubleDot()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00223">grad_v</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00225">models</a>, <a class="el" href="tensors_8hpp_source.html#l00017">sphiros::NSym()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00221">p</a>, <a class="el" href="material__model__base_8hpp_source.html#l00025">sphiros::MaterialState&lt; D &gt;::p</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00222">part_id</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00224">part_model</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00220">rho</a>, <a class="el" href="material__model__base_8hpp_source.html#l00024">sphiros::MaterialState&lt; D &gt;::rho</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00226">sigma_dev</a>.</p>
+<p class="reference">References <a class="el" href="material__model__types_8hpp_source.html#l00064">sphiros::deviatoricStress()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00206">sphiros::detail::doubleDot()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00224">grad_v</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00226">models</a>, <a class="el" href="tensors_8hpp_source.html#l00017">sphiros::NSym()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00222">p</a>, <a class="el" href="material__model__base_8hpp_source.html#l00025">sphiros::MaterialState&lt; D &gt;::p</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00223">part_id</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00225">part_model</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00221">rho</a>, <a class="el" href="material__model__base_8hpp_source.html#l00024">sphiros::MaterialState&lt; D &gt;::rho</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00227">sigma_dev</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00245">operator()()</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00240">operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00246">operator()()</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00241">operator()()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -322,9 +322,9 @@ template&lt;int D&gt; </div>
 
 <p>du/dt, the heating added (<a class="el" href="structsphiros_1_1detail_1_1MaterialStress_1_1Owned.html" title="Owned Particles: σ_dev and the heating.">Owned</a>) </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00227">227</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00228">228</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00240">operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00241">operator()()</a>.</p>
 
 </div>
 </div>
@@ -344,9 +344,9 @@ template&lt;int D&gt; </div>
 
 <p>velocity gradients </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00223">223</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00224">224</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00229">stress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00230">stress()</a>.</p>
 
 </div>
 </div>
@@ -366,9 +366,9 @@ template&lt;int D&gt; </div>
 
 <p>the material model instances </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00225">225</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00226">226</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00229">stress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00230">stress()</a>.</p>
 
 </div>
 </div>
@@ -388,9 +388,9 @@ template&lt;int D&gt; </div>
 
 <p>pressures </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00221">221</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00222">222</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00229">stress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00230">stress()</a>.</p>
 
 </div>
 </div>
@@ -410,9 +410,9 @@ template&lt;int D&gt; </div>
 
 <p>Parts. </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00222">222</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00223">223</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00229">stress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00230">stress()</a>.</p>
 
 </div>
 </div>
@@ -432,9 +432,9 @@ template&lt;int D&gt; </div>
 
 <p>per Part, its material model instance </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00224">224</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00225">225</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00229">stress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00230">stress()</a>.</p>
 
 </div>
 </div>
@@ -454,9 +454,9 @@ template&lt;int D&gt; </div>
 
 <p>densities </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00220">220</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00221">221</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00240">operator()()</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00229">stress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00241">operator()()</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00230">stress()</a>.</p>
 
 </div>
 </div>
@@ -476,9 +476,9 @@ template&lt;int D&gt; </div>
 
 <p>deviatoric stresses, written </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00226">226</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00227">227</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00229">stress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00230">stress()</a>.</p>
 
 </div>
 </div>

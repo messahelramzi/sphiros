@@ -272,7 +272,7 @@ Additional Inherited Members</h2></td></tr>
 class sphiros::Particles&lt; D &gt;</div><p>One store for every Part's <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>: Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> in [0, n_owned), Ghost <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> after them (MPI ghosts, then mirror ghosts). </p>
 <p>Every field is a named View in the default device memory space, with capacity &gt;= size. Fields of an optional group that was not requested stay unallocated. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00160">160</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00161">161</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a075387c11537995d2e6ecf1a9a365c07" name="a075387c11537995d2e6ecf1a9a365c07"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a075387c11537995d2e6ecf1a9a365c07">&#9670;&#160;</a></span>ViewOf</h2>
@@ -292,7 +292,7 @@ template&lt;<a class="el" href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c
 
 <p>The View type of field Id. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00166">166</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00167">167</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
 </div>
 </div>
@@ -328,9 +328,9 @@ template&lt;int D&gt; </div>
 
 <p>An empty store with room for <span class="tt"><a class="el" href="#a518d43f3c42432304bcb51d6bac1a64d" title="the rows allocated per field">capacity</a></span> <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>; <span class="tt"><a class="el" href="#a31363590aabb26242e95f46de88f5503" title="the options it was built with">options</a></span> selects the optional field groups. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00172">172</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00173">173</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00188">allocated()</a>, <a class="el" href="particles_8hpp_source.html#l00050">sphiros::detail::allocateRows()</a>, <a class="el" href="particles_8hpp_source.html#l00184">capacity()</a>, <a class="el" href="particles_8hpp_source.html#l00308">capacity_</a>, <a class="el" href="particles_8hpp_source.html#l00234">field()</a>, <a class="el" href="particles_8hpp_source.html#l00242">forEachField()</a>, <a class="el" href="particles_8hpp_source.html#l00185">options()</a>, and <a class="el" href="particles_8hpp_source.html#l00305">options_</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00189">allocated()</a>, <a class="el" href="particles_8hpp_source.html#l00051">sphiros::detail::allocateRows()</a>, <a class="el" href="particles_8hpp_source.html#l00185">capacity()</a>, <a class="el" href="particles_8hpp_source.html#l00311">capacity_</a>, <a class="el" href="particles_8hpp_source.html#l00237">field()</a>, <a class="el" href="particles_8hpp_source.html#l00245">forEachField()</a>, <a class="el" href="particles_8hpp_source.html#l00186">options()</a>, and <a class="el" href="particles_8hpp_source.html#l00308">options_</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -367,11 +367,11 @@ template&lt;int D&gt; </div>
 
 <p>Whether the fields of <span class="tt">group</span> are allocated in this store. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00188">188</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00189">189</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00034">sphiros::EvolvedStress</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00033">sphiros::Gradient</a>, <a class="el" href="particles_8hpp_source.html#l00305">options_</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00035">sphiros::Thermo</a>.</p>
+<p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00034">sphiros::EvolvedStress</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00033">sphiros::Gradient</a>, <a class="el" href="particles_8hpp_source.html#l00308">options_</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00035">sphiros::Thermo</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00317">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00067">sphiros::detail::checkpointFields()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00461">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::computeRates()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00393">sphiros::MirrorGhosts&lt; D &gt;::copyHaloFields()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00118">sphiros::PeriodicGhosts&lt; D &gt;::copyHaloFields()</a>, <a class="el" href="particles_8hpp_source.html#l00208">ensureCapacity()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00172">sphiros::MPIHalo&lt; D &gt;::exchange()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00471">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::fillThermoState()</a>, <a class="el" href="output__observer_8hpp_source.html#l00047">sphiros::OutputWriter&lt; D &gt;::OutputWriter()</a>, <a class="el" href="particles_8hpp_source.html#l00172">Particles()</a>, <a class="el" href="decomposition_8hpp_source.html#l00109">sphiros::partition()</a>, <a class="el" href="particles_8hpp_source.html#l00224">permute()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00103">sphiros::Leapfrog&lt; D &gt;::start()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00372">sphiros::MirrorGhosts&lt; D &gt;::update()</a>, and <a class="el" href="vtkhdf__staging_8hpp_source.html#l00058">sphiros::io::VTKHDFStaging&lt; D &gt;::writeFields()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00318">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00068">sphiros::detail::checkpointFields()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00462">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::computeRates()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00396">sphiros::MirrorGhosts&lt; D &gt;::copyHaloFields()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00122">sphiros::PeriodicGhosts&lt; D &gt;::copyHaloFields()</a>, <a class="el" href="particles_8hpp_source.html#l00209">ensureCapacity()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00176">sphiros::MPIHalo&lt; D &gt;::exchange()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00473">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::fillThermoState()</a>, <a class="el" href="output__observer_8hpp_source.html#l00048">sphiros::OutputWriter&lt; D &gt;::OutputWriter()</a>, <a class="el" href="particles_8hpp_source.html#l00173">Particles()</a>, <a class="el" href="decomposition_8hpp_source.html#l00110">sphiros::partition()</a>, <a class="el" href="particles_8hpp_source.html#l00226">permute()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00104">sphiros::Leapfrog&lt; D &gt;::start()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00374">sphiros::MirrorGhosts&lt; D &gt;::update()</a>, and <a class="el" href="vtkhdf__staging_8hpp_source.html#l00058">sphiros::io::VTKHDFStaging&lt; D &gt;::writeFields()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -408,9 +408,9 @@ template&lt;int D&gt; </div>
 <p>Gives each Owned Particle its permanent int64 global id, rank_offset + local index. </p>
 <p>Called once, when the initial <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> are created. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00219">219</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00221">221</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00108">sphiros::detail::assignGlobalIds()</a>, <a class="el" href="particles_8hpp_source.html#l00127">sphiros::ParticleFields&lt; D &gt;::global_id</a>, and <a class="el" href="particles_8hpp_source.html#l00306">n_owned_</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00109">sphiros::detail::assignGlobalIds()</a>, <a class="el" href="particles_8hpp_source.html#l00128">sphiros::ParticleFields&lt; D &gt;::global_id</a>, and <a class="el" href="particles_8hpp_source.html#l00309">n_owned_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="initial__particles_8hpp_source.html#l00080">sphiros::input::buildParticles()</a>.</p>
 <div class="dynheader">
@@ -453,11 +453,11 @@ template&lt;int D&gt; </div>
 
 <p>the rows allocated per field </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00184">184</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00185">185</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00308">capacity_</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00311">capacity_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00172">Particles()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00173">Particles()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -495,7 +495,7 @@ template&lt;std::size_t... I&gt; </div>
 
 <p>The total size of one View per descriptor, for the one-member-per-field check below. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00298">298</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00301">301</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
 </div>
 </div>
@@ -527,11 +527,11 @@ template&lt;int D&gt; </div>
 <p>Ensures room for n <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>, growing every allocated field together to max(n, kGrowthFactor × capacity) and keeping their contents. </p>
 <p>Never shrinks. Host only: call at a step boundary or the start of a ghost refresh, never inside a kernel. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00208">208</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00209">209</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00188">allocated()</a>, <a class="el" href="particles_8hpp_source.html#l00308">capacity_</a>, <a class="el" href="particles_8hpp_source.html#l00234">field()</a>, <a class="el" href="particles_8hpp_source.html#l00242">forEachField()</a>, <a class="el" href="particles_8hpp_source.html#l00169">kGrowthFactor</a>, and <a class="el" href="particles_8hpp_source.html#l00059">sphiros::detail::resizeRows()</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00189">allocated()</a>, <a class="el" href="particles_8hpp_source.html#l00311">capacity_</a>, <a class="el" href="particles_8hpp_source.html#l00237">field()</a>, <a class="el" href="particles_8hpp_source.html#l00245">forEachField()</a>, <a class="el" href="particles_8hpp_source.html#l00170">kGrowthFactor</a>, and <a class="el" href="particles_8hpp_source.html#l00060">sphiros::detail::resizeRows()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00317">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, and <a class="el" href="decomposition_8hpp_source.html#l00109">sphiros::partition()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00318">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, and <a class="el" href="decomposition_8hpp_source.html#l00110">sphiros::partition()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -574,11 +574,11 @@ template&lt;<a class="el" href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c
 
 <p>The View of field Id. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00234">234</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00237">237</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00256">fieldOf()</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00259">fieldOf()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00208">ensureCapacity()</a>, <a class="el" href="particles_8hpp_source.html#l00172">Particles()</a>, and <a class="el" href="particles_8hpp_source.html#l00224">permute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00209">ensureCapacity()</a>, <a class="el" href="particles_8hpp_source.html#l00173">Particles()</a>, and <a class="el" href="particles_8hpp_source.html#l00226">permute()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -621,9 +621,9 @@ template&lt;<a class="el" href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c
 
 <p>The View of field Id (const). </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00237">237</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00240">240</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00256">fieldOf()</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00259">fieldOf()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -661,11 +661,11 @@ template&lt;<a class="el" href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c
 
 <p>The View of field Id, checked against its descriptor's <a class="el" href="namespacesphiros.html#afdadadeff77e3179242f24c903153654" title="Shape and element type of a field&#39;s View (see Particles&lt;D&gt;::ViewFor).">FieldKind</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00256">256</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00259">259</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00265">memberOf()</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00268">memberOf()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00234">field()</a>, <a class="el" href="particles_8hpp_source.html#l00237">field()</a>, and <a class="el" href="particles_8hpp_source.html#l00250">visitAll()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00237">field()</a>, <a class="el" href="particles_8hpp_source.html#l00240">field()</a>, and <a class="el" href="particles_8hpp_source.html#l00253">visitAll()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -709,11 +709,11 @@ template&lt;class F&gt; </div>
 <p>Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(descriptor.group) tells which). </p>
 <p>The host-side descriptor list of spec §3. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00242">242</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00245">245</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00250">visitAll()</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00253">visitAll()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00393">sphiros::MirrorGhosts&lt; D &gt;::copyHaloFields()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00118">sphiros::PeriodicGhosts&lt; D &gt;::copyHaloFields()</a>, <a class="el" href="particles_8hpp_source.html#l00208">ensureCapacity()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00172">sphiros::MPIHalo&lt; D &gt;::exchange()</a>, <a class="el" href="particles_8hpp_source.html#l00172">Particles()</a>, <a class="el" href="decomposition_8hpp_source.html#l00109">sphiros::partition()</a>, <a class="el" href="particles_8hpp_source.html#l00224">permute()</a>, and <a class="el" href="vtkhdf__staging_8hpp_source.html#l00058">sphiros::io::VTKHDFStaging&lt; D &gt;::writeFields()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00396">sphiros::MirrorGhosts&lt; D &gt;::copyHaloFields()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00122">sphiros::PeriodicGhosts&lt; D &gt;::copyHaloFields()</a>, <a class="el" href="particles_8hpp_source.html#l00209">ensureCapacity()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00176">sphiros::MPIHalo&lt; D &gt;::exchange()</a>, <a class="el" href="particles_8hpp_source.html#l00173">Particles()</a>, <a class="el" href="decomposition_8hpp_source.html#l00110">sphiros::partition()</a>, <a class="el" href="particles_8hpp_source.html#l00226">permute()</a>, and <a class="el" href="vtkhdf__staging_8hpp_source.html#l00058">sphiros::io::VTKHDFStaging&lt; D &gt;::writeFields()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -756,9 +756,9 @@ template&lt;class F&gt; </div>
 
 <p>forEachField on a const store. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00245">245</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00248">248</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00250">visitAll()</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00253">visitAll()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -796,11 +796,11 @@ template&lt;<a class="el" href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c
 
 <p>The one place a <a class="el" href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64" title="One entry per field, in a fixed order; FieldId indexes kFieldDescriptors.">FieldId</a> meets its View member. A <a class="el" href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64" title="One entry per field, in a fixed order; FieldId indexes kFieldDescriptors.">FieldId</a> with no branch here fails to compile. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00265">265</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00268">268</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::c</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00055">sphiros::drhodt</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00055">sphiros::dsdt</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00055">sphiros::dudt</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00055">sphiros::dvdt</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00051">sphiros::global_id</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::grad_v</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::h</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::history</a>, <a class="el" href="particles_8hpp_source.html#l00105">sphiros::detail::kNoViewMember</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00051">sphiros::mass</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::omega</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::p</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00051">sphiros::part_id</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00053">sphiros::rho_half</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00053">sphiros::s_half</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::sigma_dev</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::temperature</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::u</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00053">sphiros::u_half</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::v</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00053">sphiros::v_half</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::void_fraction</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::x</a>.</p>
+<p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::c</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00055">sphiros::drhodt</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00055">sphiros::dsdt</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00055">sphiros::dudt</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00055">sphiros::dvdt</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00051">sphiros::global_id</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::grad_v</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::h</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::history</a>, <a class="el" href="particles_8hpp_source.html#l00106">sphiros::detail::kNoViewMember</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00051">sphiros::mass</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::omega</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::p</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00051">sphiros::part_id</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00053">sphiros::rho_half</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00053">sphiros::s_half</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::sigma_dev</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::temperature</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::u</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00053">sphiros::u_half</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::v</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00053">sphiros::v_half</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::void_fraction</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::x</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00256">fieldOf()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00259">fieldOf()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -836,11 +836,11 @@ template&lt;int D&gt; </div>
 
 <p>the number of Ghost <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00182">182</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00183">183</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00307">n_ghost_</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00310">n_ghost_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00317">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, <a class="el" href="decomposition_8hpp_source.html#l00109">sphiros::partition()</a>, <a class="el" href="particles_8hpp_source.html#l00198">setCounts()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00110">sphiros::MPIHalo&lt; D &gt;::update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00318">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, <a class="el" href="decomposition_8hpp_source.html#l00110">sphiros::partition()</a>, <a class="el" href="particles_8hpp_source.html#l00199">setCounts()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00112">sphiros::MPIHalo&lt; D &gt;::update()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -876,11 +876,11 @@ template&lt;int D&gt; </div>
 
 <p>the number of Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00181">181</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00182">182</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00306">n_owned_</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00309">n_owned_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="leapfrog_8hpp_source.html#l00128">sphiros::Leapfrog&lt; D &gt;::advance()</a>, <a class="el" href="brute__force__search_8hpp_source.html#l00045">sphiros::BruteForceSearch&lt; D &gt;::build()</a>, <a class="el" href="bvh__search_8hpp_source.html#l00156">sphiros::BVHSearch&lt; D &gt;::build()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00317">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00116">sphiros::Leapfrog&lt; D &gt;::evaluate()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00486">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::evaluate()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00471">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::fillThermoState()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00030">sphiros::detail::globalMaxH()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00069">sphiros::GhostRefresh&lt; D &gt;::haloPointOne()</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>, <a class="el" href="decomposition_8hpp_source.html#l00109">sphiros::partition()</a>, <a class="el" href="distributed__search_8hpp_source.html#l00094">sphiros::detail::periodicQueries()</a>, <a class="el" href="particles_8hpp_source.html#l00198">setCounts()</a>, <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00040">sphiros::sortByPartAndCell()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00103">sphiros::Leapfrog&lt; D &gt;::start()</a>, <a class="el" href="sphiros_8cpp_source.html#l00091">anonymous_namespace{sphiros.cpp}::startUp()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00110">sphiros::MPIHalo&lt; D &gt;::update()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00043">sphiros::PeriodicGhosts&lt; D &gt;::wrap()</a>, and <a class="el" href="vtkhdf__staging_8hpp_source.html#l00058">sphiros::io::VTKHDFStaging&lt; D &gt;::writeFields()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="leapfrog_8hpp_source.html#l00131">sphiros::Leapfrog&lt; D &gt;::advance()</a>, <a class="el" href="distributed__search_8hpp_source.html#l00142">sphiros::detail::boundaryQueries()</a>, <a class="el" href="brute__force__search_8hpp_source.html#l00046">sphiros::BruteForceSearch&lt; D &gt;::build()</a>, <a class="el" href="bvh__search_8hpp_source.html#l00157">sphiros::BVHSearch&lt; D &gt;::build()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00318">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00118">sphiros::Leapfrog&lt; D &gt;::evaluate()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00489">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::evaluate()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00473">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::fillThermoState()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00031">sphiros::detail::globalMaxH()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00071">sphiros::GhostRefresh&lt; D &gt;::haloPointOne()</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>, <a class="el" href="decomposition_8hpp_source.html#l00110">sphiros::partition()</a>, <a class="el" href="distributed__search_8hpp_source.html#l00097">sphiros::detail::periodicQueries()</a>, <a class="el" href="particles_8hpp_source.html#l00199">setCounts()</a>, <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00041">sphiros::sortByPartAndCell()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00104">sphiros::Leapfrog&lt; D &gt;::start()</a>, <a class="el" href="sphiros_8cpp_source.html#l00092">anonymous_namespace{sphiros.cpp}::startUp()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00112">sphiros::MPIHalo&lt; D &gt;::update()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00044">sphiros::PeriodicGhosts&lt; D &gt;::wrap()</a>, and <a class="el" href="vtkhdf__staging_8hpp_source.html#l00058">sphiros::io::VTKHDFStaging&lt; D &gt;::writeFields()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -916,11 +916,11 @@ template&lt;int D&gt; </div>
 
 <p>the options it was built with </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00185">185</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00186">186</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00305">options_</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00308">options_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00172">Particles()</a>, and <a class="el" href="checkpoint_8hpp_source.html#l00109">sphiros::CheckpointWriter&lt; D &gt;::write()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00173">Particles()</a>, and <a class="el" href="checkpoint_8hpp_source.html#l00110">sphiros::CheckpointWriter&lt; D &gt;::write()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -957,11 +957,11 @@ template&lt;int D&gt; </div>
 <p>Reorders the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>: the Particle in slot perm(i) moves to slot i, every allocated field together (cross-step fields and rates included). </p>
 <p>perm must be a permutation of [0, n_owned). Ghost slots are left as they are; call at a step boundary, before the next ghost refresh. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00224">224</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00226">226</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00188">allocated()</a>, <a class="el" href="particles_8hpp_source.html#l00234">field()</a>, <a class="el" href="particles_8hpp_source.html#l00242">forEachField()</a>, <a class="el" href="particles_8hpp_source.html#l00306">n_owned_</a>, and <a class="el" href="particles_8hpp_source.html#l00090">sphiros::detail::permuteRows()</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00189">allocated()</a>, <a class="el" href="particles_8hpp_source.html#l00237">field()</a>, <a class="el" href="particles_8hpp_source.html#l00245">forEachField()</a>, <a class="el" href="particles_8hpp_source.html#l00309">n_owned_</a>, and <a class="el" href="particles_8hpp_source.html#l00091">sphiros::detail::permuteRows()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00040">sphiros::sortByPartAndCell()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00041">sphiros::sortByPartAndCell()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1006,11 +1006,11 @@ template&lt;int D&gt; </div>
 
 <p>Sets how many slots hold Owned and Ghost <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>. Throws if they exceed capacity. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00198">198</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00199">199</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00308">capacity_</a>, <a class="el" href="particles_8hpp_source.html#l00182">n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00307">n_ghost_</a>, <a class="el" href="particles_8hpp_source.html#l00181">n_owned()</a>, and <a class="el" href="particles_8hpp_source.html#l00306">n_owned_</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00311">capacity_</a>, <a class="el" href="particles_8hpp_source.html#l00183">n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00310">n_ghost_</a>, <a class="el" href="particles_8hpp_source.html#l00182">n_owned()</a>, and <a class="el" href="particles_8hpp_source.html#l00309">n_owned_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00317">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, <a class="el" href="initial__particles_8hpp_source.html#l00080">sphiros::input::buildParticles()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00069">sphiros::GhostRefresh&lt; D &gt;::haloPointOne()</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>, and <a class="el" href="decomposition_8hpp_source.html#l00109">sphiros::partition()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00318">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, <a class="el" href="initial__particles_8hpp_source.html#l00080">sphiros::input::buildParticles()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00071">sphiros::GhostRefresh&lt; D &gt;::haloPointOne()</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>, and <a class="el" href="decomposition_8hpp_source.html#l00110">sphiros::partition()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1051,11 +1051,11 @@ template&lt;int D&gt; </div>
 
 <p>Owned plus Ghost. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00183">183</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00184">184</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00307">n_ghost_</a>, and <a class="el" href="particles_8hpp_source.html#l00306">n_owned_</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00310">n_ghost_</a>, and <a class="el" href="particles_8hpp_source.html#l00309">n_owned_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="brute__force__search_8hpp_source.html#l00045">sphiros::BruteForceSearch&lt; D &gt;::build()</a>, <a class="el" href="bvh__search_8hpp_source.html#l00156">sphiros::BVHSearch&lt; D &gt;::build()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00317">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00486">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::evaluate()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00372">sphiros::MirrorGhosts&lt; D &gt;::update()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00109">sphiros::PeriodicGhosts&lt; D &gt;::update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="brute__force__search_8hpp_source.html#l00046">sphiros::BruteForceSearch&lt; D &gt;::build()</a>, <a class="el" href="bvh__search_8hpp_source.html#l00157">sphiros::BVHSearch&lt; D &gt;::build()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00318">sphiros::MirrorGhosts&lt; D &gt;::build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">sphiros::PeriodicGhosts&lt; D &gt;::build()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00489">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::evaluate()</a>, <a class="el" href="mirror__ghosts_8hpp_source.html#l00374">sphiros::MirrorGhosts&lt; D &gt;::update()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00112">sphiros::PeriodicGhosts&lt; D &gt;::update()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1102,11 +1102,11 @@ template&lt;class Self, class F, std::size_t... I&gt; </div>
 
 <p>Calls f(descriptor, view) for every field I, in order. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00250">250</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00253">253</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00256">fieldOf()</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00079">sphiros::kFieldDescriptors</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00259">fieldOf()</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00079">sphiros::kFieldDescriptors</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00242">forEachField()</a>, and <a class="el" href="particles_8hpp_source.html#l00245">forEachField()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00245">forEachField()</a>, and <a class="el" href="particles_8hpp_source.html#l00248">forEachField()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1145,9 +1145,9 @@ template&lt;int D&gt; </div>
 
 <p>the rows allocated per field </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00308">308</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00311">311</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00184">capacity()</a>, <a class="el" href="particles_8hpp_source.html#l00208">ensureCapacity()</a>, <a class="el" href="particles_8hpp_source.html#l00172">Particles()</a>, and <a class="el" href="particles_8hpp_source.html#l00198">setCounts()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00185">capacity()</a>, <a class="el" href="particles_8hpp_source.html#l00209">ensureCapacity()</a>, <a class="el" href="particles_8hpp_source.html#l00173">Particles()</a>, and <a class="el" href="particles_8hpp_source.html#l00199">setCounts()</a>.</p>
 
 </div>
 </div>
@@ -1175,9 +1175,9 @@ template&lt;int D&gt; </div>
 
 <p>Growth factor applied when <a class="el" href="#acf1d5126b3c43ed95fbef1f60434c2b4" title="Ensures room for n Particles, growing every allocated field together to max(n, kGrowthFactor × capaci...">ensureCapacity()</a> must reallocate. </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00169">169</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00170">170</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00208">ensureCapacity()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00209">ensureCapacity()</a>.</p>
 
 </div>
 </div>
@@ -1205,9 +1205,9 @@ template&lt;int D&gt; </div>
 
 <p>the Ghost <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>, after the Owned </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00307">307</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00310">310</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00182">n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00198">setCounts()</a>, and <a class="el" href="particles_8hpp_source.html#l00183">size()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00183">n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00199">setCounts()</a>, and <a class="el" href="particles_8hpp_source.html#l00184">size()</a>.</p>
 
 </div>
 </div>
@@ -1235,9 +1235,9 @@ template&lt;int D&gt; </div>
 
 <p>the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>, slots [0, n_owned_) </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00306">306</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00309">309</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00219">assignGlobalIds()</a>, <a class="el" href="particles_8hpp_source.html#l00181">n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00224">permute()</a>, <a class="el" href="particles_8hpp_source.html#l00198">setCounts()</a>, and <a class="el" href="particles_8hpp_source.html#l00183">size()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00221">assignGlobalIds()</a>, <a class="el" href="particles_8hpp_source.html#l00182">n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00226">permute()</a>, <a class="el" href="particles_8hpp_source.html#l00199">setCounts()</a>, and <a class="el" href="particles_8hpp_source.html#l00184">size()</a>.</p>
 
 </div>
 </div>
@@ -1265,9 +1265,9 @@ template&lt;int D&gt; </div>
 
 <p>the optional groups requested </p>
 
-<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00305">305</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="particles_8hpp_source.html#l00308">308</a> of file <a class="el" href="particles_8hpp_source.html">particles.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00188">allocated()</a>, <a class="el" href="particles_8hpp_source.html#l00185">options()</a>, and <a class="el" href="particles_8hpp_source.html#l00172">Particles()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="particles_8hpp_source.html#l00189">allocated()</a>, <a class="el" href="particles_8hpp_source.html#l00186">options()</a>, and <a class="el" href="particles_8hpp_source.html#l00173">Particles()</a>.</p>
 
 </div>
 </div>

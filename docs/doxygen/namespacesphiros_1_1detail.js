@@ -56,6 +56,7 @@ var namespacesphiros_1_1detail =
     [ "HaloWord", "namespacesphiros_1_1detail.html#adee1178d506fdff9b04da34e18adb196", null ],
     [ "allocateRows", "namespacesphiros_1_1detail.html#ae51707faee344b30589d430e3c0102b0", null ],
     [ "assignGlobalIds", "namespacesphiros_1_1detail.html#a08f6a984a4fd998878b2a08d4f1e16d4", null ],
+    [ "boundaryQueries", "namespacesphiros_1_1detail.html#a104d3e5b8ecabb756f6717e978ad336f", null ],
     [ "checkMPI", "namespacesphiros_1_1detail.html#aa4b945c8a90d318db2818f16db663426", null ],
     [ "checkPartIds", "namespacesphiros_1_1detail.html#ae82940db6b540d64afbcde17bf77be45", null ],
     [ "checkpointFields", "namespacesphiros_1_1detail.html#ae43bd5dd34ee9cba885cb989db9018bf", null ],

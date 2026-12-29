@@ -198,7 +198,7 @@ Private Attributes</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int D&gt;<br />
 class sphiros::MPIHalo&lt; D &gt;</div><p>The MPI halo: copies the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> other ranks need into their ghost slots, over send-lists built once per step from a distributed tree; halo point 2 sends Ω and ∇v over the same lists. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00086">86</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00087">87</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a706a5148001f419ee0b1c65b62240f1d" name="a706a5148001f419ee0b1c65b62240f1d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a706a5148001f419ee0b1c65b62240f1d">&#9670;&#160;</a></span>HostBuffer</h2>
@@ -224,7 +224,7 @@ template&lt;int D&gt; </div>
 
 <p>The host mirror type of a halo buffer. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00242">242</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00247">247</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
 </div>
 </div>
@@ -256,9 +256,9 @@ template&lt;int D&gt; </div>
 
 <p>MPI_COMM_SELF makes no MPI call at all, so single-rank code needs no MPI_Init. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00089">89</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00090">90</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="mpi__check_8hpp_source.html#l00013">sphiros::detail::checkMPI()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00254">comm_</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00255">size_</a>.</p>
+<p class="reference">References <a class="el" href="mpi__check_8hpp_source.html#l00013">sphiros::detail::checkMPI()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00259">comm_</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00260">size_</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -310,7 +310,7 @@ template&lt;int D&gt; </div>
 <p>Halo point 1: appends the MPI ghosts after the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> (call with no ghosts in the store), with those the periodic images of <span class="tt">box</span> within <span class="tt">reach</span> of a face need. </p>
 <p>Collective over the communicator. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00097">97</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00098">98</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
 </div>
 </div>
@@ -355,9 +355,9 @@ template&lt;int D&gt; </div>
 
 <p>Halo point 1's set-up: which remote <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> this rank needs, sent to their owners as their send-lists (counts by MPI_Alltoall, indices by MPI_Alltoallv), and the receive layout. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00123">123</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00126">126</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="mpi__check_8hpp_source.html#l00013">sphiros::detail::checkMPI()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00254">comm_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00257">n_recv_total_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00151">offsets()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00259">recv_counts_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00261">recv_offsets_</a>, <a class="el" href="distributed__search_8hpp_source.html#l00046">sphiros::remoteIndex()</a>, <a class="el" href="distributed__search_8hpp_source.html#l00164">sphiros::remoteNeighbours()</a>, <a class="el" href="distributed__search_8hpp_source.html#l00044">sphiros::remoteRank()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00258">send_counts_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00262">send_index_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00260">send_offsets_</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00255">size_</a>.</p>
+<p class="reference">References <a class="el" href="mpi__check_8hpp_source.html#l00013">sphiros::detail::checkMPI()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00259">comm_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00262">n_recv_total_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00155">offsets()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00264">recv_counts_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00266">recv_offsets_</a>, <a class="el" href="distributed__search_8hpp_source.html#l00049">sphiros::remoteIndex()</a>, <a class="el" href="distributed__search_8hpp_source.html#l00244">sphiros::remoteNeighbours()</a>, <a class="el" href="distributed__search_8hpp_source.html#l00047">sphiros::remoteRank()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00263">send_counts_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00267">send_index_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00265">send_offsets_</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00260">size_</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -397,11 +397,11 @@ template&lt;int D&gt; </div>
 
 <p>Packs the fields of halo point <span class="tt">point</span> for the send-lists, exchanges them with the neighbour ranks and unpacks them into the ghost slots. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00172">172</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00176">176</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00188">sphiros::Particles&lt; D &gt;::allocated()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::c</a>, <a class="el" href="mpi__check_8hpp_source.html#l00013">sphiros::detail::checkMPI()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00254">comm_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00256">first_ghost_slot_</a>, <a class="el" href="particles_8hpp_source.html#l00242">sphiros::Particles&lt; D &gt;::forEachField()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00236">growTo()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00257">n_recv_total_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00264">recv_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00259">recv_counts_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00266">recv_host_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00261">recv_offsets_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00165">rowBytes()</a>, <a class="el" href="field__rows_8hpp_source.html#l00014">sphiros::rowComponents()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00263">send_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00258">send_counts_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00265">send_host_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00262">send_index_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00260">send_offsets_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00255">size_</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00245">stage()</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00189">sphiros::Particles&lt; D &gt;::allocated()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::c</a>, <a class="el" href="mpi__check_8hpp_source.html#l00013">sphiros::detail::checkMPI()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00259">comm_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00261">first_ghost_slot_</a>, <a class="el" href="particles_8hpp_source.html#l00245">sphiros::Particles&lt; D &gt;::forEachField()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00241">growTo()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00262">n_recv_total_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00269">recv_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00264">recv_counts_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00271">recv_host_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00266">recv_offsets_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00169">rowBytes()</a>, <a class="el" href="field__rows_8hpp_source.html#l00014">sphiros::rowComponents()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00268">send_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00263">send_counts_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00270">send_host_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00267">send_index_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00265">send_offsets_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00260">size_</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00250">stage()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00110">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00112">update()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -442,9 +442,9 @@ template&lt;int D&gt; </div>
 
 <p>The number of MPI ghosts of the last build. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00118">118</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00121">121</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="mpi__halo_8hpp_source.html#l00257">n_recv_total_</a>.</p>
+<p class="reference">References <a class="el" href="mpi__halo_8hpp_source.html#l00262">n_recv_total_</a>.</p>
 
 </div>
 </div>
@@ -484,9 +484,9 @@ template&lt;int D&gt; </div>
 
 <p>Grows a buffer (never shrinks it), so steady steps allocate nothing. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00236">236</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00241">241</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -523,9 +523,9 @@ template&lt;int D&gt; </div>
 <p>Exclusive prefix sums with the total last (MPI displacements are int). </p>
 <p>Request counts are bounded by the Owned count (INT_MAX, checked by remoteNeighbours) times the ranks, so the sum is checked once more here. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00151">151</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00155">155</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">buildSendLists()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">buildSendLists()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -563,11 +563,11 @@ template&lt;class V&gt; </div>
 
 <p>Bytes of one field's row, rounded up to whole buffer words. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00165">165</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00169">169</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="field__rows_8hpp_source.html#l00014">sphiros::rowComponents()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -612,9 +612,9 @@ template&lt;int D&gt; </div>
 
 <p>The buffer MPI reads or writes: the device View itself with GPU-aware MPI, else its persistent host mirror (resized with the device buffer). </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00245">245</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00250">250</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -650,9 +650,9 @@ template&lt;int D&gt; </div>
 
 <p>Halo point 2: Ω (and ∇v) of the MPI ghosts of the last build, in place. </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00110">110</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00112">112</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00256">first_ghost_slot_</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00257">n_recv_total_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00255">size_</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00025">sphiros::Two</a>.</p>
+<p class="reference">References <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00261">first_ghost_slot_</a>, <a class="el" href="particles_8hpp_source.html#l00183">sphiros::Particles&lt; D &gt;::n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00262">n_recv_total_</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00260">size_</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00025">sphiros::Two</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -686,9 +686,9 @@ template&lt;int D&gt; </div>
 
 <p>the ranks sharing the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00254">254</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00259">259</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">buildSendLists()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00089">MPIHalo()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">buildSendLists()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00090">MPIHalo()</a>.</p>
 
 </div>
 </div>
@@ -716,9 +716,9 @@ template&lt;int D&gt; </div>
 
 <p>the store slot of the first MPI ghost (n_owned at halo point 1) </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00256">256</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00261">261</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00110">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00112">update()</a>.</p>
 
 </div>
 </div>
@@ -746,9 +746,9 @@ template&lt;int D&gt; </div>
 
 <p>the number of MPI ghosts received </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00257">257</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00262">262</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">buildSendLists()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00118">ghostCount()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00110">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">buildSendLists()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00121">ghostCount()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00112">update()</a>.</p>
 
 </div>
 </div>
@@ -776,9 +776,9 @@ template&lt;int D&gt; </div>
 
 <p>the packed receive buffer </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00264">264</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00269">269</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 
 </div>
 </div>
@@ -806,9 +806,9 @@ template&lt;int D&gt; </div>
 
 <p>per rank, the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> received from it </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00259">259</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00264">264</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 
 </div>
 </div>
@@ -836,9 +836,9 @@ template&lt;int D&gt; </div>
 
 <p>recv_'s host mirror (without GPU-aware MPI) </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00266">266</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00271">271</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 
 </div>
 </div>
@@ -866,9 +866,9 @@ template&lt;int D&gt; </div>
 
 <p>per rank, its first ghost among the received </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00261">261</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00266">266</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 
 </div>
 </div>
@@ -896,9 +896,9 @@ template&lt;int D&gt; </div>
 
 <p>the packed send buffer </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00263">263</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00268">268</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 
 </div>
 </div>
@@ -926,9 +926,9 @@ template&lt;int D&gt; </div>
 
 <p>per rank, the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> sent to it </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00258">258</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00263">263</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 
 </div>
 </div>
@@ -956,9 +956,9 @@ template&lt;int D&gt; </div>
 
 <p>send_'s host mirror (without GPU-aware MPI) </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00265">265</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00270">270</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 
 </div>
 </div>
@@ -986,9 +986,9 @@ template&lt;int D&gt; </div>
 
 <p>the send-lists: local indices, rank after rank </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00262">262</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00267">267</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 
 </div>
 </div>
@@ -1016,9 +1016,9 @@ template&lt;int D&gt; </div>
 
 <p>per rank, its first entry in send_index_ </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00260">260</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00265">265</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">buildSendLists()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>.</p>
 
 </div>
 </div>
@@ -1046,9 +1046,9 @@ template&lt;int D&gt; </div>
 
 <p>the number of ranks in comm_ </p>
 
-<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00255">255</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="mpi__halo_8hpp_source.html#l00260">260</a> of file <a class="el" href="mpi__halo_8hpp_source.html">mpi_halo.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">buildSendLists()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00172">exchange()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00089">MPIHalo()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00110">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">buildSendLists()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00176">exchange()</a>, <a class="el" href="mpi__halo_8hpp_source.html#l00090">MPIHalo()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00112">update()</a>.</p>
 
 </div>
 </div>

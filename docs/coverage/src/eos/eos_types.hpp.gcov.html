@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td class="headerValue">2026-12-29 08:46:52</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">90.9&nbsp;%</td>
@@ -108,8 +108,8 @@
 <span id="L38"><span class="lineNum">      38</span>              :     Real u;    ///&lt; specific internal energy</span>
 <span id="L39"><span class="lineNum">      39</span>              :     /// p and c of `eos` at (rho, u).</span>
 <span id="L40"><span class="lineNum">      40</span>              :     template &lt;class EOS&gt;</span>
-<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">     2306675 :     KOKKOS_FUNCTION PressureSound operator()(const EOS&amp; eos) const {</span></span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">     4613350 :         return eos.eval(rho, u);</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">     2306677 :     KOKKOS_FUNCTION PressureSound operator()(const EOS&amp; eos) const {</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">     4613354 :         return eos.eval(rho, u);</span></span>
 <span id="L43"><span class="lineNum">      43</span>              :     }</span>
 <span id="L44"><span class="lineNum">      44</span>              : };</span>
 <span id="L45"><span class="lineNum">      45</span>              : </span>
@@ -142,8 +142,8 @@
 <span id="L72"><span class="lineNum">      72</span>              : }</span>
 <span id="L73"><span class="lineNum">      73</span>              : </span>
 <span id="L74"><span class="lineNum">      74</span>              : /// (p, c) of the EOS instance `ref` at one point; the per-Particle dispatch of the EOS stage.</span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">       24085 : KOKKOS_INLINE_FUNCTION PressureSound evalEOS(const EOSTable&amp; table, TypeRef ref, Real rho, Real u) {</span></span>
-<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">       24085 :     return table.visit(ref, detail::EvalEOS{rho, u});</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">       24087 : KOKKOS_INLINE_FUNCTION PressureSound evalEOS(const EOSTable&amp; table, TypeRef ref, Real rho, Real u) {</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">       24087 :     return table.visit(ref, detail::EvalEOS{rho, u});</span></span>
 <span id="L77"><span class="lineNum">      77</span>              : }</span>
 <span id="L78"><span class="lineNum">      78</span>              : </span>
 <span id="L79"><span class="lineNum">      79</span>              : /// u with p = EOS(ρ, u) for the EOS instance `ref`: the density initialiser keeps p (spec §7.5). Where p</span>

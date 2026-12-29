@@ -243,6 +243,8 @@ Concepts</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
+<tr class="memitem:a34eecbf6e2ebf14d5fe38f4bc608b948" id="r_a34eecbf6e2ebf14d5fe38f4bc608b948"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a34eecbf6e2ebf14d5fe38f4bc608b948">ProfilingRegion</a> = Kokkos::Profiling::ScopedRegion</td></tr>
+<tr class="memdesc:a34eecbf6e2ebf14d5fe38f4bc608b948"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Kokkos Tools region over the enclosing scope: Kokkos::Profiling::pushRegion(name) here and popRegion() at scope exit, so the pushes and pops pair up on every path, an exception's included.  <br /></td></tr>
 <tr class="memitem:a18545bb12a0d88c15970f7a5644ceac3" id="r_a18545bb12a0d88c15970f7a5644ceac3"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a18545bb12a0d88c15970f7a5644ceac3">Real</a> = double</td></tr>
 <tr class="memdesc:a18545bb12a0d88c15970f7a5644ceac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The floating-point type of every field and formula (double).  <br /></td></tr>
 <tr class="memitem:ab943d23ad7f19a902a35ab4a3edfc7f6" id="r_ab943d23ad7f19a902a35ab4a3edfc7f6"><td class="memTemplParams" colspan="2">template&lt;int D&gt; </td></tr>
@@ -620,6 +622,25 @@ template&lt;MaterialModelType... Ts&gt; </div>
 
 </div>
 </div>
+<a id="a34eecbf6e2ebf14d5fe38f4bc608b948" name="a34eecbf6e2ebf14d5fe38f4bc608b948"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34eecbf6e2ebf14d5fe38f4bc608b948">&#9670;&#160;</a></span>ProfilingRegion</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a34eecbf6e2ebf14d5fe38f4bc608b948">sphiros::ProfilingRegion</a> = Kokkos::Profiling::ScopedRegion</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>A Kokkos Tools region over the enclosing scope: Kokkos::Profiling::pushRegion(name) here and popRegion() at scope exit, so the pushes and pops pair up on every path, an exception's included. </p>
+<p>Name it "sphiros::&lt;Class&gt;::&lt;function&gt;" or "sphiros::&lt;function&gt;", like the kernels' labels; host code only, never in a kernel. </p>
+
+<p class="definition">Definition at line <a class="el" href="profiling_8hpp_source.html#l00016">16</a> of file <a class="el" href="profiling_8hpp_source.html">profiling.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a18545bb12a0d88c15970f7a5644ceac3" name="a18545bb12a0d88c15970f7a5644ceac3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a18545bb12a0d88c15970f7a5644ceac3">&#9670;&#160;</a></span>Real</h2>
 
@@ -652,7 +673,7 @@ template&lt;MaterialModelType... Ts&gt; </div>
 
 <p>(owner rank, index on the owner) of a remote Particle, packed as rank · 2³² + index. </p>
 
-<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00038">38</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00041">41</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
 
 </div>
 </div>
@@ -1182,9 +1203,9 @@ template&lt;int D&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="solver__config_8hpp_source.html#l00049">49</a> of file <a class="el" href="solver__config_8hpp_source.html">solver_config.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="simulation__input_8hpp_source.html#l00091">sphiros::input::SolverConfig::initial_density</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00039">sphiros::DensitySummation::max_iterations</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00037">sphiros::DensitySummation::shepard</a>, <a class="el" href="simulation__input_8hpp_source.html#l00142">sphiros::input::SimulationInput::solver</a>, and <a class="el" href="density__initialiser_8hpp_source.html#l00038">sphiros::DensitySummation::tolerance</a>.</p>
+<p class="reference">References <a class="el" href="simulation__input_8hpp_source.html#l00091">sphiros::input::SolverConfig::initial_density</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00040">sphiros::DensitySummation::max_iterations</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00038">sphiros::DensitySummation::shepard</a>, <a class="el" href="simulation__input_8hpp_source.html#l00142">sphiros::input::SimulationInput::solver</a>, and <a class="el" href="density__initialiser_8hpp_source.html#l00039">sphiros::DensitySummation::tolerance</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1307,7 +1328,7 @@ template&lt;int D&gt; </div>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00054">grad_v</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="material__model__types_8hpp_source.html#l00037">sphiros::detail::DeviatoricStress&lt; D &gt;::operator()()</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00229">sphiros::detail::MaterialStress&lt; D &gt;::stress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="material__model__types_8hpp_source.html#l00037">sphiros::detail::DeviatoricStress&lt; D &gt;::operator()()</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00230">sphiros::detail::MaterialStress&lt; D &gt;::stress()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1359,7 +1380,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00052">rho</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00335">sphiros::detail::PassB&lt; D, K, Disc, Gradient &gt;::operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00336">sphiros::detail::PassB&lt; D, K, Disc, Gradient &gt;::operator()()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1417,7 +1438,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00054">p</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">rho</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">u</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00114">initialiseDensity()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00115">initialiseDensity()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1469,7 +1490,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00052">rho</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">u</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00094">sphiros::detail::SmoothingLengthAndEOS&lt; D &gt;::operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00095">sphiros::detail::SmoothingLengthAndEOS&lt; D &gt;::operator()()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1545,7 +1566,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00019">Derived</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="checkpoint_8hpp_source.html#l00067">sphiros::detail::checkpointFields()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00197">readCheckpoint()</a>, and <a class="el" href="vtkhdf__writer_8hpp_source.html#l00073">sphiros::io::writablePointData()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="checkpoint_8hpp_source.html#l00068">sphiros::detail::checkpointFields()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00199">readCheckpoint()</a>, and <a class="el" href="vtkhdf__writer_8hpp_source.html#l00073">sphiros::io::writablePointData()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1588,11 +1609,11 @@ template&lt;int D, class Kernel, <a class="el" href="#a856520db8397d2ceb713739fc
 <p>Runs the initialiser on the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>, with the mass factor of discretisation Disc; returns the Newton iterations taken. </p>
 <p><span class="tt">global_max</span> reduces a local maximum over ranks (identity on one rank): every rank takes the same iterations. </p>
 
-<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00114">114</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00115">115</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00143">sphiros::ParticleFields&lt; D &gt;::c</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00061">sphiros::SpatialSolverConfig&lt; D &gt;::comm</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00390">sphiros::detail::countBadPartIds()</a>, <a class="el" href="eos__types_8hpp_source.html#l00081">energyFromPressure()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00053">sphiros::SpatialSolverConfig&lt; D &gt;::eos</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00057">sphiros::SpatialSolverConfig&lt; D &gt;::eta</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">h</a>, <a class="el" href="particles_8hpp_source.html#l00141">sphiros::ParticleFields&lt; D &gt;::h</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00069">sphiros::GhostRefresh&lt; D &gt;::haloPointOne()</a>, <a class="el" href="choices_8hpp_source.html#l00011">mass</a>, <a class="el" href="particles_8hpp_source.html#l00125">sphiros::ParticleFields&lt; D &gt;::mass</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00039">sphiros::DensitySummation::max_iterations</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00059">sphiros::SpatialSolverConfig&lt; D &gt;::mirror_planes</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00142">sphiros::ParticleFields&lt; D &gt;::p</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00055">sphiros::SpatialSolverConfig&lt; D &gt;::part_eos</a>, <a class="el" href="particles_8hpp_source.html#l00126">sphiros::ParticleFields&lt; D &gt;::part_id</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00060">sphiros::SpatialSolverConfig&lt; D &gt;::periodic</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">rho</a>, <a class="el" href="particles_8hpp_source.html#l00131">sphiros::ParticleFields&lt; D &gt;::rho</a>, <a class="el" href="particles_8hpp_source.html#l00198">sphiros::Particles&lt; D &gt;::setCounts()</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00037">sphiros::DensitySummation::shepard</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00107">sphiros::detail::singleRankMax()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00433">sphiros::detail::toDevice()</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00038">sphiros::DensitySummation::tolerance</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">u</a>, and <a class="el" href="particles_8hpp_source.html#l00132">sphiros::ParticleFields&lt; D &gt;::u</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00144">sphiros::ParticleFields&lt; D &gt;::c</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00062">sphiros::SpatialSolverConfig&lt; D &gt;::comm</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00391">sphiros::detail::countBadPartIds()</a>, <a class="el" href="eos__types_8hpp_source.html#l00081">energyFromPressure()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00054">sphiros::SpatialSolverConfig&lt; D &gt;::eos</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00058">sphiros::SpatialSolverConfig&lt; D &gt;::eta</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">h</a>, <a class="el" href="particles_8hpp_source.html#l00142">sphiros::ParticleFields&lt; D &gt;::h</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00071">sphiros::GhostRefresh&lt; D &gt;::haloPointOne()</a>, <a class="el" href="choices_8hpp_source.html#l00011">mass</a>, <a class="el" href="particles_8hpp_source.html#l00126">sphiros::ParticleFields&lt; D &gt;::mass</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00040">sphiros::DensitySummation::max_iterations</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00060">sphiros::SpatialSolverConfig&lt; D &gt;::mirror_planes</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00143">sphiros::ParticleFields&lt; D &gt;::p</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00056">sphiros::SpatialSolverConfig&lt; D &gt;::part_eos</a>, <a class="el" href="particles_8hpp_source.html#l00127">sphiros::ParticleFields&lt; D &gt;::part_id</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00061">sphiros::SpatialSolverConfig&lt; D &gt;::periodic</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">rho</a>, <a class="el" href="particles_8hpp_source.html#l00132">sphiros::ParticleFields&lt; D &gt;::rho</a>, <a class="el" href="particles_8hpp_source.html#l00199">sphiros::Particles&lt; D &gt;::setCounts()</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00038">sphiros::DensitySummation::shepard</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00108">sphiros::detail::singleRankMax()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00434">sphiros::detail::toDevice()</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00039">sphiros::DensitySummation::tolerance</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">u</a>, and <a class="el" href="particles_8hpp_source.html#l00133">sphiros::ParticleFields&lt; D &gt;::u</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1629,7 +1650,7 @@ template&lt;int D&gt; </div>
 
 <p>Internal nodes: the plain sphere–box test. </p>
 
-<p class="definition">Definition at line <a class="el" href="bvh__search_8hpp_source.html#l00042">42</a> of file <a class="el" href="bvh__search_8hpp_source.html">bvh_search.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bvh__search_8hpp_source.html#l00043">43</a> of file <a class="el" href="bvh__search_8hpp_source.html">bvh_search.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00052">s</a>.</p>
 
@@ -1658,7 +1679,7 @@ template&lt;int D&gt; </div>
 
 <p>Leaves: the exact symmetric criterion, the same expression the brute-force backend uses. </p>
 
-<p class="definition">Definition at line <a class="el" href="bvh__search_8hpp_source.html#l00047">47</a> of file <a class="el" href="bvh__search_8hpp_source.html">bvh_search.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bvh__search_8hpp_source.html#l00048">48</a> of file <a class="el" href="bvh__search_8hpp_source.html">bvh_search.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="pair__geometry_8hpp_source.html#l00032">sphiros::detail::isSymmetricNeighbour()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">s</a>, and <a class="el" href="pair__geometry_8hpp_source.html#l00018">sphiros::detail::squaredNorm()</a>.</p>
 <div class="dynheader">
@@ -1707,7 +1728,7 @@ Here is the call graph for this function:</div>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00052">rho</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00418">sphiros::detail::minViscousDt()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00419">sphiros::detail::minViscousDt()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1743,7 +1764,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="tensors_8hpp_source.html#l00017">17</a> of file <a class="el" href="tensors_8hpp_source.html">tensors.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00335">sphiros::detail::PassB&lt; D, K, Disc, Gradient &gt;::operator()()</a>, <a class="el" href="vtkhdf__staging_8hpp_source.html#l00121">sphiros::io::VTKHDFStaging&lt; D &gt;::stage()</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00229">sphiros::detail::MaterialStress&lt; D &gt;::stress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00336">sphiros::detail::PassB&lt; D, K, Disc, Gradient &gt;::operator()()</a>, <a class="el" href="vtkhdf__staging_8hpp_source.html#l00121">sphiros::io::VTKHDFStaging&lt; D &gt;::stage()</a>, and <a class="el" href="spatial__solver_8hpp_source.html#l00230">sphiros::detail::MaterialStress&lt; D &gt;::stress()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1809,11 +1830,11 @@ template&lt;int D&gt; </div>
 <p>Distributes the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> of every rank of <span class="tt">comm</span> in equal space-filling-curve blocks. </p>
 <p>Collective. Every rank must hold the same <a class="el" href="structsphiros_1_1ParticleOptions.html" title="Which optional field groups to allocate; each is allocated for every Particle or for none.">ParticleOptions</a> and no ghosts (std::invalid_argument on every rank otherwise). </p>
 
-<p class="definition">Definition at line <a class="el" href="decomposition_8hpp_source.html#l00109">109</a> of file <a class="el" href="decomposition_8hpp_source.html">decomposition.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="decomposition_8hpp_source.html#l00110">110</a> of file <a class="el" href="decomposition_8hpp_source.html">decomposition.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00188">sphiros::Particles&lt; D &gt;::allocated()</a>, <a class="el" href="mpi__check_8hpp_source.html#l00013">sphiros::detail::checkMPI()</a>, <a class="el" href="particles_8hpp_source.html#l00208">sphiros::Particles&lt; D &gt;::ensureCapacity()</a>, <a class="el" href="decomposition_8hpp_source.html#l00058">sphiros::detail::equalBlock()</a>, <a class="el" href="decomposition_8hpp_source.html#l00080">sphiros::detail::exchangeRows()</a>, <a class="el" href="particles_8hpp_source.html#l00242">sphiros::Particles&lt; D &gt;::forEachField()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00066">sphiros::FieldDescriptor::group</a>, <a class="el" href="decomposition_8hpp_source.html#l00066">sphiros::detail::mortonKeys()</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00198">sphiros::Particles&lt; D &gt;::setCounts()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">x</a>, and <a class="el" href="particles_8hpp_source.html#l00129">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00189">sphiros::Particles&lt; D &gt;::allocated()</a>, <a class="el" href="mpi__check_8hpp_source.html#l00013">sphiros::detail::checkMPI()</a>, <a class="el" href="particles_8hpp_source.html#l00209">sphiros::Particles&lt; D &gt;::ensureCapacity()</a>, <a class="el" href="decomposition_8hpp_source.html#l00059">sphiros::detail::equalBlock()</a>, <a class="el" href="decomposition_8hpp_source.html#l00081">sphiros::detail::exchangeRows()</a>, <a class="el" href="particles_8hpp_source.html#l00245">sphiros::Particles&lt; D &gt;::forEachField()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00066">sphiros::FieldDescriptor::group</a>, <a class="el" href="decomposition_8hpp_source.html#l00067">sphiros::detail::mortonKeys()</a>, <a class="el" href="particles_8hpp_source.html#l00183">sphiros::Particles&lt; D &gt;::n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00199">sphiros::Particles&lt; D &gt;::setCounts()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">x</a>, and <a class="el" href="particles_8hpp_source.html#l00130">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1856,7 +1877,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00054">c</a>, <a class="el" href="plane__pair_8hpp_source.html#l00011">oblique</a>, <a class="el" href="plane__pair_8hpp_source.html#l00011">orthogonal</a>, and <a class="el" href="plane__pair_8hpp_source.html#l00011">parallel</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00244">sphiros::MirrorGhosts&lt; D &gt;::MirrorGhosts()</a>, and <a class="el" href="parse_8cpp_source.html#l00477">sphiros::input::anonymous_namespace{parse.cpp}::Parser::parseBoundaries()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mirror__ghosts_8hpp_source.html#l00245">sphiros::MirrorGhosts&lt; D &gt;::MirrorGhosts()</a>, and <a class="el" href="parse_8cpp_source.html#l00477">sphiros::input::anonymous_namespace{parse.cpp}::Parser::parseBoundaries()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1894,11 +1915,11 @@ template&lt;int D&gt; </div>
 <p>Reads this rank's contiguous block of the checkpoint at <span class="tt">path</span> into a store with <span class="tt">options</span> (the input's): every checkpoint field and the clock, bit for bit. </p>
 <p>The blocks are the partition's equal blocks, whatever the rank count that wrote the file. Derived fields are left unset: the restart's first update reads none of them. Throws <a class="el" href="classsphiros_1_1io_1_1FileError.html" title="A file that cannot be read as VTKHDF; the message starts with the path.">io::FileError</a> if the file is not a checkpoint of this dimension or lacks a field. Every rank reads; no communication. </p>
 
-<p class="definition">Definition at line <a class="el" href="checkpoint_8hpp_source.html#l00197">197</a> of file <a class="el" href="checkpoint_8hpp_source.html">checkpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checkpoint_8hpp_source.html#l00199">199</a> of file <a class="el" href="checkpoint_8hpp_source.html">checkpoint.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="checkpoint_8hpp_source.html#l00188">sphiros::Restored&lt; D &gt;::clock</a>, <a class="el" href="vtkhdf__reader_8hpp_source.html#l00026">sphiros::io::RowRange::count</a>, <a class="el" href="vtkhdf__reader_8cpp_source.html#l00217">sphiros::io::countVTKHDFPoints()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00036">sphiros::Clock::dt_previous</a>, <a class="el" href="decomposition_8hpp_source.html#l00058">sphiros::detail::equalBlock()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00064">sphiros::FieldDescriptor::field_class</a>, <a class="el" href="point__cloud_8hpp_source.html#l00026">sphiros::PointCloud::field_data</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00066">sphiros::FieldDescriptor::group</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">h</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00062">sphiros::FieldDescriptor::id</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00072">inCheckpoint()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00056">sphiros::detail::kCheckpointFormat</a>, <a class="el" href="checkpoint_8hpp_source.html#l00055">sphiros::detail::kCheckpointMarker</a>, <a class="el" href="checkpoint_8hpp_source.html#l00054">sphiros::detail::kDimension</a>, <a class="el" href="checkpoint_8hpp_source.html#l00051">sphiros::detail::kDtPrevious</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00065">sphiros::FieldDescriptor::kind</a>, <a class="el" href="checkpoint_8hpp_source.html#l00052">sphiros::detail::kMinHOverVsig</a>, <a class="el" href="checkpoint_8hpp_source.html#l00053">sphiros::detail::kViscousDt</a>, <a class="el" href="leapfrog_8hpp_source.html#l00037">sphiros::Clock::min_h_over_vsig</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00063">sphiros::FieldDescriptor::name</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">p</a>, <a class="el" href="checkpoint_8hpp_source.html#l00187">sphiros::Restored&lt; D &gt;::particles</a>, <a class="el" href="point__cloud_8hpp_source.html#l00024">sphiros::PointCloud::point_data</a>, <a class="el" href="point__cloud_8hpp_source.html#l00023">sphiros::PointCloud::points</a>, <a class="el" href="vtkhdf__reader_8cpp_source.html#l00219">sphiros::io::readVTKHDF()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00059">sphiros::detail::refuseEvolvedStress()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00035">sphiros::Clock::step</a>, <a class="el" href="leapfrog_8hpp_source.html#l00034">sphiros::Clock::time</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00043">Vector</a>, <a class="el" href="leapfrog_8hpp_source.html#l00038">sphiros::Clock::viscous_dt</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">x</a>.</p>
+<p class="reference">References <a class="el" href="checkpoint_8hpp_source.html#l00190">sphiros::Restored&lt; D &gt;::clock</a>, <a class="el" href="vtkhdf__reader_8hpp_source.html#l00026">sphiros::io::RowRange::count</a>, <a class="el" href="vtkhdf__reader_8cpp_source.html#l00217">sphiros::io::countVTKHDFPoints()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00037">sphiros::Clock::dt_previous</a>, <a class="el" href="decomposition_8hpp_source.html#l00059">sphiros::detail::equalBlock()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00064">sphiros::FieldDescriptor::field_class</a>, <a class="el" href="point__cloud_8hpp_source.html#l00026">sphiros::PointCloud::field_data</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00066">sphiros::FieldDescriptor::group</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">h</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00062">sphiros::FieldDescriptor::id</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00072">inCheckpoint()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00057">sphiros::detail::kCheckpointFormat</a>, <a class="el" href="checkpoint_8hpp_source.html#l00056">sphiros::detail::kCheckpointMarker</a>, <a class="el" href="checkpoint_8hpp_source.html#l00055">sphiros::detail::kDimension</a>, <a class="el" href="checkpoint_8hpp_source.html#l00052">sphiros::detail::kDtPrevious</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00065">sphiros::FieldDescriptor::kind</a>, <a class="el" href="checkpoint_8hpp_source.html#l00053">sphiros::detail::kMinHOverVsig</a>, <a class="el" href="checkpoint_8hpp_source.html#l00054">sphiros::detail::kViscousDt</a>, <a class="el" href="leapfrog_8hpp_source.html#l00038">sphiros::Clock::min_h_over_vsig</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00063">sphiros::FieldDescriptor::name</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">p</a>, <a class="el" href="checkpoint_8hpp_source.html#l00189">sphiros::Restored&lt; D &gt;::particles</a>, <a class="el" href="point__cloud_8hpp_source.html#l00024">sphiros::PointCloud::point_data</a>, <a class="el" href="point__cloud_8hpp_source.html#l00023">sphiros::PointCloud::points</a>, <a class="el" href="vtkhdf__reader_8cpp_source.html#l00219">sphiros::io::readVTKHDF()</a>, <a class="el" href="checkpoint_8hpp_source.html#l00060">sphiros::detail::refuseEvolvedStress()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00036">sphiros::Clock::step</a>, <a class="el" href="leapfrog_8hpp_source.html#l00035">sphiros::Clock::time</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00043">Vector</a>, <a class="el" href="leapfrog_8hpp_source.html#l00039">sphiros::Clock::viscous_dt</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">x</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1937,9 +1958,9 @@ Here is the caller graph for this function:</div>
 
 <p>The index on the owner of a key. </p>
 
-<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00046">46</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00049">49</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">sphiros::MPIHalo&lt; D &gt;::buildSendLists()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">sphiros::MPIHalo&lt; D &gt;::buildSendLists()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1977,7 +1998,7 @@ Here is the caller graph for this function:</div>
 
 <p>The key of Particle <span class="tt">index</span> on <span class="tt">rank</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00040">40</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00043">43</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
 
 </div>
 </div>
@@ -2020,9 +2041,9 @@ template&lt;int D&gt; </div>
 <p>The Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> of other ranks that are symmetric neighbours of this rank's Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> (and, with periodic axes, of their periodic images within <span class="tt">reach</span> of a face), as sorted, unique keys. </p>
 <p>Collective over <span class="tt">comm</span>; reads x and h of the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> only. </p>
 
-<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00164">164</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00244">244</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">sphiros::MPIHalo&lt; D &gt;::buildSendLists()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">sphiros::MPIHalo&lt; D &gt;::buildSendLists()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2056,9 +2077,9 @@ Here is the caller graph for this function:</div>
 
 <p>The owner rank of a key. </p>
 
-<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00044">44</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="distributed__search_8hpp_source.html#l00047">47</a> of file <a class="el" href="distributed__search_8hpp_source.html">distributed_search.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00123">sphiros::MPIHalo&lt; D &gt;::buildSendLists()</a>, and <a class="el" href="distributed__search_8hpp_source.html#l00132">sphiros::detail::remoteKeys()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00126">sphiros::MPIHalo&lt; D &gt;::buildSendLists()</a>, and <a class="el" href="distributed__search_8hpp_source.html#l00212">sphiros::detail::remoteKeys()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2159,7 +2180,7 @@ template&lt;class V&gt; </div>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00054">c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00172">sphiros::MPIHalo&lt; D &gt;::exchange()</a>, <a class="el" href="decomposition_8hpp_source.html#l00080">sphiros::detail::exchangeRows()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00165">sphiros::MPIHalo&lt; D &gt;::rowBytes()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00176">sphiros::MPIHalo&lt; D &gt;::exchange()</a>, <a class="el" href="decomposition_8hpp_source.html#l00081">sphiros::detail::exchangeRows()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00169">sphiros::MPIHalo&lt; D &gt;::rowBytes()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2206,7 +2227,7 @@ template&lt;class V&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="field__rows_8hpp_source.html#l00022">22</a> of file <a class="el" href="field__rows_8hpp_source.html">field_rows.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00056">sphiros::detail::PackRows&lt; V &gt;::operator()()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00074">sphiros::detail::UnpackRows&lt; V &gt;::operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="mpi__halo_8hpp_source.html#l00057">sphiros::detail::PackRows&lt; V &gt;::operator()()</a>, and <a class="el" href="mpi__halo_8hpp_source.html#l00075">sphiros::detail::UnpackRows&lt; V &gt;::operator()()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2259,11 +2280,11 @@ template&lt;int D, class Solver&gt; </div>
 <p>Runs the Simulation from t⁰ = 0, or from <span class="tt">resume</span> (a restart, spec §6.1): the clock a checkpoint saved at the observe point of step n, with the store holding that checkpoint's fields. </p>
 <p>A resumed run makes no extra rate evaluation and does not observe tⁿ again: it chooses dt_n from the saved CFL bound and goes on with step n's update. Returns the final clock. <span class="tt">time</span> must hold exactly one of dt and cfl (input checks it). Throws <a class="el" href="structsphiros_1_1DtBelowMinimum.html" title="Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user,...">DtBelowMinimum</a> (see there). The update reads no Derived field (only the half steps, the rates, v and x), so a store restored without them is complete. </p>
 
-<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00102">102</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00103">103</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="time__loop_8hpp_source.html#l00079">sphiros::detail::chooseDt()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00097">sphiros::input::TimeIntegration::end_time</a>, <a class="el" href="choices_8hpp_source.html#l00014">leapfrog</a>, <a class="el" href="simulation__input_8hpp_source.html#l00100">sphiros::input::TimeIntegration::max_steps</a>, <a class="el" href="time__loop_8hpp_source.html#l00088">sphiros::detail::recordBounds()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00035">sphiros::Clock::step</a>, and <a class="el" href="leapfrog_8hpp_source.html#l00034">sphiros::Clock::time</a>.</p>
+<p class="reference">References <a class="el" href="time__loop_8hpp_source.html#l00080">sphiros::detail::chooseDt()</a>, <a class="el" href="simulation__input_8hpp_source.html#l00097">sphiros::input::TimeIntegration::end_time</a>, <a class="el" href="choices_8hpp_source.html#l00014">leapfrog</a>, <a class="el" href="simulation__input_8hpp_source.html#l00100">sphiros::input::TimeIntegration::max_steps</a>, <a class="el" href="time__loop_8hpp_source.html#l00089">sphiros::detail::recordBounds()</a>, <a class="el" href="leapfrog_8hpp_source.html#l00036">sphiros::Clock::step</a>, and <a class="el" href="leapfrog_8hpp_source.html#l00035">sphiros::Clock::time</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2297,11 +2318,11 @@ template&lt;int D&gt; </div>
 <p>Permutes every field of the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> so they are ordered by part_id, then by the Morton code of their cell in a 2²¹-per-axis grid over the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>' bounding box. </p>
 <p>A stable sort: ties keep their order. Host-side, at start-up only. </p>
 
-<p class="definition">Definition at line <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00040">40</a> of file <a class="el" href="sort__by__part__and__cell_8hpp_source.html">sort_by_part_and_cell.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00041">41</a> of file <a class="el" href="sort__by__part__and__cell_8hpp_source.html">sort_by_part_and_cell.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00027">sphiros::detail::morton()</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00126">sphiros::ParticleFields&lt; D &gt;::part_id</a>, <a class="el" href="particles_8hpp_source.html#l00224">sphiros::Particles&lt; D &gt;::permute()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">s</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">x</a>, and <a class="el" href="particles_8hpp_source.html#l00129">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
+<p class="reference">References <a class="el" href="sort__by__part__and__cell_8hpp_source.html#l00028">sphiros::detail::morton()</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="particles_8hpp_source.html#l00127">sphiros::ParticleFields&lt; D &gt;::part_id</a>, <a class="el" href="particles_8hpp_source.html#l00226">sphiros::Particles&lt; D &gt;::permute()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">s</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">x</a>, and <a class="el" href="particles_8hpp_source.html#l00130">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2341,9 +2362,9 @@ template&lt;int D&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="solver__config_8hpp_source.html#l00020">20</a> of file <a class="el" href="solver__config_8hpp_source.html">solver_config.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="spatial__solver_8hpp_source.html#l00061">sphiros::SpatialSolverConfig&lt; D &gt;::comm</a>, <a class="el" href="simulation__input_8hpp_source.html#l00034">sphiros::input::SimulationInfo::dimension</a>, <a class="el" href="simulation__input_8hpp_source.html#l00090">sphiros::input::SolverConfig::dissipation</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00058">sphiros::SpatialSolverConfig&lt; D &gt;::dissipation</a>, <a class="el" href="simulation__input_8hpp_source.html#l00137">sphiros::input::SimulationInput::eos</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00053">sphiros::SpatialSolverConfig&lt; D &gt;::eos</a>, <a class="el" href="simulation__input_8hpp_source.html#l00089">sphiros::input::SolverConfig::eta</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00057">sphiros::SpatialSolverConfig&lt; D &gt;::eta</a>, <a class="el" href="simulation__input_8hpp_source.html#l00138">sphiros::input::SimulationInput::material_models</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00054">sphiros::SpatialSolverConfig&lt; D &gt;::material_models</a>, <a class="el" href="simulation__input_8hpp_source.html#l00144">sphiros::input::SimulationInput::mirror_planes</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00059">sphiros::SpatialSolverConfig&lt; D &gt;::mirror_planes</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">p</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00055">sphiros::SpatialSolverConfig&lt; D &gt;::part_eos</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00056">sphiros::SpatialSolverConfig&lt; D &gt;::part_material_model</a>, <a class="el" href="simulation__input_8hpp_source.html#l00139">sphiros::input::SimulationInput::parts</a>, <a class="el" href="simulation__input_8hpp_source.html#l00145">sphiros::input::SimulationInput::periodic</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00060">sphiros::SpatialSolverConfig&lt; D &gt;::periodic</a>, <a class="el" href="simulation__input_8hpp_source.html#l00136">sphiros::input::SimulationInput::simulation</a>, <a class="el" href="simulation__input_8hpp_source.html#l00142">sphiros::input::SimulationInput::solver</a>, and <a class="el" href="mirror__ghosts_8hpp_source.html#l00050">sphiros::MirrorPlane&lt; D &gt;::type</a>.</p>
+<p class="reference">References <a class="el" href="spatial__solver_8hpp_source.html#l00062">sphiros::SpatialSolverConfig&lt; D &gt;::comm</a>, <a class="el" href="simulation__input_8hpp_source.html#l00034">sphiros::input::SimulationInfo::dimension</a>, <a class="el" href="simulation__input_8hpp_source.html#l00090">sphiros::input::SolverConfig::dissipation</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00059">sphiros::SpatialSolverConfig&lt; D &gt;::dissipation</a>, <a class="el" href="simulation__input_8hpp_source.html#l00137">sphiros::input::SimulationInput::eos</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00054">sphiros::SpatialSolverConfig&lt; D &gt;::eos</a>, <a class="el" href="simulation__input_8hpp_source.html#l00089">sphiros::input::SolverConfig::eta</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00058">sphiros::SpatialSolverConfig&lt; D &gt;::eta</a>, <a class="el" href="simulation__input_8hpp_source.html#l00138">sphiros::input::SimulationInput::material_models</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00055">sphiros::SpatialSolverConfig&lt; D &gt;::material_models</a>, <a class="el" href="simulation__input_8hpp_source.html#l00144">sphiros::input::SimulationInput::mirror_planes</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00060">sphiros::SpatialSolverConfig&lt; D &gt;::mirror_planes</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">p</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00056">sphiros::SpatialSolverConfig&lt; D &gt;::part_eos</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00057">sphiros::SpatialSolverConfig&lt; D &gt;::part_material_model</a>, <a class="el" href="simulation__input_8hpp_source.html#l00139">sphiros::input::SimulationInput::parts</a>, <a class="el" href="simulation__input_8hpp_source.html#l00145">sphiros::input::SimulationInput::periodic</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00061">sphiros::SpatialSolverConfig&lt; D &gt;::periodic</a>, <a class="el" href="simulation__input_8hpp_source.html#l00136">sphiros::input::SimulationInput::simulation</a>, <a class="el" href="simulation__input_8hpp_source.html#l00142">sphiros::input::SimulationInput::solver</a>, and <a class="el" href="mirror__ghosts_8hpp_source.html#l00051">sphiros::MirrorPlane&lt; D &gt;::type</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00091">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sphiros_8cpp_source.html#l00092">anonymous_namespace{sphiros.cpp}::startUp()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2395,7 +2416,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="field__descriptors_8hpp_source.html#l00052">rho</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">u</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00112">sphiros::detail::ThermoStateStage::operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00113">sphiros::detail::ThermoStateStage::operator()()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2532,7 +2553,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="field__descriptors_8hpp_source.html#l00079">79</a> of file <a class="el" href="field__descriptors_8hpp_source.html">field_descriptors.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="checkpoint_8hpp_source.html#l00067">sphiros::detail::checkpointFields()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00110">descriptor()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00113">descriptorsIndexedById()</a>, <a class="el" href="parse_8cpp_source.html#l00552">sphiros::input::anonymous_namespace{parse.cpp}::Parser::parseOutput()</a>, <a class="el" href="vtkhdf__writer_8cpp_source.html#l00040">sphiros::io::anonymous_namespace{vtkhdf_writer.cpp}::pdiConfiguration()</a>, and <a class="el" href="particles_8hpp_source.html#l00250">sphiros::Particles&lt; D &gt;::visitAll()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="checkpoint_8hpp_source.html#l00068">sphiros::detail::checkpointFields()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00110">descriptor()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00113">descriptorsIndexedById()</a>, <a class="el" href="parse_8cpp_source.html#l00552">sphiros::input::anonymous_namespace{parse.cpp}::Parser::parseOutput()</a>, <a class="el" href="vtkhdf__writer_8cpp_source.html#l00040">sphiros::io::anonymous_namespace{vtkhdf_writer.cpp}::pdiConfiguration()</a>, and <a class="el" href="particles_8hpp_source.html#l00253">sphiros::Particles&lt; D &gt;::visitAll()</a>.</p>
 
 </div>
 </div>
@@ -2588,9 +2609,9 @@ template&lt;class List, class T&gt; </div>
 
 <p>The viscous time-step factor C_ν of dt ≤ C_ν h²/ν. </p>
 
-<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00076">76</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00077">77</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00418">sphiros::detail::minViscousDt()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="spatial__solver_8hpp_source.html#l00419">sphiros::detail::minViscousDt()</a>.</p>
 
 </div>
 </div>

@@ -66,6 +66,7 @@ var namespacesphiros =
     [ "MaterialModelTable", "namespacesphiros.html#a8176e6f556667916da22d2d39fd69613", null ],
     [ "MaterialModelTypeList", "namespacesphiros.html#a9dc84e48f915afe3b3dcc03d969bf69a", null ],
     [ "MaterialModelTypes", "namespacesphiros.html#af4569f96a4476492ecae2f076b17fe7e", null ],
+    [ "ProfilingRegion", "namespacesphiros.html#a34eecbf6e2ebf14d5fe38f4bc608b948", null ],
     [ "Real", "namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3", null ],
     [ "RemoteKey", "namespacesphiros.html#aaf5c5449016b648d92844a51f7aa4df7", null ],
     [ "SymTensor", "namespacesphiros.html#a6f5ea7754d9e8303cfb4651244992147", null ],

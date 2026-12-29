@@ -1,5 +1,9 @@
 var NAVTREEINDEX6 =
 {
+"structsphiros_1_1StiffenedGas.html#ac91308650022ebc358eff3105e9bb63e":[1,0,1,45,8],
+"structsphiros_1_1StiffenedGas.html#ac91308650022ebc358eff3105e9bb63e":[3,0,1,45,8],
+"structsphiros_1_1StiffenedGas.html#ac93dbc0cad6f971b5237e3690c76470e":[1,0,1,45,1],
+"structsphiros_1_1StiffenedGas.html#ac93dbc0cad6f971b5237e3690c76470e":[3,0,1,45,1],
 "structsphiros_1_1StiffenedGas.html#ad5e0031a9f925e06525ac03842426a7e":[1,0,1,45,7],
 "structsphiros_1_1StiffenedGas.html#ad5e0031a9f925e06525ac03842426a7e":[3,0,1,45,7],
 "structsphiros_1_1SymmetricSphere.html":[1,0,1,46],
@@ -245,9 +249,5 @@ var NAVTREEINDEX6 =
 "structsphiros_1_1detail_1_1Kick.html#a0cf558770e67adbee713a643c4c7f1e0":[1,0,1,0,9,0],
 "structsphiros_1_1detail_1_1Kick.html#a0cf558770e67adbee713a643c4c7f1e0":[3,0,1,0,9,0],
 "structsphiros_1_1detail_1_1Kick.html#a19b1e6111452af87f0ef514d18752eb3":[1,0,1,0,9,4],
-"structsphiros_1_1detail_1_1Kick.html#a19b1e6111452af87f0ef514d18752eb3":[3,0,1,0,9,4],
-"structsphiros_1_1detail_1_1Kick.html#a3fcd8d76f011d924f58950fc93e8e914":[1,0,1,0,9,10],
-"structsphiros_1_1detail_1_1Kick.html#a3fcd8d76f011d924f58950fc93e8e914":[3,0,1,0,9,10],
-"structsphiros_1_1detail_1_1Kick.html#a6a08b280a4e3a71be6eb8c9f9a50b3a4":[1,0,1,0,9,5],
-"structsphiros_1_1detail_1_1Kick.html#a6a08b280a4e3a71be6eb8c9f9a50b3a4":[3,0,1,0,9,5]
+"structsphiros_1_1detail_1_1Kick.html#a19b1e6111452af87f0ef514d18752eb3":[3,0,1,0,9,4]
 };

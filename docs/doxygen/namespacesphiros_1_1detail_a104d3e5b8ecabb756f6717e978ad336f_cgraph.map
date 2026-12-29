@@ -1,0 +1,5 @@
+<map id="sphiros::detail::boundaryQueries" name="sphiros::detail::boundaryQueries">
+<area shape="rect" id="Node000001" title="The query spheres of the Owned Particles that can have a neighbour on another rank: those whose spher..." alt="" coords="5,5,188,45"/>
+<area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="236,5,368,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,23,222,23,222,28,188,28"/>
+</map>

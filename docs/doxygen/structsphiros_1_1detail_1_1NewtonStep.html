@@ -149,7 +149,7 @@ Public Attributes</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int D&gt;<br />
 struct sphiros::detail::NewtonStep&lt; D &gt;</div><p>One Newton step on g(h) = η^D m/h^D − Σ m_j W(h), g'(h) = −D η^D m/h^{D+1} − Σ m_j ∂W/∂h, bounded to [h/2, 2h]; writes |Δh|/h into <span class="tt"><a class="el" href="#a370e3314adb5b159aeaf29c15f76c7bc" title="|Δh|/h of this step">change</a></span>, +∞ if the step is not finite (so the loop cannot converge on a NaN: Kokkos::max ignores NaN). </p>
 
-<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00067">67</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00068">68</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a16c19095be7d0a836b5dd0b2f00f08cc" name="a16c19095be7d0a836b5dd0b2f00f08cc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a16c19095be7d0a836b5dd0b2f00f08cc">&#9670;&#160;</a></span>operator()()</h2>
@@ -178,9 +178,9 @@ template&lt;int D&gt; </div>
 
 <p>One step for Particle i. </p>
 
-<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00075">75</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00076">76</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="density__initialiser_8hpp_source.html#l00072">change</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00070">dwdh_sum</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00073">eta_d</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00071">h</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00068">mass</a>, and <a class="el" href="density__initialiser_8hpp_source.html#l00069">w_sum</a>.</p>
+<p class="reference">References <a class="el" href="density__initialiser_8hpp_source.html#l00073">change</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00071">dwdh_sum</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00074">eta_d</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00072">h</a>, <a class="el" href="density__initialiser_8hpp_source.html#l00069">mass</a>, and <a class="el" href="density__initialiser_8hpp_source.html#l00070">w_sum</a>.</p>
 
 </div>
 </div>
@@ -201,9 +201,9 @@ template&lt;int D&gt; </div>
 
 <p>|Δh|/h of this step </p>
 
-<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00072">72</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00073">73</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00075">operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00076">operator()()</a>.</p>
 
 </div>
 </div>
@@ -223,9 +223,9 @@ template&lt;int D&gt; </div>
 
 <p>Σ_j m_j ∂W/∂h at the current h. </p>
 
-<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00070">70</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00071">71</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00075">operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00076">operator()()</a>.</p>
 
 </div>
 </div>
@@ -245,9 +245,9 @@ template&lt;int D&gt; </div>
 
 <p>η^D </p>
 
-<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00073">73</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00074">74</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00075">operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00076">operator()()</a>.</p>
 
 </div>
 </div>
@@ -267,9 +267,9 @@ template&lt;int D&gt; </div>
 
 <p>smoothing lengths, updated </p>
 
-<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00071">71</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00072">72</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00075">operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00076">operator()()</a>.</p>
 
 </div>
 </div>
@@ -289,9 +289,9 @@ template&lt;int D&gt; </div>
 
 <p>masses </p>
 
-<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00068">68</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00069">69</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00075">operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00076">operator()()</a>.</p>
 
 </div>
 </div>
@@ -311,9 +311,9 @@ template&lt;int D&gt; </div>
 
 <p>Σ_j m_j W at the current h. </p>
 
-<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00069">69</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density__initialiser_8hpp_source.html#l00070">70</a> of file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00075">operator()()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00076">operator()()</a>.</p>
 
 </div>
 </div>

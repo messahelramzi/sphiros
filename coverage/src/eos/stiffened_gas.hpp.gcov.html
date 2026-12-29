@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 00:58:13</td>
+            <td class="headerValue">2026-12-29 08:46:52</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -94,8 +94,8 @@
 <span id="L24"><span class="lineNum">      24</span>              : </span>
 <span id="L25"><span class="lineNum">      25</span>              :     StiffenedGas() = default;  ///&lt; unset parameters (all 0)</span>
 <span id="L26"><span class="lineNum">      26</span>              :     /// Values in the order of `params`.</span>
-<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">          68 :     explicit StiffenedGas(const std::array&lt;Real, params.size()&gt;&amp; values)</span></span>
-<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">          68 :         : gamma(values[0]), pinf(values[1]), pcutoff(values[2]) {}</span></span>
+<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">          69 :     explicit StiffenedGas(const std::array&lt;Real, params.size()&gt;&amp; values)</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">          69 :         : gamma(values[0]), pinf(values[1]), pcutoff(values[2]) {}</span></span>
 <span id="L29"><span class="lineNum">      29</span>              : </span>
 <span id="L30"><span class="lineNum">      30</span>              :     /// Pressure and speed of sound at density rho and specific internal energy u.</span>
 <span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">        9645 :     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real u) const {</span></span>

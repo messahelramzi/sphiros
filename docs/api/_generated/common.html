@@ -215,6 +215,13 @@
 <li class="toctree-l3"><a class="reference internal" href="../../developer/testing.html#labels-and-the-cuda-check">Labels and the CUDA check</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/profiling.html">Profiling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/profiling.html#running-with-a-tool">Running with a tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/profiling.html#the-regions">The regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/profiling.html#adding-a-region">Adding a region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/profiling.html#what-a-profile-showed">What a profile showed</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/documentation.html">Writing documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/cpp_reference.html">C++ reference</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/cpp_reference.html#writing-the-comments">Writing the comments</a></li>
@@ -260,6 +267,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#common-params-hpp"><code class="docutils literal notranslate"><span class="pre">common/params.hpp</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#common-periodic-hpp"><code class="docutils literal notranslate"><span class="pre">common/periodic.hpp</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#common-plane-pair-hpp"><code class="docutils literal notranslate"><span class="pre">common/plane_pair.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#common-profiling-hpp"><code class="docutils literal notranslate"><span class="pre">common/profiling.hpp</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#common-real-hpp"><code class="docutils literal notranslate"><span class="pre">common/real.hpp</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#common-tensors-hpp"><code class="docutils literal notranslate"><span class="pre">common/tensors.hpp</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#common-type-list-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_list.hpp</span></code></a></li>
@@ -711,6 +719,16 @@
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros9planePairEd">
 <span id="_CPPv3N7sphiros9planePairEd"></span><span id="_CPPv2N7sphiros9planePairEd"></span><span id="sphiros::planePair__double"></span><span class="target" id="namespacesphiros_1a76296857c9a9d9664e8352b13f863edb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N7sphiros9PlanePairE" title="sphiros::PlanePair"><span class="n"><span class="pre">PlanePair</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">planePair</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cosine</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros9planePairEd" title="Link to this definition"></a><br /></dt>
 <dd><p>Classifies two planes from the cosine of the angle between their unit normals, within 1e-9. </p>
+</dd></dl>
+
+</section>
+<section id="common-profiling-hpp">
+<h2><code class="docutils literal notranslate"><span class="pre">common/profiling.hpp</span></code><a class="headerlink" href="#common-profiling-hpp" title="Link to this heading"></a></h2>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N7sphiros15ProfilingRegionE">
+<span id="_CPPv3N7sphiros15ProfilingRegionE"></span><span id="_CPPv2N7sphiros15ProfilingRegionE"></span><span class="target" id="namespacesphiros_1a34eecbf6e2ebf14d5fe38f4bc608b948"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ProfilingRegion</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">Kokkos</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Profiling</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ScopedRegion</span></span><a class="headerlink" href="#_CPPv4N7sphiros15ProfilingRegionE" title="Link to this definition"></a><br /></dt>
+<dd><p>A Kokkos Tools region over the enclosing scope: Kokkos::Profiling::pushRegion(name) here and popRegion() at scope exit, so the pushes and pops pair up on every path, an exception’s included. </p>
+<p>Name it “sphiros::&lt;Class&gt;::&lt;function&gt;” or “sphiros::&lt;function&gt;”, like the kernels’ labels; host code only, never in a kernel. </p>
 </dd></dl>
 
 </section>

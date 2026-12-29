@@ -51,6 +51,11 @@
 
 .. doxygenfunction:: sphiros::planePair
 
+``common/profiling.hpp``
+------------------------
+
+.. doxygentypedef:: sphiros::ProfilingRegion
+
 ``common/real.hpp``
 -------------------
 

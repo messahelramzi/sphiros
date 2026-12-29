@@ -155,7 +155,7 @@ Private Attributes</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int D&gt;<br />
 class sphiros::GhostRefresh&lt; D &gt;</div><p>The ghost refresh: fills the ghost slots of the store at the two halo points of a rate evaluation, the MPI halo first (with several ranks), then the periodic images, then the mirror ghosts. </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00048">48</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00050">50</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="afbaeb4a3c980f1c24341f9d48b3d9c0f" name="afbaeb4a3c980f1c24341f9d48b3d9c0f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afbaeb4a3c980f1c24341f9d48b3d9c0f">&#9670;&#160;</a></span>GhostRefresh() <span class="overload">[1/2]</span></h2>
@@ -188,11 +188,11 @@ template&lt;int D&gt; </div>
 
 <p><span class="tt">comm</span> holds the ranks sharing the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>; MPI_COMM_SELF (one rank, no MPI call) by default. </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00051">51</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00053">53</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00051">GhostRefresh()</a>.</p>
+<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00053">GhostRefresh()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00051">GhostRefresh()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00053">GhostRefresh()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -243,9 +243,9 @@ template&lt;int D&gt; </div>
 <p>With periodic axes too. </p>
 <p>Throws std::invalid_argument for a bad axis or for a mirror plane whose normal has a component along a periodic axis. </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00056">56</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00058">58</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00097">comm_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00100">mirror_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00098">mpi_</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00099">periodic_</a>.</p>
+<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00101">comm_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00104">mirror_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00102">mpi_</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00103">periodic_</a>.</p>
 
 </div>
 </div>
@@ -282,11 +282,11 @@ template&lt;int D&gt; </div>
 <p>Halo point 1: wraps the Owned positions into the periodic ranges, then rebuilds every ghost from scratch, carrying m, part_id, global id, x, v, ρ, u, h, p, c (+ s, history). </p>
 <p>Call after the EOS on Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>, before the tree is built. Collective over the communicator. </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00069">69</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00071">71</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00097">comm_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00030">sphiros::detail::globalMaxH()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00100">mirror_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00098">mpi_</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00099">periodic_</a>, and <a class="el" href="particles_8hpp_source.html#l00198">sphiros::Particles&lt; D &gt;::setCounts()</a>.</p>
+<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00101">comm_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00031">sphiros::detail::globalMaxH()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00104">mirror_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00102">mpi_</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00103">periodic_</a>, and <a class="el" href="particles_8hpp_source.html#l00199">sphiros::Particles&lt; D &gt;::setCounts()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -327,9 +327,9 @@ template&lt;int D&gt; </div>
 
 <p>Halo point 2: updates Ω (and ∇v) in place on the ghosts of halo point 1, in the same order. </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00084">84</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00087">87</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00100">mirror_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00098">mpi_</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00099">periodic_</a>.</p>
+<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00104">mirror_</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00102">mpi_</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00103">periodic_</a>.</p>
 
 </div>
 </div>
@@ -360,9 +360,9 @@ template&lt;int D&gt; </div>
 
 <p>The source index of each mirror ghost, in mirror-ghost order. </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00094">94</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00098">98</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00100">mirror_</a>.</p>
+<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00104">mirror_</a>.</p>
 
 </div>
 </div>
@@ -393,9 +393,9 @@ template&lt;int D&gt; </div>
 
 <p>The number of MPI ghosts of the last halo point 1; they fill the first ghost slots. </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00091">91</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00095">95</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00098">mpi_</a>.</p>
+<p class="reference">References <a class="el" href="ghost__refresh_8hpp_source.html#l00102">mpi_</a>.</p>
 
 </div>
 </div>
@@ -424,9 +424,9 @@ template&lt;int D&gt; </div>
 
 <p>the ranks sharing the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00097">97</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00101">101</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00056">GhostRefresh()</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00069">haloPointOne()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00058">GhostRefresh()</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00071">haloPointOne()</a>.</p>
 
 </div>
 </div>
@@ -454,9 +454,9 @@ template&lt;int D&gt; </div>
 
 <p>the mirror-plane provider </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00100">100</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00104">104</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00056">GhostRefresh()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00069">haloPointOne()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00084">haloPointTwo()</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00094">mirrorSources()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00058">GhostRefresh()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00071">haloPointOne()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00087">haloPointTwo()</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00098">mirrorSources()</a>.</p>
 
 </div>
 </div>
@@ -484,9 +484,9 @@ template&lt;int D&gt; </div>
 
 <p>the MPI halo provider (idle on one rank) </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00098">98</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00102">102</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00056">GhostRefresh()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00069">haloPointOne()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00084">haloPointTwo()</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00091">mpiGhostCount()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00058">GhostRefresh()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00071">haloPointOne()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00087">haloPointTwo()</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00095">mpiGhostCount()</a>.</p>
 
 </div>
 </div>
@@ -514,9 +514,9 @@ template&lt;int D&gt; </div>
 
 <p>the periodic provider (idle without periodic axes) </p>
 
-<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00099">99</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ghost__refresh_8hpp_source.html#l00103">103</a> of file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00056">GhostRefresh()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00069">haloPointOne()</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00084">haloPointTwo()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ghost__refresh_8hpp_source.html#l00058">GhostRefresh()</a>, <a class="el" href="ghost__refresh_8hpp_source.html#l00071">haloPointOne()</a>, and <a class="el" href="ghost__refresh_8hpp_source.html#l00087">haloPointTwo()</a>.</p>
 
 </div>
 </div>

@@ -165,7 +165,7 @@ Private Attributes</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int D&gt;<br />
 class sphiros::PeriodicGhosts&lt; D &gt;</div><p>The periodic provider: builds periodic images after the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> already in the store and refreshes them at halo point 2. </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00032">32</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00033">33</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a27eeb628cc10bbd982390c4a7f63ffdd" name="a27eeb628cc10bbd982390c4a7f63ffdd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a27eeb628cc10bbd982390c4a7f63ffdd">&#9670;&#160;</a></span>PeriodicGhosts()</h2>
@@ -194,9 +194,9 @@ template&lt;int D&gt; </div>
 
 <p>Throws std::invalid_argument for a bad axis (see <a class="el" href="namespacesphiros_1_1detail.html#a0cf02eee5ec3c00f8e0f8c8c3fd6f29f" title="The periodic box of axes in D dimensions.">detail::periodicBox</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00035">35</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00036">36</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00128">box_</a>.</p>
+<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00132">box_</a>.</p>
 
 </div>
 </div>
@@ -228,11 +228,11 @@ template&lt;int D&gt; </div>
 
 <p>Whether there is any periodic axis. </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00038">38</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00039">39</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00128">box_</a>.</p>
+<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00132">box_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">build()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00043">wrap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">build()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00044">wrap()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -268,11 +268,11 @@ template&lt;int D&gt; </div>
 
 <p>The periodic axes, as device data. </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00040">40</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00041">41</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00128">box_</a>.</p>
+<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00132">box_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">build()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00043">wrap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">build()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00044">wrap()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -313,9 +313,9 @@ template&lt;int D&gt; </div>
 <p>Halo point 1: appends the images of every Particle in [0, size()) within <span class="tt">reach</span> of a periodic face, carrying the halo-point-1 fields. </p>
 <p>Throws std::runtime_error if a range is shorter than 2·reach (a Particle would see both a neighbour and its image). </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">59</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">61</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00038">active()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00040">box()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00128">box_</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00118">copyHaloFields()</a>, <a class="el" href="particles_8hpp_source.html#l00208">sphiros::Particles&lt; D &gt;::ensureCapacity()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00131">first_</a>, <a class="el" href="periodic_8hpp_source.html#l00084">sphiros::detail::imageCount()</a>, <a class="el" href="periodic_8hpp_source.html#l00092">sphiros::detail::imageShift()</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="periodic_8hpp_source.html#l00067">sphiros::detail::nearFaces()</a>, <a class="el" href="periodic_8hpp_source.html#l00077">sphiros::detail::nearMask()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00129">offset_</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00025">sphiros::One</a>, <a class="el" href="particles_8hpp_source.html#l00198">sphiros::Particles&lt; D &gt;::setCounts()</a>, <a class="el" href="particles_8hpp_source.html#l00183">sphiros::Particles&lt; D &gt;::size()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00130">source_</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::x</a>, and <a class="el" href="particles_8hpp_source.html#l00129">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
+<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00039">active()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00041">box()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00132">box_</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00122">copyHaloFields()</a>, <a class="el" href="particles_8hpp_source.html#l00209">sphiros::Particles&lt; D &gt;::ensureCapacity()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00135">first_</a>, <a class="el" href="periodic_8hpp_source.html#l00084">sphiros::detail::imageCount()</a>, <a class="el" href="periodic_8hpp_source.html#l00092">sphiros::detail::imageShift()</a>, <a class="el" href="particles_8hpp_source.html#l00183">sphiros::Particles&lt; D &gt;::n_ghost()</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="periodic_8hpp_source.html#l00067">sphiros::detail::nearFaces()</a>, <a class="el" href="periodic_8hpp_source.html#l00077">sphiros::detail::nearMask()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00133">offset_</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00025">sphiros::One</a>, <a class="el" href="particles_8hpp_source.html#l00199">sphiros::Particles&lt; D &gt;::setCounts()</a>, <a class="el" href="particles_8hpp_source.html#l00184">sphiros::Particles&lt; D &gt;::size()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00134">source_</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::x</a>, and <a class="el" href="particles_8hpp_source.html#l00130">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -355,11 +355,11 @@ template&lt;int D&gt; </div>
 
 <p>Copies the fields of halo point <span class="tt">point</span> from each image's source into the image, all but x (shifted by build). </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00118">118</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00122">122</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00188">sphiros::Particles&lt; D &gt;::allocated()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00131">first_</a>, <a class="el" href="particles_8hpp_source.html#l00242">sphiros::Particles&lt; D &gt;::forEachField()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00066">sphiros::FieldDescriptor::group</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00067">sphiros::FieldDescriptor::halo</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00062">sphiros::FieldDescriptor::id</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00130">source_</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::x</a>.</p>
+<p class="reference">References <a class="el" href="particles_8hpp_source.html#l00189">sphiros::Particles&lt; D &gt;::allocated()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00135">first_</a>, <a class="el" href="particles_8hpp_source.html#l00245">sphiros::Particles&lt; D &gt;::forEachField()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00066">sphiros::FieldDescriptor::group</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00067">sphiros::FieldDescriptor::halo</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00062">sphiros::FieldDescriptor::id</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00134">source_</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::x</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">build()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00109">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">build()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00112">update()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -400,9 +400,9 @@ template&lt;int D&gt; </div>
 
 <p>Halo point 2: Ω (and ∇v) of every image from its source, unchanged. </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00109">109</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00112">112</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00118">copyHaloFields()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00131">first_</a>, <a class="el" href="particles_8hpp_source.html#l00183">sphiros::Particles&lt; D &gt;::size()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00130">source_</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00025">sphiros::Two</a>.</p>
+<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00122">copyHaloFields()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00135">first_</a>, <a class="el" href="particles_8hpp_source.html#l00184">sphiros::Particles&lt; D &gt;::size()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00134">source_</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00025">sphiros::Two</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -438,9 +438,9 @@ template&lt;int D&gt; </div>
 
 <p>Wraps the Owned positions into their ranges along every periodic axis. </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00043">43</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00044">44</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00038">active()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00040">box()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00128">box_</a>, <a class="el" href="particles_8hpp_source.html#l00181">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="periodic_8hpp_source.html#l00101">sphiros::detail::wrap()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::x</a>, and <a class="el" href="particles_8hpp_source.html#l00129">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
+<p class="reference">References <a class="el" href="periodic__ghosts_8hpp_source.html#l00039">active()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00041">box()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00132">box_</a>, <a class="el" href="particles_8hpp_source.html#l00182">sphiros::Particles&lt; D &gt;::n_owned()</a>, <a class="el" href="periodic_8hpp_source.html#l00101">sphiros::detail::wrap()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::x</a>, and <a class="el" href="particles_8hpp_source.html#l00130">sphiros::ParticleFields&lt; D &gt;::x</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -474,9 +474,9 @@ template&lt;int D&gt; </div>
 
 <p>the periodic axes </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00128">128</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00132">132</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00038">active()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00040">box()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00035">PeriodicGhosts()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00043">wrap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00039">active()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00041">box()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00036">PeriodicGhosts()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00044">wrap()</a>.</p>
 
 </div>
 </div>
@@ -504,9 +504,9 @@ template&lt;int D&gt; </div>
 
 <p>the store slot of the first image </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00131">131</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00135">135</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00118">copyHaloFields()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00109">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00122">copyHaloFields()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00112">update()</a>.</p>
 
 </div>
 </div>
@@ -534,9 +534,9 @@ template&lt;int D&gt; </div>
 
 <p>per source Particle, its first image (an exclusive scan) </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00129">129</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00133">133</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">build()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">build()</a>.</p>
 
 </div>
 </div>
@@ -564,9 +564,9 @@ template&lt;int D&gt; </div>
 
 <p>per image, its source Particle </p>
 
-<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00130">130</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="periodic__ghosts_8hpp_source.html#l00134">134</a> of file <a class="el" href="periodic__ghosts_8hpp_source.html">periodic_ghosts.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00059">build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00118">copyHaloFields()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00109">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="periodic__ghosts_8hpp_source.html#l00061">build()</a>, <a class="el" href="periodic__ghosts_8hpp_source.html#l00122">copyHaloFields()</a>, and <a class="el" href="periodic__ghosts_8hpp_source.html#l00112">update()</a>.</p>
 
 </div>
 </div>
