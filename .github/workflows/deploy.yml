@@ -87,6 +87,9 @@ jobs:
             -B build-debug -S .
         cmake --build build-debug -j "$(nproc)"
         cmake --build build-debug --target coverage
+        # The line coverage in the run's summary; the README's badge reads the same badge.json once published.
+        python3 -c "import json; print('### Line coverage of src/: ' + json.load(open('build-debug/coverage/html/badge.json'))['message'])" \
+            >> "$GITHUB_STEP_SUMMARY"
 
     - name: Release build & test & documentation
       shell: spack-sh {0}

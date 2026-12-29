@@ -4,12 +4,13 @@
 
 <p align="center"><b>Smoothed Particle Hydrodynamics for InteRactions On KokkoS</b></p>
 
-[![CI](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml)
-[![Documentation](https://img.shields.io/badge/docs-Sphinx-blue)](https://messahelramzi.github.io/sphiros/docs/)
-[![Coverage](https://img.shields.io/badge/coverage-lcov-green)](https://messahelramzi.github.io/sphiros/docs/coverage/)
+[![CI](https://img.shields.io/github/actions/workflow/status/messahelramzi/sphiros/deploy.yml?branch=main&label=CI&logo=github)](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml)
+[![CUDA and HIP builds](https://img.shields.io/github/actions/workflow/status/messahelramzi/sphiros/ci-backends.yml?branch=main&label=CUDA%20%7C%20HIP&logo=github)](https://github.com/messahelramzi/sphiros/actions/workflows/ci-backends.yml)
+[![Documentation](https://img.shields.io/github/deployments/messahelramzi/sphiros/github-pages?label=docs&logo=readthedocs&logoColor=white)](https://messahelramzi.github.io/sphiros/docs/)
+[![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmessahelramzi.github.io%2Fsphiros%2Fcoverage%2Fbadge.json&logo=codecov&logoColor=white)](https://messahelramzi.github.io/sphiros/docs/coverage/)
 
 - **Documentation:** [https://messahelramzi.github.io/sphiros/docs/](https://messahelramzi.github.io/sphiros/docs/) (HTML), [PDF manual](https://messahelramzi.github.io/sphiros/docs/sphiros.pdf)
-- **Coverage report:** [https://messahelramzi.github.io/sphiros/docs/coverage/](https://messahelramzi.github.io/sphiros/docs/coverage/), the lines of `src/` the tests run
+- **Coverage report:** [https://messahelramzi.github.io/sphiros/docs/coverage/](https://messahelramzi.github.io/sphiros/docs/coverage/), the lines of `src/` the tests run (the badge above shows its line percentage)
 
 Both are built and published by CI (`.github/workflows/deploy.yml`) at every push to `main`.
 

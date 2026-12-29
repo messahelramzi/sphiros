@@ -1,0 +1,38 @@
+# The line coverage of an lcov tracefile as a shields.io endpoint badge (the README's coverage badge):
+#   cmake -DINFO=<coverage.info> -DOUT=<badge.json> -P SPHirosCoverageBadge.cmake
+# The percentage is the lines hit (LH) over the lines found (LF), summed over the files, as genhtml
+# reports it, to one decimal.
+if(NOT INFO OR NOT OUT)
+  message(FATAL_ERROR "SPHirosCoverageBadge: give -DINFO=<coverage.info> -DOUT=<badge.json>")
+endif()
+file(STRINGS "${INFO}" _counts REGEX "^L[FH]:[0-9]+$")
+set(_found 0)
+set(_hit 0)
+foreach(_line IN LISTS _counts)
+  string(SUBSTRING "${_line}" 3 -1 _n)
+  if(_line MATCHES "^LF:")
+    math(EXPR _found "${_found} + ${_n}")
+  else()
+    math(EXPR _hit "${_hit} + ${_n}")
+  endif()
+endforeach()
+if(_found EQUAL 0)
+  message(FATAL_ERROR "SPHirosCoverageBadge: ${INFO} counts no lines")
+endif()
+math(EXPR _permille "(${_hit} * 1000 + ${_found} / 2) / ${_found}")  # rounded to 0.1 %
+math(EXPR _whole "${_permille} / 10")
+math(EXPR _tenth "${_permille} % 10")
+if(_permille GREATER_EQUAL 900)
+  set(_colour brightgreen)
+elseif(_permille GREATER_EQUAL 750)
+  set(_colour green)
+elseif(_permille GREATER_EQUAL 600)
+  set(_colour yellowgreen)
+elseif(_permille GREATER_EQUAL 400)
+  set(_colour yellow)
+else()
+  set(_colour red)
+endif()
+file(WRITE "${OUT}"
+     "{\"schemaVersion\": 1, \"label\": \"coverage\", \"message\": \"${_whole}.${_tenth}%\", \"color\": \"${_colour}\"}\n")
+message(STATUS "Line coverage of src/: ${_whole}.${_tenth}% (${_hit} of ${_found} lines): ${OUT}")

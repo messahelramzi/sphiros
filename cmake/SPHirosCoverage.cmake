@@ -2,7 +2,8 @@
 # lcov. Target:
 #   coverage   zeroes the counters, runs ctest -LE "validation|slow", writes <build>/coverage/coverage.info and
 #              the HTML report <build>/coverage/html/index.html (SPHIROS_COVERAGE_REPORT, which the
-#              target doc publishes in the documentation as coverage/)
+#              target doc publishes in the documentation as coverage/), and beside it badge.json,
+#              the line percentage as a shields.io endpoint (cmake/SPHirosCoverageBadge.cmake)
 # Left out: the validation gates, which measure the numerics, and the tests labelled slow, the long
 # simulation runs (the 2D Sedov example, the 3D restarts, Sod and the explosive against water on 2 and
 # 4 ranks): instrumented, with Kokkos's bounds checks, they run ~15 times slower than optimised and
@@ -63,6 +64,9 @@ function(sphiros_add_coverage_target)
             --prefix ${PROJECT_SOURCE_DIR} --title "SPHIROS ${PROJECT_VERSION}" --legend --quiet
             --output-directory ${SPHIROS_COVERAGE_REPORT}
     COMMAND ${SPHIROS_LCOV} --summary ${_out}/coverage.info --ignore-errors unused,inconsistent
+    # The README's coverage badge: the line percentage as a shields.io endpoint, beside the report.
+    COMMAND ${CMAKE_COMMAND} -DINFO=${_out}/coverage.info -DOUT=${SPHIROS_COVERAGE_REPORT}/badge.json
+            -P ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/SPHirosCoverageBadge.cmake
     WORKING_DIRECTORY ${PROJECT_BINARY_DIR}
     COMMENT "Coverage of src/ by the tests: ${SPHIROS_COVERAGE_REPORT}/index.html"
     VERBATIM)

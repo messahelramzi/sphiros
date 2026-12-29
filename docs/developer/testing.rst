@@ -82,6 +82,12 @@ The target ``doc`` publishes the report in the documentation, under ``coverage/`
 one: its own (``SPHIROS_COVERAGE_REPORT``, by default ``<build>/coverage/html``) or another build's,
 ``-DSPHIROS_COVERAGE_REPORT=<debug build>/coverage/html``, as CI does.
 
+Beside the report, the target writes ``badge.json``: the line percentage of ``src/`` (lines hit over
+lines found, as the report's header gives it) as a `shields.io endpoint
+<https://shields.io/badges/endpoint-badge>`_, with its colour (``cmake/SPHirosCoverageBadge.cmake``).
+CI adds that percentage to the summary of each run, and the README's coverage badge reads the copy it
+publishes at ``https://messahelramzi.github.io/sphiros/coverage/badge.json``.
+
 .. only:: html
 
    The report of this documentation's build: `coverage/index.html <../coverage/index.html>`_ (absent
