@@ -99,7 +99,7 @@ class Tait(Model):
         return _max(self.B * ((rho / self.rho0) ** self.gamma - 1.0) + self.A, complex(self.pcutoff))
 
     def c(self, rho, e):
-        """Of the unclamped p, as the reference code: the clamp does not silence the material."""
+        """Of the unclamped p, as the reference Fortran code: the clamp does not silence the material."""
         return math.sqrt((self.B * ((complex(rho, _STEP * rho) / self.rho0) ** self.gamma)).imag / (_STEP * rho))
 
     def keys(self):
@@ -185,7 +185,8 @@ class MieGruneisen(Model):
                 "S3": self.S3, "a": self.a}
 
 
-# The Oldenbourg saturation polynomials of water (the reference code's): ln(p_sat/p_c) = (T_c/T) Σ aᵢ θ^mᵢ,
+# The Oldenbourg saturation polynomials of water (the reference Fortran code's):
+# ln(p_sat/p_c) = (T_c/T) Σ aᵢ θ^mᵢ,
 # ρ_l,sat/ρ_c = 1 + Σ bᵢ θ^nᵢ, ln(ρ_v,sat/ρ_c) = Σ cᵢ θ^kᵢ, θ = 1 − T/T_c.
 WATER_PSAT = ((-7.85823, 1.0), (1.83991, 1.5), (-11.7811, 3.0), (22.6705, 3.5), (-15.9393, 4.0), (1.77516, 7.5))
 WATER_RHOL = ((1.99206, 1 / 3), (1.10123, 2 / 3), (-0.512506, 5 / 3), (-1.75263, 16 / 3), (-45.4485, 43 / 3),
@@ -323,7 +324,7 @@ class WaterPhaseChange(Model):
                                               "pc", "Tc", "rhoc")}
 
 
-# The reference code's parameter sets, with their units.
+# The reference Fortran code's parameter sets, with their units.
 TNT_CGS = JWL(1.63, 5.484e12, 9.375e10, 4.94, 1.21, 0.28)                 # g/cm³, dyn/cm² (case 05)
 EXPLOSIVE_MBAR = JWL(1.7, 5.4094, 0.093726, 4.5, 1.1, 0.35)              # g/cm³, Mbar (case 06)
 PBX9501_ISENTROPE = JWLIsentropic(1.84, 8.545, 0.20493, 0.00754, 4.6, 1.35, 0.25)  # Mbar

@@ -7,7 +7,7 @@ Assignee: Claude
 
 ## Goal
 
-Add the reference's water phase-change EOS (`eos_water_phase_change`, `int_force.f90:871-1153`) as `type: WaterPhaseChange`: liquid, liquid–vapour mixture at saturation, and vapour, with the saturation curves of water.
+Add the reference Fortran code's water phase-change EOS as `type: WaterPhaseChange`: liquid, liquid–vapour mixture at saturation, and vapour, with the saturation curves of water.
 
 Spec: [spec.md](../../sphiros-architecture/spec.md) §4.1; ticket [18](18-eos-types.md) (which dropped it); ADR 0002, ADR 0004.
 

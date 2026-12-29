@@ -126,7 +126,8 @@ eos
       temperature T solves the energy balance at every evaluation; then
       :math:`p = K_0\big((\rho/\rho_l)^{\gamma_l} - 1\big) + p_\text{sat}` in the liquid,
       :math:`p_\text{sat}(T)` in the mixture and :math:`(\gamma_v - 1)\rho C_v T` in the vapour, with
-      the saturation curves of water. Every parameter has the reference's default: give none for water.
+      the saturation curves of water. Every parameter has the reference Fortran code's default
+      (:ref:`reference-fortran-code`): give none for water.
       The output fields ``temperature`` and ``void_fraction`` show the state. Valid from 278 to 565 K.
 
    The formulas, the sound speeds and the reference parameter sets are in
@@ -234,7 +235,7 @@ eos
 
    The first-order volume correction to :math:`\gamma_0` (``MieGruneisen``). With a > 0 the Grüneisen
    factor :math:`\gamma_0 + a\mu` falls to 0 in tension, at :math:`\mu = -\gamma_0/a` (ρ ≈ 0.963
-   :math:`\rho_0` for the reference water, a = 3): there p stops depending on u, and below it c² may
+   :math:`\rho_0` for the reference Fortran code's water, a = 3): there p stops depending on u, and below it c² may
    turn negative and is clamped at 0. Keep such a material out of deep tension, or use a = 0.
 
 .. confval:: eos[].gamma_v

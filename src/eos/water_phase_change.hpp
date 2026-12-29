@@ -61,7 +61,8 @@ KOKKOS_INLINE_FUNCTION Dual min1(Dual a) { return {Kokkos::min(a.v, Real(1)), a.
 ///   mixture:         p = p_sat, c from Wood's formula 1/(ρc²) = α/(ρ_v c_v²) + (1 − α)/(ρ_l c_l²) with
 ///                    each phase's c² at its saturation state;
 ///   vapour  (α = 1): p = (γ_v − 1)ρC_v T, c² = γ_v p/ρ.
-/// Four differences from the reference's model, which it otherwise follows (user, 2026-12-28): its
+/// Four differences from the reference Fortran code's model (Messahel & Zisis 2020, docs/references.rst),
+/// which it otherwise follows (user, 2026-12-28): its
 /// vapour pressure (γ_v − 1)ρu counts the latent heat and jumps ×5–6 from p_sat at the vapour boundary
 /// (here the jump is 0.1 % at 300 K, 15 % at 500 K, 31 % at 550 K: the ideal-gas vapour leaves the
 /// saturation curve as T rises); its Wood formula takes the mixture density for the phases'; its
@@ -69,7 +70,7 @@ KOKKOS_INLINE_FUNCTION Dual min1(Dual a) { return {Kokkos::min(a.v, Real(1)), a.
 /// starts at 1), up to 1.3 % in the liquid's c² at 565 K, where this one differentiates exactly.
 struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
     static constexpr const char* name = "WaterPhaseChange";  ///< the input's `type`
-    /// The input keys, every one defaulting to the reference's value: the vapour (`gamma_v`, `Lv0` the
+    /// The input keys, every one defaulting to the reference Fortran code's value: the vapour (`gamma_v`, `Lv0` the
     /// latent heat at T₀, `el0`, `cv_v`), the liquid (`K0`, `gamma_l`, `cv_l`), `T0`, the critical point
     /// (`pc`, `Tc`, `rhoc`), then the saturation polynomials' coefficients `psat_a1`–`6`, `rhol_b1`–`6`
     /// and `rhov_c1`–`6`. Their exponents, the form of the fits, are fixed: psat_m, rhol_n, rhov_k below

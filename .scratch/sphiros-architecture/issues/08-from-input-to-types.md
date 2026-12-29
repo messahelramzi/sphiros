@@ -21,7 +21,7 @@ Resolved by grilling on 2026-12-24. The ADR is `docs/adr/0004-closed-type-lists-
 
 - **Two kinds of choice.**
   - **Mixed per Particle: EOS and material model.** Each family has a compile-time type list, a tag + `switch` inside kernels, and per-type tables captured by value (ADR 0002). Each Particle reaches its EOS and material model through its Part (Part → EOS and Part → material-model tables).
-  - **One per Simulation: kernel, formulation, integrator, external forces.** These are chosen by a runtime `switch` on the host at start-up, which calls a Spatial solver template already instantiated for that combination. The Fortran's global `skf` (`kernel.f90:48`) confirms kernels are one per Simulation.
+  - **One per Simulation: kernel, formulation, integrator, external forces.** These are chosen by a runtime `switch` on the host at start-up, which calls a Spatial solver template already instantiated for that combination. The reference Fortran code's single global kernel choice confirms kernels are one per Simulation.
 - **Type lists.** One handwritten list per family in a header, for example `eos/eos_types.hpp` with `TypeList<IdealGas, StiffenedGas>`.
   - The tag is the index in the list.
   - The device dispatch is generated from the list (a fold over its indices), with no `std::tuple` or `std::variant` in device code, and a CUDA CI build checks it.

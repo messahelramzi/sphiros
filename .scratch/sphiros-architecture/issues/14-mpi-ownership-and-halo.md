@@ -13,7 +13,7 @@ How are Particles owned across MPI ranks, and how does the halo work? ArborX `Di
 - **Send-lists**: how they are built (with `DistributedTree` or from domain bounds).
 - **Timing**: the time step has two halo points, both fixed by *Time-step pipeline and module boundaries*. The first comes before the tree is built and carries ρ, u, h, p and c. The second comes between passes A and B and carries Ω (and later ∇v). What is still open: how each exchange is carried out, and whether positions move with the first one.
 - **Migration**: how Particles move between ranks. Migration happens at step boundaries, identity is the `int64` global id, and arrays may be reordered freely.
-- **Mirror ghosts**: how Fortran-style mirror-plane boundary ghosts coexist with MPI halo ghosts.
+- **Mirror ghosts**: how mirror-plane boundary ghosts coexist with MPI halo ghosts.
 
 This is interface-level only; decomposition and load-balancing algorithms are out of scope.
 
@@ -39,9 +39,9 @@ Resolved by grilling on 2026-12-24. The ADR is `docs/adr/0009-fixed-ownership-di
 - **Halo point 2** (between passes A and B) updates Ω (later ∇v) in place over the same list and order.
 - The field descriptors choose the fields at each point.
 - **Exchange.** Device-side pack and unpack into contiguous per-destination buffers, one `MPI_Alltoall` of counts, then `MPI_Isend`/`MPI_Irecv` between the ranks involved. GPU-aware MPI is enabled by a build option; host staging is the default.
-- **Mirror ghosts** are created **after** the MPI halo, from Owned and MPI Ghost Particles within κh_max of each plane, including 2D and 3D corners (through plane intersections, as in `neighbour.f90:306-359`).
+- **Mirror ghosts** are created **after** the MPI halo, from Owned and MPI Ghost Particles within κh_max of each plane, including 2D and 3D corners (through plane intersections, as in the reference Fortran code).
   - Reflection across a plane that both Particles lie on only increases their distance, so the MPI halo already contains every source a mirror image needs, and no extra communication is required.
-  - Slip (reflect the normal velocity) and stick (v_g = −v) are as in the Fortran.
+  - Slip (reflect the normal velocity) and stick (v_g = −v) are as in the reference Fortran code.
   - Each mirror ghost stores its source index, and halo point 2 copies Ω from it after the MPI update.
 - **Restart (amends ADR 0007).** After the block read comes the one-time partition, not migration.
 - **Tests.** A multi-rank case in `tests/neighbour_search/` checks each rank's ghost set and pair sets against a gathered brute force. It verifies that `DistributedTree` accepts the custom predicate across ranks, which has not been checked yet.

@@ -17,7 +17,7 @@ What does the material-model extension point require, so that elastic and elasto
 
 ## Answer
 
-Resolved by grilling on 2026-12-24. No new ADR was written; ADR 0003 was amended. The Fortran has no solid model (`mat_model`, `int_force.f90:58`, gives only p and c; `sig_sph` is zeroed every step), so this is designed from scratch.
+Resolved by grilling on 2026-12-24. No new ADR was written; ADR 0003 was amended. The reference Fortran code has no solid model (its EOS routine gives only p and c, and its stress is zeroed every step), so this is designed from scratch.
 
 - **Families the interface must fit:**
   - **Inviscid** (Euler, σ = −pI), the only one built first;

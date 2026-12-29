@@ -8,7 +8,7 @@ Every D in {1, 2, 3} is instantiated, and the input file's explicit `dimension` 
 
 ## Considered options
 
-- **D fixed at build time, one binary per D.** This is what the Fortran does: `dim` is a `parameter` in each example's `param.inc`. Rejected: switching between 1D and 2D validation cases would need a rebuild.
+- **D fixed at build time, one binary per D.** This is what the reference Fortran code does: the dimension is a compile-time parameter of each example. Rejected: switching between 1D and 2D validation cases would need a rebuild.
 - **D as a runtime extent (`View<Real**>`).** Rejected: there is no unrolling, no `constexpr` kernel constants, and it would still need a switch to reach `ArborX::Point<D>`.
 - **Always 3 components, padded with zeros.** Rejected: 1D and 2D runs would waste memory and work, and a degenerate z would have to be handled in kernels and neighbour search.
 

@@ -37,6 +37,6 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §10, §4; [ADR 0010](../../
 - `src/sphiros.cpp`: CLI → input → file → dispatch → Particles on rank 0, prints a summary; `--restart` reports ticket 13.
 - File input per ADR 0010 (decided during this ticket): VTKHDF instead of meshio, constant mass per Part in `part_map`, per-Particle `rho` and `u`, optional `v`. meshio, pybind11 and `examples/sphere.pvtu` removed.
 - States are density and internal energy everywhere; pressure is rejected as an unknown key (user, after review).
-- Decisions: errors read `<file>: <entry>: <key>: <message>`; lattice boxes must be whole multiples of the spacing; defaults are the Fortran `param.inc` dissipation values and η = 1.2; kernel input names are the snake_case type names; `boundaries`, `output`, `checkpoint` optional.
+- Decisions: errors read `<file>: <entry>: <key>: <message>`; lattice boxes must be whole multiples of the spacing; defaults are the reference Fortran code's dissipation values and η = 1.2; kernel input names are the snake_case type names; `boundaries`, `output`, `checkpoint` optional.
 - Combination traits (ADR 0004): no current type declares a requirement, so there is nothing to check yet.
 - Tests: `input_parse` (11), `initial_particles` (4), `vtkhdf_reader` (4), `startup` (4). OpenMP 103/103; `initial_particles` and `startup` also pass on CUDA.

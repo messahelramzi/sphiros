@@ -8,7 +8,7 @@ Assignee: Ramzi MESSAHEL
 ## Question
 
 What is the full shape of a SPHiros input file, `sod.yaml` style? *From input to types* (ADR 0004) has already settled the named entries `eos:`, `material_models:` and `parts:`, strict parsing, and name references. This ticket decides the remaining sections:
-- **Solver**: the formulation, the momentum discretisation (`pa_sph` 1, 2 or 4) and the Price/Zisis dissipation coefficients, which default to the Fortran values (ADR 0006).
+- **Solver**: the formulation, the momentum discretisation (`mass`, `volume` or `number_density`) and the Price/Zisis dissipation coefficients, which default to the reference Fortran code's values (ADR 0006).
 - **Kernel and smoothing length**: the kernel (`gaussian` | `cubic_spline`), η (default 1.2), the discretisation (`mass` | `volume` | `number_density`), and the `initial_density: {method, shepard, tolerance, max_iterations}` block. All are settled by *Kernel and smoothing-length interface*; decide only their placement.
 - **Time integration**: the integrator, fixed `dt` or `cfl`, and the end time or step count.
 - **Initial Particles**: their source, which today is `mesh: "sphere"`. Is it a mesh file via meshio, a generator, or Particle files? And how are Particles assigned to Parts?
@@ -36,7 +36,7 @@ solver:
   formulation:     compressible
   discretisation:  number_density             # mass | volume | number_density
   kernel:          {type: gaussian, eta: 1.2} # gaussian | cubic_spline
-  dissipation:     { ... }                    # Price/Zisis coefficients, Fortran defaults (ADR 0006)
+  dissipation:     { ... }                    # Price/Zisis coefficients, reference defaults (ADR 0006)
   initial_density: {method: none}             # summation: {shepard: true, tolerance: 1.0e-10, max_iterations: 50}
 time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.2}   # exactly one of dt | cfl; optional max_steps
 boundaries:
@@ -53,7 +53,7 @@ checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
   - `output: {prefix, every: {steps: N} | {time: T}, fields}`. `fields` defaults to all evolved and derived fields; x, global id and `part_id` are always written.
   - `checkpoint: {prefix, every, keep}`.
   - **Restart is the CLI flag `--restart <file>`**, not a YAML key.
-- **Boundaries.** `mirror_planes: [{point, normal, type: slip | stick}]`, with the type per plane (replacing the Fortran's global `ebc`). Vectors are checked against `dimension`.
+- **Boundaries.** `mirror_planes: [{point, normal, type: slip | stick}]`, with the type per plane (replacing the reference Fortran code's single global boundary type). Vectors are checked against `dimension`.
 - **Units.** SPHiros is unit-agnostic: values are in any consistent system, and there is no conversion. The optional `simulation.units` label is copied into output metadata.
 
 ## Addendum (from *Interaction across Parts*)

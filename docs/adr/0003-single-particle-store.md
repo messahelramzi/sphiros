@@ -17,7 +17,7 @@ All Particles of every Part live in one store, `Particles`. It is a fixed struct
   - pairs that span two Parts (the Sod contact) would need cross-container indexing;
   - the BVH would have to merge several sets;
   - ADR 0002 already makes grouping by Part unnecessary.
-- **Always allocate solid fields** (as the Fortran `sig_sph(6,·)` and `eps_sph(6,·)` do). Rejected, because pure-fluid runs would pay for them.
+- **Always allocate solid fields** (as the reference Fortran code's six-component stress and strain arrays do). Rejected, because pure-fluid runs would pay for them.
 - **Solid fields only for solid Particles, with a compact index map.** Rejected for now. The index map would have to be rebuilt on every reorder and migration. It stays open as a later memory optimisation.
 - **A separate ghost container.** Rejected, because every pair pass would have to index into two sets.
 - **Separate x, y, z Views, or AoS structs.** Rejected. A rank-2 View is read by ArborX with no adapter, and Kokkos picks the layout per backend.

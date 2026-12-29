@@ -12,7 +12,7 @@ Do any pair terms need special treatment when i and j belong to different Parts 
 - the momentum discretisation;
 - the material-model terms (fluid–solid pairs).
 
-Check the Fortran's behaviour (`art_visc.f90`, `int_force.f90`) for its itype pairs, and how the Fortran 1D cases 02–03 (water–air) behave.
+Check the reference Fortran code's behaviour for pairs of different materials, and how its 1D cases 02–03 (water–air) behave.
 
 Input from *Material-model interface for solids*: pairs between a fluid and a solid use σ_i and σ_j directly in the momentum term (σ replaces −PI in every discretisation). The open question is whether dissipation or the deviatoric terms need treatment at the interface.
 
@@ -20,9 +20,9 @@ Input from *Material-model interface for solids*: pairs between a fluid and a so
 
 Resolved by grilling on 2026-12-24. No ADR was written.
 
-- **What the Fortran does:** nothing special. Neither `art_visc_price` nor `int_force` reads `itype` inside the pair loop; `itype` only selects the EOS in `mat_model` (`int_force.f90:319-337`).
+- **What the reference Fortran code does:** nothing special. Neither its dissipation nor its force routine reads the material type inside the pair loop; the material type only selects the EOS.
 - **Default: unchanged.** Every pair term (momentum with σ, Price/Zisis density diffusion, viscosity, energy) applies the same way to pairs from different Parts. Each side uses its own Part's EOS values (P, c).
   - The density diffusion is driven by (P_i − P_j), not by the density jump, so it vanishes at a contact in pressure equilibrium (Sod, water–air at rest).
-- **One switch for the energy conductivity.** The α_u v_sig,u (u_i − u_j) term does act across a contact, where u jumps. `solver.dissipation.conductivity_across_parts: true | false` (default `true`, as in the Fortran) turns it off for pairs whose `part_id` differs: one comparison in pass B. Validation cases 02–03 (water–air) decide which setting is recommended. A Part × Part table can come later if a real case needs it.
+- **One switch for the energy conductivity.** The α_u v_sig,u (u_i − u_j) term does act across a contact, where u jumps. `solver.dissipation.conductivity_across_parts: true | false` (default `true`, as in the reference Fortran code) turns it off for pairs whose `part_id` differs: one comparison in pass B. Validation cases 02–03 (water–air) decide which setting is recommended. A Part × Part table can come later if a real case needs it.
 - **Signal speed.** v_sig,k = √(c_eff,i² + β_k v_r²) + √(c_eff,j² + β_k v_r²) − v_r, with each side's `effectiveSoundSpeed` (*Material-model interface for solids*), so fluid–solid pairs see both materials' wave speeds.
 - **Fluid–solid interfaces** are handled only by the SPH sums, with σ_i and σ_j entering momentum directly. Contact and penetration algorithms between separate bodies are out of scope.

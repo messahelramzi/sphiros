@@ -178,7 +178,7 @@ AIR_14 = StiffenedGas(1.4)
 WATER_02 = StiffenedGas(7.15, 3309.0)
 WATER_03 = StiffenedGas(4.4, 6.0e8)
 # Cases 04 and 05 in g, cm, s (pressures in dyn/cm²); case 06 in g, cm, µs (pressures in Mbar). The
-# reference code's parameters: TNT, water as Tait, and an explosive with water as Mie–Grüneisen.
+# reference Fortran code's parameters: TNT, water as Tait, and an explosive with water as Mie–Grüneisen.
 TNT = eos_models.TNT_CGS
 WATER_TAIT = eos_models.WATER_TAIT_CGS
 EXPLOSIVE = eos_models.EXPLOSIVE_MBAR
@@ -202,12 +202,12 @@ CASES = {
         Region(0.0, 200.0, 1.63, None, TNT, 1.0, u=4.2181595e10),
         Region(200.0, 400.0, 1.2e-3, 1.0e6, AIR_14, 1.0),
         end_time=3.0e-4, dt=2.0e-8, units="g-cm-s"),
-    "05_explosive_water_tait": Case1D(  # the reference code's case 05: TNT against Tait water at rest
+    "05_explosive_water_tait": Case1D(  # the reference Fortran code's case 05: TNT against Tait water at rest
         "05_explosive_water_tait", (0.0, 400.0), 200.0,
         Region(0.0, 200.0, 1.63, None, TNT, 1.0, u=4.2181595e10),
         Region(200.0, 400.0, 1.0, None, WATER_TAIT, 1.0, u=0.0),
         end_time=4.0e-4, cfl=0.3, units="g-cm-s"),
-    "06_explosive_water_gruneisen": Case1D(  # the reference code's case 06: E₀ = ρ₀u = 0.08 Mbar
+    "06_explosive_water_gruneisen": Case1D(  # the reference Fortran code's case 06: E₀ = ρ₀u = 0.08 Mbar
         "06_explosive_water_gruneisen", (0.0, 400.0), 200.0,
         Region(0.0, 200.0, 1.7, None, EXPLOSIVE, 1.0, u=0.08 / 1.7),
         Region(200.0, 400.0, 1.0, None, WATER_GRUNEISEN, 1.0, u=0.0),

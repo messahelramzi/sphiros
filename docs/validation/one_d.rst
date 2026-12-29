@@ -4,7 +4,8 @@ One-dimensional shock tubes
 Eight Riemann problems: six two-material shock tubes (cases 01–03: air–air, water–water and
 water–air; cases 04–06: a detonation-products explosive against air, Tait water and Grüneisen water),
 hot water pulled apart until it cavitates (case 07, a ladder of 1000 to 8000 Particles), and
-``examples/sod.yaml`` itself. Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
+``examples/sod.yaml`` itself. Cases 01–07 are the reference Fortran code's [MZ2020-validation]_
+(:ref:`reference-fortran-code`). Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
 450 to 3600, its own layout with every spacing divided by 2, 4, 8), with slip walls at both ends.
 The cases and the gates are in ``tests/validation/cases_1d.py`` and ``test_gates_1d.py``. Every
 gated run, with each discretisation, starts with the initial density smoothing
@@ -95,7 +96,7 @@ material interface; t = 2.29e-4; CFL 0.3.
 Case 04: explosive–air
 ----------------------
 
-TNT detonation products (``JWL``, the reference code's parameters in g, cm, s: :math:`\rho_0` = 1.63,
+TNT detonation products (``JWL``, the reference Fortran code's parameters in g, cm, s: :math:`\rho_0` = 1.63,
 A = 5.484e12, B = 9.375e10 dyn/cm², :math:`R_1` = 4.94, :math:`R_2` = 1.21, ω = 0.28) at ρ = 1.63,
 u = 4.2181595e10 erg/g (p = 7.78e10 dyn/cm², 0.078 Mbar) in [0, 200] cm, against air (γ = 1.4,
 ρ = 1.2e-3, p = 1e6 dyn/cm²) in [200, 400] cm: a density ratio of 1358 and a pressure ratio of 78 000;
@@ -118,7 +119,7 @@ with CFL 0.3 they overshoot by orders of magnitude in the first steps and the ru
 Case 05: explosive–water (Tait)
 -------------------------------
 
-The reference code's case 05 (``examples/explosive_water.yaml`` at 400 Particles): the TNT of case 04
+The reference Fortran code's case 05 (``examples/explosive_water.yaml`` at 400 Particles): the TNT of case 04
 against water at rest (``Tait``: :math:`\rho_0` = 1, B = 3.31e9 dyn/cm², γ = 7.15, A = 1e6 dyn/cm²,
 :math:`p_\text{cutoff}` = 220.2726 dyn/cm²) at ρ = 1, u = 0; t = 4e-4 s; CFL 0.3. Tait is barotropic, so
 the water's u evolves but its pressure follows ρ alone.
@@ -138,13 +139,13 @@ the water's u evolves but its pressure follows ρ alone.
 Case 06: explosive–water (Mie–Grüneisen)
 ----------------------------------------
 
-The reference code's case 06, in g, cm, µs (pressures in Mbar): an explosive (``JWL``,
+The reference Fortran code's case 06, in g, cm, µs (pressures in Mbar): an explosive (``JWL``,
 :math:`\rho_0` = 1.7, A = 5.4094, B = 0.093726 Mbar, :math:`R_1` = 4.5, :math:`R_2` = 1.1, ω = 0.35) at
 ρ = 1.7 with :math:`\rho_0 u` = 0.08 Mbar in [0, 200] cm, against water (``MieGruneisen``,
 :math:`\rho_0` = 1, :math:`c_0` = 0.1484 cm/µs, :math:`\gamma_0` = 0.11, :math:`S_1` = 1.979, a = 3) at ρ = 1,
 u = 0, p = 0 in [200, 400] cm; t = 350 µs; CFL 0.3.
 
-The end times of cases 04–06 are not the reference code's: each is about three quarters of the time
+The end times of cases 04–06 are not the reference Fortran code's: each is about three quarters of the time
 the fastest wave takes to reach a wall (5.2e-4 s, 4.1e-4 s and 459 µs), so the exact solution of the
 Riemann problem still holds at t_end.
 
@@ -163,7 +164,7 @@ Riemann problem still holds at t_end.
 Case 07: water cavitation
 -------------------------
 
-Hot water (``WaterPhaseChange``, the reference's parameters) at 550 K, compressed to
+Hot water (``WaterPhaseChange``, the reference Fortran code's parameters) at 550 K, compressed to
 :math:`p = p_\text{sat} + 1` MPa (ρ = 756.27 kg/m³, u = 1.1595e6 J/kg), fills [−1, 1] m; the left
 half moves at −10 m/s, the right half at +10 m/s. Each side rarefies: a liquid fan at
 :math:`c_l` ≈ 1820 m/s down to :math:`p_\text{sat}`, then a narrow fan into the liquid–vapour

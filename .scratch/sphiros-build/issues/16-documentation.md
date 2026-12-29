@@ -28,11 +28,11 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) (all sections are source mat
   - Worked examples from `examples/`.
 - **Theory manual:**
   - The SPH formulation from spec §4–§7: kernels, smoothing length, continuity, momentum and energy with grad-h terms.
-  - The Price/Zisis dissipation, the radial and `fortran` viscosity forms with their conservation argument, and the leapfrog with the CFL bound.
+  - The Price/Zisis dissipation, the radial and `full` viscosity forms with their conservation argument, and the leapfrog with the CFL bound.
   - The EOSs.
-  - The departures from the Fortran code, and why.
+  - The departures from the reference Fortran code, and why.
 - **Validation chapter, with the test cases explained and their results:**
-  - Each case (Fortran 1D 01–03, `sod.yaml`, planar Sod 2D, Sedov 2D) gets:
+  - Each case (the reference Fortran code's 1D 01–03, `sod.yaml`, planar Sod 2D, Sedov 2D) gets:
     - its physics and set-up;
     - its exact solution (the Riemann solver, the Sedov ODEs);
     - the ladder;
@@ -68,7 +68,7 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) (all sections are source mat
 ## Out of scope
 
 - Rewriting code comments beyond what the API reference needs.
-- Tutorials for cases the code cannot yet run (JWL, Tait, Grüneisen; the 2D Fortran cases).
+- Tutorials for cases the code cannot yet run (JWL, Tait, Grüneisen; the reference Fortran code's 2D cases).
 
 ## Decisions (user and implementation, 2026-12-25/26)
 
@@ -84,7 +84,7 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) (all sections are source mat
 
 ## Done
 
-- `docs/`: `conf.py`, `Doxyfile.in` (moved from the root), `CMakeLists.txt`, `index.rst`; `user/` (install, quick start with Sod, running, input reference, output and ParaView, checkpoint and restart, examples); `theory/` (equations, kernels, dissipation with the viscosity argument, time integration, parallelism, departures from the Fortran); `validation/` (gates and L1, the 1D and 2D cases with tables, convergence plots, profiles at every rung and findings, the exact solvers, reproducibility and restart; `make_figures.py`, `figures/`); `developer/` (architecture, extending, testing, writing documentation, the device-code standard, the ADRs, the glossary, contributing); `api/`.
+- `docs/`: `conf.py`, `Doxyfile.in` (moved from the root), `CMakeLists.txt`, `index.rst`; `user/` (install, quick start with Sod, running, input reference, output and ParaView, checkpoint and restart, examples); `theory/` (equations, kernels, dissipation with the viscosity argument, time integration, parallelism, departures from the reference Fortran code); `validation/` (gates and L1, the 1D and 2D cases with tables, convergence plots, profiles at every rung and findings, the exact solvers, reproducibility and restart; `make_figures.py`, `figures/`); `developer/` (architecture, extending, testing, writing documentation, the device-code standard, the ADRs, the glossary, contributing); `api/`.
 - Verified: `doc` and `doc_pdf` build with no warning (Doxygen WARN_AS_ERROR, Sphinx -W), about 35 s, 97-page PDF; `docs_input_reference` red before the page, green after, and mutation-checked (a dropped, stale or new key, a new EOS parameter, an unplaced parse function, a dropped type name, five changed defaults, a dropped default); full suite passes (validation label run on its own: with `-j 8` the ladders oversubscribe the cores and time out).
 - **Documentation gaps** (not filled, as the ticket allows): 38 of 128 public classes, functions, aliases and enums have no `///` comment, many having a file-top `//` comment Doxygen does not read: common `Real`, `TypeList`, `required`, `optional`, `planePair`; driver `CheckpointWriter`, `OutputWriter`, `CommandLine`; eos `IdealGas`, `EOSTypes`; ghosts `GhostRefresh`, `MPIHalo`; input `SimulationInput` and its parts (`SimulationInfo`, `PartInfo`, `SolverConfig`, `InitialDensity`, `InitialDensityMethod`, `MirrorPlane`, `OutputConfig`, `CheckpointConfig`, …); io `VTKHDFStaging`; kernels `Gaussian`, `CubicSpline`, `KernelTypes`; material_models `Inviscid`, `MaterialModelTypes`; neighbour_search `BVHSearch`, `BruteForceSearch`, `remoteKey`, `remoteRank`, `remoteIndex`; particles `FieldDescriptor`, `PointCloud`, `descriptor`; spatial_solvers `SpatialSolver`; time_integrators `Leapfrog`. Their members are mostly undocumented too, so the API pages show their declarations without member lists.
 - **Follow-up (2026-12-26): gaps closed, Doxygen HTML added.** Every file has a `/// \file` block and every class, member (private ones included), function, alias and constant, the `detail` namespaces included, has a comment; `docs/check_doc_coverage.py` fails `doc_doxygen` on any new gap. Doxygen also writes its complete HTML reference (internals, sources, Graphviz graphs, search), copied to `<site>/doxygen/` and reached from `developer/cpp_reference.rst`.

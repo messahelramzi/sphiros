@@ -13,7 +13,7 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §4.1, §7.5, §10, §12; AD
 
 ## The EOS types
 
-Built: `IdealGas` and `StiffenedGas`. To add (reference: `int_force.f90:429-1153`):
+Built: `IdealGas` and `StiffenedGas`. To add (reference: the reference Fortran code):
 
 | type | p(ρ, u) | c | depends on u | notes |
 |---|---|---|---|---|

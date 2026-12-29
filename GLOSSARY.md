@@ -94,6 +94,10 @@ _Avoid_: Bond, link, contact
 A named span of a run, one per phase (a step, a rate evaluation, its passes, a halo exchange), that the Kokkos Tools report the time of; regions nest, and each holds the labelled kernels it ran. Opened with `ProfilingRegion`.
 _Avoid_: Timer, section, scope
 
+**Reference Fortran code**:
+The SPH code of Messahel and Zisis (2020, four chapters of *Multiphysics Modelling of Fluid-Particulate Systems*; README and docs/references.rst) whose formulation, equations of state, parameter sets and 1D validation cases SPHiros follows. It is not distributed with SPHiros, and SPHiros does not reproduce its results.
+_Avoid_: the Fortran, the reference, the reference code, comp_sph_fortran
+
 **Time step**:
 One advance of every owned Particle from time t to t + dt.
 _Avoid_: Iteration, cycle, increment

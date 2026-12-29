@@ -10,7 +10,7 @@ Assignee: Ramzi MESSAHEL
 What is SPHiros's neighbour-search seam, and what policies sit behind it? Cover:
 
 - **Interface**: whether ArborX sits behind a `NeighbourSearch` interface.
-- **Neighbour definition**: gather (h_i) or symmetric (max(h_i, h_j), as in the Fortran). Symmetric needs sphere-shaped tree leaves.
+- **Neighbour definition**: gather (h_i) or symmetric (max(h_i, h_j), as in the reference Fortran code). Symmetric needs sphere-shaped tree leaves.
 - **Predicates and leaves**: how per-Particle h reaches ArborX through `AccessTraits`, and whether a ghost can be told apart from an owned Particle in the leaves.
 - **Callback-count test**: the form of the test that checks every pair callback runs exactly once (see the ADR).
 - **Precision**: float or double for the search tree.
@@ -24,7 +24,7 @@ Input from *Spatial dimension* (ADR 0005): the search uses native `ArborX::Point
 Input from *Kernel and smoothing-length interface*:
 - each kernel exposes a `constexpr` support factor κ (Gaussian 3, cubic 2);
 - pass A needs only ∇W(h_i), so it can gather within κh_i;
-- pass B uses ∇W(h_i) and ∇W(h_j), so its neighbour definition must cover d < max(κh_i, κh_j), the Fortran's symmetric test;
+- pass B uses ∇W(h_i) and ∇W(h_j), so its neighbour definition must cover d < max(κh_i, κh_j), the reference Fortran code's symmetric test;
 - the density initialiser re-queries the BVH every Newton iteration with a changing h.
 
 ## Answer

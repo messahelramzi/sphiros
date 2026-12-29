@@ -37,4 +37,4 @@ Resolved by grilling on 2026-12-24. The ADR is `docs/adr/0003-single-particle-st
 - **Identity.** An `int64` global id per Particle. Particles may be reordered (for example sorted along a space-filling curve) or migrated at any step boundary, and no array index survives a step. How often to sort is performance tuning, which is out of scope.
 - **Precision.** A project-wide `using Real = double;`, switchable at build time. It is not a template parameter.
 
-The Fortran comparison point is `sph_lml.f90:60-75`: one flat set of arrays sized `mem*nsph` for real and mirror Particles, and `sig` and `eps` always allocated.
+The comparison point is the reference Fortran code: one flat set of arrays for real and mirror Particles, and `sig` and `eps` always allocated.

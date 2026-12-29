@@ -13,7 +13,7 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §4.4, §7.1–7.3, §12.
 
 ## The equations
 
-Notation as in §7: V_j = m_j/ρ_j, ∇W_ij(h) = ∇_i W(|r_ij|, h), v_ij = v_i − v_j, and the sums run over every neighbour, the self pair included. Each discretisation brings its matched set: the Ω mass factor, the continuity equation and the momentum equation. These are the reference forms (`density.f90:48-225`, `int_force.f90:68-200`).
+Notation as in §7: V_j = m_j/ρ_j, ∇W_ij(h) = ∇_i W(|r_ij|, h), v_ij = v_i − v_j, and the sums run over every neighbour, the self pair included. Each discretisation brings its matched set: the Ω mass factor, the continuity equation and the momentum equation. These are the reference Fortran code's forms.
 
 | | Ω_i = 1 + h_i/(Dρ_i) Σ_j m_* ∂W_ij(h_i)/∂h | dρ_i/dt (continuity) | dv_i/dt (pressure part) |
 |---|---|---|---|
@@ -63,7 +63,7 @@ With one mass for every Particle, `mass` and `number_density` are the same equat
 ## Decisions (user, 2026-12-26)
 
 - Validation: full ladders for all three discretisations (1D cases 01–03 and sod, 2D planar Sod) under `ctest -L validation`, about 20 min.
-- Density initialiser: follows the discretisation's m_*: the sum is Σ_j m_i W for `number_density`, Σ_j m_j W for `mass` and `volume` (the reference's `kernel.f90:92`). This changes `number_density` start-ups that use `initial_density: summation` with several masses; spec §7.5 is updated.
+- Density initialiser: follows the discretisation's m_*: the sum is Σ_j m_i W for `number_density`, Σ_j m_j W for `mass` and `volume` (as in the reference Fortran code). This changes `number_density` start-ups that use `initial_density: summation` with several masses; spec §7.5 is updated.
 - Default: `number_density` stays; the validation results and a recommendation go in spec §12.
 - Seams: (1) `computeRates` per discretisation against independent two-Particle values; (2) momentum and energy conservation by `computeRates`; (3) `mass` ≡ `number_density` for equal masses; (4) the binary end to end through the validation gates.
 
@@ -81,7 +81,7 @@ With one mass for every Particle, `mass` and `number_density` are the same equat
 
 ## Out of scope
 
-- The `inverse volume` variant of the reference (`pa_sph = 3`), which the spec does not list.
+- The inverse-volume variant of the reference Fortran code, which the spec does not list.
 - Material models beyond Inviscid; σ in place of −PI (§7.3) is written in for Inviscid only.
 - New EOS types.
 - Checkpoint format changes: the discretisation is in the input, which a restart re-reads.

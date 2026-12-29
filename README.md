@@ -189,6 +189,24 @@ The target `doc` of the same build then publishes the report in the documentatio
 (or another build's, with `-DSPHIROS_COVERAGE_REPORT=<path>/coverage/html`, as CI does). See
 `docs/developer/testing.rst`. CI's report: [https://messahelramzi.github.io/sphiros/docs/coverage/](https://messahelramzi.github.io/sphiros/docs/coverage/).
 
+## References
+
+SPHiros's formulation, equations of state and 1D validation cases come from the reference Fortran
+code of Messahel and Zisis, which is not distributed with SPHiros. It is published in four chapters
+of H. Khawaja, M. Moatamedi (eds.), *Multiphysics Modelling of Fluid-Particulate Systems*,
+Multiphysics: Advances and Applications, Academic Press, 2020, ISBN 9780128183458:
+
+- R. Messahel, I. Zisis, "10 - Introduction: smoothed particle hydrodynamics modeling of shocks",
+  pp. 285–292, [doi:10.1016/B978-0-12-818345-8.00010-X](https://doi.org/10.1016/B978-0-12-818345-8.00010-X)
+- R. Messahel, I. Zisis, "11 - Methodology: smoothed particle hydrodynamics modeling of shocks",
+  pp. 293–315, [doi:10.1016/B978-0-12-818345-8.00011-1](https://doi.org/10.1016/B978-0-12-818345-8.00011-1)
+- R. Messahel, I. Zisis, "12 - Validation: smoothed particle hydrodynamics modeling of shocks",
+  pp. 317–353, [doi:10.1016/B978-0-12-818345-8.00012-3](https://doi.org/10.1016/B978-0-12-818345-8.00012-3)
+- R. Messahel, I. Zisis, "13 - Conclusion: smoothed particle hydrodynamics modeling of shocks",
+  pp. 355–356, [doi:10.1016/B978-0-12-818345-8.00013-5](https://doi.org/10.1016/B978-0-12-818345-8.00013-5)
+
+SPHiros does not aim to reproduce its results: it is validated against exact solutions.
+
 ## License
 
 This project is licensed under the MIT License. See the LICENSE file for more details.

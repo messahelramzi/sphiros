@@ -46,7 +46,7 @@ void expectReference(const EOS& eos, Real rho, Real u, Real p, Real c) {
     EXPECT_NEAR(pc.c, c, 1e-10 * c) << "rho " << rho << " u " << u;
 }
 
-// Water in g/cm³ and dyn/cm², the reference code's case 05 (eos_models.WATER_TAIT_CGS).
+// Water in g/cm³ and dyn/cm², the reference Fortran code's case 05 (eos_models.WATER_TAIT_CGS).
 Tait taitWater() { return Tait(std::array<Real, 5>{1.0, 3.31e9, 7.15, 1.0e6, 220.2726}); }
 
 IdealGas idealGas(Real gamma, Real pcutoff) { return IdealGas(std::array<Real, 2>{gamma, pcutoff}); }
@@ -119,7 +119,7 @@ TEST(Tait, SoundSpeedIsThermodynamicallyConsistent) {
     expectThermodynamicallyConsistent(taitWater(), {{1.0, 0.0}, {1.05, 1.0e9}, {1.3, 0.0}});
 }
 
-// TNT in g/cm³ and dyn/cm², the reference code's case 05 (eos_models.TNT_CGS); v_cj 1 is no burn fraction.
+// TNT in g/cm³ and dyn/cm², the reference Fortran code's case 05 (eos_models.TNT_CGS); v_cj 1 is no burn fraction.
 JWL tnt(Real v_cj = 1.0) { return JWL(std::array<Real, 7>{1.63, 5.484e12, 9.375e10, 4.94, 1.21, 0.28, v_cj}); }
 
 TEST(JWL, PressureAndSoundSpeedMatchTheReferenceModel) {
@@ -182,7 +182,7 @@ TEST(JWLIsentropic, SoundSpeedIsThermodynamicallyConsistent) {
     expectThermodynamicallyConsistent(pbx9501(0.7403311), {{2.1, 0.0}, {2.6, 0.0}});
 }
 
-// Water in g/cm³, cm/µs and Mbar, the reference code's case 06 (eos_models.WATER_GRUNEISEN_MBAR).
+// Water in g/cm³, cm/µs and Mbar, the reference Fortran code's case 06 (eos_models.WATER_GRUNEISEN_MBAR).
 MieGruneisen gruneisenWater() { return MieGruneisen(std::array<Real, 7>{1.0, 0.1484, 0.11, 1.979, 0.0, 0.0, 3.0}); }
 
 TEST(MieGruneisen, PressureAndSoundSpeedMatchTheReferenceModel) {

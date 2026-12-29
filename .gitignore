@@ -1,16 +1,8 @@
-# Exclude all build directories with "build-" prefix
-build-*/
-
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-
 # IDE-specific files
 .vscode/
 .idea/
 *.iml
+CMakePresets.json
 
 # Logs and temporary files
 *.log
@@ -28,7 +20,8 @@ Makefile
 *.a
 *.lib
 
-# Generated documentation (Doxygen output under docs/; docs/adr/ is tracked)
+# Generated documentation (Doxygen output under docs/)
+docs/adr/
 docs/html/
 docs/latex/
 
@@ -41,15 +34,10 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Spack environment files
-spack.lock
-
-# Coverage-related files
+# Build and Coverage-related files
 *.gcno
 *.gcda
 *.info
 coverage-report/
 build/
-
-# CMakePresets
-CMakePresets.json
+build-*/

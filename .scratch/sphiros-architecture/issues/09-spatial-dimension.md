@@ -21,12 +21,12 @@ Resolved by grilling on 2026-12-24. The ADR is `docs/adr/0005-compile-time-dimen
   - All of {1, 2, 3} are instantiated, and the start-up `switch` from ADR 0004 picks one.
   - The CMake option `SPHIROS_DIMENSIONS` trims the list, at a cost of about ×3 instantiations.
 - **Explicit in the input.** The input states `dimension: 1|2|3`, and start-up checks it against the initial Particles. D is never inferred.
-- **Tensors.** Symmetric tensors (σ, s, ε, strain rate) are packed as `View<Real*[NSym(D)]>`, with NSym = 1, 3, 6 in a fixed Voigt-like order. ∇v is a full `[D][D]`. For comparison, the Fortran always stores 6 components.
+- **Tensors.** Symmetric tensors (σ, s, ε, strain rate) are packed as `View<Real*[NSym(D)]>`, with NSym = 1, 3, 6 in a fixed Voigt-like order. ∇v is a full `[D][D]`. For comparison, the reference Fortran code always stores 6 components.
 - **Neighbour search.** It uses native `Point<D>`/`Sphere<D>`.
   - Verified 2026-12-24: ArborX v2.1 builds a BVH over `Point<1, double>` and answers `intersects(Sphere)` queries correctly on OpenMP. The test is in the session scratchpad and was not kept.
   - CUDA must be confirmed in CI. If it fails, only 1D is padded, up to `Point<2>`.
 - **Out of scope.** 2D axisymmetric (r–z).
 
 **Facts.**
-- The Fortran sets `dim` as a compile-time `parameter` in each example's `param.inc` (for example `run_directory/2D_examples/water_air/param.inc:20`).
+- The reference Fortran code sets the dimension as a compile-time parameter of each example.
 - The reference set has 1D examples `01`–`06` and several 2D examples.

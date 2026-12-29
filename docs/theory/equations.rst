@@ -33,7 +33,7 @@ Equations of state
 ``Tait``
    :math:`p = \max\big(B((\rho/\rho_0)^\gamma - 1) + A,\ p_\text{cutoff}\big)`,
    :math:`c = \sqrt{\gamma B (\rho/\rho_0)^\gamma/\rho}`, the sound speed of the unclamped pressure.
-   Barotropic. The reference code's water, in g, cm, s: :math:`\rho_0` = 1, B = 3.31e9 dyn/cm²,
+   Barotropic. The reference Fortran code's water, in g, cm, s: :math:`\rho_0` = 1, B = 3.31e9 dyn/cm²,
    γ = 7.15, A = 1e6 dyn/cm², :math:`p_\text{cutoff}` = 220.2726 dyn/cm².
 
 ``JWL``
@@ -51,7 +51,7 @@ Equations of state
       c^2 = F\Big(\omega u - \frac{V}{\rho}\,g'(V)\Big) + F'\big(g + \omega\rho u\big)
             + F^2\,\frac{\omega\,(g + \omega\rho u)}{\rho},
 
-   clamped at 0. F is the burn fraction (:confval:`eos[].v_cj`), 1 by default. The reference code's
+   clamped at 0. F is the burn fraction (:confval:`eos[].v_cj`), 1 by default. The reference Fortran code's
    sets: TNT in g, cm, s, :math:`\rho_0` = 1.63, A = 5.484e12, B = 9.375e10 dyn/cm², :math:`R_1` =
    4.94, :math:`R_2` = 1.21, ω = 0.28; an explosive in g, cm, µs, :math:`\rho_0` = 1.7, A = 5.4094,
    B = 0.093726 Mbar, :math:`R_1` = 4.5, :math:`R_2` = 1.1, ω = 0.35.
@@ -61,7 +61,7 @@ Equations of state
    :math:`p = F\,p_s(V)`, :math:`p_s = A e^{-R_1 V} + B e^{-R_2 V} + C V^{-(1+\omega)}`, and
    :math:`c^2 = F\,\mathrm{d}p_s/\mathrm{d}\rho + F' p_s` with
    :math:`\mathrm{d}p_s/\mathrm{d}\rho = (V/\rho)\big(A R_1 e^{-R_1 V} + B R_2 e^{-R_2 V} + C(1+\omega)V^{-(2+\omega)}\big)`.
-   Barotropic. The reference code's PBX 9501 in g, cm, µs: :math:`\rho_0` = 1.84, A = 8.545,
+   Barotropic. The reference Fortran code's PBX 9501 in g, cm, µs: :math:`\rho_0` = 1.84, A = 8.545,
    B = 0.20493, C = 0.00754 Mbar, :math:`R_1` = 4.6, :math:`R_2` = 1.35, ω = 0.25,
    :math:`V_\text{CJ}` = 0.7403311.
 
@@ -79,12 +79,12 @@ Equations of state
 
    and :math:`c^2 = \big(f'(\mu) + a\rho_0 u\big)/\rho_0 + p(\gamma_0 + a\mu)\rho_0/\rho^2`, clamped at 0.
    Both branches meet at μ = 0 with f = 0 and :math:`f' = \rho_0 c_0^2`, so p and c are continuous.
-   The reference code's water in g, cm, µs: :math:`\rho_0` = 1, :math:`c_0` = 0.1484 cm/µs,
+   The reference Fortran code's water in g, cm, µs: :math:`\rho_0` = 1, :math:`c_0` = 0.1484 cm/µs,
    :math:`\gamma_0` = 0.11, :math:`S_1` = 1.979, a = 3.
 
 ``WaterPhaseChange``
-   Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, after the reference's
-   model, in SI units. With :math:`\theta = 1 - T/T_c`, the saturation curves are
+   Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, after the reference Fortran code's
+   model [MZ2020-methodology]_, in SI units. With :math:`\theta = 1 - T/T_c`, the saturation curves are
 
    .. math::
 
@@ -141,12 +141,13 @@ Equations of state
    heat capacity leaves the saturation curve with rising T. Prefer the model for liquid and mixture
    states, and for vapour at moderate temperatures.
 
-   Four differences from the reference, which it otherwise follows (user, 2026-12-28): its vapour
+   Four differences from the reference Fortran code, which it otherwise follows (user, 2026-12-28): its vapour
    pressure :math:`(\gamma_v - 1)\rho u` counts the latent heat in u and jumps five- to sixfold at
    the vapour boundary; its Wood formula takes the mixture density for each phase's; its balance
    takes :math:`\rho u/\rho_l` for the liquid's energy; its :math:`\mathrm{d}\rho_l/\mathrm{d}T`
    has a spurious :math:`\rho_c/(T - T_c)` (its sum starts at 1), which changes the liquid's
-   :math:`c^2` by up to 1.3 % at 565 K. Here the derivatives are exact. The reference parameters are the defaults:
+   :math:`c^2` by up to 1.3 % at 565 K. Here the derivatives are exact. The reference Fortran code's
+   parameters are the defaults:
    :math:`\gamma_v` = 1.327, :math:`L_v` = 2.5013e6 J/kg, :math:`e_{l0}` = 617 J/kg,
    :math:`C_v` = 1410.8 and :math:`C_l` = 4186 J/(kg K), :math:`K_0` = 3.3e8 Pa, :math:`\gamma_l` = 7.5,
    :math:`T_0` = 273.15 K, :math:`p_c` = 2.2064e7 Pa, :math:`T_c` = 647.096 K,

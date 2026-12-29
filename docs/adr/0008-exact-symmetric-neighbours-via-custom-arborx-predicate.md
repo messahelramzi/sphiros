@@ -2,7 +2,7 @@
 
 Status: accepted
 
-Every pair pass uses **one neighbour definition**, the symmetric criterion **d < max(κh_i, κh_j)**, self pair included. That covers pass A, pass B and the density initialiser. It is the Fortran's symmetric test, and it is required because pass B evaluates ∇W(h_j) as well as ∇W(h_i).
+Every pair pass uses **one neighbour definition**, the symmetric criterion **d < max(κh_i, κh_j)**, self pair included. That covers pass A, pass B and the density initialiser. It is the reference Fortran code's symmetric test, and it is required because pass B evaluates ∇W(h_j) as well as ∇W(h_i).
 
 **The tree and the predicate.**
 - The BVH is built once per step over Owned and Ghost Particles. Each leaf stores only an index, and an `IndexableGetter` gives `Sphere{x_j, κh_j}`.

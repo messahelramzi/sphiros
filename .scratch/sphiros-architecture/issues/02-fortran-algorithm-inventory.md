@@ -1,4 +1,4 @@
-# Fortran algorithm inventory
+# Reference Fortran code algorithm inventory
 
 Type: research
 Status: resolved
@@ -6,13 +6,13 @@ Blocked by:
 
 ## Question
 
-Which SPH formulation does `/home/rawg/workspace/sphiros/comp_sph_fortran/source` actually implement? Cover: density scheme (summation vs. continuity), kernel function(s) and smoothing length handling, artificial viscosity form, internal-force discretisation, external forces, time integration scheme, neighbour search (kdtree2), Particle fields carried, and output formats. Cite file:line for each.
+Which SPH formulation does the reference Fortran code actually implement? Cover: density scheme (summation vs. continuity), kernel function(s) and smoothing length handling, artificial viscosity form, internal-force discretisation, external forces, time integration scheme, neighbour search (kdtree2), Particle fields carried, and output formats.
 
 ## Answer
 
-Full note: `research/fortran-algorithm-inventory.md` on local branch `research/fortran-algorithm-inventory` (commit a355000). It is never merged. `param.inc` and the reference data are in `comp_sph_fortran/run_directory.tar.gz`.
+The reference Fortran code is not distributed with SPHiros; its method and validation are published in Messahel & Zisis, *Smoothed particle hydrodynamics modeling of shocks*, chapters 10–13 of Khawaja & Moatamedi (eds.), *Multiphysics Modelling of Fluid-Particulate Systems*, Academic Press, 2020, pp. 285–356, ISBN 9780128183458; methodology: https://doi.org/10.1016/B978-0-12-818345-8.00011-1, validation: https://doi.org/10.1016/B978-0-12-818345-8.00012-3.
 
-The Fortran code is explicit, fully compressible, variable-h **grad-h SPH**. Every shipped example runs `sph_sol=2, pa_sph=4, skf=1, kd_coupling=.true.`.
+The reference Fortran code is explicit, fully compressible, variable-h **grad-h SPH**. Every example runs the compressible solver with the number-density discretisation and the Gaussian kernel.
 
 - **Density**: continuity equation in number-density form, dρ_i/dt = (m_i/Ω_i) Σ v_ij·∇W(h_i), with the Ω grad-h correction. Summation density is used only for an optional initialisation.
 - **Kernel and h**: Gaussian truncated at 3h, not renormalised. A cubic spline is also available. h = 1.2(m/ρ)^{1/d} is recomputed from the evolved ρ every step.
@@ -24,10 +24,10 @@ The Fortran code is explicit, fully compressible, variable-h **grad-h SPH**. Eve
 - **Neighbours**: kdtree2 fixed-radius search, rebuilt every step, symmetric test (d < κh_i or d < κh_j).
 - **Boundaries**: mirror ghosts on planes.
 - **MPI**: replicated data plus `MPI_ALLREDUCE`.
-- **EOS**: hard-wired by itype (1 = JWL, 2 = stiffened gas).
+- **EOS**: hard-wired by material type (JWL or stiffened gas).
 - **Output**: LS-DYNA d3plot using Intel-only `FORM='BINARY'`.
 
-**Defects**: the note's §15 lists 12, for example `pa_sph=3` divides by velocity, input velocities are zeroed after reading, and the Monaghan energy term is missing its ½ factor. It is unknown which source state produced the shipped results.
+**Defects**: 12 were found (spec §12), for example its inverse-volume discretisation divides by velocity, input velocities are zeroed after reading, and the Monaghan energy term is missing its ½ factor. It is unknown which source state produced its archived results.
 
-**Validation assets** in the tarball: SPH result profiles, exact solutions, LS-DYNA ALE reference runs.
+**Validation** (the citation's chapter 12): SPH result profiles, exact solutions, LS-DYNA ALE reference runs.
 

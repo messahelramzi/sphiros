@@ -7,7 +7,7 @@ Assignee: Ramzi MESSAHEL
 
 ## Question
 
-What are SPHiros's modules and extension points, and what is the call sequence of one time step (neighbour search → density → EOS → forces/material model → integration → output)? Who owns the loop and which way do dependencies point? Use the Fortran call graph (`comp_sph_fortran/source/sph_solver.f90` etc.) as reference only.
+What are SPHiros's modules and extension points, and what is the call sequence of one time step (neighbour search → density → EOS → forces/material model → integration → output)? Who owns the loop and which way do dependencies point? Use the reference Fortran code's call graph as reference only.
 
 ## Answer
 
@@ -29,7 +29,7 @@ Resolved by grilling on 2026-12-23. The ADR is `docs/adr/0001-two-pass-callback-
 2. EOS on owned Particles (per Particle, per Part). Ghost Particles never evaluate an EOS.
 3. ghost refresh, a single seam with two providers (mirror boundary, MPI halo). Ghosts carry ρ, u, h, p and c.
 4. build the BVH over owned and ghost Particles, once per step
-5. **Pass A**, an ArborX pure callback: accumulate Ω_i and dρ_i/dt (and later ∇v_i for solids). Two passes are needed because Ω_j is read in pass B (`int_force.f90:89`).
+5. **Pass A**, an ArborX pure callback: accumulate Ω_i and dρ_i/dt (and later ∇v_i for solids). Two passes are needed because Ω_j is read in pass B (as in the reference Fortran code).
 6. finish Ω (per Particle), then a second ghost refresh carrying Ω (and later ∇v)
 7. Material model, per Particle: stress. For Euler, σ = −pI with no deviatoric part. The EOS and the material model are distinct, ordered stages.
 8. **Pass B**, an ArborX pure callback: momentum, energy, Price/Zisis dissipation, and the minimum of h_i / v_sig,i for the CFL estimate

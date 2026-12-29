@@ -5,7 +5,9 @@ SPHiros
 for distributed, heterogeneous machines: MPI between nodes, Kokkos on each node, so the same sources
 run on CPUs (OpenMP) and GPUs (CUDA, HIP). It solves the Euler equations with a variable smoothing
 length and the grad-h correction, in one, two or three dimensions, for several materials at once,
-and is validated against exact solutions.
+and is validated against exact solutions. Its formulation and validation cases follow the
+:ref:`reference Fortran code <reference-fortran-code>` of Messahel and Zisis
+[MZ2020-methodology]_ [MZ2020-validation]_.
 
 .. figure:: validation/figures/sedov_2d_density.*
    :width: 45%
@@ -54,3 +56,4 @@ and is validated against exact solutions.
 
    developer/index
    api/index
+   references
