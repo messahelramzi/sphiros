@@ -31,6 +31,7 @@
 #include <type_traits>
 #include <vector>
 
+#include "common/profiling.hpp"
 #include "ghosts/mpi_check.hpp"
 #include "neighbour_search/distributed_search.hpp"
 #include "particles/field_rows.hpp"
@@ -95,6 +96,7 @@ class MPIHalo {
     /// store), with those the periodic images of `box` within `reach` of a face need. Collective over
     /// the communicator.
     void build(Particles<D>& particles, Real kappa, const detail::PeriodicBox& box = {}, Real reach = 0) {
+        const ProfilingRegion region("sphiros::MPIHalo::build");
         first_ghost_slot_ = particles.n_owned();
         if (size_ == 1) {
             n_recv_total_ = 0;
@@ -108,6 +110,7 @@ class MPIHalo {
 
     /// Halo point 2: Ω (and ∇v) of the MPI ghosts of the last build, in place.
     void update(Particles<D>& particles) {
+        const ProfilingRegion region("sphiros::MPIHalo::update");
         if (size_ == 1) return;
         if (particles.n_owned() != first_ghost_slot_ || particles.n_ghost() < n_recv_total_)
             throw std::logic_error("MPIHalo::update: the store changed since halo point 1");
@@ -121,6 +124,7 @@ class MPIHalo {
     /// Halo point 1's set-up: which remote Particles this rank needs, sent to their owners as their
     /// send-lists (counts by MPI_Alltoall, indices by MPI_Alltoallv), and the receive layout.
     void buildSendLists(const Particles<D>& particles, Real kappa, const detail::PeriodicBox& box, Real reach) {
+        const ProfilingRegion region("sphiros::MPIHalo::buildSendLists");
         const Kokkos::View<RemoteKey*> keys = remoteNeighbours<D>(particles, kappa, comm_, box, reach);
         const auto host_keys = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, keys);
         recv_counts_.assign(size_, 0);
@@ -170,6 +174,7 @@ class MPIHalo {
     /// Packs the fields of halo point `point` for the send-lists, exchanges them with the neighbour ranks
     /// and unpacks them into the ghost slots.
     void exchange(Particles<D>& particles, HaloPoint point) {
+        const ProfilingRegion region("sphiros::MPIHalo::exchange");
         const auto selected = [&](const FieldDescriptor& field) {
             return field.halo == point && particles.allocated(field.group);
         };

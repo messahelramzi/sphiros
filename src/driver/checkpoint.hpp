@@ -33,6 +33,7 @@
 #include <utility>
 #include <vector>
 
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "driver/decomposition.hpp"
 #include "driver/prefix_directory.hpp"
@@ -107,6 +108,7 @@ class CheckpointWriter {
     /// Writes the checkpoint of `particles` at `clock` and removes the oldest beyond `keep`. Returns its
     /// path. Collective over `comm`.
     std::string write(const Particles<D>& particles, const Clock& clock) {
+        const ProfilingRegion region("sphiros::CheckpointWriter::write");
         detail::refuseEvolvedStress(particles.options());
         const std::string file = path(clock.step);
         io::StepInfo info{clock.time, clock.step, units_, {}};
@@ -195,6 +197,7 @@ struct Restored {
 /// not a checkpoint of this dimension or lacks a field. Every rank reads; no communication.
 template <int D>
 Restored<D> readCheckpoint(const std::string& path, const ParticleOptions& options, MPI_Comm comm) {
+    const ProfilingRegion region("sphiros::readCheckpoint");
     detail::refuseEvolvedStress(options);
     int rank = 0, ranks = 1;
     MPI_Comm_rank(comm, &rank);

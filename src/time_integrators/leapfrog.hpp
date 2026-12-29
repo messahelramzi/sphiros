@@ -21,6 +21,7 @@
 #include <utility>
 
 #include "common/choices.hpp"
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "particles/particles.hpp"
 
@@ -101,6 +102,7 @@ class Leapfrog {
     /// estimate. Returns that evaluation's stats.
     template <RateEvaluation<D> Solver>
     auto start(Particles<D>& particles, Solver& solver, Clock& clock) {
+        const ProfilingRegion region("sphiros::Leapfrog::start");
         if (particles.allocated(FieldGroup::EvolvedStress))
             throw std::logic_error("Leapfrog: evolved stress is not integrated yet (solids, after Sod)");
         const auto n = std::make_pair(std::size_t(0), particles.n_owned());
@@ -114,6 +116,7 @@ class Leapfrog {
     /// Predict fⁿ from f^{n−½} and the previous rates, project(predict), and evaluate the rates at tⁿ.
     template <RateEvaluation<D> Solver>
     auto evaluate(Particles<D>& particles, Solver& solver, const Clock& clock) {
+        const ProfilingRegion region("sphiros::Leapfrog::evaluate");
         Kokkos::parallel_for("sphiros::Leapfrog::predict", static_cast<int>(particles.n_owned()),
                              detail::Kick<D>{particles.rho, particles.u, particles.v, particles.rho_half,
                                              particles.u_half, particles.drhodt, particles.dudt, particles.v_half,
@@ -126,6 +129,7 @@ class Leapfrog {
     /// dt_previous. The Driver moves time and step on.
     template <RateEvaluation<D> Solver>
     void advance(Particles<D>& particles, Solver& solver, Clock& clock, Real dt) {
+        const ProfilingRegion region("sphiros::Leapfrog::advance");
         const int n = static_cast<int>(particles.n_owned());
         Kokkos::parallel_for("sphiros::Leapfrog::update", n,
                              detail::Kick<D>{particles.rho, particles.u, particles.v, particles.rho_half,

@@ -36,6 +36,7 @@
 
 #include "common/choices.hpp"
 #include "common/dissipation.hpp"
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "common/tensors.hpp"
 #include "common/type_table.hpp"
@@ -459,6 +460,7 @@ class SpatialSolver {
     /// One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,
     /// dv/dt, du/dt of the Owned Particles, and rebuilds the ghosts.
     RateStats computeRates(Particles<D>& particles) {
+        const ProfilingRegion region("sphiros::SpatialSolver::computeRates");
         // A host branch, once per evaluation: the gradient group's passes are separate instantiations,
         // so an Euler store runs exactly the device code it always did (G-02).
         if (particles.allocated(FieldGroup::Gradient)) return evaluate<true>(particles);
@@ -469,6 +471,7 @@ class SpatialSolver {
     /// knows neither), when the store has the thermo group: the output writes them right after. The
     /// store is const as the observers see it; the fields are written through their View handles.
     void fillThermoState(const Particles<D>& particles) const {
+        const ProfilingRegion region("sphiros::SpatialSolver::fillThermoState");
         if (!particles.allocated(FieldGroup::Thermo)) return;
         Kokkos::parallel_for("sphiros::SpatialSolver::thermo_state", static_cast<int>(particles.n_owned()),
                              detail::ThermoStateStage{particles.rho, particles.u, particles.part_id,
@@ -495,24 +498,29 @@ class SpatialSolver {
         ghosts_.haloPointOne(particles, Kernel::kappa);
         search_.build(particles, Kernel::kappa);
 
-        Kokkos::deep_copy(Kokkos::subview(particles.omega, std::make_pair(0, n_owned)), 0);
-        Kokkos::deep_copy(Kokkos::subview(particles.drhodt, std::make_pair(0, n_owned)), 0);
-        if constexpr (Gradient)
-            Kokkos::deep_copy(Kokkos::subview(particles.grad_v, std::make_pair(0, n_owned), Kokkos::ALL, Kokkos::ALL), 0);
-        search_.forEachPair(detail::PassA<D, Kernel, Disc, Gradient>{Kernel{}, particles.v, particles.h, particles.mass,
-                                                                     particles.rho, particles.omega, particles.drhodt,
-                                                                     particles.grad_v});
+        {
+            const ProfilingRegion pass_a("sphiros::SpatialSolver::computeRates::pass_a");
+            Kokkos::deep_copy(Kokkos::subview(particles.omega, std::make_pair(0, n_owned)), 0);
+            Kokkos::deep_copy(Kokkos::subview(particles.drhodt, std::make_pair(0, n_owned)), 0);
+            if constexpr (Gradient)
+                Kokkos::deep_copy(
+                    Kokkos::subview(particles.grad_v, std::make_pair(0, n_owned), Kokkos::ALL, Kokkos::ALL), 0);
+            search_.forEachPair(detail::PassA<D, Kernel, Disc, Gradient>{
+                Kernel{}, particles.v, particles.h, particles.mass, particles.rho, particles.omega, particles.drhodt,
+                particles.grad_v});
 
-        if (vsig_.extent(0) < static_cast<std::size_t>(n_owned))
-            Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), vsig_, n_owned);
-        Kokkos::parallel_for("sphiros::SpatialSolver::finish_pass_a", n_owned,
-                             detail::FinishPassA<D, Disc, Gradient>{particles.mass, particles.rho, particles.h,
-                                                                    particles.p, particles.omega, particles.drhodt,
-                                                                    particles.dudt, vsig_, particles.dvdt,
-                                                                    particles.grad_v});
+            if (vsig_.extent(0) < static_cast<std::size_t>(n_owned))
+                Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), vsig_, n_owned);
+            Kokkos::parallel_for("sphiros::SpatialSolver::finish_pass_a", n_owned,
+                                 detail::FinishPassA<D, Disc, Gradient>{particles.mass, particles.rho, particles.h,
+                                                                        particles.p, particles.omega, particles.drhodt,
+                                                                        particles.dudt, vsig_, particles.dvdt,
+                                                                        particles.grad_v});
+        }
         ghosts_.haloPointTwo(particles);
 
         if constexpr (Gradient) {
+            const ProfilingRegion stress("sphiros::SpatialSolver::computeRates::stress");
             using Stage7 = detail::MaterialStress<D>;
             const Stage7 stage7{particles.rho, particles.p, particles.part_id, particles.grad_v,
                                 part_model_, config_.material_models, particles.sigma_dev, particles.dudt};
@@ -523,11 +531,15 @@ class SpatialSolver {
                                  Kokkos::RangePolicy<typename Stage7::Ghost>(n_owned, n_total), stage7);
         }
 
-        search_.forEachPair(detail::PassB<D, Kernel, Disc, Gradient>{
-            Kernel{}, particles.mass, particles.rho, particles.h, particles.p, particles.c, particles.u, particles.omega,
-            particles.v, particles.part_id, part_model_, config_.material_models, config_.dissipation, particles.dvdt,
-            particles.dudt, particles.drhodt, vsig_, particles.sigma_dev});
+        {
+            const ProfilingRegion pass_b("sphiros::SpatialSolver::computeRates::pass_b");
+            search_.forEachPair(detail::PassB<D, Kernel, Disc, Gradient>{
+                Kernel{}, particles.mass, particles.rho, particles.h, particles.p, particles.c, particles.u,
+                particles.omega, particles.v, particles.part_id, part_model_, config_.material_models,
+                config_.dissipation, particles.dvdt, particles.dudt, particles.drhodt, vsig_, particles.sigma_dev});
+        }
 
+        const ProfilingRegion dt_bounds("sphiros::SpatialSolver::computeRates::dt_bounds");
         RateStats stats{detail::minHOverVsig(particles.h, vsig_, n_owned)};
         if constexpr (Gradient)
             stats.viscous_dt = detail::minViscousDt(particles.h, particles.rho, particles.part_id, part_model_,

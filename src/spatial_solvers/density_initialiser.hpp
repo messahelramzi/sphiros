@@ -21,6 +21,7 @@
 #include <string>
 #include <utility>
 
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "common/tensors.hpp"
 #include "common/type_table.hpp"
@@ -113,6 +114,7 @@ inline Real singleRankMax(Real local) { return local; }
 template <int D, class Kernel, Discretisation Disc, template <int> class Search = BVHSearch>
 int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& config, const DensitySummation& options,
                       const std::function<Real(Real)>& global_max = detail::singleRankMax) {
+    const ProfilingRegion region("sphiros::initialiseDensity");
     const int n = static_cast<int>(particles.n_owned());
     // Agreed over ranks before any collective, so a bad rank does not leave the others waiting.
     if (global_max(detail::countBadPartIds(particles.part_id, particles.n_owned(), config.part_eos.size())) > 0)

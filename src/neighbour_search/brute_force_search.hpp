@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <stdexcept>
 
+#include "common/profiling.hpp"
 #include "neighbour_search/pair_geometry.hpp"
 #include "particles/particles.hpp"
 
@@ -43,6 +44,7 @@ class BruteForceSearch {
     /// Records the Particles' positions and supports κh. Call after h is updated (spec §5); like
     /// BVHSearch it keeps the x and h Views, so rebuild after ensureCapacity or a permutation.
     void build(const Particles<D>& particles, Real kappa) {
+        const ProfilingRegion region("sphiros::BruteForceSearch::build");
         if (particles.size() > static_cast<std::size_t>(INT_MAX))
             throw std::length_error("BruteForceSearch: more than INT_MAX Particles on one rank");
         x_       = particles.x;
@@ -55,6 +57,7 @@ class BruteForceSearch {
     /// f(i, j, x_ij, r²) for every Owned i and every neighbour j, self included; f writes only to i.
     template <class F>
     void forEachPair(const F& f) const {
+        const ProfilingRegion region("sphiros::BruteForceSearch::forEachPair");
         Kokkos::parallel_for("sphiros::BruteForceSearch::forEachPair", n_owned_,
                              detail::BruteForcePairs<D, F>{x_, h_, kappa_, static_cast<int>(n_total_), f});
     }

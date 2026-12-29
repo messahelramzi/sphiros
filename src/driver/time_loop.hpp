@@ -24,6 +24,7 @@
 #include <type_traits>
 #include <vector>
 
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "input/simulation_input.hpp"
 #include "particles/particles.hpp"
@@ -101,6 +102,7 @@ void recordBounds(Clock& clock, const Stats& stats, MPI_Comm comm) {
 template <int D, class Solver>
 Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeIntegration& time,
                   const std::vector<Observer<D>>& observers, MPI_Comm comm, std::optional<Clock> resume = std::nullopt) {
+    const ProfilingRegion region("sphiros::runTimeLoop");
     Leapfrog<D> leapfrog;
     Clock clock;
     if (resume) {
@@ -109,8 +111,10 @@ Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeInte
         detail::recordBounds(clock, leapfrog.start(particles, solver, clock), comm);
     }
     for (bool observe = !resume;; observe = true) {
-        if (observe)
+        if (observe) {
+            const ProfilingRegion observing("sphiros::runTimeLoop::observe");
             for (const auto& o : observers) o.observe(particles, clock);
+        }
         if ((time.max_steps && clock.step >= *time.max_steps) || time.end_time - clock.time <= 1e-12 * time.end_time)
             break;
         Real target = time.end_time;
@@ -124,6 +128,7 @@ Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeInte
         if (!(clock.time + dt > clock.time))
             throw std::runtime_error("time loop: dt = " + std::to_string(dt) + " no longer advances t = " +
                                      std::to_string(clock.time));
+        const ProfilingRegion step("sphiros::runTimeLoop::step");
         leapfrog.advance(particles, solver, clock, dt);
         clock.time = lands ? target : clock.time + dt;
         clock.step += 1;

@@ -26,6 +26,7 @@
 #include <type_traits>
 #include <vector>
 
+#include "common/profiling.hpp"
 #include "driver/checkpoint.hpp"
 #include "driver/command_line.hpp"
 #include "driver/decomposition.hpp"
@@ -90,9 +91,11 @@ sphiros::input::CheckpointConfig checkpointConfig(const sphiros::input::Simulati
 /// and creates the initial Particles; at a restart every rank reads its block of the checkpoint.
 void startUp(const sphiros::driver::CommandLine& cl, int rank) {
     using namespace sphiros;
+    const ProfilingRegion region("sphiros::startUp");
     const input::SimulationInput in = input::parseFile(cl.input);
     std::optional<PointCloud> cloud;
     agreeOnFailure([&] {
+        const ProfilingRegion reading("sphiros::startUp::read_source");
         if (rank == 0 && in.file_source && !cl.restart) cloud = io::readVTKHDF(in.file_source->path);
     });
 
@@ -101,6 +104,7 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
         Particles<D> particles(0, input::particleOptions(in));
         std::optional<Clock> resume;  // the checkpoint's clock at a restart
         agreeOnFailure([&] {
+            const ProfilingRegion creating("sphiros::startUp::initial_particles");
             if (cl.restart) {
                 Restored<D> restored = readCheckpoint<D>(*cl.restart, input::particleOptions(in), MPI_COMM_WORLD);
                 particles            = std::move(restored.particles);

@@ -35,6 +35,7 @@
 
 #include "common/choices.hpp"
 #include "common/plane_pair.hpp"
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "common/tensors.hpp"
 #include "particles/particles.hpp"
@@ -315,6 +316,7 @@ class MirrorGhosts {
     /// Halo point 1: appends mirror ghosts of every Particle in [0, size()) within κh_max of a plane,
     /// carrying the halo-point-1 fields. Grows the store as needed.
     void build(Particles<D>& particles, Real kappa) {
+        const ProfilingRegion region("sphiros::MirrorGhosts::build");
         const std::size_t n_src = particles.size();
         first_                  = n_src;
         Real h_max              = 0;
@@ -370,6 +372,7 @@ class MirrorGhosts {
     /// Halo point 2: Ω (and ∇v, reflected) of every mirror ghost from its source, after the sources
     /// (Owned and MPI Ghost Particles) are up to date.
     void update(Particles<D>& particles) const {
+        const ProfilingRegion region("sphiros::MirrorGhosts::update");
         if (first_ + source_.extent(0) != particles.size())
             throw std::logic_error("MirrorGhosts::update: the store changed since halo point 1");
         copyHaloFields(particles, HaloPoint::Two);

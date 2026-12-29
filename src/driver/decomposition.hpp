@@ -27,6 +27,7 @@
 #include <utility>
 #include <vector>
 
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "ghosts/mpi_check.hpp"
 #include "particles/field_rows.hpp"
@@ -107,6 +108,7 @@ void exchangeRows(const V& view, const std::vector<int>& send_rows, const std::v
 /// every rank otherwise).
 template <int D>
 void partition(Particles<D>& particles, MPI_Comm comm) {
+    const ProfilingRegion region("sphiros::partition");
     using detail::checkMPI;
     int rank = 0, size = 1;
     checkMPI(MPI_Comm_rank(comm, &rank), "partition", "MPI_Comm_rank");

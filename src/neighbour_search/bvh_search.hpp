@@ -19,6 +19,7 @@
 #include <stdexcept>
 #include <type_traits>
 
+#include "common/profiling.hpp"
 #include "neighbour_search/pair_geometry.hpp"
 #include "particles/particles.hpp"
 
@@ -154,6 +155,7 @@ class BVHSearch {
     /// Predicate sorting is left at ArborX's default; turning it off for (Part, cell)-sorted Particles
     /// is performance tuning.
     void build(const Particles<D>& particles, Real kappa) {
+        const ProfilingRegion region("sphiros::BVHSearch::build");
         if (particles.size() > static_cast<std::size_t>(INT_MAX))
             throw std::length_error("BVHSearch: more than INT_MAX Particles on one rank");
         leaf_    = detail::LeafSphere<D>{particles.x, particles.h, kappa};
@@ -164,6 +166,7 @@ class BVHSearch {
     /// f(i, j, x_ij, r²) for every Owned i and every neighbour j, self included; f writes only to i.
     template <class F>
     void forEachPair(const F& f) const {
+        const ProfilingRegion region("sphiros::BVHSearch::forEachPair");
         if (n_owned_ == 0) return;
         tree_.query(Kokkos::DefaultExecutionSpace{}, detail::OwnedQueries<D>{leaf_, n_owned_},
                     detail::PairCallback<D, F>{leaf_.x, f});

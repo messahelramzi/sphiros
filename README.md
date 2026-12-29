@@ -18,7 +18,7 @@ sphiros
 ├── .github/workflows/            # CI: deploy.yml (build, tests, docs), ci-backends.yml, gpu.yml, sycl-nightly.yml
 ├── ci/                           # CI helper scripts (GPU tests, dependency installs)
 ├── cmake/                        # CMake modules (dependencies, Kokkos checks, coverage, forbidden includes)
-├── config/                       # Spack environments (dev, CI, CUDA, HIP) and the PDI recipe overlay
+├── config/                       # Spack environments (dev, CI, CUDA, HIP, Kokkos Tools) and the PDI recipe overlay
 ├── docs/                         # Sphinx + Doxygen documentation, ADRs, coding standards
 ├── examples/                     # Input files
 │   ├── sod.yaml                  # Sod shock tube (1D)
@@ -161,6 +161,18 @@ cmake --build build --target doc_pdf   # PDF:  build/docs/latex/sphiros.pdf
 ```
 Warnings are errors. See `docs/developer/documentation.rst` for how the documentation is organised.
 The published documentation is at [https://messahelramzi.github.io/sphiros/docs/](https://messahelramzi.github.io/sphiros/docs/).
+
+## Profiling
+
+Every kernel is labelled and every phase opens a Kokkos Tools region (`src/common/profiling.hpp`), so
+the [Kokkos Tools](https://github.com/kokkos/kokkos-tools) show where the time goes, phase by phase.
+Install them in their own Spack environment and load one at run time:
+```bash
+spack env create sphiros-tools config/spack-tools.yaml && spack -e sphiros-tools install
+T=$(spack -e sphiros-tools location --env)/.spack-env/view/lib
+mpiexec -n 4 sphiros examples/sedov_2d.yaml --kokkos-tools-libs=$T/libkp_space_time_stack.so
+```
+See `docs/developer/profiling.rst` for the region tree and the naming rules.
 
 ## Building coverage report
 

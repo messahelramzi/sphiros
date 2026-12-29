@@ -12,6 +12,7 @@
 #include <type_traits>
 #include <utility>
 
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "particles/field_descriptors.hpp"
 
@@ -206,6 +207,7 @@ class Particles : public ParticleFields<D> {
     /// max(n, kGrowthFactor × capacity) and keeping their contents. Never shrinks.
     /// Host only: call at a step boundary or the start of a ghost refresh, never inside a kernel.
     void ensureCapacity(std::size_t n) {
+        const ProfilingRegion region("sphiros::Particles::ensureCapacity");
         if (n <= capacity_) return;
         const auto grown = static_cast<std::size_t>(kGrowthFactor * static_cast<double>(capacity_));
         capacity_        = std::max(n, grown);
@@ -222,6 +224,7 @@ class Particles : public ParticleFields<D> {
     /// together (cross-step fields and rates included). perm must be a permutation of [0, n_owned).
     /// Ghost slots are left as they are; call at a step boundary, before the next ghost refresh.
     void permute(const Kokkos::View<const int*>& perm) {
+        const ProfilingRegion region("sphiros::Particles::permute");
         if (perm.extent(0) != n_owned_)
             throw std::invalid_argument("Particles::permute: perm must have n_owned entries");
         forEachField([&](const FieldDescriptor& field, auto& view) {

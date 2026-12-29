@@ -4,8 +4,9 @@
 ///
 ///  - Leaves are the Owned Particles of every rank, Sphere{x_j, κh_j}, each valued by its (owner rank,
 ///    local index) packed into one 64-bit integer (PairValueIndex needs an integral index).
-///  - Each Owned Particle queries with SymmetricSphere{x_i, κh_i}: the same exact criterion
-///    d < max(κh_i, κh_j) as the local BVH (bvh_search.hpp).
+///  - Each Owned Particle that can reach another rank (boundaryQueries) queries with
+///    SymmetricSphere{x_i, κh_i}: the same exact criterion d < max(κh_i, κh_j) as the local BVH
+///    (bvh_search.hpp).
 ///  - With periodic axes, each Owned Particle within `reach` of a periodic face also queries at each of
 ///    its images' positions (x_i shifted by ±L, common/periodic.hpp), so this rank receives the remote
 ///    Particles its periodic images need.
@@ -26,7 +27,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <stdexcept>
+#include <type_traits>
 #include <utility>
+#include <vector>
 
 #include "common/periodic.hpp"
 #include "neighbour_search/bvh_search.hpp"
@@ -127,6 +130,83 @@ Kokkos::View<SymmetricSphere<D>*> periodicQueries(const Particles<D>& particles,
     return spheres;
 }
 
+/// The query spheres of the Owned Particles that can have a neighbour on another rank: those whose
+/// sphere {x_i, κh_i} meets another rank's bounding box of leaf spheres {x_j, κh_j}. A match on rank r
+/// needs exactly that (it is the test the distributed tree routes a query by: a match d < max(κh_i,
+/// κh_j) puts x_i inside leaf j's sphere or x_j inside query i's, either way within κh_i of r's box), so
+/// querying only these finds the same remote matches. Without the filter every Owned Particle queried
+/// its own rank too, which found every local pair each step only to drop it (half the run in the 2D
+/// Sedov example on 4 ranks). The test is widened by a relative 1e-12: an extra query changes nothing,
+/// a missed one would. Collective over `comm`.
+template <int D>
+Kokkos::View<SymmetricSphere<D>*> boundaryQueries(const Particles<D>& particles, Real kappa, MPI_Comm comm) {
+    static_assert(std::is_same_v<Real, double>, "the boxes are gathered as MPI_DOUBLE");
+    const int n                           = static_cast<int>(particles.n_owned());
+    const Kokkos::View<const Real* [D]> x = particles.x;
+    const Kokkos::View<const Real*> h     = particles.h;
+    // This rank's box of leaf spheres, [lo_0, hi_0, lo_1, hi_1, ...]; empty (lo > hi) without Particles.
+    std::vector<Real> mine(2 * D);
+    for (int a = 0; a < D; ++a) {
+        Kokkos::parallel_reduce(
+            "sphiros::boundaryQueries::low", n,
+            KOKKOS_LAMBDA(const int i, Real& lo) { lo = Kokkos::min(lo, x(i, a) - kappa * h(i)); },
+            Kokkos::Min<Real>(mine[2 * a]));
+        Kokkos::parallel_reduce(
+            "sphiros::boundaryQueries::high", n,
+            KOKKOS_LAMBDA(const int i, Real& hi) { hi = Kokkos::max(hi, x(i, a) + kappa * h(i)); },
+            Kokkos::Max<Real>(mine[2 * a + 1]));
+    }
+    int rank = 0, ranks = 1;
+    MPI_Comm_rank(comm, &rank);
+    MPI_Comm_size(comm, &ranks);
+    std::vector<Real> all(static_cast<std::size_t>(2 * D * ranks));
+    MPI_Allgather(mine.data(), 2 * D, MPI_DOUBLE, all.data(), 2 * D, MPI_DOUBLE, comm);
+    for (int a = 0; a < D; ++a) {  // this rank's own box never needs a query: make it empty
+        all[2 * D * rank + 2 * a]     = Kokkos::Experimental::infinity_v<Real>;
+        all[2 * D * rank + 2 * a + 1] = -Kokkos::Experimental::infinity_v<Real>;
+    }
+    Kokkos::View<Real**, Kokkos::LayoutRight> boxes(Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::boundaryQueries::boxes"),
+                               ranks, 2 * D);
+    Kokkos::deep_copy(boxes, Kokkos::View<const Real**, Kokkos::LayoutRight, Kokkos::HostSpace, Kokkos::MemoryUnmanaged>(
+                                 all.data(), ranks, 2 * D));
+
+    // 1 where Particle i's sphere meets another rank's box: squared distance to the box within (κh_i)².
+    const auto meets = KOKKOS_LAMBDA(const int i) {
+        const Real r  = kappa * h(i) * (1 + Real(1e-12));
+        Real any      = 0;
+        for (int q = 0; q < ranks; ++q) {
+            Real d2 = 0;
+            for (int a = 0; a < D; ++a) {
+                const Real below = Kokkos::max(boxes(q, 2 * a) - x(i, a), Real(0));
+                const Real above = Kokkos::max(x(i, a) - boxes(q, 2 * a + 1), Real(0));
+                d2 += below * below + above * above;
+            }
+            // An empty box (lo = +∞) gives d2 = ∞, never within reach.
+            any = Kokkos::max(any, Real(d2 <= r * r));
+        }
+        return any;
+    };
+    Kokkos::View<int*> slot(Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::boundaryQueries::slot"), n);
+    int total = 0;
+    Kokkos::parallel_scan(
+        "sphiros::boundaryQueries::count", n,
+        KOKKOS_LAMBDA(const int i, int& running, const bool final) {
+            if (final) slot(i) = running;
+            running += static_cast<int>(meets(i));
+        },
+        total);
+    Kokkos::View<SymmetricSphere<D>*> spheres(
+        Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::boundaryQueries::spheres"), total);
+    Kokkos::parallel_for(
+        "sphiros::boundaryQueries::spheres", n, KOKKOS_LAMBDA(const int i) {
+            if (meets(i) == 0) return;  // the one data-dependent write
+            ArborX::Point<D, Real> c;
+            for (int a = 0; a < D; ++a) c[a] = x(i, a);
+            spheres(slot(i)) = SymmetricSphere<D>{c, kappa * h(i)};
+        });
+    return spheres;
+}
+
 /// The matches of `values` on other ranks than `rank`, sorted and unique.
 template <class Values>
 Kokkos::View<RemoteKey*> remoteKeys(const Values& values, int rank) {
@@ -176,7 +256,7 @@ Kokkos::View<RemoteKey*> remoteNeighbours(const Particles<D>& particles, Real ka
                                                             detail::OwnedLeaves<D>{leaf, particles.n_owned(), rank});
     Kokkos::View<Value*, MemorySpace> values("sphiros::remoteNeighbours::values", 0);
     Kokkos::View<int*, MemorySpace> offsets("sphiros::remoteNeighbours::offsets", 0);
-    tree.query(space, detail::OwnedQueries<D>{leaf, particles.n_owned()}, values, offsets);
+    tree.query(space, detail::SphereQueries<D>{detail::boundaryQueries<D>(particles, kappa, comm)}, values, offsets);
     if (box.count == 0) return detail::remoteKeys(values, rank);
 
     const auto shifted = detail::periodicQueries<D>(particles, kappa, box, reach);

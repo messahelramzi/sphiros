@@ -90,6 +90,10 @@ _Avoid_: Cyclic boundary, wrap-around
 The contribution that one neighbouring Particle j makes to the rates of a Particle i, through the kernel. Each pair interaction updates only Particle i.
 _Avoid_: Bond, link, contact
 
+**Profiling region**:
+A named span of a run, one per phase (a step, a rate evaluation, its passes, a halo exchange), that the Kokkos Tools report the time of; regions nest, and each holds the labelled kernels it ran. Opened with `ProfilingRegion`.
+_Avoid_: Timer, section, scope
+
 **Time step**:
 One advance of every owned Particle from time t to t + dt.
 _Avoid_: Iteration, cycle, increment

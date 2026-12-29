@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "common/periodic.hpp"
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "common/tensors.hpp"
 #include "ghosts/mirror_ghosts.hpp"
@@ -41,6 +42,7 @@ class PeriodicGhosts {
 
     /// Wraps the Owned positions into their ranges along every periodic axis.
     void wrap(Particles<D>& particles) const {
+        const ProfilingRegion region("sphiros::PeriodicGhosts::wrap");
         if (!active()) return;
         const auto box                 = box_;
         const Kokkos::View<Real* [D]> x = particles.x;
@@ -57,6 +59,7 @@ class PeriodicGhosts {
     /// face, carrying the halo-point-1 fields. Throws std::runtime_error if a range is shorter than
     /// 2·reach (a Particle would see both a neighbour and its image).
     void build(Particles<D>& particles, Real reach) {
+        const ProfilingRegion region("sphiros::PeriodicGhosts::build");
         first_ = particles.size();
         if (!active()) return;
         for (int k = 0; k < box_.count; ++k)
@@ -107,6 +110,7 @@ class PeriodicGhosts {
 
     /// Halo point 2: Ω (and ∇v) of every image from its source, unchanged.
     void update(Particles<D>& particles) const {
+        const ProfilingRegion region("sphiros::PeriodicGhosts::update");
         if (first_ + source_.extent(0) > particles.size())
             throw std::logic_error("PeriodicGhosts::update: the store changed since halo point 1");
         copyHaloFields(particles, HaloPoint::Two);

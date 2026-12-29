@@ -164,6 +164,55 @@ void expectTwoParticles1D() {
 }
 
 TEST(Rates, TwoParticlesMatchTheReferenceWithTheBVH) { expectTwoParticles1D<BVHSearch>(); }
+
+// ---- Profiling regions: what a Kokkos Tool sees of one rate evaluation --------------------------------
+std::vector<std::string> g_regions;  // the open regions' names, pushed and popped
+std::vector<std::string> g_entered;  // every region pushed, "<depth> <name>", in order
+
+void pushRegion(const char* name) {
+    g_entered.push_back(std::to_string(g_regions.size()) + " " + name);
+    g_regions.emplace_back(name);
+}
+void popRegion() {
+    ASSERT_FALSE(g_regions.empty()) << "a region popped that was never pushed";
+    g_regions.pop_back();
+}
+
+TEST(Rates, AToolSeesEachStageAsANestedRegion) {
+    Particles<1> p = makeParticles<1>(kPair1D);
+    SpatialSolver<1, CubicSpline, kND, BVHSearch> solver(twoGases<1>());
+    g_regions.clear();
+    g_entered.clear();
+    Kokkos::Tools::Experimental::set_push_region_callback(pushRegion);
+    Kokkos::Tools::Experimental::set_pop_region_callback(popRegion);
+    solver.computeRates(p);
+    Kokkos::Tools::Experimental::set_push_region_callback(nullptr);
+    Kokkos::Tools::Experimental::set_pop_region_callback(nullptr);
+    EXPECT_TRUE(g_regions.empty()) << "unpopped: " << (g_regions.empty() ? "" : g_regions.back());
+    // SPHiros's stages, in order and nested; ArborX's own regions (its version's) sit inside the search's.
+    std::vector<std::string> ours;
+    for (const std::string& e : g_entered) {
+        if (e.find(" sphiros::") != std::string::npos) ours.push_back(e);
+        if (e.find(" ArborX::") != std::string::npos) EXPECT_GE(std::stoi(e), 2) << e;
+    }
+    const std::vector<std::string> expected = {
+        "0 sphiros::SpatialSolver::computeRates",
+        "1 sphiros::GhostRefresh::haloPointOne",
+        "2 sphiros::MPIHalo::build",  // one rank: no send lists, no exchange
+        "2 sphiros::MirrorGhosts::build",
+        "3 sphiros::Particles::ensureCapacity",
+        "1 sphiros::BVHSearch::build",
+        "1 sphiros::SpatialSolver::computeRates::pass_a",
+        "2 sphiros::BVHSearch::forEachPair",
+        "1 sphiros::GhostRefresh::haloPointTwo",
+        "2 sphiros::MPIHalo::update",
+        "2 sphiros::PeriodicGhosts::update",
+        "2 sphiros::MirrorGhosts::update",
+        "1 sphiros::SpatialSolver::computeRates::pass_b",
+        "2 sphiros::BVHSearch::forEachPair",
+        "1 sphiros::SpatialSolver::computeRates::dt_bounds"};
+    EXPECT_EQ(ours, expected);
+}
 TEST(Rates, TwoParticlesMatchTheReferenceWithBruteForce) { expectTwoParticles1D<BruteForceSearch>(); }
 
 // Particle 1 in Part 1 (also IdealGas γ = 1.4): without conductivity across Parts only du/dt changes.

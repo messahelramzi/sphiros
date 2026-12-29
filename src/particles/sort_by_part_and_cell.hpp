@@ -15,6 +15,7 @@
 #include <string>
 #include <vector>
 
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "particles/particles.hpp"
 
@@ -38,6 +39,7 @@ std::uint64_t morton(const std::uint32_t (&cell)[D], int bits) {
 /// keep their order. Host-side, at start-up only.
 template <int D>
 void sortByPartAndCell(Particles<D>& particles) {
+    const ProfilingRegion region("sphiros::sortByPartAndCell");
     constexpr int bits  = 21;
     static_assert(bits * D <= 64, "the Morton code must fit in 64 bits");
     const std::size_t n = particles.n_owned();

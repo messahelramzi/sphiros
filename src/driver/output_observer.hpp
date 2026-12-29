@@ -27,6 +27,7 @@
 #include <utility>
 #include <vector>
 
+#include "common/profiling.hpp"
 #include "common/real.hpp"
 #include "driver/prefix_directory.hpp"
 #include "driver/time_loop.hpp"
@@ -104,6 +105,7 @@ class OutputWriter {
     /// Writes the next file if one is due, and rank 0 rewrites the series index.
     void observe(const Particles<D>& particles, const Clock& clock) {
         if (!due(clock)) return;
+        const ProfilingRegion region("sphiros::OutputWriter::write");
         char index[16];
         std::snprintf(index, sizeof index, "_%06lld", static_cast<long long>(next_index_++));
         const std::string path = config_.prefix + index + ".vtkhdf";

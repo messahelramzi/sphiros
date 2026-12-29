@@ -15,6 +15,7 @@
 #include <mpi.h>
 
 #include "common/periodic.hpp"
+#include "common/profiling.hpp"
 #include "ghosts/mirror_ghosts.hpp"
 #include "ghosts/mpi_check.hpp"
 #include "ghosts/mpi_halo.hpp"
@@ -28,6 +29,7 @@ namespace detail {
 /// extended lambda in a private member function.
 template <int D>
 Real globalMaxH(const Particles<D>& particles, MPI_Comm comm) {
+    const ProfilingRegion region("sphiros::globalMaxH");
     static_assert(std::is_same_v<Real, double>, "the reduction sends MPI_DOUBLE");
     Real h_max                        = 0;
     const Kokkos::View<const Real*> h = particles.h;
@@ -67,6 +69,7 @@ class GhostRefresh {
     /// scratch, carrying m, part_id, global id, x, v, ρ, u, h, p, c (+ s, history). Call after the EOS
     /// on Owned Particles, before the tree is built. Collective over the communicator.
     void haloPointOne(Particles<D>& particles, Real kappa) {
+        const ProfilingRegion region("sphiros::GhostRefresh::haloPointOne");
         particles.setCounts(particles.n_owned(), 0);
         if (!periodic_.active()) {
             mpi_.build(particles, kappa);
@@ -82,6 +85,7 @@ class GhostRefresh {
 
     /// Halo point 2: updates Ω (and ∇v) in place on the ghosts of halo point 1, in the same order.
     void haloPointTwo(Particles<D>& particles) {
+        const ProfilingRegion region("sphiros::GhostRefresh::haloPointTwo");
         mpi_.update(particles);  // first: periodic and mirror ghosts may copy from MPI ghosts
         periodic_.update(particles);
         mirror_.update(particles);
