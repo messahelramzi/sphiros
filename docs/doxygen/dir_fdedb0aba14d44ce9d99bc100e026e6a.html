@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: common Directory Reference</title>
+<title>SPHIROS: common Directory Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -123,27 +123,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dir_fdedb0aba1
 <tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
 <tr class="memitem:choices_2Ehpp" id="r_choices_2Ehpp"><td class="memItemLeft"><a href="choices_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="choices_8hpp.html">choices.hpp</a></td></tr>
-<tr class="memdesc:choices_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">One-per-Simulation choices that are template parameters of the Spatial solver and the integrator (spec §4), and the per-plane mirror rule: <span class="tt">input</span> parses them, the start-up dispatch turns them into template arguments, and the device-side modules use them without including <span class="tt">input</span>. <br /></td></tr>
+<tr class="memdesc:choices_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">One-per-Simulation choices that are template parameters of the Spatial solver and the integrator, and the per-plane mirror rule: <span class="tt">input</span> parses them, the start-up dispatch turns them into template arguments, and the device-side modules use them without including <span class="tt">input</span>. <br /></td></tr>
 <tr class="memitem:dissipation_2Ehpp" id="r_dissipation_2Ehpp"><td class="memItemLeft"><a href="dissipation_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="dissipation_8hpp.html">dissipation.hpp</a></td></tr>
-<tr class="memdesc:dissipation_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Price/Zisis dissipation coefficients (spec §7.4): parsed by <span class="tt">input</span>, used by <span class="tt">spatial_solvers</span>. <br /></td></tr>
+<tr class="memdesc:dissipation_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Price/Zisis dissipation coefficients: parsed by <span class="tt">input</span>, used by <span class="tt">spatial_solvers</span>. <br /></td></tr>
 <tr class="memitem:extension_5Ftype_2Ehpp" id="r_extension_5Ftype_2Ehpp"><td class="memItemLeft"><a href="extension__type_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="extension__type_8hpp.html">extension_type.hpp</a></td></tr>
-<tr class="memdesc:extension__type_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requirements shared by every extension-type family (ADR 0004; DEV-02): trivially copyable (captured by value), derived from its CRTP base, a <span class="tt">name</span> and named scalar <span class="tt">params</span>, and constructible from the parameter values in declaration order. <br /></td></tr>
+<tr class="memdesc:extension__type_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requirements shared by every extension-type family (DEV-02): trivially copyable (captured by value), derived from its CRTP base, a <span class="tt">name</span> and named scalar <span class="tt">params</span>, and constructible from the parameter values in declaration order. <br /></td></tr>
 <tr class="memitem:params_2Ehpp" id="r_params_2Ehpp"><td class="memItemLeft"><a href="params_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="params_8hpp.html">params.hpp</a></td></tr>
-<tr class="memdesc:params_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Named scalar parameters of an extension type (ADR 0004). <br /></td></tr>
+<tr class="memdesc:params_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Named scalar parameters of an extension type. <br /></td></tr>
 <tr class="memitem:periodic_2Ehpp" id="r_periodic_2Ehpp"><td class="memItemLeft"><a href="periodic_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="periodic_8hpp.html">periodic.hpp</a></td></tr>
-<tr class="memdesc:periodic_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Periodic axes (ticket 19): the input's <span class="tt">boundaries.periodic</span>, and the device geometry the periodic ghost provider and the MPI halo share: which faces a point is near, and the shifts of its images. <br /></td></tr>
+<tr class="memdesc:periodic_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Periodic axes: the input's <span class="tt">boundaries.periodic</span>, and the device geometry the periodic ghost provider and the MPI halo share: which faces a point is near, and the shifts of its images. <br /></td></tr>
 <tr class="memitem:plane_5Fpair_2Ehpp" id="r_plane_5Fpair_2Ehpp"><td class="memItemLeft"><a href="plane__pair_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="plane__pair_8hpp.html">plane_pair.hpp</a></td></tr>
-<tr class="memdesc:plane__pair_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">How two mirror planes meet (spec §8), shared by <span class="tt">input</span> (which rejects oblique pairs at start-up) and <span class="tt">ghosts</span> (which combines orthogonal planes into corner, edge and vertex images). <br /></td></tr>
+<tr class="memdesc:plane__pair_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">How two mirror planes meet, shared by <span class="tt">input</span> (which rejects oblique pairs at start-up) and <span class="tt">ghosts</span> (which combines orthogonal planes into corner, edge and vertex images). <br /></td></tr>
 <tr class="memitem:profiling_2Ehpp" id="r_profiling_2Ehpp"><td class="memItemLeft"><a href="profiling_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="profiling_8hpp.html">profiling.hpp</a></td></tr>
 <tr class="memdesc:profiling_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Profiling regions for Kokkos Tools (space-time-stack, the kernel timer, ...): every phase of the program opens one named after it, so a tool attributes the labelled kernels, MPI waits and I/O to the phase that ran them. <br /></td></tr>
 <tr class="memitem:real_2Ehpp" id="r_real_2Ehpp"><td class="memItemLeft"><a href="real_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="real_8hpp.html">real.hpp</a></td></tr>
-<tr class="memdesc:real_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Floating-point type of every field and formula, fixed at build time (ADR 0003). <br /></td></tr>
+<tr class="memdesc:real_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Floating-point type of every field and formula, fixed at build time. <br /></td></tr>
 <tr class="memitem:tensors_2Ehpp" id="r_tensors_2Ehpp"><td class="memItemLeft"><a href="tensors_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="tensors_8hpp.html">tensors.hpp</a></td></tr>
-<tr class="memdesc:tensors_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Small per-point vector and tensor values for device code (spec §3): D-vectors, symmetric tensors in a fixed Voigt-like order, and the full D×D velocity gradient stored row-major. <br /></td></tr>
+<tr class="memdesc:tensors_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Small per-point vector and tensor values for device code: D-vectors, symmetric tensors in a fixed Voigt-like order, and the full D×D velocity gradient stored row-major. <br /></td></tr>
 <tr class="memitem:type_5Flist_2Ehpp" id="r_type_5Flist_2Ehpp"><td class="memItemLeft"><a href="type__list_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="type__list_8hpp.html">type_list.hpp</a></td></tr>
-<tr class="memdesc:type__list_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closed compile-time type lists (ADR 0004). <br /></td></tr>
+<tr class="memdesc:type__list_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closed compile-time type lists. <br /></td></tr>
 <tr class="memitem:type_5Ftable_2Ehpp" id="r_type_5Ftable_2Ehpp"><td class="memItemLeft"><a href="type__table_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="type__table_8hpp.html">type_table.hpp</a></td></tr>
-<tr class="memdesc:type__table_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model), captured by value into kernels (ADR 0002, ADR 0004). <br /></td></tr>
+<tr class="memdesc:type__table_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model), captured by value into kernels. <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

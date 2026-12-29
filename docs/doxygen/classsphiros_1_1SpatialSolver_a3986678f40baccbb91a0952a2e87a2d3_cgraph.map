@@ -1,5 +1,5 @@
 <map id="sphiros::SpatialSolver::computeRates" name="sphiros::SpatialSolver::computeRates">
-<area shape="rect" id="Node000001" title="One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,..." alt="" coords="5,72,168,112"/>
+<area shape="rect" id="Node000001" title="One rate evaluation at the current state: writes h, p, c, Ω and the rates dρ/dt, dv/dt,..." alt="" coords="5,72,168,112"/>
 <area shape="rect" id="Node000002" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="231,40,363,80"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,77,218,69,218,75,169,82"/>
 <area shape="rect" id="Node000003" href="$classsphiros_1_1SpatialSolver.html#a6e4f2c4949c55c8c65ae918e33b5b20a" title="The stages of computeRates; Gradient adds ∇v (passes A and 6), stage 7 and pass B&#39;s stress terms." alt="" coords="216,104,379,144"/>

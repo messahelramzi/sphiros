@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: io/vtkhdf_writer.hpp File Reference</title>
+<title>SPHIROS: io/vtkhdf_writer.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vtkhdf__writer
 </div><!--header-->
 <div class="contents">
 
-<p>VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell per Particle, one piece per rank (empty pieces allowed).  
+<p>VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per Particle, one piece per rank (empty pieces allowed).  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;mpi.h&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
@@ -151,7 +151,7 @@ Classes</h2></td></tr>
 <tr class="memitem:sphiros_3A_3Aio_3A_3APiece" id="r_sphiros_3A_3Aio_3A_3APiece"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1io_1_1Piece.html">sphiros::io::Piece</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">This rank's piece: n <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>, their positions padded to 3 components, global ids, part ids and the selected point-data arrays (the same names, in the same order, on every rank).  <a href="structsphiros_1_1io_1_1Piece.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3Aio_3A_3AStepInfo" id="r_sphiros_3A_3Aio_3A_3AStepInfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1io_1_1StepInfo.html">sphiros::io::StepInfo</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the file records about the step: TimeValue, Step and the Units attribute, plus any further FieldData scalars (a checkpoint's clock, spec §11).  <a href="structsphiros_1_1io_1_1StepInfo.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the file records about the step: TimeValue, Step and the Units attribute, plus any further FieldData scalars (a checkpoint's clock).  <a href="structsphiros_1_1io_1_1StepInfo.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -161,19 +161,19 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a05a5aadec17c29cc074e6d69dae6ff16" id="r_a05a5aadec17c29cc074e6d69dae6ff16"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16">sphiros::io::paddedComponents</a> (<a class="el" href="namespacesphiros.html#afdadadeff77e3179242f24c903153654">FieldKind</a> kind)</td></tr>
-<tr class="memdesc:a05a5aadec17c29cc074e6d69dae6ff16"><td class="mdescLeft">&#160;</td><td class="mdescRight">The point-data components VTKHDF stores for a real field of the given kind, after padding (spec §11): a vector 3, a symmetric tensor 6, the full tensor 9, a scalar 1.  <br /></td></tr>
+<tr class="memdesc:a05a5aadec17c29cc074e6d69dae6ff16"><td class="mdescLeft">&#160;</td><td class="mdescRight">The point-data components VTKHDF stores for a real field of the given kind, after padding: a vector 3, a symmetric tensor 6, the full tensor 9, a scalar 1.  <br /></td></tr>
 <tr class="memitem:afdf32397f5e0bf20ebc9903419d200da" id="r_afdf32397f5e0bf20ebc9903419d200da"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros_1_1io.html#afdf32397f5e0bf20ebc9903419d200da">sphiros::io::writablePointData</a> (const <a class="el" href="structsphiros_1_1FieldDescriptor.html">FieldDescriptor</a> &amp;f)</td></tr>
 <tr class="memdesc:afdf32397f5e0bf20ebc9903419d200da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether io writes a field as point data when asked: the Selectable fields (output) and the other real fields a checkpoint holds (the half-step values).  <br /></td></tr>
 <tr class="memitem:a8ebb187c1db1605f3441d9a485ca9708" id="r_a8ebb187c1db1605f3441d9a485ca9708"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros_1_1io.html#a8ebb187c1db1605f3441d9a485ca9708">sphiros::io::writeVTKHDF</a> (const std::string &amp;path, const <a class="el" href="structsphiros_1_1io_1_1Piece.html">Piece</a> &amp;piece, const <a class="el" href="structsphiros_1_1io_1_1StepInfo.html">StepInfo</a> &amp;info, MPI_Comm comm)</td></tr>
 <tr class="memdesc:a8ebb187c1db1605f3441d9a485ca9708"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes one VTKHDF file at <span class="tt">path</span>, replacing it. Collective over <span class="tt">comm</span>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell per Particle, one piece per rank (empty pieces allowed). </p>
+<div class="textblock"><p>VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per Particle, one piece per rank (empty pieces allowed). </p>
 <ol type="1">
 <li>Rank 0 writes the skeleton with the HDF5 C API: the VTKHDF group, its Type/Version string attributes (PDI 1.13 cannot write strings), the <span class="tt">units</span> label, the per-piece counts and the TimeValue / Step field data. These are a few numbers per rank, gathered to rank 0.</li>
 <li>PDI decl_hdf5 writes every per-point dataset in parallel into that file: Points, Connectivity, Offsets, Types and the point data, each rank at the offsets computed here (MPI_Exscan).</li>
 </ol>
-<p>The staging to host (persistent mirrors, LayoutLeft → row-major, vectors padded to 3, symmetric tensors to 6 and full tensors to 9) is in <a class="el" href="vtkhdf__staging_8hpp.html" title="Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persiste...">vtkhdf_staging.hpp</a>; this interface takes host arrays. </p>
+<p>The staging to host (persistent mirrors, LayoutLeft → row-major, vectors padded to 3, symmetric tensors to 6 and full tensors to 9) is in <a class="el" href="vtkhdf__staging_8hpp.html" title="Host staging for VTKHDF output, temporary until PDI reads Kokkos Views: persistent host mirrors,...">vtkhdf_staging.hpp</a>; this interface takes host arrays. </p>
 
 <p class="definition">Definition in file <a class="el" href="vtkhdf__writer_8hpp_source.html">vtkhdf_writer.hpp</a>.</p>
 </div></div><!-- contents -->

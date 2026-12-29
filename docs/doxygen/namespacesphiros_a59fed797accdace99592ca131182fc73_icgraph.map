@@ -1,6 +1,6 @@
 <map id="sphiros::descriptor" name="sphiros::descriptor">
 <area shape="rect" id="Node000001" title="The descriptor of a field." alt="" coords="737,135,880,160"/>
-<area shape="rect" id="Node000002" href="$namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output..." alt="" coords="514,45,681,85"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" title="Optional field groups the Parts&#39; material models need, and the thermo group when the output selects t..." alt="" coords="514,45,681,85"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="762,132,649,87,651,82,764,127"/>
 <area shape="rect" id="Node000007" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#a57f5136c9eb4c9c8f4e025e00e1bff81" title="Writes the Owned Particles of particles to path: x, global id and part_id, then fields in the given o..." alt="" coords="5,118,204,158"/>
 <area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="723,147,689,146,204,141,204,135,689,141,724,142"/>

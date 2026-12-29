@@ -16,6 +16,13 @@ within a GPU warp.
 Neighbour search
 ----------------
 
+Finding neighbours is the costliest part of a step, and it is redone at every step, since Particles
+move. Cell lists, the usual choice of weakly compressible codes, bin space into cells of the support's
+size; they fail when h varies by orders of magnitude, as in a blast, where the expanded Particles'
+supports span many cells. A tree adapts to any h. The reference Fortran code searched a kd-tree with
+the largest support as radius, then filtered the candidates [MZ2020-methodology]_; SPHIROS queries
+the exact criterion directly.
+
 The search is ArborX's bounding-volume hierarchy, with a custom query shape that implements the
 symmetric criterion :math:`r_{ij} < \max(\kappa h_i, \kappa h_j)` exactly. The pair functions run as
 callbacks during the traversal: no neighbour list is stored, and each pair function writes only to
@@ -30,15 +37,36 @@ equal blocks, one per rank, and never migrate. There is no load balancing yet: o
 large motion, rank regions overlap more and the halo grows.
 
 **Halo.** Each step, a distributed ArborX tree over every rank's Particles finds the remote
-neighbours each rank needs (with the same symmetric criterion), and their fields are exchanged:
+neighbours each rank needs (with the same symmetric criterion), and their fields are exchanged.
+Only the Particles whose support meets another rank's box send a query, the box bounding that
+rank's supports (gathered from every rank each step): by the symmetric criterion a remote neighbour
+is always within that reach, and the other Particles would find only their own rank's pairs. The fields go
+in two rounds:
 all of the state at halo point 1, Ω (and ∇v for viscous runs) again at halo point 2. With
 ``SPHIROS_ENABLE_GPU_AWARE_MPI`` the exchange passes device buffers to MPI directly.
 
 **Reproducibility.** A run gives the same result on any rank count up to round-off; in 1D the
 neighbour sums happen to keep their order and the results are identical bit for bit.
 
+.. _theory-boundaries:
+
 Boundaries
 ----------
+
+Near a boundary the kernel's support is cut: the sums miss the Particles that would be beyond it, and
+the density and the forces there are wrong. Ghost Particles fill the missing part of the support
+[MZ2020-methodology]_.
+
+.. figure:: figures/ghosts_before.*
+   :width: 40%
+
+.. figure:: figures/ghosts_after.*
+   :width: 40%
+
+   A mirror plane. Top: a Particle (red) near the wall, whose support (circle) crosses it. Bottom:
+   each Particle within reach of the plane gets a mirror image (green) on the other side, which
+   completes the support. After [MZ2020-methodology]_.
+
 
 The ghosts of halo point 1 come from three providers, in order: the MPI halo, the periodic images,
 then the mirror images. Each sees the ghosts of the providers before it, so a periodic image of a

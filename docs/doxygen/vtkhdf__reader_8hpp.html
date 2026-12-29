@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: io/vtkhdf_reader.hpp File Reference</title>
+<title>SPHIROS: io/vtkhdf_reader.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vtkhdf__reader
 </div><!--header-->
 <div class="contents">
 
-<p>Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial-Particle files and checkpoints (build ticket 13).  
+<p>Reads the Particles of a VTKHDF UnstructuredGrid file: initial-Particle files and checkpoints.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
@@ -160,7 +160,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a9fb63bc8e903cd5ff26133bc0bb7d492"><td class="mdescLeft">&#160;</td><td class="mdescRight">Points, every point-data array and every FieldData array of a VTKHDF UnstructuredGrid file, converted to double: all the points, or the block <span class="tt">rows</span>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial-Particle files and checkpoints (build ticket 13). </p>
+<div class="textblock"><p>Reads the Particles of a VTKHDF UnstructuredGrid file: initial-Particle files and checkpoints. </p>
 <p>VTKHDF stores the pieces one after another in each dataset, so the reader ignores piece boundaries: it reads the global point range in file order, or a contiguous block of it (a rank's share of a checkpoint). Cells are not read. </p>
 
 <p class="definition">Definition in file <a class="el" href="vtkhdf__reader_8hpp_source.html">vtkhdf_reader.hpp</a>.</p>

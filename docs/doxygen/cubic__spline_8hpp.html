@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: kernels/cubic_spline.hpp File Reference</title>
+<title>SPHIROS: kernels/cubic_spline.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cubic__spline_
 </div><!--header-->
 <div class="contents">
 
-<p>Cubic B-spline kernel, κ = 2 (spec §4.3).  
+<p>Cubic B-spline kernel, κ = 2.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_MathematicalConstants.hpp&gt;</code><br />
 <code>#include &lt;Kokkos_MinMax.hpp&gt;</code><br />
@@ -149,7 +149,7 @@ Namespaces</h2></td></tr>
 <tr class="memitem:sphiros" id="r_sphiros"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros.html">sphiros</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Cubic B-spline kernel, κ = 2 (spec §4.3). </p>
+<div class="textblock"><p>Cubic B-spline kernel, κ = 2. </p>
 <p>The textbook form (Monaghan and Lattanzio 1985) is W = fac · (2/3 − q² + q³/2) for q ≤ 1, fac/6 · (2 − q)³ for 1 &lt; q ≤ 2, fac = 1/h, 15/(7πh²), 3/(2πh³) for D = 1, 2, 3. Here W = σ_D / h^D · f(q) with σ_D = (2/3) h^D fac = 2/3, 10/(7π), 1/π and f(q) = (2 − q)₊³ / 4 − (1 − q)₊³, (x)₊ = max(x, 0), which equals 1 − 3q²/2 + 3q³/4 on [0, 1] and (2 − q)³/4 on [1, 2] without a branch (G-02). ∂W/∂h = −σ_D / h^{D+1} · (D f + q f′).</p>
 <p>Exactly 0 for r ≥ κh needs no support mask: 2h is exact in floating point, so r ≥ 2h gives q = fl(r/h) ≥ 2, hence (2 − q)₊ = (1 − q)₊ = 0 and every term vanishes. This relies on correctly rounded division (IEEE double on every Kokkos backend; not under fast-math approximate division). </p>
 

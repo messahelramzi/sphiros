@@ -1,7 +1,7 @@
 Validation
 ==========
 
-SPHiros is validated against **exact solutions**, not against another code: the exact Riemann
+SPHIROS is validated against **exact solutions**, not against another code: the exact Riemann
 solution for shock tubes, the exact Sedov–Taylor solution for blast waves, and exact solutions of
 the Navier–Stokes equations for viscous flows (:doc:`viscous`).
 

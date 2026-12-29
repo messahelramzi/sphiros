@@ -58,7 +58,7 @@ var sectionId = 'dynsection-1';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Closed compile&#45;time type lists (ADR 0004).">
+<g id="a_Node000001"><a xlink:title="Closed compile&#45;time type lists.">
 <polygon fill="#999999" stroke="#666666" points="335,-272 210,-272 210,-253 335,-253 335,-272"/>
 <text text-anchor="middle" x="272.5" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">common/type_list.hpp</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-1';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build (ADR 0004).">
+<g id="a_Node000003"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build.">
 <polygon fill="white" stroke="#666666" points="162,-156.5 55,-156.5 55,-137.5 162,-137.5 162,-156.5"/>
 <text text-anchor="middle" x="108.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_types.hpp</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-1';
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build (ADR 0004).">
+<g id="a_Node000015"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build.">
 <polygon fill="white" stroke="#666666" points="400,-162 257,-162 257,-132 400,-132 400,-162"/>
 <text text-anchor="start" x="265" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="328.5" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">_model_types.hpp</text>
@@ -122,7 +122,7 @@ var sectionId = 'dynsection-1';
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build (ADR 0004).">
+<g id="a_Node000016"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build.">
 <polygon fill="white" stroke="#666666" points="540.5,-90.5 402.5,-90.5 402.5,-71.5 540.5,-71.5 540.5,-90.5"/>
 <text text-anchor="middle" x="471.5" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_types.hpp</text>
 </a>
@@ -149,7 +149,7 @@ var sectionId = 'dynsection-1';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes (spec §10): the host&#45;side result of input::parse.">
+<g id="a_Node000004"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes: the host&#45;side result of input::parse.">
 <polygon fill="#fff0f0" stroke="red" points="384,-90.5 237,-90.5 237,-71.5 384,-71.5 384,-90.5"/>
 <text text-anchor="middle" x="310.5" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/simulation_input.hpp</text>
 </a>
@@ -167,7 +167,7 @@ var sectionId = 'dynsection-1';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000013"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="#fff0f0" stroke="red" points="129,-30 0,-30 0,0 129,0 129,-30"/>
 <text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="64.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>
@@ -186,7 +186,7 @@ var sectionId = 'dynsection-1';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000014"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="#fff0f0" stroke="red" points="218.5,-96 92.5,-96 92.5,-66 218.5,-66 218.5,-96"/>
 <text text-anchor="start" x="100.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="155.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>
@@ -241,7 +241,7 @@ var sectionId = 'dynsection-1';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,...">
+<g id="a_Node000009"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch: the one&#45;per&#45;Simulation choices of a validated input, dimension D,...">
 <polygon fill="#fff0f0" stroke="red" points="511.5,-24.5 407.5,-24.5 407.5,-5.5 511.5,-5.5 511.5,-24.5"/>
 <text text-anchor="middle" x="459.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/startup.hpp</text>
 </a>
@@ -259,7 +259,7 @@ var sectionId = 'dynsection-1';
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010).">
+<g id="a_Node000012"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema.">
 <polygon fill="white" stroke="#666666" points="367.5,-24.5 275.5,-24.5 275.5,-5.5 367.5,-5.5 367.5,-24.5"/>
 <text text-anchor="middle" x="321.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/parse.cpp</text>
 </a>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: eos/burn_fraction.hpp File Reference</title>
+<title>SPHIROS: eos/burn_fraction.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -151,7 +151,7 @@ Namespaces</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The burn fraction of a detonation-products EOS (LS-DYNA's F₂, *MAT_HIGH_EXPLOSIVE_BURN): the pressure is scaled by F = clamp((1 − V)/(1 − V_CJ), 0, 1) with V = ρ₀/ρ the relative volume, so the explosive takes up pressure as it is compressed and is fully burnt at the Chapman–Jouguet volume. </p>
-<p>It is stateless: F follows the current density, and an expanding Particle unburns (spec §4.1; ticket 18). </p>
+<p>It is stateless: F follows the current density, and an expanding Particle unburns. </p>
 
 <p class="definition">Definition in file <a class="el" href="burn__fraction_8hpp_source.html">burn_fraction.hpp</a>.</p>
 </div></div><!-- contents -->

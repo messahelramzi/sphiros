@@ -1,14 +1,14 @@
 <map id="io/vtkhdf_writer.hpp" name="io/vtkhdf_writer.hpp">
-<area shape="rect" id="Node000001" title="VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell pe..." alt="" coords="351,5,503,31"/>
-<area shape="rect" id="Node000002" href="$vtkhdf__staging_8hpp.html" title="Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persiste..." alt="" coords="209,79,372,104"/>
+<area shape="rect" id="Node000001" title="VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per Particle,..." alt="" coords="351,5,503,31"/>
+<area shape="rect" id="Node000002" href="$vtkhdf__staging_8hpp.html" title="Host staging for VTKHDF output, temporary until PDI reads Kokkos Views: persistent host mirrors,..." alt="" coords="209,79,372,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,39,314,81,312,76,392,34"/>
 <area shape="rect" id="Node000004" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="243,225,339,251"/>
 <area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="432,44,432,74,429,109,420,145,404,179,388,196,370,209,332,228,329,223,367,205,385,192,399,176,415,144,424,108,427,73,426,44"/>
-<area shape="rect" id="Node000006" href="$vtkhdf__writer_8cpp.html" title="VTKHDF output: the HDF5 skeleton on rank 0, then the per&#45;point datasets through PDI decl_hdf5 (spec §..." alt="" coords="465,79,615,104"/>
+<area shape="rect" id="Node000006" href="$vtkhdf__writer_8cpp.html" title="VTKHDF output: the HDF5 skeleton on rank 0, then the per&#45;point datasets through PDI decl_hdf5." alt="" coords="465,79,615,104"/>
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="458,36,523,76,520,81,455,40"/>
-<area shape="rect" id="Node000003" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="5,152,168,177"/>
+<area shape="rect" id="Node000003" href="$checkpoint_8hpp.html" title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly..." alt="" coords="5,152,168,177"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="246,111,121,154,119,149,244,106"/>
-<area shape="rect" id="Node000005" href="$output__observer_8hpp.html" title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,..." alt="" coords="192,152,389,177"/>
+<area shape="rect" id="Node000005" href="$output__observer_8hpp.html" title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;...." alt="" coords="192,152,389,177"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="293,118,293,152,288,152,288,118"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="133,179,259,223,257,228,131,184"/>
 <area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="293,191,293,225,288,225,288,191"/>

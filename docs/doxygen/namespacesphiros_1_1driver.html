@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: sphiros::driver Namespace Reference</title>
+<title>SPHIROS: sphiros::driver Namespace Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -137,7 +137,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a028a7fec5ee358851bd17502c72f51d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">A CLI11 app that fills <span class="tt">out</span> when it parses; the caller keeps <span class="tt">out</span> alive and turns CLI::ParseError into the exit status with app.exit(e) (which also prints &ndash;help).  <br /></td></tr>
 <tr class="memitem:a0c01c3c2d3ff24cdd33a4e4e1630276f" id="r_a0c01c3c2d3ff24cdd33a4e4e1630276f"><td class="memTemplParams" colspan="2">template&lt;class Built = BuiltFromConfig, class F&gt; </td></tr>
 <tr class="memitem:a0c01c3c2d3ff24cdd33a4e4e1630276f template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0c01c3c2d3ff24cdd33a4e4e1630276f">dispatch</a> (const <a class="el" href="structsphiros_1_1input_1_1SimulationInput.html">input::SimulationInput</a> &amp;in, F &amp;&amp;f)</td></tr>
-<tr class="memdesc:a0c01c3c2d3ff24cdd33a4e4e1630276f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls f.template operator()&lt;D, Kernel, <a class="el" href="namespacesphiros.html#a856520db8397d2ceb713739fcf5b25e1" title="The compressible formulation&#39;s discretisation (spec §4.4): it selects the matched density equation,...">Discretisation</a>, <a class="el" href="namespacesphiros.html#a322b60cd90d501a9a7388fa44f121c49" title="The time integrator (spec §4.5).">Integrator</a>&gt;() for the input's choices.  <br /></td></tr>
+<tr class="memdesc:a0c01c3c2d3ff24cdd33a4e4e1630276f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls f.template operator()&lt;D, Kernel, <a class="el" href="namespacesphiros.html#a856520db8397d2ceb713739fcf5b25e1" title="The compressible formulation&#39;s discretisation: it selects the matched density equation,...">Discretisation</a>, <a class="el" href="namespacesphiros.html#a322b60cd90d501a9a7388fa44f121c49" title="The time integrator.">Integrator</a>&gt;() for the input's choices.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a0c01c3c2d3ff24cdd33a4e4e1630276f" name="a0c01c3c2d3ff24cdd33a4e4e1630276f"></a>
@@ -161,7 +161,7 @@ template&lt;class Built = BuiltFromConfig, class F&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Calls f.template operator()&lt;D, Kernel, <a class="el" href="namespacesphiros.html#a856520db8397d2ceb713739fcf5b25e1" title="The compressible formulation&#39;s discretisation (spec §4.4): it selects the matched density equation,...">Discretisation</a>, <a class="el" href="namespacesphiros.html#a322b60cd90d501a9a7388fa44f121c49" title="The time integrator (spec §4.5).">Integrator</a>&gt;() for the input's choices. </p>
+<p>Calls f.template operator()&lt;D, Kernel, <a class="el" href="namespacesphiros.html#a856520db8397d2ceb713739fcf5b25e1" title="The compressible formulation&#39;s discretisation: it selects the matched density equation,...">Discretisation</a>, <a class="el" href="namespacesphiros.html#a322b60cd90d501a9a7388fa44f121c49" title="The time integrator.">Integrator</a>&gt;() for the input's choices. </p>
 
 <p class="definition">Definition at line <a class="el" href="startup_8hpp_source.html#l00083">83</a> of file <a class="el" href="startup_8hpp_source.html">startup.hpp</a>.</p>
 

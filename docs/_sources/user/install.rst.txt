@@ -4,7 +4,7 @@ Installation
 Requirements
 ------------
 
-SPHiros is a C++20 code built with CMake. It needs:
+SPHIROS is a C++20 code built with CMake. It needs:
 
 .. list-table::
    :header-rows: 1
@@ -54,7 +54,7 @@ The pinned set CI uses is the Spack environment ``config/spack-ghci.yaml``, buil
 and GCC 13: Kokkos 5.3.1 ``cxxstd=20``, ArborX 2.1, PDI 1.13.0, HDF5 1.14.6 ``+mpi +shared``,
 Open MPI 5.0.10, yaml-cpp 0.8.0 and CLI11 2.7.2. Spack 1.2.3's recipes stop short of Kokkos 5.3.1
 and CLI11 2.7.2: the environment builds those from their release tags (git versions,
-``kokkos@git.5.3.1=5.3.1``). PDI 1.13.0 and its plugins come from SPHiros's overlay of three recipes,
+``kokkos@git.5.3.1=5.3.1``). PDI 1.13.0 and its plugins come from SPHIROS's overlay of three recipes,
 ``config/spack-repo``, which the environment lists ahead of Spack's. The CUDA and HIP compile-only jobs use
 ``config/spack-ci-cuda.yaml`` (CUDA 13.3.0) and ``config/spack-ci-hip.yaml`` (ROCm 7.2.3). To
 reproduce the OpenMP set::
@@ -75,7 +75,7 @@ For local development, ``config/spack-dev.yaml`` adds to it the docs tools and p
 For a GPU build, ask Spack for a Kokkos and an ArborX with the backend, for example
 ``kokkos@5.2.2 +cuda cuda_arch=89 +wrapper cxxstd=20`` and ``arborx@2.1 +cuda +mpi``.
 
-Spack links every library it installs with an RPATH to its own dependencies, and SPHiros' CMake
+Spack links every library it installs with an RPATH to its own dependencies, and SPHIROS' CMake
 records where the PDI plugins are (``SPHIROS_PDI_PLUGIN_PATH``, below): ``sphiros`` then runs without
 ``LD_LIBRARY_PATH`` or ``PDI_PLUGIN_PATH``, and without activating the environment (with CUDA,
 CMake also adds the CUDA runtime's directory, which nvcc keeps out of RPATHs). Dependencies
@@ -98,8 +98,8 @@ The executable is ``build/src/sphiros``. The backend is whatever Kokkos was buil
 sources build for OpenMP, CUDA and HIP. With CUDA, the compiler is Kokkos' ``nvcc_wrapper`` (set
 ``OMPI_CXX`` to it when compiling through ``mpicxx``).
 
-``CMakePresets.json`` holds presets for a local Spack view (``Release``, ``RelWithDebInfo``,
-``Debug``); adjust its prefix paths to your machine.
+A ``CMakePresets.json`` of your own, with your machine's prefix paths, stays local: the repository
+ignores it.
 
 Build options
 -------------

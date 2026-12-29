@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output...">
+<g id="a_Node000001"><a xlink:title="Optional field groups the Parts&#39; material models need, and the thermo group when the output selects t...">
 <polygon fill="#999999" stroke="#666666" points="657,-30 532,-30 532,0 657,0 657,-30"/>
 <text text-anchor="start" x="540" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::input::particle</text>
 <text text-anchor="middle" x="594.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">Options</text>

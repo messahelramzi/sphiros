@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: sphiros::SpatialSolverConfig&lt; D &gt; Struct Template Reference</title>
+<title>SPHIROS: sphiros::SpatialSolverConfig&lt; D &gt; Struct Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -149,7 +149,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ad9c03667b27d1dc24f28546ac8a89078" id="r_ad9c03667b27d1dc24f28546ac8a89078"><td class="memItemLeft">std::vector&lt; <a class="el" href="structsphiros_1_1PeriodicAxis.html">PeriodicAxis</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad9c03667b27d1dc24f28546ac8a89078">periodic</a></td></tr>
 <tr class="memdesc:ad9c03667b27d1dc24f28546ac8a89078"><td class="mdescLeft">&#160;</td><td class="mdescRight">the periodic axes  <br /></td></tr>
 <tr class="memitem:a01ec58ac55734fa4f18442ae90c46216" id="r_a01ec58ac55734fa4f18442ae90c46216"><td class="memItemLeft">MPI_Comm&#160;</td><td class="memItemRight"><a class="el" href="#a01ec58ac55734fa4f18442ae90c46216">comm</a> = MPI_COMM_SELF</td></tr>
-<tr class="memdesc:a01ec58ac55734fa4f18442ae90c46216"><td class="mdescLeft">&#160;</td><td class="mdescRight">the ranks sharing the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> (the MPI halo, spec §8)  <br /></td></tr>
+<tr class="memdesc:a01ec58ac55734fa4f18442ae90c46216"><td class="mdescLeft">&#160;</td><td class="mdescRight">the ranks sharing the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> (the MPI halo)  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;int D&gt;<br />
@@ -171,11 +171,11 @@ template&lt;int D&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>the ranks sharing the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> (the MPI halo, spec §8) </p>
+<p>the ranks sharing the <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> (the MPI halo) </p>
 
 <p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00062">62</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
 
 </div>
 </div>
@@ -219,7 +219,7 @@ template&lt;int D&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00054">54</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
 
 </div>
 </div>
@@ -241,7 +241,7 @@ template&lt;int D&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00058">58</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
 
 </div>
 </div>
@@ -285,7 +285,7 @@ template&lt;int D&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00060">60</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
 
 </div>
 </div>
@@ -307,7 +307,7 @@ template&lt;int D&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00056">56</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00451">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::SpatialSolver()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>, <a class="el" href="spatial__solver_8hpp_source.html#l00451">sphiros::SpatialSolver&lt; D, Kernel, Disc, Search &gt;::SpatialSolver()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
 
 </div>
 </div>
@@ -351,7 +351,7 @@ template&lt;int D&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="spatial__solver_8hpp_source.html#l00061">61</a> of file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00115">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="density__initialiser_8hpp_source.html#l00114">sphiros::initialiseDensity()</a>, and <a class="el" href="solver__config_8hpp_source.html#l00020">sphiros::spatialSolverConfig()</a>.</p>
 
 </div>
 </div>

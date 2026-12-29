@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: driver/output_observer.hpp File Reference</title>
+<title>SPHIROS: driver/output_observer.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('output__observ
 </div><!--header-->
 <div class="contents">
 
-<p>The <span class="tt">output</span> observer (spec §10, §11): VTKHDF files <span class="tt">&lt;prefix&gt;_NNNNNN.vtkhdf</span>, numbered by output, and <span class="tt">&lt;prefix&gt;.vtkhdf.series</span>, ParaView's JSON file-series index (name and time per file), rewritten by rank 0 after each output.  
+<p>The <span class="tt">output</span> observer: VTKHDF files <span class="tt">&lt;prefix&gt;_NNNNNN.vtkhdf</span>, numbered by output, and <span class="tt">&lt;prefix&gt;.vtkhdf.series</span>, ParaView's JSON file-series index (name and time per file), rewritten by rank 0 after each output.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;mpi.h&gt;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
@@ -166,9 +166,9 @@ Namespaces</h2></td></tr>
 <tr class="memitem:sphiros" id="r_sphiros"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros.html">sphiros</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The <span class="tt">output</span> observer (spec §10, §11): VTKHDF files <span class="tt">&lt;prefix&gt;_NNNNNN.vtkhdf</span>, numbered by output, and <span class="tt">&lt;prefix&gt;.vtkhdf.series</span>, ParaView's JSON file-series index (name and time per file), rewritten by rank 0 after each output. </p>
-<p>every.steps writes when step % steps == 0. every.time writes at t = k·every, k = 0, 1, …: the observer asks the time loop to land there exactly (user, 2026-12-24), so each file is at its time.</p>
-<p>After a restart (build ticket 13) the numbering goes on from the outputs the run had made up to the checkpoint's tⁿ (tⁿ included: it was observed before the checkpoint was written), and the series keeps the entries up to tⁿ from the existing index, dropping any of a later, abandoned run. </p>
+<div class="textblock"><p>The <span class="tt">output</span> observer: VTKHDF files <span class="tt">&lt;prefix&gt;_NNNNNN.vtkhdf</span>, numbered by output, and <span class="tt">&lt;prefix&gt;.vtkhdf.series</span>, ParaView's JSON file-series index (name and time per file), rewritten by rank 0 after each output. </p>
+<p>every.steps writes when step % steps == 0. every.time writes at t = k·every, k = 0, 1, …: the observer asks the time loop to land there exactly, so each file is at its time.</p>
+<p>After a restart the numbering goes on from the outputs the run had made up to the checkpoint's tⁿ (tⁿ included: it was observed before the checkpoint was written), and the series keeps the entries up to tⁿ from the existing index, dropping any of a later, abandoned run. </p>
 
 <p class="definition">Definition in file <a class="el" href="output__observer_8hpp_source.html">output_observer.hpp</a>.</p>
 </div></div><!-- contents -->

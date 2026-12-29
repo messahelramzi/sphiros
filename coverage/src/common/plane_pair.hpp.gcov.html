@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/common/plane_pair.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/common/plane_pair.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -69,14 +69,14 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// How two mirror planes meet (spec §8), shared by `input` (which rejects oblique pairs at start-up)</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// How two mirror planes meet, shared by `input` (which rejects oblique pairs at start-up)</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// and `ghosts` (which combines orthogonal planes into corner, edge and vertex images).</span>
 <span id="L4"><span class="lineNum">       4</span>              : #pragma once</span>
 <span id="L5"><span class="lineNum">       5</span>              : </span>
 <span id="L6"><span class="lineNum">       6</span>              : namespace sphiros {</span>
 <span id="L7"><span class="lineNum">       7</span>              : </span>
 <span id="L8"><span class="lineNum">       8</span>              : /// How two mirror planes meet, from the cosine of the angle between their unit normals. Mirror images</span>
-<span id="L9"><span class="lineNum">       9</span>              : /// exist only for pairwise orthogonal or parallel planes (spec §8): `input` rejects the rest, and the</span>
+<span id="L9"><span class="lineNum">       9</span>              : /// exist only for pairwise orthogonal or parallel planes: `input` rejects the rest, and the</span>
 <span id="L10"><span class="lineNum">      10</span>              : /// ghosts module combines only orthogonal planes into corner images.</span>
 <span id="L11"><span class="lineNum">      11</span>              : enum class PlanePair { orthogonal, parallel, oblique };</span>
 <span id="L12"><span class="lineNum">      12</span>              : </span>

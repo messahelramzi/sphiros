@@ -2,7 +2,7 @@ var searchData=
 [
   ['c_0',['C',['../structsphiros_1_1JWLIsentropic.html#a7178e0a08476b78c20a26e0c66e112d2',1,'sphiros::JWLIsentropic']]],
   ['c_1',['c',['../structsphiros_1_1PressureSound.html#aecf2a1645b01e92a24494b04577303d8',1,'sphiros::PressureSound::c'],['../structsphiros_1_1ParticleFields.html#ae5a9d246d98daf19af6fe0bf5e932caa',1,'sphiros::ParticleFields::c'],['../structsphiros_1_1detail_1_1SmoothingLengthAndEOS.html#a5ee7107b282701c717743a9680d4ee89',1,'sphiros::detail::SmoothingLengthAndEOS::c'],['../structsphiros_1_1detail_1_1PassB.html#a994642a03ab65260ac6a2bc47d54281b',1,'sphiros::detail::PassB::c'],['../namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a4a8a08f09d37b73795649038408b5f33',1,'sphiros::c']]],
-  ['c_20reference_2',['SPHiros C++ reference',['../index.html',1,'']]],
+  ['c_20reference_2',['SPHIROS C++ reference',['../index.html',1,'']]],
   ['c0_3',['c0',['../structsphiros_1_1MieGruneisen.html#a9fe2fca6b042b28556b1f15c5ba630fa',1,'sphiros::MieGruneisen']]],
   ['c_5feos_4',['c_eos',['../structsphiros_1_1detail_1_1EffectiveSoundSpeed.html#a235b7817beb8ca182be37e5ee5a2d0a5',1,'sphiros::detail::EffectiveSoundSpeed']]],
   ['capacity_5',['capacity',['../classsphiros_1_1Particles.html#a518d43f3c42432304bcb51d6bac1a64d',1,'sphiros::Particles']]],

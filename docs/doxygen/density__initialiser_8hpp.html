@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: spatial_solvers/density_initialiser.hpp File Reference</title>
+<title>SPHIROS: spatial_solvers/density_initialiser.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('density__initi
 </div><!--header-->
 <div class="contents">
 
-<p>The density initialiser (spec §7.5): optional, at start-up after the partition, default <span class="tt">none</span>.  
+<p>The density initialiser: optional, at start-up after the partition, default <span class="tt">none</span>.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
@@ -175,11 +175,11 @@ Functions</h2></td></tr>
 <tr class="memdesc:ad5853a76db1b47233e9f458873d6940d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the initialiser on the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>, with the mass factor of discretisation Disc; returns the Newton iterations taken.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The density initialiser (spec §7.5): optional, at start-up after the partition, default <span class="tt">none</span>. </p>
+<div class="textblock"><p>The density initialiser: optional, at start-up after the partition, default <span class="tt">none</span>. </p>
 <ol type="1">
 <li>For each Owned Particle, a Newton solve for h of η^D m_i / h^D = Σ_j m_* W(r_ij, h), starting from h = η (m_i/ρ_i)^{1/D}; then ρ_i = m_i (η/h_i)^D. The ghosts and the BVH are rebuilt every iteration, because the reach κh changes. The loop stops when the largest relative change of h (over every rank) is below the tolerance; not converging in max_iterations is a start-up error.</li>
 <li>An optional Shepard filter: ρ_i ← ρ_i / Σ_j V_j W(r_ij, h_i), V_j = m_j/ρ_j.</li>
-<li>The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i, u⁰_i), which keeps u⁰_i where p does not depend on the energy (a barotropic EOS). The sums run over every neighbour (any Part, ghosts included), the self term included. m_* is the discretisation's mass factor, as in Ω (spec §7.1): m_i for number_density (the sum is then m_i times the number density), m_j for mass and volume. </li>
+<li>The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i, u⁰_i), which keeps u⁰_i where p does not depend on the energy (a barotropic EOS). The sums run over every neighbour (any Part, ghosts included), the self term included. m_* is the discretisation's mass factor, as in Ω: m_i for number_density (the sum is then m_i times the number density), m_j for mass and volume. </li>
 </ol>
 
 <p class="definition">Definition in file <a class="el" href="density__initialiser_8hpp_source.html">density_initialiser.hpp</a>.</p>

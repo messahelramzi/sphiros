@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: kernels/gaussian.hpp Source File</title>
+<title>SPHIROS: kernels/gaussian.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('gaussian_8hpp_
 </div><!--header-->
 <div class="contents">
 <a href="gaussian_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Gaussian kernel, truncated at κ = 3 and renormalised over that support (spec §4.3).</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Gaussian kernel, truncated at κ = 3 and renormalised over that support.</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">///</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/// σ_D = 1 / Z_D with Z_D = ∫_{q&lt;3} exp(−q²) dV, in place of the untruncated π^{−D/2}, so W integrates</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/// to exactly 1 over its support:</span></div>
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('gaussian_8hpp_
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">static_assert</span>(KernelType&lt;Gaussian&gt;);</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>}  <span class="comment">// namespace sphiros</span></div>
-<div class="ttc" id="akernel__base_8hpp_html"><div class="ttname"><a href="kernel__base_8hpp.html">kernel_base.hpp</a></div><div class="ttdoc">The Kernel extension point (spec §4.3; ADR 0002): per-pair device functions only.</div></div>
+<div class="ttc" id="akernel__base_8hpp_html"><div class="ttname"><a href="kernel__base_8hpp.html">kernel_base.hpp</a></div><div class="ttdoc">The Kernel extension point: per-pair device functions only.</div></div>
 <div class="ttc" id="anamespacesphiros_1_1detail_html_a292f1d6622f4e7eed3e62b21f639f82e"><div class="ttname"><a href="namespacesphiros_1_1detail.html#a292f1d6622f4e7eed3e62b21f639f82e">sphiros::detail::supportMask</a></div><div class="ttdeci">constexpr Real supportMask(Real r, Real support_radius)</div><div class="ttdoc">1 inside the support (r &lt; κh), 0 at and beyond it; a select, not a branch.</div><div class="ttdef"><b>Definition</b> <a href="kernel__base_8hpp_source.html#l00065">kernel_base.hpp:65</a></div></div>
 <div class="ttc" id="anamespacesphiros_1_1detail_html_a699684def348aacb95087d14095a90d6"><div class="ttname"><a href="namespacesphiros_1_1detail.html#a699684def348aacb95087d14095a90d6">sphiros::detail::ipow</a></div><div class="ttdeci">constexpr Real ipow(Real h)</div><div class="ttdoc">h^N for a small compile-time N ≥ 0.</div><div class="ttdef"><b>Definition</b> <a href="kernel__base_8hpp_source.html#l00058">kernel_base.hpp:58</a></div></div>
 <div class="ttc" id="anamespacesphiros_html"><div class="ttname"><a href="namespacesphiros.html">sphiros</a></div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00007">choices.hpp:7</a></div></div>

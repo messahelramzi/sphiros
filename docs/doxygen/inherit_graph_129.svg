@@ -57,7 +57,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="structsphiros_1_1DtBelowMinimum.html" target="_top" xlink:title="Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user,...">
+<g id="a_Node000003"><a xlink:href="structsphiros_1_1DtBelowMinimum.html" target="_top" xlink:title="Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite.">
 <polygon fill="white" stroke="#666666" points="419.5,-93 273.5,-93 273.5,-74 419.5,-74 419.5,-93"/>
 <text text-anchor="middle" x="346.5" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::DtBelowMinimum</text>
 </a>
@@ -75,7 +75,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classsphiros_1_1input_1_1InputError.html" target="_top" xlink:title="A start&#45;up error in the input. The message names the file, the entry and the key (spec §10).">
+<g id="a_Node000004"><a xlink:href="classsphiros_1_1input_1_1InputError.html" target="_top" xlink:title="A start&#45;up error in the input. The message names the file, the entry and the key.">
 <polygon fill="white" stroke="#666666" points="415,-56 278,-56 278,-37 415,-37 415,-56"/>
 <text text-anchor="middle" x="346.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::input::InputError</text>
 </a>

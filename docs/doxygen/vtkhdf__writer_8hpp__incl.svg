@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell pe...">
+<g id="a_Node000001"><a xlink:title="VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per Particle,...">
 <polygon fill="#999999" stroke="#666666" points="247,-184 133,-184 133,-165 247,-165 247,-184"/>
 <text text-anchor="middle" x="190" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_writer.hpp</text>
 </a>
@@ -175,7 +175,7 @@ var sectionId = 'dynsection-0';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003).">
+<g id="a_Node000008"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store.">
 <polygon fill="white" stroke="#666666" points="521.5,-129 358.5,-129 358.5,-110 521.5,-110 521.5,-129"/>
 <text text-anchor="middle" x="440" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">particles/field_descriptors.hpp</text>
 </a>
@@ -238,7 +238,7 @@ var sectionId = 'dynsection-0';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000011"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="white" stroke="#666666" points="613.5,-74 494.5,-74 494.5,-55 613.5,-55 613.5,-74"/>
 <text text-anchor="middle" x="554" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>
@@ -274,7 +274,7 @@ var sectionId = 'dynsection-0';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000013"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="665,-19 563,-19 563,0 665,0 665,-19"/>
 <text text-anchor="middle" x="614" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>

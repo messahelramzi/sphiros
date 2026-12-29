@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: material_models/newtonian.hpp Source File</title>
+<title>SPHIROS: material_models/newtonian.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('newtonian_8hpp
 </div><!--header-->
 <div class="contents">
 <a href="newtonian_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Newtonian viscous fluid (ticket 19): σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Newtonian viscous fluid: σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v.</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// The ⅓ holds in 1D and 2D too: those are planar 3D flows (∂/∂z = 0, w = 0). No bulk viscosity.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('newtonian_8hpp
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">static_assert</span>(MaterialModelType&lt;Newtonian&gt;);</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}  <span class="comment">// namespace sphiros</span></div>
-<div class="ttc" id="amaterial__model__base_8hpp_html"><div class="ttname"><a href="material__model__base_8hpp.html">material_model_base.hpp</a></div><div class="ttdoc">The material-model extension point (spec §4.2, ticket 18): per-point device functions only,...</div></div>
+<div class="ttc" id="amaterial__model__base_8hpp_html"><div class="ttname"><a href="material__model__base_8hpp.html">material_model_base.hpp</a></div><div class="ttdoc">The material-model extension point: per-point device functions only, called by the Spatial solver&#39;s s...</div></div>
 <div class="ttc" id="anamespacesphiros_html"><div class="ttname"><a href="namespacesphiros.html">sphiros</a></div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00007">choices.hpp:7</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a18545bb12a0d88c15970f7a5644ceac3"><div class="ttname"><a href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">sphiros::Real</a></div><div class="ttdeci">double Real</div><div class="ttdoc">The floating-point type of every field and formula (double).</div><div class="ttdef"><b>Definition</b> <a href="real_8hpp_source.html#l00008">real.hpp:8</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a62f3001756dff829f6a57a9e5c475bb7"><div class="ttname"><a href="namespacesphiros.html#a62f3001756dff829f6a57a9e5c475bb7">sphiros::Tensor</a></div><div class="ttdeci">Kokkos::Array&lt; Real, D *D &gt; Tensor</div><div class="ttdoc">Full D×D tensor, row-major: t[a * D + b] = T_ab.</div><div class="ttdef"><b>Definition</b> <a href="tensors_8hpp_source.html#l00025">tensors.hpp:25</a></div></div>

@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,...">
+<g id="a_Node000001"><a xlink:title="One rate evaluation at the current state: writes h, p, c, Ω and the rates dρ/dt, dv/dt,...">
 <polygon fill="#999999" stroke="#666666" points="122,-145 0,-145 0,-115 122,-115 122,-145"/>
 <text text-anchor="start" x="8" y="-133" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::SpatialSolver</text>
 <text text-anchor="middle" x="61" y="-122" font-family="Helvetica,sans-Serif" font-size="10.00">::computeRates</text>

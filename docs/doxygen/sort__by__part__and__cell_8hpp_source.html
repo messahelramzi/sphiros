@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: particles/sort_by_part_and_cell.hpp Source File</title>
+<title>SPHIROS: particles/sort_by_part_and_cell.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sort__by__part
 </div><!--header-->
 <div class="contents">
 <a href="sort__by__part__and__cell_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The one-time sort of the Owned Particles by (Part, space-filling-curve cell) (spec §3): each Part</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The one-time sort of the Owned Particles by (Part, space-filling-curve cell): each Part</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// becomes a contiguous, spatially ordered range, so the per-Particle EOS and material-model dispatch</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/// rarely diverges within a warp. Run at start-up and after a restart, never during the run.</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#pragma once</span></div>
@@ -221,9 +221,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sort__by__part
 <div class="ttc" id="anamespacesphiros_html_a7b5b05e98ceeaa2faa2ed7dbbe7caddf"><div class="ttname"><a href="namespacesphiros.html#a7b5b05e98ceeaa2faa2ed7dbbe7caddf">sphiros::sortByPartAndCell</a></div><div class="ttdeci">void sortByPartAndCell(Particles&lt; D &gt; &amp;particles)</div><div class="ttdoc">Permutes every field of the Owned Particles so they are ordered by part_id, then by the Morton code o...</div><div class="ttdef"><b>Definition</b> <a href="#l00041">sort_by_part_and_cell.hpp:41</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a03c7c0ace395d80182db07ae2c30f034"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a03c7c0ace395d80182db07ae2c30f034">sphiros::FieldId::s</a></div><div class="ttdeci">@ s</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a9dd4e461268c8034f5c8564e155c67a6"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a9dd4e461268c8034f5c8564e155c67a6">sphiros::FieldId::x</a></div><div class="ttdeci">@ x</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
-<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store (spec §3, ADR 0003).</div></div>
+<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store.</div></div>
 <div class="ttc" id="aprofiling_8hpp_html"><div class="ttname"><a href="profiling_8hpp.html">profiling.hpp</a></div><div class="ttdoc">Profiling regions for Kokkos Tools (space-time-stack, the kernel timer, ...): every phase of the prog...</div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
 <div class="ttc" id="astructsphiros_1_1ParticleFields_html_a0ee40e0ec08ff04db4ce37bd76bea98f"><div class="ttname"><a href="structsphiros_1_1ParticleFields.html#a0ee40e0ec08ff04db4ce37bd76bea98f">sphiros::ParticleFields::x</a></div><div class="ttdeci">ViewOf&lt; FieldKind::Vector &gt; x</div><div class="ttdoc">position</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00130">particles.hpp:130</a></div></div>
 <div class="ttc" id="astructsphiros_1_1ParticleFields_html_a2417a704ee5f576a7d5157a9ec8c9e17"><div class="ttname"><a href="structsphiros_1_1ParticleFields.html#a2417a704ee5f576a7d5157a9ec8c9e17">sphiros::ParticleFields::part_id</a></div><div class="ttdeci">ViewOf&lt; FieldKind::Int &gt; part_id</div><div class="ttdoc">the Particle&#39;s Part</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00127">particles.hpp:127</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

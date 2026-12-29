@@ -24,7 +24,7 @@ var searchData=
   ['recv_5fcounts_5f_21',['recv_counts_',['../classsphiros_1_1MPIHalo.html#abb10fab154cc598f347c90cab0d40422',1,'sphiros::MPIHalo']]],
   ['recv_5fhost_5f_22',['recv_host_',['../classsphiros_1_1MPIHalo.html#a897cdb43b1c38515bbc337f76c8e3f8b',1,'sphiros::MPIHalo']]],
   ['recv_5foffsets_5f_23',['recv_offsets_',['../classsphiros_1_1MPIHalo.html#a04f487d9e814962c7b528c30276a0185',1,'sphiros::MPIHalo']]],
-  ['reference_24',['SPHiros C++ reference',['../index.html',1,'']]],
+  ['reference_24',['SPHIROS C++ reference',['../index.html',1,'']]],
   ['reflectcolumns_25',['reflectColumns',['../namespacesphiros_1_1detail.html#aeefd8a9ab349ada07829d487090ab397',1,'sphiros::detail']]],
   ['reflectrows_26',['reflectRows',['../namespacesphiros_1_1detail.html#ae57aae54c39c9f6f942601df607a1f2f',1,'sphiros::detail']]],
   ['reflectstate_27',['ReflectState',['../structsphiros_1_1detail_1_1ReflectState.html',1,'sphiros::detail']]],

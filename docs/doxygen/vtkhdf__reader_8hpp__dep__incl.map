@@ -1,10 +1,10 @@
 <map id="io/vtkhdf_reader.hpp" name="io/vtkhdf_reader.hpp">
-<area shape="rect" id="Node000001" title="Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial&#45;Particle files and checkpoi..." alt="" coords="127,5,283,31"/>
-<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="5,79,168,104"/>
+<area shape="rect" id="Node000001" title="Reads the Particles of a VTKHDF UnstructuredGrid file: initial&#45;Particle files and checkpoints." alt="" coords="127,5,283,31"/>
+<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly..." alt="" coords="5,79,168,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,40,107,81,105,76,173,35"/>
 <area shape="rect" id="Node000003" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="97,152,193,177"/>
 <area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="202,45,182,105,155,153,151,151,178,103,197,44"/>
-<area shape="rect" id="Node000004" href="$vtkhdf__reader_8cpp.html" title="VTKHDF reading through the HDF5 C API (ADR 0010)." alt="" coords="243,79,397,104"/>
+<area shape="rect" id="Node000004" href="$vtkhdf__reader_8cpp.html" title="VTKHDF reading through the HDF5 C API." alt="" coords="243,79,397,104"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="237,35,303,76,300,81,234,40"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,113,138,150,134,154,103,116"/>
 </map>

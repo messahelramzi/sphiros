@@ -1,10 +1,10 @@
 <map id="ghosts/ghost_refresh.hpp" name="ghosts/ghost_refresh.hpp">
-<area shape="rect" id="Node000001" title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,..." alt="" coords="59,5,246,31"/>
-<area shape="rect" id="Node000002" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="5,167,177,207"/>
+<area shape="rect" id="Node000001" title="The ghost&#45;refresh seam: one entry point per halo point, with the providers run in a fixed order." alt="" coords="59,5,246,31"/>
+<area shape="rect" id="Node000002" href="$density__initialiser_8hpp.html" title="The density initialiser: optional, at start&#45;up after the partition, default none." alt="" coords="5,167,177,207"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,44,120,80,106,126,97,167,92,166,101,125,116,78,135,41"/>
-<area shape="rect" id="Node000005" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="130,79,298,119"/>
+<area shape="rect" id="Node000005" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on..." alt="" coords="130,79,298,119"/>
 <area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="172,40,201,77,197,80,168,43"/>
-<area shape="rect" id="Node000003" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s..." alt="" coords="89,255,267,280"/>
+<area shape="rect" id="Node000003" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,..." alt="" coords="89,255,267,280"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="124,214,167,252,163,256,121,218"/>
 <area shape="rect" id="Node000004" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="130,328,226,353"/>
 <area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="79,220,73,250,74,265,79,279,91,294,106,307,141,326,139,330,103,312,87,298,74,281,69,266,68,250,74,219"/>

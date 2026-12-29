@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: io/vtkhdf_staging.hpp File Reference</title>
+<title>SPHIROS: io/vtkhdf_staging.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vtkhdf__stagin
 </div><!--header-->
 <div class="contents">
 
-<p>Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persistent host mirrors, one per field, regrown with the store's capacity; a synchronous deep_copy; a reorder of the Owned rows from the device layout to row-major; vectors padded to 3 components, symmetric tensors to 6 (VTK order xx, yy, zz, xy, yz, xz) and the full tensor to 9.  
+<p>Host staging for VTKHDF output, temporary until PDI reads Kokkos Views: persistent host mirrors, one per field, regrown with the store's capacity; a synchronous deep_copy; a reorder of the Owned rows from the device layout to row-major; vectors padded to 3 components, symmetric tensors to 6 (VTK order xx, yy, zz, xy, yz, xz) and the full tensor to 9.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;mpi.h&gt;</code><br />
 <code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
@@ -167,7 +167,7 @@ Variables</h2></td></tr>
 <tr class="memdesc:a42178d0d6af187d4639a75ee5b054f25"><td class="mdescLeft">&#160;</td><td class="mdescRight">The VTK component of each of our symmetric-tensor components: ours are D=1 (xx), D=2 (xx, yy, xy), D=3 (xx, yy, zz, xy, xz, yz); VTK's six are (xx, yy, zz, xy, yz, xz).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persistent host mirrors, one per field, regrown with the store's capacity; a synchronous deep_copy; a reorder of the Owned rows from the device layout to row-major; vectors padded to 3 components, symmetric tensors to 6 (VTK order xx, yy, zz, xy, yz, xz) and the full tensor to 9. </p>
+<div class="textblock"><p>Host staging for VTKHDF output, temporary until PDI reads Kokkos Views: persistent host mirrors, one per field, regrown with the store's capacity; a synchronous deep_copy; a reorder of the Owned rows from the device layout to row-major; vectors padded to 3 components, symmetric tensors to 6 (VTK order xx, yy, zz, xy, yz, xz) and the full tensor to 9. </p>
 
 <p class="definition">Definition in file <a class="el" href="vtkhdf__staging_8hpp_source.html">vtkhdf_staging.hpp</a>.</p>
 </div></div><!-- contents -->

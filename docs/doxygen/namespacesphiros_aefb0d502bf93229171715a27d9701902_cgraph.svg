@@ -67,7 +67,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11).">
+<g id="a_Node000004"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates.">
 <polygon fill="white" stroke="#666666" points="316,-104.5 194,-104.5 194,-85.5 316,-85.5 316,-104.5"/>
 <text text-anchor="middle" x="255" y="-92.5" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::inCheckpoint</text>
 </a>

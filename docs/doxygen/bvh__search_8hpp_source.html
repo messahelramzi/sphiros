@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: neighbour_search/bvh_search.hpp Source File</title>
+<title>SPHIROS: neighbour_search/bvh_search.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('bvh__search_8h
 </div><!--header-->
 <div class="contents">
 <a href="bvh__search_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Exact symmetric SPH neighbours through an ArborX BVH, promoted from the</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// prototype on branch prototype/symmetric-neighbour-search.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">///</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">///  - Leaves hold only a Particle index; an IndexableGetter gives Sphere{x_j, κh_j} over Owned + Ghost.</span></div>
@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('bvh__search_8h
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>   <span class="keyword">public</span>:<span class="comment"></span></div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="comment">    /// Builds the tree over Owned + Ghost Particles with leaf radii κh. Call once per step, after h is</span></div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment">    /// updated, so leaf radii and queries use the same h (spec §5). The search keeps the Particles&#39; x</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment">    /// updated, so leaf radii and queries use the same h. The search keeps the Particles&#39; x</span></div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="comment">    /// and h Views: rebuild after any change to x or h, after ensureCapacity and after a permutation.</span></div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="comment">    /// Predicate sorting is left at ArborX&#39;s default; turning it off for (Part, cell)-sorted Particles</span></div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="comment">    /// is performance tuning.</span></div>
@@ -338,7 +338,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('bvh__search_8h
 <div class="ttc" id="anamespacesphiros_1_1detail_html"><div class="ttname"><a href="namespacesphiros_1_1detail.html">sphiros::detail</a></div><div class="ttdef"><b>Definition</b> <a href="periodic_8hpp_source.html#l00031">periodic.hpp:31</a></div></div>
 <div class="ttc" id="anamespacesphiros_1_1detail_html_a080f70592073461348bec2622a0c32f1"><div class="ttname"><a href="namespacesphiros_1_1detail.html#a080f70592073461348bec2622a0c32f1">sphiros::detail::squaredNorm</a></div><div class="ttdeci">Real squaredNorm(const Vec&lt; D &gt; &amp;v)</div><div class="ttdoc">|v|².</div><div class="ttdef"><b>Definition</b> <a href="pair__geometry_8hpp_source.html#l00018">pair_geometry.hpp:18</a></div></div>
 <div class="ttc" id="anamespacesphiros_1_1detail_html_a19d2f73c5d93cfa6bb2ee64ea347d406"><div class="ttname"><a href="namespacesphiros_1_1detail.html#a19d2f73c5d93cfa6bb2ee64ea347d406">sphiros::detail::separation</a></div><div class="ttdeci">Real separation(const Kokkos::View&lt; const Real *[D]&gt; &amp;x, int i, int j, Vec&lt; D &gt; &amp;x_ij)</div><div class="ttdoc">x_ij = x_i − x_j and r² = |x_ij|² from the position View.</div><div class="ttdef"><b>Definition</b> <a href="pair__geometry_8hpp_source.html#l00026">pair_geometry.hpp:26</a></div></div>
-<div class="ttc" id="anamespacesphiros_1_1detail_html_ad2bee1c93e3be00cceee812fa49d4da1"><div class="ttname"><a href="namespacesphiros_1_1detail.html#ad2bee1c93e3be00cceee812fa49d4da1">sphiros::detail::isSymmetricNeighbour</a></div><div class="ttdeci">bool isSymmetricNeighbour(Real r2, Real support_i, Real support_j)</div><div class="ttdoc">The symmetric neighbour criterion d &lt; max(r_i, r_j), on squared distances (ADR 0008).</div><div class="ttdef"><b>Definition</b> <a href="pair__geometry_8hpp_source.html#l00032">pair_geometry.hpp:32</a></div></div>
+<div class="ttc" id="anamespacesphiros_1_1detail_html_ad2bee1c93e3be00cceee812fa49d4da1"><div class="ttname"><a href="namespacesphiros_1_1detail.html#ad2bee1c93e3be00cceee812fa49d4da1">sphiros::detail::isSymmetricNeighbour</a></div><div class="ttdeci">bool isSymmetricNeighbour(Real r2, Real support_i, Real support_j)</div><div class="ttdoc">The symmetric neighbour criterion d &lt; max(r_i, r_j), on squared distances.</div><div class="ttdef"><b>Definition</b> <a href="pair__geometry_8hpp_source.html#l00032">pair_geometry.hpp:32</a></div></div>
 <div class="ttc" id="anamespacesphiros_html"><div class="ttname"><a href="namespacesphiros.html">sphiros</a></div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00007">choices.hpp:7</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a18545bb12a0d88c15970f7a5644ceac3"><div class="ttname"><a href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">sphiros::Real</a></div><div class="ttdeci">double Real</div><div class="ttdoc">The floating-point type of every field and formula (double).</div><div class="ttdef"><b>Definition</b> <a href="real_8hpp_source.html#l00008">real.hpp:8</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a34eecbf6e2ebf14d5fe38f4bc608b948"><div class="ttname"><a href="namespacesphiros.html#a34eecbf6e2ebf14d5fe38f4bc608b948">sphiros::ProfilingRegion</a></div><div class="ttdeci">Kokkos::Profiling::ScopedRegion ProfilingRegion</div><div class="ttdoc">A Kokkos Tools region over the enclosing scope: Kokkos::Profiling::pushRegion(name) here and popRegio...</div><div class="ttdef"><b>Definition</b> <a href="profiling_8hpp_source.html#l00016">profiling.hpp:16</a></div></div>
@@ -347,8 +347,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('bvh__search_8h
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a03c7c0ace395d80182db07ae2c30f034"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a03c7c0ace395d80182db07ae2c30f034">sphiros::FieldId::s</a></div><div class="ttdeci">@ s</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a4a8a08f09d37b73795649038408b5f33"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a4a8a08f09d37b73795649038408b5f33">sphiros::FieldId::c</a></div><div class="ttdeci">@ c</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a9e3669d19b675bd57058fd4664205d2a"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a9e3669d19b675bd57058fd4664205d2a">sphiros::FieldId::v</a></div><div class="ttdeci">@ v</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
-<div class="ttc" id="apair__geometry_8hpp_html"><div class="ttname"><a href="pair__geometry_8hpp.html">pair_geometry.hpp</a></div><div class="ttdoc">Pair geometry shared by every neighbour-search backend (spec §5, ADR 0008): the separation x_ij = x_i...</div></div>
-<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store (spec §3, ADR 0003).</div></div>
+<div class="ttc" id="apair__geometry_8hpp_html"><div class="ttname"><a href="pair__geometry_8hpp.html">pair_geometry.hpp</a></div><div class="ttdoc">Pair geometry shared by every neighbour-search backend: the separation x_ij = x_i − x_j,...</div></div>
+<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store.</div></div>
 <div class="ttc" id="aprofiling_8hpp_html"><div class="ttname"><a href="profiling_8hpp.html">profiling.hpp</a></div><div class="ttdoc">Profiling regions for Kokkos Tools (space-time-stack, the kernel timer, ...): every phase of the prog...</div></div>
 <div class="ttc" id="astructsphiros_1_1ParticleFields_html_a0ee40e0ec08ff04db4ce37bd76bea98f"><div class="ttname"><a href="structsphiros_1_1ParticleFields.html#a0ee40e0ec08ff04db4ce37bd76bea98f">sphiros::ParticleFields::x</a></div><div class="ttdeci">ViewOf&lt; FieldKind::Vector &gt; x</div><div class="ttdoc">position</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00130">particles.hpp:130</a></div></div>
 <div class="ttc" id="astructsphiros_1_1ParticleFields_html_a76472d5a162a979e9c53783d1099cece"><div class="ttname"><a href="structsphiros_1_1ParticleFields.html#a76472d5a162a979e9c53783d1099cece">sphiros::ParticleFields::h</a></div><div class="ttdeci">ViewOf&lt; FieldKind::Scalar &gt; h</div><div class="ttdoc">smoothing length h = η (m/ρ)^{1/D}</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00142">particles.hpp:142</a></div></div>

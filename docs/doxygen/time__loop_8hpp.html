@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: driver/time_loop.hpp File Reference</title>
+<title>SPHIROS: driver/time_loop.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('time__loop_8hp
 </div><!--header-->
 <div class="contents">
 
-<p>The Driver's time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift until end_time or max_steps.  
+<p>The Driver's time loop: cold start, then predict → evaluate → observe → update → drift until end_time or max_steps.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;mpi.h&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
@@ -154,7 +154,7 @@ Classes</h2></td></tr>
 <tr class="memitem:sphiros_3A_3AObserver_3C_20D_20_3E" id="r_sphiros_3A_3AObserver_3C_20D_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1Observer.html">sphiros::Observer&lt; D &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called at every tⁿ with the store and the clock (output, checkpoints, diagnostics).  <a href="structsphiros_1_1Observer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3ADtBelowMinimum" id="r_sphiros_3A_3ADtBelowMinimum"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1DtBelowMinimum.html">sphiros::DtBelowMinimum</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user, 2026-12-25).  <a href="structsphiros_1_1DtBelowMinimum.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite.  <a href="structsphiros_1_1DtBelowMinimum.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -172,13 +172,13 @@ Functions</h2></td></tr>
 <tr class="memdesc:aefdf19fbf0ea2f17e76322653e0a63db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records the global time-step bounds of an evaluation's stats in the clock.  <br /></td></tr>
 <tr class="memitem:a594bee90924c24b319dff85fbbab6b34" id="r_a594bee90924c24b319dff85fbbab6b34"><td class="memTemplParams" colspan="2">template&lt;int D, class Solver&gt; </td></tr>
 <tr class="memitem:a594bee90924c24b319dff85fbbab6b34 template"><td class="memItemLeft"><a class="el" href="structsphiros_1_1Clock.html">Clock</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros.html#a594bee90924c24b319dff85fbbab6b34">sphiros::runTimeLoop</a> (<a class="el" href="classsphiros_1_1Particles.html">Particles</a>&lt; D &gt; &amp;particles, Solver &amp;solver, const <a class="el" href="structsphiros_1_1input_1_1TimeIntegration.html">input::TimeIntegration</a> &amp;time, const std::vector&lt; <a class="el" href="structsphiros_1_1Observer.html">Observer</a>&lt; D &gt; &gt; &amp;observers, MPI_Comm comm, std::optional&lt; <a class="el" href="structsphiros_1_1Clock.html">Clock</a> &gt; resume=std::nullopt)</td></tr>
-<tr class="memdesc:a594bee90924c24b319dff85fbbab6b34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the Simulation from t⁰ = 0, or from <span class="tt">resume</span> (a restart, spec §6.1): the clock a checkpoint saved at the observe point of step n, with the store holding that checkpoint's fields.  <br /></td></tr>
+<tr class="memdesc:a594bee90924c24b319dff85fbbab6b34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the Simulation from t⁰ = 0, or from <span class="tt">resume</span> (a restart): the clock a checkpoint saved at the observe point of step n, with the store holding that checkpoint's fields.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The Driver's time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift until end_time or max_steps. </p>
+<div class="textblock"><p>The Driver's time loop: cold start, then predict → evaluate → observe → update → drift until end_time or max_steps. </p>
 <ul>
 <li>dt_n is the fixed <span class="tt">dt</span>, or <span class="tt">cfl</span> × the global minimum (MPI_Allreduce) of h/v_sig from the rate evaluation at tⁿ, the latest one before the update; the clock carries that minimum, so a restart chooses the same dt_n. The cold-start evaluation gives dt₀. A dt_n below dt_min (or NaN) stops the run (DtBelowMinimum), and so does an infinite one (no Particle moves or has a sound speed).</li>
-<li>dt is clamped so the run lands exactly on end_time and on every time an observer asks for (the output times, user 2026-12-24); t is then set to that time, not accumulated. The final state is evaluated and observed at end_time, so a run of N steps makes N + 1 evaluations and observations.</li>
+<li>dt is clamped so the run lands exactly on end_time and on every time an observer asks for (the output times); t is then set to that time, not accumulated. The final state is evaluated and observed at end_time, so a run of N steps makes N + 1 evaluations and observations.</li>
 <li>Observers run after each evaluation: x = xⁿ, ρ, u, v are fⁿ, and h, p, c and the rates were just computed from them. </li>
 </ul>
 

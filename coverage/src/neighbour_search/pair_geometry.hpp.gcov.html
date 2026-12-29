@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/neighbour_search/pair_geometry.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/neighbour_search/pair_geometry.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -69,7 +69,7 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// Pair geometry shared by every neighbour-search backend (spec §5, ADR 0008): the separation</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// Pair geometry shared by every neighbour-search backend: the separation</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d &lt; max(κh_i, κh_j). Every backend selects</span>
 <span id="L4"><span class="lineNum">       4</span>              : /// and delivers pairs through these same functions, so the BVH and brute force pick the same pairs.</span>
 <span id="L5"><span class="lineNum">       5</span>              : /// ArborX-free: pair functors in spatial_solvers receive (i, j, x_ij, r²) and never see the tree.</span>
@@ -98,7 +98,7 @@
 <span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">    80409090 :     return squaredNorm&lt;D&gt;(x_ij);</span></span>
 <span id="L29"><span class="lineNum">      29</span>              : }</span>
 <span id="L30"><span class="lineNum">      30</span>              : </span>
-<span id="L31"><span class="lineNum">      31</span>              : /// The symmetric neighbour criterion d &lt; max(r_i, r_j), on squared distances (ADR 0008).</span>
+<span id="L31"><span class="lineNum">      31</span>              : /// The symmetric neighbour criterion d &lt; max(r_i, r_j), on squared distances.</span>
 <span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">    37752239 : KOKKOS_INLINE_FUNCTION bool isSymmetricNeighbour(Real r2, Real support_i, Real support_j) {</span></span>
 <span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">   192615367 :     const Real r = Kokkos::max(support_i, support_j);</span></span>
 <span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">    34440482 :     return r2 &lt; r * r;</span></span>

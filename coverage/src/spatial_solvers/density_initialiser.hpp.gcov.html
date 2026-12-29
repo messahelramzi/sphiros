@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/spatial_solvers/density_initialiser.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/spatial_solvers/density_initialiser.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">25.4&nbsp;%</td>
@@ -69,7 +69,7 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// The density initialiser (spec §7.5): optional, at start-up after the partition, default `none`.</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The density initialiser: optional, at start-up after the partition, default `none`.</span>
 <span id="L3"><span class="lineNum">       3</span>              : ///</span>
 <span id="L4"><span class="lineNum">       4</span>              : ///  1. For each Owned Particle, a Newton solve for h of η^D m_i / h^D = Σ_j m_* W(r_ij, h), starting from</span>
 <span id="L5"><span class="lineNum">       5</span>              : ///     h = η (m_i/ρ_i)^{1/D}; then ρ_i = m_i (η/h_i)^D. The ghosts and the BVH are rebuilt every</span>
@@ -79,7 +79,7 @@
 <span id="L9"><span class="lineNum">       9</span>              : ///  3. The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i, u⁰_i), which</span>
 <span id="L10"><span class="lineNum">      10</span>              : ///     keeps u⁰_i where p does not depend on the energy (a barotropic EOS).</span>
 <span id="L11"><span class="lineNum">      11</span>              : /// The sums run over every neighbour (any Part, ghosts included), the self term included. m_* is the</span>
-<span id="L12"><span class="lineNum">      12</span>              : /// discretisation's mass factor, as in Ω (spec §7.1): m_i for number_density (the sum is then m_i times</span>
+<span id="L12"><span class="lineNum">      12</span>              : /// discretisation's mass factor, as in Ω: m_i for number_density (the sum is then m_i times</span>
 <span id="L13"><span class="lineNum">      13</span>              : /// the number density), m_j for mass and volume.</span>
 <span id="L14"><span class="lineNum">      14</span>              : #pragma once</span>
 <span id="L15"><span class="lineNum">      15</span>              : </span>
@@ -173,86 +173,85 @@
 <span id="L103"><span class="lineNum">     103</span>              : </span>
 <span id="L104"><span class="lineNum">     104</span>              : namespace detail {</span>
 <span id="L105"><span class="lineNum">     105</span>              : /// The maximum over the ranks of a single-rank run: the local maximum itself. A named function, not a</span>
-<span id="L106"><span class="lineNum">     106</span>              : /// lambda default argument, because Sphinx's C++ parser cannot read a lambda in the API reference</span>
-<span id="L107"><span class="lineNum">     107</span>              : /// (build ticket 16).</span>
-<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">          98 : inline Real singleRankMax(Real local) { return local; }</span></span>
-<span id="L109"><span class="lineNum">     109</span>              : }  // namespace detail</span>
-<span id="L110"><span class="lineNum">     110</span>              : </span>
-<span id="L111"><span class="lineNum">     111</span>              : /// Runs the initialiser on the Owned Particles, with the mass factor of discretisation Disc; returns the</span>
-<span id="L112"><span class="lineNum">     112</span>              : /// Newton iterations taken. `global_max` reduces a local maximum over ranks (identity on one rank):</span>
-<span id="L113"><span class="lineNum">     113</span>              : /// every rank takes the same iterations.</span>
-<span id="L114"><span class="lineNum">     114</span>              : template &lt;int D, class Kernel, Discretisation Disc, template &lt;int&gt; class Search = BVHSearch&gt;</span>
-<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">          13 : int initialiseDensity(Particles&lt;D&gt;&amp; particles, const SpatialSolverConfig&lt;D&gt;&amp; config, const DensitySummation&amp; options,</span></span>
-<span id="L116"><span class="lineNum">     116</span>              :                       const std::function&lt;Real(Real)&gt;&amp; global_max = detail::singleRankMax) {</span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">          26 :     const ProfilingRegion region(&quot;sphiros::initialiseDensity&quot;);</span></span>
-<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">          13 :     const int n = static_cast&lt;int&gt;(particles.n_owned());</span></span>
-<span id="L119"><span class="lineNum">     119</span>              :     // Agreed over ranks before any collective, so a bad rank does not leave the others waiting.</span>
-<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">          13 :     if (global_max(detail::countBadPartIds(particles.part_id, particles.n_owned(), config.part_eos.size())) &gt; 0)</span></span>
-<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">           3 :         throw std::out_of_range(&quot;initial_density: Particles have a part_id outside [0, &quot; +</span></span>
-<span id="L122"><span class="lineNum">     122</span>              :                                 std::to_string(config.part_eos.size()) + &quot;) on some rank&quot;);</span>
-<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">          16 :     const Kokkos::View&lt;const TypeRef*&gt; part_eos = detail::toDevice(config.part_eos, &quot;sphiros::initialiseDensity::part_eos&quot;);</span></span>
-<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">          12 :     const EOSTable eos = config.eos;</span></span>
-<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">          12 :     const Real eta     = config.eta;</span></span>
-<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          12 :     const Real eta_d   = std::pow(eta, D);</span></span>
-<span id="L127"><span class="lineNum">     127</span>              : </span>
-<span id="L128"><span class="lineNum">     128</span>              :     // h⁰ = η (m/ρ⁰)^{1/D} and p⁰ = EOS(ρ⁰, u⁰) (stages 1 and 2); p⁰ is kept.</span>
-<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">          24 :     Kokkos::parallel_for(&quot;sphiros::initialiseDensity::start&quot;, n,</span></span>
-<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">          12 :                          detail::SmoothingLengthAndEOS&lt;D&gt;{particles.mass, particles.rho, particles.u, particles.part_id,</span></span>
-<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          36 :                                                           particles.h, particles.p, particles.c, part_eos, eos, eta});</span></span>
-<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">          27 :     Kokkos::View&lt;Real*&gt; p0(Kokkos::view_alloc(Kokkos::WithoutInitializing, &quot;sphiros::initialiseDensity::p0&quot;), n);</span></span>
-<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          15 :     Kokkos::deep_copy(p0, Kokkos::subview(particles.p, std::make_pair(0, n)));</span></span>
-<span id="L134"><span class="lineNum">     134</span>              : </span>
-<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">          12 :     GhostRefresh&lt;D&gt; ghosts(config.mirror_planes, config.periodic, config.comm);</span></span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          12 :     Search&lt;D&gt; search;</span></span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">          27 :     Kokkos::View&lt;Real*&gt; w_sum(&quot;sphiros::initialiseDensity::w_sum&quot;, n), dwdh_sum(&quot;sphiros::initialiseDensity::dwdh&quot;, n),</span></span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          15 :         change(&quot;sphiros::initialiseDensity::change&quot;, n);</span></span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          12 :     int iterations = 0;</span></span>
-<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">          85 :     for (;;) {</span></span>
-<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">          97 :         if (iterations == options.max_iterations)</span></span>
-<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">          12 :             throw std::runtime_error(&quot;initial_density: summation did not converge in &quot; +</span></span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">           3 :                                      std::to_string(options.max_iterations) + &quot; iterations&quot;);</span></span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">          94 :         ghosts.haloPointOne(particles, Kernel::kappa);</span></span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">          94 :         search.build(particles, Kernel::kappa);</span></span>
-<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">          94 :         Kokkos::deep_copy(w_sum, 0);</span></span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">          94 :         Kokkos::deep_copy(dwdh_sum, 0);</span></span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">          94 :         search.forEachPair(detail::SummationPass&lt;D, Kernel, Disc&gt;{Kernel{}, particles.mass, particles.h, w_sum, dwdh_sum});</span></span>
-<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">         188 :         Kokkos::parallel_for(&quot;sphiros::initialiseDensity::newton&quot;, n,</span></span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">          94 :                              detail::NewtonStep&lt;D&gt;{particles.mass, w_sum, dwdh_sum, particles.h, change, eta_d});</span></span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">          94 :         ++iterations;</span></span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">          94 :         Real local = 0;</span></span>
-<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">          94 :         Kokkos::parallel_reduce(</span></span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">         188 :             &quot;sphiros::initialiseDensity::largest_change&quot;, n,</span></span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">        4248 :             KOKKOS_LAMBDA(const int i, Real&amp; m) { m = Kokkos::max(m, change(i)); }, Kokkos::Max&lt;Real&gt;(local));</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">          94 :         if (global_max(local) &lt; options.tolerance) break;</span></span>
-<span id="L157"><span class="lineNum">     157</span>              :     }</span>
-<span id="L158"><span class="lineNum">     158</span>              : </span>
-<span id="L159"><span class="lineNum">     159</span>              :     {</span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">           9 :         auto mass = particles.mass, rho = particles.rho, h = particles.h;</span></span>
-<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">           9 :         Kokkos::parallel_for(</span></span>
-<span id="L162"><span class="lineNum">     162</span>              :             &quot;sphiros::initialiseDensity::density&quot;, n,</span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">         394 :             KOKKOS_LAMBDA(const int i) { rho(i) = mass(i) * Kokkos::pow(eta / h(i), Real(D)); });</span></span>
-<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">           9 :     }</span></span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">           9 :     if (options.shepard) {</span></span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           3 :         ghosts.haloPointOne(particles, Kernel::kappa);  // the ghosts carry the new ρ</span></span>
-<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">           3 :         search.build(particles, Kernel::kappa);</span></span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">           3 :         Kokkos::deep_copy(w_sum, 0);</span></span>
-<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">           6 :         search.forEachPair(detail::ShepardPass&lt;D, Kernel&gt;{Kernel{}, particles.mass, particles.rho, particles.h, w_sum});</span></span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">           3 :         auto rho = particles.rho;</span></span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">           3 :         Kokkos::parallel_for(</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">         126 :             &quot;sphiros::initialiseDensity::shepard&quot;, n, KOKKOS_LAMBDA(const int i) { rho(i) = rho(i) / w_sum(i); });</span></span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">           3 :     }</span></span>
-<span id="L174"><span class="lineNum">     174</span>              :     {</span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">           9 :         auto rho = particles.rho, u = particles.u;</span></span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           9 :         auto part = particles.part_id;</span></span>
-<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">           9 :         Kokkos::parallel_for(</span></span>
-<span id="L178"><span class="lineNum">     178</span>              :             &quot;sphiros::initialiseDensity::energy&quot;, n,</span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">         394 :             KOKKOS_LAMBDA(const int i) { u(i) = energyFromPressure(eos, part_eos(part(i)), rho(i), p0(i), u(i)); });</span></span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">           9 :     }</span></span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">           9 :     particles.setCounts(particles.n_owned(), 0);  // the ghosts were for the sums only</span></span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          18 :     return iterations;</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">         230 : }</span></span>
-<span id="L184"><span class="lineNum">     184</span>              : </span>
-<span id="L185"><span class="lineNum">     185</span>              : }  // namespace sphiros</span>
+<span id="L106"><span class="lineNum">     106</span>              : /// lambda default argument, because Sphinx's C++ parser cannot read a lambda in the API reference.</span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">          98 : inline Real singleRankMax(Real local) { return local; }</span></span>
+<span id="L108"><span class="lineNum">     108</span>              : }  // namespace detail</span>
+<span id="L109"><span class="lineNum">     109</span>              : </span>
+<span id="L110"><span class="lineNum">     110</span>              : /// Runs the initialiser on the Owned Particles, with the mass factor of discretisation Disc; returns the</span>
+<span id="L111"><span class="lineNum">     111</span>              : /// Newton iterations taken. `global_max` reduces a local maximum over ranks (identity on one rank):</span>
+<span id="L112"><span class="lineNum">     112</span>              : /// every rank takes the same iterations.</span>
+<span id="L113"><span class="lineNum">     113</span>              : template &lt;int D, class Kernel, Discretisation Disc, template &lt;int&gt; class Search = BVHSearch&gt;</span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">          13 : int initialiseDensity(Particles&lt;D&gt;&amp; particles, const SpatialSolverConfig&lt;D&gt;&amp; config, const DensitySummation&amp; options,</span></span>
+<span id="L115"><span class="lineNum">     115</span>              :                       const std::function&lt;Real(Real)&gt;&amp; global_max = detail::singleRankMax) {</span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">          26 :     const ProfilingRegion region(&quot;sphiros::initialiseDensity&quot;);</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">          13 :     const int n = static_cast&lt;int&gt;(particles.n_owned());</span></span>
+<span id="L118"><span class="lineNum">     118</span>              :     // Agreed over ranks before any collective, so a bad rank does not leave the others waiting.</span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">          13 :     if (global_max(detail::countBadPartIds(particles.part_id, particles.n_owned(), config.part_eos.size())) &gt; 0)</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">           3 :         throw std::out_of_range(&quot;initial_density: Particles have a part_id outside [0, &quot; +</span></span>
+<span id="L121"><span class="lineNum">     121</span>              :                                 std::to_string(config.part_eos.size()) + &quot;) on some rank&quot;);</span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">          16 :     const Kokkos::View&lt;const TypeRef*&gt; part_eos = detail::toDevice(config.part_eos, &quot;sphiros::initialiseDensity::part_eos&quot;);</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">          12 :     const EOSTable eos = config.eos;</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">          12 :     const Real eta     = config.eta;</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">          12 :     const Real eta_d   = std::pow(eta, D);</span></span>
+<span id="L126"><span class="lineNum">     126</span>              : </span>
+<span id="L127"><span class="lineNum">     127</span>              :     // h⁰ = η (m/ρ⁰)^{1/D} and p⁰ = EOS(ρ⁰, u⁰) (stages 1 and 2); p⁰ is kept.</span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          24 :     Kokkos::parallel_for(&quot;sphiros::initialiseDensity::start&quot;, n,</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">          12 :                          detail::SmoothingLengthAndEOS&lt;D&gt;{particles.mass, particles.rho, particles.u, particles.part_id,</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">          36 :                                                           particles.h, particles.p, particles.c, part_eos, eos, eta});</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          27 :     Kokkos::View&lt;Real*&gt; p0(Kokkos::view_alloc(Kokkos::WithoutInitializing, &quot;sphiros::initialiseDensity::p0&quot;), n);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">          15 :     Kokkos::deep_copy(p0, Kokkos::subview(particles.p, std::make_pair(0, n)));</span></span>
+<span id="L133"><span class="lineNum">     133</span>              : </span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          12 :     GhostRefresh&lt;D&gt; ghosts(config.mirror_planes, config.periodic, config.comm);</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">          12 :     Search&lt;D&gt; search;</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          27 :     Kokkos::View&lt;Real*&gt; w_sum(&quot;sphiros::initialiseDensity::w_sum&quot;, n), dwdh_sum(&quot;sphiros::initialiseDensity::dwdh&quot;, n),</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">          15 :         change(&quot;sphiros::initialiseDensity::change&quot;, n);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          12 :     int iterations = 0;</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          85 :     for (;;) {</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">          97 :         if (iterations == options.max_iterations)</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">          12 :             throw std::runtime_error(&quot;initial_density: summation did not converge in &quot; +</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">           3 :                                      std::to_string(options.max_iterations) + &quot; iterations&quot;);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">          94 :         ghosts.haloPointOne(particles, Kernel::kappa);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">          94 :         search.build(particles, Kernel::kappa);</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">          94 :         Kokkos::deep_copy(w_sum, 0);</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">          94 :         Kokkos::deep_copy(dwdh_sum, 0);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">          94 :         search.forEachPair(detail::SummationPass&lt;D, Kernel, Disc&gt;{Kernel{}, particles.mass, particles.h, w_sum, dwdh_sum});</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         188 :         Kokkos::parallel_for(&quot;sphiros::initialiseDensity::newton&quot;, n,</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">          94 :                              detail::NewtonStep&lt;D&gt;{particles.mass, w_sum, dwdh_sum, particles.h, change, eta_d});</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">          94 :         ++iterations;</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">          94 :         Real local = 0;</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">          94 :         Kokkos::parallel_reduce(</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">         188 :             &quot;sphiros::initialiseDensity::largest_change&quot;, n,</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">        4248 :             KOKKOS_LAMBDA(const int i, Real&amp; m) { m = Kokkos::max(m, change(i)); }, Kokkos::Max&lt;Real&gt;(local));</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          94 :         if (global_max(local) &lt; options.tolerance) break;</span></span>
+<span id="L156"><span class="lineNum">     156</span>              :     }</span>
+<span id="L157"><span class="lineNum">     157</span>              : </span>
+<span id="L158"><span class="lineNum">     158</span>              :     {</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">           9 :         auto mass = particles.mass, rho = particles.rho, h = particles.h;</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">           9 :         Kokkos::parallel_for(</span></span>
+<span id="L161"><span class="lineNum">     161</span>              :             &quot;sphiros::initialiseDensity::density&quot;, n,</span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">         394 :             KOKKOS_LAMBDA(const int i) { rho(i) = mass(i) * Kokkos::pow(eta / h(i), Real(D)); });</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">           9 :     }</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">           9 :     if (options.shepard) {</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">           3 :         ghosts.haloPointOne(particles, Kernel::kappa);  // the ghosts carry the new ρ</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           3 :         search.build(particles, Kernel::kappa);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">           3 :         Kokkos::deep_copy(w_sum, 0);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">           6 :         search.forEachPair(detail::ShepardPass&lt;D, Kernel&gt;{Kernel{}, particles.mass, particles.rho, particles.h, w_sum});</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">           3 :         auto rho = particles.rho;</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">           3 :         Kokkos::parallel_for(</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">         126 :             &quot;sphiros::initialiseDensity::shepard&quot;, n, KOKKOS_LAMBDA(const int i) { rho(i) = rho(i) / w_sum(i); });</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">           3 :     }</span></span>
+<span id="L173"><span class="lineNum">     173</span>              :     {</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">           9 :         auto rho = particles.rho, u = particles.u;</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">           9 :         auto part = particles.part_id;</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           9 :         Kokkos::parallel_for(</span></span>
+<span id="L177"><span class="lineNum">     177</span>              :             &quot;sphiros::initialiseDensity::energy&quot;, n,</span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">         394 :             KOKKOS_LAMBDA(const int i) { u(i) = energyFromPressure(eos, part_eos(part(i)), rho(i), p0(i), u(i)); });</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">           9 :     }</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">           9 :     particles.setCounts(particles.n_owned(), 0);  // the ghosts were for the sums only</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">          18 :     return iterations;</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">         230 : }</span></span>
+<span id="L183"><span class="lineNum">     183</span>              : </span>
+<span id="L184"><span class="lineNum">     184</span>              : }  // namespace sphiros</span>
         </pre>
               </td>
             </tr>

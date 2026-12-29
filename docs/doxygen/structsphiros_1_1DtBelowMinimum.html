@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: sphiros::DtBelowMinimum Struct Reference</title>
+<title>SPHIROS: sphiros::DtBelowMinimum Struct Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structsphiros_
 </div><!--header-->
 <div class="contents">
 
-<p>Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user, 2026-12-25).  
+<p>Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="time__loop_8hpp_source.html">driver/time_loop.hpp</a>&gt;</code></p>
@@ -148,7 +148,7 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:aed65a8cffffbd60d75b462143ec4e913"><td class="mdescLeft">&#160;</td><td class="mdescRight">the offending dt_n  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user, 2026-12-25). </p>
+<div class="textblock"><p>Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite. </p>
 <p>It is thrown after the observers at tⁿ, before the update, so the store still holds the state at <span class="tt"><a class="el" href="#a5a224269895428ca36f6fff00f2b71d0" title="the clock at tⁿ, the state the store still holds">clock</a></span>: the Driver writes a checkpoint of it to debug from, and stops. </p>
 
 <p class="definition">Definition at line <a class="el" href="time__loop_8hpp_source.html#l00056">56</a> of file <a class="el" href="time__loop_8hpp_source.html">time_loop.hpp</a>.</p>

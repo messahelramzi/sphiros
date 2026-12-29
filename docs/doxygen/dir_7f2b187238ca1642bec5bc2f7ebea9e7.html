@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: neighbour_search Directory Reference</title>
+<title>SPHIROS: neighbour_search Directory Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -128,13 +128,13 @@ Directory dependency graph for neighbour_search:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
 <tr class="memitem:brute_5Fforce_5Fsearch_2Ehpp" id="r_brute_5Fforce_5Fsearch_2Ehpp"><td class="memItemLeft"><a href="brute__force__search_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="brute__force__search_8hpp.html">brute_force_search.hpp</a></td></tr>
-<tr class="memdesc:brute__force__search_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">O(N²) neighbour search behind the same seam as BVHSearch (spec §4.6, §5): the test reference and a fallback for tiny problems. <br /></td></tr>
+<tr class="memdesc:brute__force__search_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">O(N²) neighbour search behind the same seam as BVHSearch: the test reference and a fallback for tiny problems. <br /></td></tr>
 <tr class="memitem:bvh_5Fsearch_2Ehpp" id="r_bvh_5Fsearch_2Ehpp"><td class="memItemLeft"><a href="bvh__search_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="bvh__search_8hpp.html">bvh_search.hpp</a></td></tr>
-<tr class="memdesc:bvh__search_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype on branch prototype/symmetric-neighbour-search. <br /></td></tr>
+<tr class="memdesc:bvh__search_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype/symmetric-neighbour-search. <br /></td></tr>
 <tr class="memitem:distributed_5Fsearch_2Ehpp" id="r_distributed_5Fsearch_2Ehpp"><td class="memItemLeft"><a href="distributed__search_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="distributed__search_8hpp.html">distributed_search.hpp</a></td></tr>
-<tr class="memdesc:distributed__search_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send-list query of the MPI halo, built once per step at halo point 1. <br /></td></tr>
+<tr class="memdesc:distributed__search_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remote symmetric neighbours through an ArborX DistributedTree: the send-list query of the MPI halo, built once per step at halo point 1. <br /></td></tr>
 <tr class="memitem:pair_5Fgeometry_2Ehpp" id="r_pair_5Fgeometry_2Ehpp"><td class="memItemLeft"><a href="pair__geometry_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="pair__geometry_8hpp.html">pair_geometry.hpp</a></td></tr>
-<tr class="memdesc:pair__geometry_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pair geometry shared by every neighbour-search backend (spec §5, ADR 0008): the separation x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d &lt; max(κh_i, κh_j). <br /></td></tr>
+<tr class="memdesc:pair__geometry_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pair geometry shared by every neighbour-search backend: the separation x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d &lt; max(κh_i, κh_j). <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

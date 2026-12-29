@@ -465,7 +465,7 @@ var sectionId = 'dynsection-0';
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="structsphiros_1_1input_1_1LatticeRegion.html" target="_top" xlink:title="One lattice region: Particles at the cell centres lo + (i + ½)·spacing of a box (spec §10).">
+<g id="a_Node000018"><a xlink:href="structsphiros_1_1input_1_1LatticeRegion.html" target="_top" xlink:title="One lattice region: Particles at the cell centres lo + (i + ½)·spacing of a box.">
 <polygon fill="white" stroke="#666666" points="892,-152 737,-152 737,-133 892,-133 892,-152"/>
 <text text-anchor="middle" x="814.5" y="-140" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::input::LatticeRegion</text>
 </a>
@@ -536,7 +536,7 @@ var sectionId = 'dynsection-0';
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="structsphiros_1_1Dissipation.html" target="_top" xlink:title="The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength a...">
+<g id="a_Node000021"><a xlink:href="structsphiros_1_1Dissipation.html" target="_top" xlink:title="The coefficients of the Price/Zisis artificial dissipation: α sets each term&#39;s strength and β the wei...">
 <polygon fill="white" stroke="#666666" points="871,-59 758,-59 758,-40 871,-40 871,-59"/>
 <text text-anchor="middle" x="814.5" y="-47" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::Dissipation</text>
 </a>

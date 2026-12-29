@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: eos/water_phase_change.hpp File Reference</title>
+<title>SPHIROS: eos/water_phase_change.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('water__phase__
 </div><!--header-->
 <div class="contents">
 
-<p>The water phase-change EOS (build ticket 20): liquid, liquid–vapour mixture at saturation, or vapour, with the saturation curves of water.  
+<p>The water phase-change EOS: liquid, liquid–vapour mixture at saturation, or vapour, with the saturation curves of water.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_MathematicalFunctions.hpp&gt;</code><br />
 <code>#include &lt;Kokkos_MinMax.hpp&gt;</code><br />
@@ -144,7 +144,7 @@ Classes</h2></td></tr>
 <tr class="memitem:sphiros_3A_3Adetail_3A_3ADual" id="r_sphiros_3A_3Adetail_3A_3ADual"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1detail_1_1Dual.html">sphiros::detail::Dual</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A value and its derivative along one variable (forward-mode differentiation), for Newton's slope.  <a href="structsphiros_1_1detail_1_1Dual.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3AWaterPhaseChange" id="r_sphiros_3A_3AWaterPhaseChange"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1WaterPhaseChange.html">sphiros::WaterPhaseChange</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Water as liquid, liquid–vapour mixture at saturation, or vapour (build ticket 20), SI units.  <a href="structsphiros_1_1WaterPhaseChange.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Water as liquid, liquid–vapour mixture at saturation, or vapour, SI units.  <a href="structsphiros_1_1WaterPhaseChange.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3AWaterPhaseChange_3A_3ASaturation" id="r_sphiros_3A_3AWaterPhaseChange_3A_3ASaturation"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1WaterPhaseChange_1_1Saturation.html">sphiros::WaterPhaseChange::Saturation</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The saturation state at T, with derivatives along T.  <a href="structsphiros_1_1WaterPhaseChange_1_1Saturation.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -175,7 +175,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a8287d2173a92181e45c244098f660733"><td class="mdescLeft">&#160;</td><td class="mdescRight">min(a, 1); the derivative is zero where the bound holds.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The water phase-change EOS (build ticket 20): liquid, liquid–vapour mixture at saturation, or vapour, with the saturation curves of water. </p>
+<div class="textblock"><p>The water phase-change EOS: liquid, liquid–vapour mixture at saturation, or vapour, with the saturation curves of water. </p>
 <p>Stateless: T is solved at every evaluation. </p>
 
 <p class="definition">Definition in file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,...">
+<g id="a_Node000001"><a xlink:title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly...">
 <polygon fill="#999999" stroke="#666666" points="1055,-360 933,-360 933,-341 1055,-341 1055,-360"/>
 <text text-anchor="middle" x="994" y="-348" font-family="Helvetica,sans-Serif" font-size="10.00">driver/checkpoint.hpp</text>
 </a>
@@ -308,7 +308,7 @@
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000019"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="2439,-19 2337,-19 2337,0 2439,0 2439,-19"/>
 <text text-anchor="middle" x="2388" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -326,7 +326,7 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="decomposition_8hpp.html" target="_top" xlink:title="The one&#45;time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once,...">
+<g id="a_Node000020"><a xlink:href="decomposition_8hpp.html" target="_top" xlink:title="The one&#45;time partition: ownership is fixed, so this runs once, at start&#45;up and after a restart,...">
 <polygon fill="white" stroke="#666666" points="990.5,-250 849.5,-250 849.5,-231 990.5,-231 990.5,-250"/>
 <text text-anchor="middle" x="920" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">driver/decomposition.hpp</text>
 </a>
@@ -344,7 +344,7 @@
 <!-- Node26 -->
 <g id="Node000026" class="node">
 <title>Node26</title>
-<g id="a_Node000026"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store (spec §3, ADR 0003).">
+<g id="a_Node000026"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store.">
 <polygon fill="white" stroke="#666666" points="2019.5,-189.5 1894.5,-189.5 1894.5,-170.5 2019.5,-170.5 2019.5,-189.5"/>
 <text text-anchor="middle" x="1957" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">particles/particles.hpp</text>
 </a>
@@ -362,7 +362,7 @@
 <!-- Node32 -->
 <g id="Node000032" class="node">
 <title>Node32</title>
-<g id="a_Node000032"><a xlink:href="prefix__directory_8hpp.html" target="_top" xlink:title="The directory of an output or checkpoint prefix (spec §10, §11), created by rank 0 at start&#45;up.">
+<g id="a_Node000032"><a xlink:href="prefix__directory_8hpp.html" target="_top" xlink:title="The directory of an output or checkpoint prefix, created by rank 0 at start&#45;up.">
 <polygon fill="white" stroke="#666666" points="248,-189.5 104,-189.5 104,-170.5 248,-170.5 248,-189.5"/>
 <text text-anchor="middle" x="176" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/prefix_directory.hpp</text>
 </a>
@@ -380,7 +380,7 @@
 <!-- Node34 -->
 <g id="Node000034" class="node">
 <title>Node34</title>
-<g id="a_Node000034"><a xlink:href="time__loop_8hpp.html" target="_top" xlink:title="The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un...">
+<g id="a_Node000034"><a xlink:href="time__loop_8hpp.html" target="_top" xlink:title="The Driver&#39;s time loop: cold start, then predict → evaluate → observe → update → drift until end_time...">
 <polygon fill="white" stroke="#666666" points="1799,-305 1681,-305 1681,-286 1799,-286 1799,-305"/>
 <text text-anchor="middle" x="1740" y="-293" font-family="Helvetica,sans-Serif" font-size="10.00">driver/time_loop.hpp</text>
 </a>
@@ -398,7 +398,7 @@
 <!-- Node36 -->
 <g id="Node000036" class="node">
 <title>Node36</title>
-<g id="a_Node000036"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes (spec §10): the host&#45;side result of input::parse.">
+<g id="a_Node000036"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes: the host&#45;side result of input::parse.">
 <polygon fill="white" stroke="#666666" points="3263.5,-250 3116.5,-250 3116.5,-231 3263.5,-231 3263.5,-250"/>
 <text text-anchor="middle" x="3190" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">input/simulation_input.hpp</text>
 </a>
@@ -416,7 +416,7 @@
 <!-- Node67 -->
 <g id="Node000067" class="node">
 <title>Node67</title>
-<g id="a_Node000067"><a xlink:href="vtkhdf__reader_8hpp.html" target="_top" xlink:title="Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial&#45;Particle files and checkpoi...">
+<g id="a_Node000067"><a xlink:href="vtkhdf__reader_8hpp.html" target="_top" xlink:title="Reads the Particles of a VTKHDF UnstructuredGrid file: initial&#45;Particle files and checkpoints.">
 <polygon fill="white" stroke="#666666" points="3955.5,-250 3838.5,-250 3838.5,-231 3955.5,-231 3955.5,-250"/>
 <text text-anchor="middle" x="3897" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_reader.hpp</text>
 </a>
@@ -434,7 +434,7 @@
 <!-- Node69 -->
 <g id="Node000069" class="node">
 <title>Node69</title>
-<g id="a_Node000069"><a xlink:href="vtkhdf__staging_8hpp.html" target="_top" xlink:title="Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persiste...">
+<g id="a_Node000069"><a xlink:href="vtkhdf__staging_8hpp.html" target="_top" xlink:title="Host staging for VTKHDF output, temporary until PDI reads Kokkos Views: persistent host mirrors,...">
 <polygon fill="white" stroke="#666666" points="2346,-250 2224,-250 2224,-231 2346,-231 2346,-250"/>
 <text text-anchor="middle" x="2285" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_staging.hpp</text>
 </a>
@@ -812,7 +812,7 @@
 <!-- Node27 -->
 <g id="Node000027" class="node">
 <title>Node27</title>
-<g id="a_Node000027"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003).">
+<g id="a_Node000027"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store.">
 <polygon fill="#fff0f0" stroke="red" points="2379.5,-129 2216.5,-129 2216.5,-110 2379.5,-110 2379.5,-129"/>
 <text text-anchor="middle" x="2298" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">particles/field_descriptors.hpp</text>
 </a>
@@ -857,7 +857,7 @@
 <!-- Node30 -->
 <g id="Node000030" class="node">
 <title>Node30</title>
-<g id="a_Node000030"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000030"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="#fff0f0" stroke="red" points="2723.5,-74 2604.5,-74 2604.5,-55 2723.5,-55 2723.5,-74"/>
 <text text-anchor="middle" x="2664" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>
@@ -1064,7 +1064,7 @@
 <!-- Node66 -->
 <g id="Node000066" class="node">
 <title>Node66</title>
-<g id="a_Node000066"><a xlink:href="leapfrog_8hpp.html" target="_top" xlink:title="Liu&#39;s leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt.">
+<g id="a_Node000066"><a xlink:href="leapfrog_8hpp.html" target="_top" xlink:title="Liu&#39;s leapfrog (Liu and Liu 2003), generalised to a variable dt.">
 <polygon fill="white" stroke="#666666" points="1821,-250 1659,-250 1659,-231 1821,-231 1821,-250"/>
 <text text-anchor="middle" x="1740" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">time_integrators/leapfrog.hpp</text>
 </a>
@@ -1163,7 +1163,7 @@
 <!-- Node38 -->
 <g id="Node000038" class="node">
 <title>Node38</title>
-<g id="a_Node000038"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator (spe...">
+<g id="a_Node000038"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator,...">
 <polygon fill="white" stroke="#666666" points="2648,-189.5 2528,-189.5 2528,-170.5 2648,-170.5 2648,-189.5"/>
 <text text-anchor="middle" x="2588" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">common/choices.hpp</text>
 </a>
@@ -1181,7 +1181,7 @@
 <!-- Node39 -->
 <g id="Node000039" class="node">
 <title>Node39</title>
-<g id="a_Node000039"><a xlink:href="dissipation_8hpp.html" target="_top" xlink:title="Price/Zisis dissipation coefficients (spec §7.4): parsed by input, used by spatial_solvers.">
+<g id="a_Node000039"><a xlink:href="dissipation_8hpp.html" target="_top" xlink:title="Price/Zisis dissipation coefficients: parsed by input, used by spatial_solvers.">
 <polygon fill="white" stroke="#666666" points="3703.5,-129 3566.5,-129 3566.5,-110 3703.5,-110 3703.5,-129"/>
 <text text-anchor="middle" x="3635" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">common/dissipation.hpp</text>
 </a>
@@ -1199,7 +1199,7 @@
 <!-- Node40 -->
 <g id="Node000040" class="node">
 <title>Node40</title>
-<g id="a_Node000040"><a xlink:href="periodic_8hpp.html" target="_top" xlink:title="Periodic axes (ticket 19): the input&#39;s boundaries.periodic, and the device geometry the periodic ghos...">
+<g id="a_Node000040"><a xlink:href="periodic_8hpp.html" target="_top" xlink:title="Periodic axes: the input&#39;s boundaries.periodic, and the device geometry the periodic ghost provider a...">
 <polygon fill="white" stroke="#666666" points="3206,-189.5 3084,-189.5 3084,-170.5 3206,-170.5 3206,-189.5"/>
 <text text-anchor="middle" x="3145" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">common/periodic.hpp</text>
 </a>
@@ -1235,7 +1235,7 @@
 <!-- Node46 -->
 <g id="Node000046" class="node">
 <title>Node46</title>
-<g id="a_Node000046"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build (ADR 0004).">
+<g id="a_Node000046"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build.">
 <polygon fill="#fff0f0" stroke="red" points="3407.5,-189.5 3300.5,-189.5 3300.5,-170.5 3407.5,-170.5 3407.5,-189.5"/>
 <text text-anchor="middle" x="3354" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_types.hpp</text>
 </a>
@@ -1253,7 +1253,7 @@
 <!-- Node62 -->
 <g id="Node000062" class="node">
 <title>Node62</title>
-<g id="a_Node000062"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build (ADR 0004).">
+<g id="a_Node000062"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build.">
 <polygon fill="#fff0f0" stroke="red" points="3568.5,-195 3425.5,-195 3425.5,-165 3568.5,-165 3568.5,-195"/>
 <text text-anchor="start" x="3433.5" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="3497" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">_model_types.hpp</text>
@@ -1569,7 +1569,7 @@
 <!-- Node68 -->
 <g id="Node000068" class="node">
 <title>Node68</title>
-<g id="a_Node000068"><a xlink:href="point__cloud_8hpp.html" target="_top" xlink:title="Host arrays of Particles as a file holds them (ADR 0010): io reads a VTKHDF file into a PointCloud,...">
+<g id="a_Node000068"><a xlink:href="point__cloud_8hpp.html" target="_top" xlink:title="Host arrays of Particles as a file holds them: io reads a VTKHDF file into a PointCloud,...">
 <polygon fill="white" stroke="#666666" points="3990.5,-189.5 3851.5,-189.5 3851.5,-170.5 3990.5,-170.5 3990.5,-189.5"/>
 <text text-anchor="middle" x="3921" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">particles/point_cloud.hpp</text>
 </a>
@@ -1749,7 +1749,7 @@
 <!-- Node71 -->
 <g id="Node000071" class="node">
 <title>Node71</title>
-<g id="a_Node000071"><a xlink:href="vtkhdf__writer_8hpp.html" target="_top" xlink:title="VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell pe...">
+<g id="a_Node000071"><a xlink:href="vtkhdf__writer_8hpp.html" target="_top" xlink:title="VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per Particle,...">
 <polygon fill="white" stroke="#666666" points="2342,-189.5 2228,-189.5 2228,-170.5 2342,-170.5 2342,-189.5"/>
 <text text-anchor="middle" x="2285" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_writer.hpp</text>
 </a>

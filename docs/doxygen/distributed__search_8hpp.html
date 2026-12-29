@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: neighbour_search/distributed_search.hpp File Reference</title>
+<title>SPHIROS: neighbour_search/distributed_search.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('distributed__s
 </div><!--header-->
 <div class="contents">
 
-<p>Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send-list query of the MPI halo, built once per step at halo point 1.  
+<p>Remote symmetric neighbours through an ArborX DistributedTree: the send-list query of the MPI halo, built once per step at halo point 1.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;mpi.h&gt;</code><br />
 <code>#include &lt;ArborX.hpp&gt;</code><br />
@@ -190,11 +190,11 @@ Functions</h2></td></tr>
 <tr class="memdesc:a7af198aafb879c0b32cae7b8e4c8b7b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> of other ranks that are symmetric neighbours of this rank's Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> (and, with periodic axes, of their periodic images within <span class="tt">reach</span> of a face), as sorted, unique keys.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send-list query of the MPI halo, built once per step at halo point 1. </p>
+<div class="textblock"><p>Remote symmetric neighbours through an ArborX DistributedTree: the send-list query of the MPI halo, built once per step at halo point 1. </p>
 <ul>
 <li>Leaves are the Owned Particles of every rank, Sphere{x_j, κh_j}, each valued by its (owner rank, local index) packed into one 64-bit integer (PairValueIndex needs an integral index).</li>
-<li>Each Owned Particle that can reach another rank (boundaryQueries) queries with SymmetricSphere{x_i, κh_i}: the same exact criterion d &lt; max(κh_i, κh_j) as the local BVH (<a class="el" href="bvh__search_8hpp.html" title="Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype...">bvh_search.hpp</a>).</li>
-<li>With periodic axes, each Owned Particle within <span class="tt">reach</span> of a periodic face also queries at each of its images' positions (x_i shifted by ±L, <a class="el" href="periodic_8hpp.html" title="Periodic axes (ticket 19): the input&#39;s boundaries.periodic, and the device geometry the periodic ghos...">common/periodic.hpp</a>), so this rank receives the remote Particles its periodic images need.</li>
+<li>Each Owned Particle that can reach another rank (boundaryQueries) queries with SymmetricSphere{x_i, κh_i}: the same exact criterion d &lt; max(κh_i, κh_j) as the local BVH (<a class="el" href="bvh__search_8hpp.html" title="Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype...">bvh_search.hpp</a>).</li>
+<li>With periodic axes, each Owned Particle within <span class="tt">reach</span> of a periodic face also queries at each of its images' positions (x_i shifted by ±L, <a class="el" href="periodic_8hpp.html" title="Periodic axes: the input&#39;s boundaries.periodic, and the device geometry the periodic ghost provider a...">common/periodic.hpp</a>), so this rank receives the remote Particles its periodic images need.</li>
 <li>The matches on other ranks are kept, sorted by (rank, index) and deduplicated on the device.</li>
 </ul>
 <p>ArborX appears only in this module (DEV-07). </p>

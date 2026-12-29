@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: ghosts/ghost_refresh.hpp File Reference</title>
+<title>SPHIROS: ghosts/ghost_refresh.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ghost__refresh
 </div><!--header-->
 <div class="contents">
 
-<p>The ghost-refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point, with the providers run in a fixed order.  
+<p>The ghost-refresh seam: one entry point per halo point, with the providers run in a fixed order.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;cmath&gt;</code><br />
 <code>#include &lt;stdexcept&gt;</code><br />
@@ -166,8 +166,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a7fd53c54c39e4603fd02ef685be16929"><td class="mdescLeft">&#160;</td><td class="mdescRight">The largest h of the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> of every rank in <span class="tt">comm</span>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The ghost-refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point, with the providers run in a fixed order. </p>
-<p>Ghost slots hold MPI ghosts first, then periodic images, then mirror ghosts, so a periodic image's source may be an MPI ghost and a mirror ghost's source any of them (ADR 0009). On one rank there are no MPI ghosts. </p>
+<div class="textblock"><p>The ghost-refresh seam: one entry point per halo point, with the providers run in a fixed order. </p>
+<p>Ghost slots hold MPI ghosts first, then periodic images, then mirror ghosts, so a periodic image's source may be an MPI ghost and a mirror ghost's source any of them. On one rank there are no MPI ghosts. </p>
 
 <p class="definition">Definition in file <a class="el" href="ghost__refresh_8hpp_source.html">ghost_refresh.hpp</a>.</p>
 </div></div><!-- contents -->

@@ -1,15 +1,15 @@
 <map id="particles/point_cloud.hpp" name="particles/point_cloud.hpp">
-<area shape="rect" id="Node000001" title="Host arrays of Particles as a file holds them (ADR 0010): io reads a VTKHDF file into a PointCloud,..." alt="" coords="103,5,289,31"/>
-<area shape="rect" id="Node000002" href="$initial__particles_8hpp.html" title="The initial Particles of a Simulation (spec §10, ADR 0010): lattice regions, then the Particles of a ..." alt="" coords="5,79,192,104"/>
+<area shape="rect" id="Node000001" title="Host arrays of Particles as a file holds them: io reads a VTKHDF file into a PointCloud,..." alt="" coords="103,5,289,31"/>
+<area shape="rect" id="Node000002" href="$initial__particles_8hpp.html" title="The initial Particles of a Simulation: lattice regions, then the Particles of a VTKHDF file,..." alt="" coords="5,79,192,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,41,116,81,113,76,168,37"/>
-<area shape="rect" id="Node000004" href="$vtkhdf__reader_8hpp.html" title="Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial&#45;Particle files and checkpoi..." alt="" coords="217,79,373,104"/>
+<area shape="rect" id="Node000004" href="$vtkhdf__reader_8hpp.html" title="Reads the Particles of a VTKHDF UnstructuredGrid file: initial&#45;Particle files and checkpoints." alt="" coords="217,79,373,104"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="224,36,280,76,277,81,221,41"/>
 <area shape="rect" id="Node000003" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="121,225,217,251"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="113,116,166,224,161,226,108,118"/>
 <area shape="poly" id="edge7_Node000004_Node000003" title=" " alt="" coords="252,112,222,130,197,154,186,171,179,191,173,226,168,225,174,190,181,169,193,150,219,125,249,108"/>
-<area shape="rect" id="Node000005" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="207,152,369,177"/>
+<area shape="rect" id="Node000005" href="$checkpoint_8hpp.html" title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly..." alt="" coords="207,152,369,177"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="295,118,292,152,286,152,290,118"/>
-<area shape="rect" id="Node000006" href="$vtkhdf__reader_8cpp.html" title="VTKHDF reading through the HDF5 C API (ADR 0010)." alt="" coords="393,152,548,177"/>
+<area shape="rect" id="Node000006" href="$vtkhdf__reader_8cpp.html" title="VTKHDF reading through the HDF5 C API." alt="" coords="393,152,548,177"/>
 <area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="337,107,443,149,441,154,335,112"/>
 <area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="258,187,190,227,187,223,256,182"/>
 </map>

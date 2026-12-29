@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: eos/jwl.hpp Source File</title>
+<title>SPHIROS: eos/jwl.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('jwl_8hpp_sourc
 <div class="contents">
 <a href="jwl_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// JWL EOS of detonation products: p = F·(A(1 − ω/(R₁V))e^{−R₁V} + B(1 − ω/(R₂V))e^{−R₂V} + ωρu), V = ρ₀/ρ,</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// with an optional burn fraction F (spec §4.1).</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// with an optional burn fraction F.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;Kokkos_MathematicalFunctions.hpp&gt;</span></div>
@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('jwl_8hpp_sourc
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}  <span class="comment">// namespace sphiros</span></div>
 <div class="ttc" id="aburn__fraction_8hpp_html"><div class="ttname"><a href="burn__fraction_8hpp.html">burn_fraction.hpp</a></div><div class="ttdoc">The burn fraction of a detonation-products EOS (LS-DYNA&#39;s F₂, *MAT_HIGH_EXPLOSIVE_BURN): the pressure...</div></div>
-<div class="ttc" id="aeos__base_8hpp_html"><div class="ttname"><a href="eos__base_8hpp.html">eos_base.hpp</a></div><div class="ttdoc">The EOS extension point (spec §4, §4.1; ADR 0002): per-point device functions only.</div></div>
+<div class="ttc" id="aeos__base_8hpp_html"><div class="ttname"><a href="eos__base_8hpp.html">eos_base.hpp</a></div><div class="ttdoc">The EOS extension point: per-point device functions only.</div></div>
 <div class="ttc" id="anamespacesphiros_html"><div class="ttname"><a href="namespacesphiros.html">sphiros</a></div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00007">choices.hpp:7</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a18545bb12a0d88c15970f7a5644ceac3"><div class="ttname"><a href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">sphiros::Real</a></div><div class="ttdeci">double Real</div><div class="ttdoc">The floating-point type of every field and formula (double).</div><div class="ttdef"><b>Definition</b> <a href="real_8hpp_source.html#l00008">real.hpp:8</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a8b15988a5b6bfcc4454852d5e18444d2"><div class="ttname"><a href="namespacesphiros.html#a8b15988a5b6bfcc4454852d5e18444d2">sphiros::required</a></div><div class="ttdeci">constexpr Param required(const char *name)</div><div class="ttdoc">A parameter the input must give.</div><div class="ttdef"><b>Definition</b> <a href="params_8hpp_source.html#l00022">params.hpp:22</a></div></div>

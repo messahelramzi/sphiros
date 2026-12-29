@@ -1,5 +1,5 @@
 <map id="sphiros::inCheckpoint" name="sphiros::inCheckpoint">
-<area shape="rect" id="Node000001" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11)." alt="" coords="761,77,924,102"/>
+<area shape="rect" id="Node000001" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates." alt="" coords="761,77,924,102"/>
 <area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#ae43bd5dd34ee9cba885cb989db9018bf" title="The point&#45;data fields of a checkpoint: the allocated checkpoint fields other than those io always wri..." alt="" coords="509,9,703,49"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="778,76,685,52,686,47,779,71"/>
 <area shape="rect" id="Node000005" href="$namespacesphiros.html#aefb0d502bf93229171715a27d9701902" title="Reads this rank&#39;s contiguous block of the checkpoint at path into a store with options (the input&#39;s):..." alt="" coords="517,77,695,102"/>

@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The material&#45;model extension point (spec §4.2, ticket 18): per&#45;point device functions only,...">
+<g id="a_Node000001"><a xlink:title="The material&#45;model extension point: per&#45;point device functions only, called by the Spatial solver&#39;s s...">
 <polygon fill="#999999" stroke="#666666" points="261,-217 118,-217 118,-187 261,-187 261,-217"/>
 <text text-anchor="start" x="126" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="189.5" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">_model_base.hpp</text>
@@ -50,7 +50,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build (ADR 0004).">
+<g id="a_Node000003"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build.">
 <polygon fill="white" stroke="#666666" points="261,-96 118,-96 118,-66 261,-66 261,-96"/>
 <text text-anchor="start" x="126" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="189.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">_model_types.hpp</text>
@@ -69,7 +69,7 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="newtonian_8hpp.html" target="_top" xlink:title="Newtonian viscous fluid (ticket 19): σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v...">
+<g id="a_Node000015"><a xlink:href="newtonian_8hpp.html" target="_top" xlink:title="Newtonian viscous fluid: σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v.">
 <polygon fill="white" stroke="#666666" points="391.5,-151 217.5,-151 217.5,-132 391.5,-132 391.5,-151"/>
 <text text-anchor="middle" x="304.5" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/newtonian.hpp</text>
 </a>
@@ -96,7 +96,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes (spec §10): the host&#45;side result of input::parse.">
+<g id="a_Node000004"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes: the host&#45;side result of input::parse.">
 <polygon fill="#fff0f0" stroke="red" points="186,-24.5 39,-24.5 39,-5.5 186,-5.5 186,-24.5"/>
 <text text-anchor="middle" x="112.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/simulation_input.hpp</text>
 </a>
@@ -114,7 +114,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000013"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="#fff0f0" stroke="red" points="330.5,-30 204.5,-30 204.5,0 330.5,0 330.5,-30"/>
 <text text-anchor="start" x="212.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="267.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>

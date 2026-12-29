@@ -1,10 +1,10 @@
 <map id="kernels/gaussian.hpp" name="kernels/gaussian.hpp">
-<area shape="rect" id="Node000001" title="Gaussian kernel, truncated at κ = 3 and renormalised over that support (spec §4.3)." alt="" coords="219,5,377,31"/>
+<area shape="rect" id="Node000001" title="Gaussian kernel, truncated at κ = 3 and renormalised over that support." alt="" coords="219,5,377,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,79,260,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="272,33,173,76,171,71,270,28"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="299,225,355,251"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="302,31,327,211,321,212,297,31"/>
-<area shape="rect" id="Node000004" href="$kernel__base_8hpp.html" title="The Kernel extension point (spec §4.3; ADR 0002): per&#45;pair device functions only." alt="" coords="523,79,702,104"/>
+<area shape="rect" id="Node000004" href="$kernel__base_8hpp.html" title="The Kernel extension point: per&#45;pair device functions only." alt="" coords="523,79,702,104"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="349,28,549,73,548,78,348,33"/>
 <area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="543,107,477,125,443,138,411,154,374,184,346,216,342,212,371,180,409,150,441,133,475,120,542,101"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="957,152,1108,177"/>
@@ -13,11 +13,11 @@
 <area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="524,102,470,120,447,134,427,154,420,167,416,181,417,212,411,212,411,181,415,165,423,150,443,130,468,115,522,97"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="579,225,671,251"/>
 <area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="628,103,647,124,662,151,664,169,661,186,646,216,641,213,656,184,659,168,657,153,642,127,624,106"/>
-<area shape="rect" id="Node000008" href="$extension__type_8hpp.html" title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b..." alt="" coords="437,152,647,177"/>
+<area shape="rect" id="Node000008" href="$extension__type_8hpp.html" title="Requirements shared by every extension&#45;type family (DEV&#45;02): trivially copyable (captured by value),..." alt="" coords="437,152,647,177"/>
 <area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="603,106,565,144,561,140,599,102"/>
-<area shape="rect" id="Node000010" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003)." alt="" coords="695,225,831,251"/>
+<area shape="rect" id="Node000010" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time." alt="" coords="695,225,831,251"/>
 <area shape="poly" id="edge17_Node000004_Node000010" title=" " alt="" coords="628,102,681,150,745,213,741,217,678,154,624,106"/>
-<area shape="rect" id="Node000011" href="$params_8hpp.html" title="Named scalar parameters of an extension type (ADR 0004)." alt="" coords="773,152,933,177"/>
+<area shape="rect" id="Node000011" href="$params_8hpp.html" title="Named scalar parameters of an extension type." alt="" coords="773,152,933,177"/>
 <area shape="poly" id="edge14_Node000004_Node000011" title=" " alt="" coords="652,101,801,145,800,151,650,107"/>
 <area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="508,180,369,226,368,221,507,175"/>
 <area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="524,180,452,221,450,216,521,175"/>

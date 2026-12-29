@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s...">
+<g id="a_Node000001"><a xlink:title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,...">
 <polygon fill="#999999" stroke="#666666" points="134,-74 0,-74 0,-55 134,-55 134,-74"/>
 <text text-anchor="middle" x="67" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/solver_config.hpp</text>
 </a>

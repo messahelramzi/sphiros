@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/driver/checkpoint.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/driver/checkpoint.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryMed">89.1&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">90.7&nbsp;%</td>
@@ -69,7 +69,7 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout, written through</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// Checkpoints: VTKHDF files in the output layout, written through</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// PDI, that a run restarts from exactly.</span>
 <span id="L4"><span class="lineNum">       4</span>              : ///</span>
 <span id="L5"><span class="lineNum">       5</span>              : ///  - Content, as float64 point data: every constant, evolved and cross-step field and the previous</span>
@@ -78,8 +78,8 @@
 <span id="L8"><span class="lineNum">       8</span>              : ///  - Written at the observe point, so the fields are those at tⁿ: f^{n−½}, f'ⁿ, fⁿ and xⁿ. The restart</span>
 <span id="L9"><span class="lineNum">       9</span>              : ///    then makes step n's update with no extra rate evaluation.</span>
 <span id="L10"><span class="lineNum">      10</span>              : ///  - Files `&lt;prefix&gt;_SSSSSSSS.vtkhdf`, SSSSSSSS the step. `every: {steps: n}` writes at steps n, 2n, …;</span>
-<span id="L11"><span class="lineNum">      11</span>              : ///    `every: {time: τ}` at the first observation at or after each kτ. Checkpoints never shorten dt</span>
-<span id="L12"><span class="lineNum">      12</span>              : ///    (user, 2026-12-25), so turning them on or off leaves the solution unchanged. Only the `keep` latest</span>
+<span id="L11"><span class="lineNum">      11</span>              : ///    `every: {time: τ}` at the first observation at or after each kτ. Checkpoints never shorten dt,</span>
+<span id="L12"><span class="lineNum">      12</span>              : ///    so turning them on or off leaves the solution unchanged. Only the `keep` latest</span>
 <span id="L13"><span class="lineNum">      13</span>              : ///    are kept.</span>
 <span id="L14"><span class="lineNum">      14</span>              : ///  - Read in two phases (the count, then the data), each rank a contiguous block of the file whatever</span>
 <span id="L15"><span class="lineNum">      15</span>              : ///    the rank count that wrote it; the one-time partition then redistributes the blocks.</span>
@@ -283,7 +283,7 @@
 <span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">         516 :         if (it == cloud.field_data.end() || it-&gt;second.size() != 1) fail(std::string(&quot;no FieldData/&quot;) + name);</span></span>
 <span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">         180 :         return it-&gt;second[0];</span></span>
 <span id="L215"><span class="lineNum">     215</span>              :     };</span>
-<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">         177 :     if (!cloud.field_data.contains(detail::kCheckpointMarker)) fail(&quot;not a SPHiros checkpoint (an output file?)&quot;);</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">         177 :     if (!cloud.field_data.contains(detail::kCheckpointMarker)) fail(&quot;not a SPHIROS checkpoint (an output file?)&quot;);</span></span>
 <span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">          84 :     if (field(detail::kCheckpointMarker) != detail::kCheckpointFormat)</span></span>
 <span id="L218"><span class="lineNum">     218</span> <span class="tlaUNC">           0 :         fail(&quot;checkpoint format &quot; + std::to_string(field(detail::kCheckpointMarker)) + &quot;, this build reads &quot; +</span></span>
 <span id="L219"><span class="lineNum">     219</span>              :              std::to_string(detail::kCheckpointFormat));</span>

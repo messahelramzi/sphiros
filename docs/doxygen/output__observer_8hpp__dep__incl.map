@@ -1,5 +1,5 @@
 <map id="driver/output_observer.hpp" name="driver/output_observer.hpp">
-<area shape="rect" id="Node000001" title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,..." alt="" coords="5,5,203,31"/>
+<area shape="rect" id="Node000001" title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;...." alt="" coords="5,5,203,31"/>
 <area shape="rect" id="Node000002" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="56,79,152,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,44,107,79,101,79,101,44"/>
 </map>

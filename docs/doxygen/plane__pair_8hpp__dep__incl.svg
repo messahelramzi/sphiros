@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="How two mirror planes meet (spec §8), shared by input (which rejects oblique pairs at start&#45;up) and g...">
+<g id="a_Node000001"><a xlink:title="How two mirror planes meet, shared by input (which rejects oblique pairs at start&#45;up) and ghosts (whi...">
 <polygon fill="#999999" stroke="#666666" points="204,-316 70,-316 70,-297 204,-297 204,-316"/>
 <text text-anchor="middle" x="137" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">common/plane_pair.hpp</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="mirror__ghosts_8hpp.html" target="_top" xlink:title="Mirror&#45;plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the gh...">
+<g id="a_Node000002"><a xlink:href="mirror__ghosts_8hpp.html" target="_top" xlink:title="Mirror&#45;plane boundary ghosts, the provider that runs after the MPI halo in the ghost refresh:">
 <polygon fill="white" stroke="#666666" points="140,-261 0,-261 0,-242 140,-242 140,-261"/>
 <text text-anchor="middle" x="70" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/mirror_ghosts.hpp</text>
 </a>
@@ -49,7 +49,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010).">
+<g id="a_Node000009"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema.">
 <polygon fill="white" stroke="#666666" points="250,-261 158,-261 158,-242 250,-242 250,-261"/>
 <text text-anchor="middle" x="204" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">input/parse.cpp</text>
 </a>
@@ -67,7 +67,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="ghost__refresh_8hpp.html" target="_top" xlink:title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,...">
+<g id="a_Node000003"><a xlink:href="ghost__refresh_8hpp.html" target="_top" xlink:title="The ghost&#45;refresh seam: one entry point per halo point, with the providers run in a fixed order.">
 <polygon fill="white" stroke="#666666" points="140,-151 0,-151 0,-132 140,-132 140,-151"/>
 <text text-anchor="middle" x="70" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/ghost_refresh.hpp</text>
 </a>
@@ -85,7 +85,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="periodic__ghosts_8hpp.html" target="_top" xlink:title="Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the mirror...">
+<g id="a_Node000008"><a xlink:href="periodic__ghosts_8hpp.html" target="_top" xlink:title="Periodic boundary ghosts, the provider that runs after the MPI halo and before the mirror ghosts in t...">
 <polygon fill="white" stroke="#666666" points="195.5,-206 46.5,-206 46.5,-187 195.5,-187 195.5,-206"/>
 <text text-anchor="middle" x="121" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/periodic_ghosts.hpp</text>
 </a>
@@ -103,7 +103,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000004"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="#fff0f0" stroke="red" points="134.5,-30 5.5,-30 5.5,0 134.5,0 134.5,-30"/>
 <text text-anchor="start" x="13.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="70" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>
@@ -122,7 +122,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000007"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="#fff0f0" stroke="red" points="179,-96 53,-96 53,-66 179,-66 179,-96"/>
 <text text-anchor="start" x="61" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="116" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>

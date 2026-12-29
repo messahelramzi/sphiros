@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The symmetric neighbour criterion d &lt; max(r_i, r_j), on squared distances (ADR 0008).">
+<g id="a_Node000001"><a xlink:title="The symmetric neighbour criterion d &lt; max(r_i, r_j), on squared distances.">
 <polygon fill="#999999" stroke="#666666" points="333,-51 180,-51 180,-21 333,-21 333,-51"/>
 <text text-anchor="start" x="188" y="-39" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::detail::isSymmetric</text>
 <text text-anchor="middle" x="256.5" y="-28" font-family="Helvetica,sans-Serif" font-size="10.00">Neighbour</text>

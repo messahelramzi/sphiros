@@ -1,8 +1,8 @@
 <map id="io/vtkhdf_staging.hpp" name="io/vtkhdf_staging.hpp">
-<area shape="rect" id="Node000001" title="Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persiste..." alt="" coords="107,5,269,31"/>
-<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="5,79,168,104"/>
+<area shape="rect" id="Node000001" title="Host staging for VTKHDF output, temporary until PDI reads Kokkos Views: persistent host mirrors,..." alt="" coords="107,5,269,31"/>
+<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly..." alt="" coords="5,79,168,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,41,105,81,102,76,159,36"/>
-<area shape="rect" id="Node000004" href="$output__observer_8hpp.html" title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,..." alt="" coords="192,79,389,104"/>
+<area shape="rect" id="Node000004" href="$output__observer_8hpp.html" title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;...." alt="" coords="192,79,389,104"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="217,36,275,76,272,81,214,41"/>
 <area shape="rect" id="Node000003" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="140,152,236,177"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,110,173,150,170,154,113,114"/>

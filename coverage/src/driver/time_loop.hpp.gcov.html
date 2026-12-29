@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/driver/time_loop.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/driver/time_loop.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">98.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">55.2&nbsp;%</td>
@@ -69,7 +69,7 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// The Driver's time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The Driver's time loop: cold start, then predict → evaluate → observe → update → drift</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// until end_time or max_steps.</span>
 <span id="L4"><span class="lineNum">       4</span>              : ///</span>
 <span id="L5"><span class="lineNum">       5</span>              : ///  - dt_n is the fixed `dt`, or `cfl` × the global minimum (MPI_Allreduce) of h/v_sig from the rate</span>
@@ -77,7 +77,7 @@
 <span id="L7"><span class="lineNum">       7</span>              : ///    chooses the same dt_n. The cold-start evaluation gives dt₀. A dt_n below dt_min (or NaN) stops</span>
 <span id="L8"><span class="lineNum">       8</span>              : ///    the run (DtBelowMinimum), and so does an infinite one (no Particle moves or has a sound speed).</span>
 <span id="L9"><span class="lineNum">       9</span>              : ///  - dt is clamped so the run lands exactly on end_time and on every time an observer asks for (the</span>
-<span id="L10"><span class="lineNum">      10</span>              : ///    output times, user 2026-12-24); t is then set to that time, not accumulated. The final state is</span>
+<span id="L10"><span class="lineNum">      10</span>              : ///    output times); t is then set to that time, not accumulated. The final state is</span>
 <span id="L11"><span class="lineNum">      11</span>              : ///    evaluated and observed at end_time, so a run of N steps makes N + 1 evaluations and observations.</span>
 <span id="L12"><span class="lineNum">      12</span>              : ///  - Observers run after each evaluation: x = xⁿ, ρ, u, v are fⁿ, and h, p, c and the rates were just</span>
 <span id="L13"><span class="lineNum">      13</span>              : ///    computed from them.</span>
@@ -120,7 +120,7 @@
 <span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">           2 :         : observe(std::move(f)), next_time(std::move(next)) {}</span></span>
 <span id="L51"><span class="lineNum">      51</span>              : };</span>
 <span id="L52"><span class="lineNum">      52</span>              : </span>
-<span id="L53"><span class="lineNum">      53</span>              : /// Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user, 2026-12-25). It</span>
+<span id="L53"><span class="lineNum">      53</span>              : /// Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite. It</span>
 <span id="L54"><span class="lineNum">      54</span>              : /// is thrown after the observers at tⁿ, before the update, so the store still holds the state at</span>
 <span id="L55"><span class="lineNum">      55</span>              : /// `clock`: the Driver writes a checkpoint of it to debug from, and stops.</span>
 <span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          28 : struct DtBelowMinimum : std::runtime_error {</span></span>
@@ -163,7 +163,7 @@
 <span id="L93"><span class="lineNum">      93</span>              : </span>
 <span id="L94"><span class="lineNum">      94</span>              : }  // namespace detail</span>
 <span id="L95"><span class="lineNum">      95</span>              : </span>
-<span id="L96"><span class="lineNum">      96</span>              : /// Runs the Simulation from t⁰ = 0, or from `resume` (a restart, spec §6.1): the clock a checkpoint</span>
+<span id="L96"><span class="lineNum">      96</span>              : /// Runs the Simulation from t⁰ = 0, or from `resume` (a restart): the clock a checkpoint</span>
 <span id="L97"><span class="lineNum">      97</span>              : /// saved at the observe point of step n, with the store holding that checkpoint's fields. A resumed</span>
 <span id="L98"><span class="lineNum">      98</span>              : /// run makes no extra rate evaluation and does not observe tⁿ again: it chooses dt_n from the saved</span>
 <span id="L99"><span class="lineNum">      99</span>              : /// CFL bound and goes on with step n's update. Returns the final clock. `time` must hold exactly one</span>

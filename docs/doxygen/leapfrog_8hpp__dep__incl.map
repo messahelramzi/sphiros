@@ -1,12 +1,12 @@
 <map id="time_integrators/leapfrog.hpp" name="time_integrators/leapfrog.hpp">
-<area shape="rect" id="Node000001" title="Liu&#39;s leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt." alt="" coords="97,5,313,31"/>
-<area shape="rect" id="Node000002" href="$time__loop_8hpp.html" title="The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un..." alt="" coords="127,79,284,104"/>
+<area shape="rect" id="Node000001" title="Liu&#39;s leapfrog (Liu and Liu 2003), generalised to a variable dt." alt="" coords="97,5,313,31"/>
+<area shape="rect" id="Node000002" href="$time__loop_8hpp.html" title="The Driver&#39;s time loop: cold start, then predict → evaluate → observe → update → drift until end_time..." alt="" coords="127,79,284,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,44,208,79,203,79,203,44"/>
-<area shape="rect" id="Node000003" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="5,152,168,177"/>
+<area shape="rect" id="Node000003" href="$checkpoint_8hpp.html" title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly..." alt="" coords="5,152,168,177"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="176,113,107,154,105,149,173,109"/>
 <area shape="rect" id="Node000004" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="157,225,253,251"/>
 <area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="208,118,208,225,203,225,203,118"/>
-<area shape="rect" id="Node000005" href="$output__observer_8hpp.html" title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,..." alt="" coords="243,152,440,177"/>
+<area shape="rect" id="Node000005" href="$output__observer_8hpp.html" title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;...." alt="" coords="243,152,440,177"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="240,108,320,149,318,154,238,113"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="119,182,187,223,185,227,116,187"/>
 <area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="309,186,229,227,226,223,306,181"/>

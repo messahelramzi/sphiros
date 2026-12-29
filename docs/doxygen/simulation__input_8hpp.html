@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: input/simulation_input.hpp File Reference</title>
+<title>SPHIROS: input/simulation_input.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('simulation__in
 </div><!--header-->
 <div class="contents">
 
-<p>What a validated input file describes (spec §10): the host-side result of input::parse.  
+<p>What a validated input file describes: the host-side result of input::parse.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;cstdint&gt;</code><br />
 <code>#include &lt;map&gt;</code><br />
@@ -152,17 +152,17 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3AInputError" id="r_sphiros_3A_3Ainput_3A_3AInputError"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classsphiros_1_1input_1_1InputError.html">sphiros::input::InputError</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A start-up error in the input. The message names the file, the entry and the key (spec §10).  <a href="classsphiros_1_1input_1_1InputError.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A start-up error in the input. The message names the file, the entry and the key.  <a href="classsphiros_1_1input_1_1InputError.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3ASimulationInfo" id="r_sphiros_3A_3Ainput_3A_3ASimulationInfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1SimulationInfo.html">sphiros::input::SimulationInfo</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">simulation</span> section.  <a href="structsphiros_1_1input_1_1SimulationInfo.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3APartInfo" id="r_sphiros_3A_3Ainput_3A_3APartInfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1PartInfo.html">sphiros::input::PartInfo</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One entry of <span class="tt">parts</span>: a set of <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> sharing an EOS instance and a material model instance.  <a href="structsphiros_1_1input_1_1PartInfo.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3ALatticeRegion" id="r_sphiros_3A_3Ainput_3A_3ALatticeRegion"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1LatticeRegion.html">sphiros::input::LatticeRegion</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One lattice region: <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> at the cell centres lo + (i + ½)·spacing of a box (spec §10).  <a href="structsphiros_1_1input_1_1LatticeRegion.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One lattice region: <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> at the cell centres lo + (i + ½)·spacing of a box.  <a href="structsphiros_1_1input_1_1LatticeRegion.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3AFilePart" id="r_sphiros_3A_3Ainput_3A_3AFilePart"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1FilePart.html">sphiros::input::FilePart</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Part of a VTKHDF initial-Particle file (ADR 0010): its constant mass.  <a href="structsphiros_1_1input_1_1FilePart.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Part of a VTKHDF initial-Particle file: its constant mass.  <a href="structsphiros_1_1input_1_1FilePart.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3AFileSource" id="r_sphiros_3A_3Ainput_3A_3AFileSource"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1FileSource.html">sphiros::input::FileSource</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A VTKHDF initial-Particle file (ADR 0010).  <a href="structsphiros_1_1input_1_1FileSource.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A VTKHDF initial-Particle file.  <a href="structsphiros_1_1input_1_1FileSource.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3AInitialDensity" id="r_sphiros_3A_3Ainput_3A_3AInitialDensity"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1InitialDensity.html">sphiros::input::InitialDensity</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">solver.initial_density</span>.  <a href="structsphiros_1_1input_1_1InitialDensity.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3ASolverConfig" id="r_sphiros_3A_3Ainput_3A_3ASolverConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1SolverConfig.html">sphiros::input::SolverConfig</a></td></tr>
@@ -180,7 +180,7 @@ Classes</h2></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3ASimulationInput" id="r_sphiros_3A_3Ainput_3A_3ASimulationInput"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1SimulationInput.html">sphiros::input::SimulationInput</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A whole parsed and validated input file.  <a href="structsphiros_1_1input_1_1SimulationInput.html#details">More...</a><br /></td></tr>
 <tr class="memitem:sphiros_3A_3Ainput_3A_3ADissipation" id="r_sphiros_3A_3Ainput_3A_3ADissipation"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1Dissipation.html">sphiros::input::Dissipation</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term's strength and β the weight of the compression in its signal velocity.  <a href="structsphiros_1_1input_1_1Dissipation.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The coefficients of the Price/Zisis artificial dissipation: α sets each term's strength and β the weight of the compression in its signal velocity.  <a href="structsphiros_1_1input_1_1Dissipation.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -202,7 +202,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:af81a6e520aca68376b341b1874c4ef46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads and parses an input file.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>What a validated input file describes (spec §10): the host-side result of input::parse. </p>
+<div class="textblock"><p>What a validated input file describes: the host-side result of input::parse. </p>
 <p>Every name is resolved: EOS and material-model instances live in their TypeTables and Parts refer to them by (tag, slot); Parts are numbered densely in input order (<span class="tt">part_id</span>). </p>
 
 <p class="definition">Definition in file <a class="el" href="simulation__input_8hpp_source.html">simulation_input.hpp</a>.</p>

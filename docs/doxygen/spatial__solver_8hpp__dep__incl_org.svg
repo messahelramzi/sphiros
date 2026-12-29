@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000001"><a xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="#999999" stroke="#666666" points="126,-206 0,-206 0,-176 126,-176 126,-206"/>
 <text text-anchor="start" x="8" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="63" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>
@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="solver__config_8hpp.html" target="_top" xlink:title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s...">
+<g id="a_Node000002"><a xlink:href="solver__config_8hpp.html" target="_top" xlink:title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,...">
 <polygon fill="white" stroke="#666666" points="159,-74 25,-74 25,-55 159,-55 159,-74"/>
 <text text-anchor="middle" x="92" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/solver_config.hpp</text>
 </a>
@@ -57,7 +57,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000004"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="white" stroke="#666666" points="220.5,-140 91.5,-140 91.5,-110 220.5,-110 220.5,-140"/>
 <text text-anchor="start" x="99.5" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="156" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>

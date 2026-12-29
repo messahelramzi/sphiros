@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="material__model__base_8hpp.html" target="_top" xlink:title="The material&#45;model extension point (spec §4.2, ticket 18): per&#45;point device functions only,...">
+<g id="a_Node000003"><a xlink:href="material__model__base_8hpp.html" target="_top" xlink:title="The material&#45;model extension point: per&#45;point device functions only, called by the Spatial solver&#39;s s...">
 <polygon fill="white" stroke="#666666" points="429.52,-140 286.52,-140 286.52,-110 429.52,-110 429.52,-140"/>
 <text text-anchor="start" x="294.52" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="358.02" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">_model_base.hpp</text>
@@ -120,7 +120,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator (spe...">
+<g id="a_Node000007"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator,...">
 <polygon fill="white" stroke="#666666" points="560.02,-74 440.02,-74 440.02,-55 560.02,-55 560.02,-74"/>
 <text text-anchor="middle" x="500.02" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/choices.hpp</text>
 </a>
@@ -138,7 +138,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b...">
+<g id="a_Node000008"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (DEV&#45;02): trivially copyable (captured by value),...">
 <polygon fill="white" stroke="#666666" points="384.02,-74 226.02,-74 226.02,-55 384.02,-55 384.02,-74"/>
 <text text-anchor="middle" x="305.02" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/extension_type.hpp</text>
 </a>
@@ -156,7 +156,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000010"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="639.02,-19 537.02,-19 537.02,0 639.02,0 639.02,-19"/>
 <text text-anchor="middle" x="588.02" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -174,7 +174,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type (ADR 0004).">
+<g id="a_Node000011"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type.">
 <polygon fill="white" stroke="#666666" points="736.02,-74 616.02,-74 616.02,-55 736.02,-55 736.02,-74"/>
 <text text-anchor="middle" x="676.02" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/params.hpp</text>
 </a>
@@ -192,7 +192,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000013"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="white" stroke="#666666" points="873.52,-74 754.52,-74 754.52,-55 873.52,-55 873.52,-74"/>
 <text text-anchor="middle" x="814.02" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>

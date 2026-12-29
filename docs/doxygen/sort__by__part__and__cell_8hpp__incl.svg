@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The one&#45;time sort of the Owned Particles by (Part, space&#45;filling&#45;curve cell) (spec §3): each Part bec...">
+<g id="a_Node000001"><a xlink:title="The one&#45;time sort of the Owned Particles by (Part, space&#45;filling&#45;curve cell): each Part becomes a con...">
 <polygon fill="#999999" stroke="#666666" points="602,-250 480,-250 480,-220 602,-220 602,-250"/>
 <text text-anchor="start" x="488" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">particles/sort_by_part</text>
 <text text-anchor="middle" x="541" y="-227" font-family="Helvetica,sans-Serif" font-size="10.00">_and_cell.hpp</text>
@@ -248,7 +248,7 @@ var sectionId = 'dynsection-0';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000013"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="815,-19 713,-19 713,0 815,0 815,-19"/>
 <text text-anchor="middle" x="764" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -266,7 +266,7 @@ var sectionId = 'dynsection-0';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store (spec §3, ADR 0003).">
+<g id="a_Node000014"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store.">
 <polygon fill="white" stroke="#666666" points="558.5,-184 433.5,-184 433.5,-165 558.5,-165 558.5,-184"/>
 <text text-anchor="middle" x="496" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">particles/particles.hpp</text>
 </a>
@@ -419,7 +419,7 @@ var sectionId = 'dynsection-0';
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003).">
+<g id="a_Node000018"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store.">
 <polygon fill="white" stroke="#666666" points="577.5,-129 414.5,-129 414.5,-110 577.5,-110 577.5,-129"/>
 <text text-anchor="middle" x="496" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">particles/field_descriptors.hpp</text>
 </a>
@@ -482,7 +482,7 @@ var sectionId = 'dynsection-0';
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000021"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="#fff0f0" stroke="red" points="664.5,-74 545.5,-74 545.5,-55 664.5,-55 664.5,-74"/>
 <text text-anchor="middle" x="605" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>

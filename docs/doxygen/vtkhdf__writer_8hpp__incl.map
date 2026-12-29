@@ -1,5 +1,5 @@
 <map id="io/vtkhdf_writer.hpp" name="io/vtkhdf_writer.hpp">
-<area shape="rect" id="Node000001" title="VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell pe..." alt="" coords="183,5,335,31"/>
+<area shape="rect" id="Node000001" title="VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per Particle,..." alt="" coords="183,5,335,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,79,64,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,33,78,79,76,74,222,28"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="217,152,287,177"/>
@@ -12,17 +12,17 @@
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="274,29,320,67,317,72,270,33"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="397,79,459,104"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="287,28,389,71,387,76,285,33"/>
-<area shape="rect" id="Node000008" href="$field__descriptors_8hpp.html" title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003)." alt="" coords="483,79,701,104"/>
+<area shape="rect" id="Node000008" href="$field__descriptors_8hpp.html" title="Host&#45;side field descriptors of the Particle store." alt="" coords="483,79,701,104"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="313,28,525,73,524,78,312,33"/>
 <area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="538,107,302,156,301,151,537,101"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="463,152,519,177"/>
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="577,106,520,146,517,142,574,102"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="543,152,641,177"/>
 <area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="595,104,595,138,589,138,589,104"/>
-<area shape="rect" id="Node000011" href="$tensors_8hpp.html" title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a..." alt="" coords="665,152,823,177"/>
+<area shape="rect" id="Node000011" href="$tensors_8hpp.html" title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi..." alt="" coords="665,152,823,177"/>
 <area shape="poly" id="edge11_Node000008_Node000011" title=" " alt="" coords="618,102,708,144,706,149,615,106"/>
 <area shape="rect" id="Node000012" title=" " alt="" coords="596,225,732,251"/>
 <area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="733,179,689,218,685,214,729,175"/>
-<area shape="rect" id="Node000013" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003)." alt="" coords="756,225,892,251"/>
+<area shape="rect" id="Node000013" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time." alt="" coords="756,225,892,251"/>
 <area shape="poly" id="edge13_Node000011_Node000013" title=" " alt="" coords="759,175,803,214,799,218,755,179"/>
 </map>

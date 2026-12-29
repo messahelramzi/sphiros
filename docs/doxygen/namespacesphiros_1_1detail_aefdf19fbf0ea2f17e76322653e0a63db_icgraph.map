@@ -1,6 +1,6 @@
 <map id="sphiros::detail::recordBounds" name="sphiros::detail::recordBounds">
 <area shape="rect" id="Node000001" title="Records the global time&#45;step bounds of an evaluation&#39;s stats in the clock." alt="" coords="672,13,883,38"/>
-<area shape="rect" id="Node000002" href="$namespacesphiros.html#a594bee90924c24b319dff85fbbab6b34" title="Runs the Simulation from t⁰ = 0, or from resume (a restart, spec §6.1): the clock a checkpoint saved ..." alt="" coords="461,13,624,38"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros.html#a594bee90924c24b319dff85fbbab6b34" title="Runs the Simulation from t⁰ = 0, or from resume (a restart): the clock a checkpoint saved at the obse..." alt="" coords="461,13,624,38"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="658,28,624,28,624,23,658,23"/>
 <area shape="rect" id="Node000003" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="233,5,413,45"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="448,28,414,28,414,23,448,23"/>

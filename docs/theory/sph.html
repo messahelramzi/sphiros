@@ -1,0 +1,541 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From the continuum to Particles &mdash; SPHIROS documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=a6ce0dd1" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Governing equations and their discretisation" href="equations.html" />
+    <link rel="prev" title="Theory manual" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../user/index.html">User guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user/install.html">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#building">Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#build-options">Build options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#checking-the-build">Checking the build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/install.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/quickstart.html">Quick start: the Sod shock tube</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/quickstart.html#the-input">The input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/quickstart.html#running-it">Running it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/quickstart.html#looking-at-it">Looking at it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/quickstart.html#continuing-it">Continuing it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/running.html">Running</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/running.html#command-line">Command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/running.html#parallel-runs">Parallel runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/running.html#what-it-prints">What it prints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/running.html#errors">Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/input.html">Input reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#a-complete-file">A complete file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#conventions">Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#simulation">simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#eos">eos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#material-models">material_models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#parts">parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#particles">particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#solver">solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#time-integration">time_integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#boundaries">boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#output">output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/input.html#checkpoint">checkpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/output.html">Output and visualisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/output.html#files">Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/output.html#layout">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/output.html#paraview">ParaView</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/output.html#python">Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/checkpoint.html">Checkpoint and restart</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/checkpoint.html#writing-checkpoints">Writing checkpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/checkpoint.html#restarting">Restarting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/checkpoint.html#debugging-a-collapsing-run">Debugging a collapsing run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/examples.html">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/examples.html#the-examples">The examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/examples.html#test-inputs">Test inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/examples.html#validation-inputs">Validation inputs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Theory manual</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="equations.html">Governing equations and their discretisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="equations.html#the-euler-equations">The Euler equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="equations.html#equations-of-state">Equations of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="equations.html#smoothing-length">Smoothing length</a></li>
+<li class="toctree-l3"><a class="reference internal" href="equations.html#the-grad-h-correction">The grad-h correction Ω</a></li>
+<li class="toctree-l3"><a class="reference internal" href="equations.html#density-and-momentum-the-three-discretisations">Density and momentum: the three discretisations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="equations.html#energy">Energy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="equations.html#the-viscous-stress">The viscous stress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="equations.html#several-parts">Several Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="equations.html#density-initialiser">Density initialiser</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kernels.html">Kernels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#gaussian-gaussian">Gaussian (<code class="docutils literal notranslate"><span class="pre">gaussian</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#cubic-spline-cubic-spline">Cubic spline (<code class="docutils literal notranslate"><span class="pre">cubic_spline</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernels.html#neighbours">Neighbours</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dissipation.html">Artificial dissipation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dissipation.html#the-viscosity-s-direction">The viscosity’s direction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dissipation.html#the-time-step-bound">The time-step bound</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="time_integration.html">Time integration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="time_integration.html#the-leapfrog">The leapfrog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time_integration.html#the-time-step">The time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time_integration.html#the-rate-evaluation">The rate evaluation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="parallel.html">Parallelism, neighbours and boundaries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="parallel.html#particles">Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parallel.html#neighbour-search">Neighbour search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parallel.html#mpi">MPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parallel.html#boundaries">Boundaries</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../validation/index.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/one_d.html">One-dimensional shock tubes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#sod-examples-sod-yaml">Sod (<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-01-airair">Case 01: air–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-02-waterwater">Case 02: water–water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-03-waterair">Case 03: water–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-04-explosiveair">Case 04: explosive–air</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-05-explosivewater-tait">Case 05: explosive–water (Tait)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-06-explosivewater-miegruneisen">Case 06: explosive–water (Mie–Grüneisen)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#case-07-water-cavitation">Case 07: water cavitation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#findings">Findings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/one_d.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/two_d.html">Two-dimensional cases</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../validation/two_d.html#planar-sod">Planar Sod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/two_d.html#sedovtaylor-blast-wave">Sedov–Taylor blast wave</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/two_d.html#findings">Findings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/viscous.html">Viscous flows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../validation/viscous.html#viscous-shear-layer">Viscous shear layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/viscous.html#couette-flow">Couette flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/viscous.html#taylorgreen-vortex">Taylor–Green vortex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/viscous.html#the-three-discretisations">The three discretisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/exact.html">Exact solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../validation/exact.html#the-riemann-problem-riemann-py">The Riemann problem (<code class="docutils literal notranslate"><span class="pre">riemann.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/exact.html#the-riemann-problem-for-any-eos-riemann-eos-py">The Riemann problem for any EOS (<code class="docutils literal notranslate"><span class="pre">riemann_eos.py</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../validation/exact.html#sedovtaylor-sedov-py">Sedov–Taylor (<code class="docutils literal notranslate"><span class="pre">sedov.py</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/reproducibility.html">Reproducibility and restart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/index.html#running-the-suite">Running the suite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/index.html#the-l1-error">The L1 error</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developer/index.html">Developer guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/architecture.html">Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#modules">Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#data">Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#a-step">A step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#files">Files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHIROS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-output-field">Adding an output field</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/testing.html">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#running-them">Running them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#writing-tests">Writing tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#validation-baselines">Validation baselines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#coverage">Coverage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/testing.html#labels-and-the-cuda-check">Labels and the CUDA check</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/profiling.html">Profiling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/profiling.html#running-with-a-tool">Running with a tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/profiling.html#the-regions">The regions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/profiling.html#adding-a-region">Adding a region</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/profiling.html#what-a-profile-showed">What a profile showed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/documentation.html">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/cpp_reference.html">C++ reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/cpp_reference.html#writing-the-comments">Writing the comments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../standards/device-code.html">Device-code standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#rules-must-a-review-blocks-on-them">Rules (MUST: a review blocks on them)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#guidance-should-flagged-not-blocking">Guidance (SHOULD: flagged, not blocking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#mechanical-enforcement">Mechanical enforcement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#ci">CI</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/glossary.html">Glossary</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHIROS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developer/contributing.html">Contributing to Sphiros</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developer/contributing.html#how-to-contribute">How to Contribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/contributing.html#reporting-issues">Reporting Issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/contributing.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/common.html"><code class="docutils literal notranslate"><span class="pre">common</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-choices-hpp"><code class="docutils literal notranslate"><span class="pre">common/choices.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-dissipation-hpp"><code class="docutils literal notranslate"><span class="pre">common/dissipation.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-extension-type-hpp"><code class="docutils literal notranslate"><span class="pre">common/extension_type.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-params-hpp"><code class="docutils literal notranslate"><span class="pre">common/params.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-periodic-hpp"><code class="docutils literal notranslate"><span class="pre">common/periodic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-plane-pair-hpp"><code class="docutils literal notranslate"><span class="pre">common/plane_pair.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-profiling-hpp"><code class="docutils literal notranslate"><span class="pre">common/profiling.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-real-hpp"><code class="docutils literal notranslate"><span class="pre">common/real.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-tensors-hpp"><code class="docutils literal notranslate"><span class="pre">common/tensors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-type-list-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_list.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/common.html#common-type-table-hpp"><code class="docutils literal notranslate"><span class="pre">common/type_table.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/particles.html"><code class="docutils literal notranslate"><span class="pre">particles</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-field-descriptors-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_descriptors.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-field-rows-hpp"><code class="docutils literal notranslate"><span class="pre">particles/field_rows.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-particles-hpp"><code class="docutils literal notranslate"><span class="pre">particles/particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-point-cloud-hpp"><code class="docutils literal notranslate"><span class="pre">particles/point_cloud.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/particles.html#particles-sort-by-part-and-cell-hpp"><code class="docutils literal notranslate"><span class="pre">particles/sort_by_part_and_cell.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/eos.html"><code class="docutils literal notranslate"><span class="pre">eos</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-burn-fraction-hpp"><code class="docutils literal notranslate"><span class="pre">eos/burn_fraction.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-eos-base-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-eos-types-hpp"><code class="docutils literal notranslate"><span class="pre">eos/eos_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-ideal-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/ideal_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-jwl-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-jwl-isentropic-hpp"><code class="docutils literal notranslate"><span class="pre">eos/jwl_isentropic.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-mie-gruneisen-hpp"><code class="docutils literal notranslate"><span class="pre">eos/mie_gruneisen.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-stiffened-gas-hpp"><code class="docutils literal notranslate"><span class="pre">eos/stiffened_gas.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-tait-hpp"><code class="docutils literal notranslate"><span class="pre">eos/tait.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/eos.html#eos-water-phase-change-hpp"><code class="docutils literal notranslate"><span class="pre">eos/water_phase_change.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/material_models.html"><code class="docutils literal notranslate"><span class="pre">material_models</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-inviscid-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/inviscid.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-material-model-base-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-material-model-types-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/material_model_types.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/material_models.html#material-models-newtonian-hpp"><code class="docutils literal notranslate"><span class="pre">material_models/newtonian.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/kernels.html"><code class="docutils literal notranslate"><span class="pre">kernels</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-cubic-spline-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/cubic_spline.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-gaussian-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/gaussian.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-kernel-base-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_base.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/kernels.html#kernels-kernel-types-hpp"><code class="docutils literal notranslate"><span class="pre">kernels/kernel_types.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/neighbour_search.html"><code class="docutils literal notranslate"><span class="pre">neighbour_search</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/neighbour_search.html#neighbour-search-brute-force-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/brute_force_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/neighbour_search.html#neighbour-search-bvh-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/bvh_search.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/neighbour_search.html#neighbour-search-distributed-search-hpp"><code class="docutils literal notranslate"><span class="pre">neighbour_search/distributed_search.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/ghosts.html"><code class="docutils literal notranslate"><span class="pre">ghosts</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-ghost-refresh-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/ghost_refresh.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-mirror-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mirror_ghosts.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-mpi-halo-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/mpi_halo.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/ghosts.html#ghosts-periodic-ghosts-hpp"><code class="docutils literal notranslate"><span class="pre">ghosts/periodic_ghosts.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/spatial_solvers.html"><code class="docutils literal notranslate"><span class="pre">spatial_solvers</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/spatial_solvers.html#spatial-solvers-density-initialiser-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/density_initialiser.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/spatial_solvers.html#spatial-solvers-spatial-solver-hpp"><code class="docutils literal notranslate"><span class="pre">spatial_solvers/spatial_solver.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/time_integrators.html"><code class="docutils literal notranslate"><span class="pre">time_integrators</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/time_integrators.html#time-integrators-leapfrog-hpp"><code class="docutils literal notranslate"><span class="pre">time_integrators/leapfrog.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/io.html"><code class="docutils literal notranslate"><span class="pre">io</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-reader-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-reader-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_reader.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-staging-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_staging.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-writer-cpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/io.html#io-vtkhdf-writer-hpp"><code class="docutils literal notranslate"><span class="pre">io/vtkhdf_writer.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/input.html"><code class="docutils literal notranslate"><span class="pre">input</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/input.html#input-initial-particles-hpp"><code class="docutils literal notranslate"><span class="pre">input/initial_particles.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/input.html#input-parse-cpp"><code class="docutils literal notranslate"><span class="pre">input/parse.cpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/input.html#input-simulation-input-hpp"><code class="docutils literal notranslate"><span class="pre">input/simulation_input.hpp</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/_generated/driver.html"><code class="docutils literal notranslate"><span class="pre">driver</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-checkpoint-hpp"><code class="docutils literal notranslate"><span class="pre">driver/checkpoint.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-command-line-hpp"><code class="docutils literal notranslate"><span class="pre">driver/command_line.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-decomposition-hpp"><code class="docutils literal notranslate"><span class="pre">driver/decomposition.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-output-observer-hpp"><code class="docutils literal notranslate"><span class="pre">driver/output_observer.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-solver-config-hpp"><code class="docutils literal notranslate"><span class="pre">driver/solver_config.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-startup-hpp"><code class="docutils literal notranslate"><span class="pre">driver/startup.hpp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/_generated/driver.html#driver-time-loop-hpp"><code class="docutils literal notranslate"><span class="pre">driver/time_loop.hpp</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">SPHIROS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Theory manual</a></li>
+      <li class="breadcrumb-item active">From the continuum to Particles</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="from-the-continuum-to-particles">
+<h1>From the continuum to Particles<a class="headerlink" href="#from-the-continuum-to-particles" title="Link to this heading"></a></h1>
+<p>This page explains where SPHIROS’s equations come from: how SPH turns a continuum into Particles,
+why a code for shocks has to be <em>fully</em> compressible, and how the three discretisations follow from
+one variational principle. The equations themselves, as SPHIROS computes them, are in
+<a class="reference internal" href="equations.html"><span class="doc">Governing equations and their discretisation</span></a>. The derivation follows the methodology of the reference Fortran code
+<a class="reference internal" href="../references.html#mz2020-methodology" id="id1"><span>[MZ2020-methodology]</span></a>, after Monaghan <a class="reference internal" href="../references.html#monaghan2005" id="id2"><span>[Monaghan2005]</span></a> and Price <a class="reference internal" href="../references.html#price2012" id="id3"><span>[Price2012]</span></a>.</p>
+<section id="smoothing-a-field">
+<h2>Smoothing a field<a class="headerlink" href="#smoothing-a-field" title="Link to this heading"></a></h2>
+<p>Any field f can be written as its own convolution with the Dirac distribution. SPH replaces the
+Dirac distribution by a smooth, bell-shaped <strong>kernel</strong> W of width h, the smoothing length:</p>
+<div class="math">
+<p><img src="../_images/math/307bb101c457a054d4b3fa8c0a88e42f20ad3010.svg" alt="\tilde f(\mathbf{x}) = \int_\Omega f(\mathbf{y})\,W(\mathbf{x} - \mathbf{y}, h)\,\mathrm{d}\mathbf{y}."/></p>
+</div><p>For this to approximate f, the kernel must tend to the Dirac distribution as h → 0 and integrate to
+one. It should also have <strong>compact support</strong>: it vanishes beyond a distance κh, so a point feels only
+its neighbourhood. With a symmetric kernel the smoothing is second-order accurate in h. A gradient
+moves onto the kernel by integration by parts, so only W needs differentiating, never f; the boundary
+term drops wherever the support lies inside the domain, and that is why boundaries need special
+treatment (<a class="reference internal" href="parallel.html#theory-boundaries"><span class="std std-ref">Boundaries</span></a>).</p>
+<figure class="align-center" id="id16">
+<a class="reference internal image-reference" href="../_images/kernel_over_particles.png"><img alt="../_images/kernel_over_particles.png" src="../_images/kernel_over_particles.png" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A kernel <img class="math" src="../_images/math/602c680d4d2424bd1a6b250ea60623e2f76f229a.svg" alt="W_h" style="vertical-align: -3px"/> centred on one Particle of a 2D distribution: only the Particles under it,
+within its support, contribute to the sums at its centre. After <a class="reference internal" href="../references.html#mz2020-methodology" id="id4"><span>[MZ2020-methodology]</span></a>.</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="from-integrals-to-particles">
+<h2>From integrals to Particles<a class="headerlink" href="#from-integrals-to-particles" title="Link to this heading"></a></h2>
+<p>The medium is then cut into Particles, each with a constant mass <img class="math" src="../_images/math/b51d2699be95dadeafbb4e6ec1042b3dd5ee9668.svg" alt="m_j" style="vertical-align: -5px"/> and a volume
+<img class="math" src="../_images/math/75300287b337c0005be38528512a8dee9d8f479b.svg" alt="V_j = m_j/\rho_j" style="vertical-align: -5px"/>, and the integral becomes a sum over the neighbours within the support:</p>
+<div class="math">
+<p><img src="../_images/math/8ccdbec7fe7f2679ed56ed7c059ae841c75ffcc5.svg" alt="f_i \approx \sum_j V_j\, f_j\, W_{ij}, \qquad
+\nabla f_i \approx \sum_j V_j\, f_j\, \nabla W_{ij}."/></p>
+</div><p>No mesh connects the Particles (figure below): they carry the material, its history and its
+interfaces with them, which suits large deformations, fragmentation and the free surfaces of
+explosions. The price is that the sums are only approximations of the integrals, exact for no
+non-trivial field unless the Particles are many per smoothing length.</p>
+<figure class="align-center" id="id17">
+<a class="reference internal image-reference" href="../_images/mesh_and_particles.png"><img alt="../_images/mesh_and_particles.png" src="../_images/mesh_and_particles.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The same problem, an explosive charge in water next to a structure, discretised with a mesh (left)
+and with Particles (right). After <a class="reference internal" href="../references.html#mz2020-methodology" id="id5"><span>[MZ2020-methodology]</span></a>.</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The naive gradient above is not even zero for a constant field. Two rewritings fix what matters:
+subtracting <img class="math" src="../_images/math/2849e5b6da167d289504f0c9c8749a4c81e252aa.svg" alt="f_i" style="vertical-align: -3px"/> makes the gradient of a constant vanish, and writing
+<img class="math" src="../_images/math/365d88a0049d4bef6d9d3c849947c79c2fe7a504.svg" alt="\nabla p/\rho = \nabla(p/\rho) + (p/\rho^2)\nabla\rho" style="vertical-align: -4px"/> gives a pressure force whose pair terms
+are equal and opposite <a class="reference internal" href="../references.html#monaghan1992" id="id6"><span>[Monaghan1992]</span></a>, so total momentum is conserved to round-off. The forms
+SPHIROS uses are of this conservative kind, but it does not pick them by hand: they come out of the
+variational derivation below, with the corrections a varying smoothing length needs.</p>
+</section>
+<section id="weakly-and-fully-compressible-sph">
+<h2>Weakly and fully compressible SPH<a class="headerlink" href="#weakly-and-fully-compressible-sph" title="Link to this heading"></a></h2>
+<p>Most engineering SPH codes are <strong>weakly compressible</strong>: the density barely changes, so h is held
+fixed, the kernel depends on the distance alone, and the loss of accuracy of the sums is patched by
+renormalising the kernel gradient (a correction matrix per Particle <a class="reference internal" href="../references.html#randles1996" id="id7"><span>[Randles1996]</span></a>) and by
+Monaghan’s artificial viscosity <a class="reference internal" href="../references.html#monaghan1983" id="id8"><span>[Monaghan1983]</span></a>. Shocks, detonations and cavitation break that
+assumption: density changes by orders of magnitude, and a fixed h either starves the expanded
+regions of neighbours or blurs the compressed ones.</p>
+<p>SPHIROS is <strong>fully compressible</strong>. Each Particle’s smoothing length follows its density,</p>
+<div class="math">
+<p><img src="../_images/math/eb9d15bda227c7d33d2a5b660159f61ef420f466.svg" alt="h_i = \eta\left(\frac{m_i}{\rho_i}\right)^{1/D},"/></p>
+</div><p>so the number of neighbours stays roughly constant (η sets how many Particles span a kernel). The
+kernel then depends on time through h as well as through the distances, and every derivative of W
+picks up a term in <img class="math" src="../_images/math/14bba0d2b56d2e6273aca1b6d7e633602c4269e1.svg" alt="\partial W/\partial h" style="vertical-align: -4px"/>. Neglecting it breaks the conservation of energy;
+keeping it consistently is the <strong>grad-h</strong> formulation, with its correction factor Ω.</p>
+</section>
+<section id="three-density-estimates">
+<h2>Three density estimates<a class="headerlink" href="#three-density-estimates" title="Link to this heading"></a></h2>
+<p>SPH can measure density directly, by summing the kernel over the neighbours, in three ways:
+weighting by the neighbours’ masses (the classic estimate), counting neighbours and multiplying by
+the Particle’s own mass (a <em>number density</em> <a class="reference internal" href="../references.html#hu2006" id="id9"><span>[Hu2006]</span></a>), or weighting by the neighbours’ volumes:</p>
+<div class="math">
+<p><img src="../_images/math/ff25a6293ef3b0bc3d7d568894338c7c8fd76aff.svg" alt="\rho_i = \sum_j m_j W_{ij}(h_i), \qquad
+\rho_i = m_i \sum_j W_{ij}(h_i), \qquad
+\rho_i = \rho_i \sum_j V_j W_{ij}(h_i)."/></p>
+</div><p>The first two resolve shocks well <a class="reference internal" href="../references.html#price2008" id="id10"><span>[Price2008]</span></a>, but near a boundary the kernel is cut and the sum
+underestimates the density, so a summed profile cannot stay flat up to a wall or a free surface.
+SPHIROS therefore evolves the density by the <strong>time derivatives</strong> of these estimates, which involve
+only the rate of change of the kernel, through the relative velocity and through h:</p>
+<div class="math">
+<p><img src="../_images/math/655ce3d1e9f024fd60d970d6a61aaf0df7f34c66.svg" alt="\frac{\mathrm{d}W_{ij}}{\mathrm{d}t} = \mathbf{v}_{ij}\cdot\nabla W_{ij}(h_i)
+  + \frac{\partial W_{ij}}{\partial h_i}\frac{\partial h_i}{\partial\rho_i}\frac{\mathrm{d}\rho_i}{\mathrm{d}t}."/></p>
+</div><p>Collecting the <img class="math" src="../_images/math/08cc8f0f269864d7467fea13706d2b6e674837f8.svg" alt="\mathrm{d}\rho_i/\mathrm{d}t" style="vertical-align: -4px"/> terms on the left gives the continuity equations
+of <a class="reference internal" href="equations.html"><span class="doc">Governing equations and their discretisation</span></a>, divided by <img class="math" src="../_images/math/eadf6d055b1364e43ef11316ea2deb8218e825d4.svg" alt="\Omega_i" style="vertical-align: -3px"/>. The summation itself remains available once, at
+start-up, to smooth an initial state (<a class="reference internal" href="equations.html#theory-density-initialiser"><span class="std std-ref">the density initialiser</span></a>).</p>
+</section>
+<section id="the-variational-principle">
+<h2>The variational principle<a class="headerlink" href="#the-variational-principle" title="Link to this heading"></a></h2>
+<p>The momentum equation that goes with each density estimate is not guessed: it follows from the
+Lagrangian of the Particle system, its kinetic energy minus its internal energy,</p>
+<div class="math">
+<p><img src="../_images/math/cb50d4f7e3c6230d6b6b48a15440341a4f910ab2.svg" alt="L = \sum_j m_j\left(\tfrac12|\mathbf{v}_j|^2 - u_j(\rho_j, s_j)\right)."/></p>
+</div><p>Each Particle is a small thermodynamic system; with no dissipation its entropy <img class="math" src="../_images/math/60baa2c70d604d6a5dbe9213251cc8bed6a75844.svg" alt="s_j" style="vertical-align: -5px"/> is
+constant and the first law gives <img class="math" src="../_images/math/037a49029172b227b74fcd890a9598fdb97f520d.svg" alt="\mathrm{d}u = (p/\rho^2)\,\mathrm{d}\rho" style="vertical-align: -4px"/>. The
+Euler–Lagrange equations then turn every Particle’s dependence on its neighbours’ positions,
+<img class="math" src="../_images/math/b5043b7ad8a72fd334d57490c43e17d21a2a790c.svg" alt="\partial\rho_j/\partial\mathbf{x}_i" style="vertical-align: -5px"/>, into a force. Since h depends on ρ, that derivative
+carries the factor <img class="math" src="../_images/math/7bcc66410fbb8c5c210cd9c03ee78a09d3a485b4.svg" alt="1/\Omega_j" style="vertical-align: -5px"/>, where Ω gathers the <img class="math" src="../_images/math/14bba0d2b56d2e6273aca1b6d7e633602c4269e1.svg" alt="\partial W/\partial h" style="vertical-align: -4px"/> terms.</p>
+<p>Each density estimate gives its own matched set of Ω, continuity and momentum equations: the
+<em>m-scheme</em>, the <em>n-scheme</em> and the <em>v-scheme</em> of the reference Fortran code <a class="reference internal" href="../references.html#mz2020-methodology" id="id11"><span>[MZ2020-methodology]</span></a>
+<a class="reference internal" href="../references.html#zisis2015" id="id12"><span>[Zisis2015]</span></a>, which are SPHIROS’s <code class="docutils literal notranslate"><span class="pre">mass</span></code>, <code class="docutils literal notranslate"><span class="pre">number_density</span></code> (the default) and <code class="docutils literal notranslate"><span class="pre">volume</span></code>
+discretisations (<a class="reference internal" href="../user/input.html#confval-solver.discretisation"><code class="xref std std-confval docutils literal notranslate"><span class="pre">solver.discretisation</span></code></a>). Because they come from a Lagrangian, each
+conserves mass (Particle masses are constant), momentum and total energy exactly in the
+semi-discrete equations <a class="reference internal" href="../references.html#monaghan2005" id="id13"><span>[Monaghan2005]</span></a> <a class="reference internal" href="../references.html#price2012" id="id14"><span>[Price2012]</span></a>.
+With h held fixed and Ω = 1 they fall back to weakly compressible schemes. The three differ only where
+the Particle masses differ, that is across a material interface; there the choice matters
+(<a class="reference internal" href="../validation/one_d.html"><span class="doc">One-dimensional shock tubes</span></a>).</p>
+</section>
+<section id="what-the-principle-leaves-out">
+<h2>What the principle leaves out<a class="headerlink" href="#what-the-principle-leaves-out" title="Link to this heading"></a></h2>
+<p>A Lagrangian describes reversible motion, and a shock is not reversible: kinetic energy has to turn
+into heat across it. SPH adds that through artificial dissipation terms, built to complement the
+variational schemes and shaped like approximate Riemann solvers <a class="reference internal" href="../references.html#monaghan1997" id="id15"><span>[Monaghan1997]</span></a>. SPHIROS adds them to
+the density, the momentum and the energy (<a class="reference internal" href="dissipation.html"><span class="doc">Artificial dissipation</span></a>). The density term was designed with
+the reference Fortran code for interfaces between materials, where the density jump is physical and
+must not be smoothed away.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Theory manual" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="equations.html" class="btn btn-neutral float-right" title="Governing equations and their discretisation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

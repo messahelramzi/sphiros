@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="The global minimum of a local h/v_sig bound." alt="" coords="703,13,889,38"/>
 <area shape="rect" id="Node000002" href="$namespacesphiros_1_1detail.html#aefdf19fbf0ea2f17e76322653e0a63db" title="Records the global time&#45;step bounds of an evaluation&#39;s stats in the clock." alt="" coords="444,13,655,38"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="689,28,655,28,655,23,689,23"/>
-<area shape="rect" id="Node000003" href="$namespacesphiros.html#a594bee90924c24b319dff85fbbab6b34" title="Runs the Simulation from t⁰ = 0, or from resume (a restart, spec §6.1): the clock a checkpoint saved ..." alt="" coords="233,13,396,38"/>
+<area shape="rect" id="Node000003" href="$namespacesphiros.html#a594bee90924c24b319dff85fbbab6b34" title="Runs the Simulation from t⁰ = 0, or from resume (a restart): the clock a checkpoint saved at the obse..." alt="" coords="233,13,396,38"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="430,28,396,28,396,23,430,23"/>
 <area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="5,5,185,45"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,28,186,28,186,23,220,23"/>

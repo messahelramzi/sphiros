@@ -101,7 +101,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="structsphiros_1_1Dissipation.html" target="_top" xlink:title="The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength a...">
+<g id="a_Node000007"><a xlink:href="structsphiros_1_1Dissipation.html" target="_top" xlink:title="The coefficients of the Price/Zisis artificial dissipation: α sets each term&#39;s strength and β the wei...">
 <polygon fill="white" stroke="#666666" points="647,-20.5 534,-20.5 534,-1.5 647,-1.5 647,-20.5"/>
 <text text-anchor="middle" x="590.5" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::Dissipation</text>
 </a>

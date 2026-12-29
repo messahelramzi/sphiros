@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/neighbour_search/bvh_search.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/neighbour_search/bvh_search.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">92.1&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">60.7&nbsp;%</td>
@@ -69,7 +69,7 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// Exact symmetric SPH neighbours through an ArborX BVH, promoted from the</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// prototype on branch prototype/symmetric-neighbour-search.</span>
 <span id="L4"><span class="lineNum">       4</span>              : ///</span>
 <span id="L5"><span class="lineNum">       5</span>              : ///  - Leaves hold only a Particle index; an IndexableGetter gives Sphere{x_j, κh_j} over Owned + Ghost.</span>
@@ -220,7 +220,7 @@
 <span id="L150"><span class="lineNum">     150</span>              : </span>
 <span id="L151"><span class="lineNum">     151</span>              :    public:</span>
 <span id="L152"><span class="lineNum">     152</span>              :     /// Builds the tree over Owned + Ghost Particles with leaf radii κh. Call once per step, after h is</span>
-<span id="L153"><span class="lineNum">     153</span>              :     /// updated, so leaf radii and queries use the same h (spec §5). The search keeps the Particles' x</span>
+<span id="L153"><span class="lineNum">     153</span>              :     /// updated, so leaf radii and queries use the same h. The search keeps the Particles' x</span>
 <span id="L154"><span class="lineNum">     154</span>              :     /// and h Views: rebuild after any change to x or h, after ensureCapacity and after a permutation.</span>
 <span id="L155"><span class="lineNum">     155</span>              :     /// Predicate sorting is left at ArborX's default; turning it off for (Part, cell)-sorted Particles</span>
 <span id="L156"><span class="lineNum">     156</span>              :     /// is performance tuning.</span>

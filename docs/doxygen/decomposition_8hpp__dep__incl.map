@@ -1,6 +1,6 @@
 <map id="driver/decomposition.hpp" name="driver/decomposition.hpp">
-<area shape="rect" id="Node000001" title="The one&#45;time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once,..." alt="" coords="51,5,239,31"/>
-<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="5,79,168,104"/>
+<area shape="rect" id="Node000001" title="The one&#45;time partition: ownership is fixed, so this runs once, at start&#45;up and after a restart,..." alt="" coords="51,5,239,31"/>
+<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly..." alt="" coords="5,79,168,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,43,98,80,94,77,125,40"/>
 <area shape="rect" id="Node000003" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="97,152,193,177"/>
 <area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="165,41,183,78,184,99,178,120,158,153,153,150,173,118,178,99,177,79,160,43"/>

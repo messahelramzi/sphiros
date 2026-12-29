@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: driver/output_observer.hpp Source File</title>
+<title>SPHIROS: driver/output_observer.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,14 +120,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('output__observ
 </div><!--header-->
 <div class="contents">
 <a href="output__observer_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The `output` observer (spec §10, §11): VTKHDF files `&lt;prefix&gt;_NNNNNN.vtkhdf`, numbered by output,</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The `output` observer: VTKHDF files `&lt;prefix&gt;_NNNNNN.vtkhdf`, numbered by output,</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// and `&lt;prefix&gt;.vtkhdf.series`, ParaView&#39;s JSON file-series index (name and time per file), rewritten</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/// by rank 0 after each output.</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">///</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">/// every.steps writes when step % steps == 0. every.time writes at t = k·every, k = 0, 1, …: the</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">/// observer asks the time loop to land there exactly (user, 2026-12-24), so each file is at its time.</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">/// observer asks the time loop to land there exactly, so each file is at its time.</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">///</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">/// After a restart (build ticket 13) the numbering goes on from the outputs the run had made up to the</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">/// After a restart the numbering goes on from the outputs the run had made up to the</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">/// checkpoint&#39;s tⁿ (tⁿ included: it was observed before the checkpoint was written), and the series</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">/// keeps the entries up to tⁿ from the existing index, dropping any of a later, abandoned run.</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
@@ -353,11 +353,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('output__observ
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a03c7c0ace395d80182db07ae2c30f034"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a03c7c0ace395d80182db07ae2c30f034">sphiros::FieldId::s</a></div><div class="ttdeci">@ s</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a4a8a08f09d37b73795649038408b5f33"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a4a8a08f09d37b73795649038408b5f33">sphiros::FieldId::c</a></div><div class="ttdeci">@ c</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a83878c91171338902e0fe0fb97a8c47a"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a83878c91171338902e0fe0fb97a8c47a">sphiros::FieldId::p</a></div><div class="ttdeci">@ p</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
-<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store (spec §3, ADR 0003).</div></div>
-<div class="ttc" id="aprefix__directory_8hpp_html"><div class="ttname"><a href="prefix__directory_8hpp.html">prefix_directory.hpp</a></div><div class="ttdoc">The directory of an output or checkpoint prefix (spec §10, §11), created by rank 0 at start-up.</div></div>
+<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store.</div></div>
+<div class="ttc" id="aprefix__directory_8hpp_html"><div class="ttname"><a href="prefix__directory_8hpp.html">prefix_directory.hpp</a></div><div class="ttdoc">The directory of an output or checkpoint prefix, created by rank 0 at start-up.</div></div>
 <div class="ttc" id="aprofiling_8hpp_html"><div class="ttname"><a href="profiling_8hpp.html">profiling.hpp</a></div><div class="ttdoc">Profiling regions for Kokkos Tools (space-time-stack, the kernel timer, ...): every phase of the prog...</div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
-<div class="ttc" id="asimulation__input_8hpp_html"><div class="ttname"><a href="simulation__input_8hpp.html">simulation_input.hpp</a></div><div class="ttdoc">What a validated input file describes (spec §10): the host-side result of input::parse.</div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
+<div class="ttc" id="asimulation__input_8hpp_html"><div class="ttname"><a href="simulation__input_8hpp.html">simulation_input.hpp</a></div><div class="ttdoc">What a validated input file describes: the host-side result of input::parse.</div></div>
 <div class="ttc" id="astructsphiros_1_1Clock_html"><div class="ttname"><a href="structsphiros_1_1Clock.html">sphiros::Clock</a></div><div class="ttdoc">The run&#39;s clock: time tⁿ, the step count n, dt_{n−1} and the time-step bounds from the rate evaluatio...</div><div class="ttdef"><b>Definition</b> <a href="leapfrog_8hpp_source.html#l00034">leapfrog.hpp:34</a></div></div>
 <div class="ttc" id="astructsphiros_1_1Clock_html_a674e13b0529f5e1795bb73b8cd697d13"><div class="ttname"><a href="structsphiros_1_1Clock.html#a674e13b0529f5e1795bb73b8cd697d13">sphiros::Clock::time</a></div><div class="ttdeci">Real time</div><div class="ttdoc">tⁿ</div><div class="ttdef"><b>Definition</b> <a href="leapfrog_8hpp_source.html#l00035">leapfrog.hpp:35</a></div></div>
 <div class="ttc" id="astructsphiros_1_1Clock_html_afa05ec743d4976ea1ac5dee10f90df21"><div class="ttname"><a href="structsphiros_1_1Clock.html#afa05ec743d4976ea1ac5dee10f90df21">sphiros::Clock::step</a></div><div class="ttdeci">std::int64_t step</div><div class="ttdoc">n</div><div class="ttdef"><b>Definition</b> <a href="leapfrog_8hpp_source.html#l00036">leapfrog.hpp:36</a></div></div>
@@ -366,8 +366,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('output__observ
 <div class="ttc" id="astructsphiros_1_1input_1_1OutputConfig_html"><div class="ttname"><a href="structsphiros_1_1input_1_1OutputConfig.html">sphiros::input::OutputConfig</a></div><div class="ttdoc">The output section.</div><div class="ttdef"><b>Definition</b> <a href="simulation__input_8hpp_source.html#l00120">simulation_input.hpp:120</a></div></div>
 <div class="ttc" id="astructsphiros_1_1input_1_1OutputConfig_html_a12a14c9f31e3f4037be28a98221c761b"><div class="ttname"><a href="structsphiros_1_1input_1_1OutputConfig.html#a12a14c9f31e3f4037be28a98221c761b">sphiros::input::OutputConfig::fields</a></div><div class="ttdeci">std::vector&lt; FieldId &gt; fields</div><div class="ttdoc">selected fields; x, global id and part_id are always written</div><div class="ttdef"><b>Definition</b> <a href="simulation__input_8hpp_source.html#l00123">simulation_input.hpp:123</a></div></div>
 <div class="ttc" id="astructsphiros_1_1input_1_1OutputConfig_html_a4bc2986b158b4800314a32874c55b7b9"><div class="ttname"><a href="structsphiros_1_1input_1_1OutputConfig.html#a4bc2986b158b4800314a32874c55b7b9">sphiros::input::OutputConfig::prefix</a></div><div class="ttdeci">std::string prefix</div><div class="ttdoc">the files&#39; path prefix</div><div class="ttdef"><b>Definition</b> <a href="simulation__input_8hpp_source.html#l00121">simulation_input.hpp:121</a></div></div>
-<div class="ttc" id="atime__loop_8hpp_html"><div class="ttname"><a href="time__loop_8hpp.html">time_loop.hpp</a></div><div class="ttdoc">The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un...</div></div>
-<div class="ttc" id="avtkhdf__staging_8hpp_html"><div class="ttname"><a href="vtkhdf__staging_8hpp.html">vtkhdf_staging.hpp</a></div><div class="ttdoc">Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persiste...</div></div>
+<div class="ttc" id="atime__loop_8hpp_html"><div class="ttname"><a href="time__loop_8hpp.html">time_loop.hpp</a></div><div class="ttdoc">The Driver&#39;s time loop: cold start, then predict → evaluate → observe → update → drift until end_time...</div></div>
+<div class="ttc" id="avtkhdf__staging_8hpp_html"><div class="ttname"><a href="vtkhdf__staging_8hpp.html">vtkhdf_staging.hpp</a></div><div class="ttdoc">Host staging for VTKHDF output, temporary until PDI reads Kokkos Views: persistent host mirrors,...</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

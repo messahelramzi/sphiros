@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/driver/command_line.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/driver/command_line.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryMed">85.7&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -69,7 +69,7 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// The command line (spec §10): sphiros &lt;input.yaml&gt; [--restart &lt;checkpoint.vtkhdf&gt;].</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The command line: sphiros &lt;input.yaml&gt; [--restart &lt;checkpoint.vtkhdf&gt;].</span>
 <span id="L3"><span class="lineNum">       3</span>              : #pragma once</span>
 <span id="L4"><span class="lineNum">       4</span>              : </span>
 <span id="L5"><span class="lineNum">       5</span>              : #include &lt;CLI/CLI.hpp&gt;</span>
@@ -89,7 +89,7 @@
 <span id="L19"><span class="lineNum">      19</span>              : /// A CLI11 app that fills `out` when it parses; the caller keeps `out` alive and turns CLI::ParseError</span>
 <span id="L20"><span class="lineNum">      20</span>              : /// into the exit status with app.exit(e) (which also prints --help).</span>
 <span id="L21"><span class="lineNum">      21</span> <span class="tlaGNC">         123 : inline std::unique_ptr&lt;CLI::App&gt; makeCommandLineApp(CommandLine&amp; out) {</span></span>
-<span id="L22"><span class="lineNum">      22</span> <span class="tlaGNC">         123 :     auto app = std::make_unique&lt;CLI::App&gt;(&quot;SPHiros: smoothed-particle hydrodynamics&quot;, &quot;sphiros&quot;);</span></span>
+<span id="L22"><span class="lineNum">      22</span> <span class="tlaGNC">         123 :     auto app = std::make_unique&lt;CLI::App&gt;(&quot;SPHIROS: Smoothed Particle Hydrodynamics for InteRactions On KokkoS&quot;, &quot;sphiros&quot;);</span></span>
 <span id="L23"><span class="lineNum">      23</span> <span class="tlaGNC">         123 :     app-&gt;add_option(&quot;input&quot;, out.input, &quot;Input YAML file&quot;)-&gt;required();</span></span>
 <span id="L24"><span class="lineNum">      24</span> <span class="tlaGNC">         246 :     app-&gt;add_option(&quot;--restart&quot;, out.restart, &quot;Continue from a checkpoint (VTKHDF)&quot;);</span></span>
 <span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">         123 :     return app;</span></span>

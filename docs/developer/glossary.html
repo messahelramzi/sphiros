@@ -6,12 +6,13 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Glossary &mdash; SPHiros documentation</title>
+  <title>Glossary &mdash; SPHIROS documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
-      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=fd215c22" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=a6ce0dd1" />
 
   
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=01f34227"></script>
@@ -21,7 +22,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Contributing to Sphiros" href="contributing.html" />
-    <link rel="prev" title="VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped" href="../adr/0010-vtkhdf-for-input-output-and-checkpoints.html" /> 
+    <link rel="prev" title="Device-code standards" href="../standards/device-code.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -32,8 +33,9 @@
 
           
           
-          <a href="../index.html" class="icon icon-home">
-            SPHiros
+          <a href="../index.html">
+            
+              <img src="../_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -108,6 +110,15 @@
 <p class="caption" role="heading"><span class="caption-text">Theory</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/sph.html">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../theory/equations.html">Governing equations and their discretisation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#the-euler-equations">The Euler equations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#equations-of-state">Equations of state</a></li>
@@ -197,10 +208,9 @@
 <li class="toctree-l3"><a class="reference internal" href="architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="architecture.html#a-step">A step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="architecture.html#files">Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="architecture.html#decisions">Decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="extending.html">Extending SPHIROS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="extending.html#adding-an-input-key">Adding an input key</a></li>
@@ -234,21 +244,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#ci">CI</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="decisions.html">Architecture decision records</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
-</ul>
-</li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Glossary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#sphiros">SPHiros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sphiros">SPHIROS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="contributing.html">Contributing to Sphiros</a><ul>
@@ -357,6 +354,11 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -365,7 +367,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">SPHiros</a>
+          <a href="../index.html">SPHIROS</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -387,12 +389,12 @@
 <h1>Glossary<a class="headerlink" href="#glossary" title="Link to this heading"></a></h1>
 <p>The project’s vocabulary, used throughout the code, tests and this documentation.</p>
 <section id="sphiros">
-<h2>SPHiros<a class="headerlink" href="#sphiros" title="Link to this heading"></a></h2>
-<p>SPHiros is a Smoothed Particle Hydrodynamics (SPH) hydrocode for fluids and solids, built to run on a range of HPC hardware.</p>
+<h2>SPHIROS<a class="headerlink" href="#sphiros" title="Link to this heading"></a></h2>
+<p>SPHIROS is a Smoothed Particle Hydrodynamics (SPH) hydrocode for fluids and solids, built to run on a range of HPC hardware.</p>
 <section id="language">
 <h3>Language<a class="headerlink" href="#language" title="Link to this heading"></a></h3>
 <p><strong>Simulation</strong>:
-A single run of SPHiros, set up by one input file. It contains one or more Parts.
+A single run of SPHIROS, set up by one input file. It contains one or more Parts.
 <em>Avoid</em>: Case, job, run</p>
 <p><strong>Part</strong>:
 A named group of Particles that share one material description, including one EOS. A Simulation may contain several Parts, each with a different EOS.
@@ -429,7 +431,7 @@ The volume fraction α of vapour in water, 0 in the liquid, 1 in the vapour: α 
 <p><strong>Barotropic EOS</strong>:
 An EOS whose pressure depends on the density only, not on the internal energy. The internal energy still evolves, but the EOS ignores it, and the density initialiser keeps it as given.</p>
 <p><strong>Burn fraction</strong>:
-The factor F = clamp((1 − V)/(1 − V_CJ), 0, 1) that scales a JWL EOS’s pressure, from 0 for the unreacted explosive to 1 at the Chapman–Jouguet relative volume V_CJ. In SPHiros it follows the current density and keeps no history.
+The factor F = clamp((1 − V)/(1 − V_CJ), 0, 1) that scales a JWL EOS’s pressure, from 0 for the unreacted explosive to 1 at the Chapman–Jouguet relative volume V_CJ. In SPHIROS it follows the current density and keeps no history.
 <em>Avoid</em>: Burn ratio, reaction progress (that has its own rate law)</p>
 <p><strong>Kernel</strong>:
 The weighting function that spreads a Particle’s field values over its neighbours. Its reach is set by the Smoothing length.
@@ -458,6 +460,9 @@ The contribution that one neighbouring Particle j makes to the rates of a Partic
 <p><strong>Profiling region</strong>:
 A named span of a run, one per phase (a step, a rate evaluation, its passes, a halo exchange), that the Kokkos Tools report the time of; regions nest, and each holds the labelled kernels it ran. Opened with <code class="docutils literal notranslate"><span class="pre">ProfilingRegion</span></code>.
 <em>Avoid</em>: Timer, section, scope</p>
+<p><strong>Reference Fortran code</strong>:
+The SPH code of Messahel and Zisis (2020, four chapters of <em>Multiphysics Modelling of Fluid-Particulate Systems</em>; README and docs/references.rst) whose formulation, equations of state, parameter sets and 1D validation cases SPHIROS follows. It is not distributed with SPHIROS, and SPHIROS does not reproduce its results.
+<em>Avoid</em>: the Fortran, the reference, the reference code, comp_sph_fortran</p>
 <p><strong>Time step</strong>:
 One advance of every owned Particle from time t to t + dt.
 <em>Avoid</em>: Iteration, cycle, increment</p>
@@ -474,7 +479,7 @@ Going on with a Simulation from a Checkpoint (<code class="docutils literal notr
 The SPH form of the continuity and momentum equations, one per Simulation: <code class="docutils literal notranslate"><span class="pre">number_density</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">mass</span></code> or <code class="docutils literal notranslate"><span class="pre">volume</span></code>. Each brings its own weighting of the neighbours’ contributions (by count, mass or volume) and the matching grad-h factor. They differ only where neighbouring Particles have different masses, that is across Parts.
 <em>Avoid</em>: Formulation (that is <code class="docutils literal notranslate"><span class="pre">compressible</span></code>), SPH variant, scheme</p>
 <p><strong>Artificial viscosity</strong>:
-The dissipation that turns kinetic energy into internal energy across shocks: a pair term on dv/dt and its heating on du/dt, for approaching pairs. SPHiros applies it along the line between the two Particles (<code class="docutils literal notranslate"><span class="pre">radial</span></code>, the default), so the heating returns exactly the work it takes; <code class="docutils literal notranslate"><span class="pre">full</span></code> applies it along the full relative velocity, which loses the shear work in 2D and 3D.
+The dissipation that turns kinetic energy into internal energy across shocks: a pair term on dv/dt and its heating on du/dt, for approaching pairs. SPHIROS applies it along the line between the two Particles (<code class="docutils literal notranslate"><span class="pre">radial</span></code>, the default), so the heating returns exactly the work it takes; <code class="docutils literal notranslate"><span class="pre">full</span></code> applies it along the full relative velocity, which loses the shear work in 2D and 3D.
 <em>Avoid</em>: Shock viscosity, AV, numerical viscosity</p>
 <p><strong>Resolution ladder</strong>:
 One validation case run at successively finer resolutions, each twice the last (in 1D, cases 01–03 at 400 to 3200 Particles and sod.yaml at 450 to 3600; in 2D, Particles per unit length), to measure the error against the exact solution and its order of convergence.
@@ -490,14 +495,14 @@ A check CI enforces on a resolution ladder: an order of convergence of at least 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../adr/0010-vtkhdf-for-input-output-and-checkpoints.html" class="btn btn-neutral float-left" title="VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../standards/device-code.html" class="btn btn-neutral float-left" title="Device-code standards" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="contributing.html" class="btn btn-neutral float-right" title="Contributing to Sphiros" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -24,8 +24,8 @@
 */
 var NAVTREE =
 [
-  [ "SPHiros", "index.html", [
-    [ "SPHiros C++ reference", "index.html", null ],
+  [ "SPHIROS", "index.html", [
+    [ "SPHIROS C++ reference", "index.html", null ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [

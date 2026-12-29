@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structsphiros_1_1input_1_1FilePart.html" target="_top" xlink:title="A Part of a VTKHDF initial&#45;Particle file (ADR 0010): its constant mass.">
+<g id="a_Node000000"><a xlink:href="structsphiros_1_1input_1_1FilePart.html" target="_top" xlink:title="A Part of a VTKHDF initial&#45;Particle file: its constant mass.">
 <polygon fill="white" stroke="#666666" points="125,-19 0,-19 0,0 125,0 125,-19"/>
 <text text-anchor="middle" x="62.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::input::FilePart</text>
 </a>

@@ -1,8 +1,8 @@
 <map id="kernels/kernel_types.hpp" name="kernels/kernel_types.hpp">
-<area shape="rect" id="Node000001" title="The closed list of kernel types in this build (ADR 0004)." alt="" coords="60,5,244,31"/>
-<area shape="rect" id="Node000002" href="$startup_8hpp.html" title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,..." alt="" coords="5,79,144,104"/>
+<area shape="rect" id="Node000001" title="The closed list of kernel types in this build." alt="" coords="60,5,244,31"/>
+<area shape="rect" id="Node000002" href="$startup_8hpp.html" title="The host start&#45;up switch: the one&#45;per&#45;Simulation choices of a validated input, dimension D,..." alt="" coords="5,79,144,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,42,89,80,86,76,128,38"/>
-<area shape="rect" id="Node000004" href="$parse_8cpp.html" title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010)." alt="" coords="168,79,291,104"/>
+<area shape="rect" id="Node000004" href="$parse_8cpp.html" title="Strict YAML parsing of the input schema." alt="" coords="168,79,291,104"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="176,38,218,76,215,80,173,42"/>
 <area shape="rect" id="Node000003" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="27,152,123,177"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="77,118,77,152,72,152,72,118"/>

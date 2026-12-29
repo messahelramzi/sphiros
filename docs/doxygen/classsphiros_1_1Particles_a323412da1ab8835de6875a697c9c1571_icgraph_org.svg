@@ -154,7 +154,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classsphiros_1_1SpatialSolver.html#a3986678f40baccbb91a0952a2e87a2d3" target="_top" xlink:title="One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,...">
+<g id="a_Node000007"><a xlink:href="classsphiros_1_1SpatialSolver.html#a3986678f40baccbb91a0952a2e87a2d3" target="_top" xlink:title="One rate evaluation at the current state: writes h, p, c, Ω and the rates dρ/dt, dv/dt,...">
 <polygon fill="white" stroke="#666666" points="122,-126 0,-126 0,-96 122,-96 122,-126"/>
 <text text-anchor="start" x="8" y="-114" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::SpatialSolver</text>
 <text text-anchor="middle" x="61" y="-103" font-family="Helvetica,sans-Serif" font-size="10.00">::computeRates</text>

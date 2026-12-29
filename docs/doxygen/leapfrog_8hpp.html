@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: time_integrators/leapfrog.hpp File Reference</title>
+<title>SPHIROS: time_integrators/leapfrog.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('leapfrog_8hpp.
 </div><!--header-->
 <div class="contents">
 
-<p>Liu's leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt.  
+<p>Liu's leapfrog (Liu and Liu 2003), generalised to a variable dt.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
@@ -166,7 +166,7 @@ Concepts</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What Leapfrog needs from a Spatial solver. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Liu's leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt. </p>
+<div class="textblock"><p>Liu's leapfrog (Liu and Liu 2003), generalised to a variable dt. </p>
 <p>f stands for ρ, u and v:</p>
 <p>predict fⁿ = f^{n−½} + (dt_{n−1}/2)·f'^{n−1}, then project(predict) evaluate f'ⁿ at (xⁿ, fⁿ) (the rate evaluation; observers run after it) update f^{n+½} = f^{n−½} + ((dt_{n−1} + dt_n)/2)·f'ⁿ, then project(update) drift x^{n+1} = xⁿ + dt_n·v^{n+½}</p>
 <p>The cold start sets f^{−½} = f⁰ and dt_{−1} = 0, so the first update is the half step f^{½} = f⁰ + (dt₀/2)·f'⁰. After the update the state fields hold f^{n+½}.</p>

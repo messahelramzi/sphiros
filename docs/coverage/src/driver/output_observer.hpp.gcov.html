@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/driver/output_observer.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/driver/output_observer.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">94.9&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">66.7&nbsp;%</td>
@@ -69,14 +69,14 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// The `output` observer (spec §10, §11): VTKHDF files `&lt;prefix&gt;_NNNNNN.vtkhdf`, numbered by output,</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The `output` observer: VTKHDF files `&lt;prefix&gt;_NNNNNN.vtkhdf`, numbered by output,</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// and `&lt;prefix&gt;.vtkhdf.series`, ParaView's JSON file-series index (name and time per file), rewritten</span>
 <span id="L4"><span class="lineNum">       4</span>              : /// by rank 0 after each output.</span>
 <span id="L5"><span class="lineNum">       5</span>              : ///</span>
 <span id="L6"><span class="lineNum">       6</span>              : /// every.steps writes when step % steps == 0. every.time writes at t = k·every, k = 0, 1, …: the</span>
-<span id="L7"><span class="lineNum">       7</span>              : /// observer asks the time loop to land there exactly (user, 2026-12-24), so each file is at its time.</span>
+<span id="L7"><span class="lineNum">       7</span>              : /// observer asks the time loop to land there exactly, so each file is at its time.</span>
 <span id="L8"><span class="lineNum">       8</span>              : ///</span>
-<span id="L9"><span class="lineNum">       9</span>              : /// After a restart (build ticket 13) the numbering goes on from the outputs the run had made up to the</span>
+<span id="L9"><span class="lineNum">       9</span>              : /// After a restart the numbering goes on from the outputs the run had made up to the</span>
 <span id="L10"><span class="lineNum">      10</span>              : /// checkpoint's tⁿ (tⁿ included: it was observed before the checkpoint was written), and the series</span>
 <span id="L11"><span class="lineNum">      11</span>              : /// keeps the entries up to tⁿ from the existing index, dropping any of a later, abandoned run.</span>
 <span id="L12"><span class="lineNum">      12</span>              : #pragma once</span>

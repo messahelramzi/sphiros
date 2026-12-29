@@ -1,5 +1,5 @@
 <map id="driver/prefix_directory.hpp" name="driver/prefix_directory.hpp">
-<area shape="rect" id="Node000001" title="The directory of an output or checkpoint prefix (spec §10, §11), created by rank 0 at start&#45;up." alt="" coords="151,5,343,31"/>
+<area shape="rect" id="Node000001" title="The directory of an output or checkpoint prefix, created by rank 0 at start&#45;up." alt="" coords="151,5,343,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,79,64,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,33,78,78,76,73,212,28"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="88,79,179,104"/>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the mirror...">
+<g id="a_Node000001"><a xlink:title="Periodic boundary ghosts, the provider that runs after the MPI halo and before the mirror ghosts in t...">
 <polygon fill="#999999" stroke="#666666" points="497.01,-294 348.01,-294 348.01,-275 497.01,-275 497.01,-294"/>
 <text text-anchor="middle" x="422.51" y="-282" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/periodic_ghosts.hpp</text>
 </a>
@@ -128,7 +128,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="periodic_8hpp.html" target="_top" xlink:title="Periodic axes (ticket 19): the input&#39;s boundaries.periodic, and the device geometry the periodic ghos...">
+<g id="a_Node000008"><a xlink:href="periodic_8hpp.html" target="_top" xlink:title="Periodic axes: the input&#39;s boundaries.periodic, and the device geometry the periodic ghost provider a...">
 <polygon fill="white" stroke="#666666" points="318.51,-184 196.51,-184 196.51,-165 318.51,-165 318.51,-184"/>
 <text text-anchor="middle" x="257.51" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">common/periodic.hpp</text>
 </a>
@@ -146,7 +146,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000010"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="699.51,-19 597.51,-19 597.51,0 699.51,0 699.51,-19"/>
 <text text-anchor="middle" x="648.51" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -164,7 +164,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000011"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="white" stroke="#666666" points="231.01,-74 112.01,-74 112.01,-55 231.01,-55 231.01,-74"/>
 <text text-anchor="middle" x="171.51" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>
@@ -200,7 +200,7 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="mirror__ghosts_8hpp.html" target="_top" xlink:title="Mirror&#45;plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the gh...">
+<g id="a_Node000015"><a xlink:href="mirror__ghosts_8hpp.html" target="_top" xlink:title="Mirror&#45;plane boundary ghosts, the provider that runs after the MPI halo in the ghost refresh:">
 <polygon fill="white" stroke="#666666" points="823.51,-239 683.51,-239 683.51,-220 823.51,-220 823.51,-239"/>
 <text text-anchor="middle" x="753.51" y="-227" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/mirror_ghosts.hpp</text>
 </a>
@@ -218,7 +218,7 @@
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store (spec §3, ADR 0003).">
+<g id="a_Node000021"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store.">
 <polygon fill="white" stroke="#666666" points="980.01,-184 855.01,-184 855.01,-165 980.01,-165 980.01,-184"/>
 <text text-anchor="middle" x="917.51" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">particles/particles.hpp</text>
 </a>
@@ -497,7 +497,7 @@
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator (spe...">
+<g id="a_Node000019"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator,...">
 <polygon fill="white" stroke="#666666" points="646.51,-184 526.51,-184 526.51,-165 646.51,-165 646.51,-184"/>
 <text text-anchor="middle" x="586.51" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">common/choices.hpp</text>
 </a>
@@ -515,7 +515,7 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="plane__pair_8hpp.html" target="_top" xlink:title="How two mirror planes meet (spec §8), shared by input (which rejects oblique pairs at start&#45;up) and g...">
+<g id="a_Node000020"><a xlink:href="plane__pair_8hpp.html" target="_top" xlink:title="How two mirror planes meet, shared by input (which rejects oblique pairs at start&#45;up) and ghosts (whi...">
 <polygon fill="white" stroke="#666666" points="798.51,-184 664.51,-184 664.51,-165 798.51,-165 798.51,-184"/>
 <text text-anchor="middle" x="731.51" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">common/plane_pair.hpp</text>
 </a>
@@ -641,7 +641,7 @@
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003).">
+<g id="a_Node000023"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store.">
 <polygon fill="#fff0f0" stroke="red" points="840.01,-129 677.01,-129 677.01,-110 840.01,-110 840.01,-129"/>
 <text text-anchor="middle" x="758.51" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">particles/field_descriptors.hpp</text>
 </a>

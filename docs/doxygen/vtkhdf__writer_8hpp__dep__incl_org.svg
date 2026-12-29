@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell pe...">
+<g id="a_Node000001"><a xlink:title="VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per Particle,...">
 <polygon fill="#999999" stroke="#666666" points="373,-184 259,-184 259,-165 373,-165 373,-184"/>
 <text text-anchor="middle" x="316" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_writer.hpp</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="vtkhdf__staging_8hpp.html" target="_top" xlink:title="Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persiste...">
+<g id="a_Node000002"><a xlink:href="vtkhdf__staging_8hpp.html" target="_top" xlink:title="Host staging for VTKHDF output, temporary until PDI reads Kokkos Views: persistent host mirrors,...">
 <polygon fill="white" stroke="#666666" points="275,-129 153,-129 153,-110 275,-110 275,-129"/>
 <text text-anchor="middle" x="214" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_staging.hpp</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="vtkhdf__writer_8cpp.html" target="_top" xlink:title="VTKHDF output: the HDF5 skeleton on rank 0, then the per&#45;point datasets through PDI decl_hdf5 (spec §...">
+<g id="a_Node000006"><a xlink:href="vtkhdf__writer_8cpp.html" target="_top" xlink:title="VTKHDF output: the HDF5 skeleton on rank 0, then the per&#45;point datasets through PDI decl_hdf5.">
 <polygon fill="white" stroke="#666666" points="457.5,-129 344.5,-129 344.5,-110 457.5,-110 457.5,-129"/>
 <text text-anchor="middle" x="401" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_writer.cpp</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,...">
+<g id="a_Node000003"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly...">
 <polygon fill="white" stroke="#666666" points="122,-74 0,-74 0,-55 122,-55 122,-74"/>
 <text text-anchor="middle" x="61" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/checkpoint.hpp</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="output__observer_8hpp.html" target="_top" xlink:title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,...">
+<g id="a_Node000005"><a xlink:href="output__observer_8hpp.html" target="_top" xlink:title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;....">
 <polygon fill="white" stroke="#666666" points="288,-74 140,-74 140,-55 288,-55 288,-74"/>
 <text text-anchor="middle" x="214" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/output_observer.hpp</text>
 </a>

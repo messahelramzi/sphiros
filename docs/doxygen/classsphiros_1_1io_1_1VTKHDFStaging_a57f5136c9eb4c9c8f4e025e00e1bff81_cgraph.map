@@ -13,7 +13,7 @@
 <area shape="poly" id="edge7_Node000003_Node000009" title=" " alt="" coords="451,229,762,249,762,254,451,234"/>
 <area shape="rect" id="Node000010" href="$classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016" title="the number of Owned Particles" alt="" coords="540,407,672,447"/>
 <area shape="poly" id="edge8_Node000003_Node000010" title=" " alt="" coords="368,244,421,313,458,352,500,386,529,401,526,406,497,390,455,356,417,316,364,247"/>
-<area shape="rect" id="Node000011" href="$namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding (spec §11):..." alt="" coords="761,355,988,381"/>
+<area shape="rect" id="Node000011" href="$namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding: a vector 3..." alt="" coords="761,355,988,381"/>
 <area shape="poly" id="edge9_Node000003_Node000011" title=" " alt="" coords="372,244,425,295,461,321,500,341,561,360,625,371,688,376,748,376,748,381,688,381,624,376,560,365,498,346,458,326,422,299,368,248"/>
 <area shape="rect" id="Node000012" href="$classsphiros_1_1io_1_1VTKHDFStaging.html#ae21d3791a3b9b621317c96de7fb6e7dc" title="The first n rows of a real field, row&#45;major and padded." alt="" coords="507,292,705,332"/>
 <area shape="poly" id="edge10_Node000003_Node000012" title=" " alt="" coords="412,243,534,285,532,290,410,248"/>
@@ -27,7 +27,7 @@
 <area shape="poly" id="edge13_Node000012_Node000011" title=" " alt="" coords="703,329,800,350,799,355,702,335"/>
 <area shape="rect" id="Node000013" href="$namespacesphiros.html#a86cb0c169b6f0484dde0b6f3d814b727" title="Number of independent components of a symmetric D×D tensor: 1, 3, 6." alt="" coords="817,303,933,329"/>
 <area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="706,311,803,312,803,318,706,316"/>
-<area shape="rect" id="Node000015" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11)." alt="" coords="793,471,956,497"/>
+<area shape="rect" id="Node000015" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates." alt="" coords="793,471,956,497"/>
 <area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="714,481,779,481,779,487,714,487"/>
 <area shape="poly" id="edge17_Node000016_Node000002" title=" " alt="" coords="674,61,793,38,794,43,675,66"/>
 </map>

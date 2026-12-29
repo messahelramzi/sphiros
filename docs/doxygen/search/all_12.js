@@ -54,7 +54,7 @@ var searchData=
   ['spherequeries_51',['SphereQueries',['../structsphiros_1_1detail_1_1SphereQueries.html',1,'sphiros::detail']]],
   ['spheres_52',['spheres',['../structsphiros_1_1detail_1_1SphereQueries.html#ab6a566526e1b231c7025a96b50e5eba1',1,'sphiros::detail::SphereQueries']]],
   ['sphiros_53',['sphiros',['../namespacesphiros.html',1,'']]],
-  ['sphiros_20c_20reference_54',['SPHiros C++ reference',['../index.html',1,'']]],
+  ['sphiros_20c_20reference_54',['SPHIROS C++ reference',['../index.html',1,'']]],
   ['sphiros_2ecpp_55',['sphiros.cpp',['../sphiros_8cpp.html',1,'']]],
   ['sphiros_3a_3adetail_56',['detail',['../namespacesphiros_1_1detail.html',1,'sphiros']]],
   ['sphiros_3a_3adriver_57',['driver',['../namespacesphiros_1_1driver.html',1,'sphiros']]],

@@ -69,7 +69,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" target="_top" xlink:title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding (spec §11):...">
+<g id="a_Node000004"><a xlink:href="namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" target="_top" xlink:title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding: a vector 3...">
 <polygon fill="white" stroke="#666666" points="355,-19 185,-19 185,0 355,0 355,-19"/>
 <text text-anchor="middle" x="270" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::io::paddedComponents</text>
 </a>

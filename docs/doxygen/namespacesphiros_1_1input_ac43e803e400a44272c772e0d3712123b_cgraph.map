@@ -1,5 +1,5 @@
 <map id="sphiros::input::particleOptions" name="sphiros::input::particleOptions">
-<area shape="rect" id="Node000001" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output..." alt="" coords="5,63,172,103"/>
+<area shape="rect" id="Node000001" title="Optional field groups the Parts&#39; material models need, and the thermo group when the output selects t..." alt="" coords="5,63,172,103"/>
 <area shape="rect" id="Node000002" href="$namespacesphiros_1_1input_1_1detail.html#a673a7df7cd86d81820fbae43452b37a7" title="Adds to o the field groups and history size the material model with tag tag needs." alt="" coords="224,5,379,45"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,60,213,46,214,52,164,65"/>
 <area shape="rect" id="Node000003" href="$namespacesphiros.html#a59fed797accdace99592ca131182fc73" title="The descriptor of a field." alt="" coords="230,70,373,95"/>

@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s...">
+<g id="a_Node000001"><a xlink:title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,...">
 <polygon fill="#999999" stroke="#666666" points="2387,-558 2253,-558 2253,-539 2387,-539 2387,-558"/>
 <text text-anchor="middle" x="2320" y="-546" font-family="Helvetica,sans-Serif" font-size="10.00">driver/solver_config.hpp</text>
 </a>
@@ -121,7 +121,7 @@ var sectionId = 'dynsection-0';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes (spec §10): the host&#45;side result of input::parse.">
+<g id="a_Node000005"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes: the host&#45;side result of input::parse.">
 <polygon fill="white" stroke="#666666" points="2251.5,-316 2104.5,-316 2104.5,-297 2251.5,-297 2251.5,-316"/>
 <text text-anchor="middle" x="2178" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">input/simulation_input.hpp</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-0';
 <!-- Node48 -->
 <g id="Node000048" class="node">
 <title>Node48</title>
-<g id="a_Node000048"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000048"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="white" stroke="#666666" points="4168.5,-503 4039.5,-503 4039.5,-473 4168.5,-473 4168.5,-503"/>
 <text text-anchor="start" x="4047.5" y="-491" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="4104" y="-480" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>
@@ -158,7 +158,7 @@ var sectionId = 'dynsection-0';
 <!-- Node71 -->
 <g id="Node000071" class="node">
 <title>Node71</title>
-<g id="a_Node000071"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000071"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="white" stroke="#666666" points="2731,-437 2605,-437 2605,-407 2731,-407 2731,-437"/>
 <text text-anchor="start" x="2613" y="-425" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="2668" y="-414" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>
@@ -267,7 +267,7 @@ var sectionId = 'dynsection-0';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator (spe...">
+<g id="a_Node000010"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator,...">
 <polygon fill="white" stroke="#666666" points="181,-74 61,-74 61,-55 181,-55 181,-74"/>
 <text text-anchor="middle" x="121" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/choices.hpp</text>
 </a>
@@ -285,7 +285,7 @@ var sectionId = 'dynsection-0';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="dissipation_8hpp.html" target="_top" xlink:title="Price/Zisis dissipation coefficients (spec §7.4): parsed by input, used by spatial_solvers.">
+<g id="a_Node000011"><a xlink:href="dissipation_8hpp.html" target="_top" xlink:title="Price/Zisis dissipation coefficients: parsed by input, used by spatial_solvers.">
 <polygon fill="white" stroke="#666666" points="2250.5,-255.5 2113.5,-255.5 2113.5,-236.5 2250.5,-236.5 2250.5,-255.5"/>
 <text text-anchor="middle" x="2182" y="-243.5" font-family="Helvetica,sans-Serif" font-size="10.00">common/dissipation.hpp</text>
 </a>
@@ -303,7 +303,7 @@ var sectionId = 'dynsection-0';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000013"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="3272,-19 3170,-19 3170,0 3272,0 3272,-19"/>
 <text text-anchor="middle" x="3221" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -321,7 +321,7 @@ var sectionId = 'dynsection-0';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="periodic_8hpp.html" target="_top" xlink:title="Periodic axes (ticket 19): the input&#39;s boundaries.periodic, and the device geometry the periodic ghos...">
+<g id="a_Node000014"><a xlink:href="periodic_8hpp.html" target="_top" xlink:title="Periodic axes: the input&#39;s boundaries.periodic, and the device geometry the periodic ghost provider a...">
 <polygon fill="white" stroke="#666666" points="3182,-255.5 3060,-255.5 3060,-236.5 3182,-236.5 3182,-255.5"/>
 <text text-anchor="middle" x="3121" y="-243.5" font-family="Helvetica,sans-Serif" font-size="10.00">common/periodic.hpp</text>
 </a>
@@ -357,7 +357,7 @@ var sectionId = 'dynsection-0';
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build (ADR 0004).">
+<g id="a_Node000025"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build.">
 <polygon fill="white" stroke="#666666" points="1710.5,-255.5 1603.5,-255.5 1603.5,-236.5 1710.5,-236.5 1710.5,-255.5"/>
 <text text-anchor="middle" x="1657" y="-243.5" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_types.hpp</text>
 </a>
@@ -375,7 +375,7 @@ var sectionId = 'dynsection-0';
 <!-- Node42 -->
 <g id="Node000042" class="node">
 <title>Node42</title>
-<g id="a_Node000042"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build (ADR 0004).">
+<g id="a_Node000042"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build.">
 <polygon fill="white" stroke="#666666" points="1546.5,-261 1403.5,-261 1403.5,-231 1546.5,-231 1546.5,-261"/>
 <text text-anchor="start" x="1411.5" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="1475" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">_model_types.hpp</text>
@@ -394,7 +394,7 @@ var sectionId = 'dynsection-0';
 <!-- Node46 -->
 <g id="Node000046" class="node">
 <title>Node46</title>
-<g id="a_Node000046"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003).">
+<g id="a_Node000046"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store.">
 <polygon fill="white" stroke="#666666" points="2226.5,-134.5 2063.5,-134.5 2063.5,-115.5 2226.5,-115.5 2226.5,-134.5"/>
 <text text-anchor="middle" x="2145" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">particles/field_descriptors.hpp</text>
 </a>
@@ -511,7 +511,7 @@ var sectionId = 'dynsection-0';
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000016"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="white" stroke="#666666" points="401.5,-74 282.5,-74 282.5,-55 401.5,-55 401.5,-74"/>
 <text text-anchor="middle" x="342" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>
@@ -664,7 +664,7 @@ var sectionId = 'dynsection-0';
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="type__list_8hpp.html" target="_top" xlink:title="Closed compile&#45;time type lists (ADR 0004).">
+<g id="a_Node000023"><a xlink:href="type__list_8hpp.html" target="_top" xlink:title="Closed compile&#45;time type lists.">
 <polygon fill="white" stroke="#666666" points="2408.5,-134.5 2283.5,-134.5 2283.5,-115.5 2408.5,-115.5 2408.5,-134.5"/>
 <text text-anchor="middle" x="2346" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">common/type_list.hpp</text>
 </a>
@@ -754,7 +754,7 @@ var sectionId = 'dynsection-0';
 <!-- Node26 -->
 <g id="Node000026" class="node">
 <title>Node26</title>
-<g id="a_Node000026"><a xlink:href="eos__base_8hpp.html" target="_top" xlink:title="The EOS extension point (spec §4, §4.1; ADR 0002): per&#45;point device functions only.">
+<g id="a_Node000026"><a xlink:href="eos__base_8hpp.html" target="_top" xlink:title="The EOS extension point: per&#45;point device functions only.">
 <polygon fill="#fff0f0" stroke="red" points="1455,-134.5 1351,-134.5 1351,-115.5 1455,-115.5 1455,-134.5"/>
 <text text-anchor="middle" x="1403" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_base.hpp</text>
 </a>
@@ -772,7 +772,7 @@ var sectionId = 'dynsection-0';
 <!-- Node32 -->
 <g id="Node000032" class="node">
 <title>Node32</title>
-<g id="a_Node000032"><a xlink:href="ideal__gas_8hpp.html" target="_top" xlink:title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ) (spec §4.1).">
+<g id="a_Node000032"><a xlink:href="ideal__gas_8hpp.html" target="_top" xlink:title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ).">
 <polygon fill="#fff0f0" stroke="red" points="1665,-195 1561,-195 1561,-176 1665,-176 1665,-195"/>
 <text text-anchor="middle" x="1613" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">eos/ideal_gas.hpp</text>
 </a>
@@ -826,7 +826,7 @@ var sectionId = 'dynsection-0';
 <!-- Node38 -->
 <g id="Node000038" class="node">
 <title>Node38</title>
-<g id="a_Node000038"><a xlink:href="mie__gruneisen_8hpp.html" target="_top" xlink:title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN,...">
+<g id="a_Node000038"><a xlink:href="mie__gruneisen_8hpp.html" target="_top" xlink:title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN).">
 <polygon fill="#fff0f0" stroke="red" points="1184,-195 1054,-195 1054,-176 1184,-176 1184,-195"/>
 <text text-anchor="middle" x="1119" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">eos/mie_gruneisen.hpp</text>
 </a>
@@ -844,7 +844,7 @@ var sectionId = 'dynsection-0';
 <!-- Node39 -->
 <g id="Node000039" class="node">
 <title>Node39</title>
-<g id="a_Node000039"><a xlink:href="stiffened__gas_8hpp.html" target="_top" xlink:title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ) (spec §4....">
+<g id="a_Node000039"><a xlink:href="stiffened__gas_8hpp.html" target="_top" xlink:title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ).">
 <polygon fill="#fff0f0" stroke="red" points="1325.5,-195 1202.5,-195 1202.5,-176 1325.5,-176 1325.5,-195"/>
 <text text-anchor="middle" x="1264" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">eos/stiffened_gas.hpp</text>
 </a>
@@ -862,7 +862,7 @@ var sectionId = 'dynsection-0';
 <!-- Node40 -->
 <g id="Node000040" class="node">
 <title>Node40</title>
-<g id="a_Node000040"><a xlink:href="tait_8hpp.html" target="_top" xlink:title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ) (spec §4....">
+<g id="a_Node000040"><a xlink:href="tait_8hpp.html" target="_top" xlink:title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ).">
 <polygon fill="#fff0f0" stroke="red" points="892,-195 818,-195 818,-176 892,-176 892,-195"/>
 <text text-anchor="middle" x="855" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">eos/tait.hpp</text>
 </a>
@@ -880,7 +880,7 @@ var sectionId = 'dynsection-0';
 <!-- Node41 -->
 <g id="Node000041" class="node">
 <title>Node41</title>
-<g id="a_Node000041"><a xlink:href="water__phase__change_8hpp.html" target="_top" xlink:title="The water phase&#45;change EOS (build ticket 20): liquid, liquid–vapour mixture at saturation,...">
+<g id="a_Node000041"><a xlink:href="water__phase__change_8hpp.html" target="_top" xlink:title="The water phase&#45;change EOS: liquid, liquid–vapour mixture at saturation, or vapour,...">
 <polygon fill="#fff0f0" stroke="red" points="1504.5,-195 1343.5,-195 1343.5,-176 1504.5,-176 1504.5,-195"/>
 <text text-anchor="middle" x="1424" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">eos/water_phase_change.hpp</text>
 </a>
@@ -1195,7 +1195,7 @@ var sectionId = 'dynsection-0';
 <!-- Node44 -->
 <g id="Node000044" class="node">
 <title>Node44</title>
-<g id="a_Node000044"><a xlink:href="material__model__base_8hpp.html" target="_top" xlink:title="The material&#45;model extension point (spec §4.2, ticket 18): per&#45;point device functions only,...">
+<g id="a_Node000044"><a xlink:href="material__model__base_8hpp.html" target="_top" xlink:title="The material&#45;model extension point: per&#45;point device functions only, called by the Spatial solver&#39;s s...">
 <polygon fill="#fff0f0" stroke="red" points="708.5,-140 565.5,-140 565.5,-110 708.5,-110 708.5,-140"/>
 <text text-anchor="start" x="573.5" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="637" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">_model_base.hpp</text>
@@ -1214,7 +1214,7 @@ var sectionId = 'dynsection-0';
 <!-- Node45 -->
 <g id="Node000045" class="node">
 <title>Node45</title>
-<g id="a_Node000045"><a xlink:href="newtonian_8hpp.html" target="_top" xlink:title="Newtonian viscous fluid (ticket 19): σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v...">
+<g id="a_Node000045"><a xlink:href="newtonian_8hpp.html" target="_top" xlink:title="Newtonian viscous fluid: σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v.">
 <polygon fill="white" stroke="#666666" points="724,-195 550,-195 550,-176 724,-176 724,-195"/>
 <text text-anchor="middle" x="637" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/newtonian.hpp</text>
 </a>
@@ -1493,7 +1493,7 @@ var sectionId = 'dynsection-0';
 <!-- Node53 -->
 <g id="Node000053" class="node">
 <title>Node53</title>
-<g id="a_Node000053"><a xlink:href="ghost__refresh_8hpp.html" target="_top" xlink:title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,...">
+<g id="a_Node000053"><a xlink:href="ghost__refresh_8hpp.html" target="_top" xlink:title="The ghost&#45;refresh seam: one entry point per halo point, with the providers run in a fixed order.">
 <polygon fill="white" stroke="#666666" points="3529,-371 3389,-371 3389,-352 3529,-352 3529,-371"/>
 <text text-anchor="middle" x="3459" y="-359" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/ghost_refresh.hpp</text>
 </a>
@@ -1511,7 +1511,7 @@ var sectionId = 'dynsection-0';
 <!-- Node57 -->
 <g id="Node000057" class="node">
 <title>Node57</title>
-<g id="a_Node000057"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store (spec §3, ADR 0003).">
+<g id="a_Node000057"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store.">
 <polygon fill="#fff0f0" stroke="red" points="4010.5,-195 3885.5,-195 3885.5,-176 4010.5,-176 4010.5,-195"/>
 <text text-anchor="middle" x="3948" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">particles/particles.hpp</text>
 </a>
@@ -1529,7 +1529,7 @@ var sectionId = 'dynsection-0';
 <!-- Node67 -->
 <g id="Node000067" class="node">
 <title>Node67</title>
-<g id="a_Node000067"><a xlink:href="bvh__search_8hpp.html" target="_top" xlink:title="Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype...">
+<g id="a_Node000067"><a xlink:href="bvh__search_8hpp.html" target="_top" xlink:title="Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype...">
 <polygon fill="#fff0f0" stroke="red" points="4315,-261 4191,-261 4191,-231 4315,-231 4315,-261"/>
 <text text-anchor="start" x="4199" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/bvh</text>
 <text text-anchor="middle" x="4253" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">_search.hpp</text>
@@ -1656,7 +1656,7 @@ var sectionId = 'dynsection-0';
 <!-- Node54 -->
 <g id="Node000054" class="node">
 <title>Node54</title>
-<g id="a_Node000054"><a xlink:href="mirror__ghosts_8hpp.html" target="_top" xlink:title="Mirror&#45;plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the gh...">
+<g id="a_Node000054"><a xlink:href="mirror__ghosts_8hpp.html" target="_top" xlink:title="Mirror&#45;plane boundary ghosts, the provider that runs after the MPI halo in the ghost refresh:">
 <polygon fill="#fff0f0" stroke="red" points="3835,-255.5 3695,-255.5 3695,-236.5 3835,-236.5 3835,-255.5"/>
 <text text-anchor="middle" x="3765" y="-243.5" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/mirror_ghosts.hpp</text>
 </a>
@@ -1701,7 +1701,7 @@ var sectionId = 'dynsection-0';
 <!-- Node60 -->
 <g id="Node000060" class="node">
 <title>Node60</title>
-<g id="a_Node000060"><a xlink:href="mpi__halo_8hpp.html" target="_top" xlink:title="The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send&#45;lists from a Di...">
+<g id="a_Node000060"><a xlink:href="mpi__halo_8hpp.html" target="_top" xlink:title="The MPI halo provider of the ghost refresh: fixed ownership, send&#45;lists from a DistributedTree once p...">
 <polygon fill="#fff0f0" stroke="red" points="3356,-255.5 3238,-255.5 3238,-236.5 3356,-236.5 3356,-255.5"/>
 <text text-anchor="middle" x="3297" y="-243.5" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/mpi_halo.hpp</text>
 </a>
@@ -1719,7 +1719,7 @@ var sectionId = 'dynsection-0';
 <!-- Node70 -->
 <g id="Node000070" class="node">
 <title>Node70</title>
-<g id="a_Node000070"><a xlink:href="periodic__ghosts_8hpp.html" target="_top" xlink:title="Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the mirror...">
+<g id="a_Node000070"><a xlink:href="periodic__ghosts_8hpp.html" target="_top" xlink:title="Periodic boundary ghosts, the provider that runs after the MPI halo and before the mirror ghosts in t...">
 <polygon fill="white" stroke="#666666" points="3737.5,-316 3588.5,-316 3588.5,-297 3737.5,-297 3737.5,-316"/>
 <text text-anchor="middle" x="3663" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/periodic_ghosts.hpp</text>
 </a>

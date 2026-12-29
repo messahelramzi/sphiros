@@ -1,5 +1,5 @@
 <map id="sphiros::DtBelowMinimum" name="sphiros::DtBelowMinimum">
-<area shape="rect" id="Node000001" title="Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user,..." alt="" coords="52,176,247,201"/>
+<area shape="rect" id="Node000001" title="Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite." alt="" coords="52,176,247,201"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,80,144,105"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,114,142,174,138,177,90,118"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="17,5,132,31"/>

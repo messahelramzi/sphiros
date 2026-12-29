@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The closed list of EOS types in this build (ADR 0004).">
+<g id="a_Node000001"><a xlink:title="The closed list of EOS types in this build.">
 <polygon fill="#999999" stroke="#666666" points="1427.5,-239 1320.5,-239 1320.5,-220 1427.5,-220 1427.5,-239"/>
 <text text-anchor="middle" x="1374" y="-227" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_types.hpp</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="type__list_8hpp.html" target="_top" xlink:title="Closed compile&#45;time type lists (ADR 0004).">
+<g id="a_Node000004"><a xlink:href="type__list_8hpp.html" target="_top" xlink:title="Closed compile&#45;time type lists.">
 <polygon fill="white" stroke="#666666" points="739.5,-74 614.5,-74 614.5,-55 739.5,-55 739.5,-74"/>
 <text text-anchor="middle" x="677" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/type_list.hpp</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="eos__base_8hpp.html" target="_top" xlink:title="The EOS extension point (spec §4, §4.1; ADR 0002): per&#45;point device functions only.">
+<g id="a_Node000013"><a xlink:href="eos__base_8hpp.html" target="_top" xlink:title="The EOS extension point: per&#45;point device functions only.">
 <polygon fill="white" stroke="#666666" points="1368,-129 1264,-129 1264,-110 1368,-110 1368,-129"/>
 <text text-anchor="middle" x="1316" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_base.hpp</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="ideal__gas_8hpp.html" target="_top" xlink:title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ) (spec §4.1).">
+<g id="a_Node000020"><a xlink:href="ideal__gas_8hpp.html" target="_top" xlink:title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ).">
 <polygon fill="white" stroke="#666666" points="1863,-184 1759,-184 1759,-165 1863,-165 1863,-184"/>
 <text text-anchor="middle" x="1811" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">eos/ideal_gas.hpp</text>
 </a>
@@ -164,7 +164,7 @@
 <!-- Node26 -->
 <g id="Node000026" class="node">
 <title>Node26</title>
-<g id="a_Node000026"><a xlink:href="mie__gruneisen_8hpp.html" target="_top" xlink:title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN,...">
+<g id="a_Node000026"><a xlink:href="mie__gruneisen_8hpp.html" target="_top" xlink:title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN).">
 <polygon fill="white" stroke="#666666" points="2153,-184 2023,-184 2023,-165 2153,-165 2153,-184"/>
 <text text-anchor="middle" x="2088" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">eos/mie_gruneisen.hpp</text>
 </a>
@@ -182,7 +182,7 @@
 <!-- Node27 -->
 <g id="Node000027" class="node">
 <title>Node27</title>
-<g id="a_Node000027"><a xlink:href="stiffened__gas_8hpp.html" target="_top" xlink:title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ) (spec §4....">
+<g id="a_Node000027"><a xlink:href="stiffened__gas_8hpp.html" target="_top" xlink:title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ).">
 <polygon fill="white" stroke="#666666" points="2004.5,-184 1881.5,-184 1881.5,-165 2004.5,-165 2004.5,-184"/>
 <text text-anchor="middle" x="1943" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">eos/stiffened_gas.hpp</text>
 </a>
@@ -200,7 +200,7 @@
 <!-- Node28 -->
 <g id="Node000028" class="node">
 <title>Node28</title>
-<g id="a_Node000028"><a xlink:href="tait_8hpp.html" target="_top" xlink:title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ) (spec §4....">
+<g id="a_Node000028"><a xlink:href="tait_8hpp.html" target="_top" xlink:title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ).">
 <polygon fill="white" stroke="#666666" points="1741,-184 1667,-184 1667,-165 1741,-165 1741,-184"/>
 <text text-anchor="middle" x="1704" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">eos/tait.hpp</text>
 </a>
@@ -218,7 +218,7 @@
 <!-- Node29 -->
 <g id="Node000029" class="node">
 <title>Node29</title>
-<g id="a_Node000029"><a xlink:href="water__phase__change_8hpp.html" target="_top" xlink:title="The water phase&#45;change EOS (build ticket 20): liquid, liquid–vapour mixture at saturation,...">
+<g id="a_Node000029"><a xlink:href="water__phase__change_8hpp.html" target="_top" xlink:title="The water phase&#45;change EOS: liquid, liquid–vapour mixture at saturation, or vapour,...">
 <polygon fill="white" stroke="#666666" points="1648.5,-184 1487.5,-184 1487.5,-165 1648.5,-165 1648.5,-184"/>
 <text text-anchor="middle" x="1568" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">eos/water_phase_change.hpp</text>
 </a>
@@ -461,7 +461,7 @@
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b...">
+<g id="a_Node000016"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (DEV&#45;02): trivially copyable (captured by value),...">
 <polygon fill="white" stroke="#666666" points="1200,-74 1042,-74 1042,-55 1200,-55 1200,-74"/>
 <text text-anchor="middle" x="1121" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/extension_type.hpp</text>
 </a>
@@ -479,7 +479,7 @@
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000017"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="1178,-19 1076,-19 1076,0 1178,0 1178,-19"/>
 <text text-anchor="middle" x="1127" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -497,7 +497,7 @@
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type (ADR 0004).">
+<g id="a_Node000018"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type.">
 <polygon fill="white" stroke="#666666" points="1376,-74 1256,-74 1256,-55 1376,-55 1376,-74"/>
 <text text-anchor="middle" x="1316" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/params.hpp</text>
 </a>

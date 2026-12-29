@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: ghosts/ghost_refresh.hpp Source File</title>
+<title>SPHIROS: ghosts/ghost_refresh.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,10 +120,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ghost__refresh
 </div><!--header-->
 <div class="contents">
 <a href="ghost__refresh_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The ghost-refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point, with the</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The ghost-refresh seam: one entry point per halo point, with the</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// providers run in a fixed order. Ghost slots hold MPI ghosts first, then periodic images, then mirror</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/// ghosts, so a periodic image&#39;s source may be an MPI ghost and a mirror ghost&#39;s source any of them</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/// (ADR 0009). On one rank there are no MPI ghosts.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/// ghosts, so a periodic image&#39;s source may be an MPI ghost and a mirror ghost&#39;s source any of them.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/// On one rank there are no MPI ghosts.</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
@@ -254,9 +254,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ghost__refresh
 <div class="ttc" id="aclasssphiros_1_1Particles_html_a09b969b5703e7946aff3fa3116928aa9"><div class="ttname"><a href="classsphiros_1_1Particles.html#a09b969b5703e7946aff3fa3116928aa9">sphiros::Particles::setCounts</a></div><div class="ttdeci">void setCounts(std::size_t n_owned, std::size_t n_ghost)</div><div class="ttdoc">Sets how many slots hold Owned and Ghost Particles. Throws if they exceed capacity.</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00199">particles.hpp:199</a></div></div>
 <div class="ttc" id="aclasssphiros_1_1Particles_html_a708c3e8c4f36e0603cdee63536c12016"><div class="ttname"><a href="classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016">sphiros::Particles::n_owned</a></div><div class="ttdeci">std::size_t n_owned() const</div><div class="ttdoc">the number of Owned Particles</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00182">particles.hpp:182</a></div></div>
 <div class="ttc" id="aclasssphiros_1_1PeriodicGhosts_html"><div class="ttname"><a href="classsphiros_1_1PeriodicGhosts.html">sphiros::PeriodicGhosts</a></div><div class="ttdoc">The periodic provider: builds periodic images after the Particles already in the store and refreshes ...</div><div class="ttdef"><b>Definition</b> <a href="periodic__ghosts_8hpp_source.html#l00033">periodic_ghosts.hpp:33</a></div></div>
-<div class="ttc" id="amirror__ghosts_8hpp_html"><div class="ttname"><a href="mirror__ghosts_8hpp.html">mirror_ghosts.hpp</a></div><div class="ttdoc">Mirror-plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the gh...</div></div>
+<div class="ttc" id="amirror__ghosts_8hpp_html"><div class="ttname"><a href="mirror__ghosts_8hpp.html">mirror_ghosts.hpp</a></div><div class="ttdoc">Mirror-plane boundary ghosts, the provider that runs after the MPI halo in the ghost refresh:</div></div>
 <div class="ttc" id="ampi__check_8hpp_html"><div class="ttname"><a href="mpi__check_8hpp.html">mpi_check.hpp</a></div><div class="ttdoc">MPI return-code checks for the MPI halo and the one-time partition.</div></div>
-<div class="ttc" id="ampi__halo_8hpp_html"><div class="ttname"><a href="mpi__halo_8hpp.html">mpi_halo.hpp</a></div><div class="ttdoc">The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send-lists from a Di...</div></div>
+<div class="ttc" id="ampi__halo_8hpp_html"><div class="ttname"><a href="mpi__halo_8hpp.html">mpi_halo.hpp</a></div><div class="ttdoc">The MPI halo provider of the ghost refresh: fixed ownership, send-lists from a DistributedTree once p...</div></div>
 <div class="ttc" id="anamespacesphiros_1_1detail_html"><div class="ttname"><a href="namespacesphiros_1_1detail.html">sphiros::detail</a></div><div class="ttdef"><b>Definition</b> <a href="periodic_8hpp_source.html#l00031">periodic.hpp:31</a></div></div>
 <div class="ttc" id="anamespacesphiros_1_1detail_html_a7fd53c54c39e4603fd02ef685be16929"><div class="ttname"><a href="namespacesphiros_1_1detail.html#a7fd53c54c39e4603fd02ef685be16929">sphiros::detail::globalMaxH</a></div><div class="ttdeci">Real globalMaxH(const Particles&lt; D &gt; &amp;particles, MPI_Comm comm)</div><div class="ttdoc">The largest h of the Owned Particles of every rank in comm.</div><div class="ttdef"><b>Definition</b> <a href="#l00031">ghost_refresh.hpp:31</a></div></div>
 <div class="ttc" id="anamespacesphiros_1_1detail_html_aa4b945c8a90d318db2818f16db663426"><div class="ttname"><a href="namespacesphiros_1_1detail.html#aa4b945c8a90d318db2818f16db663426">sphiros::detail::checkMPI</a></div><div class="ttdeci">void checkMPI(int code, const char *where, const char *what)</div><div class="ttdoc">Throws std::runtime_error &quot;&lt;where&gt;: &lt;what&gt; failed&quot; unless code is MPI_SUCCESS.</div><div class="ttdef"><b>Definition</b> <a href="mpi__check_8hpp_source.html#l00013">mpi_check.hpp:13</a></div></div>
@@ -264,9 +264,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ghost__refresh
 <div class="ttc" id="anamespacesphiros_html_a18545bb12a0d88c15970f7a5644ceac3"><div class="ttname"><a href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">sphiros::Real</a></div><div class="ttdeci">double Real</div><div class="ttdoc">The floating-point type of every field and formula (double).</div><div class="ttdef"><b>Definition</b> <a href="real_8hpp_source.html#l00008">real.hpp:8</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a34eecbf6e2ebf14d5fe38f4bc608b948"><div class="ttname"><a href="namespacesphiros.html#a34eecbf6e2ebf14d5fe38f4bc608b948">sphiros::ProfilingRegion</a></div><div class="ttdeci">Kokkos::Profiling::ScopedRegion ProfilingRegion</div><div class="ttdoc">A Kokkos Tools region over the enclosing scope: Kokkos::Profiling::pushRegion(name) here and popRegio...</div><div class="ttdef"><b>Definition</b> <a href="profiling_8hpp_source.html#l00016">profiling.hpp:16</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a2510c39011c5be704182423e3a695e91"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a2510c39011c5be704182423e3a695e91">sphiros::FieldId::h</a></div><div class="ttdeci">@ h</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
-<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store (spec §3, ADR 0003).</div></div>
-<div class="ttc" id="aperiodic_8hpp_html"><div class="ttname"><a href="periodic_8hpp.html">periodic.hpp</a></div><div class="ttdoc">Periodic axes (ticket 19): the input&#39;s boundaries.periodic, and the device geometry the periodic ghos...</div></div>
-<div class="ttc" id="aperiodic__ghosts_8hpp_html"><div class="ttname"><a href="periodic__ghosts_8hpp.html">periodic_ghosts.hpp</a></div><div class="ttdoc">Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the mirror...</div></div>
+<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store.</div></div>
+<div class="ttc" id="aperiodic_8hpp_html"><div class="ttname"><a href="periodic_8hpp.html">periodic.hpp</a></div><div class="ttdoc">Periodic axes: the input&#39;s boundaries.periodic, and the device geometry the periodic ghost provider a...</div></div>
+<div class="ttc" id="aperiodic__ghosts_8hpp_html"><div class="ttname"><a href="periodic__ghosts_8hpp.html">periodic_ghosts.hpp</a></div><div class="ttdoc">Periodic boundary ghosts, the provider that runs after the MPI halo and before the mirror ghosts in t...</div></div>
 <div class="ttc" id="aprofiling_8hpp_html"><div class="ttname"><a href="profiling_8hpp.html">profiling.hpp</a></div><div class="ttdoc">Profiling regions for Kokkos Tools (space-time-stack, the kernel timer, ...): every phase of the prog...</div></div>
 <div class="ttc" id="astructsphiros_1_1MirrorPlane_html"><div class="ttname"><a href="structsphiros_1_1MirrorPlane.html">sphiros::MirrorPlane</a></div><div class="ttdoc">A mirror plane: a point on it, its unit normal, its velocity rule and, for a stick plane,...</div><div class="ttdef"><b>Definition</b> <a href="mirror__ghosts_8hpp_source.html#l00048">mirror_ghosts.hpp:48</a></div></div>
 <div class="ttc" id="astructsphiros_1_1ParticleFields_html_a76472d5a162a979e9c53783d1099cece"><div class="ttname"><a href="structsphiros_1_1ParticleFields.html#a76472d5a162a979e9c53783d1099cece">sphiros::ParticleFields::h</a></div><div class="ttdeci">ViewOf&lt; FieldKind::Scalar &gt; h</div><div class="ttdoc">smoothing length h = η (m/ρ)^{1/D}</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00142">particles.hpp:142</a></div></div>

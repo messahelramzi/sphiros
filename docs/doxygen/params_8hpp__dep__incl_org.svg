@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Named scalar parameters of an extension type (ADR 0004).">
+<g id="a_Node000001"><a xlink:title="Named scalar parameters of an extension type.">
 <polygon fill="#999999" stroke="#666666" points="963,-338 843,-338 843,-319 963,-319 963,-338"/>
 <text text-anchor="middle" x="903" y="-326" font-family="Helvetica,sans-Serif" font-size="10.00">common/params.hpp</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="eos__base_8hpp.html" target="_top" xlink:title="The EOS extension point (spec §4, §4.1; ADR 0002): per&#45;point device functions only.">
+<g id="a_Node000002"><a xlink:href="eos__base_8hpp.html" target="_top" xlink:title="The EOS extension point: per&#45;point device functions only.">
 <polygon fill="white" stroke="#666666" points="955,-277.5 851,-277.5 851,-258.5 955,-258.5 955,-277.5"/>
 <text text-anchor="middle" x="903" y="-265.5" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_base.hpp</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="kernel__base_8hpp.html" target="_top" xlink:title="The Kernel extension point (spec §4.3; ADR 0002): per&#45;pair device functions only.">
+<g id="a_Node000022"><a xlink:href="kernel__base_8hpp.html" target="_top" xlink:title="The Kernel extension point: per&#45;pair device functions only.">
 <polygon fill="white" stroke="#666666" points="1491,-277.5 1357,-277.5 1357,-258.5 1491,-258.5 1491,-277.5"/>
 <text text-anchor="middle" x="1424" y="-265.5" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_base.hpp</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node26 -->
 <g id="Node000026" class="node">
 <title>Node26</title>
-<g id="a_Node000026"><a xlink:href="material__model__base_8hpp.html" target="_top" xlink:title="The material&#45;model extension point (spec §4.2, ticket 18): per&#45;point device functions only,...">
+<g id="a_Node000026"><a xlink:href="material__model__base_8hpp.html" target="_top" xlink:title="The material&#45;model extension point: per&#45;point device functions only, called by the Spatial solver&#39;s s...">
 <polygon fill="white" stroke="#666666" points="328.5,-283 185.5,-283 185.5,-253 328.5,-253 328.5,-283"/>
 <text text-anchor="start" x="193.5" y="-271" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="257" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">_model_base.hpp</text>
@@ -75,7 +75,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build (ADR 0004).">
+<g id="a_Node000003"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build.">
 <polygon fill="white" stroke="#666666" points="811.5,-156.5 704.5,-156.5 704.5,-137.5 811.5,-137.5 811.5,-156.5"/>
 <text text-anchor="middle" x="758" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_types.hpp</text>
 </a>
@@ -93,7 +93,7 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="ideal__gas_8hpp.html" target="_top" xlink:title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ) (spec §4.1).">
+<g id="a_Node000015"><a xlink:href="ideal__gas_8hpp.html" target="_top" xlink:title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ).">
 <polygon fill="white" stroke="#666666" points="514,-217 410,-217 410,-198 514,-198 514,-217"/>
 <text text-anchor="middle" x="462" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">eos/ideal_gas.hpp</text>
 </a>
@@ -147,7 +147,7 @@
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="mie__gruneisen_8hpp.html" target="_top" xlink:title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN,...">
+<g id="a_Node000018"><a xlink:href="mie__gruneisen_8hpp.html" target="_top" xlink:title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN).">
 <polygon fill="white" stroke="#666666" points="896,-217 766,-217 766,-198 896,-198 896,-217"/>
 <text text-anchor="middle" x="831" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">eos/mie_gruneisen.hpp</text>
 </a>
@@ -165,7 +165,7 @@
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="stiffened__gas_8hpp.html" target="_top" xlink:title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ) (spec §4....">
+<g id="a_Node000019"><a xlink:href="stiffened__gas_8hpp.html" target="_top" xlink:title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ).">
 <polygon fill="white" stroke="#666666" points="1037.5,-217 914.5,-217 914.5,-198 1037.5,-198 1037.5,-217"/>
 <text text-anchor="middle" x="976" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">eos/stiffened_gas.hpp</text>
 </a>
@@ -183,7 +183,7 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="tait_8hpp.html" target="_top" xlink:title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ) (spec §4....">
+<g id="a_Node000020"><a xlink:href="tait_8hpp.html" target="_top" xlink:title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ).">
 <polygon fill="white" stroke="#666666" points="1130,-217 1056,-217 1056,-198 1130,-198 1130,-217"/>
 <text text-anchor="middle" x="1093" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">eos/tait.hpp</text>
 </a>
@@ -201,7 +201,7 @@
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="water__phase__change_8hpp.html" target="_top" xlink:title="The water phase&#45;change EOS (build ticket 20): liquid, liquid–vapour mixture at saturation,...">
+<g id="a_Node000021"><a xlink:href="water__phase__change_8hpp.html" target="_top" xlink:title="The water phase&#45;change EOS: liquid, liquid–vapour mixture at saturation, or vapour,...">
 <polygon fill="white" stroke="#666666" points="1309.5,-217 1148.5,-217 1148.5,-198 1309.5,-198 1309.5,-217"/>
 <text text-anchor="middle" x="1229" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">eos/water_phase_change.hpp</text>
 </a>
@@ -219,7 +219,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes (spec §10): the host&#45;side result of input::parse.">
+<g id="a_Node000004"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes: the host&#45;side result of input::parse.">
 <polygon fill="#fff0f0" stroke="red" points="729.5,-90.5 582.5,-90.5 582.5,-71.5 729.5,-71.5 729.5,-90.5"/>
 <text text-anchor="middle" x="656" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/simulation_input.hpp</text>
 </a>
@@ -237,7 +237,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000013"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="#fff0f0" stroke="red" points="693.5,-30 564.5,-30 564.5,0 693.5,0 693.5,-30"/>
 <text text-anchor="start" x="572.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="629" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>
@@ -256,7 +256,7 @@
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000014"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="#fff0f0" stroke="red" points="564,-96 438,-96 438,-66 564,-66 564,-96"/>
 <text text-anchor="start" x="446" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="501" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>
@@ -347,7 +347,7 @@
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="cubic__spline_8hpp.html" target="_top" xlink:title="Cubic B&#45;spline kernel, κ = 2 (spec §4.3).">
+<g id="a_Node000023"><a xlink:href="cubic__spline_8hpp.html" target="_top" xlink:title="Cubic B&#45;spline kernel, κ = 2.">
 <polygon fill="white" stroke="#666666" points="1540,-217 1404,-217 1404,-198 1540,-198 1540,-217"/>
 <text text-anchor="middle" x="1472" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/cubic_spline.hpp</text>
 </a>
@@ -365,7 +365,7 @@
 <!-- Node24 -->
 <g id="Node000024" class="node">
 <title>Node24</title>
-<g id="a_Node000024"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build (ADR 0004).">
+<g id="a_Node000024"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build.">
 <polygon fill="#fff0f0" stroke="red" points="1541,-156.5 1403,-156.5 1403,-137.5 1541,-137.5 1541,-156.5"/>
 <text text-anchor="middle" x="1472" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_types.hpp</text>
 </a>
@@ -383,7 +383,7 @@
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="gaussian_8hpp.html" target="_top" xlink:title="Gaussian kernel, truncated at κ = 3 and renormalised over that support (spec §4.3).">
+<g id="a_Node000025"><a xlink:href="gaussian_8hpp.html" target="_top" xlink:title="Gaussian kernel, truncated at κ = 3 and renormalised over that support.">
 <polygon fill="white" stroke="#666666" points="1677.5,-217 1558.5,-217 1558.5,-198 1677.5,-198 1677.5,-217"/>
 <text text-anchor="middle" x="1618" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/gaussian.hpp</text>
 </a>
@@ -437,7 +437,7 @@
 <!-- Node28 -->
 <g id="Node000028" class="node">
 <title>Node28</title>
-<g id="a_Node000028"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build (ADR 0004).">
+<g id="a_Node000028"><a xlink:href="material__model__types_8hpp.html" target="_top" xlink:title="The closed list of material&#45;model types in this build.">
 <polygon fill="white" stroke="#666666" points="382.5,-162 239.5,-162 239.5,-132 382.5,-132 382.5,-162"/>
 <text text-anchor="start" x="247.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="311" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">_model_types.hpp</text>
@@ -456,7 +456,7 @@
 <!-- Node29 -->
 <g id="Node000029" class="node">
 <title>Node29</title>
-<g id="a_Node000029"><a xlink:href="newtonian_8hpp.html" target="_top" xlink:title="Newtonian viscous fluid (ticket 19): σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v...">
+<g id="a_Node000029"><a xlink:href="newtonian_8hpp.html" target="_top" xlink:title="Newtonian viscous fluid: σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v.">
 <polygon fill="white" stroke="#666666" points="174,-217 0,-217 0,-198 174,-198 174,-217"/>
 <text text-anchor="middle" x="87" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/newtonian.hpp</text>
 </a>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: common/periodic.hpp Source File</title>
+<title>SPHIROS: common/periodic.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('periodic_8hpp_
 </div><!--header-->
 <div class="contents">
 <a href="periodic_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Periodic axes (ticket 19): the input&#39;s `boundaries.periodic`, and the device geometry the periodic</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Periodic axes: the input&#39;s `boundaries.periodic`, and the device geometry the periodic</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// ghost provider and the MPI halo share: which faces a point is near, and the shifts of its images.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">///</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">///  - A point within `reach` of the lo face of a periodic axis has an image shifted by +L along it; one</span></div>
@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('periodic_8hpp_
 <div class="ttc" id="anamespacesphiros_html_ab943d23ad7f19a902a35ab4a3edfc7f6"><div class="ttname"><a href="namespacesphiros.html#ab943d23ad7f19a902a35ab4a3edfc7f6">sphiros::Vec</a></div><div class="ttdeci">Kokkos::Array&lt; Real, D &gt; Vec</div><div class="ttdoc">A D-component vector value, such as x_ij = x_i − x_j.</div><div class="ttdef"><b>Definition</b> <a href="tensors_8hpp_source.html#l00014">tensors.hpp:14</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a03c7c0ace395d80182db07ae2c30f034"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a03c7c0ace395d80182db07ae2c30f034">sphiros::FieldId::s</a></div><div class="ttdeci">@ s</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a9dd4e461268c8034f5c8564e155c67a6"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a9dd4e461268c8034f5c8564e155c67a6">sphiros::FieldId::x</a></div><div class="ttdeci">@ x</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
 <div class="ttc" id="astructsphiros_1_1PeriodicAxis_html"><div class="ttname"><a href="structsphiros_1_1PeriodicAxis.html">sphiros::PeriodicAxis</a></div><div class="ttdoc">One periodic axis: positions along axis (0 = x, 1 = y, 2 = z) repeat with period hi − lo.</div><div class="ttdef"><b>Definition</b> <a href="#l00025">periodic.hpp:25</a></div></div>
 <div class="ttc" id="astructsphiros_1_1PeriodicAxis_html_a939ab7b4614d820fd0a73bbedad72ef6"><div class="ttname"><a href="structsphiros_1_1PeriodicAxis.html#a939ab7b4614d820fd0a73bbedad72ef6">sphiros::PeriodicAxis::hi</a></div><div class="ttdeci">Real hi</div><div class="ttdoc">the high end of the range</div><div class="ttdef"><b>Definition</b> <a href="#l00028">periodic.hpp:28</a></div></div>
 <div class="ttc" id="astructsphiros_1_1PeriodicAxis_html_aea64f3d0d634dfce39b82124c5ca67b2"><div class="ttname"><a href="structsphiros_1_1PeriodicAxis.html#aea64f3d0d634dfce39b82124c5ca67b2">sphiros::PeriodicAxis::axis</a></div><div class="ttdeci">int axis</div><div class="ttdoc">the coordinate that is periodic</div><div class="ttdef"><b>Definition</b> <a href="#l00026">periodic.hpp:26</a></div></div>
@@ -271,7 +271,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('periodic_8hpp_
 <div class="ttc" id="astructsphiros_1_1detail_1_1PeriodicBox_html_a9b52c35cb18a074d8c6f71c68503c702"><div class="ttname"><a href="structsphiros_1_1detail_1_1PeriodicBox.html#a9b52c35cb18a074d8c6f71c68503c702">sphiros::detail::PeriodicBox::lo</a></div><div class="ttdeci">Kokkos::Array&lt; Real, 3 &gt; lo</div><div class="ttdoc">per periodic axis, the low end</div><div class="ttdef"><b>Definition</b> <a href="#l00037">periodic.hpp:37</a></div></div>
 <div class="ttc" id="astructsphiros_1_1detail_1_1PeriodicBox_html_ab9a3299d886f9506faa10614cf63bafa"><div class="ttname"><a href="structsphiros_1_1detail_1_1PeriodicBox.html#ab9a3299d886f9506faa10614cf63bafa">sphiros::detail::PeriodicBox::length</a></div><div class="ttdeci">Kokkos::Array&lt; Real, 3 &gt; length</div><div class="ttdoc">per periodic axis, the period L = hi − lo</div><div class="ttdef"><b>Definition</b> <a href="#l00038">periodic.hpp:38</a></div></div>
 <div class="ttc" id="astructsphiros_1_1detail_1_1PeriodicBox_html_abda3671b5a5018ff8e6f53b99a3b9587"><div class="ttname"><a href="structsphiros_1_1detail_1_1PeriodicBox.html#abda3671b5a5018ff8e6f53b99a3b9587">sphiros::detail::PeriodicBox::count</a></div><div class="ttdeci">int count</div><div class="ttdoc">the number of periodic axes, at most 3</div><div class="ttdef"><b>Definition</b> <a href="#l00035">periodic.hpp:35</a></div></div>
-<div class="ttc" id="atensors_8hpp_html"><div class="ttname"><a href="tensors_8hpp.html">tensors.hpp</a></div><div class="ttdoc">Small per-point vector and tensor values for device code (spec §3): D-vectors, symmetric tensors in a...</div></div>
+<div class="ttc" id="atensors_8hpp_html"><div class="ttname"><a href="tensors_8hpp.html">tensors.hpp</a></div><div class="ttdoc">Small per-point vector and tensor values for device code: D-vectors, symmetric tensors in a fixed Voi...</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

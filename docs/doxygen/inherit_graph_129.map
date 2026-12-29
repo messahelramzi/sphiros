@@ -4,9 +4,9 @@
 <area shape="poly" id="edge18_Node000000_Node000001" title=" " alt="" coords="134,105,168,105,168,111,134,111"/>
 <area shape="rect" id="Node000002" href="$structanonymous__namespace_02sphiros_8cpp_03_1_1FailedElsewhere.html" title="Thrown on the ranks that did not fail when another rank&#39;s start&#45;up step did; run() reports the lowest..." alt="" coords="355,5,580,45"/>
 <area shape="poly" id="edge19_Node000001_Node000002" title=" " alt="" coords="276,87,354,55,390,43,392,48,356,60,278,92"/>
-<area shape="rect" id="Node000003" href="$structsphiros_1_1DtBelowMinimum.html" title="Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user,..." alt="" coords="370,70,565,95"/>
+<area shape="rect" id="Node000003" href="$structsphiros_1_1DtBelowMinimum.html" title="Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite." alt="" coords="370,70,565,95"/>
 <area shape="poly" id="edge20_Node000001_Node000003" title=" " alt="" coords="320,96,369,91,370,96,321,102"/>
-<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1InputError.html" title="A start&#45;up error in the input. The message names the file, the entry and the key (spec §10)." alt="" coords="376,119,559,145"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1input_1_1InputError.html" title="A start&#45;up error in the input. The message names the file, the entry and the key." alt="" coords="376,119,559,145"/>
 <area shape="poly" id="edge21_Node000001_Node000004" title=" " alt="" coords="321,114,376,120,376,125,320,119"/>
 <area shape="rect" id="Node000005" href="$classsphiros_1_1io_1_1FileError.html" title="A file that cannot be read as VTKHDF; the message starts with the path." alt="" coords="392,169,543,194"/>
 <area shape="poly" id="edge22_Node000001_Node000005" title=" " alt="" coords="279,124,355,153,402,166,401,171,354,159,277,129"/>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The closed list of material&#45;model types in this build (ADR 0004).">
+<g id="a_Node000001"><a xlink:title="The closed list of material&#45;model types in this build.">
 <polygon fill="#999999" stroke="#666666" points="882,-261 739,-261 739,-231 882,-231 882,-261"/>
 <text text-anchor="start" x="747" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="810.5" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">_model_types.hpp</text>
@@ -57,7 +57,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="type__list_8hpp.html" target="_top" xlink:title="Closed compile&#45;time type lists (ADR 0004).">
+<g id="a_Node000004"><a xlink:href="type__list_8hpp.html" target="_top" xlink:title="Closed compile&#45;time type lists.">
 <polygon fill="white" stroke="#666666" points="125,-74 0,-74 0,-55 125,-55 125,-74"/>
 <text text-anchor="middle" x="62.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/type_list.hpp</text>
 </a>
@@ -111,7 +111,7 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="material__model__base_8hpp.html" target="_top" xlink:title="The material&#45;model extension point (spec §4.2, ticket 18): per&#45;point device functions only,...">
+<g id="a_Node000015"><a xlink:href="material__model__base_8hpp.html" target="_top" xlink:title="The material&#45;model extension point: per&#45;point device functions only, called by the Spatial solver&#39;s s...">
 <polygon fill="white" stroke="#666666" points="1230,-140 1087,-140 1087,-110 1230,-110 1230,-140"/>
 <text text-anchor="start" x="1095" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/material</text>
 <text text-anchor="middle" x="1158.5" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">_model_base.hpp</text>
@@ -130,7 +130,7 @@
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="newtonian_8hpp.html" target="_top" xlink:title="Newtonian viscous fluid (ticket 19): σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v...">
+<g id="a_Node000023"><a xlink:href="newtonian_8hpp.html" target="_top" xlink:title="Newtonian viscous fluid: σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v.">
 <polygon fill="white" stroke="#666666" points="1095.5,-195 921.5,-195 921.5,-176 1095.5,-176 1095.5,-195"/>
 <text text-anchor="middle" x="1008.5" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">material_models/newtonian.hpp</text>
 </a>
@@ -391,7 +391,7 @@
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator (spe...">
+<g id="a_Node000017"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator,...">
 <polygon fill="white" stroke="#666666" points="1533.5,-74 1413.5,-74 1413.5,-55 1533.5,-55 1533.5,-74"/>
 <text text-anchor="middle" x="1473.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/choices.hpp</text>
 </a>
@@ -409,7 +409,7 @@
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b...">
+<g id="a_Node000018"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (DEV&#45;02): trivially copyable (captured by value),...">
 <polygon fill="white" stroke="#666666" points="1395.5,-74 1237.5,-74 1237.5,-55 1395.5,-55 1395.5,-74"/>
 <text text-anchor="middle" x="1316.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/extension_type.hpp</text>
 </a>
@@ -427,7 +427,7 @@
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000019"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="1216.5,-19 1114.5,-19 1114.5,0 1216.5,0 1216.5,-19"/>
 <text text-anchor="middle" x="1165.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -445,7 +445,7 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type (ADR 0004).">
+<g id="a_Node000020"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type.">
 <polygon fill="#fff0f0" stroke="red" points="1181.5,-74 1061.5,-74 1061.5,-55 1181.5,-55 1181.5,-74"/>
 <text text-anchor="middle" x="1121.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/params.hpp</text>
 </a>
@@ -463,7 +463,7 @@
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000022"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="white" stroke="#666666" points="1043,-74 924,-74 924,-55 1043,-55 1043,-74"/>
 <text text-anchor="middle" x="983.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>

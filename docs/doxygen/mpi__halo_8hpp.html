@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: ghosts/mpi_halo.hpp File Reference</title>
+<title>SPHIROS: ghosts/mpi_halo.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mpi__halo_8hpp
 </div><!--header-->
 <div class="contents">
 
-<p>The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send-lists from a DistributedTree once per step, both halo points over the same lists.  
+<p>The MPI halo provider of the ghost refresh: fixed ownership, send-lists from a DistributedTree once per step, both halo points over the same lists.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;mpi.h&gt;</code><br />
 <code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
@@ -170,7 +170,7 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:adee1178d506fdff9b04da34e18adb196"><td class="mdescLeft">&#160;</td><td class="mdescRight">buffer unit: 8 bytes, so every field in a row is 8-byte aligned  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send-lists from a DistributedTree once per step, both halo points over the same lists. </p>
+<div class="textblock"><p>The MPI halo provider of the ghost refresh: fixed ownership, send-lists from a DistributedTree once per step, both halo points over the same lists. </p>
 <ul>
 <li>Halo point 1: remoteNeighbours gives the (rank, index) of every remote Owned Particle this rank needs; the requests go to their owners (MPI_Alltoall of counts, MPI_Alltoallv of indices), which keep them as their send-lists. The MPI ghosts land after the Owned Particles in (source rank, source index) order.</li>
 <li>Halo point 2: the halo-point-2 fields (Ω, ∇v) over the same lists, into the same slots.</li>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Cubic B&#45;spline kernel, κ = 2 (spec §4.3).">
+<g id="a_Node000001"><a xlink:title="Cubic B&#45;spline kernel, κ = 2.">
 <polygon fill="#999999" stroke="#666666" points="178,-184 42,-184 42,-165 178,-165 178,-184"/>
 <text text-anchor="middle" x="110" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/cubic_spline.hpp</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build (ADR 0004).">
+<g id="a_Node000002"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build.">
 <polygon fill="white" stroke="#666666" points="179,-129 41,-129 41,-110 179,-110 179,-129"/>
 <text text-anchor="middle" x="110" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_types.hpp</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,...">
+<g id="a_Node000003"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch: the one&#45;per&#45;Simulation choices of a validated input, dimension D,...">
 <polygon fill="white" stroke="#666666" points="104,-74 0,-74 0,-55 104,-55 104,-74"/>
 <text text-anchor="middle" x="52" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/startup.hpp</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010).">
+<g id="a_Node000005"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema.">
 <polygon fill="white" stroke="#666666" points="214,-74 122,-74 122,-55 214,-55 214,-74"/>
 <text text-anchor="middle" x="168" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">input/parse.cpp</text>
 </a>

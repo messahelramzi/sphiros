@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/eos/burn_fraction.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/eos/burn_fraction.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -72,7 +72,7 @@
 <span id="L2"><span class="lineNum">       2</span>              : /// The burn fraction of a detonation-products EOS (LS-DYNA's F₂, *MAT_HIGH_EXPLOSIVE_BURN): the</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// pressure is scaled by F = clamp((1 − V)/(1 − V_CJ), 0, 1) with V = ρ₀/ρ the relative volume, so the</span>
 <span id="L4"><span class="lineNum">       4</span>              : /// explosive takes up pressure as it is compressed and is fully burnt at the Chapman–Jouguet volume. It is</span>
-<span id="L5"><span class="lineNum">       5</span>              : /// stateless: F follows the current density, and an expanding Particle unburns (spec §4.1; ticket 18).</span>
+<span id="L5"><span class="lineNum">       5</span>              : /// stateless: F follows the current density, and an expanding Particle unburns.</span>
 <span id="L6"><span class="lineNum">       6</span>              : #pragma once</span>
 <span id="L7"><span class="lineNum">       7</span>              : </span>
 <span id="L8"><span class="lineNum">       8</span>              : #include &lt;Kokkos_Macros.hpp&gt;</span>

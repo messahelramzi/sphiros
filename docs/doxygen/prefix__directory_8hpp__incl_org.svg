@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The directory of an output or checkpoint prefix (spec §10, §11), created by rank 0 at start&#45;up.">
+<g id="a_Node000001"><a xlink:title="The directory of an output or checkpoint prefix, created by rank 0 at start&#45;up.">
 <polygon fill="#999999" stroke="#666666" points="253,-74 109,-74 109,-55 253,-55 253,-74"/>
 <text text-anchor="middle" x="181" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/prefix_directory.hpp</text>
 </a>

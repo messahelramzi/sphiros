@@ -58,7 +58,7 @@ var sectionId = 'dynsection-1';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The EOS extension point (spec §4, §4.1; ADR 0002): per&#45;point device functions only.">
+<g id="a_Node000001"><a xlink:title="The EOS extension point: per&#45;point device functions only.">
 <polygon fill="#999999" stroke="#666666" points="825,-371 721,-371 721,-352 825,-352 825,-371"/>
 <text text-anchor="middle" x="773" y="-359" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_base.hpp</text>
 </a>
@@ -67,7 +67,7 @@ var sectionId = 'dynsection-1';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build (ADR 0004).">
+<g id="a_Node000002"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build.">
 <polygon fill="white" stroke="#666666" points="826.5,-261 719.5,-261 719.5,-242 826.5,-242 826.5,-261"/>
 <text text-anchor="middle" x="773" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_types.hpp</text>
 </a>
@@ -85,7 +85,7 @@ var sectionId = 'dynsection-1';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="ideal__gas_8hpp.html" target="_top" xlink:title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ) (spec §4.1).">
+<g id="a_Node000014"><a xlink:href="ideal__gas_8hpp.html" target="_top" xlink:title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ).">
 <polygon fill="white" stroke="#666666" points="529,-316 425,-316 425,-297 529,-297 529,-316"/>
 <text text-anchor="middle" x="477" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">eos/ideal_gas.hpp</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-1';
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="mie__gruneisen_8hpp.html" target="_top" xlink:title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN,...">
+<g id="a_Node000017"><a xlink:href="mie__gruneisen_8hpp.html" target="_top" xlink:title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN).">
 <polygon fill="white" stroke="#666666" points="911,-316 781,-316 781,-297 911,-297 911,-316"/>
 <text text-anchor="middle" x="846" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">eos/mie_gruneisen.hpp</text>
 </a>
@@ -157,7 +157,7 @@ var sectionId = 'dynsection-1';
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="stiffened__gas_8hpp.html" target="_top" xlink:title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ) (spec §4....">
+<g id="a_Node000018"><a xlink:href="stiffened__gas_8hpp.html" target="_top" xlink:title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ).">
 <polygon fill="white" stroke="#666666" points="1052.5,-316 929.5,-316 929.5,-297 1052.5,-297 1052.5,-316"/>
 <text text-anchor="middle" x="991" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">eos/stiffened_gas.hpp</text>
 </a>
@@ -175,7 +175,7 @@ var sectionId = 'dynsection-1';
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="tait_8hpp.html" target="_top" xlink:title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ) (spec §4....">
+<g id="a_Node000019"><a xlink:href="tait_8hpp.html" target="_top" xlink:title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ).">
 <polygon fill="white" stroke="#666666" points="1145,-316 1071,-316 1071,-297 1145,-297 1145,-316"/>
 <text text-anchor="middle" x="1108" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">eos/tait.hpp</text>
 </a>
@@ -193,7 +193,7 @@ var sectionId = 'dynsection-1';
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="water__phase__change_8hpp.html" target="_top" xlink:title="The water phase&#45;change EOS (build ticket 20): liquid, liquid–vapour mixture at saturation,...">
+<g id="a_Node000020"><a xlink:href="water__phase__change_8hpp.html" target="_top" xlink:title="The water phase&#45;change EOS: liquid, liquid–vapour mixture at saturation, or vapour,...">
 <polygon fill="white" stroke="#666666" points="1324.5,-316 1163.5,-316 1163.5,-297 1324.5,-297 1324.5,-316"/>
 <text text-anchor="middle" x="1244" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">eos/water_phase_change.hpp</text>
 </a>
@@ -211,7 +211,7 @@ var sectionId = 'dynsection-1';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes (spec §10): the host&#45;side result of input::parse.">
+<g id="a_Node000003"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes: the host&#45;side result of input::parse.">
 <polygon fill="white" stroke="#666666" points="547.5,-200.5 400.5,-200.5 400.5,-181.5 547.5,-181.5 547.5,-200.5"/>
 <text text-anchor="middle" x="474" y="-188.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/simulation_input.hpp</text>
 </a>
@@ -229,7 +229,7 @@ var sectionId = 'dynsection-1';
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000012"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="white" stroke="#666666" points="928.5,-140 799.5,-140 799.5,-110 928.5,-110 928.5,-140"/>
 <text text-anchor="start" x="807.5" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="864" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>
@@ -248,7 +248,7 @@ var sectionId = 'dynsection-1';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000013"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="white" stroke="#666666" points="836,-206 710,-206 710,-176 836,-176 836,-206"/>
 <text text-anchor="start" x="718" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="773" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>
@@ -267,7 +267,7 @@ var sectionId = 'dynsection-1';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,...">
+<g id="a_Node000004"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly...">
 <polygon fill="white" stroke="#666666" points="535,-74 413,-74 413,-55 535,-55 535,-74"/>
 <text text-anchor="middle" x="474" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/checkpoint.hpp</text>
 </a>
@@ -303,7 +303,7 @@ var sectionId = 'dynsection-1';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="output__observer_8hpp.html" target="_top" xlink:title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,...">
+<g id="a_Node000006"><a xlink:href="output__observer_8hpp.html" target="_top" xlink:title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;....">
 <polygon fill="white" stroke="#666666" points="739,-74 591,-74 591,-55 739,-55 739,-74"/>
 <text text-anchor="middle" x="665" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/output_observer.hpp</text>
 </a>
@@ -321,7 +321,7 @@ var sectionId = 'dynsection-1';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="solver__config_8hpp.html" target="_top" xlink:title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s...">
+<g id="a_Node000007"><a xlink:href="solver__config_8hpp.html" target="_top" xlink:title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,...">
 <polygon fill="white" stroke="#666666" points="891,-74 757,-74 757,-55 891,-55 891,-74"/>
 <text text-anchor="middle" x="824" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/solver_config.hpp</text>
 </a>
@@ -339,7 +339,7 @@ var sectionId = 'dynsection-1';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,...">
+<g id="a_Node000008"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch: the one&#45;per&#45;Simulation choices of a validated input, dimension D,...">
 <polygon fill="white" stroke="#666666" points="395,-74 291,-74 291,-55 395,-55 395,-74"/>
 <text text-anchor="middle" x="343" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/startup.hpp</text>
 </a>
@@ -357,7 +357,7 @@ var sectionId = 'dynsection-1';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="time__loop_8hpp.html" target="_top" xlink:title="The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un...">
+<g id="a_Node000009"><a xlink:href="time__loop_8hpp.html" target="_top" xlink:title="The Driver&#39;s time loop: cold start, then predict → evaluate → observe → update → drift until end_time...">
 <polygon fill="white" stroke="#666666" points="621,-134.5 503,-134.5 503,-115.5 621,-115.5 621,-134.5"/>
 <text text-anchor="middle" x="562" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/time_loop.hpp</text>
 </a>
@@ -375,7 +375,7 @@ var sectionId = 'dynsection-1';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="initial__particles_8hpp.html" target="_top" xlink:title="The initial Particles of a Simulation (spec §10, ADR 0010): lattice regions, then the Particles of a ...">
+<g id="a_Node000010"><a xlink:href="initial__particles_8hpp.html" target="_top" xlink:title="The initial Particles of a Simulation: lattice regions, then the Particles of a VTKHDF file,...">
 <polygon fill="white" stroke="#666666" points="250,-134.5 110,-134.5 110,-115.5 250,-115.5 250,-134.5"/>
 <text text-anchor="middle" x="180" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/initial_particles.hpp</text>
 </a>
@@ -393,7 +393,7 @@ var sectionId = 'dynsection-1';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010).">
+<g id="a_Node000011"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema.">
 <polygon fill="white" stroke="#666666" points="92,-134.5 0,-134.5 0,-115.5 92,-115.5 92,-134.5"/>
 <text text-anchor="middle" x="46" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/parse.cpp</text>
 </a>

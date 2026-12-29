@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: common/type_table.hpp File Reference</title>
+<title>SPHIROS: common/type_table.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('type__table_8h
 </div><!--header-->
 <div class="contents">
 
-<p>Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model), captured by value into kernels (ADR 0002, ADR 0004).  
+<p>Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model), captured by value into kernels.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_Array.hpp&gt;</code><br />
 <code>#include &lt;Kokkos_Abort.hpp&gt;</code><br />
@@ -162,8 +162,8 @@ Namespaces</h2></td></tr>
 <tr class="memitem:sphiros_3A_3Adetail" id="r_sphiros_3A_3Adetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros_1_1detail.html">sphiros::detail</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model), captured by value into kernels (ADR 0002, ADR 0004). </p>
-<p>A TypeRef (tag, slot) names one instance; device code selects it with the tag through a fold over the list's indices: one <span class="tt">tag == I</span> branch per type, the "tag + switch" of ADR 0002 written without a hand-maintained switch. </p>
+<div class="textblock"><p>Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model), captured by value into kernels. </p>
+<p>A TypeRef (tag, slot) names one instance; device code selects it with the tag through a fold over the list's indices: one <span class="tt">tag == I</span> branch per type, the "tag + switch" dispatch written without a hand-maintained switch. </p>
 
 <p class="definition">Definition in file <a class="el" href="type__table_8hpp_source.html">type_table.hpp</a>.</p>
 </div></div><!-- contents -->

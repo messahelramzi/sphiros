@@ -1,16 +1,16 @@
 <map id="driver/solver_config.hpp" name="driver/solver_config.hpp">
-<area shape="rect" id="Node000001" title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s..." alt="" coords="3009,5,3188,31"/>
+<area shape="rect" id="Node000001" title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,..." alt="" coords="3009,5,3188,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="2623,570,2681,595"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3009,24,2830,35,2727,45,2624,61,2531,82,2455,109,2426,126,2404,144,2390,164,2385,186,2385,342,2392,384,2410,422,2437,456,2470,486,2506,512,2544,533,2611,564,2609,569,2541,538,2503,516,2466,490,2433,460,2405,425,2387,386,2380,342,2380,185,2385,162,2400,140,2423,121,2452,105,2529,77,2623,56,2726,40,2830,29,3009,19"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="3953,570,4039,595"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="3189,23,3291,36,3413,62,3477,80,3541,103,3602,131,3660,164,3720,209,3775,261,3826,317,3871,374,3942,480,3986,556,3981,559,3938,483,3866,377,3822,321,3772,265,3717,213,3657,169,3600,136,3539,108,3475,85,3412,67,3290,42,3188,28"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="3724,570,3783,595"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="3103,30,3124,114,3144,177,3172,247,3207,321,3251,393,3304,458,3334,487,3367,512,3412,538,3453,551,3492,555,3530,553,3613,547,3660,549,3713,560,3719,562,3718,567,3711,565,3659,555,3613,552,3531,558,3492,560,3452,556,3410,543,3364,517,3331,491,3300,462,3246,396,3202,323,3167,249,3139,178,3119,115,3098,31"/>
-<area shape="rect" id="Node000005" href="$simulation__input_8hpp.html" title="What a validated input file describes (spec §10): the host&#45;side result of input::parse." alt="" coords="2811,328,3007,353"/>
+<area shape="rect" id="Node000005" href="$simulation__input_8hpp.html" title="What a validated input file describes: the host&#45;side result of input::parse." alt="" coords="2811,328,3007,353"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="3010,28,2794,48,2702,63,2671,72,2655,81,2636,105,2623,130,2615,154,2613,178,2616,203,2624,227,2637,253,2655,278,2676,294,2711,306,2798,325,2797,330,2709,311,2674,298,2651,282,2633,255,2619,229,2611,204,2608,178,2610,153,2618,128,2632,102,2652,77,2669,67,2701,58,2793,43,3009,22"/>
-<area shape="rect" id="Node000048" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="5391,79,5563,119"/>
+<area shape="rect" id="Node000048" href="$density__initialiser_8hpp.html" title="The density initialiser: optional, at start&#45;up after the partition, default none." alt="" coords="5391,79,5563,119"/>
 <area shape="poly" id="edge101_Node000001_Node000048" title=" " alt="" coords="3188,20,5378,91,5378,97,3188,25"/>
-<area shape="rect" id="Node000071" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="3479,167,3647,207"/>
+<area shape="rect" id="Node000071" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on..." alt="" coords="3479,167,3647,207"/>
 <area shape="poly" id="edge206_Node000001_Node000071" title=" " alt="" coords="3131,28,3498,159,3496,164,3130,33"/>
 <area shape="poly" id="edge8_Node000005_Node000003" title=" " alt="" coords="2954,351,3239,422,3634,512,3939,569,3938,574,3633,517,3238,427,2953,356"/>
 <area shape="poly" id="edge9_Node000005_Node000004" title=" " alt="" coords="2942,351,3060,399,3169,457,3280,512,3343,528,3399,536,3495,538,3592,539,3648,546,3713,560,3720,562,3718,567,3711,565,3647,551,3591,544,3495,543,3398,541,3342,533,3278,517,3167,462,3058,404,2940,356"/>
@@ -22,21 +22,21 @@
 <area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="2811,345,2287,350,1539,360,828,378,567,390,414,404,400,407,398,402,413,399,567,384,828,372,1539,355,2287,344,2811,340"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="4693,489,4755,515"/>
 <area shape="poly" id="edge10_Node000005_Node000009" title=" " alt="" coords="3008,340,3357,343,3819,352,4247,370,4402,383,4456,390,4493,399,4511,408,4523,418,4534,428,4551,439,4618,467,4680,487,4679,492,4616,472,4548,444,4531,433,4520,422,4508,412,4491,404,4455,396,4401,388,4246,375,3819,358,3357,349,3008,345"/>
-<area shape="rect" id="Node000010" href="$choices_8hpp.html" title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator (spe..." alt="" coords="87,651,247,676"/>
+<area shape="rect" id="Node000010" href="$choices_8hpp.html" title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator,..." alt="" coords="87,651,247,676"/>
 <area shape="poly" id="edge11_Node000005_Node000010" title=" " alt="" coords="2811,345,2215,351,1365,363,593,381,341,392,267,398,234,404,210,425,191,453,178,484,170,517,164,584,166,636,161,637,158,583,164,516,173,482,186,450,206,422,232,399,266,392,340,386,593,375,1365,358,2215,346,2811,340"/>
-<area shape="rect" id="Node000011" href="$dissipation_8hpp.html" title="Price/Zisis dissipation coefficients (spec §7.4): parsed by input, used by spatial_solvers." alt="" coords="2823,409,3006,434"/>
+<area shape="rect" id="Node000011" href="$dissipation_8hpp.html" title="Price/Zisis dissipation coefficients: parsed by input, used by spatial_solvers." alt="" coords="2823,409,3006,434"/>
 <area shape="poly" id="edge12_Node000005_Node000011" title=" " alt="" coords="2913,353,2916,395,2910,395,2907,354"/>
-<area shape="rect" id="Node000013" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003)." alt="" coords="4232,724,4368,749"/>
+<area shape="rect" id="Node000013" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time." alt="" coords="4232,724,4368,749"/>
 <area shape="poly" id="edge26_Node000005_Node000013" title=" " alt="" coords="2812,356,2743,372,2670,398,2635,415,2602,437,2573,462,2547,491,2530,520,2523,546,2526,573,2542,601,2555,613,2573,624,2629,645,2705,663,2799,678,3028,702,3293,718,3568,728,3830,733,4218,733,4218,739,3830,738,3568,733,3292,724,3028,707,2798,683,2704,668,2627,650,2571,629,2551,617,2538,604,2521,575,2517,546,2525,518,2543,488,2569,458,2599,432,2633,411,2668,393,2742,366,2810,351"/>
-<area shape="rect" id="Node000014" href="$periodic_8hpp.html" title="Periodic axes (ticket 19): the input&#39;s boundaries.periodic, and the device geometry the periodic ghos..." alt="" coords="4085,409,4248,434"/>
+<area shape="rect" id="Node000014" href="$periodic_8hpp.html" title="Periodic axes: the input&#39;s boundaries.periodic, and the device geometry the periodic ghost provider a..." alt="" coords="4085,409,4248,434"/>
 <area shape="poly" id="edge15_Node000005_Node000014" title=" " alt="" coords="3008,342,3445,361,3729,377,4016,399,4072,405,4071,410,4016,404,3729,382,3445,366,3007,348"/>
 <area shape="rect" id="Node000018" href="$type__table_8hpp.html" title="Per&#45;type, fixed&#45;capacity instance tables for the mixed&#45;per&#45;Particle families (EOS,..." alt="" coords="3029,489,3209,515"/>
 <area shape="poly" id="edge27_Node000005_Node000018" title=" " alt="" coords="2937,351,2977,372,3020,399,3066,439,3102,477,3098,480,3062,443,3017,403,2974,376,2934,356"/>
-<area shape="rect" id="Node000025" href="$eos__types_8hpp.html" title="The closed list of EOS types in this build (ADR 0004)." alt="" coords="2143,409,2286,434"/>
+<area shape="rect" id="Node000025" href="$eos__types_8hpp.html" title="The closed list of EOS types in this build." alt="" coords="2143,409,2286,434"/>
 <area shape="poly" id="edge40_Node000005_Node000025" title=" " alt="" coords="2812,356,2300,413,2299,408,2811,350"/>
-<area shape="rect" id="Node000042" href="$material__model__types_8hpp.html" title="The closed list of material&#45;model types in this build (ADR 0004)." alt="" coords="1877,401,2067,441"/>
+<area shape="rect" id="Node000042" href="$material__model__types_8hpp.html" title="The closed list of material&#45;model types in this build." alt="" coords="1877,401,2067,441"/>
 <area shape="poly" id="edge78_Node000005_Node000042" title=" " alt="" coords="2811,351,2507,372,2131,404,2081,409,2081,404,2130,399,2507,367,2811,346"/>
-<area shape="rect" id="Node000046" href="$field__descriptors_8hpp.html" title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003)." alt="" coords="2757,570,2974,595"/>
+<area shape="rect" id="Node000046" href="$field__descriptors_8hpp.html" title="Host&#45;side field descriptors of the Particle store." alt="" coords="2757,570,2974,595"/>
 <area shape="poly" id="edge96_Node000005_Node000046" title=" " alt="" coords="2875,356,2841,374,2826,387,2814,403,2807,422,2804,443,2812,485,2830,525,2850,557,2846,560,2825,528,2807,487,2799,443,2802,421,2810,400,2822,383,2838,370,2873,351"/>
 <area shape="rect" id="Node000012" title=" " alt="" coords="3087,651,3179,676"/>
 <area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="2824,430,2749,437,2673,449,2608,467,2585,478,2569,491,2551,519,2545,547,2550,574,2568,601,2588,607,2633,615,2773,631,3074,655,3073,661,2773,636,2633,620,2587,613,2565,605,2545,576,2539,547,2546,517,2565,488,2582,474,2606,462,2672,444,2749,432,2823,425"/>
@@ -49,7 +49,7 @@
 <area shape="poly" id="edge22_Node000014_Node000013" title=" " alt="" coords="4174,433,4292,710,4287,712,4169,435"/>
 <area shape="rect" id="Node000015" title=" " alt="" coords="5081,570,5215,595"/>
 <area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="4217,431,4396,470,4623,512,4866,547,5068,570,5067,576,4865,552,4622,517,4395,475,4216,437"/>
-<area shape="rect" id="Node000016" href="$tensors_8hpp.html" title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a..." alt="" coords="382,651,541,676"/>
+<area shape="rect" id="Node000016" href="$tensors_8hpp.html" title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi..." alt="" coords="382,651,541,676"/>
 <area shape="poly" id="edge23_Node000014_Node000016" title=" " alt="" coords="4085,427,2061,461,444,492,433,507,427,525,427,564,437,604,451,637,446,639,432,606,422,565,422,524,429,504,441,487,2061,456,4085,421"/>
 <area shape="poly" id="edge25_Node000016_Node000013" title=" " alt="" coords="541,665,856,673,2897,712,4218,732,4218,737,2897,717,856,679,541,670"/>
 <area shape="rect" id="Node000017" title=" " alt="" coords="1791,724,1927,749"/>
@@ -66,7 +66,7 @@
 <area shape="poly" id="edge31_Node000018_Node000021" title=" " alt="" coords="3204,512,3351,535,3419,548,3469,560,3492,570,3508,581,3524,592,3546,600,3651,620,3792,635,3956,646,4131,653,4466,659,4698,660,4698,665,4466,665,4131,658,3956,651,3791,640,3650,625,3545,605,3521,596,3505,586,3489,575,3467,565,3418,553,3350,540,3203,517"/>
 <area shape="rect" id="Node000022" title=" " alt="" coords="5749,570,5809,595"/>
 <area shape="poly" id="edge35_Node000018_Node000022" title=" " alt="" coords="3209,503,5227,560,5734,577,5734,582,5227,565,3209,508"/>
-<area shape="rect" id="Node000023" href="$type__list_8hpp.html" title="Closed compile&#45;time type lists (ADR 0004)." alt="" coords="3050,570,3217,595"/>
+<area shape="rect" id="Node000023" href="$type__list_8hpp.html" title="Closed compile&#45;time type lists." alt="" coords="3050,570,3217,595"/>
 <area shape="poly" id="edge36_Node000018_Node000023" title=" " alt="" coords="3123,514,3131,556,3126,557,3118,515"/>
 <area shape="rect" id="Node000024" title=" " alt="" coords="3557,570,3699,595"/>
 <area shape="poly" id="edge39_Node000018_Node000024" title=" " alt="" coords="3209,512,3363,533,3538,560,3562,565,3561,570,3537,565,3362,538,3208,517"/>
@@ -76,21 +76,21 @@
 <area shape="poly" id="edge44_Node000025_Node000018" title=" " alt="" coords="2287,426,3015,489,3015,494,2286,432"/>
 <area shape="poly" id="edge41_Node000025_Node000020" title=" " alt="" coords="2143,436,2079,444,1890,447,1574,448,1410,452,1263,459,1149,472,1110,481,1085,492,1069,506,1055,523,1033,562,1020,603,1013,638,1008,637,1015,602,1028,560,1050,520,1065,502,1083,487,1108,476,1148,467,1262,454,1410,447,1574,443,1890,442,2078,439,2143,431"/>
 <area shape="poly" id="edge43_Node000025_Node000023" title=" " alt="" coords="2286,430,2655,487,3066,565,3065,570,2654,492,2286,435"/>
-<area shape="rect" id="Node000026" href="$eos__base_8hpp.html" title="The EOS extension point (spec §4, §4.1; ADR 0002): per&#45;point device functions only." alt="" coords="1807,570,1945,595"/>
+<area shape="rect" id="Node000026" href="$eos__base_8hpp.html" title="The EOS extension point: per&#45;point device functions only." alt="" coords="1807,570,1945,595"/>
 <area shape="poly" id="edge45_Node000025_Node000026" title=" " alt="" coords="2192,437,2076,492,2024,517,1915,567,1913,562,2022,512,2074,487,2189,432"/>
-<area shape="rect" id="Node000032" href="$ideal__gas_8hpp.html" title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ) (spec §4.1)." alt="" coords="2087,489,2225,515"/>
+<area shape="rect" id="Node000032" href="$ideal__gas_8hpp.html" title="Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ)." alt="" coords="2087,489,2225,515"/>
 <area shape="poly" id="edge50_Node000025_Node000032" title=" " alt="" coords="2208,436,2175,480,2171,477,2204,433"/>
 <area shape="rect" id="Node000035" href="$jwl_8hpp.html" title="JWL EOS of detonation products: p = F·(A(1 − ω/(R₁V))e^{−R₁V} + B(1 − ω/(R₂V))e^{−R₂V}..." alt="" coords="2249,489,2345,515"/>
 <area shape="poly" id="edge54_Node000025_Node000035" title=" " alt="" coords="2229,432,2277,478,2273,482,2225,436"/>
 <area shape="rect" id="Node000037" href="$jwl__isentropic_8hpp.html" title="JWL along the Chapman–Jouguet isentrope: p = F·(A e^{−R₁V} + B e^{−R₂V} + C V^{−(1+ω)}..." alt="" coords="1219,489,1386,515"/>
 <area shape="poly" id="edge58_Node000025_Node000037" title=" " alt="" coords="2166,437,2124,444,1923,465,1765,473,1605,478,1400,492,1400,487,1605,473,1764,468,1923,460,2124,439,2165,431"/>
-<area shape="rect" id="Node000038" href="$mie__gruneisen_8hpp.html" title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN,..." alt="" coords="1411,489,1584,515"/>
+<area shape="rect" id="Node000038" href="$mie__gruneisen_8hpp.html" title="Mie–Grüneisen EOS with a cubic shock&#45;velocity Hugoniot, in LS&#45;DYNA&#39;s form (*EOS_GRUNEISEN)." alt="" coords="1411,489,1584,515"/>
 <area shape="poly" id="edge62_Node000025_Node000038" title=" " alt="" coords="2165,437,2124,444,1979,462,1863,472,1747,479,1598,492,1598,487,1747,474,1863,466,1978,457,2124,439,2164,431"/>
-<area shape="rect" id="Node000039" href="$stiffened__gas_8hpp.html" title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ) (spec §4...." alt="" coords="1609,489,1773,515"/>
+<area shape="rect" id="Node000039" href="$stiffened__gas_8hpp.html" title="Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ)." alt="" coords="1609,489,1773,515"/>
 <area shape="poly" id="edge66_Node000025_Node000039" title=" " alt="" coords="2163,437,2124,444,1787,491,1786,486,2124,439,2162,431"/>
-<area shape="rect" id="Node000040" href="$tait_8hpp.html" title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ) (spec §4...." alt="" coords="1096,489,1195,515"/>
+<area shape="rect" id="Node000040" href="$tait_8hpp.html" title="Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ)." alt="" coords="1096,489,1195,515"/>
 <area shape="poly" id="edge70_Node000025_Node000040" title=" " alt="" coords="2167,437,2124,444,1987,459,1869,467,1668,470,1466,472,1348,479,1208,492,1208,487,1348,473,1466,467,1668,464,1869,461,1986,454,2124,439,2166,431"/>
-<area shape="rect" id="Node000041" href="$water__phase__change_8hpp.html" title="The water phase&#45;change EOS (build ticket 20): liquid, liquid–vapour mixture at saturation,..." alt="" coords="1797,489,2011,515"/>
+<area shape="rect" id="Node000041" href="$water__phase__change_8hpp.html" title="The water phase&#45;change EOS: liquid, liquid–vapour mixture at saturation, or vapour,..." alt="" coords="1797,489,2011,515"/>
 <area shape="poly" id="edge74_Node000025_Node000041" title=" " alt="" coords="2170,437,1963,489,1962,483,2169,431"/>
 <area shape="poly" id="edge48_Node000026_Node000012" title=" " alt="" coords="1946,586,3073,656,3073,661,1945,591"/>
 <area shape="poly" id="edge49_Node000026_Node000013" title=" " alt="" coords="1924,593,2115,634,2239,656,2364,673,2536,687,2764,699,3309,716,3845,727,4218,732,4218,737,3845,732,3309,722,2764,704,2536,693,2364,679,2238,661,2114,639,1923,598"/>
@@ -125,9 +125,9 @@
 <area shape="poly" id="edge81_Node000042_Node000023" title=" " alt="" coords="2068,433,3037,566,3036,571,2067,438"/>
 <area shape="rect" id="Node000043" href="$inviscid_8hpp.html" title="Inviscid (Euler) material model: σ = −pI, so σ_dev = 0, nothing evolves and nothing is projected." alt="" coords="499,489,714,515"/>
 <area shape="poly" id="edge83_Node000042_Node000043" title=" " alt="" coords="1877,429,1389,452,1063,470,728,492,728,487,1063,464,1389,446,1876,424"/>
-<area shape="rect" id="Node000044" href="$material__model__base_8hpp.html" title="The material&#45;model extension point (spec §4.2, ticket 18): per&#45;point device functions only,..." alt="" coords="759,563,950,603"/>
+<area shape="rect" id="Node000044" href="$material__model__base_8hpp.html" title="The material&#45;model extension point: per&#45;point device functions only, called by the Spatial solver&#39;s s..." alt="" coords="759,563,950,603"/>
 <area shape="poly" id="edge92_Node000042_Node000044" title=" " alt="" coords="1876,426,1531,430,1079,441,863,450,679,461,547,475,507,483,489,491,484,502,489,513,505,526,528,537,593,555,669,567,746,574,745,579,669,572,592,560,526,542,502,530,485,516,478,502,485,487,506,478,547,470,679,456,863,444,1079,436,1531,425,1876,421"/>
-<area shape="rect" id="Node000045" href="$newtonian_8hpp.html" title="Newtonian viscous fluid (ticket 19): σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v..." alt="" coords="739,489,971,515"/>
+<area shape="rect" id="Node000045" href="$newtonian_8hpp.html" title="Newtonian viscous fluid: σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v." alt="" coords="739,489,971,515"/>
 <area shape="poly" id="edge93_Node000042_Node000045" title=" " alt="" coords="1877,431,990,492,984,492,984,487,989,487,1876,426"/>
 <area shape="poly" id="edge84_Node000043_Node000027" title=" " alt="" coords="686,512,816,533,962,560,1041,581,1121,600,1240,620,1358,636,1541,656,1541,661,1357,641,1239,625,1119,605,1040,586,961,565,815,538,685,517"/>
 <area shape="poly" id="edge85_Node000043_Node000044" title=" " alt="" coords="644,512,783,556,781,561,642,517"/>
@@ -158,11 +158,11 @@
 <area shape="poly" id="edge104_Node000048_Node000050" title=" " alt="" coords="5552,116,5730,164,5742,168,5741,173,5729,169,5550,121"/>
 <area shape="rect" id="Node000051" href="$profiling_8hpp.html" title="Profiling regions for Kokkos Tools (space&#45;time&#45;stack, the kernel timer, ...): every phase of the prog..." alt="" coords="6037,570,6201,595"/>
 <area shape="poly" id="edge108_Node000048_Node000051" title=" " alt="" coords="5564,100,6029,122,6260,141,6343,152,6392,164,6432,182,6464,200,6477,212,6487,226,6493,244,6495,266,6495,342,6493,367,6486,391,6464,434,6430,469,6388,499,6341,524,6292,543,6199,570,6198,564,6290,538,6339,519,6385,495,6426,465,6459,430,6481,389,6487,367,6489,342,6489,266,6487,245,6482,229,6473,215,6461,205,6430,187,6390,169,6342,157,6260,146,6029,128,5563,106"/>
-<area shape="rect" id="Node000053" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,..." alt="" coords="4524,255,4711,280"/>
+<area shape="rect" id="Node000053" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam: one entry point per halo point, with the providers run in a fixed order." alt="" coords="4524,255,4711,280"/>
 <area shape="poly" id="edge114_Node000048_Node000053" title=" " alt="" coords="5392,119,4690,255,4689,249,5391,114"/>
-<area shape="rect" id="Node000057" href="$particles_8hpp.html" title="The single struct&#45;of&#45;arrays Particle store (spec §3, ADR 0003)." alt="" coords="5186,489,5353,515"/>
+<area shape="rect" id="Node000057" href="$particles_8hpp.html" title="The single struct&#45;of&#45;arrays Particle store." alt="" coords="5186,489,5353,515"/>
 <area shape="poly" id="edge186_Node000048_Node000057" title=" " alt="" coords="5482,119,5482,192,5476,237,5462,281,5427,345,5382,401,5335,448,5297,482,5293,478,5332,444,5378,398,5422,342,5458,279,5471,236,5477,191,5476,119"/>
-<area shape="rect" id="Node000067" href="$bvh__search_8hpp.html" title="Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype..." alt="" coords="5593,401,5759,441"/>
+<area shape="rect" id="Node000067" href="$bvh__search_8hpp.html" title="Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype..." alt="" coords="5593,401,5759,441"/>
 <area shape="poly" id="edge179_Node000048_Node000067" title=" " alt="" coords="5564,100,5645,107,5730,118,5803,137,5831,150,5850,165,5866,196,5867,229,5856,261,5835,293,5808,323,5778,351,5719,396,5716,391,5774,347,5804,320,5831,290,5851,259,5862,228,5861,197,5846,168,5828,154,5801,142,5729,124,5644,112,5563,106"/>
 <area shape="poly" id="edge187_Node000048_Node000071" title=" " alt="" coords="5391,105,4722,124,4254,144,3776,169,3661,178,3660,173,3776,164,4254,138,4721,119,5391,99"/>
 <area shape="rect" id="Node000052" title=" " alt="" coords="6037,651,6291,676"/>
@@ -176,14 +176,14 @@
 <area shape="poly" id="edge119_Node000053_Node000022" title=" " alt="" coords="4711,273,4985,297,5328,330,5628,366,5726,383,5757,391,5772,399,5785,417,5794,437,5800,480,5796,523,5789,557,5784,556,5791,522,5795,481,5789,439,5781,420,5769,403,5755,396,5725,388,5627,371,5327,335,4984,302,4711,279"/>
 <area shape="poly" id="edge115_Node000053_Node000049" title=" " alt="" coords="4711,268,4988,279,5353,302,5539,319,5712,341,5858,367,5919,382,5968,399,6005,416,6040,438,6096,478,6093,483,6037,442,6002,421,5966,404,5917,387,5857,372,5711,346,5539,324,5353,307,4988,284,4711,274"/>
 <area shape="poly" id="edge123_Node000053_Node000051" title=" " alt="" coords="4711,266,4894,268,5140,277,5419,295,5561,308,5700,325,5778,333,5848,337,5913,340,5973,346,6027,360,6077,386,6101,404,6123,427,6165,488,6170,508,6166,527,6143,561,6139,558,6161,525,6165,508,6160,490,6119,431,6097,408,6074,390,6026,365,5972,351,5913,345,5848,342,5777,339,5700,331,5561,313,5418,300,5140,282,4894,274,4711,271"/>
-<area shape="rect" id="Node000054" href="$mirror__ghosts_8hpp.html" title="Mirror&#45;plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the gh..." alt="" coords="4932,409,5119,434"/>
+<area shape="rect" id="Node000054" href="$mirror__ghosts_8hpp.html" title="Mirror&#45;plane boundary ghosts, the provider that runs after the MPI halo in the ghost refresh:" alt="" coords="4932,409,5119,434"/>
 <area shape="poly" id="edge124_Node000053_Node000054" title=" " alt="" coords="4711,269,4793,275,4878,285,4953,302,4982,313,5003,326,5015,341,5023,359,5029,394,5023,395,5018,361,5011,344,5000,330,4980,317,4952,307,4877,290,4792,280,4711,274"/>
 <area shape="poly" id="edge178_Node000053_Node000057" title=" " alt="" coords="4711,273,4861,292,4946,307,5029,325,5131,348,5173,365,5219,399,5235,417,5248,437,5265,475,5260,477,5243,439,5231,420,5216,403,5170,370,5129,353,5027,331,4945,312,4860,297,4710,279"/>
 <area shape="rect" id="Node000059" href="$mpi__check_8hpp.html" title="MPI return&#45;code checks for the MPI halo and the one&#45;time partition." alt="" coords="3690,489,3857,515"/>
 <area shape="poly" id="edge148_Node000053_Node000059" title=" " alt="" coords="4524,275,4257,293,4124,309,4071,319,4030,331,3959,364,3893,405,3838,447,3797,482,3794,478,3834,443,3890,401,3957,359,4028,325,4070,314,4124,304,4256,288,4524,270"/>
-<area shape="rect" id="Node000060" href="$mpi__halo_8hpp.html" title="The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send&#45;lists from a Di..." alt="" coords="4323,409,4480,434"/>
+<area shape="rect" id="Node000060" href="$mpi__halo_8hpp.html" title="The MPI halo provider of the ghost refresh: fixed ownership, send&#45;lists from a DistributedTree once p..." alt="" coords="4323,409,4480,434"/>
 <area shape="poly" id="edge152_Node000053_Node000060" title=" " alt="" coords="4603,282,4430,403,4427,399,4600,278"/>
-<area shape="rect" id="Node000070" href="$periodic__ghosts_8hpp.html" title="Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the mirror..." alt="" coords="4790,328,4989,353"/>
+<area shape="rect" id="Node000070" href="$periodic__ghosts_8hpp.html" title="Periodic boundary ghosts, the provider that runs after the MPI halo and before the mirror ghosts in t..." alt="" coords="4790,328,4989,353"/>
 <area shape="poly" id="edge165_Node000053_Node000070" title=" " alt="" coords="4662,277,4833,322,4832,327,4660,283"/>
 <area shape="poly" id="edge129_Node000054_Node000003" title=" " alt="" coords="5012,436,4950,478,4908,500,4863,517,4792,533,4696,547,4464,566,4229,577,4053,583,4053,578,4229,572,4464,561,4695,541,4791,528,4862,512,4906,495,4947,473,5009,432"/>
 <area shape="poly" id="edge130_Node000054_Node000004" title=" " alt="" coords="4998,437,4879,482,4769,517,4644,539,4539,552,4445,557,4357,558,4175,556,4068,558,3942,565,3797,579,3797,574,3941,560,4067,553,4175,551,4357,553,4445,552,4538,546,4644,534,4767,512,4877,477,4996,432"/>

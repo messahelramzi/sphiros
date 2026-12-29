@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: io/vtkhdf_reader.cpp Source File</title>
+<title>SPHIROS: io/vtkhdf_reader.cpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,8 +120,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vtkhdf__reader
 </div><!--header-->
 <div class="contents">
 <a href="vtkhdf__reader_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// VTKHDF reading through the HDF5 C API (ADR 0010). Serial: the rank that creates the initial Particles</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// reads the whole file; the one-time partition distributes them (ADR 0009).</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// VTKHDF reading through the HDF5 C API. Serial: the rank that creates the initial Particles</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// reads the whole file; the one-time partition distributes them.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="vtkhdf__reader_8hpp.html">io/vtkhdf_reader.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;hdf5.h&gt;</span></div>
@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vtkhdf__reader
 <div class="ttc" id="astructsphiros_1_1io_1_1RowRange_html"><div class="ttname"><a href="structsphiros_1_1io_1_1RowRange.html">sphiros::io::RowRange</a></div><div class="ttdoc">A block of points, [first, first + count) in file order.</div><div class="ttdef"><b>Definition</b> <a href="vtkhdf__reader_8hpp_source.html#l00024">vtkhdf_reader.hpp:24</a></div></div>
 <div class="ttc" id="astructsphiros_1_1io_1_1RowRange_html_a9e5507e2580c8d15359ab117329d229f"><div class="ttname"><a href="structsphiros_1_1io_1_1RowRange.html#a9e5507e2580c8d15359ab117329d229f">sphiros::io::RowRange::count</a></div><div class="ttdeci">std::size_t count</div><div class="ttdoc">the number of points</div><div class="ttdef"><b>Definition</b> <a href="vtkhdf__reader_8hpp_source.html#l00026">vtkhdf_reader.hpp:26</a></div></div>
 <div class="ttc" id="astructsphiros_1_1io_1_1RowRange_html_ab051162c5af41211929ebb4d05d9a8e7"><div class="ttname"><a href="structsphiros_1_1io_1_1RowRange.html#ab051162c5af41211929ebb4d05d9a8e7">sphiros::io::RowRange::first</a></div><div class="ttdeci">std::size_t first</div><div class="ttdoc">the first point&#39;s index in the file</div><div class="ttdef"><b>Definition</b> <a href="vtkhdf__reader_8hpp_source.html#l00025">vtkhdf_reader.hpp:25</a></div></div>
-<div class="ttc" id="avtkhdf__reader_8hpp_html"><div class="ttname"><a href="vtkhdf__reader_8hpp.html">vtkhdf_reader.hpp</a></div><div class="ttdoc">Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial-Particle files and checkpoi...</div></div>
+<div class="ttc" id="avtkhdf__reader_8hpp_html"><div class="ttname"><a href="vtkhdf__reader_8hpp.html">vtkhdf_reader.hpp</a></div><div class="ttdoc">Reads the Particles of a VTKHDF UnstructuredGrid file: initial-Particle files and checkpoints.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

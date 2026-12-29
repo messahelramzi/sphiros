@@ -6,12 +6,13 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>driver &mdash; SPHiros documentation</title>
+  <title>driver &mdash; SPHIROS documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphiros.css?v=fd215c22" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphiros.css?v=a6ce0dd1" />
 
   
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
@@ -20,6 +21,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="References" href="../../references.html" />
     <link rel="prev" title="input" href="input.html" /> 
 </head>
 
@@ -31,8 +33,9 @@
 
           
           
-          <a href="../../index.html" class="icon icon-home">
-            SPHiros
+          <a href="../../index.html">
+            
+              <img src="../../_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -107,6 +110,15 @@
 <p class="caption" role="heading"><span class="caption-text">Theory</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/sph.html">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../theory/equations.html">Governing equations and their discretisation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-euler-equations">The Euler equations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#equations-of-state">Equations of state</a></li>
@@ -196,10 +208,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#a-step">A step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#files">Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#decisions">Decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/extending.html">Extending SPHIROS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
@@ -233,21 +244,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#ci">CI</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../developer/decisions.html">Architecture decision records</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/glossary.html">Glossary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../developer/glossary.html#sphiros">SPHiros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/glossary.html#sphiros">SPHIROS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/contributing.html">Contributing to Sphiros</a><ul>
@@ -356,6 +354,11 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -364,7 +367,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">SPHiros</a>
+          <a href="../../index.html">SPHIROS</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -641,7 +644,7 @@
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros14DtBelowMinimumE">
 <span id="_CPPv3N7sphiros14DtBelowMinimumE"></span><span id="_CPPv2N7sphiros14DtBelowMinimumE"></span><span id="sphiros::DtBelowMinimum"></span><span class="target" id="structsphiros_1_1DtBelowMinimum"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DtBelowMinimum</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">runtime_error</span></span><a class="headerlink" href="#_CPPv4N7sphiros14DtBelowMinimumE" title="Link to this definition"></a><br /></dt>
-<dd><p>Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user, 2026-12-25). </p>
+<dd><p>Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite. </p>
 <p>It is thrown after the observers at tⁿ, before the update, so the store still holds the state at <code class="docutils literal notranslate"><a class="reference internal" href="#structsphiros_1_1DtBelowMinimum_1a5a224269895428ca36f6fff00f2b71d0"><span class="std std-ref"><span class="pre">clock</span></span></a></code>: the Driver writes a checkpoint of it to debug from, and stops. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -672,7 +675,7 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE">
 <span id="_CPPv3I_i0EN7sphiros11runTimeLoopER9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE"></span><span id="_CPPv2I_i0EN7sphiros11runTimeLoopER9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">D</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Solver</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacesphiros_1a594bee90924c24b319dff85fbbab6b34"></span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">runTimeLoop</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="particles.html#_CPPv4I_iEN7sphiros9ParticlesE" title="sphiros::Particles"><span class="n"><span class="pre">Particles</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE" title="sphiros::runTimeLoop::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particles</span></span>, <a class="reference internal" href="#_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE" title="sphiros::runTimeLoop::Solver"><span class="n"><span class="pre">Solver</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">solver</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="input.html#_CPPv4N7sphiros5input15TimeIntegrationE" title="sphiros::input::TimeIntegration"><span class="n"><span class="pre">TimeIntegration</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">time</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_iEN7sphiros8ObserverE" title="sphiros::Observer"><span class="n"><span class="pre">Observer</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE" title="sphiros::runTimeLoop::D"><span class="n"><span class="pre">D</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">observers</span></span>, <span class="n"><span class="pre">MPI_Comm</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">comm</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="time_integrators.html#_CPPv4N7sphiros5ClockE" title="sphiros::Clock"><span class="n"><span class="pre">Clock</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">resume</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nullopt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_i0EN7sphiros11runTimeLoopE5ClockR9ParticlesI1DER6SolverRKN5input15TimeIntegrationERKNSt6vectorI8ObserverI1DEEE8MPI_CommNSt8optionalI5ClockEE" title="Link to this definition"></a><br /></dt>
-<dd><p>Runs the Simulation from t⁰ = 0, or from <code class="docutils literal notranslate"><span class="pre">resume</span></code> (a restart, spec §6.1): the clock a checkpoint saved at the observe point of step n, with the store holding that checkpoint’s fields. </p>
+<dd><p>Runs the Simulation from t⁰ = 0, or from <code class="docutils literal notranslate"><span class="pre">resume</span></code> (a restart): the clock a checkpoint saved at the observe point of step n, with the store holding that checkpoint’s fields. </p>
 <p>A resumed run makes no extra rate evaluation and does not observe tⁿ again: it chooses dt_n from the saved CFL bound and goes on with step n’s update. Returns the final clock. <code class="docutils literal notranslate"><span class="pre">time</span></code> must hold exactly one of dt and cfl (input checks it). Throws <a class="reference internal" href="#structsphiros_1_1DtBelowMinimum"><span class="std std-ref">DtBelowMinimum</span></a> (see there). The update reads no Derived field (only the half steps, the rates, v and x), so a store restored without them is complete. </p>
 </dd></dl>
 
@@ -684,12 +687,13 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="input.html" class="btn btn-neutral float-left" title="input" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../references.html" class="btn btn-neutral float-right" title="References" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

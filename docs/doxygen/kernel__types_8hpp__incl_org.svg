@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The closed list of kernel types in this build (ADR 0004).">
+<g id="a_Node000001"><a xlink:title="The closed list of kernel types in this build.">
 <polygon fill="#999999" stroke="#666666" points="564.5,-239 426.5,-239 426.5,-220 564.5,-220 564.5,-239"/>
 <text text-anchor="middle" x="495.5" y="-227" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_types.hpp</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="type__list_8hpp.html" target="_top" xlink:title="Closed compile&#45;time type lists (ADR 0004).">
+<g id="a_Node000002"><a xlink:href="type__list_8hpp.html" target="_top" xlink:title="Closed compile&#45;time type lists.">
 <polygon fill="white" stroke="#666666" points="125,-74 0,-74 0,-55 125,-55 125,-74"/>
 <text text-anchor="middle" x="62.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/type_list.hpp</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="cubic__spline_8hpp.html" target="_top" xlink:title="Cubic B&#45;spline kernel, κ = 2 (spec §4.3).">
+<g id="a_Node000005"><a xlink:href="cubic__spline_8hpp.html" target="_top" xlink:title="Cubic B&#45;spline kernel, κ = 2.">
 <polygon fill="white" stroke="#666666" points="515.5,-184 379.5,-184 379.5,-165 515.5,-165 515.5,-184"/>
 <text text-anchor="middle" x="447.5" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/cubic_spline.hpp</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="kernel__base_8hpp.html" target="_top" xlink:title="The Kernel extension point (spec §4.3; ADR 0002): per&#45;pair device functions only.">
+<g id="a_Node000009"><a xlink:href="kernel__base_8hpp.html" target="_top" xlink:title="The Kernel extension point: per&#45;pair device functions only.">
 <polygon fill="white" stroke="#666666" points="610.5,-129 476.5,-129 476.5,-110 610.5,-110 610.5,-129"/>
 <text text-anchor="middle" x="543.5" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_base.hpp</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="gaussian_8hpp.html" target="_top" xlink:title="Gaussian kernel, truncated at κ = 3 and renormalised over that support (spec §4.3).">
+<g id="a_Node000016"><a xlink:href="gaussian_8hpp.html" target="_top" xlink:title="Gaussian kernel, truncated at κ = 3 and renormalised over that support.">
 <polygon fill="white" stroke="#666666" points="770,-184 651,-184 651,-165 770,-165 770,-184"/>
 <text text-anchor="middle" x="710.5" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/gaussian.hpp</text>
 </a>
@@ -245,7 +245,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b...">
+<g id="a_Node000012"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (DEV&#45;02): trivially copyable (captured by value),...">
 <polygon fill="white" stroke="#666666" points="477.5,-74 319.5,-74 319.5,-55 477.5,-55 477.5,-74"/>
 <text text-anchor="middle" x="398.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/extension_type.hpp</text>
 </a>
@@ -263,7 +263,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000013"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="449.5,-19 347.5,-19 347.5,0 449.5,0 449.5,-19"/>
 <text text-anchor="middle" x="398.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -281,7 +281,7 @@
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type (ADR 0004).">
+<g id="a_Node000014"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type.">
 <polygon fill="#fff0f0" stroke="red" points="301.5,-74 181.5,-74 181.5,-55 301.5,-55 301.5,-74"/>
 <text text-anchor="middle" x="241.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/params.hpp</text>
 </a>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: common/params.hpp Source File</title>
+<title>SPHIROS: common/params.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('params_8hpp_so
 </div><!--header-->
 <div class="contents">
 <a href="params_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Named scalar parameters of an extension type (ADR 0004). `input` parses every type generically from</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Named scalar parameters of an extension type. `input` parses every type generically from</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// these declarations, so type headers never include yaml-cpp.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('params_8hpp_so
 <div class="ttc" id="anamespacesphiros_html_a8b15988a5b6bfcc4454852d5e18444d2"><div class="ttname"><a href="namespacesphiros.html#a8b15988a5b6bfcc4454852d5e18444d2">sphiros::required</a></div><div class="ttdeci">constexpr Param required(const char *name)</div><div class="ttdoc">A parameter the input must give.</div><div class="ttdef"><b>Definition</b> <a href="#l00022">params.hpp:22</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_aacfa1ee8410fcb37297e93578d4656e5"><div class="ttname"><a href="namespacesphiros.html#aacfa1ee8410fcb37297e93578d4656e5">sphiros::requiredAtLeast</a></div><div class="ttdeci">constexpr Param requiredAtLeast(const char *name, Real minimum)</div><div class="ttdoc">A parameter the input must give, at least minimum.</div><div class="ttdef"><b>Definition</b> <a href="#l00024">params.hpp:24</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_ae912e6ee64edf45bdf987010127b7f6c"><div class="ttname"><a href="namespacesphiros.html#ae912e6ee64edf45bdf987010127b7f6c">sphiros::optional</a></div><div class="ttdeci">constexpr Param optional(const char *name, Real default_value)</div><div class="ttdoc">A parameter the input may leave out, then taking default_value.</div><div class="ttdef"><b>Definition</b> <a href="#l00026">params.hpp:26</a></div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
 <div class="ttc" id="astructsphiros_1_1Param_html"><div class="ttname"><a href="structsphiros_1_1Param.html">sphiros::Param</a></div><div class="ttdoc">One scalar parameter: its input key, its default when the input may leave it out, and the lowest valu...</div><div class="ttdef"><b>Definition</b> <a href="#l00014">params.hpp:14</a></div></div>
 <div class="ttc" id="astructsphiros_1_1Param_html_a082a74666802be1f9d693211e1b90c27"><div class="ttname"><a href="structsphiros_1_1Param.html#a082a74666802be1f9d693211e1b90c27">sphiros::Param::name</a></div><div class="ttdeci">const char * name</div><div class="ttdoc">the input key</div><div class="ttdef"><b>Definition</b> <a href="#l00015">params.hpp:15</a></div></div>
 <div class="ttc" id="astructsphiros_1_1Param_html_a11282ecabf3fa5bbfa7746f565b62a1b"><div class="ttname"><a href="structsphiros_1_1Param.html#a11282ecabf3fa5bbfa7746f565b62a1b">sphiros::Param::default_value</a></div><div class="ttdeci">Real default_value</div><div class="ttdoc">the value used when it is left out (meaningless without has_default)</div><div class="ttdef"><b>Definition</b> <a href="#l00017">params.hpp:17</a></div></div>

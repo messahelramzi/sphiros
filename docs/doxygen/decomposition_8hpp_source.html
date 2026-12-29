@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: driver/decomposition.hpp Source File</title>
+<title>SPHIROS: driver/decomposition.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,16 +120,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('decomposition_
 </div><!--header-->
 <div class="contents">
 <a href="decomposition_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The one-time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once, at start-up</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The one-time partition: ownership is fixed, so this runs once, at start-up</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// and after a restart, never during the run.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">///</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/// The Particles may start on any ranks: on rank 0 alone at a cold start, in contiguous blocks of the</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">/// checkpoint after a restart (build ticket 13). They are ordered along a Morton (Z-order) curve over</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">/// checkpoint after a restart. They are ordered along a Morton (Z-order) curve over</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">/// their global bounding box, ties broken by (rank, store order), and the order is split into equal</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">/// blocks: rank r gets the r-th block, the first N mod P ranks one Particle more. Only the keys go to</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">/// rank 0, which sorts them and sends each Particle&#39;s place in the order back to its rank; then every</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">/// allocated field goes with its Particle (MPI_Alltoallv, one message per field). From rank 0 alone this</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">/// is the cold-start partition of ticket 12. The caller then sorts each rank&#39;s block by (Part, cell).</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">/// is the cold-start partition. The caller then sorts each rank&#39;s block by (Part, cell).</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;mpi.h&gt;</span></div>
@@ -351,9 +351,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('decomposition_
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a4a8a08f09d37b73795649038408b5f33"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a4a8a08f09d37b73795649038408b5f33">sphiros::FieldId::c</a></div><div class="ttdeci">@ c</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a83878c91171338902e0fe0fb97a8c47a"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a83878c91171338902e0fe0fb97a8c47a">sphiros::FieldId::p</a></div><div class="ttdeci">@ p</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a9dd4e461268c8034f5c8564e155c67a6"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a9dd4e461268c8034f5c8564e155c67a6">sphiros::FieldId::x</a></div><div class="ttdeci">@ x</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
-<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store (spec §3, ADR 0003).</div></div>
+<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store.</div></div>
 <div class="ttc" id="aprofiling_8hpp_html"><div class="ttname"><a href="profiling_8hpp.html">profiling.hpp</a></div><div class="ttdoc">Profiling regions for Kokkos Tools (space-time-stack, the kernel timer, ...): every phase of the prog...</div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
 <div class="ttc" id="astructsphiros_1_1FieldDescriptor_html"><div class="ttname"><a href="structsphiros_1_1FieldDescriptor.html">sphiros::FieldDescriptor</a></div><div class="ttdoc">What the code knows about one Particle field: the single source for allocation, halo exchange,...</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00061">field_descriptors.hpp:61</a></div></div>
 <div class="ttc" id="astructsphiros_1_1FieldDescriptor_html_aa044d20836c64b56b3b22164c446770b"><div class="ttname"><a href="structsphiros_1_1FieldDescriptor.html#aa044d20836c64b56b3b22164c446770b">sphiros::FieldDescriptor::group</a></div><div class="ttdeci">FieldGroup group</div><div class="ttdoc">the group that decides whether it is allocated</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00066">field_descriptors.hpp:66</a></div></div>
 <div class="ttc" id="astructsphiros_1_1ParticleFields_html_a0ee40e0ec08ff04db4ce37bd76bea98f"><div class="ttname"><a href="structsphiros_1_1ParticleFields.html#a0ee40e0ec08ff04db4ce37bd76bea98f">sphiros::ParticleFields::x</a></div><div class="ttdeci">ViewOf&lt; FieldKind::Vector &gt; x</div><div class="ttdoc">position</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00130">particles.hpp:130</a></div></div>

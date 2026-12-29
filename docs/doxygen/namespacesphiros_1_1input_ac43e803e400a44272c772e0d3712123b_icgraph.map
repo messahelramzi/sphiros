@@ -1,5 +1,5 @@
 <map id="sphiros::input::particleOptions" name="sphiros::input::particleOptions">
-<area shape="rect" id="Node000001" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output..." alt="" coords="715,23,881,63"/>
+<area shape="rect" id="Node000001" title="Optional field groups the Parts&#39; material models need, and the thermo group when the output selects t..." alt="" coords="715,23,881,63"/>
 <area shape="rect" id="Node000002" href="$namespacesphiros_1_1input.html#a9e19485bf38b1aa23f633dfdada14639" title="Builds the initial Particles from the lattice regions and, when the input names one,..." alt="" coords="461,5,667,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="701,35,666,32,667,26,701,30"/>
 <area shape="rect" id="Node000003" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#acb9965f3c449b07c136f70357dd66e8c" title="Start&#45;up on this rank." alt="" coords="233,23,413,63"/>

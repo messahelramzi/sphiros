@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/ghosts/ghost_refresh.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/ghosts/ghost_refresh.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryMed">88.9&nbsp;%</td>
@@ -69,10 +69,10 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// The ghost-refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point, with the</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The ghost-refresh seam: one entry point per halo point, with the</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// providers run in a fixed order. Ghost slots hold MPI ghosts first, then periodic images, then mirror</span>
-<span id="L4"><span class="lineNum">       4</span>              : /// ghosts, so a periodic image's source may be an MPI ghost and a mirror ghost's source any of them</span>
-<span id="L5"><span class="lineNum">       5</span>              : /// (ADR 0009). On one rank there are no MPI ghosts.</span>
+<span id="L4"><span class="lineNum">       4</span>              : /// ghosts, so a periodic image's source may be an MPI ghost and a mirror ghost's source any of them.</span>
+<span id="L5"><span class="lineNum">       5</span>              : /// On one rank there are no MPI ghosts.</span>
 <span id="L6"><span class="lineNum">       6</span>              : #pragma once</span>
 <span id="L7"><span class="lineNum">       7</span>              : </span>
 <span id="L8"><span class="lineNum">       8</span>              : #include &lt;cmath&gt;</span>

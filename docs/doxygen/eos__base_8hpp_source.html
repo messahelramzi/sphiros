@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: eos/eos_base.hpp Source File</title>
+<title>SPHIROS: eos/eos_base.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('eos__base_8hpp
 </div><!--header-->
 <div class="contents">
 <a href="eos__base_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The EOS extension point (spec §4, §4.1; ADR 0002): per-point device functions only. No EOS launches a</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The EOS extension point: per-point device functions only. No EOS launches a</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// kernel; the Spatial solver calls eval() from its own kernels (DEV-03).</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('eos__base_8hpp
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>};</div>
 </div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment"></span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">/// Requirements on every entry of the EOS type list (DEV-02, DEV-04; ADR 0004). The Impl methods are</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">/// Requirements on every entry of the EOS type list (DEV-02, DEV-04). The Impl methods are</span></div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment">/// checked directly: a base forwarder&#39;s declared return type would satisfy a requires-expression alone.</span></div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> T&gt;</div>
 <div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
@@ -203,17 +203,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('eos__base_8hpp
 </div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}  <span class="comment">// namespace sphiros</span></div>
-<div class="ttc" id="aconceptsphiros_1_1EOSType_html"><div class="ttname"><a href="conceptsphiros_1_1EOSType.html">sphiros::EOSType</a></div><div class="ttdoc">Requirements on every entry of the EOS type list (DEV-02, DEV-04; ADR 0004).</div><div class="ttdef"><b>Definition</b> <a href="#l00065">eos_base.hpp:65</a></div></div>
+<div class="ttc" id="aconceptsphiros_1_1EOSType_html"><div class="ttname"><a href="conceptsphiros_1_1EOSType.html">sphiros::EOSType</a></div><div class="ttdoc">Requirements on every entry of the EOS type list (DEV-02, DEV-04).</div><div class="ttdef"><b>Definition</b> <a href="#l00065">eos_base.hpp:65</a></div></div>
 <div class="ttc" id="aconceptsphiros_1_1ExtensionType_html"><div class="ttname"><a href="conceptsphiros_1_1ExtensionType.html">sphiros::ExtensionType</a></div><div class="ttdoc">The requirements every extension type (an EOS, a kernel, a material model) meets, Base being its fami...</div><div class="ttdef"><b>Definition</b> <a href="extension__type_8hpp_source.html#l00020">extension_type.hpp:20</a></div></div>
-<div class="ttc" id="aextension__type_8hpp_html"><div class="ttname"><a href="extension__type_8hpp.html">extension_type.hpp</a></div><div class="ttdoc">Requirements shared by every extension-type family (ADR 0004; DEV-02): trivially copyable (captured b...</div></div>
+<div class="ttc" id="aextension__type_8hpp_html"><div class="ttname"><a href="extension__type_8hpp.html">extension_type.hpp</a></div><div class="ttdoc">Requirements shared by every extension-type family (DEV-02): trivially copyable (captured by value),...</div></div>
 <div class="ttc" id="anamespacesphiros_html"><div class="ttname"><a href="namespacesphiros.html">sphiros</a></div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00007">choices.hpp:7</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a18545bb12a0d88c15970f7a5644ceac3"><div class="ttname"><a href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">sphiros::Real</a></div><div class="ttdeci">double Real</div><div class="ttdoc">The floating-point type of every field and formula (double).</div><div class="ttdef"><b>Definition</b> <a href="real_8hpp_source.html#l00008">real.hpp:8</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a7142340a7dd3d68ee40c4249db69704d"><div class="ttname"><a href="namespacesphiros.html#a7142340a7dd3d68ee40c4249db69704d">sphiros::hasThermoState</a></div><div class="ttdeci">constexpr bool hasThermoState()</div><div class="ttdoc">Whether an EOS type knows T and α (defines thermoStateImpl): only then does a run hold the output fie...</div><div class="ttdef"><b>Definition</b> <a href="#l00034">eos_base.hpp:34</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a7b774effe4a349c6dd82ad4f4f21d34c"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a7b774effe4a349c6dd82ad4f4f21d34c">sphiros::FieldId::u</a></div><div class="ttdeci">@ u</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a83878c91171338902e0fe0fb97a8c47a"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a83878c91171338902e0fe0fb97a8c47a">sphiros::FieldId::p</a></div><div class="ttdeci">@ p</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a843a28dfdc5b2d5463ba2a7b83fdec7c"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a843a28dfdc5b2d5463ba2a7b83fdec7c">sphiros::FieldId::rho</a></div><div class="ttdeci">@ rho</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
-<div class="ttc" id="aparams_8hpp_html"><div class="ttname"><a href="params_8hpp.html">params.hpp</a></div><div class="ttdoc">Named scalar parameters of an extension type (ADR 0004).</div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
+<div class="ttc" id="aparams_8hpp_html"><div class="ttname"><a href="params_8hpp.html">params.hpp</a></div><div class="ttdoc">Named scalar parameters of an extension type.</div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
 <div class="ttc" id="astructsphiros_1_1EOSBase_html"><div class="ttname"><a href="structsphiros_1_1EOSBase.html">sphiros::EOSBase</a></div><div class="ttdoc">CRTP base of every EOS type: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06).</div><div class="ttdef"><b>Definition</b> <a href="#l00040">eos_base.hpp:40</a></div></div>
 <div class="ttc" id="astructsphiros_1_1EOSBase_html_a21008680f2742622ea13ad0a63923b6b"><div class="ttname"><a href="structsphiros_1_1EOSBase.html#a21008680f2742622ea13ad0a63923b6b">sphiros::EOSBase::energyFromPressure</a></div><div class="ttdeci">Real energyFromPressure(Real rho, Real p, Real u) const</div><div class="ttdoc">Specific internal energy that gives pressure p at density rho (the density initialiser).</div><div class="ttdef"><b>Definition</b> <a href="#l00046">eos_base.hpp:46</a></div></div>
 <div class="ttc" id="astructsphiros_1_1EOSBase_html_a5ef15c7309733aed5beeb3d299826c5a"><div class="ttname"><a href="structsphiros_1_1EOSBase.html#a5ef15c7309733aed5beeb3d299826c5a">sphiros::EOSBase::thermoState</a></div><div class="ttdeci">ThermoState thermoState(Real rho, Real u) const</div><div class="ttdoc">T and α at (ρ, u), from thermoStateImpl where the type defines it, else {0, 0}.</div><div class="ttdef"><b>Definition</b> <a href="#l00050">eos_base.hpp:50</a></div></div>

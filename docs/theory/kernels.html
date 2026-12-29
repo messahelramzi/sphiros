@@ -6,12 +6,13 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kernels &mdash; SPHiros documentation</title>
+  <title>Kernels &mdash; SPHIROS documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
-      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=fd215c22" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=a6ce0dd1" />
 
   
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=01f34227"></script>
@@ -32,8 +33,9 @@
 
           
           
-          <a href="../index.html" class="icon icon-home">
-            SPHiros
+          <a href="../index.html">
+            
+              <img src="../_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -108,6 +110,15 @@
 <p class="caption" role="heading"><span class="caption-text">Theory</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Theory manual</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="sph.html">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="equations.html">Governing equations and their discretisation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="equations.html#the-euler-equations">The Euler equations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="equations.html#equations-of-state">Equations of state</a></li>
@@ -197,10 +208,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#a-step">A step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#files">Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#decisions">Decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHIROS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
@@ -234,21 +244,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#ci">CI</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../developer/decisions.html">Architecture decision records</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/glossary.html">Glossary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHiros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHIROS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/contributing.html">Contributing to Sphiros</a><ul>
@@ -357,6 +354,11 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -365,7 +367,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">SPHiros</a>
+          <a href="../index.html">SPHIROS</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -386,9 +388,28 @@
   <section id="kernels">
 <h1>Kernels<a class="headerlink" href="#kernels" title="Link to this heading"></a></h1>
 <p>A kernel <img class="math" src="../_images/math/fbb755c5f01a834e06e4f6aca350dfcbdd41a295.svg" alt="W(r, h) = \frac{\sigma_D}{h^D} f(q)" style="vertical-align: -6px"/>, <img class="math" src="../_images/math/cde6e95d7b1c4dd60559bf21c17859359b2a40ec.svg" alt="q = r/h" style="vertical-align: -4px"/>, has compact support
-<img class="math" src="../_images/math/e688fc946727bc388aeca27852def4bb3e6adf5e.svg" alt="\kappa h" style="vertical-align: 0px"/>. SPHiros needs W, its gradient <img class="math" src="../_images/math/93b412e440c6540f76e48ea2bd5a14e7208cd37d.svg" alt="\nabla W = F\,\mathbf{x}_{ij}" style="vertical-align: -5px"/> and
+<img class="math" src="../_images/math/e688fc946727bc388aeca27852def4bb3e6adf5e.svg" alt="\kappa h" style="vertical-align: 0px"/>. SPHIROS needs W, its gradient <img class="math" src="../_images/math/93b412e440c6540f76e48ea2bd5a14e7208cd37d.svg" alt="\nabla W = F\,\mathbf{x}_{ij}" style="vertical-align: -5px"/> and
 <img class="math" src="../_images/math/14bba0d2b56d2e6273aca1b6d7e633602c4269e1.svg" alt="\partial W/\partial h" style="vertical-align: -4px"/> (for Ω), and every one of them is exactly zero for
 <img class="math" src="../_images/math/4d28d44c07bb39e88b14a2c62b1ddf4fe969bd41.svg" alt="r \ge \kappa h" style="vertical-align: -2px"/>.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/kernels_1d.svg"><img alt="../_images/kernels_1d.svg" src="../_images/kernels_1d.svg" style="width: 48%;" />
+</a>
+</figure>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../_images/kernel_gradients_1d.svg"><img alt="../_images/kernel_gradients_1d.svg" src="../_images/kernel_gradients_1d.svg" style="width: 48%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Common SPH kernels in 1D on a common support radius, each normalised to integrate to one: the
+kernels (top) and their gradients (bottom). The Gaussian and the cubic (M4) B-spline are SPHIROS’s;
+the quartic (M5) and quintic (M6) B-splines and the Wendland C2 and C4 kernels are shown for
+comparison. After <a class="reference internal" href="../references.html#mz2020-methodology" id="id1"><span>[MZ2020-methodology]</span></a>.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The choice of kernel trades smoothness and accuracy against the support’s size, hence the number
+of neighbours and the cost of each pair pass. The B-splines and the truncated Gaussian are not
+positive definite in Fourier space, which can let Particles pair up when the neighbour count is
+large; the Wendland kernels are, by construction <a class="reference internal" href="../references.html#dehnen2012" id="id2"><span>[Dehnen2012]</span></a>. SPHIROS provides the two kernels of
+the reference Fortran code; a new kernel is a type to add (<a class="reference internal" href="../developer/extending.html"><span class="doc">Extending SPHIROS</span></a>).</p>
 <section id="gaussian-gaussian">
 <h2>Gaussian (<code class="docutils literal notranslate"><span class="pre">gaussian</span></code>)<a class="headerlink" href="#gaussian-gaussian" title="Link to this heading"></a></h2>
 <div class="math">
@@ -429,7 +450,7 @@ neighbour list is stored.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

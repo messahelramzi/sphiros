@@ -1,10 +1,10 @@
 <map id="sphiros::io::anonymous_namespace{vtkhdf_writer::cpp}::pdiConfiguration" name="sphiros::io::anonymous_namespace{vtkhdf_writer::cpp}::pdiConfiguration">
 <area shape="rect" id="Node000001" title="The decl_hdf5 configuration." alt="" coords="5,29,204,84"/>
 <area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="54,29,55,19,64,10,80,5,105,3,134,6,150,14,148,18,132,11,105,8,81,10,66,15,60,21,60,29"/>
-<area shape="rect" id="Node000002" href="$namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding (spec §11):..." alt="" coords="252,19,479,44"/>
+<area shape="rect" id="Node000002" href="$namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding: a vector 3..." alt="" coords="252,19,479,44"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,44,238,41,239,46,205,50"/>
 <area shape="rect" id="Node000003" href="$namespacesphiros_1_1io.html#afdf32397f5e0bf20ebc9903419d200da" title="Whether io writes a field as point data when asked: the Selectable fields (output) and the other real..." alt="" coords="258,68,473,93"/>
 <area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="205,63,245,67,244,72,204,68"/>
-<area shape="rect" id="Node000004" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11)." alt="" coords="527,68,689,93"/>
+<area shape="rect" id="Node000004" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates." alt="" coords="527,68,689,93"/>
 <area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="473,78,513,78,513,83,473,83"/>
 </map>

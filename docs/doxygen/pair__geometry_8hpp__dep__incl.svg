@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Pair geometry shared by every neighbour&#45;search backend (spec §5, ADR 0008): the separation x_ij = x_i...">
+<g id="a_Node000001"><a xlink:title="Pair geometry shared by every neighbour&#45;search backend: the separation x_ij = x_i − x_j,...">
 <polygon fill="#999999" stroke="#666666" points="201,-228 76,-228 76,-198 201,-198 201,-228"/>
 <text text-anchor="start" x="84" y="-216" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/pair</text>
 <text text-anchor="middle" x="138.5" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">_geometry.hpp</text>
@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="brute__force__search_8hpp.html" target="_top" xlink:title="O(N²) neighbour search behind the same seam as BVHSearch (spec §4.6, §5): the test reference and a fa...">
+<g id="a_Node000002"><a xlink:href="brute__force__search_8hpp.html" target="_top" xlink:title="O(N²) neighbour search behind the same seam as BVHSearch: the test reference and a fallback for tiny ...">
 <polygon fill="white" stroke="#666666" points="131,-162 0,-162 0,-132 131,-132 131,-162"/>
 <text text-anchor="start" x="8" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/brute</text>
 <text text-anchor="middle" x="65.5" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">_force_search.hpp</text>
@@ -51,7 +51,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="bvh__search_8hpp.html" target="_top" xlink:title="Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype...">
+<g id="a_Node000003"><a xlink:href="bvh__search_8hpp.html" target="_top" xlink:title="Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype...">
 <polygon fill="white" stroke="#666666" points="273.5,-162 149.5,-162 149.5,-132 273.5,-132 273.5,-162"/>
 <text text-anchor="start" x="157.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/bvh</text>
 <text text-anchor="middle" x="211.5" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">_search.hpp</text>
@@ -70,7 +70,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="distributed__search_8hpp.html" target="_top" xlink:title="Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send&#45;list quer...">
+<g id="a_Node000004"><a xlink:href="distributed__search_8hpp.html" target="_top" xlink:title="Remote symmetric neighbours through an ArborX DistributedTree: the send&#45;list query of the MPI halo,...">
 <polygon fill="white" stroke="#666666" points="183.5,-96 25.5,-96 25.5,-66 183.5,-66 183.5,-96"/>
 <text text-anchor="start" x="33.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/distributed</text>
 <text text-anchor="middle" x="104.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">_search.hpp</text>
@@ -89,7 +89,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000007"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="#fff0f0" stroke="red" points="339,-30 210,-30 210,0 339,0 339,-30"/>
 <text text-anchor="start" x="218" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="274.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>
@@ -108,7 +108,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000010"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="#fff0f0" stroke="red" points="365.5,-96 239.5,-96 239.5,-66 365.5,-66 365.5,-96"/>
 <text text-anchor="start" x="247.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="302.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>
@@ -127,7 +127,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="mpi__halo_8hpp.html" target="_top" xlink:title="The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send&#45;lists from a Di...">
+<g id="a_Node000005"><a xlink:href="mpi__halo_8hpp.html" target="_top" xlink:title="The MPI halo provider of the ghost refresh: fixed ownership, send&#45;lists from a DistributedTree once p...">
 <polygon fill="#fff0f0" stroke="red" points="163.5,-24.5 45.5,-24.5 45.5,-5.5 163.5,-5.5 163.5,-24.5"/>
 <text text-anchor="middle" x="104.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/mpi_halo.hpp</text>
 </a>

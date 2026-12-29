@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/sphiros.cpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/sphiros.cpp</title>
   <link rel="stylesheet" type="text/css" href="../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryMed">81.7&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">27.8&nbsp;%</td>
@@ -72,16 +72,16 @@
 <span id="L2"><span class="lineNum">       2</span>              :  * @file sphiros.cpp</span>
 <span id="L3"><span class="lineNum">       3</span>              :  * @brief Main entry point: sphiros &lt;input.yaml&gt; [--restart &lt;checkpoint.vtkhdf&gt;].</span>
 <span id="L4"><span class="lineNum">       4</span>              :  *</span>
-<span id="L5"><span class="lineNum">       5</span>              :  * Parses the command line and the input (spec §10), reads the initial-Particle file if any (ADR 0010),</span>
+<span id="L5"><span class="lineNum">       5</span>              :  * Parses the command line and the input, reads the initial-Particle file if any,</span>
 <span id="L6"><span class="lineNum">       6</span>              :  * and runs the start-up dispatch to the instantiation for the input's dimension, kernel, discretisation</span>
-<span id="L7"><span class="lineNum">       7</span>              :  * and integrator (spec §4). At a cold start rank 0 creates the initial Particles; with --restart every</span>
-<span id="L8"><span class="lineNum">       8</span>              :  * rank reads a contiguous block of the checkpoint, on any rank count (spec §11, build ticket 13). The</span>
-<span id="L9"><span class="lineNum">       9</span>              :  * one-time partition hands each rank an equal space-filling-curve block, which it sorts by (Part, cell)</span>
-<span id="L10"><span class="lineNum">      10</span>              :  * (spec §3, §8). Then the time loop runs to end_time (spec §6.1), or resumes at the checkpoint's step,</span>
+<span id="L7"><span class="lineNum">       7</span>              :  * and integrator. At a cold start rank 0 creates the initial Particles; with --restart every</span>
+<span id="L8"><span class="lineNum">       8</span>              :  * rank reads a contiguous block of the checkpoint, on any rank count. The</span>
+<span id="L9"><span class="lineNum">       9</span>              :  * one-time partition hands each rank an equal space-filling-curve block, which it sorts by (Part, cell).</span>
+<span id="L10"><span class="lineNum">      10</span>              :  * Then the time loop runs to end_time, or resumes at the checkpoint's step,</span>
 <span id="L11"><span class="lineNum">      11</span>              :  * writing VTKHDF output and checkpoints when the input has `output` and `checkpoint` sections.</span>
 <span id="L12"><span class="lineNum">      12</span>              :  *</span>
 <span id="L13"><span class="lineNum">      13</span>              :  * A dt below time_integration.dt_min (or NaN) stops the run: it writes a checkpoint of the state at</span>
-<span id="L14"><span class="lineNum">      14</span>              :  * that step, to restart from and debug, and exits with an error naming it (user, 2026-12-25).</span>
+<span id="L14"><span class="lineNum">      14</span>              :  * that step, to restart from and debug, and exits with an error naming it.</span>
 <span id="L15"><span class="lineNum">      15</span>              :  */</span>
 <span id="L16"><span class="lineNum">      16</span>              : #include &lt;mpi.h&gt;</span>
 <span id="L17"><span class="lineNum">      17</span>              : </span>

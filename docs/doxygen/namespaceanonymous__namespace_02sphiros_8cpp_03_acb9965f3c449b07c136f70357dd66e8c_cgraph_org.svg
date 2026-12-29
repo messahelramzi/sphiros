@@ -58,7 +58,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" target="_top" xlink:title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output...">
+<g id="a_Node000009"><a xlink:href="namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" target="_top" xlink:title="Optional field groups the Parts&#39; material models need, and the thermo group when the output selects t...">
 <polygon fill="white" stroke="#666666" points="543.5,-907.5 418.5,-907.5 418.5,-877.5 543.5,-877.5 543.5,-907.5"/>
 <text text-anchor="start" x="426.5" y="-895.5" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::input::particle</text>
 <text text-anchor="middle" x="481" y="-884.5" font-family="Helvetica,sans-Serif" font-size="10.00">Options</text>
@@ -299,7 +299,7 @@
 <!-- Node58 -->
 <g id="Node000058" class="node">
 <title>Node58</title>
-<g id="a_Node000058"><a xlink:href="namespacesphiros.html#a594bee90924c24b319dff85fbbab6b34" target="_top" xlink:title="Runs the Simulation from t⁰ = 0, or from resume (a restart, spec §6.1): the clock a checkpoint saved ...">
+<g id="a_Node000058"><a xlink:href="namespacesphiros.html#a594bee90924c24b319dff85fbbab6b34" target="_top" xlink:title="Runs the Simulation from t⁰ = 0, or from resume (a restart): the clock a checkpoint saved at the obse...">
 <polygon fill="white" stroke="#666666" points="326,-151 204,-151 204,-132 326,-132 326,-151"/>
 <text text-anchor="middle" x="265" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::runTimeLoop</text>
 </a>
@@ -727,7 +727,7 @@
 <!-- Node32 -->
 <g id="Node000032" class="node">
 <title>Node32</title>
-<g id="a_Node000032"><a xlink:href="namespacesphiros.html#a002323c9310c37d319f11d3d79364996" target="_top" xlink:title="u with p = EOS(ρ, u) for the EOS instance ref: the density initialiser keeps p (spec §7....">
+<g id="a_Node000032"><a xlink:href="namespacesphiros.html#a002323c9310c37d319f11d3d79364996" target="_top" xlink:title="u with p = EOS(ρ, u) for the EOS instance ref: the density initialiser keeps p.">
 <polygon fill="white" stroke="#666666" points="560,-601 402,-601 402,-582 560,-582 560,-601"/>
 <text text-anchor="middle" x="481" y="-589" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::energyFromPressure</text>
 </a>
@@ -1145,7 +1145,7 @@
 <!-- Node55 -->
 <g id="Node000055" class="node">
 <title>Node55</title>
-<g id="a_Node000055"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11).">
+<g id="a_Node000055"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates.">
 <polygon fill="white" stroke="#666666" points="542,-263 420,-263 420,-244 542,-244 542,-263"/>
 <text text-anchor="middle" x="481" y="-251" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::inCheckpoint</text>
 </a>

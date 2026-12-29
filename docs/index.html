@@ -6,12 +6,13 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPHiros &mdash; SPHiros documentation</title>
+  <title>SPHIROS &mdash; SPHIROS documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=7ab3649f" />
-      <link rel="stylesheet" type="text/css" href="_static/sphiros.css?v=fd215c22" />
+      <link rel="stylesheet" type="text/css" href="_static/sphiros.css?v=a6ce0dd1" />
 
   
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=01f34227"></script>
@@ -31,8 +32,9 @@
 
           
           
-          <a href="#" class="icon icon-home">
-            SPHiros
+          <a href="#">
+            
+              <img src="_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -107,6 +109,15 @@
 <p class="caption" role="heading"><span class="caption-text">Theory</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="theory/sph.html">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="theory/sph.html#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theory/sph.html#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theory/sph.html#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theory/sph.html#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theory/sph.html#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theory/sph.html#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="theory/equations.html">Governing equations and their discretisation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="theory/equations.html#the-euler-equations">The Euler equations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="theory/equations.html#equations-of-state">Equations of state</a></li>
@@ -196,10 +207,9 @@
 <li class="toctree-l3"><a class="reference internal" href="developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="developer/architecture.html#a-step">A step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="developer/architecture.html#files">Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="developer/architecture.html#decisions">Decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="developer/extending.html">Extending SPHIROS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="developer/extending.html#adding-an-input-key">Adding an input key</a></li>
@@ -233,21 +243,8 @@
 <li class="toctree-l3"><a class="reference internal" href="standards/device-code.html#ci">CI</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="developer/decisions.html">Architecture decision records</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
-<li class="toctree-l3"><a class="reference internal" href="adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
-<li class="toctree-l3"><a class="reference internal" href="adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
-<li class="toctree-l3"><a class="reference internal" href="adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="developer/glossary.html">Glossary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="developer/glossary.html#sphiros">SPHiros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="developer/glossary.html#sphiros">SPHIROS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="developer/contributing.html">Contributing to Sphiros</a><ul>
@@ -356,6 +353,11 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -364,7 +366,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">SPHiros</a>
+          <a href="#">SPHIROS</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -372,7 +374,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">SPHiros</li>
+      <li class="breadcrumb-item active">SPHIROS</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -382,17 +384,23 @@
            <div itemprop="articleBody">
              
   <section id="sphiros">
-<h1>SPHiros<a class="headerlink" href="#sphiros" title="Link to this heading"></a></h1>
-<p><strong>SPHiros</strong> is a smoothed particle hydrodynamics (SPH) code for compressible flows, written in C++20
+<h1>SPHIROS<a class="headerlink" href="#sphiros" title="Link to this heading"></a></h1>
+<a class="reference internal image-reference" href="_images/sphiros-wordmark-paraview.svg"><img alt="SPHIROS" class="align-center" src="_images/sphiros-wordmark-paraview.svg" style="width: 640px;" />
+</a>
+<p><strong>Smoothed Particle Hydrodynamics for InteRactions On KokkoS</strong></p>
+<p><strong>SPHIROS</strong> is a performance-portable SPH code for compressible multiphysics, from shocks and viscous
+flows to solid mechanics. It runs on CPUs and GPUs using MPI and Kokkos. It is written in C++20
 for distributed, heterogeneous machines: MPI between nodes, Kokkos on each node, so the same sources
 run on CPUs (OpenMP) and GPUs (CUDA, HIP). It solves the Euler equations with a variable smoothing
 length and the grad-h correction, in one, two or three dimensions, for several materials at once,
-and is validated against exact solutions.</p>
-<figure class="align-right" id="id1">
+and is validated against exact solutions. Its formulation and validation cases follow the
+<a class="reference internal" href="references.html#reference-fortran-code"><span class="std std-ref">reference Fortran code</span></a> of Messahel and Zisis
+<a class="reference internal" href="references.html#mz2020-methodology" id="id1"><span>[MZ2020-methodology]</span></a> <a class="reference internal" href="references.html#mz2020-validation" id="id2"><span>[MZ2020-validation]</span></a>.</p>
+<figure class="align-right" id="id3">
 <a class="reference internal image-reference" href="_images/sedov_2d_density.svg"><img alt="_images/sedov_2d_density.svg" src="_images/sedov_2d_density.svg" style="width: 45%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">A Sedov–Taylor blast in 2D (<a class="reference internal" href="validation/two_d.html"><span class="doc">Two-dimensional cases</span></a>).</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+<p><span class="caption-text">A Sedov–Taylor blast in 2D (<a class="reference internal" href="validation/two_d.html"><span class="doc">Two-dimensional cases</span></a>).</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -426,7 +434,7 @@ reference.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

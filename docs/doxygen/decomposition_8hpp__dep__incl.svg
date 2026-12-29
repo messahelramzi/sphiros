@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The one&#45;time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once,...">
+<g id="a_Node000001"><a xlink:title="The one&#45;time partition: ownership is fixed, so this runs once, at start&#45;up and after a restart,...">
 <polygon fill="#999999" stroke="#666666" points="175.5,-129 34.5,-129 34.5,-110 175.5,-110 175.5,-129"/>
 <text text-anchor="middle" x="105" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">driver/decomposition.hpp</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,...">
+<g id="a_Node000002"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly...">
 <polygon fill="white" stroke="#666666" points="122,-74 0,-74 0,-55 122,-55 122,-74"/>
 <text text-anchor="middle" x="61" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/checkpoint.hpp</text>
 </a>

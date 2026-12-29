@@ -1,5 +1,5 @@
 <map id="input/initial_particles.hpp" name="input/initial_particles.hpp">
-<area shape="rect" id="Node000001" title="The initial Particles of a Simulation (spec §10, ADR 0010): lattice regions, then the Particles of a ..." alt="" coords="5,5,192,31"/>
+<area shape="rect" id="Node000001" title="The initial Particles of a Simulation: lattice regions, then the Particles of a VTKHDF file,..." alt="" coords="5,5,192,31"/>
 <area shape="rect" id="Node000002" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="51,79,147,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,44,101,79,96,79,96,44"/>
 </map>

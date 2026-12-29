@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: particles/sort_by_part_and_cell.hpp File Reference</title>
+<title>SPHIROS: particles/sort_by_part_and_cell.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sort__by__part
 </div><!--header-->
 <div class="contents">
 
-<p>The one-time sort of the Owned Particles by (Part, space-filling-curve cell) (spec §3): each Part becomes a contiguous, spatially ordered range, so the per-Particle EOS and material-model dispatch rarely diverges within a warp.  
+<p>The one-time sort of the Owned Particles by (Part, space-filling-curve cell): each Part becomes a contiguous, spatially ordered range, so the per-Particle EOS and material-model dispatch rarely diverges within a warp.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
@@ -162,7 +162,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a7b5b05e98ceeaa2faa2ed7dbbe7caddf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Permutes every field of the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> so they are ordered by part_id, then by the Morton code of their cell in a 2²¹-per-axis grid over the Owned <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a>' bounding box.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The one-time sort of the Owned Particles by (Part, space-filling-curve cell) (spec §3): each Part becomes a contiguous, spatially ordered range, so the per-Particle EOS and material-model dispatch rarely diverges within a warp. </p>
+<div class="textblock"><p>The one-time sort of the Owned Particles by (Part, space-filling-curve cell): each Part becomes a contiguous, spatially ordered range, so the per-Particle EOS and material-model dispatch rarely diverges within a warp. </p>
 <p>Run at start-up and after a restart, never during the run. </p>
 
 <p class="definition">Definition in file <a class="el" href="sort__by__part__and__cell_8hpp_source.html">sort_by_part_and_cell.hpp</a>.</p>

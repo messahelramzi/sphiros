@@ -1,10 +1,10 @@
 <map id="spatial_solvers/spatial_solver.hpp" name="spatial_solvers/spatial_solver.hpp">
-<area shape="rect" id="Node000001" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="5,5,173,45"/>
-<area shape="rect" id="Node000002" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s..." alt="" coords="39,181,217,207"/>
+<area shape="rect" id="Node000001" title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on..." alt="" coords="5,5,173,45"/>
+<area shape="rect" id="Node000002" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,..." alt="" coords="39,181,217,207"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,58,128,181,123,182,94,59"/>
 <area shape="rect" id="Node000003" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="80,255,176,280"/>
 <area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="67,58,45,89,27,127,19,168,22,187,29,205,41,221,56,234,91,252,89,257,53,238,37,225,24,208,16,188,14,167,22,126,40,87,62,55"/>
-<area shape="rect" id="Node000004" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="127,93,299,133"/>
+<area shape="rect" id="Node000004" href="$density__initialiser_8hpp.html" title="The density initialiser: optional, at start&#45;up after the partition, default none." alt="" coords="127,93,299,133"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="130,51,187,91,184,95,127,55"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="131,220,131,255,125,255,125,220"/>
 <area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="184,145,143,183,139,179,181,141"/>

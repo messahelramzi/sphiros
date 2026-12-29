@@ -163,7 +163,7 @@ var sectionId = 'dynsection-14';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11).">
+<g id="a_Node000004"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates.">
 <polygon fill="white" stroke="#666666" points="498,-146.5 376,-146.5 376,-127.5 498,-127.5 498,-146.5"/>
 <text text-anchor="middle" x="437" y="-134.5" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::inCheckpoint</text>
 </a>

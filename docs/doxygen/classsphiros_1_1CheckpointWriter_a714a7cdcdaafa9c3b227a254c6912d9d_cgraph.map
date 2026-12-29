@@ -19,6 +19,6 @@
 <area shape="poly" id="edge11_Node000005_Node000011" title=" " alt="" coords="387,222,445,260,516,298,534,305,532,310,514,302,442,264,384,227"/>
 <area shape="rect" id="Node000007" href="$classsphiros_1_1Particles.html#a31595b90c36ca55fa57269612aca9a89" title="Whether the fields of group are allocated in this store." alt="" coords="807,108,939,148"/>
 <area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="719,133,793,129,793,134,719,138"/>
-<area shape="rect" id="Node000008" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11)." alt="" coords="791,173,954,198"/>
+<area shape="rect" id="Node000008" href="$namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates." alt="" coords="791,173,954,198"/>
 <area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="719,155,789,168,788,173,718,160"/>
 </map>

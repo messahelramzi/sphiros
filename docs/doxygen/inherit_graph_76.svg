@@ -11,7 +11,7 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structsphiros_1_1input_1_1Dissipation.html" target="_top" xlink:title="The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength a...">
+<g id="a_Node000000"><a xlink:href="structsphiros_1_1input_1_1Dissipation.html" target="_top" xlink:title="The coefficients of the Price/Zisis artificial dissipation: α sets each term&#39;s strength and β the wei...">
 <polygon fill="white" stroke="#666666" points="143,-19 0,-19 0,0 143,0 143,-19"/>
 <text text-anchor="middle" x="71.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::input::Dissipation</text>
 </a>

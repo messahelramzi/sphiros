@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Price/Zisis dissipation coefficients (spec §7.4): parsed by input, used by spatial_solvers.">
+<g id="a_Node000001"><a xlink:title="Price/Zisis dissipation coefficients: parsed by input, used by spatial_solvers.">
 <polygon fill="#999999" stroke="#666666" points="601.5,-261 464.5,-261 464.5,-242 601.5,-242 601.5,-261"/>
 <text text-anchor="middle" x="533" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">common/dissipation.hpp</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes (spec §10): the host&#45;side result of input::parse.">
+<g id="a_Node000002"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes: the host&#45;side result of input::parse.">
 <polygon fill="white" stroke="#666666" points="512.5,-200.5 365.5,-200.5 365.5,-181.5 512.5,-181.5 512.5,-200.5"/>
 <text text-anchor="middle" x="439" y="-188.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/simulation_input.hpp</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000011"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="white" stroke="#666666" points="736,-206 610,-206 610,-176 736,-176 736,-206"/>
 <text text-anchor="start" x="618" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="673" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>
@@ -57,7 +57,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,...">
+<g id="a_Node000003"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly...">
 <polygon fill="white" stroke="#666666" points="309,-74 187,-74 187,-55 309,-55 309,-74"/>
 <text text-anchor="middle" x="248" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/checkpoint.hpp</text>
 </a>
@@ -93,7 +93,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="output__observer_8hpp.html" target="_top" xlink:title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,...">
+<g id="a_Node000005"><a xlink:href="output__observer_8hpp.html" target="_top" xlink:title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;....">
 <polygon fill="white" stroke="#666666" points="513,-74 365,-74 365,-55 513,-55 513,-74"/>
 <text text-anchor="middle" x="439" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/output_observer.hpp</text>
 </a>
@@ -111,7 +111,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="solver__config_8hpp.html" target="_top" xlink:title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s...">
+<g id="a_Node000006"><a xlink:href="solver__config_8hpp.html" target="_top" xlink:title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,...">
 <polygon fill="white" stroke="#666666" points="703,-74 569,-74 569,-55 703,-55 703,-74"/>
 <text text-anchor="middle" x="636" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/solver_config.hpp</text>
 </a>
@@ -129,7 +129,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,...">
+<g id="a_Node000007"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch: the one&#45;per&#45;Simulation choices of a validated input, dimension D,...">
 <polygon fill="white" stroke="#666666" points="104,-74 0,-74 0,-55 104,-55 104,-74"/>
 <text text-anchor="middle" x="52" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/startup.hpp</text>
 </a>
@@ -147,7 +147,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="time__loop_8hpp.html" target="_top" xlink:title="The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un...">
+<g id="a_Node000008"><a xlink:href="time__loop_8hpp.html" target="_top" xlink:title="The Driver&#39;s time loop: cold start, then predict → evaluate → observe → update → drift until end_time...">
 <polygon fill="white" stroke="#666666" points="375,-134.5 257,-134.5 257,-115.5 375,-115.5 375,-134.5"/>
 <text text-anchor="middle" x="316" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/time_loop.hpp</text>
 </a>
@@ -165,7 +165,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="initial__particles_8hpp.html" target="_top" xlink:title="The initial Particles of a Simulation (spec §10, ADR 0010): lattice regions, then the Particles of a ...">
+<g id="a_Node000009"><a xlink:href="initial__particles_8hpp.html" target="_top" xlink:title="The initial Particles of a Simulation: lattice regions, then the Particles of a VTKHDF file,...">
 <polygon fill="white" stroke="#666666" points="201,-134.5 61,-134.5 61,-115.5 201,-115.5 201,-134.5"/>
 <text text-anchor="middle" x="131" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/initial_particles.hpp</text>
 </a>
@@ -183,7 +183,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010).">
+<g id="a_Node000010"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema.">
 <polygon fill="white" stroke="#666666" points="485,-134.5 393,-134.5 393,-115.5 485,-115.5 485,-134.5"/>
 <text text-anchor="middle" x="439" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/parse.cpp</text>
 </a>
@@ -291,7 +291,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000012"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="white" stroke="#666666" points="784.5,-140 655.5,-140 655.5,-110 784.5,-110 784.5,-140"/>
 <text text-anchor="start" x="663.5" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="720" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>

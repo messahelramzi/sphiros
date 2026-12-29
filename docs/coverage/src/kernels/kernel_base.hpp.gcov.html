@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/kernels/kernel_base.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/kernels/kernel_base.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -69,11 +69,11 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// The Kernel extension point (spec §4.3; ADR 0002): per-pair device functions only. No kernel type</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The Kernel extension point: per-pair device functions only. No kernel type</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// launches a Kokkos kernel; the Spatial solver calls these from its pair callbacks (DEV-03).</span>
 <span id="L4"><span class="lineNum">       4</span>              : ///</span>
 <span id="L5"><span class="lineNum">       5</span>              : /// The dimension D is a template parameter of the functions, not of the type: the kernel is one choice</span>
-<span id="L6"><span class="lineNum">       6</span>              : /// per Simulation, and D is fixed by the Spatial solver instantiation (ADR 0005).</span>
+<span id="L6"><span class="lineNum">       6</span>              : /// per Simulation, and D is fixed by the Spatial solver instantiation.</span>
 <span id="L7"><span class="lineNum">       7</span>              : ///</span>
 <span id="L8"><span class="lineNum">       8</span>              : /// Conventions, for every kernel and every D:</span>
 <span id="L9"><span class="lineNum">       9</span>              : ///  - W(r, h) = σ_D / h^D · f(r/h), with ∫W dV = 1;</span>
@@ -147,7 +147,7 @@
 <span id="L77"><span class="lineNum">      77</span>              : </span>
 <span id="L78"><span class="lineNum">      78</span>              : }  // namespace detail</span>
 <span id="L79"><span class="lineNum">      79</span>              : </span>
-<span id="L80"><span class="lineNum">      80</span>              : /// Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05; ADR 0004). The Impl</span>
+<span id="L80"><span class="lineNum">      80</span>              : /// Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05). The Impl</span>
 <span id="L81"><span class="lineNum">      81</span>              : /// methods are checked directly, for D = 1, 2, 3; κ must be a positive compile-time constant.</span>
 <span id="L82"><span class="lineNum">      82</span>              : template &lt;class T&gt;</span>
 <span id="L83"><span class="lineNum">      83</span>              : concept KernelType = ExtensionType&lt;T, KernelBase&gt; &amp;&amp; requires {</span>

@@ -8,6 +8,6 @@
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="457,85,562,81,677,71,701,67,702,73,678,76,562,86,457,91"/>
 <area shape="rect" id="Node000005" href="$classsphiros_1_1detail_1_1TypeTableImpl.html" title=" " alt="" coords="5,55,212,124"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="226,87,302,87,302,92,226,92"/>
-<area shape="rect" id="Node000007" href="$structsphiros_1_1Dissipation.html" title="The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength a..." alt="" coords="717,97,868,122"/>
+<area shape="rect" id="Node000007" href="$structsphiros_1_1Dissipation.html" title="The coefficients of the Price/Zisis artificial dissipation: α sets each term&#39;s strength and β the wei..." alt="" coords="717,97,868,122"/>
 <area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="882,109,965,104,992,100,992,105,966,109,882,114"/>
 </map>

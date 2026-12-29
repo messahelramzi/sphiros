@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: neighbour_search/bvh_search.hpp File Reference</title>
+<title>SPHIROS: neighbour_search/bvh_search.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('bvh__search_8h
 </div><!--header-->
 <div class="contents">
 
-<p>Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype on branch prototype/symmetric-neighbour-search.  
+<p>Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype/symmetric-neighbour-search.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;ArborX.hpp&gt;</code><br />
 <code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
@@ -174,7 +174,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:af4e33421297e126bcafe6ceee3e0264c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Leaves: the exact symmetric criterion, the same expression the brute-force backend uses.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype on branch prototype/symmetric-neighbour-search. </p>
+<div class="textblock"><p>Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype/symmetric-neighbour-search. </p>
 <ul>
 <li>Leaves hold only a Particle index; an IndexableGetter gives Sphere{x_j, κh_j} over Owned + Ghost.</li>
 <li>Each Owned Particle queries with SymmetricSphere{x_i, κh_i}: a sphere–box test at internal nodes (conservative: every box contains its leaf spheres) and the exact d &lt; max(κh_i, κh_j) at leaves.</li>

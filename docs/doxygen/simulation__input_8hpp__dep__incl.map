@@ -1,20 +1,20 @@
 <map id="input/simulation_input.hpp" name="input/simulation_input.hpp">
-<area shape="rect" id="Node000001" title="What a validated input file describes (spec §10): the host&#45;side result of input::parse." alt="" coords="286,5,482,31"/>
-<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="22,152,185,177"/>
+<area shape="rect" id="Node000001" title="What a validated input file describes: the host&#45;side result of input::parse." alt="" coords="286,5,482,31"/>
+<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly..." alt="" coords="22,152,185,177"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="272,28,204,46,172,61,143,81,129,97,118,116,108,152,103,151,114,114,124,94,139,77,169,56,202,41,271,23"/>
 <area shape="rect" id="Node000003" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="310,225,406,251"/>
 <area shape="poly" id="edge16_Node000001_Node000003" title=" " alt="" coords="272,24,200,35,126,58,91,75,60,96,34,122,13,153,8,165,12,176,32,190,62,202,142,220,232,229,310,233,310,238,232,234,141,225,60,208,29,195,8,179,3,165,8,151,30,119,57,92,89,70,124,53,198,30,271,19"/>
-<area shape="rect" id="Node000004" href="$output__observer_8hpp.html" title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,..." alt="" coords="260,152,457,177"/>
+<area shape="rect" id="Node000004" href="$output__observer_8hpp.html" title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;...." alt="" coords="260,152,457,177"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="382,45,363,152,358,151,377,44"/>
-<area shape="rect" id="Node000005" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s..." alt="" coords="481,152,660,177"/>
+<area shape="rect" id="Node000005" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,..." alt="" coords="481,152,660,177"/>
 <area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="397,42,417,73,443,102,487,130,533,149,530,154,485,135,439,106,412,76,393,45"/>
-<area shape="rect" id="Node000006" href="$startup_8hpp.html" title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,..." alt="" coords="684,152,822,177"/>
+<area shape="rect" id="Node000006" href="$startup_8hpp.html" title="The host start&#45;up switch: the one&#45;per&#45;Simulation choices of a validated input, dimension D,..." alt="" coords="684,152,822,177"/>
 <area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="405,39,441,72,486,102,522,114,573,127,685,149,684,155,572,133,520,120,484,106,438,76,402,43"/>
-<area shape="rect" id="Node000007" href="$time__loop_8hpp.html" title="The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un..." alt="" coords="153,79,310,104"/>
+<area shape="rect" id="Node000007" href="$time__loop_8hpp.html" title="The Driver&#39;s time loop: cold start, then predict → evaluate → observe → update → drift until end_time..." alt="" coords="153,79,310,104"/>
 <area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="348,39,258,81,255,76,346,34"/>
-<area shape="rect" id="Node000008" href="$initial__particles_8hpp.html" title="The initial Particles of a Simulation (spec §10, ADR 0010): lattice regions, then the Particles of a ..." alt="" coords="497,79,684,104"/>
+<area shape="rect" id="Node000008" href="$initial__particles_8hpp.html" title="The initial Particles of a Simulation: lattice regions, then the Particles of a VTKHDF file,..." alt="" coords="497,79,684,104"/>
 <area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="431,33,558,76,556,81,429,38"/>
-<area shape="rect" id="Node000009" href="$parse_8cpp.html" title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010)." alt="" coords="708,79,830,104"/>
+<area shape="rect" id="Node000009" href="$parse_8cpp.html" title="Strict YAML parsing of the input schema." alt="" coords="708,79,830,104"/>
 <area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="460,31,708,76,707,81,459,36"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,179,318,223,316,228,157,184"/>
 <area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="361,191,361,225,356,225,356,191"/>

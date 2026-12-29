@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/common/type_table.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/common/type_table.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -70,9 +70,9 @@
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
 <span id="L2"><span class="lineNum">       2</span>              : /// Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model),</span>
-<span id="L3"><span class="lineNum">       3</span>              : /// captured by value into kernels (ADR 0002, ADR 0004). A TypeRef (tag, slot) names one instance; device</span>
+<span id="L3"><span class="lineNum">       3</span>              : /// captured by value into kernels. A TypeRef (tag, slot) names one instance; device</span>
 <span id="L4"><span class="lineNum">       4</span>              : /// code selects it with the tag through a fold over the list's indices: one `tag == I` branch per type,</span>
-<span id="L5"><span class="lineNum">       5</span>              : /// the &quot;tag + switch&quot; of ADR 0002 written without a hand-maintained switch.</span>
+<span id="L5"><span class="lineNum">       5</span>              : /// the &quot;tag + switch&quot; dispatch written without a hand-maintained switch.</span>
 <span id="L6"><span class="lineNum">       6</span>              : #pragma once</span>
 <span id="L7"><span class="lineNum">       7</span>              : </span>
 <span id="L8"><span class="lineNum">       8</span>              : #include &lt;Kokkos_Array.hpp&gt;</span>
@@ -122,7 +122,7 @@
 <span id="L52"><span class="lineNum">      52</span>              :     static constexpr int kCapacity = Capacity;  ///&lt; the instances each type may hold</span>
 <span id="L53"><span class="lineNum">      53</span>              : </span>
 <span id="L54"><span class="lineNum">      54</span>              :     /// Adds an instance and returns its (tag, slot). Host only. Throws, naming the type and the limit,</span>
-<span id="L55"><span class="lineNum">      55</span>              :     /// when the type already holds Capacity instances (a start-up error, ADR 0004).</span>
+<span id="L55"><span class="lineNum">      55</span>              :     /// when the type already holds Capacity instances (a start-up error).</span>
 <span id="L56"><span class="lineNum">      56</span>              :     template &lt;class T&gt;</span>
 <span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">         600 :     TypeRef add(const T&amp; instance) {</span></span>
 <span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">         600 :         constexpr int tag = kTagOf&lt;List, T&gt;;</span></span>
@@ -148,7 +148,7 @@
 <span id="L78"><span class="lineNum">      78</span>              :     }</span>
 <span id="L79"><span class="lineNum">      79</span>              : </span>
 <span id="L80"><span class="lineNum">      80</span>              :     /// f(instance) for the instance ref names. Every f(T) must return the same type R. Input validation</span>
-<span id="L81"><span class="lineNum">      81</span>              :     /// guarantees a known tag (ADR 0004); a Kokkos debug build aborts on an unknown one, a release build</span>
+<span id="L81"><span class="lineNum">      81</span>              :     /// guarantees a known tag; a Kokkos debug build aborts on an unknown one, a release build</span>
 <span id="L82"><span class="lineNum">      82</span>              :     /// returns R{}. The fold expands to one branch per type: no virtuals, function pointers or tuples.</span>
 <span id="L83"><span class="lineNum">      83</span>              :     template &lt;class F&gt;</span>
 <span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">    46937133 :     KOKKOS_FUNCTION auto visit(TypeRef ref, const F&amp; f) const {</span></span>

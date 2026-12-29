@@ -162,7 +162,7 @@ var sectionId = 'dynsection-5';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" target="_top" xlink:title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding (spec §11):...">
+<g id="a_Node000010"><a xlink:href="namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" target="_top" xlink:title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding: a vector 3...">
 <polygon fill="white" stroke="#666666" points="552,-60 382,-60 382,-41 552,-41 552,-60"/>
 <text text-anchor="middle" x="467" y="-48" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::io::paddedComponents</text>
 </a>
@@ -309,7 +309,7 @@ var sectionId = 'dynsection-5';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11).">
+<g id="a_Node000014"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates.">
 <polygon fill="white" stroke="#666666" points="528,-19 406,-19 406,0 528,0 528,-19"/>
 <text text-anchor="middle" x="467" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::inCheckpoint</text>
 </a>

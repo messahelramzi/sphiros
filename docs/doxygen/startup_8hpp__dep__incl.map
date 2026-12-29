@@ -1,5 +1,5 @@
 <map id="driver/startup.hpp" name="driver/startup.hpp">
-<area shape="rect" id="Node000001" title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,..." alt="" coords="5,5,144,31"/>
+<area shape="rect" id="Node000001" title="The host start&#45;up switch: the one&#45;per&#45;Simulation choices of a validated input, dimension D,..." alt="" coords="5,5,144,31"/>
 <area shape="rect" id="Node000002" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="27,79,123,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,44,77,79,72,79,72,44"/>
 </map>

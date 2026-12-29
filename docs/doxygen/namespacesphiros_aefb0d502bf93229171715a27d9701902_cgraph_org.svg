@@ -6,7 +6,7 @@
 <!-- Title: sphiros::readCheckpoint Pages: 1 -->
 <svg width="348pt" height="187pt"
  viewBox="0.00 0.00 348.00 186.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 182.5)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 182.5)">
 <title>sphiros::readCheckpoint</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11).">
+<g id="a_Node000004"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates.">
 <polygon fill="white" stroke="#666666" points="316,-104.5 194,-104.5 194,-85.5 316,-85.5 316,-104.5"/>
 <text text-anchor="middle" x="255" y="-92.5" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::inCheckpoint</text>
 </a>

@@ -1,5 +1,5 @@
 <map id="sphiros::input::LatticeRegion" name="sphiros::input::LatticeRegion">
-<area shape="rect" id="Node000001" title="One lattice region: Particles at the cell centres lo + (i + ½)·spacing of a box (spec §10)." alt="" coords="5,333,212,359"/>
+<area shape="rect" id="Node000001" title="One lattice region: Particles at the cell centres lo + (i + ½)·spacing of a box." alt="" coords="5,333,212,359"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="33,197,184,223"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,236,111,333,106,333,106,236"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="44,101,173,127"/>

@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The Kernel extension point (spec §4.3; ADR 0002): per&#45;pair device functions only.">
+<g id="a_Node000001"><a xlink:title="The Kernel extension point: per&#45;pair device functions only.">
 <polygon fill="#999999" stroke="#666666" points="231,-184 97,-184 97,-165 231,-165 231,-184"/>
 <text text-anchor="middle" x="164" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_base.hpp</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="cubic__spline_8hpp.html" target="_top" xlink:title="Cubic B&#45;spline kernel, κ = 2 (spec §4.3).">
+<g id="a_Node000002"><a xlink:href="cubic__spline_8hpp.html" target="_top" xlink:title="Cubic B&#45;spline kernel, κ = 2.">
 <polygon fill="white" stroke="#666666" points="136,-129 0,-129 0,-110 136,-110 136,-129"/>
 <text text-anchor="middle" x="68" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/cubic_spline.hpp</text>
 </a>
@@ -49,7 +49,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build (ADR 0004).">
+<g id="a_Node000003"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build.">
 <polygon fill="white" stroke="#666666" points="233,-74 95,-74 95,-55 233,-55 233,-74"/>
 <text text-anchor="middle" x="164" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_types.hpp</text>
 </a>
@@ -67,7 +67,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="gaussian_8hpp.html" target="_top" xlink:title="Gaussian kernel, truncated at κ = 3 and renormalised over that support (spec §4.3).">
+<g id="a_Node000007"><a xlink:href="gaussian_8hpp.html" target="_top" xlink:title="Gaussian kernel, truncated at κ = 3 and renormalised over that support.">
 <polygon fill="white" stroke="#666666" points="311.5,-129 192.5,-129 192.5,-110 311.5,-110 311.5,-129"/>
 <text text-anchor="middle" x="252" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/gaussian.hpp</text>
 </a>
@@ -94,7 +94,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,...">
+<g id="a_Node000004"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch: the one&#45;per&#45;Simulation choices of a validated input, dimension D,...">
 <polygon fill="#fff0f0" stroke="red" points="158,-19 54,-19 54,0 158,0 158,-19"/>
 <text text-anchor="middle" x="106" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">driver/startup.hpp</text>
 </a>
@@ -112,7 +112,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010).">
+<g id="a_Node000006"><a xlink:href="parse_8cpp.html" target="_top" xlink:title="Strict YAML parsing of the input schema.">
 <polygon fill="white" stroke="#666666" points="268,-19 176,-19 176,0 268,0 268,-19"/>
 <text text-anchor="middle" x="222" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">input/parse.cpp</text>
 </a>

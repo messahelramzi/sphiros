@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="A VTKHDF initial&#45;Particle file (ADR 0010).">
+<g id="a_Node000001"><a xlink:title="A VTKHDF initial&#45;Particle file.">
 <polygon fill="#999999" stroke="#666666" points="187.5,-19 48.5,-19 48.5,0 187.5,0 187.5,-19"/>
 <text text-anchor="middle" x="118" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::input::FileSource</text>
 </a>
@@ -90,7 +90,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="structsphiros_1_1input_1_1FilePart.html" target="_top" xlink:title="A Part of a VTKHDF initial&#45;Particle file (ADR 0010): its constant mass.">
+<g id="a_Node000005"><a xlink:href="structsphiros_1_1input_1_1FilePart.html" target="_top" xlink:title="A Part of a VTKHDF initial&#45;Particle file: its constant mass.">
 <polygon fill="white" stroke="#666666" points="247.5,-209.5 122.5,-209.5 122.5,-190.5 247.5,-190.5 247.5,-209.5"/>
 <text text-anchor="middle" x="185" y="-197.5" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::input::FilePart</text>
 </a>

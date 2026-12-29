@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: ghosts/mirror_ghosts.hpp File Reference</title>
+<title>SPHIROS: ghosts/mirror_ghosts.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mirror__ghosts
 </div><!--header-->
 <div class="contents">
 
-<p>Mirror-plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the ghost refresh:  
+<p>Mirror-plane boundary ghosts, the provider that runs after the MPI halo in the ghost refresh:  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
 <code>#include &lt;bit&gt;</code><br />
@@ -187,10 +187,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:aeefd8a9ab349ada07829d487090ab397"><td class="mdescLeft">&#160;</td><td class="mdescRight">M ← M R.  <br /></td></tr>
 <tr class="memitem:a6fc812200cee3198641357e1acabcb2d" id="r_a6fc812200cee3198641357e1acabcb2d"><td class="memTemplParams" colspan="2">template&lt;int D&gt; </td></tr>
 <tr class="memitem:a6fc812200cee3198641357e1acabcb2d template"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros_1_1detail.html#a6fc812200cee3198641357e1acabcb2d">sphiros::detail::symIndex</a> (int a, int b)</td></tr>
-<tr class="memdesc:a6fc812200cee3198641357e1acabcb2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voigt-like index of the symmetric component (a, b), spec §3 order.  <br /></td></tr>
+<tr class="memdesc:a6fc812200cee3198641357e1acabcb2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voigt-like index of the symmetric component (a, b), in the order of <a class="el" href="tensors_8hpp.html" title="Small per-point vector and tensor values for device code: D-vectors, symmetric tensors in a fixed Voi...">tensors.hpp</a>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Mirror-plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the ghost refresh: </p>
+<div class="textblock"><p>Mirror-plane boundary ghosts, the provider that runs after the MPI halo in the ghost refresh: </p>
 <ul>
 <li>Sources are every Particle already in the store (Owned, then MPI Ghosts). A source within κh_max of a plane gets one image per <em>image set</em>: a non-empty set of mutually orthogonal planes it is within reach of. One plane is a face image; two are a 2D corner or a 3D edge; three a 3D vertex.</li>
 <li>An image is the successive reflections in its planes (orthogonal reflections commute). For two orthogonal planes in 2D this is the point reflection through their intersection, and the velocity is the two plane rules in turn: stick ∘ stick = +v and slip ∘ slip = −v, and a slip/stick corner is well defined.</li>

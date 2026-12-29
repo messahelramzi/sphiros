@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: common/type_table.hpp Source File</title>
+<title>SPHIROS: common/type_table.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -121,9 +121,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('type__table_8h
 <div class="contents">
 <a href="type__table_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model),</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// captured by value into kernels (ADR 0002, ADR 0004). A TypeRef (tag, slot) names one instance; device</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// captured by value into kernels. A TypeRef (tag, slot) names one instance; device</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/// code selects it with the tag through a fold over the list&#39;s indices: one `tag == I` branch per type,</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/// the &quot;tag + switch&quot; of ADR 0002 written without a hand-maintained switch.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/// the &quot;tag + switch&quot; dispatch written without a hand-maintained switch.</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;Kokkos_Array.hpp&gt;</span></div>
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('type__table_8h
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classsphiros_1_1detail_1_1TypeTableImpl_3_01TypeList_3_01Ts_8_8_8_01_4_00_01Capacity_00_01std_1_1a49e0679333958482ad076940bac65e.html#a496b3eae237a389c3581bf15c06301f9">   52</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="classsphiros_1_1detail_1_1TypeTableImpl_3_01TypeList_3_01Ts_8_8_8_01_4_00_01Capacity_00_01std_1_1a49e0679333958482ad076940bac65e.html#a496b3eae237a389c3581bf15c06301f9">kCapacity</a> = Capacity;  <span class="comment">///&lt; the instances each type may hold</span></div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment"></span> </div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">    /// Adds an instance and returns its (tag, slot). Host only. Throws, naming the type and the limit,</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">    /// when the type already holds Capacity instances (a start-up error, ADR 0004).</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">    /// when the type already holds Capacity instances (a start-up error).</span></div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">template</span> &lt;<span class="keyword">class</span> T&gt;</div>
 <div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classsphiros_1_1detail_1_1TypeTableImpl_3_01TypeList_3_01Ts_8_8_8_01_4_00_01Capacity_00_01std_1_1a49e0679333958482ad076940bac65e.html#a62c3ba8bf81197da8cb2d3a29de47fee">   57</a></span>    <a class="code hl_struct" href="structsphiros_1_1TypeRef.html">TypeRef</a> <a class="code hl_function" href="classsphiros_1_1detail_1_1TypeTableImpl_3_01TypeList_3_01Ts_8_8_8_01_4_00_01Capacity_00_01std_1_1a49e0679333958482ad076940bac65e.html#a62c3ba8bf81197da8cb2d3a29de47fee">add</a>(<span class="keyword">const</span> T&amp; instance) {</div>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('type__table_8h
 </div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="comment"></span> </div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment">    /// f(instance) for the instance ref names. Every f(T) must return the same type R. Input validation</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment">    /// guarantees a known tag (ADR 0004); a Kokkos debug build aborts on an unknown one, a release build</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment">    /// guarantees a known tag; a Kokkos debug build aborts on an unknown one, a release build</span></div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment">    /// returns R{}. The fold expands to one branch per type: no virtuals, function pointers or tuples.</span></div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keyword">template</span> &lt;<span class="keyword">class</span> F&gt;</div>
 <div class="foldopen" id="foldopen00084" data-start="{" data-end="}">
@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('type__table_8h
 <div class="ttc" id="astructsphiros_1_1detail_1_1TypeSlots_html"><div class="ttname"><a href="structsphiros_1_1detail_1_1TypeSlots.html">sphiros::detail::TypeSlots</a></div><div class="ttdoc">The instances of one type. I (the type&#39;s tag) only keeps the base classes of TypeTableImpl distinct.</div><div class="ttdef"><b>Definition</b> <a href="#l00033">type_table.hpp:33</a></div></div>
 <div class="ttc" id="astructsphiros_1_1detail_1_1TypeSlots_html_a31d56891db400236b7b0c9103f4e0d8d"><div class="ttname"><a href="structsphiros_1_1detail_1_1TypeSlots.html#a31d56891db400236b7b0c9103f4e0d8d">sphiros::detail::TypeSlots&lt; I, TypeAt&lt; List, I &gt;, Capacity &gt;::items</a></div><div class="ttdeci">Kokkos::Array&lt; TypeAt&lt; List, I &gt;, Capacity &gt; items</div><div class="ttdef"><b>Definition</b> <a href="#l00034">type_table.hpp:34</a></div></div>
 <div class="ttc" id="astructsphiros_1_1detail_1_1TypeSlots_html_a5a8e20e18684fa36d4721ee526e5692b"><div class="ttname"><a href="structsphiros_1_1detail_1_1TypeSlots.html#a5a8e20e18684fa36d4721ee526e5692b">sphiros::detail::TypeSlots&lt; I, TypeAt&lt; List, I &gt;, Capacity &gt;::count</a></div><div class="ttdeci">int count</div><div class="ttdef"><b>Definition</b> <a href="#l00035">type_table.hpp:35</a></div></div>
-<div class="ttc" id="atype__list_8hpp_html"><div class="ttname"><a href="type__list_8hpp.html">type_list.hpp</a></div><div class="ttdoc">Closed compile-time type lists (ADR 0004).</div></div>
+<div class="ttc" id="atype__list_8hpp_html"><div class="ttname"><a href="type__list_8hpp.html">type_list.hpp</a></div><div class="ttdoc">Closed compile-time type lists.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

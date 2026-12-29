@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/io/vtkhdf_writer.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/io/vtkhdf_writer.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -69,7 +69,7 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell per</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// Particle, one piece per rank (empty pieces allowed).</span>
 <span id="L4"><span class="lineNum">       4</span>              : ///</span>
 <span id="L5"><span class="lineNum">       5</span>              : ///  1. Rank 0 writes the skeleton with the HDF5 C API: the VTKHDF group, its Type/Version string</span>
@@ -122,14 +122,14 @@
 <span id="L52"><span class="lineNum">      52</span>              :     std::vector&lt;PointArray&gt; arrays;             ///&lt; the selected point-data arrays</span>
 <span id="L53"><span class="lineNum">      53</span>              : };</span>
 <span id="L54"><span class="lineNum">      54</span>              : </span>
-<span id="L55"><span class="lineNum">      55</span>              : /// The point-data components VTKHDF stores for a real field of the given kind, after padding (spec §11):</span>
+<span id="L55"><span class="lineNum">      55</span>              : /// The point-data components VTKHDF stores for a real field of the given kind, after padding:</span>
 <span id="L56"><span class="lineNum">      56</span>              : /// a vector 3, a symmetric tensor 6, the full tensor 9, a scalar 1.</span>
 <span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">        2919 : constexpr int paddedComponents(FieldKind kind) {</span></span>
 <span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">       18216 :     return kind == FieldKind::Vector ? 3 : kind == FieldKind::SymTensor ? 6 : kind == FieldKind::Tensor ? 9 : 1;</span></span>
 <span id="L59"><span class="lineNum">      59</span>              : }</span>
 <span id="L60"><span class="lineNum">      60</span>              : </span>
 <span id="L61"><span class="lineNum">      61</span>              : /// What the file records about the step: TimeValue, Step and the Units attribute, plus any further</span>
-<span id="L62"><span class="lineNum">      62</span>              : /// FieldData scalars (a checkpoint's clock, spec §11).</span>
+<span id="L62"><span class="lineNum">      62</span>              : /// FieldData scalars (a checkpoint's clock).</span>
 <span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">        1102 : struct StepInfo {</span></span>
 <span id="L64"><span class="lineNum">      64</span>              :     double time       = 0;  ///&lt; TimeValue</span>
 <span id="L65"><span class="lineNum">      65</span>              :     std::int64_t step = 0;  ///&lt; Step</span>

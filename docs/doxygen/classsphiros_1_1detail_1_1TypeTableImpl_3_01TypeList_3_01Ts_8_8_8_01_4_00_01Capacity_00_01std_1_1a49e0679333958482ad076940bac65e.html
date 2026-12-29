@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: sphiros::detail::TypeTableImpl&lt; TypeList&lt; Ts... &gt;, Capacity, std::index_sequence&lt; Is... &gt; &gt; Class Template Reference</title>
+<title>SPHIROS: sphiros::detail::TypeTableImpl&lt; TypeList&lt; Ts... &gt;, Capacity, std::index_sequence&lt; Is... &gt; &gt; Class Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -264,7 +264,7 @@ template&lt;class T&gt; </div>
 </div><div class="memdoc">
 
 <p>Adds an instance and returns its (tag, slot). </p>
-<p>Host only. Throws, naming the type and the limit, when the type already holds Capacity instances (a start-up error, ADR 0004). </p>
+<p>Host only. Throws, naming the type and the limit, when the type already holds Capacity instances (a start-up error). </p>
 
 <p class="definition">Definition at line <a class="el" href="type__table_8hpp_source.html#l00057">57</a> of file <a class="el" href="type__table_8hpp_source.html">type_table.hpp</a>.</p>
 
@@ -377,7 +377,7 @@ template&lt;class F&gt; </div>
 </div><div class="memdoc">
 
 <p>f(instance) for the instance ref names. </p>
-<p>Every f(T) must return the same type R. Input validation guarantees a known tag (ADR 0004); a Kokkos debug build aborts on an unknown one, a release build returns R{}. The fold expands to one branch per type: no virtuals, function pointers or tuples. </p>
+<p>Every f(T) must return the same type R. Input validation guarantees a known tag; a Kokkos debug build aborts on an unknown one, a release build returns R{}. The fold expands to one branch per type: no virtuals, function pointers or tuples. </p>
 
 <p class="definition">Definition at line <a class="el" href="type__table_8hpp_source.html#l00084">84</a> of file <a class="el" href="type__table_8hpp_source.html">type_table.hpp</a>.</p>
 

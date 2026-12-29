@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/driver/decomposition.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/driver/decomposition.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">97.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">63.6&nbsp;%</td>
@@ -69,16 +69,16 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// The one-time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once, at start-up</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// The one-time partition: ownership is fixed, so this runs once, at start-up</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// and after a restart, never during the run.</span>
 <span id="L4"><span class="lineNum">       4</span>              : ///</span>
 <span id="L5"><span class="lineNum">       5</span>              : /// The Particles may start on any ranks: on rank 0 alone at a cold start, in contiguous blocks of the</span>
-<span id="L6"><span class="lineNum">       6</span>              : /// checkpoint after a restart (build ticket 13). They are ordered along a Morton (Z-order) curve over</span>
+<span id="L6"><span class="lineNum">       6</span>              : /// checkpoint after a restart. They are ordered along a Morton (Z-order) curve over</span>
 <span id="L7"><span class="lineNum">       7</span>              : /// their global bounding box, ties broken by (rank, store order), and the order is split into equal</span>
 <span id="L8"><span class="lineNum">       8</span>              : /// blocks: rank r gets the r-th block, the first N mod P ranks one Particle more. Only the keys go to</span>
 <span id="L9"><span class="lineNum">       9</span>              : /// rank 0, which sorts them and sends each Particle's place in the order back to its rank; then every</span>
 <span id="L10"><span class="lineNum">      10</span>              : /// allocated field goes with its Particle (MPI_Alltoallv, one message per field). From rank 0 alone this</span>
-<span id="L11"><span class="lineNum">      11</span>              : /// is the cold-start partition of ticket 12. The caller then sorts each rank's block by (Part, cell).</span>
+<span id="L11"><span class="lineNum">      11</span>              : /// is the cold-start partition. The caller then sorts each rank's block by (Part, cell).</span>
 <span id="L12"><span class="lineNum">      12</span>              : #pragma once</span>
 <span id="L13"><span class="lineNum">      13</span>              : </span>
 <span id="L14"><span class="lineNum">      14</span>              : #include &lt;mpi.h&gt;</span>

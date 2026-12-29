@@ -6,7 +6,7 @@
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="122,189,179,146,217,123,258,105,318,90,380,80,495,75,495,81,381,86,319,95,260,111,219,128,182,151,125,193"/>
 <area shape="rect" id="Node000005" href="$namespacesphiros_1_1input_1_1detail.html#a8601891db5a72cc20cb3fccf0715308c" title="The number of Particles of a lattice region." alt="" coords="265,120,419,160"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="155,189,254,161,256,166,156,194"/>
-<area shape="rect" id="Node000006" href="$namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output..." alt="" coords="259,184,425,224"/>
+<area shape="rect" id="Node000006" href="$namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" title="Optional field groups the Parts&#39; material models need, and the thermo group when the output selects t..." alt="" coords="259,184,425,224"/>
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="211,201,245,201,245,207,211,207"/>
 <area shape="rect" id="Node000011" href="$namespacesphiros.html#a8b15988a5b6bfcc4454852d5e18444d2" title="A parameter the input must give." alt="" coords="277,249,407,274"/>
 <area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="161,214,277,243,276,248,160,219"/>

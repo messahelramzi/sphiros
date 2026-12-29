@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="decomposition_8hpp.html" target="_top" xlink:title="The one&#45;time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once,...">
+<g id="a_Node000002"><a xlink:href="decomposition_8hpp.html" target="_top" xlink:title="The one&#45;time partition: ownership is fixed, so this runs once, at start&#45;up and after a restart,...">
 <polygon fill="white" stroke="#666666" points="214.5,-145.5 73.5,-145.5 73.5,-126.5 214.5,-126.5 214.5,-145.5"/>
 <text text-anchor="middle" x="144" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/decomposition.hpp</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="mpi__halo_8hpp.html" target="_top" xlink:title="The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send&#45;lists from a Di...">
+<g id="a_Node000005"><a xlink:href="mpi__halo_8hpp.html" target="_top" xlink:title="The MPI halo provider of the ghost refresh: fixed ownership, send&#45;lists from a DistributedTree once p...">
 <polygon fill="white" stroke="#666666" points="296,-261 178,-261 178,-242 296,-242 296,-261"/>
 <text text-anchor="middle" x="237" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/mpi_halo.hpp</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,...">
+<g id="a_Node000003"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly...">
 <polygon fill="white" stroke="#666666" points="122,-79.5 0,-79.5 0,-60.5 122,-60.5 122,-79.5"/>
 <text text-anchor="middle" x="61" y="-67.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/checkpoint.hpp</text>
 </a>
@@ -101,7 +101,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="ghost__refresh_8hpp.html" target="_top" xlink:title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,...">
+<g id="a_Node000006"><a xlink:href="ghost__refresh_8hpp.html" target="_top" xlink:title="The ghost&#45;refresh seam: one entry point per halo point, with the providers run in a fixed order.">
 <polygon fill="white" stroke="#666666" points="313,-206 173,-206 173,-187 313,-187 313,-206"/>
 <text text-anchor="middle" x="243" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/ghost_refresh.hpp</text>
 </a>
@@ -119,7 +119,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000007"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="#fff0f0" stroke="red" points="307.5,-85 178.5,-85 178.5,-55 307.5,-55 307.5,-85"/>
 <text text-anchor="start" x="186.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="243" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>
@@ -138,7 +138,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000009"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="#fff0f0" stroke="red" points="397,-151 271,-151 271,-121 397,-121 397,-151"/>
 <text text-anchor="start" x="279" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="334" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>

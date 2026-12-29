@@ -6,12 +6,13 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Input reference &mdash; SPHiros documentation</title>
+  <title>Input reference &mdash; SPHIROS documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
-      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=fd215c22" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=a6ce0dd1" />
 
   
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=01f34227"></script>
@@ -32,8 +33,9 @@
 
           
           
-          <a href="../index.html" class="icon icon-home">
-            SPHiros
+          <a href="../index.html">
+            
+              <img src="../_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -108,6 +110,15 @@
 <p class="caption" role="heading"><span class="caption-text">Theory</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/sph.html">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../theory/equations.html">Governing equations and their discretisation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#the-euler-equations">The Euler equations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#equations-of-state">Equations of state</a></li>
@@ -197,10 +208,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#a-step">A step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#files">Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#decisions">Decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHIROS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
@@ -234,21 +244,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#ci">CI</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../developer/decisions.html">Architecture decision records</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/glossary.html">Glossary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHiros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHIROS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/contributing.html">Contributing to Sphiros</a><ul>
@@ -357,6 +354,11 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -365,7 +367,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">SPHiros</a>
+          <a href="../index.html">SPHIROS</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -398,24 +400,24 @@ fails if a key is missing here, or if this page documents one the parser does no
 <nav class="contents local" id="sections">
 <p class="topic-title">Sections</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#a-complete-file" id="id2">A complete file</a></p></li>
-<li><p><a class="reference internal" href="#conventions" id="id3">Conventions</a></p></li>
-<li><p><a class="reference internal" href="#simulation" id="id4">simulation</a></p></li>
-<li><p><a class="reference internal" href="#eos" id="id5">eos</a></p></li>
-<li><p><a class="reference internal" href="#material-models" id="id6">material_models</a></p></li>
-<li><p><a class="reference internal" href="#parts" id="id7">parts</a></p></li>
-<li><p><a class="reference internal" href="#particles" id="id8">particles</a></p></li>
-<li><p><a class="reference internal" href="#solver" id="id9">solver</a></p></li>
-<li><p><a class="reference internal" href="#time-integration" id="id10">time_integration</a></p></li>
-<li><p><a class="reference internal" href="#boundaries" id="id11">boundaries</a></p></li>
-<li><p><a class="reference internal" href="#output" id="id12">output</a></p></li>
-<li><p><a class="reference internal" href="#checkpoint" id="id13">checkpoint</a></p></li>
+<li><p><a class="reference internal" href="#a-complete-file" id="id3">A complete file</a></p></li>
+<li><p><a class="reference internal" href="#conventions" id="id4">Conventions</a></p></li>
+<li><p><a class="reference internal" href="#simulation" id="id5">simulation</a></p></li>
+<li><p><a class="reference internal" href="#eos" id="id6">eos</a></p></li>
+<li><p><a class="reference internal" href="#material-models" id="id7">material_models</a></p></li>
+<li><p><a class="reference internal" href="#parts" id="id8">parts</a></p></li>
+<li><p><a class="reference internal" href="#particles" id="id9">particles</a></p></li>
+<li><p><a class="reference internal" href="#solver" id="id10">solver</a></p></li>
+<li><p><a class="reference internal" href="#time-integration" id="id11">time_integration</a></p></li>
+<li><p><a class="reference internal" href="#boundaries" id="id12">boundaries</a></p></li>
+<li><p><a class="reference internal" href="#output" id="id13">output</a></p></li>
+<li><p><a class="reference internal" href="#checkpoint" id="id14">checkpoint</a></p></li>
 </ul>
 </nav>
 <section id="a-complete-file">
-<h2><a class="toc-backref" href="#id2" role="doc-backlink">A complete file</a><a class="headerlink" href="#a-complete-file" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">A complete file</a><a class="headerlink" href="#a-complete-file" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code>, the 1D Sod shock tube, uses every section:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1D Sod shock tube (spec §10, §15). Left state ρ = 1, p = 1; right state ρ = 0.125, p = 0.1; γ = 1.4.</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1D Sod shock tube. Left state ρ = 1, p = 1; right state ρ = 0.125, p = 0.1; γ = 1.4.</span>
 <span class="c1"># States are given as density and internal energy, u = p / ((γ − 1) ρ): 2.5 on the left, 2.0 on the right.</span>
 <span class="c1"># Equal Particle masses: 400 Particles at spacing 0.00125 on the left, 50 at 0.01 on the right.</span>
 <span class="nt">simulation</span><span class="p">:</span><span class="w">       </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">sod</span><span class="p p-Indicator">,</span><span class="nt"> dimension</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> units</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;SI&quot;</span><span class="p p-Indicator">}</span>
@@ -443,19 +445,19 @@ fails if a key is missing here, or if this page documents one the parser does no
 </div>
 </section>
 <section id="conventions">
-<h2><a class="toc-backref" href="#id3" role="doc-backlink">Conventions</a><a class="headerlink" href="#conventions" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Conventions</a><a class="headerlink" href="#conventions" title="Link to this heading"></a></h2>
 <p><strong>States are density and specific internal energy.</strong> Input never gives a pressure: the Part’s EOS
 computes it. To start from a pressure, convert it yourself; for an ideal gas
 <img class="math" src="../_images/math/588da316af348f147c58a4d63dab9aabb2f8b581.svg" alt="u = p / ((\gamma - 1)\rho)" style="vertical-align: -4px"/>.</p>
 <p><strong>Vectors have D components</strong>, D being <a class="reference internal" href="#confval-simulation.dimension"><code class="xref std std-confval docutils literal notranslate"><span class="pre">simulation.dimension</span></code></a>. A box is a pair of vectors
 <code class="docutils literal notranslate"><span class="pre">[[lo...],</span> <span class="pre">[hi...]]</span></code>. A vector of the wrong length is an error.</p>
-<p><strong>Units.</strong> SPHiros does no unit conversion: give every value in one consistent system.
+<p><strong>Units.</strong> SPHIROS does no unit conversion: give every value in one consistent system.
 <a class="reference internal" href="#confval-simulation.units"><code class="xref std std-confval docutils literal notranslate"><span class="pre">simulation.units</span></code></a> is only a label, copied into the output.</p>
 <p><strong>Numbers.</strong> A real may be written as an integer (<code class="docutils literal notranslate"><span class="pre">1</span></code> for <code class="docutils literal notranslate"><span class="pre">1.0</span></code>); an integer key refuses
 <code class="docutils literal notranslate"><span class="pre">1.5</span></code>. Booleans are <code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
 </section>
 <section id="simulation">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">simulation</a><a class="headerlink" href="#simulation" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">simulation</a><a class="headerlink" href="#simulation" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-simulation">
 <span class="sig-name descname"><span class="pre">simulation</span></span><a class="headerlink" href="#confval-simulation" title="Link to this definition"></a></dt>
@@ -504,7 +506,7 @@ every output file. Nothing is converted.</p>
 
 </section>
 <section id="eos">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">eos</a><a class="headerlink" href="#eos" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">eos</a><a class="headerlink" href="#eos" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-eos">
 <span class="sig-name descname"><span class="pre">eos</span></span><a class="headerlink" href="#confval-eos" title="Link to this definition"></a></dt>
@@ -565,7 +567,8 @@ Parameters <code class="docutils literal notranslate"><span class="pre">rho0</sp
 temperature T solves the energy balance at every evaluation; then
 <img class="math" src="../_images/math/511995b39ac298942c5d2fdec5c9550276220dd5.svg" alt="p = K_0\big((\rho/\rho_l)^{\gamma_l} - 1\big) + p_\text{sat}" style="vertical-align: -6px"/> in the liquid,
 <img class="math" src="../_images/math/1a464e8f909770b81258388c791c77294256b4be.svg" alt="p_\text{sat}(T)" style="vertical-align: -4px"/> in the mixture and <img class="math" src="../_images/math/eecf3d2b1f3dbcb4687ebfc4d400f1531311d742.svg" alt="(\gamma_v - 1)\rho C_v T" style="vertical-align: -4px"/> in the vapour, with
-the saturation curves of water. Every parameter has the reference’s default: give none for water.
+the saturation curves of water: the homogeneous equilibrium model of <a class="reference internal" href="../references.html#messahel2018" id="id2"><span>[Messahel2018]</span></a>. Every
+parameter has a default for water: give none for water.
 The output fields <code class="docutils literal notranslate"><span class="pre">temperature</span></code> and <code class="docutils literal notranslate"><span class="pre">void_fraction</span></code> show the state. Valid from 278 to 565 K.</p>
 </dd>
 </dl>
@@ -765,7 +768,7 @@ initialiser keeps the given u.</p>
 </dl>
 <p>The first-order volume correction to <img class="math" src="../_images/math/95ab11137d0b6d56f9af9452b7f49e26149010a8.svg" alt="\gamma_0" style="vertical-align: -3px"/> (<code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>). With a &gt; 0 the Grüneisen
 factor <img class="math" src="../_images/math/55a6d69b5ca55e2aebf43bb485b932cda9982c0b.svg" alt="\gamma_0 + a\mu" style="vertical-align: -3px"/> falls to 0 in tension, at <img class="math" src="../_images/math/d03949a1ce5642eedb5743e7bd58f9cc00358b77.svg" alt="\mu = -\gamma_0/a" style="vertical-align: -4px"/> (ρ ≈ 0.963
-<img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> for the reference water, a = 3): there p stops depending on u, and below it c² may
+<img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> for the reference Fortran code’s water, a = 3): there p stops depending on u, and below it c² may
 turn negative and is clamped at 0. Keep such a material out of deep tension, or use a = 0.</p>
 </dd></dl>
 
@@ -1119,7 +1122,7 @@ turn negative and is clamped at 0. Keep such a material out of deep tension, or 
 
 </section>
 <section id="material-models">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">material_models</a><a class="headerlink" href="#material-models" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">material_models</a><a class="headerlink" href="#material-models" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-material_models">
 <span class="sig-name descname"><span class="pre">material_models</span></span><a class="headerlink" href="#confval-material_models" title="Link to this definition"></a></dt>
@@ -1171,7 +1174,7 @@ The time step is also bounded by 0.125 h²ρ/μ.</p>
 
 </section>
 <section id="parts">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">parts</a><a class="headerlink" href="#parts" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">parts</a><a class="headerlink" href="#parts" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-parts">
 <span class="sig-name descname"><span class="pre">parts</span></span><a class="headerlink" href="#confval-parts" title="Link to this definition"></a></dt>
@@ -1216,7 +1219,7 @@ required. Particles carry their Part as <code class="docutils literal notranslat
 
 </section>
 <section id="particles">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">particles</a><a class="headerlink" href="#particles" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">particles</a><a class="headerlink" href="#particles" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-particles">
 <span class="sig-name descname"><span class="pre">particles</span></span><a class="headerlink" href="#confval-particles" title="Link to this definition"></a></dt>
@@ -1323,7 +1326,7 @@ spacings (to a relative 1e-9).</p>
 <dt class="field-even">Default<span class="colon">:</span></dt>
 <dd class="field-even">none (give <code class="docutils literal notranslate"><span class="pre">lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code> or both)</dd>
 </dl>
-<p>Particles read from a VTKHDF <code class="docutils literal notranslate"><span class="pre">UnstructuredGrid</span></code> of vertex cells (the layout SPHiros writes,
+<p>Particles read from a VTKHDF <code class="docutils literal notranslate"><span class="pre">UnstructuredGrid</span></code> of vertex cells (the layout SPHIROS writes,
 <a class="reference internal" href="output.html"><span class="doc">Output and visualisation</span></a>), by rank 0, then distributed. Its point data must hold <code class="docutils literal notranslate"><span class="pre">rho</span></code> and <code class="docutils literal notranslate"><span class="pre">u</span></code> (and may
 hold <code class="docutils literal notranslate"><span class="pre">v</span></code>, zero if absent) and an integer array naming each point’s Part. A pressure array is
 not read.</p>
@@ -1383,7 +1386,7 @@ must give the same mass.</p>
 
 </section>
 <section id="solver">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">solver</a><a class="headerlink" href="#solver" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">solver</a><a class="headerlink" href="#solver" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-solver">
 <span class="sig-name descname"><span class="pre">solver</span></span><a class="headerlink" href="#confval-solver" title="Link to this definition"></a></dt>
@@ -1627,7 +1630,7 @@ u is recomputed from the EOS at the new density. It is skipped at a restart.</p>
 
 </section>
 <section id="time-integration">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">time_integration</a><a class="headerlink" href="#time-integration" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">time_integration</a><a class="headerlink" href="#time-integration" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-time_integration">
 <span class="sig-name descname"><span class="pre">time_integration</span></span><a class="headerlink" href="#confval-time_integration" title="Link to this definition"></a></dt>
@@ -1715,7 +1718,7 @@ catches a collapsed step.</p>
 
 </section>
 <section id="boundaries">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">boundaries</a><a class="headerlink" href="#boundaries" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">boundaries</a><a class="headerlink" href="#boundaries" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-boundaries">
 <span class="sig-name descname"><span class="pre">boundaries</span></span><a class="headerlink" href="#confval-boundaries" title="Link to this definition"></a></dt>
@@ -1834,7 +1837,7 @@ whose h grows past that stops with an error. Works on any number of ranks.</p>
 
 </section>
 <section id="output">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">output</a><a class="headerlink" href="#output" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">output</a><a class="headerlink" href="#output" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-output">
 <span class="sig-name descname"><span class="pre">output</span></span><a class="headerlink" href="#confval-output" title="Link to this definition"></a></dt>
@@ -1970,7 +1973,7 @@ is allocated for them.</p>
 
 </section>
 <section id="checkpoint">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">checkpoint</a><a class="headerlink" href="#checkpoint" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">checkpoint</a><a class="headerlink" href="#checkpoint" title="Link to this heading"></a></h2>
 <dl class="std confval">
 <dt class="sig sig-object std" id="confval-checkpoint">
 <span class="sig-name descname"><span class="pre">checkpoint</span></span><a class="headerlink" href="#confval-checkpoint" title="Link to this definition"></a></dt>
@@ -2056,7 +2059,7 @@ shorten the time step.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

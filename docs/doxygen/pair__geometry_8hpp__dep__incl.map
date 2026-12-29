@@ -1,16 +1,16 @@
 <map id="neighbour_search/pair_geometry.hpp" name="neighbour_search/pair_geometry.hpp">
-<area shape="rect" id="Node000001" title="Pair geometry shared by every neighbour&#45;search backend (spec §5, ADR 0008): the separation x_ij = x_i..." alt="" coords="107,5,273,45"/>
-<area shape="rect" id="Node000002" href="$brute__force__search_8hpp.html" title="O(N²) neighbour search behind the same seam as BVHSearch (spec §4.6, §5): the test reference and a fa..." alt="" coords="5,93,180,133"/>
+<area shape="rect" id="Node000001" title="Pair geometry shared by every neighbour&#45;search backend: the separation x_ij = x_i − x_j,..." alt="" coords="107,5,273,45"/>
+<area shape="rect" id="Node000002" href="$brute__force__search_8hpp.html" title="O(N²) neighbour search behind the same seam as BVHSearch: the test reference and a fallback for tiny ..." alt="" coords="5,93,180,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,56,116,95,112,91,157,52"/>
-<area shape="rect" id="Node000003" href="$bvh__search_8hpp.html" title="Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype..." alt="" coords="205,93,370,133"/>
+<area shape="rect" id="Node000003" href="$bvh__search_8hpp.html" title="Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype..." alt="" coords="205,93,370,133"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,52,268,91,264,95,220,56"/>
-<area shape="rect" id="Node000004" href="$distributed__search_8hpp.html" title="Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send&#45;list quer..." alt="" coords="39,181,250,221"/>
+<area shape="rect" id="Node000004" href="$distributed__search_8hpp.html" title="Remote symmetric neighbours through an ArborX DistributedTree: the send&#45;list query of the MPI halo,..." alt="" coords="39,181,250,221"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="246,143,177,184,175,179,243,138"/>
-<area shape="rect" id="Node000007" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="285,269,457,309"/>
+<area shape="rect" id="Node000007" href="$density__initialiser_8hpp.html" title="The density initialiser: optional, at start&#45;up after the partition, default none." alt="" coords="285,269,457,309"/>
 <area shape="poly" id="edge5_Node000003_Node000007" title=" " alt="" coords="293,146,301,183,315,220,332,246,352,267,348,271,328,249,310,223,296,184,288,147"/>
-<area shape="rect" id="Node000010" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="325,181,493,221"/>
+<area shape="rect" id="Node000010" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on..." alt="" coords="325,181,493,221"/>
 <area shape="poly" id="edge6_Node000003_Node000010" title=" " alt="" coords="327,139,383,179,380,183,324,143"/>
-<area shape="rect" id="Node000005" href="$mpi__halo_8hpp.html" title="The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send&#45;lists from a Di..." alt="" coords="66,277,223,302"/>
+<area shape="rect" id="Node000005" href="$mpi__halo_8hpp.html" title="The MPI halo provider of the ghost refresh: fixed ownership, send&#45;lists from a DistributedTree once p..." alt="" coords="66,277,223,302"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="147,235,147,276,142,276,142,235"/>
 <area shape="poly" id="edge7_Node000010_Node000007" title=" " alt="" coords="397,235,382,270,377,268,392,233"/>
 </map>

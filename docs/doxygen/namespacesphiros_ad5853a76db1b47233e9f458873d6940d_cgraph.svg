@@ -86,7 +86,7 @@ var sectionId = 'dynsection-8';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="namespacesphiros.html#a002323c9310c37d319f11d3d79364996" target="_top" xlink:title="u with p = EOS(ρ, u) for the EOS instance ref: the density initialiser keeps p (spec §7....">
+<g id="a_Node000003"><a xlink:href="namespacesphiros.html#a002323c9310c37d319f11d3d79364996" target="_top" xlink:title="u with p = EOS(ρ, u) for the EOS instance ref: the density initialiser keeps p.">
 <polygon fill="white" stroke="#666666" points="335.5,-218 177.5,-218 177.5,-199 335.5,-199 335.5,-218"/>
 <text text-anchor="middle" x="256.5" y="-206" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::energyFromPressure</text>
 </a>

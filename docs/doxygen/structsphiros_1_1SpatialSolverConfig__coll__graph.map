@@ -25,7 +25,7 @@
 <area shape="poly" id="edge17_Node000015_Node000011" title=" " alt="" coords="508,363,576,376,687,391,788,400,787,405,686,396,576,381,507,368"/>
 <area shape="rect" id="Node000012" title=" " alt="" coords="89,337,128,362"/>
 <area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="142,347,376,347,376,352,142,352"/>
-<area shape="rect" id="Node000013" href="$structsphiros_1_1Dissipation.html" title="The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength a..." alt="" coords="789,274,940,299"/>
+<area shape="rect" id="Node000013" href="$structsphiros_1_1Dissipation.html" title="The coefficients of the Price/Zisis artificial dissipation: α sets each term&#39;s strength and β the wei..." alt="" coords="789,274,940,299"/>
 <area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="954,287,1037,287,1125,283,1210,270,1211,275,1126,288,1037,293,954,293"/>
 <area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="958,339,1040,331,1125,316,1190,294,1244,270,1246,275,1192,299,1126,321,1041,337,959,344"/>
 <area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="955,402,1039,391,1083,380,1124,366,1165,344,1202,318,1256,271,1259,275,1205,323,1167,349,1126,370,1084,385,1040,396,956,408"/>

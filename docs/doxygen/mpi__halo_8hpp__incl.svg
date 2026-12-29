@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send&#45;lists from a Di...">
+<g id="a_Node000001"><a xlink:title="The MPI halo provider of the ghost refresh: fixed ownership, send&#45;lists from a DistributedTree once p...">
 <polygon fill="#999999" stroke="#666666" points="554.47,-327 436.47,-327 436.47,-308 554.47,-308 554.47,-327"/>
 <text text-anchor="middle" x="495.47" y="-315" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/mpi_halo.hpp</text>
 </a>
@@ -265,7 +265,7 @@ var sectionId = 'dynsection-0';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="distributed__search_8hpp.html" target="_top" xlink:title="Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send&#45;list quer...">
+<g id="a_Node000014"><a xlink:href="distributed__search_8hpp.html" target="_top" xlink:title="Remote symmetric neighbours through an ArborX DistributedTree: the send&#45;list query of the MPI halo,...">
 <polygon fill="white" stroke="#666666" points="726.47,-272 568.47,-272 568.47,-242 726.47,-242 726.47,-272"/>
 <text text-anchor="start" x="576.47" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/distributed</text>
 <text text-anchor="middle" x="647.47" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">_search.hpp</text>
@@ -284,7 +284,7 @@ var sectionId = 'dynsection-0';
 <!-- Node27 -->
 <g id="Node000027" class="node">
 <title>Node27</title>
-<g id="a_Node000027"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store (spec §3, ADR 0003).">
+<g id="a_Node000027"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store.">
 <polygon fill="#fff0f0" stroke="red" points="815.97,-134.5 690.97,-134.5 690.97,-115.5 815.97,-115.5 815.97,-134.5"/>
 <text text-anchor="middle" x="753.47" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">particles/particles.hpp</text>
 </a>
@@ -545,7 +545,7 @@ var sectionId = 'dynsection-0';
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="periodic_8hpp.html" target="_top" xlink:title="Periodic axes (ticket 19): the input&#39;s boundaries.periodic, and the device geometry the periodic ghos...">
+<g id="a_Node000020"><a xlink:href="periodic_8hpp.html" target="_top" xlink:title="Periodic axes: the input&#39;s boundaries.periodic, and the device geometry the periodic ghost provider a...">
 <polygon fill="white" stroke="#666666" points="490.47,-134.5 368.47,-134.5 368.47,-115.5 490.47,-115.5 490.47,-134.5"/>
 <text text-anchor="middle" x="429.47" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">common/periodic.hpp</text>
 </a>
@@ -563,7 +563,7 @@ var sectionId = 'dynsection-0';
 <!-- Node24 -->
 <g id="Node000024" class="node">
 <title>Node24</title>
-<g id="a_Node000024"><a xlink:href="bvh__search_8hpp.html" target="_top" xlink:title="Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype...">
+<g id="a_Node000024"><a xlink:href="bvh__search_8hpp.html" target="_top" xlink:title="Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype...">
 <polygon fill="white" stroke="#666666" points="837.47,-206 713.47,-206 713.47,-176 837.47,-176 837.47,-206"/>
 <text text-anchor="start" x="721.47" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/bvh</text>
 <text text-anchor="middle" x="775.47" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">_search.hpp</text>
@@ -645,7 +645,7 @@ var sectionId = 'dynsection-0';
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000021"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="829.47,-19 727.47,-19 727.47,0 829.47,0 829.47,-19"/>
 <text text-anchor="middle" x="778.47" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -663,7 +663,7 @@ var sectionId = 'dynsection-0';
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000022"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="#fff0f0" stroke="red" points="912.97,-74 793.97,-74 793.97,-55 912.97,-55 912.97,-74"/>
 <text text-anchor="middle" x="853.47" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>
@@ -753,7 +753,7 @@ var sectionId = 'dynsection-0';
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="pair__geometry_8hpp.html" target="_top" xlink:title="Pair geometry shared by every neighbour&#45;search backend (spec §5, ADR 0008): the separation x_ij = x_i...">
+<g id="a_Node000025"><a xlink:href="pair__geometry_8hpp.html" target="_top" xlink:title="Pair geometry shared by every neighbour&#45;search backend: the separation x_ij = x_i − x_j,...">
 <polygon fill="#fff0f0" stroke="red" points="997.97,-140 872.97,-140 872.97,-110 997.97,-110 997.97,-140"/>
 <text text-anchor="start" x="880.97" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/pair</text>
 <text text-anchor="middle" x="935.47" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">_geometry.hpp</text>

@@ -1,5 +1,5 @@
 <map id="material_models/material_model_base.hpp" name="material_models/material_model_base.hpp">
-<area shape="rect" id="Node000001" title="The material&#45;model extension point (spec §4.2, ticket 18): per&#45;point device functions only,..." alt="" coords="435,5,625,45"/>
+<area shape="rect" id="Node000001" title="The material&#45;model extension point: per&#45;point device functions only, called by the Spatial solver&#39;s s..." alt="" coords="435,5,625,45"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,93,156,119"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="435,46,160,94,159,88,434,41"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="167,167,223,192"/>
@@ -8,15 +8,15 @@
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="435,41,336,63,296,78,272,95,266,108,266,123,276,153,271,155,261,124,261,107,268,92,294,73,335,58,434,36"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="447,167,539,192"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="528,46,501,154,496,152,523,45"/>
-<area shape="rect" id="Node000006" href="$choices_8hpp.html" title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator (spe..." alt="" coords="986,93,1146,119"/>
+<area shape="rect" id="Node000006" href="$choices_8hpp.html" title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator,..." alt="" coords="986,93,1146,119"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="626,38,975,89,974,94,625,43"/>
-<area shape="rect" id="Node000007" href="$extension__type_8hpp.html" title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b..." alt="" coords="282,93,493,119"/>
+<area shape="rect" id="Node000007" href="$extension__type_8hpp.html" title="Requirements shared by every extension&#45;type family (DEV&#45;02): trivially copyable (captured by value),..." alt="" coords="282,93,493,119"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="497,48,421,89,419,84,495,43"/>
-<area shape="rect" id="Node000009" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003)." alt="" coords="563,167,699,192"/>
+<area shape="rect" id="Node000009" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time." alt="" coords="563,167,699,192"/>
 <area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="545,44,618,154,614,157,541,47"/>
-<area shape="rect" id="Node000010" href="$params_8hpp.html" title="Named scalar parameters of an extension type (ADR 0004)." alt="" coords="618,93,778,119"/>
+<area shape="rect" id="Node000010" href="$params_8hpp.html" title="Named scalar parameters of an extension type." alt="" coords="618,93,778,119"/>
 <area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="571,43,662,85,660,90,569,48"/>
-<area shape="rect" id="Node000012" href="$tensors_8hpp.html" title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a..." alt="" coords="803,93,961,119"/>
+<area shape="rect" id="Node000012" href="$tensors_8hpp.html" title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi..." alt="" coords="803,93,961,119"/>
 <area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="615,43,818,88,817,93,614,48"/>
 <area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="357,121,237,165,236,160,356,116"/>
 <area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="373,121,316,161,313,156,370,117"/>

@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="O(N²) neighbour search behind the same seam as BVHSearch (spec §4.6, §5): the test reference and a fa...">
+<g id="a_Node000001"><a xlink:title="O(N²) neighbour search behind the same seam as BVHSearch: the test reference and a fallback for tiny ...">
 <polygon fill="#999999" stroke="#666666" points="680.5,-261 549.5,-261 549.5,-231 680.5,-231 680.5,-261"/>
 <text text-anchor="start" x="557.5" y="-249" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/brute</text>
 <text text-anchor="middle" x="615" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">_force_search.hpp</text>
@@ -158,7 +158,7 @@ var sectionId = 'dynsection-0';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="pair__geometry_8hpp.html" target="_top" xlink:title="Pair geometry shared by every neighbour&#45;search backend (spec §5, ADR 0008): the separation x_ij = x_i...">
+<g id="a_Node000008"><a xlink:href="pair__geometry_8hpp.html" target="_top" xlink:title="Pair geometry shared by every neighbour&#45;search backend: the separation x_ij = x_i − x_j,...">
 <polygon fill="white" stroke="#666666" points="244.5,-195 119.5,-195 119.5,-165 244.5,-165 244.5,-195"/>
 <text text-anchor="start" x="127.5" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">neighbour_search/pair</text>
 <text text-anchor="middle" x="182" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">_geometry.hpp</text>
@@ -177,7 +177,7 @@ var sectionId = 'dynsection-0';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store (spec §3, ADR 0003).">
+<g id="a_Node000013"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store.">
 <polygon fill="white" stroke="#666666" points="677.5,-189.5 552.5,-189.5 552.5,-170.5 677.5,-170.5 677.5,-189.5"/>
 <text text-anchor="middle" x="615" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">particles/particles.hpp</text>
 </a>
@@ -240,7 +240,7 @@ var sectionId = 'dynsection-0';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000010"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="465,-19 363,-19 363,0 465,0 465,-19"/>
 <text text-anchor="middle" x="414" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -258,7 +258,7 @@ var sectionId = 'dynsection-0';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000011"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="white" stroke="#666666" points="585.5,-74 466.5,-74 466.5,-55 585.5,-55 585.5,-74"/>
 <text text-anchor="middle" x="526" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>
@@ -438,7 +438,7 @@ var sectionId = 'dynsection-0';
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003).">
+<g id="a_Node000019"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store.">
 <polygon fill="white" stroke="#666666" points="830.5,-129 667.5,-129 667.5,-110 830.5,-110 830.5,-129"/>
 <text text-anchor="middle" x="749" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">particles/field_descriptors.hpp</text>
 </a>

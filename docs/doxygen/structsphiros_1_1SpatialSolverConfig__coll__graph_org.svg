@@ -6,7 +6,7 @@
 <!-- Title: sphiros::SpatialSolverConfig&lt; D &gt; Pages: 1 -->
 <svg width="1049pt" height="356pt"
  viewBox="0.00 0.00 1049.00 355.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 351.5)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 351.5)">
 <title>sphiros::SpatialSolverConfig&lt; D &gt;</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
@@ -268,7 +268,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="structsphiros_1_1Dissipation.html" target="_top" xlink:title="The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength a...">
+<g id="a_Node000013"><a xlink:href="structsphiros_1_1Dissipation.html" target="_top" xlink:title="The coefficients of the Price/Zisis artificial dissipation: α sets each term&#39;s strength and β the wei...">
 <polygon fill="white" stroke="#666666" points="701,-146 588,-146 588,-127 701,-127 701,-146"/>
 <text text-anchor="middle" x="644.5" y="-134" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::Dissipation</text>
 </a>

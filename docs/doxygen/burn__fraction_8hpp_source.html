@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: eos/burn_fraction.hpp Source File</title>
+<title>SPHIROS: eos/burn_fraction.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('burn__fraction
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The burn fraction of a detonation-products EOS (LS-DYNA&#39;s F₂, *MAT_HIGH_EXPLOSIVE_BURN): the</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// pressure is scaled by F = clamp((1 − V)/(1 − V_CJ), 0, 1) with V = ρ₀/ρ the relative volume, so the</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/// explosive takes up pressure as it is compressed and is fully burnt at the Chapman–Jouguet volume. It is</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/// stateless: F follows the current density, and an expanding Particle unburns (spec §4.1; ticket 18).</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/// stateless: F follows the current density, and an expanding Particle unburns.</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;Kokkos_Macros.hpp&gt;</span></div>
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('burn__fraction
 <div class="ttc" id="anamespacesphiros_html_a18545bb12a0d88c15970f7a5644ceac3"><div class="ttname"><a href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">sphiros::Real</a></div><div class="ttdeci">double Real</div><div class="ttdoc">The floating-point type of every field and formula (double).</div><div class="ttdef"><b>Definition</b> <a href="real_8hpp_source.html#l00008">real.hpp:8</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a843a28dfdc5b2d5463ba2a7b83fdec7c"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a843a28dfdc5b2d5463ba2a7b83fdec7c">sphiros::FieldId::rho</a></div><div class="ttdeci">@ rho</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a9e3669d19b675bd57058fd4664205d2a"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a9e3669d19b675bd57058fd4664205d2a">sphiros::FieldId::v</a></div><div class="ttdeci">@ v</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
 <div class="ttc" id="astructsphiros_1_1BurnFraction_html_a40059ef2214f7e1b763c7771e9365f20"><div class="ttname"><a href="structsphiros_1_1BurnFraction.html#a40059ef2214f7e1b763c7771e9365f20">sphiros::BurnFraction::floor</a></div><div class="ttdeci">Real floor</div><div class="ttdoc">the lowest F: 0, or 1 without a burn fraction</div><div class="ttdef"><b>Definition</b> <a href="#l00025">burn_fraction.hpp:25</a></div></div>
 <div class="ttc" id="astructsphiros_1_1BurnFraction_html_a4c0d9e941ca2acb0df4d5bffeeeb298e"><div class="ttname"><a href="structsphiros_1_1BurnFraction.html#a4c0d9e941ca2acb0df4d5bffeeeb298e">sphiros::BurnFraction::at</a></div><div class="ttdeci">BurnValue at(Real v, Real rho) const</div><div class="ttdoc">F and dF/dρ at relative volume v = ρ₀/ρ and density rho.</div><div class="ttdef"><b>Definition</b> <a href="#l00032">burn_fraction.hpp:32</a></div></div>
 <div class="ttc" id="astructsphiros_1_1BurnFraction_html_a51f6e4a4892ceeef7ee1fcfadf0fb3c0"><div class="ttname"><a href="structsphiros_1_1BurnFraction.html#a51f6e4a4892ceeef7ee1fcfadf0fb3c0">sphiros::BurnFraction::scale</a></div><div class="ttdeci">Real scale</div><div class="ttdoc">1/(1 − V_CJ), or 0 without a burn fraction</div><div class="ttdef"><b>Definition</b> <a href="#l00024">burn_fraction.hpp:24</a></div></div>

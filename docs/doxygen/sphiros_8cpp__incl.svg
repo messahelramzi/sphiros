@@ -265,7 +265,7 @@ var sectionId = 'dynsection-0';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,...">
+<g id="a_Node000014"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly...">
 <polygon fill="white" stroke="#666666" points="1745,-442.5 1623,-442.5 1623,-423.5 1745,-423.5 1745,-442.5"/>
 <text text-anchor="middle" x="1684" y="-430.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/checkpoint.hpp</text>
 </a>
@@ -283,7 +283,7 @@ var sectionId = 'dynsection-0';
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="decomposition_8hpp.html" target="_top" xlink:title="The one&#45;time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once,...">
+<g id="a_Node000023"><a xlink:href="decomposition_8hpp.html" target="_top" xlink:title="The one&#45;time partition: ownership is fixed, so this runs once, at start&#45;up and after a restart,...">
 <polygon fill="white" stroke="#666666" points="1940.5,-244.5 1799.5,-244.5 1799.5,-225.5 1940.5,-225.5 1940.5,-244.5"/>
 <text text-anchor="middle" x="1870" y="-232.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/decomposition.hpp</text>
 </a>
@@ -301,7 +301,7 @@ var sectionId = 'dynsection-0';
 <!-- Node36 -->
 <g id="Node000036" class="node">
 <title>Node36</title>
-<g id="a_Node000036"><a xlink:href="time__loop_8hpp.html" target="_top" xlink:title="The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un...">
+<g id="a_Node000036"><a xlink:href="time__loop_8hpp.html" target="_top" xlink:title="The Driver&#39;s time loop: cold start, then predict → evaluate → observe → update → drift until end_time...">
 <polygon fill="white" stroke="#666666" points="3484,-376.5 3366,-376.5 3366,-357.5 3484,-357.5 3484,-376.5"/>
 <text text-anchor="middle" x="3425" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/time_loop.hpp</text>
 </a>
@@ -319,7 +319,7 @@ var sectionId = 'dynsection-0';
 <!-- Node38 -->
 <g id="Node000038" class="node">
 <title>Node38</title>
-<g id="a_Node000038"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes (spec §10): the host&#45;side result of input::parse.">
+<g id="a_Node000038"><a xlink:href="simulation__input_8hpp.html" target="_top" xlink:title="What a validated input file describes: the host&#45;side result of input::parse.">
 <polygon fill="#fff0f0" stroke="red" points="3863.5,-310.5 3716.5,-310.5 3716.5,-291.5 3863.5,-291.5 3863.5,-310.5"/>
 <text text-anchor="middle" x="3790" y="-298.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/simulation_input.hpp</text>
 </a>
@@ -337,7 +337,7 @@ var sectionId = 'dynsection-0';
 <!-- Node69 -->
 <g id="Node000069" class="node">
 <title>Node69</title>
-<g id="a_Node000069"><a xlink:href="vtkhdf__reader_8hpp.html" target="_top" xlink:title="Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial&#45;Particle files and checkpoi...">
+<g id="a_Node000069"><a xlink:href="vtkhdf__reader_8hpp.html" target="_top" xlink:title="Reads the Particles of a VTKHDF UnstructuredGrid file: initial&#45;Particle files and checkpoints.">
 <polygon fill="white" stroke="#666666" points="883.5,-310.5 766.5,-310.5 766.5,-291.5 883.5,-291.5 883.5,-310.5"/>
 <text text-anchor="middle" x="825" y="-298.5" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_reader.hpp</text>
 </a>
@@ -355,7 +355,7 @@ var sectionId = 'dynsection-0';
 <!-- Node73 -->
 <g id="Node000073" class="node">
 <title>Node73</title>
-<g id="a_Node000073"><a xlink:href="vtkhdf__writer_8hpp.html" target="_top" xlink:title="VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell pe...">
+<g id="a_Node000073"><a xlink:href="vtkhdf__writer_8hpp.html" target="_top" xlink:title="VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per Particle,...">
 <polygon fill="white" stroke="#666666" points="1962,-184 1848,-184 1848,-165 1962,-165 1962,-184"/>
 <text text-anchor="middle" x="1905" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_writer.hpp</text>
 </a>
@@ -373,7 +373,7 @@ var sectionId = 'dynsection-0';
 <!-- Node74 -->
 <g id="Node000074" class="node">
 <title>Node74</title>
-<g id="a_Node000074"><a xlink:href="command__line_8hpp.html" target="_top" xlink:title="The command line (spec §10): sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;].">
+<g id="a_Node000074"><a xlink:href="command__line_8hpp.html" target="_top" xlink:title="The command line: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;].">
 <polygon fill="white" stroke="#666666" points="1309.5,-310.5 1168.5,-310.5 1168.5,-291.5 1309.5,-291.5 1309.5,-310.5"/>
 <text text-anchor="middle" x="1239" y="-298.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/command_line.hpp</text>
 </a>
@@ -391,7 +391,7 @@ var sectionId = 'dynsection-0';
 <!-- Node77 -->
 <g id="Node000077" class="node">
 <title>Node77</title>
-<g id="a_Node000077"><a xlink:href="output__observer_8hpp.html" target="_top" xlink:title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,...">
+<g id="a_Node000077"><a xlink:href="output__observer_8hpp.html" target="_top" xlink:title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;....">
 <polygon fill="white" stroke="#666666" points="2803,-442.5 2655,-442.5 2655,-423.5 2803,-423.5 2803,-442.5"/>
 <text text-anchor="middle" x="2729" y="-430.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/output_observer.hpp</text>
 </a>
@@ -409,7 +409,7 @@ var sectionId = 'dynsection-0';
 <!-- Node80 -->
 <g id="Node000080" class="node">
 <title>Node80</title>
-<g id="a_Node000080"><a xlink:href="solver__config_8hpp.html" target="_top" xlink:title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s...">
+<g id="a_Node000080"><a xlink:href="solver__config_8hpp.html" target="_top" xlink:title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,...">
 <polygon fill="white" stroke="#666666" points="4035,-442.5 3901,-442.5 3901,-423.5 4035,-423.5 4035,-442.5"/>
 <text text-anchor="middle" x="3968" y="-430.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/solver_config.hpp</text>
 </a>
@@ -427,7 +427,7 @@ var sectionId = 'dynsection-0';
 <!-- Node81 -->
 <g id="Node000081" class="node">
 <title>Node81</title>
-<g id="a_Node000081"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none.">
+<g id="a_Node000081"><a xlink:href="density__initialiser_8hpp.html" target="_top" xlink:title="The density initialiser: optional, at start&#45;up after the partition, default none.">
 <polygon fill="#fff0f0" stroke="red" points="4614.5,-382 4485.5,-382 4485.5,-352 4614.5,-352 4614.5,-382"/>
 <text text-anchor="start" x="4493.5" y="-370" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/density</text>
 <text text-anchor="middle" x="4550" y="-359" font-family="Helvetica,sans-Serif" font-size="10.00">_initialiser.hpp</text>
@@ -446,7 +446,7 @@ var sectionId = 'dynsection-0';
 <!-- Node95 -->
 <g id="Node000095" class="node">
 <title>Node95</title>
-<g id="a_Node000095"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ...">
+<g id="a_Node000095"><a xlink:href="spatial__solver_8hpp.html" target="_top" xlink:title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on...">
 <polygon fill="#fff0f0" stroke="red" points="4619,-316 4493,-316 4493,-286 4619,-286 4619,-316"/>
 <text text-anchor="start" x="4501" y="-304" font-family="Helvetica,sans-Serif" font-size="10.00">spatial_solvers/spatial</text>
 <text text-anchor="middle" x="4556" y="-293" font-family="Helvetica,sans-Serif" font-size="10.00">_solver.hpp</text>
@@ -465,7 +465,7 @@ var sectionId = 'dynsection-0';
 <!-- Node96 -->
 <g id="Node000096" class="node">
 <title>Node96</title>
-<g id="a_Node000096"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch (spec §4, ADR 0004): the one&#45;per&#45;Simulation choices of a validated input,...">
+<g id="a_Node000096"><a xlink:href="startup_8hpp.html" target="_top" xlink:title="The host start&#45;up switch: the one&#45;per&#45;Simulation choices of a validated input, dimension D,...">
 <polygon fill="white" stroke="#666666" points="5370,-376.5 5266,-376.5 5266,-357.5 5370,-357.5 5370,-376.5"/>
 <text text-anchor="middle" x="5318" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/startup.hpp</text>
 </a>
@@ -483,7 +483,7 @@ var sectionId = 'dynsection-0';
 <!-- Node102 -->
 <g id="Node000102" class="node">
 <title>Node102</title>
-<g id="a_Node000102"><a xlink:href="initial__particles_8hpp.html" target="_top" xlink:title="The initial Particles of a Simulation (spec §10, ADR 0010): lattice regions, then the Particles of a ...">
+<g id="a_Node000102"><a xlink:href="initial__particles_8hpp.html" target="_top" xlink:title="The initial Particles of a Simulation: lattice regions, then the Particles of a VTKHDF file,...">
 <polygon fill="white" stroke="#666666" points="2867,-376.5 2727,-376.5 2727,-357.5 2867,-357.5 2867,-376.5"/>
 <text text-anchor="middle" x="2797" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00">input/initial_particles.hpp</text>
 </a>
@@ -501,7 +501,7 @@ var sectionId = 'dynsection-0';
 <!-- Node103 -->
 <g id="Node000103" class="node">
 <title>Node103</title>
-<g id="a_Node000103"><a xlink:href="sort__by__part__and__cell_8hpp.html" target="_top" xlink:title="The one&#45;time sort of the Owned Particles by (Part, space&#45;filling&#45;curve cell) (spec §3): each Part bec...">
+<g id="a_Node000103"><a xlink:href="sort__by__part__and__cell_8hpp.html" target="_top" xlink:title="The one&#45;time sort of the Owned Particles by (Part, space&#45;filling&#45;curve cell): each Part becomes a con...">
 <polygon fill="white" stroke="#666666" points="3234,-250 3112,-250 3112,-220 3234,-220 3234,-250"/>
 <text text-anchor="start" x="3120" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00">particles/sort_by_part</text>
 <text text-anchor="middle" x="3173" y="-227" font-family="Helvetica,sans-Serif" font-size="10.00">_and_cell.hpp</text>
@@ -764,7 +764,7 @@ var sectionId = 'dynsection-0';
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000022"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="4070,-19 3968,-19 3968,0 4070,0 4070,-19"/>
 <text text-anchor="middle" x="4019" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -791,7 +791,7 @@ var sectionId = 'dynsection-0';
 <!-- Node28 -->
 <g id="Node000028" class="node">
 <title>Node28</title>
-<g id="a_Node000028"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store (spec §3, ADR 0003).">
+<g id="a_Node000028"><a xlink:href="particles_8hpp.html" target="_top" xlink:title="The single struct&#45;of&#45;arrays Particle store.">
 <polygon fill="white" stroke="#666666" points="3681.5,-184 3556.5,-184 3556.5,-165 3681.5,-165 3681.5,-184"/>
 <text text-anchor="middle" x="3619" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">particles/particles.hpp</text>
 </a>
@@ -809,7 +809,7 @@ var sectionId = 'dynsection-0';
 <!-- Node34 -->
 <g id="Node000034" class="node">
 <title>Node34</title>
-<g id="a_Node000034"><a xlink:href="prefix__directory_8hpp.html" target="_top" xlink:title="The directory of an output or checkpoint prefix (spec §10, §11), created by rank 0 at start&#45;up.">
+<g id="a_Node000034"><a xlink:href="prefix__directory_8hpp.html" target="_top" xlink:title="The directory of an output or checkpoint prefix, created by rank 0 at start&#45;up.">
 <polygon fill="#fff0f0" stroke="red" points="2444,-376.5 2300,-376.5 2300,-357.5 2444,-357.5 2444,-376.5"/>
 <text text-anchor="middle" x="2372" y="-364.5" font-family="Helvetica,sans-Serif" font-size="10.00">driver/prefix_directory.hpp</text>
 </a>
@@ -854,7 +854,7 @@ var sectionId = 'dynsection-0';
 <!-- Node71 -->
 <g id="Node000071" class="node">
 <title>Node71</title>
-<g id="a_Node000071"><a xlink:href="vtkhdf__staging_8hpp.html" target="_top" xlink:title="Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views: persiste...">
+<g id="a_Node000071"><a xlink:href="vtkhdf__staging_8hpp.html" target="_top" xlink:title="Host staging for VTKHDF output, temporary until PDI reads Kokkos Views: persistent host mirrors,...">
 <polygon fill="#fff0f0" stroke="red" points="2185,-244.5 2063,-244.5 2063,-225.5 2185,-225.5 2185,-244.5"/>
 <text text-anchor="middle" x="2124" y="-232.5" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_staging.hpp</text>
 </a>
@@ -1205,7 +1205,7 @@ var sectionId = 'dynsection-0';
 <!-- Node29 -->
 <g id="Node000029" class="node">
 <title>Node29</title>
-<g id="a_Node000029"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store (spec §3, ADR 0003).">
+<g id="a_Node000029"><a xlink:href="field__descriptors_8hpp.html" target="_top" xlink:title="Host&#45;side field descriptors of the Particle store.">
 <polygon fill="#fff0f0" stroke="red" points="2612.5,-129 2449.5,-129 2449.5,-110 2612.5,-110 2612.5,-129"/>
 <text text-anchor="middle" x="2531" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">particles/field_descriptors.hpp</text>
 </a>
@@ -1232,7 +1232,7 @@ var sectionId = 'dynsection-0';
 <!-- Node32 -->
 <g id="Node000032" class="node">
 <title>Node32</title>
-<g id="a_Node000032"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code (spec §3): D&#45;vectors, symmetric tensors in a...">
+<g id="a_Node000032"><a xlink:href="tensors_8hpp.html" target="_top" xlink:title="Small per&#45;point vector and tensor values for device code: D&#45;vectors, symmetric tensors in a fixed Voi...">
 <polygon fill="#fff0f0" stroke="red" points="4527.5,-74 4408.5,-74 4408.5,-55 4527.5,-55 4527.5,-74"/>
 <text text-anchor="middle" x="4468" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/tensors.hpp</text>
 </a>
@@ -1421,7 +1421,7 @@ var sectionId = 'dynsection-0';
 <!-- Node68 -->
 <g id="Node000068" class="node">
 <title>Node68</title>
-<g id="a_Node000068"><a xlink:href="leapfrog_8hpp.html" target="_top" xlink:title="Liu&#39;s leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt.">
+<g id="a_Node000068"><a xlink:href="leapfrog_8hpp.html" target="_top" xlink:title="Liu&#39;s leapfrog (Liu and Liu 2003), generalised to a variable dt.">
 <polygon fill="white" stroke="#666666" points="4066,-244.5 3904,-244.5 3904,-225.5 4066,-225.5 4066,-244.5"/>
 <text text-anchor="middle" x="3985" y="-232.5" font-family="Helvetica,sans-Serif" font-size="10.00">time_integrators/leapfrog.hpp</text>
 </a>
@@ -1502,7 +1502,7 @@ var sectionId = 'dynsection-0';
 <!-- Node40 -->
 <g id="Node000040" class="node">
 <title>Node40</title>
-<g id="a_Node000040"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator (spe...">
+<g id="a_Node000040"><a xlink:href="choices_8hpp.html" target="_top" xlink:title="One&#45;per&#45;Simulation choices that are template parameters of the Spatial solver and the integrator,...">
 <polygon fill="white" stroke="#666666" points="4566,-184 4446,-184 4446,-165 4566,-165 4566,-184"/>
 <text text-anchor="middle" x="4506" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">common/choices.hpp</text>
 </a>
@@ -1538,7 +1538,7 @@ var sectionId = 'dynsection-0';
 <!-- Node48 -->
 <g id="Node000048" class="node">
 <title>Node48</title>
-<g id="a_Node000048"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build (ADR 0004).">
+<g id="a_Node000048"><a xlink:href="eos__types_8hpp.html" target="_top" xlink:title="The closed list of EOS types in this build.">
 <polygon fill="#fff0f0" stroke="red" points="5104.5,-244.5 4997.5,-244.5 4997.5,-225.5 5104.5,-225.5 5104.5,-244.5"/>
 <text text-anchor="middle" x="5051" y="-232.5" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_types.hpp</text>
 </a>
@@ -1790,7 +1790,7 @@ var sectionId = 'dynsection-0';
 <!-- Node70 -->
 <g id="Node000070" class="node">
 <title>Node70</title>
-<g id="a_Node000070"><a xlink:href="point__cloud_8hpp.html" target="_top" xlink:title="Host arrays of Particles as a file holds them (ADR 0010): io reads a VTKHDF file into a PointCloud,...">
+<g id="a_Node000070"><a xlink:href="point__cloud_8hpp.html" target="_top" xlink:title="Host arrays of Particles as a file holds them: io reads a VTKHDF file into a PointCloud,...">
 <polygon fill="#fff0f0" stroke="red" points="919.5,-184 780.5,-184 780.5,-165 919.5,-165 919.5,-184"/>
 <text text-anchor="middle" x="850" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">particles/point_cloud.hpp</text>
 </a>
@@ -2429,7 +2429,7 @@ var sectionId = 'dynsection-0';
 <!-- Node82 -->
 <g id="Node000082" class="node">
 <title>Node82</title>
-<g id="a_Node000082"><a xlink:href="ghost__refresh_8hpp.html" target="_top" xlink:title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,...">
+<g id="a_Node000082"><a xlink:href="ghost__refresh_8hpp.html" target="_top" xlink:title="The ghost&#45;refresh seam: one entry point per halo point, with the providers run in a fixed order.">
 <polygon fill="#fff0f0" stroke="red" points="3886,-244.5 3746,-244.5 3746,-225.5 3886,-225.5 3886,-244.5"/>
 <text text-anchor="middle" x="3816" y="-232.5" font-family="Helvetica,sans-Serif" font-size="10.00">ghosts/ghost_refresh.hpp</text>
 </a>
@@ -2735,7 +2735,7 @@ var sectionId = 'dynsection-0';
 <!-- Node97 -->
 <g id="Node000097" class="node">
 <title>Node97</title>
-<g id="a_Node000097"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build (ADR 0004).">
+<g id="a_Node000097"><a xlink:href="kernel__types_8hpp.html" target="_top" xlink:title="The closed list of kernel types in this build.">
 <polygon fill="#fff0f0" stroke="red" points="5598,-310.5 5460,-310.5 5460,-291.5 5598,-291.5 5598,-310.5"/>
 <text text-anchor="middle" x="5529" y="-298.5" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_types.hpp</text>
 </a>

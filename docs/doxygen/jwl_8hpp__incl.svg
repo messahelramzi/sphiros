@@ -139,7 +139,7 @@ var sectionId = 'dynsection-0';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="eos__base_8hpp.html" target="_top" xlink:title="The EOS extension point (spec §4, §4.1; ADR 0002): per&#45;point device functions only.">
+<g id="a_Node000008"><a xlink:href="eos__base_8hpp.html" target="_top" xlink:title="The EOS extension point: per&#45;point device functions only.">
 <polygon fill="white" stroke="#666666" points="618.5,-129 514.5,-129 514.5,-110 618.5,-110 618.5,-129"/>
 <text text-anchor="middle" x="566.5" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">eos/eos_base.hpp</text>
 </a>
@@ -184,7 +184,7 @@ var sectionId = 'dynsection-0';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000007"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="485.5,-19 383.5,-19 383.5,0 485.5,0 485.5,-19"/>
 <text text-anchor="middle" x="434.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -265,7 +265,7 @@ var sectionId = 'dynsection-0';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b...">
+<g id="a_Node000011"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (DEV&#45;02): trivially copyable (captured by value),...">
 <polygon fill="white" stroke="#666666" points="796.5,-74 638.5,-74 638.5,-55 796.5,-55 796.5,-74"/>
 <text text-anchor="middle" x="717.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/extension_type.hpp</text>
 </a>
@@ -283,7 +283,7 @@ var sectionId = 'dynsection-0';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type (ADR 0004).">
+<g id="a_Node000013"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type.">
 <polygon fill="white" stroke="#666666" points="582.5,-74 462.5,-74 462.5,-55 582.5,-55 582.5,-74"/>
 <text text-anchor="middle" x="522.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/params.hpp</text>
 </a>

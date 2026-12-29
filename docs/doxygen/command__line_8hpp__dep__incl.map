@@ -1,5 +1,5 @@
 <map id="driver/command_line.hpp" name="driver/command_line.hpp">
-<area shape="rect" id="Node000001" title="The command line (spec §10): sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="5,5,193,31"/>
+<area shape="rect" id="Node000001" title="The command line: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="5,5,193,31"/>
 <area shape="rect" id="Node000002" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="51,79,147,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,44,102,79,97,79,97,44"/>
 </map>

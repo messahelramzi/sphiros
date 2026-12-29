@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial&#45;Particle files and checkpoi...">
+<g id="a_Node000001"><a xlink:title="Reads the Particles of a VTKHDF UnstructuredGrid file: initial&#45;Particle files and checkpoints.">
 <polygon fill="#999999" stroke="#666666" points="208.5,-129 91.5,-129 91.5,-110 208.5,-110 208.5,-129"/>
 <text text-anchor="middle" x="150" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_reader.hpp</text>
 </a>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,...">
+<g id="a_Node000002"><a xlink:href="checkpoint_8hpp.html" target="_top" xlink:title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly...">
 <polygon fill="white" stroke="#666666" points="122,-74 0,-74 0,-55 122,-55 122,-74"/>
 <text text-anchor="middle" x="61" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">driver/checkpoint.hpp</text>
 </a>
@@ -67,7 +67,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="vtkhdf__reader_8cpp.html" target="_top" xlink:title="VTKHDF reading through the HDF5 C API (ADR 0010).">
+<g id="a_Node000004"><a xlink:href="vtkhdf__reader_8cpp.html" target="_top" xlink:title="VTKHDF reading through the HDF5 C API.">
 <polygon fill="white" stroke="#666666" points="294,-74 178,-74 178,-55 294,-55 294,-74"/>
 <text text-anchor="middle" x="236" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">io/vtkhdf_reader.cpp</text>
 </a>

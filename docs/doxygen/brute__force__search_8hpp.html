@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: neighbour_search/brute_force_search.hpp File Reference</title>
+<title>SPHIROS: neighbour_search/brute_force_search.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('brute__force__
 </div><!--header-->
 <div class="contents">
 
-<p>O(N²) neighbour search behind the same seam as BVHSearch (spec §4.6, §5): the test reference and a fallback for tiny problems.  
+<p>O(N²) neighbour search behind the same seam as BVHSearch: the test reference and a fallback for tiny problems.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
 <code>#include &lt;climits&gt;</code><br />
@@ -150,7 +150,7 @@ Namespaces</h2></td></tr>
 <tr class="memitem:sphiros_3A_3Adetail" id="r_sphiros_3A_3Adetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros_1_1detail.html">sphiros::detail</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>O(N²) neighbour search behind the same seam as BVHSearch (spec §4.6, §5): the test reference and a fallback for tiny problems. </p>
+<div class="textblock"><p>O(N²) neighbour search behind the same seam as BVHSearch: the test reference and a fallback for tiny problems. </p>
 <p>Each Owned Particle checks every Particle, Owned and Ghost. </p>
 
 <p class="definition">Definition in file <a class="el" href="brute__force__search_8hpp_source.html">brute_force_search.hpp</a>.</p>

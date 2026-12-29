@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: material_models/material_model_types.hpp Source File</title>
+<title>SPHIROS: material_models/material_model_types.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('material__mode
 </div><!--header-->
 <div class="contents">
 <a href="material__model__types_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The closed list of material-model types in this build (ADR 0004). To add a type: write its class,</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The closed list of material-model types in this build. To add a type: write its class,</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// satisfying MaterialModelType, and add it here. Its index in the list is its tag.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
@@ -217,9 +217,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('material__mode
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>}  <span class="comment">// namespace sphiros</span></div>
 <div class="ttc" id="aclasssphiros_1_1TypeTable_html"><div class="ttname"><a href="classsphiros_1_1TypeTable.html">sphiros::TypeTable</a></div><div class="ttdoc">Instance tables for every type of List, SPHIROS_TYPE_CAPACITY instances each by default.</div><div class="ttdef"><b>Definition</b> <a href="type__table_8hpp_source.html#l00106">type_table.hpp:106</a></div></div>
-<div class="ttc" id="aconceptsphiros_1_1MaterialModelType_html"><div class="ttname"><a href="conceptsphiros_1_1MaterialModelType.html">sphiros::MaterialModelType</a></div><div class="ttdoc">Requirements on every entry of the material-model type list (DEV-02, DEV-04; ADR 0004).</div><div class="ttdef"><b>Definition</b> <a href="material__model__base_8hpp_source.html#l00085">material_model_base.hpp:85</a></div></div>
+<div class="ttc" id="aconceptsphiros_1_1MaterialModelType_html"><div class="ttname"><a href="conceptsphiros_1_1MaterialModelType.html">sphiros::MaterialModelType</a></div><div class="ttdoc">Requirements on every entry of the material-model type list (DEV-02, DEV-04).</div><div class="ttdef"><b>Definition</b> <a href="material__model__base_8hpp_source.html#l00085">material_model_base.hpp:85</a></div></div>
 <div class="ttc" id="ainviscid_8hpp_html"><div class="ttname"><a href="inviscid_8hpp.html">inviscid.hpp</a></div><div class="ttdoc">Inviscid (Euler) material model: σ = −pI, so σ_dev = 0, nothing evolves and nothing is projected.</div></div>
-<div class="ttc" id="amaterial__model__base_8hpp_html"><div class="ttname"><a href="material__model__base_8hpp.html">material_model_base.hpp</a></div><div class="ttdoc">The material-model extension point (spec §4.2, ticket 18): per-point device functions only,...</div></div>
+<div class="ttc" id="amaterial__model__base_8hpp_html"><div class="ttname"><a href="material__model__base_8hpp.html">material_model_base.hpp</a></div><div class="ttdoc">The material-model extension point: per-point device functions only, called by the Spatial solver&#39;s s...</div></div>
 <div class="ttc" id="anamespacesphiros_1_1detail_html"><div class="ttname"><a href="namespacesphiros_1_1detail.html">sphiros::detail</a></div><div class="ttdef"><b>Definition</b> <a href="periodic_8hpp_source.html#l00031">periodic.hpp:31</a></div></div>
 <div class="ttc" id="anamespacesphiros_html"><div class="ttname"><a href="namespacesphiros.html">sphiros</a></div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00007">choices.hpp:7</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a058520913667d0e3116db00e4b35a33d"><div class="ttname"><a href="namespacesphiros.html#a058520913667d0e3116db00e4b35a33d">sphiros::effectiveSoundSpeed</a></div><div class="ttdeci">Real effectiveSoundSpeed(const MaterialModelTable &amp;table, TypeRef ref, Real c_eos, Real rho)</div><div class="ttdoc">Signal speed of the material-model instance ref at one point.</div><div class="ttdef"><b>Definition</b> <a href="#l00070">material_model_types.hpp:70</a></div></div>
@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('material__mode
 <div class="ttc" id="anamespacesphiros_html_af4569f96a4476492ecae2f076b17fe7e"><div class="ttname"><a href="namespacesphiros.html#af4569f96a4476492ecae2f076b17fe7e">sphiros::MaterialModelTypes</a></div><div class="ttdeci">MaterialModelTypeList&lt; Inviscid, Newtonian &gt; MaterialModelTypes</div><div class="ttdoc">Every material model of this build; a model&#39;s index here is its tag.</div><div class="ttdef"><b>Definition</b> <a href="#l00023">material_model_types.hpp:23</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a843a28dfdc5b2d5463ba2a7b83fdec7c"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a843a28dfdc5b2d5463ba2a7b83fdec7c">sphiros::FieldId::rho</a></div><div class="ttdeci">@ rho</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64abee6d7f7c54594d47e6496331c3b8b63"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64abee6d7f7c54594d47e6496331c3b8b63">sphiros::FieldId::grad_v</a></div><div class="ttdeci">@ grad_v</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
-<div class="ttc" id="anewtonian_8hpp_html"><div class="ttname"><a href="newtonian_8hpp.html">newtonian.hpp</a></div><div class="ttdoc">Newtonian viscous fluid (ticket 19): σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v...</div></div>
+<div class="ttc" id="anewtonian_8hpp_html"><div class="ttname"><a href="newtonian_8hpp.html">newtonian.hpp</a></div><div class="ttdoc">Newtonian viscous fluid: σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v.</div></div>
 <div class="ttc" id="astructsphiros_1_1MaterialState_html"><div class="ttname"><a href="structsphiros_1_1MaterialState.html">sphiros::MaterialState</a></div><div class="ttdoc">The per-Particle state a material model reads: density, EOS pressure, evolved deviatoric stress s (ze...</div><div class="ttdef"><b>Definition</b> <a href="material__model__base_8hpp_source.html#l00023">material_model_base.hpp:23</a></div></div>
 <div class="ttc" id="astructsphiros_1_1TypeList_html"><div class="ttname"><a href="structsphiros_1_1TypeList.html">sphiros::TypeList</a></div><div class="ttdoc">A closed list of types, known at compile time; a type&#39;s index in it is its tag.</div><div class="ttdef"><b>Definition</b> <a href="type__list_8hpp_source.html#l00013">type_list.hpp:13</a></div></div>
 <div class="ttc" id="astructsphiros_1_1TypeRef_html"><div class="ttname"><a href="structsphiros_1_1TypeRef.html">sphiros::TypeRef</a></div><div class="ttdoc">One instance in a TypeTable: the type&#39;s tag in its list, and its slot in that type&#39;s table.</div><div class="ttdef"><b>Definition</b> <a href="type__table_8hpp_source.html#l00024">type_table.hpp:24</a></div></div>
@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('material__mode
 <div class="ttc" id="astructsphiros_1_1detail_1_1KinematicViscosity_html"><div class="ttname"><a href="structsphiros_1_1detail_1_1KinematicViscosity.html">sphiros::detail::KinematicViscosity</a></div><div class="ttdoc">The visitor that asks a material model instance for its kinematic viscosity.</div><div class="ttdef"><b>Definition</b> <a href="#l00052">material_model_types.hpp:52</a></div></div>
 <div class="ttc" id="astructsphiros_1_1detail_1_1KinematicViscosity_html_a3274e56704881fd2b310a7748c86369a"><div class="ttname"><a href="structsphiros_1_1detail_1_1KinematicViscosity.html#a3274e56704881fd2b310a7748c86369a">sphiros::detail::KinematicViscosity::rho</a></div><div class="ttdeci">Real rho</div><div class="ttdoc">density</div><div class="ttdef"><b>Definition</b> <a href="#l00053">material_model_types.hpp:53</a></div></div>
 <div class="ttc" id="astructsphiros_1_1detail_1_1KinematicViscosity_html_a35a825f042cbea05ebe5fff8400a95ae"><div class="ttname"><a href="structsphiros_1_1detail_1_1KinematicViscosity.html#a35a825f042cbea05ebe5fff8400a95ae">sphiros::detail::KinematicViscosity::operator()</a></div><div class="ttdeci">Real operator()(const Model &amp;model) const</div><div class="ttdoc">ν of model at density rho.</div><div class="ttdef"><b>Definition</b> <a href="#l00056">material_model_types.hpp:56</a></div></div>
-<div class="ttc" id="atype__list_8hpp_html"><div class="ttname"><a href="type__list_8hpp.html">type_list.hpp</a></div><div class="ttdoc">Closed compile-time type lists (ADR 0004).</div></div>
+<div class="ttc" id="atype__list_8hpp_html"><div class="ttname"><a href="type__list_8hpp.html">type_list.hpp</a></div><div class="ttdoc">Closed compile-time type lists.</div></div>
 <div class="ttc" id="atype__table_8hpp_html"><div class="ttname"><a href="type__table_8hpp.html">type_table.hpp</a></div><div class="ttdoc">Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS,...</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -8,7 +8,7 @@
 <area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="700,98,666,103,533,111,414,112,413,106,533,105,665,97,699,93"/>
 <area shape="rect" id="Node000003" href="$classsphiros_1_1SpatialSolver.html#a6e4f2c4949c55c8c65ae918e33b5b20a" title="The stages of computeRates; Gradient adds ∇v (passes A and 6), stage 7 and pass B&#39;s stress terms." alt="" coords="242,5,405,45"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="447,28,405,28,405,23,447,23"/>
-<area shape="rect" id="Node000004" href="$classsphiros_1_1SpatialSolver.html#a3986678f40baccbb91a0952a2e87a2d3" title="One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,..." alt="" coords="14,5,177,45"/>
+<area shape="rect" id="Node000004" href="$classsphiros_1_1SpatialSolver.html#a3986678f40baccbb91a0952a2e87a2d3" title="One rate evaluation at the current state: writes h, p, c, Ω and the rates dρ/dt, dv/dt,..." alt="" coords="14,5,177,45"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="228,28,177,28,177,23,228,23"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="459,91,414,97,413,92,458,86"/>
 <area shape="rect" id="Node000007" href="$namespaceanonymous__namespace_02sphiros_8cpp_03.html#adf0d776b565aa8ef81d9ab644e95ad21" title="Runs startUp on every rank and agrees on the outcome of the start&#45;up, so all ranks fail together (no ..." alt="" coords="5,87,185,127"/>

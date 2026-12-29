@@ -4,13 +4,13 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,42,176,80,173,76,215,38"/>
 <area shape="rect" id="Node000015" href="$jwl__isentropic_8hpp.html" title="JWL along the Chapman–Jouguet isentrope: p = F·(A e^{−R₁V} + B e^{−R₂V} + C V^{−(1+ω)}..." alt="" coords="235,79,401,104"/>
 <area shape="poly" id="edge7_Node000001_Node000015" title=" " alt="" coords="264,38,307,76,303,80,260,42"/>
-<area shape="rect" id="Node000003" href="$eos__types_8hpp.html" title="The closed list of EOS types in this build (ADR 0004)." alt="" coords="168,152,311,177"/>
+<area shape="rect" id="Node000003" href="$eos__types_8hpp.html" title="The closed list of EOS types in this build." alt="" coords="168,152,311,177"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="186,111,228,150,225,154,183,115"/>
-<area shape="rect" id="Node000004" href="$simulation__input_8hpp.html" title="What a validated input file describes (spec §10): the host&#45;side result of input::parse." alt="" coords="5,233,201,258"/>
+<area shape="rect" id="Node000004" href="$simulation__input_8hpp.html" title="What a validated input file describes: the host&#45;side result of input::parse." alt="" coords="5,233,201,258"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="209,187,125,235,122,230,206,182"/>
-<area shape="rect" id="Node000013" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="213,313,385,353"/>
+<area shape="rect" id="Node000013" href="$density__initialiser_8hpp.html" title="The density initialiser: optional, at start&#45;up after the partition, default none." alt="" coords="213,313,385,353"/>
 <area shape="poly" id="edge4_Node000003_Node000013" title=" " alt="" coords="247,191,267,264,291,312,286,314,262,266,242,192"/>
-<area shape="rect" id="Node000014" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="277,225,445,265"/>
+<area shape="rect" id="Node000014" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on..." alt="" coords="277,225,445,265"/>
 <area shape="poly" id="edge5_Node000003_Node000014" title=" " alt="" coords="270,183,333,223,330,227,267,187"/>
 <area shape="poly" id="edge6_Node000014_Node000013" title=" " alt="" coords="341,278,315,315,311,312,337,275"/>
 <area shape="poly" id="edge8_Node000015_Node000003" title=" " alt="" coords="297,115,254,154,250,150,293,111"/>

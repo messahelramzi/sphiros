@@ -1,5 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
 <area shape="rect" id="Node000000" href="$structsphiros_1_1EOSBase.html" title=" " alt="" coords="5,5,232,45"/>
-<area shape="rect" id="Node000001" href="$structsphiros_1_1WaterPhaseChange.html" title="Water as liquid, liquid–vapour mixture at saturation, or vapour (build ticket 20),..." alt="" coords="280,13,483,38"/>
+<area shape="rect" id="Node000001" href="$structsphiros_1_1WaterPhaseChange.html" title="Water as liquid, liquid–vapour mixture at saturation, or vapour, SI units." alt="" coords="280,13,483,38"/>
 <area shape="poly" id="edge12_Node000000_Node000001" title=" " alt="" coords="246,23,280,23,280,28,246,28"/>
 </map>

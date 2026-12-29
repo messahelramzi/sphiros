@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/input/parse.cpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/input/parse.cpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">96.3&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">90.7&nbsp;%</td>
@@ -69,7 +69,7 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010). Unknown keys, missing required</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// Strict YAML parsing of the input schema. Unknown keys, missing required</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// keys, unknown type names and dangling references are errors naming the file, the entry and the key.</span>
 <span id="L4"><span class="lineNum">       4</span>              : /// Extension types are parsed generically from their `name` and `params` declarations.</span>
 <span id="L5"><span class="lineNum">       5</span>              : #include &lt;yaml-cpp/yaml.h&gt;</span>
@@ -470,7 +470,7 @@
 <span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">          18 :         checkKeys(kv.second, sub, {&quot;part&quot;, &quot;mass&quot;});</span></span>
 <span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">          20 :         if (f.part_map.count(id)) fail(entry + &quot;.part_map&quot;, std::to_string(id), &quot;duplicate file Part id&quot;);</span></span>
 <span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">          17 :         const FilePart fp{partId(kv.second, sub, &quot;part&quot;), positive(kv.second, sub, &quot;mass&quot;)};</span></span>
-<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">          17 :         for (const auto&amp; [other_id, other] : f.part_map)  // the mass is constant per Part (ADR 0010)</span></span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">          17 :         for (const auto&amp; [other_id, other] : f.part_map)  // the mass is constant per Part</span></span>
 <span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">           2 :             if (other.part_id == fp.part_id &amp;&amp; other.mass != fp.mass)</span></span>
 <span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">           7 :                 fail(sub, &quot;mass&quot;, &quot;differs from the mass of file id &quot; + std::to_string(other_id) + &quot; for the same Part&quot;);</span></span>
 <span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">          15 :         f.part_map[id] = fp;</span></span>
@@ -598,7 +598,7 @@
 <span id="L528"><span class="lineNum">     528</span> <span class="tlaGNC">         364 :         for (const PeriodicAxis&amp; a : s.periodic)</span></span>
 <span id="L529"><span class="lineNum">     529</span> <span class="tlaGNC">           2 :             if (std::abs(plane.normal[a.axis]) &gt; 1e-12)</span></span>
 <span id="L530"><span class="lineNum">     530</span> <span class="tlaGNC">           4 :                 fail(e, &quot;normal&quot;, std::string(&quot;crosses the periodic axis &quot;) + kAxis[a.axis]);</span></span>
-<span id="L531"><span class="lineNum">     531</span>              :         // Mirror images need pairwise orthogonal or parallel planes (spec §8); normals are unit here.</span>
+<span id="L531"><span class="lineNum">     531</span>              :         // Mirror images need pairwise orthogonal or parallel planes; normals are unit here.</span>
 <span id="L532"><span class="lineNum">     532</span> <span class="tlaGNC">         751 :         for (std::size_t j = 0; j &lt; s.mirror_planes.size(); ++j) {</span></span>
 <span id="L533"><span class="lineNum">     533</span>              :             Real c = 0;</span>
 <span id="L534"><span class="lineNum">     534</span> <span class="tlaGNC">        1097 :             for (std::size_t k = 0; k &lt; plane.normal.size(); ++k) c += plane.normal[k] * s.mirror_planes[j].normal[k];</span></span>
@@ -638,7 +638,7 @@
 <span id="L568"><span class="lineNum">     568</span> <span class="tlaGNC">         627 :             out.fields.push_back(d-&gt;id);</span></span>
 <span id="L569"><span class="lineNum">     569</span> <span class="tlaGNC">         757 :         }</span></span>
 <span id="L570"><span class="lineNum">     570</span> <span class="tlaGNC">         128 :     } else {</span></span>
-<span id="L571"><span class="lineNum">     571</span>              :         // Default: every selectable evolved and derived field of the core group (spec §10).</span>
+<span id="L571"><span class="lineNum">     571</span>              :         // Default: every selectable evolved and derived field of the core group.</span>
 <span id="L572"><span class="lineNum">     572</span> <span class="tlaGNC">          26 :         for (const auto&amp; fd : kFieldDescriptors)</span></span>
 <span id="L573"><span class="lineNum">     573</span> <span class="tlaGNC">          25 :             if ((fd.field_class == FieldClass::Evolved || fd.field_class == FieldClass::Derived) &amp;&amp;</span></span>
 <span id="L574"><span class="lineNum">     574</span> <span class="tlaGNC">          14 :                 fd.output == OutputFlag::Selectable &amp;&amp; fd.group == FieldGroup::Core)</span></span>

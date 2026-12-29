@@ -1,4 +1,4 @@
-Extending SPHiros
+Extending SPHIROS
 =================
 
 Adding an equation of state

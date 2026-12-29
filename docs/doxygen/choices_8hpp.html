@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: common/choices.hpp File Reference</title>
+<title>SPHIROS: common/choices.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('choices_8hpp.h
 </div><!--header-->
 <div class="contents">
 
-<p>One-per-Simulation choices that are template parameters of the Spatial solver and the integrator (spec §4), and the per-plane mirror rule: <span class="tt">input</span> parses them, the start-up dispatch turns them into template arguments, and the device-side modules use them without including <span class="tt">input</span>.  
+<p>One-per-Simulation choices that are template parameters of the Spatial solver and the integrator, and the per-plane mirror rule: <span class="tt">input</span> parses them, the start-up dispatch turns them into template arguments, and the device-side modules use them without including <span class="tt">input</span>.  
 <a href="#details">More...</a></p>
 <div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
@@ -140,21 +140,21 @@ Enumerations</h2></td></tr>
 , <a class="el" href="namespacesphiros.html#a856520db8397d2ceb713739fcf5b25e1ad90ccffa01275a7a7795fb6d1274e75f">sphiros::mass</a>
 , <a class="el" href="namespacesphiros.html#a856520db8397d2ceb713739fcf5b25e1a210ab9e731c9c36c2c38db15c28a8d1c">sphiros::volume</a>
  }</td></tr>
-<tr class="memdesc:a856520db8397d2ceb713739fcf5b25e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The compressible formulation's discretisation (spec §4.4): it selects the matched density equation, momentum equation and Ω mass factor together.  <a href="namespacesphiros.html#a856520db8397d2ceb713739fcf5b25e1">More...</a><br /></td></tr>
+<tr class="memdesc:a856520db8397d2ceb713739fcf5b25e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The compressible formulation's discretisation: it selects the matched density equation, momentum equation and Ω mass factor together.  <a href="namespacesphiros.html#a856520db8397d2ceb713739fcf5b25e1">More...</a><br /></td></tr>
 <tr class="memitem:a322b60cd90d501a9a7388fa44f121c49" id="r_a322b60cd90d501a9a7388fa44f121c49"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros.html#a322b60cd90d501a9a7388fa44f121c49">sphiros::Integrator</a> { <a class="el" href="namespacesphiros.html#a322b60cd90d501a9a7388fa44f121c49ac85d9c5794e00cdadfb8dd824b26a11e">sphiros::leapfrog</a>
  }</td></tr>
-<tr class="memdesc:a322b60cd90d501a9a7388fa44f121c49"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time integrator (spec §4.5).  <a href="namespacesphiros.html#a322b60cd90d501a9a7388fa44f121c49">More...</a><br /></td></tr>
+<tr class="memdesc:a322b60cd90d501a9a7388fa44f121c49"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time integrator.  <a href="namespacesphiros.html#a322b60cd90d501a9a7388fa44f121c49">More...</a><br /></td></tr>
 <tr class="memitem:aacdd5905e32a7d0960f21b39305b6ad6" id="r_aacdd5905e32a7d0960f21b39305b6ad6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6">sphiros::ProjectionMode</a> { <a class="el" href="namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6a59a9f87755ec523b0db73207fc8362df">sphiros::predict</a>
 , <a class="el" href="namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6a3ac340832f29c11538fbe2d6f75e8bcc">sphiros::update</a>
  }</td></tr>
-<tr class="memdesc:aacdd5905e32a7d0960f21b39305b6ad6"><td class="mdescLeft">&#160;</td><td class="mdescRight">When the integrator calls project(): after the predictor (clamp only), or after the update (clamp and increment history) (spec §6.2, ticket 18).  <a href="namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6">More...</a><br /></td></tr>
+<tr class="memdesc:aacdd5905e32a7d0960f21b39305b6ad6"><td class="mdescLeft">&#160;</td><td class="mdescRight">When the integrator calls project(): after the predictor (clamp only), or after the update (clamp and increment history).  <a href="namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6">More...</a><br /></td></tr>
 <tr class="memitem:a4a24ede14ea7d70e138e23b91141a5d5" id="r_a4a24ede14ea7d70e138e23b91141a5d5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros.html#a4a24ede14ea7d70e138e23b91141a5d5">sphiros::MirrorType</a> { <a class="el" href="namespacesphiros.html#a4a24ede14ea7d70e138e23b91141a5d5a3daec8dea85232fa2baef18aeb2334d8">sphiros::slip</a>
 , <a class="el" href="namespacesphiros.html#a4a24ede14ea7d70e138e23b91141a5d5a37f8bf33853e0a8c55c5fd2a26f9ffc0">sphiros::stick</a>
  }</td></tr>
-<tr class="memdesc:a4a24ede14ea7d70e138e23b91141a5d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">A mirror plane's velocity rule (spec §8): slip reflects the normal velocity, stick sets v_g = −v.  <a href="namespacesphiros.html#a4a24ede14ea7d70e138e23b91141a5d5">More...</a><br /></td></tr>
+<tr class="memdesc:a4a24ede14ea7d70e138e23b91141a5d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">A mirror plane's velocity rule: slip reflects the normal velocity, stick sets v_g = −v.  <a href="namespacesphiros.html#a4a24ede14ea7d70e138e23b91141a5d5">More...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>One-per-Simulation choices that are template parameters of the Spatial solver and the integrator (spec §4), and the per-plane mirror rule: <span class="tt">input</span> parses them, the start-up dispatch turns them into template arguments, and the device-side modules use them without including <span class="tt">input</span>. </p>
+<div class="textblock"><p>One-per-Simulation choices that are template parameters of the Spatial solver and the integrator, and the per-plane mirror rule: <span class="tt">input</span> parses them, the start-up dispatch turns them into template arguments, and the device-side modules use them without including <span class="tt">input</span>. </p>
 
 <p class="definition">Definition in file <a class="el" href="choices_8hpp_source.html">choices.hpp</a>.</p>
 </div></div><!-- contents -->

@@ -14,6 +14,6 @@
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="492,249,454,284,408,316,383,328,381,323,405,311,451,279,489,245"/>
 <area shape="rect" id="Node000009" href="$classsphiros_1_1PeriodicGhosts.html#ab5f51c3e8c424c63277f0cd351206759" title="Halo point 2: Ω (and ∇v) of every image from its source, unchanged." alt="" coords="224,389,399,429"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="507,251,468,316,440,350,408,379,388,391,385,387,405,375,437,346,463,313,502,248"/>
-<area shape="rect" id="Node000007" href="$classsphiros_1_1SpatialSolver.html#a3986678f40baccbb91a0952a2e87a2d3" title="One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,..." alt="" coords="5,261,168,301"/>
+<area shape="rect" id="Node000007" href="$classsphiros_1_1SpatialSolver.html#a3986678f40baccbb91a0952a2e87a2d3" title="One rate evaluation at the current state: writes h, p, c, Ω and the rates dρ/dt, dv/dt,..." alt="" coords="5,261,168,301"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="216,284,168,284,168,279,216,279"/>
 </map>

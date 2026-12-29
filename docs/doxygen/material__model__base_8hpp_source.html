@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: material_models/material_model_base.hpp Source File</title>
+<title>SPHIROS: material_models/material_model_base.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('material__mode
 </div><!--header-->
 <div class="contents">
 <a href="material__model__base_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The material-model extension point (spec §4.2, ticket 18): per-point device functions only, called by</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// The material-model extension point: per-point device functions only, called by</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// the Spatial solver&#39;s stage 7 and pass B (DEV-03). σ = −pI + σ_dev; the model supplies σ_dev.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('material__mode
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>     });</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>}  <span class="comment">// namespace detail</span></div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment"></span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment">/// Requirements on every entry of the material-model type list (DEV-02, DEV-04; ADR 0004).</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment">/// Requirements on every entry of the material-model type list (DEV-02, DEV-04).</span></div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> T&gt;</div>
 <div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="conceptsphiros_1_1MaterialModelType.html">   85</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptsphiros_1_1MaterialModelType.html">MaterialModelType</a> = <a class="code hl_concept" href="conceptsphiros_1_1ExtensionType.html">ExtensionType&lt;T, MaterialModelBase&gt;</a> &amp;&amp; <span class="keyword">requires</span>(<span class="keyword">const</span> T&amp; m, <a class="code hl_typedef" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> c_eos, <a class="code hl_typedef" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> <a class="code hl_enumvalue" href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a843a28dfdc5b2d5463ba2a7b83fdec7c">rho</a>) {</div>
@@ -229,11 +229,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('material__mode
 </div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>}  <span class="comment">// namespace sphiros</span></div>
-<div class="ttc" id="achoices_8hpp_html"><div class="ttname"><a href="choices_8hpp.html">choices.hpp</a></div><div class="ttdoc">One-per-Simulation choices that are template parameters of the Spatial solver and the integrator (spe...</div></div>
+<div class="ttc" id="achoices_8hpp_html"><div class="ttname"><a href="choices_8hpp.html">choices.hpp</a></div><div class="ttdoc">One-per-Simulation choices that are template parameters of the Spatial solver and the integrator,...</div></div>
 <div class="ttc" id="aconceptsphiros_1_1ExtensionType_html"><div class="ttname"><a href="conceptsphiros_1_1ExtensionType.html">sphiros::ExtensionType</a></div><div class="ttdoc">The requirements every extension type (an EOS, a kernel, a material model) meets, Base being its fami...</div><div class="ttdef"><b>Definition</b> <a href="extension__type_8hpp_source.html#l00020">extension_type.hpp:20</a></div></div>
-<div class="ttc" id="aconceptsphiros_1_1MaterialModelType_html"><div class="ttname"><a href="conceptsphiros_1_1MaterialModelType.html">sphiros::MaterialModelType</a></div><div class="ttdoc">Requirements on every entry of the material-model type list (DEV-02, DEV-04; ADR 0004).</div><div class="ttdef"><b>Definition</b> <a href="#l00085">material_model_base.hpp:85</a></div></div>
+<div class="ttc" id="aconceptsphiros_1_1MaterialModelType_html"><div class="ttname"><a href="conceptsphiros_1_1MaterialModelType.html">sphiros::MaterialModelType</a></div><div class="ttdoc">Requirements on every entry of the material-model type list (DEV-02, DEV-04).</div><div class="ttdef"><b>Definition</b> <a href="#l00085">material_model_base.hpp:85</a></div></div>
 <div class="ttc" id="aconceptsphiros_1_1detail_1_1MaterialModelInD_html"><div class="ttname"><a href="conceptsphiros_1_1detail_1_1MaterialModelInD.html">sphiros::detail::MaterialModelInD</a></div><div class="ttdoc">What a material model provides in dimension D.</div><div class="ttdef"><b>Definition</b> <a href="#l00074">material_model_base.hpp:74</a></div></div>
-<div class="ttc" id="aextension__type_8hpp_html"><div class="ttname"><a href="extension__type_8hpp.html">extension_type.hpp</a></div><div class="ttdoc">Requirements shared by every extension-type family (ADR 0004; DEV-02): trivially copyable (captured b...</div></div>
+<div class="ttc" id="aextension__type_8hpp_html"><div class="ttname"><a href="extension__type_8hpp.html">extension_type.hpp</a></div><div class="ttdoc">Requirements shared by every extension-type family (DEV-02): trivially copyable (captured by value),...</div></div>
 <div class="ttc" id="anamespacesphiros_html"><div class="ttname"><a href="namespacesphiros.html">sphiros</a></div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00007">choices.hpp:7</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a18545bb12a0d88c15970f7a5644ceac3"><div class="ttname"><a href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">sphiros::Real</a></div><div class="ttdeci">double Real</div><div class="ttdoc">The floating-point type of every field and formula (double).</div><div class="ttdef"><b>Definition</b> <a href="real_8hpp_source.html#l00008">real.hpp:8</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a62f3001756dff829f6a57a9e5c475bb7"><div class="ttname"><a href="namespacesphiros.html#a62f3001756dff829f6a57a9e5c475bb7">sphiros::Tensor</a></div><div class="ttdeci">Kokkos::Array&lt; Real, D *D &gt; Tensor</div><div class="ttdoc">Full D×D tensor, row-major: t[a * D + b] = T_ab.</div><div class="ttdef"><b>Definition</b> <a href="tensors_8hpp_source.html#l00025">tensors.hpp:25</a></div></div>
@@ -242,8 +242,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('material__mode
 <div class="ttc" id="anamespacesphiros_html_aacdd5905e32a7d0960f21b39305b6ad6a3ac340832f29c11538fbe2d6f75e8bcc"><div class="ttname"><a href="namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6a3ac340832f29c11538fbe2d6f75e8bcc">sphiros::ProjectionMode::update</a></div><div class="ttdeci">@ update</div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00018">choices.hpp:18</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a843a28dfdc5b2d5463ba2a7b83fdec7c"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a843a28dfdc5b2d5463ba2a7b83fdec7c">sphiros::FieldId::rho</a></div><div class="ttdeci">@ rho</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64abee6d7f7c54594d47e6496331c3b8b63"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64abee6d7f7c54594d47e6496331c3b8b63">sphiros::FieldId::grad_v</a></div><div class="ttdeci">@ grad_v</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
-<div class="ttc" id="aparams_8hpp_html"><div class="ttname"><a href="params_8hpp.html">params.hpp</a></div><div class="ttdoc">Named scalar parameters of an extension type (ADR 0004).</div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
+<div class="ttc" id="aparams_8hpp_html"><div class="ttname"><a href="params_8hpp.html">params.hpp</a></div><div class="ttdoc">Named scalar parameters of an extension type.</div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
 <div class="ttc" id="astructsphiros_1_1MaterialModelBase_html"><div class="ttname"><a href="structsphiros_1_1MaterialModelBase.html">sphiros::MaterialModelBase</a></div><div class="ttdoc">CRTP base of every material model: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06).</div><div class="ttdef"><b>Definition</b> <a href="#l00032">material_model_base.hpp:32</a></div></div>
 <div class="ttc" id="astructsphiros_1_1MaterialModelBase_html_a38525ddb5efc0be24a536536ddbaaefa"><div class="ttname"><a href="structsphiros_1_1MaterialModelBase.html#a38525ddb5efc0be24a536536ddbaaefa">sphiros::MaterialModelBase::effectiveSoundSpeed</a></div><div class="ttdeci">Real effectiveSoundSpeed(Real c_eos, Real rho) const</div><div class="ttdoc">Signal speed for the CFL estimate and v_sig; c_eos unless Impl defines effectiveSoundSpeedImpl (a sol...</div><div class="ttdef"><b>Definition</b> <a href="#l00050">material_model_base.hpp:50</a></div></div>
 <div class="ttc" id="astructsphiros_1_1MaterialModelBase_html_a4ee8b8b4b4eeaf444d1577e2335ee6ba"><div class="ttname"><a href="structsphiros_1_1MaterialModelBase.html#a4ee8b8b4b4eeaf444d1577e2335ee6ba">sphiros::MaterialModelBase::impl</a></div><div class="ttdeci">const Impl &amp; impl() const</div><div class="ttdoc">The derived type (CRTP).</div><div class="ttdef"><b>Definition</b> <a href="#l00067">material_model_base.hpp:67</a></div></div>
@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('material__mode
 <div class="ttc" id="astructsphiros_1_1MaterialState_html_a13d3b70e008c83d17a1d877c6297c000"><div class="ttname"><a href="structsphiros_1_1MaterialState.html#a13d3b70e008c83d17a1d877c6297c000">sphiros::MaterialState::rho</a></div><div class="ttdeci">Real rho</div><div class="ttdoc">density</div><div class="ttdef"><b>Definition</b> <a href="#l00024">material_model_base.hpp:24</a></div></div>
 <div class="ttc" id="astructsphiros_1_1MaterialState_html_a6d8fc746cd93d5ab51e38ac1781b14fb"><div class="ttname"><a href="structsphiros_1_1MaterialState.html#a6d8fc746cd93d5ab51e38ac1781b14fb">sphiros::MaterialState::s</a></div><div class="ttdeci">SymTensor&lt; D &gt; s</div><div class="ttdoc">the evolved deviatoric stress</div><div class="ttdef"><b>Definition</b> <a href="#l00026">material_model_base.hpp:26</a></div></div>
 <div class="ttc" id="astructsphiros_1_1MaterialState_html_a7455cfec3af491af1149e7f8ccc54b04"><div class="ttname"><a href="structsphiros_1_1MaterialState.html#a7455cfec3af491af1149e7f8ccc54b04">sphiros::MaterialState::p</a></div><div class="ttdeci">Real p</div><div class="ttdoc">the EOS pressure</div><div class="ttdef"><b>Definition</b> <a href="#l00025">material_model_base.hpp:25</a></div></div>
-<div class="ttc" id="atensors_8hpp_html"><div class="ttname"><a href="tensors_8hpp.html">tensors.hpp</a></div><div class="ttdoc">Small per-point vector and tensor values for device code (spec §3): D-vectors, symmetric tensors in a...</div></div>
+<div class="ttc" id="atensors_8hpp_html"><div class="ttname"><a href="tensors_8hpp.html">tensors.hpp</a></div><div class="ttdoc">Small per-point vector and tensor values for device code: D-vectors, symmetric tensors in a fixed Voi...</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

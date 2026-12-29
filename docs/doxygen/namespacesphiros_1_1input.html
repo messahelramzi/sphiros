@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: sphiros::input Namespace Reference</title>
+<title>SPHIROS: sphiros::input Namespace Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -130,19 +130,19 @@ Classes</h2></td></tr>
 <tr class="memitem:CheckpointConfig" id="r_CheckpointConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1CheckpointConfig.html">CheckpointConfig</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">checkpoint</span> section.  <a href="structsphiros_1_1input_1_1CheckpointConfig.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Dissipation" id="r_Dissipation"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1Dissipation.html">Dissipation</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term's strength and β the weight of the compression in its signal velocity.  <a href="structsphiros_1_1input_1_1Dissipation.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The coefficients of the Price/Zisis artificial dissipation: α sets each term's strength and β the weight of the compression in its signal velocity.  <a href="structsphiros_1_1input_1_1Dissipation.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Every" id="r_Every"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1Every.html">Every</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exactly one of steps and time.  <a href="structsphiros_1_1input_1_1Every.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FilePart" id="r_FilePart"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1FilePart.html">FilePart</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Part of a VTKHDF initial-Particle file (ADR 0010): its constant mass.  <a href="structsphiros_1_1input_1_1FilePart.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Part of a VTKHDF initial-Particle file: its constant mass.  <a href="structsphiros_1_1input_1_1FilePart.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FileSource" id="r_FileSource"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1FileSource.html">FileSource</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A VTKHDF initial-Particle file (ADR 0010).  <a href="structsphiros_1_1input_1_1FileSource.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A VTKHDF initial-Particle file.  <a href="structsphiros_1_1input_1_1FileSource.html#details">More...</a><br /></td></tr>
 <tr class="memitem:InitialDensity" id="r_InitialDensity"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1InitialDensity.html">InitialDensity</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">solver.initial_density</span>.  <a href="structsphiros_1_1input_1_1InitialDensity.html#details">More...</a><br /></td></tr>
 <tr class="memitem:InputError" id="r_InputError"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classsphiros_1_1input_1_1InputError.html">InputError</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A start-up error in the input. The message names the file, the entry and the key (spec §10).  <a href="classsphiros_1_1input_1_1InputError.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A start-up error in the input. The message names the file, the entry and the key.  <a href="classsphiros_1_1input_1_1InputError.html#details">More...</a><br /></td></tr>
 <tr class="memitem:LatticeRegion" id="r_LatticeRegion"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1LatticeRegion.html">LatticeRegion</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One lattice region: <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> at the cell centres lo + (i + ½)·spacing of a box (spec §10).  <a href="structsphiros_1_1input_1_1LatticeRegion.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One lattice region: <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> at the cell centres lo + (i + ½)·spacing of a box.  <a href="structsphiros_1_1input_1_1LatticeRegion.html#details">More...</a><br /></td></tr>
 <tr class="memitem:MirrorPlane" id="r_MirrorPlane"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1MirrorPlane.html">MirrorPlane</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One entry of <span class="tt">boundaries.mirror_planes</span>.  <a href="structsphiros_1_1input_1_1MirrorPlane.html#details">More...</a><br /></td></tr>
 <tr class="memitem:OutputConfig" id="r_OutputConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsphiros_1_1input_1_1OutputConfig.html">OutputConfig</a></td></tr>
@@ -168,7 +168,7 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ac43e803e400a44272c772e0d3712123b" id="r_ac43e803e400a44272c772e0d3712123b"><td class="memItemLeft"><a class="el" href="structsphiros_1_1ParticleOptions.html">ParticleOptions</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac43e803e400a44272c772e0d3712123b">particleOptions</a> (const <a class="el" href="structsphiros_1_1input_1_1SimulationInput.html">SimulationInput</a> &amp;in)</td></tr>
-<tr class="memdesc:ac43e803e400a44272c772e0d3712123b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional field groups the Parts' material models need (spec §3), and the thermo group when the output selects temperature or void_fraction and some Part's EOS knows them (<a class="el" href="structsphiros_1_1WaterPhaseChange.html" title="Water as liquid, liquid–vapour mixture at saturation, or vapour (build ticket 20),...">WaterPhaseChange</a>): never allocated to hold zeros.  <br /></td></tr>
+<tr class="memdesc:ac43e803e400a44272c772e0d3712123b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional field groups the Parts' material models need, and the thermo group when the output selects temperature or void_fraction and some Part's EOS knows them (<a class="el" href="structsphiros_1_1WaterPhaseChange.html" title="Water as liquid, liquid–vapour mixture at saturation, or vapour, SI units.">WaterPhaseChange</a>): never allocated to hold zeros.  <br /></td></tr>
 <tr class="memitem:a9e19485bf38b1aa23f633dfdada14639" id="r_a9e19485bf38b1aa23f633dfdada14639"><td class="memTemplParams" colspan="2">template&lt;int D&gt; </td></tr>
 <tr class="memitem:a9e19485bf38b1aa23f633dfdada14639 template"><td class="memItemLeft"><a class="el" href="classsphiros_1_1Particles.html">Particles</a>&lt; D &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9e19485bf38b1aa23f633dfdada14639">buildParticles</a> (const <a class="el" href="structsphiros_1_1input_1_1SimulationInput.html">SimulationInput</a> &amp;in, const <a class="el" href="structsphiros_1_1PointCloud.html">PointCloud</a> *file)</td></tr>
 <tr class="memdesc:a9e19485bf38b1aa23f633dfdada14639"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds the initial <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> from the lattice regions and, when the input names one, the file (<span class="tt">file</span> must then be the <a class="el" href="structsphiros_1_1PointCloud.html" title="Particles on the host as a VTKHDF file holds them: coordinates and named point-data arrays,...">PointCloud</a> read from in.file_source-&gt;path).  <br /></td></tr>
@@ -231,7 +231,7 @@ template&lt;int D&gt; </div>
 </div><div class="memdoc">
 
 <p>Builds the initial <a class="el" href="classsphiros_1_1Particles.html" title="One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...">Particles</a> from the lattice regions and, when the input names one, the file (<span class="tt">file</span> must then be the <a class="el" href="structsphiros_1_1PointCloud.html" title="Particles on the host as a VTKHDF file holds them: coordinates and named point-data arrays,...">PointCloud</a> read from in.file_source-&gt;path). </p>
-<p>Throws <a class="el" href="classsphiros_1_1input_1_1InputError.html" title="A start-up error in the input. The message names the file, the entry and the key (spec §10).">InputError</a> when the file does not match the input: a missing array, an unmapped Part id, or coordinates outside dimension D. </p>
+<p>Throws <a class="el" href="classsphiros_1_1input_1_1InputError.html" title="A start-up error in the input. The message names the file, the entry and the key.">InputError</a> when the file does not match the input: a missing array, an unmapped Part id, or coordinates outside dimension D. </p>
 
 <p class="definition">Definition at line <a class="el" href="initial__particles_8hpp_source.html#l00080">80</a> of file <a class="el" href="initial__particles_8hpp_source.html">initial_particles.hpp</a>.</p>
 
@@ -346,7 +346,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Optional field groups the Parts' material models need (spec §3), and the thermo group when the output selects temperature or void_fraction and some Part's EOS knows them (<a class="el" href="structsphiros_1_1WaterPhaseChange.html" title="Water as liquid, liquid–vapour mixture at saturation, or vapour (build ticket 20),...">WaterPhaseChange</a>): never allocated to hold zeros. </p>
+<p>Optional field groups the Parts' material models need, and the thermo group when the output selects temperature or void_fraction and some Part's EOS knows them (<a class="el" href="structsphiros_1_1WaterPhaseChange.html" title="Water as liquid, liquid–vapour mixture at saturation, or vapour, SI units.">WaterPhaseChange</a>): never allocated to hold zeros. </p>
 <p>The output writer leaves the two fields out otherwise. </p>
 
 <p class="definition">Definition at line <a class="el" href="initial__particles_8hpp_source.html#l00062">62</a> of file <a class="el" href="initial__particles_8hpp_source.html">initial_particles.hpp</a>.</p>

@@ -6,12 +6,13 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>One-dimensional shock tubes &mdash; SPHiros documentation</title>
+  <title>One-dimensional shock tubes &mdash; SPHIROS documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
-      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=fd215c22" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=a6ce0dd1" />
 
   
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=01f34227"></script>
@@ -32,8 +33,9 @@
 
           
           
-          <a href="../index.html" class="icon icon-home">
-            SPHiros
+          <a href="../index.html">
+            
+              <img src="../_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -108,6 +110,15 @@
 <p class="caption" role="heading"><span class="caption-text">Theory</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/sph.html">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/sph.html#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../theory/equations.html">Governing equations and their discretisation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#the-euler-equations">The Euler equations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../theory/equations.html#equations-of-state">Equations of state</a></li>
@@ -197,10 +208,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#a-step">A step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#files">Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#decisions">Decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHIROS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
@@ -234,21 +244,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#ci">CI</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../developer/decisions.html">Architecture decision records</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/glossary.html">Glossary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHiros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHIROS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/contributing.html">Contributing to Sphiros</a><ul>
@@ -357,6 +354,11 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -365,7 +367,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">SPHiros</a>
+          <a href="../index.html">SPHIROS</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -388,7 +390,8 @@
 <p>Eight Riemann problems: six two-material shock tubes (cases 01–03: air–air, water–water and
 water–air; cases 04–06: a detonation-products explosive against air, Tait water and Grüneisen water),
 hot water pulled apart until it cavitates (case 07, a ladder of 1000 to 8000 Particles), and
-<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code> itself. Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
+<code class="docutils literal notranslate"><span class="pre">examples/sod.yaml</span></code> itself. Cases 01–07 are the reference Fortran code’s <a class="reference internal" href="../references.html#mz2020-validation" id="id1"><span>[MZ2020-validation]</span></a>
+(<a class="reference internal" href="../references.html#reference-fortran-code"><span class="std std-ref">The reference Fortran code</span></a>). Each runs on a ladder of 400, 800, 1600 and 3200 Particles (sod.yaml:
 450 to 3600, its own layout with every spacing divided by 2, 4, 8), with slip walls at both ends.
 The cases and the gates are in <code class="docutils literal notranslate"><span class="pre">tests/validation/cases_1d.py</span></code> and <code class="docutils literal notranslate"><span class="pre">test_gates_1d.py</span></code>. Every
 gated run, with each discretisation, starts with the initial density smoothing
@@ -442,18 +445,18 @@ CFL 0.3. Equal Particle masses, so the left side has eight times as many Particl
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id1">
+<figure class="align-default" id="id2">
 <a class="reference internal image-reference" href="../_images/sod_ladder_profiles.svg"><img alt="../_images/sod_ladder_profiles.svg" src="../_images/sod_ladder_profiles.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Sod at t = 0.2 at 450, 900, 1800 and 3600 Particles against the exact solution.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+<p><span class="caption-text">Sod at t = 0.2 at 450, 900, 1800 and 3600 Particles against the exact solution.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id2">
+<figure class="align-default" id="id3">
 <a class="reference internal image-reference" href="../_images/order_sod.svg"><img alt="../_images/order_sod.svg" src="../_images/order_sod.svg" style="width: 60%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L1 against N. Solid lines are gated (ρ, p); the dashed grey line is order 0.5.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+<p><span class="caption-text">L1 against N. Solid lines are gated (ρ, p); the dashed grey line is order 0.5.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
@@ -505,18 +508,18 @@ contact) and the run blows up; halving keeps the 400 rung’s 0.08.</p>
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id3">
+<figure class="align-default" id="id4">
 <a class="reference internal image-reference" href="../_images/01_air_air_profiles.svg"><img alt="../_images/01_air_air_profiles.svg" src="../_images/01_air_air_profiles.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 01 at t = 0.2, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 01 at t = 0.2, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id4">
+<figure class="align-default" id="id5">
 <a class="reference internal image-reference" href="../_images/order_01_air_air.svg"><img alt="../_images/order_01_air_air.svg" src="../_images/order_01_air_air.svg" style="width: 60%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>The density converges slowly at the contact (order 0.51, falling from rung to rung): the mass jump
@@ -568,18 +571,18 @@ with equal spacing leaves a density blip there, the classic SPH contact error.</
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id5">
+<figure class="align-default" id="id6">
 <a class="reference internal image-reference" href="../_images/02_water_water_profiles.svg"><img alt="../_images/02_water_water_profiles.svg" src="../_images/02_water_water_profiles.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 02 at t = 0.01, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 02 at t = 0.01, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id6">
+<figure class="align-default" id="id7">
 <a class="reference internal image-reference" href="../_images/order_02_water_water.svg"><img alt="../_images/order_02_water_water.svg" src="../_images/order_02_water_water.svg" style="width: 60%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
@@ -630,24 +633,24 @@ material interface; t = 2.29e-4; CFL 0.3.</p>
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id7">
+<figure class="align-default" id="id8">
 <a class="reference internal image-reference" href="../_images/03_water_air_profiles.svg"><img alt="../_images/03_water_air_profiles.svg" src="../_images/03_water_air_profiles.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 03 at t = 2.29e-4, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 03 at t = 2.29e-4, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id8">
+<figure class="align-default" id="id9">
 <a class="reference internal image-reference" href="../_images/order_03_water_air.svg"><img alt="../_images/order_03_water_air.svg" src="../_images/order_03_water_air.svg" style="width: 60%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
 <section id="case-04-explosiveair">
 <h2>Case 04: explosive–air<a class="headerlink" href="#case-04-explosiveair" title="Link to this heading"></a></h2>
-<p>TNT detonation products (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>, the reference code’s parameters in g, cm, s: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1.63,
+<p>TNT detonation products (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>, the reference Fortran code’s parameters in g, cm, s: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1.63,
 A = 5.484e12, B = 9.375e10 dyn/cm², <img class="math" src="../_images/math/63c79260d29558d5c3a395f2900a180083dd7f53.svg" alt="R_1" style="vertical-align: -3px"/> = 4.94, <img class="math" src="../_images/math/e728c022b42a6a0d8d11f13d0b0c9de81284100b.svg" alt="R_2" style="vertical-align: -3px"/> = 1.21, ω = 0.28) at ρ = 1.63,
 u = 4.2181595e10 erg/g (p = 7.78e10 dyn/cm², 0.078 Mbar) in [0, 200] cm, against air (γ = 1.4,
 ρ = 1.2e-3, p = 1e6 dyn/cm²) in [200, 400] cm: a density ratio of 1358 and a pressure ratio of 78 000;
@@ -696,24 +699,24 @@ with CFL 0.3 they overshoot by orders of magnitude in the first steps and the ru
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id9">
+<figure class="align-default" id="id10">
 <a class="reference internal image-reference" href="../_images/04_explosive_air_profiles.svg"><img alt="../_images/04_explosive_air_profiles.svg" src="../_images/04_explosive_air_profiles.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 04 at t = 3e-4 s, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 04 at t = 3e-4 s, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id10">
+<figure class="align-default" id="id11">
 <a class="reference internal image-reference" href="../_images/order_04_explosive_air.svg"><img alt="../_images/order_04_explosive_air.svg" src="../_images/order_04_explosive_air.svg" style="width: 60%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
 <section id="case-05-explosivewater-tait">
 <h2>Case 05: explosive–water (Tait)<a class="headerlink" href="#case-05-explosivewater-tait" title="Link to this heading"></a></h2>
-<p>The reference code’s case 05 (<code class="docutils literal notranslate"><span class="pre">examples/explosive_water.yaml</span></code> at 400 Particles): the TNT of case 04
+<p>The reference Fortran code’s case 05 (<code class="docutils literal notranslate"><span class="pre">examples/explosive_water.yaml</span></code> at 400 Particles): the TNT of case 04
 against water at rest (<code class="docutils literal notranslate"><span class="pre">Tait</span></code>: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1, B = 3.31e9 dyn/cm², γ = 7.15, A = 1e6 dyn/cm²,
 <img class="math" src="../_images/math/317519d2ec7ccacd6d116f9afb2cee709894ba83.svg" alt="p_\text{cutoff}" style="vertical-align: -3px"/> = 220.2726 dyn/cm²) at ρ = 1, u = 0; t = 4e-4 s; CFL 0.3. Tait is barotropic, so
 the water’s u evolves but its pressure follows ρ alone.</p>
@@ -759,29 +762,29 @@ the water’s u evolves but its pressure follows ρ alone.</p>
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id11">
+<figure class="align-default" id="id12">
 <a class="reference internal image-reference" href="../_images/05_explosive_water_tait_profiles.svg"><img alt="../_images/05_explosive_water_tait_profiles.svg" src="../_images/05_explosive_water_tait_profiles.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 05 at t = 4e-4 s, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 05 at t = 4e-4 s, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id12">
+<figure class="align-default" id="id13">
 <a class="reference internal image-reference" href="../_images/order_05_explosive_water_tait.svg"><img alt="../_images/order_05_explosive_water_tait.svg" src="../_images/order_05_explosive_water_tait.svg" style="width: 60%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
 <section id="case-06-explosivewater-miegruneisen">
 <h2>Case 06: explosive–water (Mie–Grüneisen)<a class="headerlink" href="#case-06-explosivewater-miegruneisen" title="Link to this heading"></a></h2>
-<p>The reference code’s case 06, in g, cm, µs (pressures in Mbar): an explosive (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>,
+<p>The reference Fortran code’s case 06, in g, cm, µs (pressures in Mbar): an explosive (<code class="docutils literal notranslate"><span class="pre">JWL</span></code>,
 <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1.7, A = 5.4094, B = 0.093726 Mbar, <img class="math" src="../_images/math/63c79260d29558d5c3a395f2900a180083dd7f53.svg" alt="R_1" style="vertical-align: -3px"/> = 4.5, <img class="math" src="../_images/math/e728c022b42a6a0d8d11f13d0b0c9de81284100b.svg" alt="R_2" style="vertical-align: -3px"/> = 1.1, ω = 0.35) at
 ρ = 1.7 with <img class="math" src="../_images/math/a2604909bdeb513c99740e964d8e2a40162529c9.svg" alt="\rho_0 u" style="vertical-align: -3px"/> = 0.08 Mbar in [0, 200] cm, against water (<code class="docutils literal notranslate"><span class="pre">MieGruneisen</span></code>,
 <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1, <img class="math" src="../_images/math/94000293727447fcd5795272b1e3b79df9a523f4.svg" alt="c_0" style="vertical-align: -3px"/> = 0.1484 cm/µs, <img class="math" src="../_images/math/95ab11137d0b6d56f9af9452b7f49e26149010a8.svg" alt="\gamma_0" style="vertical-align: -3px"/> = 0.11, <img class="math" src="../_images/math/ff72dfc227e041bd65172422d196f3612765a42f.svg" alt="S_1" style="vertical-align: -3px"/> = 1.979, a = 3) at ρ = 1,
 u = 0, p = 0 in [200, 400] cm; t = 350 µs; CFL 0.3.</p>
-<p>The end times of cases 04–06 are not the reference code’s: each is about three quarters of the time
+<p>The end times of cases 04–06 are not the reference Fortran code’s: each is about three quarters of the time
 the fastest wave takes to reach a wall (5.2e-4 s, 4.1e-4 s and 459 µs), so the exact solution of the
 Riemann problem still holds at t_end.</p>
 <table class="sphiros-numbers docutils align-default">
@@ -826,24 +829,24 @@ Riemann problem still holds at t_end.</p>
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id13">
+<figure class="align-default" id="id14">
 <a class="reference internal image-reference" href="../_images/06_explosive_water_gruneisen_profiles.svg"><img alt="../_images/06_explosive_water_gruneisen_profiles.svg" src="../_images/06_explosive_water_gruneisen_profiles.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 06 at t = 350 µs, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 06 at t = 350 µs, at 400, 800, 1600 and 3200 Particles.</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id14">
+<figure class="align-default" id="id15">
 <a class="reference internal image-reference" href="../_images/order_06_explosive_water_gruneisen.svg"><img alt="../_images/order_06_explosive_water_gruneisen.svg" src="../_images/order_06_explosive_water_gruneisen.svg" style="width: 60%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
 <section id="case-07-water-cavitation">
 <h2>Case 07: water cavitation<a class="headerlink" href="#case-07-water-cavitation" title="Link to this heading"></a></h2>
-<p>Hot water (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>, the reference’s parameters) at 550 K, compressed to
+<p>Hot water (<code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code>, the default parameters) at 550 K, compressed to
 <img class="math" src="../_images/math/eb2088f96ac60effee9373f6de4a2f0d63bb8946.svg" alt="p = p_\text{sat} + 1" style="vertical-align: -3px"/> MPa (ρ = 756.27 kg/m³, u = 1.1595e6 J/kg), fills [−1, 1] m; the left
 half moves at −10 m/s, the right half at +10 m/s. Each side rarefies: a liquid fan at
 <img class="math" src="../_images/math/6ff06300f919bb8978e760ae504e0912fc7ed9fe.svg" alt="c_l" style="vertical-align: -3px"/> ≈ 1820 m/s down to <img class="math" src="../_images/math/0c2d05b43b00079b4b28969e012b53e968c6fedf.svg" alt="p_\text{sat}" style="vertical-align: -3px"/>, then a narrow fan into the liquid–vapour
@@ -897,18 +900,18 @@ fan’s ±0.73 m), because the mixture’s sound speed is 36 times below the liq
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id15">
+<figure class="align-default" id="id16">
 <a class="reference internal image-reference" href="../_images/07_water_cavitation_profiles.svg"><img alt="../_images/07_water_cavitation_profiles.svg" src="../_images/07_water_cavitation_profiles.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 07 at t = 4e-4 s in <img class="math" src="../_images/math/a8d5a96b6bacbf211b9659104fe170e8694c148c.svg" alt="|x| \le 0.05" style="vertical-align: -4px"/> m, at 1000, 2000, 4000 and 8000 Particles.</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 07 at t = 4e-4 s in <img class="math" src="../_images/math/a8d5a96b6bacbf211b9659104fe170e8694c148c.svg" alt="|x| \le 0.05" style="vertical-align: -4px"/> m, at 1000, 2000, 4000 and 8000 Particles.</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id16">
+<figure class="align-default" id="id17">
 <a class="reference internal image-reference" href="../_images/order_07_water_cavitation.svg"><img alt="../_images/order_07_water_cavitation.svg" src="../_images/order_07_water_cavitation.svg" style="width: 60%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+<p><span class="caption-text">L1 against N.</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>The cavity forms at every rung: its void fraction is 0.146 at 1000 Particles and 0.157 at 2000
@@ -1003,18 +1006,18 @@ rung and its observed orders, and the figures each one’s profiles (the figures
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id17">
+<figure class="align-default" id="id18">
 <a class="reference internal image-reference" href="../_images/sod_ladder_profiles_mass.svg"><img alt="../_images/sod_ladder_profiles_mass.svg" src="../_images/sod_ladder_profiles_mass.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Sod with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+<p><span class="caption-text">Sod with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id18">
+<figure class="align-default" id="id19">
 <a class="reference internal image-reference" href="../_images/sod_ladder_profiles_volume.svg"><img alt="../_images/sod_ladder_profiles_volume.svg" src="../_images/sod_ladder_profiles_volume.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Sod with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+<p><span class="caption-text">Sod with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p class="rubric">Case 01: air–air (masses 8:1 across the contact)</p>
@@ -1073,18 +1076,18 @@ rung and its observed orders, and the figures each one’s profiles (the figures
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id19">
+<figure class="align-default" id="id20">
 <a class="reference internal image-reference" href="../_images/01_air_air_profiles_mass.svg"><img alt="../_images/01_air_air_profiles_mass.svg" src="../_images/01_air_air_profiles_mass.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 01 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 01 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id20">
+<figure class="align-default" id="id21">
 <a class="reference internal image-reference" href="../_images/01_air_air_profiles_volume.svg"><img alt="../_images/01_air_air_profiles_volume.svg" src="../_images/01_air_air_profiles_volume.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 01 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 01 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id21" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p class="rubric">Case 02: water–water (equal masses)</p>
@@ -1143,18 +1146,18 @@ rung and its observed orders, and the figures each one’s profiles (the figures
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id21">
+<figure class="align-default" id="id22">
 <a class="reference internal image-reference" href="../_images/02_water_water_profiles_mass.svg"><img alt="../_images/02_water_water_profiles_mass.svg" src="../_images/02_water_water_profiles_mass.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 02 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id21" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 02 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id22" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id22">
+<figure class="align-default" id="id23">
 <a class="reference internal image-reference" href="../_images/02_water_water_profiles_volume.svg"><img alt="../_images/02_water_water_profiles_volume.svg" src="../_images/02_water_water_profiles_volume.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 02 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id22" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 02 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id23" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p class="rubric">Case 03: water–air (masses 20:1)</p>
@@ -1213,18 +1216,18 @@ rung and its observed orders, and the figures each one’s profiles (the figures
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id23">
+<figure class="align-default" id="id24">
 <a class="reference internal image-reference" href="../_images/03_water_air_profiles_mass.svg"><img alt="../_images/03_water_air_profiles_mass.svg" src="../_images/03_water_air_profiles_mass.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 03 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id23" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 03 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id24" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id24">
+<figure class="align-default" id="id25">
 <a class="reference internal image-reference" href="../_images/03_water_air_profiles_volume.svg"><img alt="../_images/03_water_air_profiles_volume.svg" src="../_images/03_water_air_profiles_volume.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 03 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id24" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 03 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id25" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p class="rubric">Case 04: explosive–air (masses 1358:1)</p>
@@ -1283,18 +1286,18 @@ rung and its observed orders, and the figures each one’s profiles (the figures
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id25">
+<figure class="align-default" id="id26">
 <a class="reference internal image-reference" href="../_images/04_explosive_air_profiles_mass.svg"><img alt="../_images/04_explosive_air_profiles_mass.svg" src="../_images/04_explosive_air_profiles_mass.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 04 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id25" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 04 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id26" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id26">
+<figure class="align-default" id="id27">
 <a class="reference internal image-reference" href="../_images/04_explosive_air_profiles_volume.svg"><img alt="../_images/04_explosive_air_profiles_volume.svg" src="../_images/04_explosive_air_profiles_volume.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 04 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id26" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 04 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id27" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p class="rubric">Case 05: explosive–water, Tait (masses 1.63:1)</p>
@@ -1353,18 +1356,18 @@ rung and its observed orders, and the figures each one’s profiles (the figures
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id27">
+<figure class="align-default" id="id28">
 <a class="reference internal image-reference" href="../_images/05_explosive_water_tait_profiles_mass.svg"><img alt="../_images/05_explosive_water_tait_profiles_mass.svg" src="../_images/05_explosive_water_tait_profiles_mass.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 05 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id27" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 05 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id28" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id28">
+<figure class="align-default" id="id29">
 <a class="reference internal image-reference" href="../_images/05_explosive_water_tait_profiles_volume.svg"><img alt="../_images/05_explosive_water_tait_profiles_volume.svg" src="../_images/05_explosive_water_tait_profiles_volume.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 05 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id28" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 05 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id29" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p class="rubric">Case 06: explosive–water, Mie–Grüneisen (masses 1.7:1)</p>
@@ -1423,18 +1426,18 @@ rung and its observed orders, and the figures each one’s profiles (the figures
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id29">
+<figure class="align-default" id="id30">
 <a class="reference internal image-reference" href="../_images/06_explosive_water_gruneisen_profiles_mass.svg"><img alt="../_images/06_explosive_water_gruneisen_profiles_mass.svg" src="../_images/06_explosive_water_gruneisen_profiles_mass.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 06 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id29" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 06 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id30" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id30">
+<figure class="align-default" id="id31">
 <a class="reference internal image-reference" href="../_images/06_explosive_water_gruneisen_profiles_volume.svg"><img alt="../_images/06_explosive_water_gruneisen_profiles_volume.svg" src="../_images/06_explosive_water_gruneisen_profiles_volume.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 06 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id30" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 06 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id31" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p class="rubric">Case 07: water cavitation (equal masses)</p>
@@ -1493,18 +1496,18 @@ rung and its observed orders, and the figures each one’s profiles (the figures
 </tr>
 </tbody>
 </table>
-<figure class="align-default" id="id31">
+<figure class="align-default" id="id32">
 <a class="reference internal image-reference" href="../_images/07_water_cavitation_profiles_mass.svg"><img alt="../_images/07_water_cavitation_profiles_mass.svg" src="../_images/07_water_cavitation_profiles_mass.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 07 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id31" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 07 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">mass</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id32" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id32">
+<figure class="align-default" id="id33">
 <a class="reference internal image-reference" href="../_images/07_water_cavitation_profiles_volume.svg"><img alt="../_images/07_water_cavitation_profiles_volume.svg" src="../_images/07_water_cavitation_profiles_volume.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Case 07 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id32" title="Link to this image"></a></p>
+<p><span class="caption-text">Case 07 with <code class="docutils literal notranslate"><span class="pre">discretisation:</span> <span class="pre">volume</span></code>, at every rung, with the initial density smoothing.</span><a class="headerlink" href="#id33" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -1534,7 +1537,7 @@ contact error stalls at the finest rung).</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

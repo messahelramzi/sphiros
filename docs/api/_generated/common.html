@@ -6,12 +6,13 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>common &mdash; SPHiros documentation</title>
+  <title>common &mdash; SPHIROS documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphiros.css?v=fd215c22" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphiros.css?v=a6ce0dd1" />
 
   
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
@@ -32,8 +33,9 @@
 
           
           
-          <a href="../../index.html" class="icon icon-home">
-            SPHiros
+          <a href="../../index.html">
+            
+              <img src="../../_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -108,6 +110,15 @@
 <p class="caption" role="heading"><span class="caption-text">Theory</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/sph.html">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../theory/equations.html">Governing equations and their discretisation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-euler-equations">The Euler equations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#equations-of-state">Equations of state</a></li>
@@ -197,10 +208,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#a-step">A step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#files">Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#decisions">Decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/extending.html">Extending SPHIROS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
@@ -234,21 +244,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#ci">CI</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../developer/decisions.html">Architecture decision records</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/glossary.html">Glossary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../developer/glossary.html#sphiros">SPHiros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/glossary.html#sphiros">SPHIROS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/contributing.html">Contributing to Sphiros</a><ul>
@@ -357,6 +354,11 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -365,7 +367,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">SPHiros</a>
+          <a href="../../index.html">SPHIROS</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -391,7 +393,7 @@
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros14DiscretisationE">
 <span id="_CPPv3N7sphiros14DiscretisationE"></span><span id="_CPPv2N7sphiros14DiscretisationE"></span><span class="target" id="namespacesphiros_1a856520db8397d2ceb713739fcf5b25e1"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Discretisation</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros14DiscretisationE" title="Link to this definition"></a><br /></dt>
-<dd><p>The compressible formulation’s discretisation (spec §4.4): it selects the matched density equation, momentum equation and Ω mass factor together. </p>
+<dd><p>The compressible formulation’s discretisation: it selects the matched density equation, momentum equation and Ω mass factor together. </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros14Discretisation14number_densityE">
@@ -413,7 +415,7 @@
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10IntegratorE">
 <span id="_CPPv3N7sphiros10IntegratorE"></span><span id="_CPPv2N7sphiros10IntegratorE"></span><span class="target" id="namespacesphiros_1a322b60cd90d501a9a7388fa44f121c49"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Integrator</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros10IntegratorE" title="Link to this definition"></a><br /></dt>
-<dd><p>The time integrator (spec §4.5). </p>
+<dd><p>The time integrator. </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10Integrator8leapfrogE">
@@ -425,7 +427,7 @@
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros14ProjectionModeE">
 <span id="_CPPv3N7sphiros14ProjectionModeE"></span><span id="_CPPv2N7sphiros14ProjectionModeE"></span><span class="target" id="namespacesphiros_1aacdd5905e32a7d0960f21b39305b6ad6"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ProjectionMode</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros14ProjectionModeE" title="Link to this definition"></a><br /></dt>
-<dd><p>When the integrator calls project(): after the predictor (clamp only), or after the update (clamp and increment history) (spec §6.2, ticket 18). </p>
+<dd><p>When the integrator calls project(): after the predictor (clamp only), or after the update (clamp and increment history). </p>
 <p>Shared by <code class="docutils literal notranslate"><span class="pre">time_integrators</span></code> and <code class="docutils literal notranslate"><span class="pre">material_models</span></code>. </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
@@ -443,7 +445,7 @@
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10MirrorTypeE">
 <span id="_CPPv3N7sphiros10MirrorTypeE"></span><span id="_CPPv2N7sphiros10MirrorTypeE"></span><span class="target" id="namespacesphiros_1a4a24ede14ea7d70e138e23b91141a5d5"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">MirrorType</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros10MirrorTypeE" title="Link to this definition"></a><br /></dt>
-<dd><p>A mirror plane’s velocity rule (spec §8): slip reflects the normal velocity, stick sets v_g = −v. </p>
+<dd><p>A mirror plane’s velocity rule: slip reflects the normal velocity, stick sets v_g = −v. </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10MirrorType4slipE">
@@ -463,8 +465,8 @@
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros9ViscosityE">
 <span id="_CPPv3N7sphiros9ViscosityE"></span><span id="_CPPv2N7sphiros9ViscosityE"></span><span class="target" id="namespacesphiros_1ab2a9e8b338f3583442080c365b91a5fb"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Viscosity</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros9ViscosityE" title="Link to this definition"></a><br /></dt>
-<dd><p>The momentum dissipation’s direction (spec §7.4): <code class="docutils literal notranslate"><span class="pre">radial</span></code> projects it on r̂_ij, α_v v_sig v_r r̂, so the ½ α_v v_sig v_r² heating returns exactly the kinetic energy it takes (total energy is conserved in every D); <code class="docutils literal notranslate"><span class="pre">full</span></code> uses the full v_ij, which loses the shear part in 2D and 3D. </p>
-<p>The two are identical in 1D. Default radial (user, 2026-12-25: Sedov 2D lost 24% of its energy). </p>
+<dd><p>The momentum dissipation’s direction: <code class="docutils literal notranslate"><span class="pre">radial</span></code> projects it on r̂_ij, α_v v_sig v_r r̂, so the ½ α_v v_sig v_r² heating returns exactly the kinetic energy it takes (total energy is conserved in every D); <code class="docutils literal notranslate"><span class="pre">full</span></code> uses the full v_ij, which loses the shear part in 2D and 3D. </p>
+<p>The two are identical in 1D. Default radial (Sedov 2D lost 24% of its energy). </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros9Viscosity6radialE">
@@ -481,7 +483,7 @@
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros11DissipationE">
 <span id="_CPPv3N7sphiros11DissipationE"></span><span id="_CPPv2N7sphiros11DissipationE"></span><span id="sphiros::Dissipation"></span><span class="target" id="structsphiros_1_1Dissipation"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Dissipation</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros11DissipationE" title="Link to this definition"></a><br /></dt>
-<dd><p>The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term’s strength and β the weight of the compression in its signal velocity. </p>
+<dd><p>The coefficients of the Price/Zisis artificial dissipation: α sets each term’s strength and β the weight of the compression in its signal velocity. </p>
 <p>Trivially copyable: captured by value. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -539,7 +541,7 @@
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros5input11DissipationE">
 <span id="_CPPv3N7sphiros5input11DissipationE"></span><span id="_CPPv2N7sphiros5input11DissipationE"></span><span id="sphiros::input::Dissipation"></span><span class="target" id="structsphiros_1_1input_1_1Dissipation"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Dissipation</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros5input11DissipationE" title="Link to this definition"></a><br /></dt>
-<dd><p>The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term’s strength and β the weight of the compression in its signal velocity. </p>
+<dd><p>The coefficients of the Price/Zisis artificial dissipation: α sets each term’s strength and β the weight of the compression in its signal velocity. </p>
 <p>Trivially copyable: captured by value. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -696,7 +698,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros9PlanePairE">
 <span id="_CPPv3N7sphiros9PlanePairE"></span><span id="_CPPv2N7sphiros9PlanePairE"></span><span class="target" id="namespacesphiros_1a02c5706a6106275e9772f36bbe439a84"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">PlanePair</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros9PlanePairE" title="Link to this definition"></a><br /></dt>
 <dd><p>How two mirror planes meet, from the cosine of the angle between their unit normals. </p>
-<p>Mirror images exist only for pairwise orthogonal or parallel planes (spec §8): <code class="docutils literal notranslate"><span class="pre">input</span></code> rejects the rest, and the ghosts module combines only orthogonal planes into corner images. </p>
+<p>Mirror images exist only for pairwise orthogonal or parallel planes: <code class="docutils literal notranslate"><span class="pre">input</span></code> rejects the rest, and the ghosts module combines only orthogonal planes into corner images. </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros9PlanePair10orthogonalE">
@@ -842,7 +844,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: sphiros::KernelType Concept Reference</title>
+<title>SPHIROS: sphiros::KernelType Concept Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptsphiros
 </div><!--header-->
 <div class="contents">
 
-<p>Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05; ADR 0004).  
+<p>Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05).  
 <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="kernel__base_8hpp_source.html">kernels/kernel_base.hpp</a>&gt;</code></p>
@@ -131,9 +131,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptsphiros
 <div class="line">} &amp;&amp; std::bool_constant&lt;(T::kappa &gt; 0)&gt;::value &amp;&amp; detail::KernelInD&lt;T, 1&gt; &amp;&amp; detail::KernelInD&lt;T, 2&gt; &amp;&amp;</div>
 <div class="line">                     detail::KernelInD&lt;T, 3&gt;</div>
 <div class="ttc" id="aconceptsphiros_1_1ExtensionType_html"><div class="ttname"><a href="conceptsphiros_1_1ExtensionType.html">sphiros::ExtensionType</a></div><div class="ttdoc">The requirements every extension type (an EOS, a kernel, a material model) meets, Base being its fami...</div><div class="ttdef"><b>Definition</b> <a href="extension__type_8hpp_source.html#l00020">extension_type.hpp:20</a></div></div>
-<div class="ttc" id="aconceptsphiros_1_1KernelType_html"><div class="ttname"><a href="conceptsphiros_1_1KernelType.html">sphiros::KernelType</a></div><div class="ttdoc">Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05; ADR 0004).</div><div class="ttdef"><b>Definition</b> <a href="kernel__base_8hpp_source.html#l00083">kernel_base.hpp:83</a></div></div>
+<div class="ttc" id="aconceptsphiros_1_1KernelType_html"><div class="ttname"><a href="conceptsphiros_1_1KernelType.html">sphiros::KernelType</a></div><div class="ttdoc">Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05).</div><div class="ttdef"><b>Definition</b> <a href="kernel__base_8hpp_source.html#l00083">kernel_base.hpp:83</a></div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05; ADR 0004). </p>
+<div class="textblock"><p>Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05). </p>
 <p>The Impl methods are checked directly, for D = 1, 2, 3; κ must be a positive compile-time constant. </p>
 
 <p class="definition">Definition at line <a class="el" href="kernel__base_8hpp_source.html#l00083">83</a> of file <a class="el" href="kernel__base_8hpp_source.html">kernel_base.hpp</a>.</p>

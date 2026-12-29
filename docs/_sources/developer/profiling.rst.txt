@@ -1,7 +1,7 @@
 Profiling
 =========
 
-SPHiros reports its phases to `Kokkos Tools <https://github.com/kokkos/kokkos-tools>`_: every kernel
+SPHIROS reports its phases to `Kokkos Tools <https://github.com/kokkos/kokkos-tools>`_: every kernel
 has a label (``sphiros::<Class>::<what>``), and every phase of the program opens a *region* named after
 it, so a tool attributes kernels, MPI waits, copies and I/O to the phase that ran them. Without a tool
 loaded, a region costs one branch.
@@ -74,7 +74,7 @@ in a block around a phase inside one:
 * **RAII, never a bare pushRegion/popRegion pair.** ``ProfilingRegion`` is Kokkos's ``ScopedRegion``: it
   pushes at construction and pops at scope exit, on every path. A step can throw (``DtBelowMinimum``, an
   input or file error) and leave a manual pair unbalanced, which garbles every region after it. ArborX
-  pairs pushes and pops by hand inside its functions, where it does not throw; SPHiros does not.
+  pairs pushes and pops by hand inside its functions, where it does not throw; SPHIROS does not.
 * **Host code only**: a region is a host call, never inside a kernel.
 * **Phases, not loops**: a region per call of a phase, not per Particle or per pair; inside the time
   loop, one per stage of a step.

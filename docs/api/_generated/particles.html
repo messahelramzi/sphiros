@@ -6,12 +6,13 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>particles &mdash; SPHiros documentation</title>
+  <title>particles &mdash; SPHIROS documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=7ab3649f" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphiros.css?v=fd215c22" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphiros.css?v=a6ce0dd1" />
 
   
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
@@ -32,8 +33,9 @@
 
           
           
-          <a href="../../index.html" class="icon icon-home">
-            SPHiros
+          <a href="../../index.html">
+            
+              <img src="../../_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -108,6 +110,15 @@
 <p class="caption" role="heading"><span class="caption-text">Theory</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/index.html">Theory manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/sph.html">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../theory/sph.html#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../theory/equations.html">Governing equations and their discretisation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#the-euler-equations">The Euler equations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../theory/equations.html#equations-of-state">Equations of state</a></li>
@@ -197,10 +208,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#a-step">A step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#files">Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../developer/architecture.html#decisions">Decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer/extending.html">Extending SPHIROS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
@@ -234,21 +244,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../standards/device-code.html#ci">CI</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../developer/decisions.html">Architecture decision records</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/glossary.html">Glossary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../developer/glossary.html#sphiros">SPHiros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../developer/glossary.html#sphiros">SPHIROS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../developer/contributing.html">Contributing to Sphiros</a><ul>
@@ -357,6 +354,11 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -365,7 +367,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">SPHiros</a>
+          <a href="../../index.html">SPHIROS</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -391,7 +393,7 @@
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10FieldClassE">
 <span id="_CPPv3N7sphiros10FieldClassE"></span><span id="_CPPv2N7sphiros10FieldClassE"></span><span class="target" id="namespacesphiros_1a642623fdfc1a8bd0ef061fe01feb0041"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">FieldClass</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros10FieldClassE" title="Link to this definition"></a><br /></dt>
-<dd><p>Every field has exactly one class (spec §3). </p>
+<dd><p>Every field has exactly one class. </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10FieldClass8ConstantE">
@@ -421,7 +423,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10FieldClass4RateE">
 <span id="_CPPv3N7sphiros10FieldClass4RateE"></span><span id="_CPPv2N7sphiros10FieldClass4RateE"></span><span class="target" id="namespacesphiros_1a642623fdfc1a8bd0ef061fe01feb0041adcb66ff6e4a2517ade22183779939c9d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Rate</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros10FieldClass4RateE" title="Link to this definition"></a><br /></dt>
 <dd><p>Time derivatives of the Owned <a class="reference internal" href="#classsphiros_1_1Particles"><span class="std std-ref">Particles</span></a>, kept as Liu’s previous rates. </p>
-<p>Only dsdt is also written on ghost slots (spec §6.3 stage 7, read by pass B); it is never carried in a halo. </p>
+<p>Only dsdt is also written on ghost slots (read by pass B); it is never carried in a halo. </p>
 </dd></dl>
 
 </dd></dl>
@@ -429,7 +431,7 @@
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros9HaloPointE">
 <span id="_CPPv3N7sphiros9HaloPointE"></span><span id="_CPPv2N7sphiros9HaloPointE"></span><span class="target" id="namespacesphiros_1ad7da88211c8e99a617dd669963511d87"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">HaloPoint</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros9HaloPointE" title="Link to this definition"></a><br /></dt>
-<dd><p>Where the ghost refresh carries a field (spec §6.3 stages 3 and 6). </p>
+<dd><p>Where the ghost refresh carries a field. </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros9HaloPoint4NoneE">
@@ -451,7 +453,7 @@
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10OutputFlagE">
 <span id="_CPPv3N7sphiros10OutputFlagE"></span><span id="_CPPv2N7sphiros10OutputFlagE"></span><span class="target" id="namespacesphiros_1a0b03d57fc86adf7fcc3f691874109514"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">OutputFlag</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros10OutputFlagE" title="Link to this definition"></a><br /></dt>
-<dd><p>Whether output may write a field: Always (x, global id, part_id, spec §11), when selected, or never. </p>
+<dd><p>Whether output may write a field: Always (x, global id, part_id), when selected, or never. </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10OutputFlag5NeverE">
@@ -473,7 +475,7 @@
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10FieldGroupE">
 <span id="_CPPv3N7sphiros10FieldGroupE"></span><span id="_CPPv2N7sphiros10FieldGroupE"></span><span class="target" id="namespacesphiros_1af0bdca85247d78b5fd5144b6f32ddc35"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">FieldGroup</span></span></span><a class="headerlink" href="#_CPPv4N7sphiros10FieldGroupE" title="Link to this definition"></a><br /></dt>
-<dd><p>The optional groups are allocated for every Particle or for none (spec §3). </p>
+<dd><p>The optional groups are allocated for every Particle or for none. </p>
 <p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros10FieldGroup4CoreE">
@@ -741,7 +743,7 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N7sphiros12inCheckpointE10FieldClass">
 <span id="_CPPv3N7sphiros12inCheckpointE10FieldClass"></span><span id="_CPPv2N7sphiros12inCheckpointE10FieldClass"></span><span id="sphiros::inCheckpoint__FieldClass"></span><span class="target" id="namespacesphiros_1a4fc2bc2ff56104b517dcabb593c5ae13"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">sphiros</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">inCheckpoint</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N7sphiros10FieldClassE" title="sphiros::FieldClass"><span class="n"><span class="pre">FieldClass</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">field_class</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N7sphiros12inCheckpointE10FieldClass" title="Link to this definition"></a><br /></dt>
-<dd><p>Checkpoints hold every constant, evolved and cross-step field and the previous rates (spec §11). </p>
+<dd><p>Checkpoints hold every constant, evolved and cross-step field and the previous rates. </p>
 </dd></dl>
 
 <dl class="cpp var">
@@ -1090,7 +1092,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4I0EN7sphiros9Particles12forEachFieldEvRR1F">
 <span id="_CPPv3I0EN7sphiros9Particles12forEachFieldERR1F"></span><span id="_CPPv2I0EN7sphiros9Particles12forEachFieldERR1F"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classsphiros_1_1Particles_1a217cf2d97a9fd2c5df2aa31c3763564f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">forEachField</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN7sphiros9Particles12forEachFieldEvRR1F" title="sphiros::Particles::forEachField::F"><span class="n"><span class="pre">F</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN7sphiros9Particles12forEachFieldEvRR1F" title="Link to this definition"></a><br /></dt>
 <dd><p>Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not (allocated(descriptor.group) tells which). </p>
-<p>The host-side descriptor list of spec §3. </p>
+<p>The host-side descriptor list. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1196,7 +1198,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

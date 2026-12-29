@@ -4,7 +4,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>LCOV - SPHiros 0.1.0 - src/particles/field_descriptors.hpp</title>
+  <title>LCOV - SPHIROS 0.1.0 - src/particles/field_descriptors.hpp</title>
   <link rel="stylesheet" type="text/css" href="../../gcov.css">
 </head>
 
@@ -28,7 +28,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test:</td>
-            <td class="headerValue">SPHiros 0.1.0</td>
+            <td class="headerValue">SPHIROS 0.1.0</td>
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 08:46:52</td>
+            <td class="headerValue">2026-12-29 10:47:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -69,7 +69,7 @@
 <pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
 <span id="L1"><span class="lineNum">       1</span>              : /// \file</span>
-<span id="L2"><span class="lineNum">       2</span>              : /// Host-side field descriptors of the Particle store (spec §3, ADR 0003). They drive the halo</span>
+<span id="L2"><span class="lineNum">       2</span>              : /// Host-side field descriptors of the Particle store. They drive the halo</span>
 <span id="L3"><span class="lineNum">       3</span>              : /// exchange, output and restart, so none of those modules hard-codes field names.</span>
 <span id="L4"><span class="lineNum">       4</span>              : #pragma once</span>
 <span id="L5"><span class="lineNum">       5</span>              : </span>
@@ -81,23 +81,23 @@
 <span id="L11"><span class="lineNum">      11</span>              : </span>
 <span id="L12"><span class="lineNum">      12</span>              : namespace sphiros {</span>
 <span id="L13"><span class="lineNum">      13</span>              : </span>
-<span id="L14"><span class="lineNum">      14</span>              : /// Every field has exactly one class (spec §3).</span>
+<span id="L14"><span class="lineNum">      14</span>              : /// Every field has exactly one class.</span>
 <span id="L15"><span class="lineNum">      15</span>              : enum class FieldClass {</span>
 <span id="L16"><span class="lineNum">      16</span>              :     Constant,   ///&lt; m, part_id, global id: set once.</span>
 <span id="L17"><span class="lineNum">      17</span>              :     Evolved,    ///&lt; x, v, rho, u (+ s, history): advanced by the time integrator.</span>
 <span id="L18"><span class="lineNum">      18</span>              :     CrossStep,  ///&lt; Leapfrog half-step values, kept across steps, owned slots only.</span>
 <span id="L19"><span class="lineNum">      19</span>              :     Derived,    ///&lt; Recomputed every step from the evolved state.</span>
 <span id="L20"><span class="lineNum">      20</span>              :     Rate,       ///&lt; Time derivatives of the Owned Particles, kept as Liu's previous rates. Only dsdt is</span>
-<span id="L21"><span class="lineNum">      21</span>              :                 ///&lt; also written on ghost slots (spec §6.3 stage 7, read by pass B); it is never carried in a halo.</span>
+<span id="L21"><span class="lineNum">      21</span>              :                 ///&lt; also written on ghost slots (read by pass B); it is never carried in a halo.</span>
 <span id="L22"><span class="lineNum">      22</span>              : };</span>
 <span id="L23"><span class="lineNum">      23</span>              : </span>
-<span id="L24"><span class="lineNum">      24</span>              : /// Where the ghost refresh carries a field (spec §6.3 stages 3 and 6).</span>
+<span id="L24"><span class="lineNum">      24</span>              : /// Where the ghost refresh carries a field.</span>
 <span id="L25"><span class="lineNum">      25</span>              : enum class HaloPoint { None, One, Two };</span>
 <span id="L26"><span class="lineNum">      26</span>              : </span>
-<span id="L27"><span class="lineNum">      27</span>              : /// Whether output may write a field: Always (x, global id, part_id, spec §11), when selected, or never.</span>
+<span id="L27"><span class="lineNum">      27</span>              : /// Whether output may write a field: Always (x, global id, part_id), when selected, or never.</span>
 <span id="L28"><span class="lineNum">      28</span>              : enum class OutputFlag { Never, Selectable, Always };</span>
 <span id="L29"><span class="lineNum">      29</span>              : </span>
-<span id="L30"><span class="lineNum">      30</span>              : /// The optional groups are allocated for every Particle or for none (spec §3).</span>
+<span id="L30"><span class="lineNum">      30</span>              : /// The optional groups are allocated for every Particle or for none.</span>
 <span id="L31"><span class="lineNum">      31</span>              : enum class FieldGroup {</span>
 <span id="L32"><span class="lineNum">      32</span>              :     Core,           ///&lt; Always allocated.</span>
 <span id="L33"><span class="lineNum">      33</span>              :     Gradient,       ///&lt; grad_v, sigma_dev: when any Part's material model is not Inviscid.</span>
@@ -138,7 +138,7 @@
 <span id="L68"><span class="lineNum">      68</span>              :     OutputFlag output;       ///&lt; whether output may select it</span>
 <span id="L69"><span class="lineNum">      69</span>              : };</span>
 <span id="L70"><span class="lineNum">      70</span>              : </span>
-<span id="L71"><span class="lineNum">      71</span>              : /// Checkpoints hold every constant, evolved and cross-step field and the previous rates (spec §11).</span>
+<span id="L71"><span class="lineNum">      71</span>              : /// Checkpoints hold every constant, evolved and cross-step field and the previous rates.</span>
 <span id="L72"><span class="lineNum">      72</span>              : constexpr bool inCheckpoint(FieldClass field_class) { return field_class != FieldClass::Derived; }</span>
 <span id="L73"><span class="lineNum">      73</span>              : </span>
 <span id="L74"><span class="lineNum">      74</span>              : /// The number of fields.</span>

@@ -6,12 +6,13 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Governing equations and their discretisation &mdash; SPHiros documentation</title>
+  <title>Governing equations and their discretisation &mdash; SPHIROS documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=7ab3649f" />
-      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=fd215c22" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphiros.css?v=a6ce0dd1" />
 
   
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=01f34227"></script>
@@ -21,7 +22,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Kernels" href="kernels.html" />
-    <link rel="prev" title="Theory manual" href="index.html" /> 
+    <link rel="prev" title="From the continuum to Particles" href="sph.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -32,8 +33,9 @@
 
           
           
-          <a href="../index.html" class="icon icon-home">
-            SPHiros
+          <a href="../index.html">
+            
+              <img src="../_static/sphiros-sidebar.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -108,6 +110,15 @@
 <p class="caption" role="heading"><span class="caption-text">Theory</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Theory manual</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="sph.html">From the continuum to Particles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#smoothing-a-field">Smoothing a field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#from-integrals-to-particles">From integrals to Particles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#weakly-and-fully-compressible-sph">Weakly and fully compressible SPH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#three-density-estimates">Three density estimates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#the-variational-principle">The variational principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sph.html#what-the-principle-leaves-out">What the principle leaves out</a></li>
+</ul>
+</li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Governing equations and their discretisation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#the-euler-equations">The Euler equations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#equations-of-state">Equations of state</a></li>
@@ -197,10 +208,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#polymorphism-on-the-device">Polymorphism on the device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#a-step">A step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#files">Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../developer/architecture.html#decisions">Decisions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHiros</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/extending.html">Extending SPHIROS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-equation-of-state">Adding an equation of state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-a-material-model-or-a-kernel">Adding a material model or a kernel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/extending.html#adding-an-input-key">Adding an input key</a></li>
@@ -234,21 +244,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../standards/device-code.html#ci">CI</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../developer/decisions.html">Architecture decision records</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0001-two-pass-callback-pipeline.html">Two pair passes per time step, run as ArborX pure callbacks with no stored neighbour list</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0002-per-point-extension-points-single-kernel.html">Extension points are per-point device functions; the EOS stage is one tag + switch kernel over all Particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0003-single-particle-store.html">One global struct-of-arrays Particle store, with ghosts appended and Parts as a tag</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0004-closed-type-lists-from-input.html">Runtime input maps onto closed, compile-time type lists</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0005-compile-time-dimension.html">The spatial dimension is a compile-time template parameter, with every D instantiated in one binary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0006-validate-against-exact-solutions.html">SPHiros is validated against exact solutions, not against its Fortran reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0007-vtkhdf-output-via-pdi.html">Output is VTKHDF written through PDI over an HDF5-written skeleton; checkpoints are a separate flat HDF5 file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0008-exact-symmetric-neighbours-via-custom-arborx-predicate.html">Exact symmetric SPH neighbours through a custom ArborX predicate geometry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0009-fixed-ownership-distributedtree-ghosts.html">Fixed Particle ownership; ghost lists built each step with ArborX DistributedTree</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../adr/0010-vtkhdf-for-input-output-and-checkpoints.html">VTKHDF is the one particle file format: initial Particles, output and checkpoints; meshio is dropped</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/glossary.html">Glossary</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHiros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/glossary.html#sphiros">SPHIROS</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../developer/contributing.html">Contributing to Sphiros</a><ul>
@@ -357,6 +354,11 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-reference-fortran-code">The reference Fortran code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../references.html#the-sph-literature">The SPH literature</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -365,7 +367,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">SPHiros</a>
+          <a href="../index.html">SPHIROS</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -387,7 +389,7 @@
 <h1>Governing equations and their discretisation<a class="headerlink" href="#governing-equations-and-their-discretisation" title="Link to this heading"></a></h1>
 <section id="the-euler-equations">
 <h2>The Euler equations<a class="headerlink" href="#the-euler-equations" title="Link to this heading"></a></h2>
-<p>SPHiros solves the compressible Euler equations in Lagrangian form,</p>
+<p>SPHIROS solves the compressible Euler equations in Lagrangian form,</p>
 <div class="math">
 <p><img src="../_images/math/db568eff5b2fb949c873caa7552c48467737386b.svg" alt="\frac{\mathrm{d}\rho}{\mathrm{d}t} = -\rho\,\nabla\cdot\mathbf{v}, \qquad
 \frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} = \frac{1}{\rho}\nabla\cdot\boldsymbol{\sigma}, \qquad
@@ -410,7 +412,7 @@ and internal energy; the pressure is derived.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Tait</span></code></dt><dd><p><img class="math" src="../_images/math/ec2585bcbb672a31869c0e02bd3de98aeb44873f.svg" alt="p = \max\big(B((\rho/\rho_0)^\gamma - 1) + A,\ p_\text{cutoff}\big)" style="vertical-align: -6px"/>,
 <img class="math" src="../_images/math/38de569e4700c56dcb930628b58731f92e0eddf9.svg" alt="c = \sqrt{\gamma B (\rho/\rho_0)^\gamma/\rho}" style="vertical-align: -5px"/>, the sound speed of the unclamped pressure.
-Barotropic. The reference code’s water, in g, cm, s: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1, B = 3.31e9 dyn/cm²,
+Barotropic. The reference Fortran code’s water, in g, cm, s: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1, B = 3.31e9 dyn/cm²,
 γ = 7.15, A = 1e6 dyn/cm², <img class="math" src="../_images/math/317519d2ec7ccacd6d116f9afb2cee709894ba83.svg" alt="p_\text{cutoff}" style="vertical-align: -3px"/> = 220.2726 dyn/cm².</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">JWL</span></code></dt><dd><p>With the relative volume <img class="math" src="../_images/math/3053604ebe8b5873f3fd78ca928fd654de05260c.svg" alt="V = \rho_0/\rho" style="vertical-align: -4px"/>,</p>
@@ -421,7 +423,7 @@ g(V) = A\Big(1 - \frac{\omega}{R_1 V}\Big)e^{-R_1 V} + B\Big(1 - \frac{\omega}{R
 <div class="math">
 <p><img src="../_images/math/21a68897bd8dc863bdc3c91d0abe4c3de43eb909.svg" alt="c^2 = F\Big(\omega u - \frac{V}{\rho}\,g'(V)\Big) + F'\big(g + \omega\rho u\big)
       + F^2\,\frac{\omega\,(g + \omega\rho u)}{\rho},"/></p>
-</div><p>clamped at 0. F is the burn fraction (<a class="reference internal" href="../user/input.html#confval-eos-.v_cj"><code class="xref std std-confval docutils literal notranslate"><span class="pre">eos[].v_cj</span></code></a>), 1 by default. The reference code’s
+</div><p>clamped at 0. F is the burn fraction (<a class="reference internal" href="../user/input.html#confval-eos-.v_cj"><code class="xref std std-confval docutils literal notranslate"><span class="pre">eos[].v_cj</span></code></a>), 1 by default. The reference Fortran code’s
 sets: TNT in g, cm, s, <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1.63, A = 5.484e12, B = 9.375e10 dyn/cm², <img class="math" src="../_images/math/63c79260d29558d5c3a395f2900a180083dd7f53.svg" alt="R_1" style="vertical-align: -3px"/> =
 4.94, <img class="math" src="../_images/math/e728c022b42a6a0d8d11f13d0b0c9de81284100b.svg" alt="R_2" style="vertical-align: -3px"/> = 1.21, ω = 0.28; an explosive in g, cm, µs, <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1.7, A = 5.4094,
 B = 0.093726 Mbar, <img class="math" src="../_images/math/63c79260d29558d5c3a395f2900a180083dd7f53.svg" alt="R_1" style="vertical-align: -3px"/> = 4.5, <img class="math" src="../_images/math/e728c022b42a6a0d8d11f13d0b0c9de81284100b.svg" alt="R_2" style="vertical-align: -3px"/> = 1.1, ω = 0.35.</p>
@@ -430,7 +432,7 @@ B = 0.093726 Mbar, <img class="math" src="../_images/math/63c79260d29558d5c3a395
 <img class="math" src="../_images/math/5093739af23a6a43ee776381096ba38a15296d7c.svg" alt="p = F\,p_s(V)" style="vertical-align: -4px"/>, <img class="math" src="../_images/math/3ef465e15555890a8997c62b0f5a252d418f7e27.svg" alt="p_s = A e^{-R_1 V} + B e^{-R_2 V} + C V^{-(1+\omega)}" style="vertical-align: -3px"/>, and
 <img class="math" src="../_images/math/01a87ea43fefcf37b7e0041f441bed5d654b78cb.svg" alt="c^2 = F\,\mathrm{d}p_s/\mathrm{d}\rho + F' p_s" style="vertical-align: -4px"/> with
 <img class="math" src="../_images/math/656dc22c5cda790fa4008825b444097aebfe0c98.svg" alt="\mathrm{d}p_s/\mathrm{d}\rho = (V/\rho)\big(A R_1 e^{-R_1 V} + B R_2 e^{-R_2 V} + C(1+\omega)V^{-(2+\omega)}\big)" style="vertical-align: -6px"/>.
-Barotropic. The reference code’s PBX 9501 in g, cm, µs: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1.84, A = 8.545,
+Barotropic. The reference Fortran code’s PBX 9501 in g, cm, µs: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1.84, A = 8.545,
 B = 0.20493, C = 0.00754 Mbar, <img class="math" src="../_images/math/63c79260d29558d5c3a395f2900a180083dd7f53.svg" alt="R_1" style="vertical-align: -3px"/> = 4.6, <img class="math" src="../_images/math/e728c022b42a6a0d8d11f13d0b0c9de81284100b.svg" alt="R_2" style="vertical-align: -3px"/> = 1.35, ω = 0.25,
 <img class="math" src="../_images/math/de141a61f43a22d4eec63e5b52367a5d526504f5.svg" alt="V_\text{CJ}" style="vertical-align: -3px"/> = 0.7403311.</p>
 </dd>
@@ -444,11 +446,15 @@ B = 0.20493, C = 0.00754 Mbar, <img class="math" src="../_images/math/63c79260d2
 \end{cases}"/></p>
 </div><p>and <img class="math" src="../_images/math/62bef2675991ddce5689fa091eb06bbfd95873d8.svg" alt="c^2 = \big(f'(\mu) + a\rho_0 u\big)/\rho_0 + p(\gamma_0 + a\mu)\rho_0/\rho^2" style="vertical-align: -6px"/>, clamped at 0.
 Both branches meet at μ = 0 with f = 0 and <img class="math" src="../_images/math/bbbd79841c012451819e52967be51cf8aabee564.svg" alt="f' = \rho_0 c_0^2" style="vertical-align: -4px"/>, so p and c are continuous.
-The reference code’s water in g, cm, µs: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1, <img class="math" src="../_images/math/94000293727447fcd5795272b1e3b79df9a523f4.svg" alt="c_0" style="vertical-align: -3px"/> = 0.1484 cm/µs,
+The reference Fortran code’s water in g, cm, µs: <img class="math" src="../_images/math/634564a598fe7e53168397237062abf759b1fbc0.svg" alt="\rho_0" style="vertical-align: -3px"/> = 1, <img class="math" src="../_images/math/94000293727447fcd5795272b1e3b79df9a523f4.svg" alt="c_0" style="vertical-align: -3px"/> = 0.1484 cm/µs,
 <img class="math" src="../_images/math/95ab11137d0b6d56f9af9452b7f49e26149010a8.svg" alt="\gamma_0" style="vertical-align: -3px"/> = 0.11, <img class="math" src="../_images/math/ff72dfc227e041bd65172422d196f3612765a42f.svg" alt="S_1" style="vertical-align: -3px"/> = 1.979, a = 3.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code></dt><dd><p>Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, after the reference’s
-model, in SI units. With <img class="math" src="../_images/math/3a4e43285687d5c046a24d44c87f49275a930bfa.svg" alt="\theta = 1 - T/T_c" style="vertical-align: -4px"/>, the saturation curves are</p>
+<dt><code class="docutils literal notranslate"><span class="pre">WaterPhaseChange</span></code></dt><dd><p>Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, in SI units: the
+homogeneous equilibrium model (HEM) of Saurel et al. <a class="reference internal" href="../references.html#saurel1999" id="id1"><span>[Saurel1999]</span></a> for water, as formulated by
+Messahel et al. <a class="reference internal" href="../references.html#messahel2018" id="id2"><span>[Messahel2018]</span></a>. In the mixture the two phases share one velocity, one pressure
+and one temperature, the saturation ones: <img class="math" src="../_images/math/99e09bc4523630306a5dba60a2c728aa578fb354.svg" alt="p = p_\text{sat}(T)" style="vertical-align: -4px"/>, and the mixture’s density
+and energy are averages of the saturated liquid’s and vapour’s. The saturation curves are the
+Oldenbourg polynomials <a class="reference internal" href="../references.html#schmidt1989" id="id3"><span>[Schmidt1989]</span></a>; with <img class="math" src="../_images/math/3a4e43285687d5c046a24d44c87f49275a930bfa.svg" alt="\theta = 1 - T/T_c" style="vertical-align: -4px"/>,</p>
 <div class="math">
 <p><img src="../_images/math/bbac8af2e420039c729960347d30ee40f914a4b6.svg" alt="\ln\frac{p_\text{sat}}{p_c} = \frac{T_c}{T}\sum_{i=1}^6 a_i\theta^{m_i}, \qquad
 \frac{\rho_l}{\rho_c} = 1 + \sum_{i=1}^6 b_i\theta^{n_i}, \qquad
@@ -482,7 +488,7 @@ critical point the balance has two roots, so the model is documented for 278–5
 </div><p>In the liquid <img class="math" src="../_images/math/ee44d6625450c2666dba2372113b251607029581.svg" alt="c^2 = \gamma_l\tilde p/\rho + p/(\rho^2 C_l)\,\big(p_\text{sat}' -
 \gamma_l\tilde p\,\rho_l'/\rho_l\big)" style="vertical-align: -6px"/> with <img class="math" src="../_images/math/e95d95c29a3330a78bbcf125ed96d9e738f8ee6a.svg" alt="\tilde p = K_0(\rho/\rho_l)^{\gamma_l}" style="vertical-align: -4px"/> and the
 derivatives along T: the thermodynamic sound speed. In the vapour <img class="math" src="../_images/math/edef05b025aa681b88372e021bc34a9d81b3b3ba.svg" alt="c^2 = \gamma_v p/\rho" style="vertical-align: -4px"/>. In
-the mixture, Wood’s formula <img class="math" src="../_images/math/8d4c49be802bd0f83a29f19faff00a45f763f938.svg" alt="1/(\rho c^2) = \alpha/(\rho_v c_v^2) + (1 - \alpha)/(\rho_l c_l^2)" style="vertical-align: -5px"/>
+the mixture, Wood’s (or Wallis’s <a class="reference internal" href="../references.html#wallis1969" id="id4"><span>[Wallis1969]</span></a>) formula <img class="math" src="../_images/math/8d4c49be802bd0f83a29f19faff00a45f763f938.svg" alt="1/(\rho c^2) = \alpha/(\rho_v c_v^2) + (1 - \alpha)/(\rho_l c_l^2)" style="vertical-align: -5px"/>
 with each phase’s <img class="math" src="../_images/math/5c2502e6198798dbdddc7812c0d4104ea66636db.svg" alt="c^2" style="vertical-align: 0px"/> at its saturation state. Wood’s c is above the mixture’s
 thermodynamic one (the homogeneous equilibrium sound speed: at α = 0.01, 20 times lower at 550 K
 and nearly 400 times at 300 K), which sets the waves; the code takes Wood’s for the dissipation and the time step.</p>
@@ -491,12 +497,13 @@ vapour it jumps up from <img class="math" src="../_images/math/0c2d05b43b00079b4
 300 K, 0.8 % at 350 K, 15 % at 500 K and 31 % at 550 K, as the ideal-gas vapour with a constant
 heat capacity leaves the saturation curve with rising T. Prefer the model for liquid and mixture
 states, and for vapour at moderate temperatures.</p>
-<p>Four differences from the reference, which it otherwise follows (user, 2026-12-28): its vapour
-pressure <img class="math" src="../_images/math/ebbc06d585ae12908f85132df16bf6a2470c54e1.svg" alt="(\gamma_v - 1)\rho u" style="vertical-align: -4px"/> counts the latent heat in u and jumps five- to sixfold at
-the vapour boundary; its Wood formula takes the mixture density for each phase’s; its balance
-takes <img class="math" src="../_images/math/1f619fa62a3455e26d84a8af3e2d72b0fc6f0013.svg" alt="\rho u/\rho_l" style="vertical-align: -4px"/> for the liquid’s energy; its <img class="math" src="../_images/math/fcf29e33a63c85bc6ffb656fddfae6070251af66.svg" alt="\mathrm{d}\rho_l/\mathrm{d}T" style="vertical-align: -4px"/>
-has a spurious <img class="math" src="../_images/math/73a491fc8040c6fbedd1f417383eebae5a7de887.svg" alt="\rho_c/(T - T_c)" style="vertical-align: -4px"/> (its sum starts at 1), which changes the liquid’s
-<img class="math" src="../_images/math/5c2502e6198798dbdddc7812c0d4104ea66636db.svg" alt="c^2" style="vertical-align: 0px"/> by up to 1.3 % at 565 K. Here the derivatives are exact. The reference parameters are the defaults:
+<p>It follows <a class="reference internal" href="../references.html#messahel2018" id="id5"><span>[Messahel2018]</span></a> in every equation but one, the liquid’s sound speed: the paper’s
+<img class="math" src="../_images/math/cdc453f707c0f0fec539799581bdbdf7244b50ca.svg" alt="c_l^2 = \gamma_l(p + K_0)/\rho" style="vertical-align: -5px"/> is a Tait liquid’s at a fixed saturation state, while
+SPHIROS also differentiates <img class="math" src="../_images/math/0c2d05b43b00079b4b28969e012b53e968c6fedf.svg" alt="p_\text{sat}" style="vertical-align: -3px"/> and <img class="math" src="../_images/math/00dff8bc65dad32f85465003df857c1d22760516.svg" alt="\rho_l" style="vertical-align: -3px"/> along T, as above. The
+paper’s vapour law <img class="math" src="../_images/math/d2c8e13a15b427a9843047ddf0c7d66223a1b4c7.svg" alt="p = \rho R T" style="vertical-align: -3px"/>, R = 461.5 J/(kg K), is the one above, since
+<img class="math" src="../_images/math/28cbbc75451acef2cea54c73b04ecb1140bb85d5.svg" alt="(\gamma_v - 1) C_v" style="vertical-align: -4px"/> = 461.3 J/(kg K). Three defaults differ from the paper’s values
+(<img class="math" src="../_images/math/b47c74d55b8ebbafcdb867b8022f5d245a80c1f9.svg" alt="\gamma_l" style="vertical-align: -3px"/> = 7.15, <img class="math" src="../_images/math/bb08ef7afdfbfcea5c789ae0dbc6badac9aef5ce.svg" alt="C_l" style="vertical-align: -3px"/> = 4180 J/(kg K), <img class="math" src="../_images/math/db6e43b9db596bf7a4c72be26b9cc4f961ebdabe.svg" alt="L_v" style="vertical-align: -3px"/> = 2.7533e6 J/kg there).
+The defaults:
 <img class="math" src="../_images/math/04b96c82b947612e2efb1bc03cac45a4521ef519.svg" alt="\gamma_v" style="vertical-align: -3px"/> = 1.327, <img class="math" src="../_images/math/db6e43b9db596bf7a4c72be26b9cc4f961ebdabe.svg" alt="L_v" style="vertical-align: -3px"/> = 2.5013e6 J/kg, <img class="math" src="../_images/math/aa0f11004c3ba4a8df31abc108fcdcfbbbd5aa63.svg" alt="e_{l0}" style="vertical-align: -3px"/> = 617 J/kg,
 <img class="math" src="../_images/math/e4238f3aff7a791f7192d871f62419a9aede3bf8.svg" alt="C_v" style="vertical-align: -3px"/> = 1410.8 and <img class="math" src="../_images/math/bb08ef7afdfbfcea5c789ae0dbc6badac9aef5ce.svg" alt="C_l" style="vertical-align: -3px"/> = 4186 J/(kg K), <img class="math" src="../_images/math/bdac790e526cd5bf09bd3b363de1dbe55564d898.svg" alt="K_0" style="vertical-align: -3px"/> = 3.3e8 Pa, <img class="math" src="../_images/math/b47c74d55b8ebbafcdb867b8022f5d245a80c1f9.svg" alt="\gamma_l" style="vertical-align: -3px"/> = 7.5,
 <img class="math" src="../_images/math/df07fba87a22454171d103ff8673efa0c96d594a.svg" alt="T_0" style="vertical-align: -3px"/> = 273.15 K, <img class="math" src="../_images/math/0350b31efdc668f965f098238ec2d503e10f37d9.svg" alt="p_c" style="vertical-align: -3px"/> = 2.2064e7 Pa, <img class="math" src="../_images/math/6ed09004bf1fb0bfd15e761be92b57c460402354.svg" alt="T_c" style="vertical-align: -3px"/> = 647.096 K,
@@ -583,7 +590,7 @@ matches the continuity equation, so total energy is conserved too.</p>
 <p><img src="../_images/math/f931a25a2b47b4fd8e98649086cd939ce862a9fd.svg" alt="\boldsymbol{\tau} = 2\mu\left(\mathbf{D} - \tfrac13\operatorname{tr}(\mathbf{D})\,\mathbf{I}\right),
 \qquad \mathbf{D} = \tfrac12\left(\nabla\mathbf{v} + \nabla\mathbf{v}^\mathsf{T}\right),"/></p>
 </div><p>so <img class="math" src="../_images/math/2ef78ef04185cb38c33c612133d63053d3080033.svg" alt="\boldsymbol{\sigma} = -p\mathbf{I} + \boldsymbol{\tau}" style="vertical-align: -3px"/>, with no bulk viscosity (Stokes’s
-hypothesis). The ⅓ holds in 1D and 2D too: SPHiros’s 1D and 2D are planar 3D flows. The stress is
+hypothesis). The ⅓ holds in 1D and 2D too: SPHIROS’s 1D and 2D are planar 3D flows. The stress is
 instantaneous: nothing is evolved.</p>
 <p><strong>The velocity gradient</strong> is estimated in pass A with the weights of each discretisation’s continuity
 equation, so that <img class="math" src="../_images/math/175571774a7d0c1338e146c51c5b6ea4c64ed741.svg" alt="\operatorname{tr}\nabla\mathbf{v}_i = -(\mathrm{d}\rho_i/\mathrm{d}t)/\rho_i" style="vertical-align: -4px"/>
@@ -629,8 +636,10 @@ fails after <code class="docutils literal notranslate"><span class="pre">max_ite
 <img class="math" src="../_images/math/b712ff5963952e37f78c37cfdcfa7274c6a54041.svg" alt="\rho_i \leftarrow \rho_i/\sum_j V_j W_{ij}" style="vertical-align: -8px"/>.</p></li>
 <li><p>Keep the initial pressure: <img class="math" src="../_images/math/0f631a1b4690eebd39c6cda00aa05d4d209a53c1.svg" alt="u_i" style="vertical-align: -3px"/> is recomputed from the EOS at the new density.</p></li>
 </ol>
-<p>The sums run over all neighbours, whatever their Part. On the 1D validation cases it does not
-improve the results (it smears the mass jump at the contact).</p>
+<p>The sums run over all neighbours, whatever their Part. Every validation run starts with it, with the
+Shepard filter: with <code class="docutils literal notranslate"><span class="pre">number_density</span></code> it is neutral on the 1D cases and better on Sod, while
+<code class="docutils literal notranslate"><span class="pre">mass</span></code> and <code class="docutils literal notranslate"><span class="pre">volume</span></code>, whose sums weight the neighbours’ masses, smear a contact’s mass jump
+(<a class="reference internal" href="../validation/one_d.html"><span class="doc">One-dimensional shock tubes</span></a>). The input default is <code class="docutils literal notranslate"><span class="pre">none</span></code>.</p>
 </section>
 </section>
 
@@ -638,14 +647,14 @@ improve the results (it smears the mass jump at the contact).</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="Theory manual" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sph.html" class="btn btn-neutral float-left" title="From the continuum to Particles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="kernels.html" class="btn btn-neutral float-right" title="Kernels" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, The SPHiros developers.</p>
+    <p>&#169; Copyright 2026, Ramzi Messahel, Iason Zisis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: spatial_solvers/spatial_solver.hpp File Reference</title>
+<title>SPHIROS: spatial_solvers/spatial_solver.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('spatial__solve
 </div><!--header-->
 <div class="contents">
 
-<p>The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate evaluation in place on the Particle store.  
+<p>The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on the Particle store.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;mpi.h&gt;</code><br />
 <code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
@@ -218,12 +218,12 @@ Variables</h2></td></tr>
 <tr class="memdesc:aef7c710750ba8f44f96fbe2e71b6f63e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The viscous time-step factor C_ν of dt ≤ C_ν h²/ν.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate evaluation in place on the Particle store. </p>
-<p>This build covers Inviscid Parts and the three discretisations (spec §4.4), each with its matched Ω, continuity and momentum:</p>
+<div class="textblock"><p>The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on the Particle store. </p>
+<p>This build covers Inviscid Parts and the three discretisations, each with its matched Ω, continuity and momentum:</p>
 <p>number_density Ω with m_i dρ_i/dt = (m_i/Ω_i) Σ v_ij·∇W_i dv_i/dt = −(1/m_i) Σ (P_i V_i²/Ω_i ∇W_i + P_j V_j²/Ω_j ∇W_j) mass Ω with m_j dρ_i/dt = (1/Ω_i) Σ m_j v_ij·∇W_i dv_i/dt = −Σ m_j (P_i/(Ω_i ρ_i²) ∇W_i + P_j/(Ω_j ρ_j²) ∇W_j) volume Ω with m_j dρ_i/dt = (ρ_i/Ω_i) Σ V_j v_ij·∇W_i dv_i/dt = −(1/ρ_i) Σ V_j (P_i/Ω_i ∇W_i + P_j/Ω_j ∇W_j)</p>
 <p>with ∇W_i = ∇W_ij(h_i). The discretisation is a template argument: the choice is made at compile time, so the device code has no branch on it (G-02). The stages:</p>
 <p>1 h = η(m/ρ)^{1/D} owned 2 EOS: p, c per Particle from its Part's EOS owned 3 ghost refresh, halo point 1 (mirror ghosts) ghosts 4 neighbour search over owned + ghost 5 pass A: Σ ∂W/∂h(h_i) for Ω_i, Σ v_ij·∇W(h_i) owned i 6 finish Ω_i and continuity dρ_i/dt; halo point 2 owned, then ghosts 7 material model: nothing for Inviscid (σ = −pI) 8 pass B: momentum, PdV energy, Price/Zisis dissipation, max v_sig owned i 9 external forces: none yet; assembly is done in place by stages 6 and 8</p>
-<p>Pair functors gather into i only, with no atomics (spec §5). Masks replace branches in the pair terms (G-02): the dissipation applies to approaching pairs through a 0/1 factor. </p>
+<p>Pair functors gather into i only, with no atomics. Masks replace branches in the pair terms (G-02): the dissipation applies to approaching pairs through a 0/1 factor. </p>
 
 <p class="definition">Definition in file <a class="el" href="spatial__solver_8hpp_source.html">spatial_solver.hpp</a>.</p>
 </div></div><!-- contents -->

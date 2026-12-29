@@ -1,10 +1,10 @@
 <map id="driver/time_loop.hpp" name="driver/time_loop.hpp">
-<area shape="rect" id="Node000001" title="The Driver&#39;s time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift un..." alt="" coords="127,5,284,31"/>
-<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout,..." alt="" coords="5,79,168,104"/>
+<area shape="rect" id="Node000001" title="The Driver&#39;s time loop: cold start, then predict → evaluate → observe → update → drift until end_time..." alt="" coords="127,5,284,31"/>
+<area shape="rect" id="Node000002" href="$checkpoint_8hpp.html" title="Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly..." alt="" coords="5,79,168,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,40,107,81,105,76,173,35"/>
 <area shape="rect" id="Node000003" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="157,152,253,177"/>
 <area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="208,45,208,152,203,152,203,45"/>
-<area shape="rect" id="Node000004" href="$output__observer_8hpp.html" title="The output observer (spec §10, §11): VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output,..." alt="" coords="243,79,440,104"/>
+<area shape="rect" id="Node000004" href="$output__observer_8hpp.html" title="The output observer: VTKHDF files &lt;prefix&gt;_NNNNNN.vtkhdf, numbered by output, and &lt;prefix&gt;...." alt="" coords="243,79,440,104"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="240,34,320,76,318,81,238,39"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="119,109,187,149,185,154,116,113"/>
 <area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="309,113,229,154,226,149,306,108"/>

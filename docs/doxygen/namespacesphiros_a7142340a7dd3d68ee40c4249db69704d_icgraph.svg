@@ -86,7 +86,7 @@ var sectionId = 'dynsection-6';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" target="_top" xlink:title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output...">
+<g id="a_Node000003"><a xlink:href="namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" target="_top" xlink:title="Optional field groups the Parts&#39; material models need, and the thermo group when the output selects t...">
 <polygon fill="white" stroke="#666666" points="486,-30 361,-30 361,0 486,0 486,-30"/>
 <text text-anchor="start" x="369" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::input::particle</text>
 <text text-anchor="middle" x="423.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">Options</text>

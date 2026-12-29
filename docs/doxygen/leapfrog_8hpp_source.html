@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: time_integrators/leapfrog.hpp Source File</title>
+<title>SPHIROS: time_integrators/leapfrog.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('leapfrog_8hpp_
 </div><!--header-->
 <div class="contents">
 <a href="leapfrog_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Liu&#39;s leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt. f stands for ρ, u and v:</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Liu&#39;s leapfrog (Liu and Liu 2003), generalised to a variable dt. f stands for ρ, u and v:</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">///</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">///   predict   fⁿ = f^{n−½} + (dt_{n−1}/2)·f&#39;^{n−1},  then project(predict)</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">///   evaluate  f&#39;ⁿ at (xⁿ, fⁿ)                        (the rate evaluation; observers run after it)</span></div>
@@ -286,7 +286,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('leapfrog_8hpp_
 </div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>}  <span class="comment">// namespace sphiros</span></div>
-<div class="ttc" id="achoices_8hpp_html"><div class="ttname"><a href="choices_8hpp.html">choices.hpp</a></div><div class="ttdoc">One-per-Simulation choices that are template parameters of the Spatial solver and the integrator (spe...</div></div>
+<div class="ttc" id="achoices_8hpp_html"><div class="ttname"><a href="choices_8hpp.html">choices.hpp</a></div><div class="ttdoc">One-per-Simulation choices that are template parameters of the Spatial solver and the integrator,...</div></div>
 <div class="ttc" id="aclasssphiros_1_1Leapfrog_html"><div class="ttname"><a href="classsphiros_1_1Leapfrog.html">sphiros::Leapfrog</a></div><div class="ttdoc">Liu&#39;s leapfrog with a variable dt: start() makes the cold-start evaluation, then each step evaluate()...</div><div class="ttdef"><b>Definition</b> <a href="#l00099">leapfrog.hpp:99</a></div></div>
 <div class="ttc" id="aclasssphiros_1_1Leapfrog_html_a074b62c21e54e3af076b7cbe1d5aa1ff"><div class="ttname"><a href="classsphiros_1_1Leapfrog.html#a074b62c21e54e3af076b7cbe1d5aa1ff">sphiros::Leapfrog::start</a></div><div class="ttdeci">auto start(Particles&lt; D &gt; &amp;particles, Solver &amp;solver, Clock &amp;clock)</div><div class="ttdoc">Cold start at t⁰: f^{−½} = f⁰, dt_{−1} = 0, and one rate evaluation for f&#39;⁰ and the first CFL estimat...</div><div class="ttdef"><b>Definition</b> <a href="#l00104">leapfrog.hpp:104</a></div></div>
 <div class="ttc" id="aclasssphiros_1_1Leapfrog_html_a12f0bbc2b57391bd70c2b1ae9e2e7c30"><div class="ttname"><a href="classsphiros_1_1Leapfrog.html#a12f0bbc2b57391bd70c2b1ae9e2e7c30">sphiros::Leapfrog::advance</a></div><div class="ttdeci">void advance(Particles&lt; D &gt; &amp;particles, Solver &amp;solver, Clock &amp;clock, Real dt)</div><div class="ttdoc">Update to f^{n+½} with dt_n, project(update), drift x to x^{n+1}, and record dt_n as the clock&#39;s dt_p...</div><div class="ttdef"><b>Definition</b> <a href="#l00131">leapfrog.hpp:131</a></div></div>
@@ -303,9 +303,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('leapfrog_8hpp_
 <div class="ttc" id="anamespacesphiros_html_aacdd5905e32a7d0960f21b39305b6ad6a3ac340832f29c11538fbe2d6f75e8bcc"><div class="ttname"><a href="namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6a3ac340832f29c11538fbe2d6f75e8bcc">sphiros::ProjectionMode::update</a></div><div class="ttdeci">@ update</div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00018">choices.hpp:18</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_aacdd5905e32a7d0960f21b39305b6ad6a59a9f87755ec523b0db73207fc8362df"><div class="ttname"><a href="namespacesphiros.html#aacdd5905e32a7d0960f21b39305b6ad6a59a9f87755ec523b0db73207fc8362df">sphiros::ProjectionMode::predict</a></div><div class="ttdeci">@ predict</div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00018">choices.hpp:18</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_af0bdca85247d78b5fd5144b6f32ddc35a5342da11483dde9ae173e3abd35ad7a8"><div class="ttname"><a href="namespacesphiros.html#af0bdca85247d78b5fd5144b6f32ddc35a5342da11483dde9ae173e3abd35ad7a8">sphiros::FieldGroup::EvolvedStress</a></div><div class="ttdeci">@ EvolvedStress</div><div class="ttdoc">s, history, s_half, dsdt: when any material model has_evolved_stress.</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00034">field_descriptors.hpp:34</a></div></div>
-<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store (spec §3, ADR 0003).</div></div>
+<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store.</div></div>
 <div class="ttc" id="aprofiling_8hpp_html"><div class="ttname"><a href="profiling_8hpp.html">profiling.hpp</a></div><div class="ttdoc">Profiling regions for Kokkos Tools (space-time-stack, the kernel timer, ...): every phase of the prog...</div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
 <div class="ttc" id="astructsphiros_1_1Clock_html"><div class="ttname"><a href="structsphiros_1_1Clock.html">sphiros::Clock</a></div><div class="ttdoc">The run&#39;s clock: time tⁿ, the step count n, dt_{n−1} and the time-step bounds from the rate evaluatio...</div><div class="ttdef"><b>Definition</b> <a href="#l00034">leapfrog.hpp:34</a></div></div>
 <div class="ttc" id="astructsphiros_1_1Clock_html_a4ed92284f85b4efcc26768571a913cf1"><div class="ttname"><a href="structsphiros_1_1Clock.html#a4ed92284f85b4efcc26768571a913cf1">sphiros::Clock::min_h_over_vsig</a></div><div class="ttdeci">Real min_h_over_vsig</div><div class="ttdoc">the CFL bound min h/v_sig at tⁿ</div><div class="ttdef"><b>Definition</b> <a href="#l00038">leapfrog.hpp:38</a></div></div>
 <div class="ttc" id="astructsphiros_1_1Clock_html_a647e038d05eaca6dbdfc0ac90b881f8f"><div class="ttname"><a href="structsphiros_1_1Clock.html#a647e038d05eaca6dbdfc0ac90b881f8f">sphiros::Clock::dt_previous</a></div><div class="ttdeci">Real dt_previous</div><div class="ttdoc">dt_{n−1} (0 before the first step)</div><div class="ttdef"><b>Definition</b> <a href="#l00037">leapfrog.hpp:37</a></div></div>

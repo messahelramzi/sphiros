@@ -1,14 +1,14 @@
 <map id="ghosts/mirror_ghosts.hpp" name="ghosts/mirror_ghosts.hpp">
-<area shape="rect" id="Node000001" title="Mirror&#45;plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the gh..." alt="" coords="59,5,246,31"/>
-<area shape="rect" id="Node000002" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,..." alt="" coords="59,152,246,177"/>
+<area shape="rect" id="Node000001" title="Mirror&#45;plane boundary ghosts, the provider that runs after the MPI halo in the ghost refresh:" alt="" coords="59,5,246,31"/>
+<area shape="rect" id="Node000002" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam: one entry point per halo point, with the providers run in a fixed order." alt="" coords="59,152,246,177"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,43,115,71,111,87,113,103,126,129,143,150,139,154,122,132,107,105,106,87,110,69,129,40"/>
-<area shape="rect" id="Node000007" href="$periodic__ghosts_8hpp.html" title="Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the mirror..." alt="" coords="121,79,320,104"/>
+<area shape="rect" id="Node000007" href="$periodic__ghosts_8hpp.html" title="Periodic boundary ghosts, the provider that runs after the MPI halo and before the mirror ghosts in t..." alt="" coords="121,79,320,104"/>
 <area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="175,39,212,77,208,80,171,42"/>
-<area shape="rect" id="Node000003" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="5,313,177,353"/>
+<area shape="rect" id="Node000003" href="$density__initialiser_8hpp.html" title="The density initialiser: optional, at start&#45;up after the partition, default none." alt="" coords="5,313,177,353"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="140,190,120,226,106,273,97,314,92,312,101,271,116,224,135,188"/>
-<area shape="rect" id="Node000006" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="130,225,298,265"/>
+<area shape="rect" id="Node000006" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on..." alt="" coords="130,225,298,265"/>
 <area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="172,187,201,224,197,227,168,190"/>
-<area shape="rect" id="Node000004" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config (spec §4.4): the one place input meets spatial_s..." alt="" coords="89,401,267,427"/>
+<area shape="rect" id="Node000004" href="$solver__config_8hpp.html" title="From the parsed input to the Spatial solver&#39;s config: the one place input meets spatial_solvers,..." alt="" coords="89,401,267,427"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="124,361,167,399,163,403,121,365"/>
 <area shape="rect" id="Node000005" href="$sphiros_8cpp.html" title="Main entry point: sphiros &lt;input.yaml&gt; [–restart &lt;checkpoint.vtkhdf&gt;]." alt="" coords="130,475,226,500"/>
 <area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="79,367,73,397,74,412,79,425,91,441,106,454,141,472,139,477,103,458,87,445,74,428,69,413,68,396,74,366"/>

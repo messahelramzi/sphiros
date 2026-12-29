@@ -1,12 +1,12 @@
 <map id="neighbour_search/distributed_search.hpp" name="neighbour_search/distributed_search.hpp">
-<area shape="rect" id="Node000001" title="Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send&#45;list quer..." alt="" coords="5,5,216,45"/>
-<area shape="rect" id="Node000002" href="$mpi__halo_8hpp.html" title="The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send&#45;lists from a Di..." alt="" coords="32,93,189,119"/>
+<area shape="rect" id="Node000001" title="Remote symmetric neighbours through an ArborX DistributedTree: the send&#45;list query of the MPI halo,..." alt="" coords="5,5,216,45"/>
+<area shape="rect" id="Node000002" href="$mpi__halo_8hpp.html" title="The MPI halo provider of the ghost refresh: fixed ownership, send&#45;lists from a DistributedTree once p..." alt="" coords="32,93,189,119"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,59,113,93,108,93,108,59"/>
-<area shape="rect" id="Node000003" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point,..." alt="" coords="17,167,204,192"/>
+<area shape="rect" id="Node000003" href="$ghost__refresh_8hpp.html" title="The ghost&#45;refresh seam: one entry point per halo point, with the providers run in a fixed order." alt="" coords="17,167,204,192"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="113,132,113,167,108,167,108,132"/>
-<area shape="rect" id="Node000004" href="$density__initialiser_8hpp.html" title="The density initialiser (spec §7.5): optional, at start&#45;up after the partition, default none." alt="" coords="25,328,197,368"/>
+<area shape="rect" id="Node000004" href="$density__initialiser_8hpp.html" title="The density initialiser: optional, at start&#45;up after the partition, default none." alt="" coords="25,328,197,368"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="96,204,79,241,75,260,79,279,88,304,100,327,95,329,83,307,73,281,70,260,73,239,91,202"/>
-<area shape="rect" id="Node000007" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate ..." alt="" coords="88,240,256,280"/>
+<area shape="rect" id="Node000007" href="$spatial__solver_8hpp.html" title="The compressible Spatial solver: computeRates runs the nine stages of one rate evaluation in place on..." alt="" coords="88,240,256,280"/>
 <area shape="poly" id="edge4_Node000003_Node000007" title=" " alt="" coords="130,201,159,238,155,241,126,204"/>
 <area shape="poly" id="edge5_Node000007_Node000004" title=" " alt="" coords="153,293,126,329,122,326,148,290"/>
 </map>

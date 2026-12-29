@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite (user,...">
+<g id="a_Node000001"><a xlink:title="Thrown on every rank when dt_n falls below time_integration.dt_min or is not finite.">
 <polygon fill="#999999" stroke="#666666" points="181,-19 35,-19 35,0 181,0 181,-19"/>
 <text text-anchor="middle" x="108" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::DtBelowMinimum</text>
 </a>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: neighbour_search/distributed_search.hpp Source File</title>
+<title>SPHIROS: neighbour_search/distributed_search.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('distributed__s
 </div><!--header-->
 <div class="contents">
 <a href="distributed__search_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send-list</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Remote symmetric neighbours through an ArborX DistributedTree: the send-list</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// query of the MPI halo, built once per step at halo point 1.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">///</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">///  - Leaves are the Owned Particles of every rank, Sphere{x_j, κh_j}, each valued by its (owner rank,</span></div>
@@ -406,7 +406,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('distributed__s
 </div>
 <div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span> </div>
 <div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>}  <span class="comment">// namespace sphiros</span></div>
-<div class="ttc" id="abvh__search_8hpp_html"><div class="ttname"><a href="bvh__search_8hpp.html">bvh_search.hpp</a></div><div class="ttdoc">Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the prototype...</div></div>
+<div class="ttc" id="abvh__search_8hpp_html"><div class="ttname"><a href="bvh__search_8hpp.html">bvh_search.hpp</a></div><div class="ttdoc">Exact symmetric SPH neighbours through an ArborX BVH, promoted from the prototype on branch prototype...</div></div>
 <div class="ttc" id="aclasssphiros_1_1Particles_html"><div class="ttname"><a href="classsphiros_1_1Particles.html">sphiros::Particles</a></div><div class="ttdoc">One store for every Part&#39;s Particles: Owned Particles in [0, n_owned), Ghost Particles after them (MP...</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00161">particles.hpp:161</a></div></div>
 <div class="ttc" id="aclasssphiros_1_1Particles_html_a708c3e8c4f36e0603cdee63536c12016"><div class="ttname"><a href="classsphiros_1_1Particles.html#a708c3e8c4f36e0603cdee63536c12016">sphiros::Particles::n_owned</a></div><div class="ttdeci">std::size_t n_owned() const</div><div class="ttdoc">the number of Owned Particles</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00182">particles.hpp:182</a></div></div>
 <div class="ttc" id="anamespacesphiros_1_1detail_html"><div class="ttname"><a href="namespacesphiros_1_1detail.html">sphiros::detail</a></div><div class="ttdef"><b>Definition</b> <a href="periodic_8hpp_source.html#l00031">periodic.hpp:31</a></div></div>
@@ -428,8 +428,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('distributed__s
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a2510c39011c5be704182423e3a695e91"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a2510c39011c5be704182423e3a695e91">sphiros::FieldId::h</a></div><div class="ttdeci">@ h</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a4a8a08f09d37b73795649038408b5f33"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a4a8a08f09d37b73795649038408b5f33">sphiros::FieldId::c</a></div><div class="ttdeci">@ c</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00054">field_descriptors.hpp:54</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_afa2aa8925dc8ae14c970b6c5c4d62d64a9dd4e461268c8034f5c8564e155c67a6"><div class="ttname"><a href="namespacesphiros.html#afa2aa8925dc8ae14c970b6c5c4d62d64a9dd4e461268c8034f5c8564e155c67a6">sphiros::FieldId::x</a></div><div class="ttdeci">@ x</div><div class="ttdef"><b>Definition</b> <a href="field__descriptors_8hpp_source.html#l00052">field_descriptors.hpp:52</a></div></div>
-<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store (spec §3, ADR 0003).</div></div>
-<div class="ttc" id="aperiodic_8hpp_html"><div class="ttname"><a href="periodic_8hpp.html">periodic.hpp</a></div><div class="ttdoc">Periodic axes (ticket 19): the input&#39;s boundaries.periodic, and the device geometry the periodic ghos...</div></div>
+<div class="ttc" id="aparticles_8hpp_html"><div class="ttname"><a href="particles_8hpp.html">particles.hpp</a></div><div class="ttdoc">The single struct-of-arrays Particle store.</div></div>
+<div class="ttc" id="aperiodic_8hpp_html"><div class="ttname"><a href="periodic_8hpp.html">periodic.hpp</a></div><div class="ttdoc">Periodic axes: the input&#39;s boundaries.periodic, and the device geometry the periodic ghost provider a...</div></div>
 <div class="ttc" id="astructsphiros_1_1ParticleFields_html_a0ee40e0ec08ff04db4ce37bd76bea98f"><div class="ttname"><a href="structsphiros_1_1ParticleFields.html#a0ee40e0ec08ff04db4ce37bd76bea98f">sphiros::ParticleFields::x</a></div><div class="ttdeci">ViewOf&lt; FieldKind::Vector &gt; x</div><div class="ttdoc">position</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00130">particles.hpp:130</a></div></div>
 <div class="ttc" id="astructsphiros_1_1ParticleFields_html_a76472d5a162a979e9c53783d1099cece"><div class="ttname"><a href="structsphiros_1_1ParticleFields.html#a76472d5a162a979e9c53783d1099cece">sphiros::ParticleFields::h</a></div><div class="ttdeci">ViewOf&lt; FieldKind::Scalar &gt; h</div><div class="ttdoc">smoothing length h = η (m/ρ)^{1/D}</div><div class="ttdef"><b>Definition</b> <a href="particles_8hpp_source.html#l00142">particles.hpp:142</a></div></div>
 <div class="ttc" id="astructsphiros_1_1SymmetricSphere_html"><div class="ttname"><a href="structsphiros_1_1SymmetricSphere.html">sphiros::SymmetricSphere</a></div><div class="ttdoc">The query geometry of Owned Particle i: centre x_i, radius κh_i.</div><div class="ttdef"><b>Definition</b> <a href="bvh__search_8hpp_source.html#l00030">bvh_search.hpp:30</a></div></div>

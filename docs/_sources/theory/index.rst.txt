@@ -1,7 +1,8 @@
 Theory manual
 =============
 
-The equations SPHiros solves and how it discretises them. SPHiros is an explicit, fully compressible
+How SPH turns a continuum into Particles (:doc:`sph`), the equations SPHIROS solves and how it
+discretises them. SPHIROS is an explicit, fully compressible
 SPH code with a variable smoothing length and the grad-h correction, with Price/Zisis artificial
 dissipation and an energy-conserving viscosity (:ref:`theory-viscosity`).
 
@@ -16,6 +17,7 @@ Differences are :math:`\mathbf{x}_{ij} = \mathbf{x}_i - \mathbf{x}_j`, :math:`r_
 .. toctree::
    :maxdepth: 2
 
+   sph
    equations
    kernels
    dissipation

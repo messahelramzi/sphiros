@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Cubic B&#45;spline kernel, κ = 2 (spec §4.3).">
+<g id="a_Node000001"><a xlink:title="Cubic B&#45;spline kernel, κ = 2.">
 <polygon fill="#999999" stroke="#666666" points="381,-184 245,-184 245,-165 381,-165 381,-184"/>
 <text text-anchor="middle" x="313" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/cubic_spline.hpp</text>
 </a>
@@ -121,7 +121,7 @@ var sectionId = 'dynsection-0';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="kernel__base_8hpp.html" target="_top" xlink:title="The Kernel extension point (spec §4.3; ADR 0002): per&#45;pair device functions only.">
+<g id="a_Node000005"><a xlink:href="kernel__base_8hpp.html" target="_top" xlink:title="The Kernel extension point: per&#45;pair device functions only.">
 <polygon fill="white" stroke="#666666" points="659,-129 525,-129 525,-110 659,-110 659,-129"/>
 <text text-anchor="middle" x="592" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">kernels/kernel_base.hpp</text>
 </a>
@@ -202,7 +202,7 @@ var sectionId = 'dynsection-0';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b...">
+<g id="a_Node000009"><a xlink:href="extension__type_8hpp.html" target="_top" xlink:title="Requirements shared by every extension&#45;type family (DEV&#45;02): trivially copyable (captured by value),...">
 <polygon fill="white" stroke="#666666" points="618,-74 460,-74 460,-55 618,-55 618,-74"/>
 <text text-anchor="middle" x="539" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/extension_type.hpp</text>
 </a>
@@ -220,7 +220,7 @@ var sectionId = 'dynsection-0';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003).">
+<g id="a_Node000011"><a xlink:href="real_8hpp.html" target="_top" xlink:title="Floating&#45;point type of every field and formula, fixed at build time.">
 <polygon fill="white" stroke="#666666" points="756,-19 654,-19 654,0 756,0 756,-19"/>
 <text text-anchor="middle" x="705" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">common/real.hpp</text>
 </a>
@@ -238,7 +238,7 @@ var sectionId = 'dynsection-0';
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type (ADR 0004).">
+<g id="a_Node000012"><a xlink:href="params_8hpp.html" target="_top" xlink:title="Named scalar parameters of an extension type.">
 <polygon fill="white" stroke="#666666" points="832,-74 712,-74 712,-55 832,-55 832,-74"/>
 <text text-anchor="middle" x="772" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">common/params.hpp</text>
 </a>

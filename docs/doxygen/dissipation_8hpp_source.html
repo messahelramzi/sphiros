@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: common/dissipation.hpp Source File</title>
+<title>SPHIROS: common/dissipation.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dissipation_8h
 </div><!--header-->
 <div class="contents">
 <a href="dissipation_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Price/Zisis dissipation coefficients (spec §7.4): parsed by `input`, used by `spatial_solvers`.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Price/Zisis dissipation coefficients: parsed by `input`, used by `spatial_solvers`.</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
@@ -129,13 +129,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dissipation_8h
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacesphiros.html">sphiros</a> {</div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"></span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">/// The momentum dissipation&#39;s direction (spec §7.4): `radial` projects it on r̂_ij, α_v v_sig v_r r̂, so</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">/// The momentum dissipation&#39;s direction: `radial` projects it on r̂_ij, α_v v_sig v_r r̂, so</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">/// the ½ α_v v_sig v_r² heating returns exactly the kinetic energy it takes (total energy is conserved in</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">/// every D); `full` uses the full v_ij, which loses the shear part in 2D and 3D. The</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">/// two are identical in 1D. Default radial (user, 2026-12-25: Sedov 2D lost 24% of its energy).</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">/// two are identical in 1D. Default radial (Sedov 2D lost 24% of its energy).</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="namespacesphiros.html#ab2a9e8b338f3583442080c365b91a5fbae9dc924f238fa6cc29465942875fe8f0">   15</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacesphiros.html#ab2a9e8b338f3583442080c365b91a5fb">Viscosity</a> { <a class="code hl_enumvalue" href="namespacesphiros.html#ab2a9e8b338f3583442080c365b91a5fba869836a44b607137a7e094cf8a308938">radial</a>, <a class="code hl_enumvalue" href="namespacesphiros.html#ab2a9e8b338f3583442080c365b91a5fbae9dc924f238fa6cc29465942875fe8f0">full</a> };</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"></span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">/// The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">/// The coefficients of the Price/Zisis artificial dissipation: α sets each term&#39;s strength</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">/// and β the weight of the compression in its signal velocity. Trivially copyable: captured by value.</span></div>
 <div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structsphiros_1_1Dissipation.html">   19</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structsphiros_1_1Dissipation.html">Dissipation</a> {</div>
@@ -154,11 +154,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dissipation_8h
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}  <span class="comment">// namespace sphiros</span></div>
 <div class="ttc" id="anamespacesphiros_html"><div class="ttname"><a href="namespacesphiros.html">sphiros</a></div><div class="ttdef"><b>Definition</b> <a href="choices_8hpp_source.html#l00007">choices.hpp:7</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_a18545bb12a0d88c15970f7a5644ceac3"><div class="ttname"><a href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">sphiros::Real</a></div><div class="ttdeci">double Real</div><div class="ttdoc">The floating-point type of every field and formula (double).</div><div class="ttdef"><b>Definition</b> <a href="real_8hpp_source.html#l00008">real.hpp:8</a></div></div>
-<div class="ttc" id="anamespacesphiros_html_ab2a9e8b338f3583442080c365b91a5fb"><div class="ttname"><a href="namespacesphiros.html#ab2a9e8b338f3583442080c365b91a5fb">sphiros::Viscosity</a></div><div class="ttdeci">Viscosity</div><div class="ttdoc">The momentum dissipation&#39;s direction (spec §7.4): radial projects it on r̂_ij, α_v v_sig v_r r̂,...</div><div class="ttdef"><b>Definition</b> <a href="#l00015">dissipation.hpp:15</a></div></div>
+<div class="ttc" id="anamespacesphiros_html_ab2a9e8b338f3583442080c365b91a5fb"><div class="ttname"><a href="namespacesphiros.html#ab2a9e8b338f3583442080c365b91a5fb">sphiros::Viscosity</a></div><div class="ttdeci">Viscosity</div><div class="ttdoc">The momentum dissipation&#39;s direction: radial projects it on r̂_ij, α_v v_sig v_r r̂,...</div><div class="ttdef"><b>Definition</b> <a href="#l00015">dissipation.hpp:15</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_ab2a9e8b338f3583442080c365b91a5fba869836a44b607137a7e094cf8a308938"><div class="ttname"><a href="namespacesphiros.html#ab2a9e8b338f3583442080c365b91a5fba869836a44b607137a7e094cf8a308938">sphiros::Viscosity::radial</a></div><div class="ttdeci">@ radial</div><div class="ttdef"><b>Definition</b> <a href="#l00015">dissipation.hpp:15</a></div></div>
 <div class="ttc" id="anamespacesphiros_html_ab2a9e8b338f3583442080c365b91a5fbae9dc924f238fa6cc29465942875fe8f0"><div class="ttname"><a href="namespacesphiros.html#ab2a9e8b338f3583442080c365b91a5fbae9dc924f238fa6cc29465942875fe8f0">sphiros::Viscosity::full</a></div><div class="ttdeci">@ full</div><div class="ttdef"><b>Definition</b> <a href="#l00015">dissipation.hpp:15</a></div></div>
-<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time (ADR 0003).</div></div>
-<div class="ttc" id="astructsphiros_1_1Dissipation_html"><div class="ttname"><a href="structsphiros_1_1Dissipation.html">sphiros::Dissipation</a></div><div class="ttdoc">The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term&#39;s strength a...</div><div class="ttdef"><b>Definition</b> <a href="#l00019">dissipation.hpp:19</a></div></div>
+<div class="ttc" id="areal_8hpp_html"><div class="ttname"><a href="real_8hpp.html">real.hpp</a></div><div class="ttdoc">Floating-point type of every field and formula, fixed at build time.</div></div>
+<div class="ttc" id="astructsphiros_1_1Dissipation_html"><div class="ttname"><a href="structsphiros_1_1Dissipation.html">sphiros::Dissipation</a></div><div class="ttdoc">The coefficients of the Price/Zisis artificial dissipation: α sets each term&#39;s strength and β the wei...</div><div class="ttdef"><b>Definition</b> <a href="#l00019">dissipation.hpp:19</a></div></div>
 <div class="ttc" id="astructsphiros_1_1Dissipation_html_a0648347bc437a47a5c2d0da8391fc3e7"><div class="ttname"><a href="structsphiros_1_1Dissipation.html#a0648347bc437a47a5c2d0da8391fc3e7">sphiros::Dissipation::beta_u</a></div><div class="ttdeci">Real beta_u</div><div class="ttdoc">compression weight in the conductivity&#39;s signal velocity</div><div class="ttdef"><b>Definition</b> <a href="#l00025">dissipation.hpp:25</a></div></div>
 <div class="ttc" id="astructsphiros_1_1Dissipation_html_a1e488d1c132459dd28c2eac49895aab2"><div class="ttname"><a href="structsphiros_1_1Dissipation.html#a1e488d1c132459dd28c2eac49895aab2">sphiros::Dissipation::viscosity</a></div><div class="ttdeci">Viscosity viscosity</div><div class="ttdoc">direction of the viscous force</div><div class="ttdef"><b>Definition</b> <a href="#l00027">dissipation.hpp:27</a></div></div>
 <div class="ttc" id="astructsphiros_1_1Dissipation_html_a7c1712d6477b1b894c2afbd7ff43b271"><div class="ttname"><a href="structsphiros_1_1Dissipation.html#a7c1712d6477b1b894c2afbd7ff43b271">sphiros::Dissipation::alpha_v</a></div><div class="ttdeci">Real alpha_v</div><div class="ttdoc">strength of the artificial viscosity</div><div class="ttdef"><b>Definition</b> <a href="#l00022">dissipation.hpp:22</a></div></div>

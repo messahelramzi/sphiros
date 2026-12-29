@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: sphiros::WaterPhaseChange Struct Reference</title>
+<title>SPHIROS: sphiros::WaterPhaseChange Struct Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structsphiros_
 </div><!--header-->
 <div class="contents">
 
-<p>Water as liquid, liquid–vapour mixture at saturation, or vapour (build ticket 20), SI units.  
+<p>Water as liquid, liquid–vapour mixture at saturation, or vapour, SI units.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="water__phase__change_8hpp_source.html">eos/water_phase_change.hpp</a>&gt;</code></p>
@@ -145,7 +145,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6f1965104fe48291263811d7a590d297" id="r_a6f1965104fe48291263811d7a590d297"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6f1965104fe48291263811d7a590d297">WaterPhaseChange</a> ()=default</td></tr>
 <tr class="memdesc:a6f1965104fe48291263811d7a590d297"><td class="mdescLeft">&#160;</td><td class="mdescRight">unset parameters (all 0)  <br /></td></tr>
 <tr class="memitem:ab84887244729c27b5d5e0bee9f4faf8e" id="r_ab84887244729c27b5d5e0bee9f4faf8e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab84887244729c27b5d5e0bee9f4faf8e">WaterPhaseChange</a> (const std::array&lt; <a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a>, params.size()&gt; &amp;values)</td></tr>
-<tr class="memdesc:ab84887244729c27b5d5e0bee9f4faf8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Values in the order of <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one defaulting to the reference&#39;s value: the vapour (gamma_v,...">params</a></span>.  <br /></td></tr>
+<tr class="memdesc:ab84887244729c27b5d5e0bee9f4faf8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Values in the order of <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one with a default for water: the vapour (gamma_v, Lv0 the latent heat at T₀,...">params</a></span>.  <br /></td></tr>
 <tr class="memitem:ab6294e20072fab994579f4f21f31b0d5" id="r_ab6294e20072fab994579f4f21f31b0d5"><td class="memItemLeft"><a class="el" href="structsphiros_1_1PressureSound.html">PressureSound</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab6294e20072fab994579f4f21f31b0d5">evalImpl</a> (<a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> rho, <a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> u) const</td></tr>
 <tr class="memdesc:ab6294e20072fab994579f4f21f31b0d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">p and c at (ρ, u).  <br /></td></tr>
 <tr class="memitem:ac6908ee92d57d7376ff2612898cc0bbf" id="r_ac6908ee92d57d7376ff2612898cc0bbf"><td class="memItemLeft"><a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac6908ee92d57d7376ff2612898cc0bbf">energyFromPressureImpl</a> (<a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> rho, <a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> p, <a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a>) const</td></tr>
@@ -202,13 +202,13 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:ac07b01589e5a032f700efa3ddc0ccf4e" id="r_ac07b01589e5a032f700efa3ddc0ccf4e"><td class="memItemLeft">static constexpr const char *&#160;</td><td class="memItemRight"><a class="el" href="#ac07b01589e5a032f700efa3ddc0ccf4e">name</a> = &quot;WaterPhaseChange&quot;</td></tr>
 <tr class="memdesc:ac07b01589e5a032f700efa3ddc0ccf4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">the input's <span class="tt">type</span>  <br /></td></tr>
 <tr class="memitem:a9e62ae030da55a2118ea47236c3d7a00" id="r_a9e62ae030da55a2118ea47236c3d7a00"><td class="memItemLeft">static constexpr std::array&lt; <a class="el" href="structsphiros_1_1Param.html">Param</a>, 29 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00">params</a></td></tr>
-<tr class="memdesc:a9e62ae030da55a2118ea47236c3d7a00"><td class="mdescLeft">&#160;</td><td class="mdescRight">The input keys, every one defaulting to the reference's value: the vapour (<span class="tt"><a class="el" href="#a1e7f118558d543e1e42e8a5004520575" title="the vapour&#39;s γ">gamma_v</a></span>, <span class="tt"><a class="el" href="#a38b316bc4df28f12974f840b37018451" title="the latent heat at T₀">Lv0</a></span> the latent heat at T₀, <span class="tt"><a class="el" href="#a6f7247e193a48cd426500bbbc0b60a28" title="the liquid&#39;s energy at T₀">el0</a></span>, <span class="tt"><a class="el" href="#a3fd59f72f94408edb712848ced5b2f7b" title="the vapour&#39;s heat capacity">cv_v</a></span>), the liquid (<span class="tt"><a class="el" href="#abb5593d45392c960daeb9224ccf543c5" title="the liquid&#39;s stiffness">K0</a></span>, <span class="tt"><a class="el" href="#ae117cb3b679d163d441a59f98af91efd" title="the liquid&#39;s exponent">gamma_l</a></span>, <span class="tt"><a class="el" href="#ae6f304bffe64c839e9c72ba9bc2d401f" title="the liquid&#39;s heat capacity">cv_l</a></span>), <span class="tt"><a class="el" href="#a5f2558b77db6e434fde163f8225aee95" title="the reference temperature">T0</a></span>, the critical point (<span class="tt"><a class="el" href="#abb73c093449a69d01320f1ef4afe2543" title="the critical pressure">pc</a></span>, <span class="tt"><a class="el" href="#ae60238e5428fe97405e0a5bf4e0cc15c" title="the critical temperature">Tc</a></span>, <span class="tt"><a class="el" href="#aa7cfab0f372d88b06384868c65328759" title="the critical density">rhoc</a></span>), then the saturation polynomials' coefficients <span class="tt">psat_a1</span>–<span class="tt">6</span>, <span class="tt">rhol_b1</span>–<span class="tt">6</span> and <span class="tt">rhov_c1</span>–<span class="tt">6</span>.  <br /></td></tr>
+<tr class="memdesc:a9e62ae030da55a2118ea47236c3d7a00"><td class="mdescLeft">&#160;</td><td class="mdescRight">The input keys, every one with a default for water: the vapour (<span class="tt"><a class="el" href="#a1e7f118558d543e1e42e8a5004520575" title="the vapour&#39;s γ">gamma_v</a></span>, <span class="tt"><a class="el" href="#a38b316bc4df28f12974f840b37018451" title="the latent heat at T₀">Lv0</a></span> the latent heat at T₀, <span class="tt"><a class="el" href="#a6f7247e193a48cd426500bbbc0b60a28" title="the liquid&#39;s energy at T₀">el0</a></span>, <span class="tt"><a class="el" href="#a3fd59f72f94408edb712848ced5b2f7b" title="the vapour&#39;s heat capacity">cv_v</a></span>), the liquid (<span class="tt"><a class="el" href="#abb5593d45392c960daeb9224ccf543c5" title="the liquid&#39;s stiffness">K0</a></span>, <span class="tt"><a class="el" href="#ae117cb3b679d163d441a59f98af91efd" title="the liquid&#39;s exponent">gamma_l</a></span>, <span class="tt"><a class="el" href="#ae6f304bffe64c839e9c72ba9bc2d401f" title="the liquid&#39;s heat capacity">cv_l</a></span>), <span class="tt"><a class="el" href="#a5f2558b77db6e434fde163f8225aee95" title="the reference temperature">T0</a></span>, the critical point (<span class="tt"><a class="el" href="#abb73c093449a69d01320f1ef4afe2543" title="the critical pressure">pc</a></span>, <span class="tt"><a class="el" href="#ae60238e5428fe97405e0a5bf4e0cc15c" title="the critical temperature">Tc</a></span>, <span class="tt"><a class="el" href="#aa7cfab0f372d88b06384868c65328759" title="the critical density">rhoc</a></span>), then the saturation polynomials' coefficients <span class="tt">psat_a1</span>–<span class="tt">6</span>, <span class="tt">rhol_b1</span>–<span class="tt">6</span> and <span class="tt">rhov_c1</span>–<span class="tt">6</span>.  <br /></td></tr>
 <tr class="memitem:ac8cde785c12f3c63b1be6a90f09c1ad7" id="r_ac8cde785c12f3c63b1be6a90f09c1ad7"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ac8cde785c12f3c63b1be6a90f09c1ad7">kPsatA</a> = 11</td></tr>
-<tr class="memdesc:ac8cde785c12f3c63b1be6a90f09c1ad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">where psat_a1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one defaulting to the reference&#39;s value: the vapour (gamma_v,...">params</a></span>; then rhol_b1, rhov_c1, 6 apart  <br /></td></tr>
+<tr class="memdesc:ac8cde785c12f3c63b1be6a90f09c1ad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">where psat_a1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one with a default for water: the vapour (gamma_v, Lv0 the latent heat at T₀,...">params</a></span>; then rhol_b1, rhov_c1, 6 apart  <br /></td></tr>
 <tr class="memitem:a47a48d988b763957eca0172b7286b680" id="r_a47a48d988b763957eca0172b7286b680"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a47a48d988b763957eca0172b7286b680">kRholB</a> = <a class="el" href="#ac8cde785c12f3c63b1be6a90f09c1ad7">kPsatA</a> + 6</td></tr>
-<tr class="memdesc:a47a48d988b763957eca0172b7286b680"><td class="mdescLeft">&#160;</td><td class="mdescRight">where rhol_b1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one defaulting to the reference&#39;s value: the vapour (gamma_v,...">params</a></span>  <br /></td></tr>
+<tr class="memdesc:a47a48d988b763957eca0172b7286b680"><td class="mdescLeft">&#160;</td><td class="mdescRight">where rhol_b1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one with a default for water: the vapour (gamma_v, Lv0 the latent heat at T₀,...">params</a></span>  <br /></td></tr>
 <tr class="memitem:ae3b319e349574d9e22a6a839581b199b" id="r_ae3b319e349574d9e22a6a839581b199b"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ae3b319e349574d9e22a6a839581b199b">kRhovC</a> = <a class="el" href="#a47a48d988b763957eca0172b7286b680">kRholB</a> + 6</td></tr>
-<tr class="memdesc:ae3b319e349574d9e22a6a839581b199b"><td class="mdescLeft">&#160;</td><td class="mdescRight">where rhov_c1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one defaulting to the reference&#39;s value: the vapour (gamma_v,...">params</a></span>  <br /></td></tr>
+<tr class="memdesc:ae3b319e349574d9e22a6a839581b199b"><td class="mdescLeft">&#160;</td><td class="mdescRight">where rhov_c1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one with a default for water: the vapour (gamma_v, Lv0 the latent heat at T₀,...">params</a></span>  <br /></td></tr>
 <tr class="memitem:a28617967a998fe3b5cd0113365b36452" id="r_a28617967a998fe3b5cd0113365b36452"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a28617967a998fe3b5cd0113365b36452">kNewtonIterations</a> = 16</td></tr>
 <tr class="memdesc:a28617967a998fe3b5cd0113365b36452"><td class="mdescLeft">&#160;</td><td class="mdescRight">the temperature solve's evaluations: 8 + 8 Newton  <br /></td></tr>
 </table><table class="memberdecls">
@@ -233,10 +233,10 @@ Static Private Member Functions</h2></td></tr>
 <tr class="memdesc:a899b36e187ebf64389859c2d66075b2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) at the saturation state s.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Water as liquid, liquid–vapour mixture at saturation, or vapour (build ticket 20), SI units. </p>
-<p>With θ = 1 − T/T_c, the saturation curves are the Oldenbourg polynomials ln(p_sat/p_c) = (T_c/T) Σ aᵢθ^mᵢ, ρ_l/ρ_c = 1 + Σ bᵢθ^nᵢ, ln(ρ_v/ρ_c) = Σ cᵢθ^kᵢ. The void fraction is α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) and the vapour mass fraction y = min(αρ_v/ρ, 1). T solves the energy balance u = (1 − y)e_l(T) + y e_v(T), e_l = C_l(T − T₀) + e_l0, e_v = C_v(T − T₀) + e_l0 + L_v, exactly in a pure phase and by 8 + 8 Newton iterations in a mixture (<a class="el" href="#a84942ede59b29af2b86719e86feff8d6" title="T at (ρ, u), with round-off over 278–565 K.">temperature()</a>; round-off over 278–565 K; near the critical point the balance has two roots). Then liquid (α = 0): p = K₀((ρ/ρ_l)^γ_l − 1) + p_sat, c² = γ_l p̃/ρ + p/(ρ²C_l)(p_sat' − γ_l p̃ρ_l'/ρ_l), p̃ = K₀(ρ/ρ_l)^γ_l (the thermodynamic c²); mixture: p = p_sat, c from Wood's formula 1/(ρc²) = α/(ρ_v c_v²) + (1 − α)/(ρ_l c_l²) with each phase's c² at its saturation state; vapour (α = 1): p = (γ_v − 1)ρC_v T, c² = γ_v p/ρ. Four differences from the reference's model, which it otherwise follows (user, 2026-12-28): its vapour pressure (γ_v − 1)ρu counts the latent heat and jumps ×5–6 from p_sat at the vapour boundary (here the jump is 0.1 % at 300 K, 15 % at 500 K, 31 % at 550 K: the ideal-gas vapour leaves the saturation curve as T rises); its Wood formula takes the mixture density for the phases'; its balance takes ρu/ρ_l for the liquid's energy; its dρ_l/dT has a spurious ρ_c/(T − T_c) (the sum starts at 1), up to 1.3 % in the liquid's c² at 565 K, where this one differentiates exactly. </p>
+<div class="textblock"><p>Water as liquid, liquid–vapour mixture at saturation, or vapour, SI units. </p>
+<p>With θ = 1 − T/T_c, the saturation curves are the Oldenbourg polynomials ln(p_sat/p_c) = (T_c/T) Σ aᵢθ^mᵢ, ρ_l/ρ_c = 1 + Σ bᵢθ^nᵢ, ln(ρ_v/ρ_c) = Σ cᵢθ^kᵢ. The void fraction is α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) and the vapour mass fraction y = min(αρ_v/ρ, 1). T solves the energy balance u = (1 − y)e_l(T) + y e_v(T), e_l = C_l(T − T₀) + e_l0, e_v = C_v(T − T₀) + e_l0 + L_v, exactly in a pure phase and by 8 + 8 Newton iterations in a mixture (<a class="el" href="#a84942ede59b29af2b86719e86feff8d6" title="T at (ρ, u), with round-off over 278–565 K.">temperature()</a>; round-off over 278–565 K; near the critical point the balance has two roots). Then liquid (α = 0): p = K₀((ρ/ρ_l)^γ_l − 1) + p_sat, c² = γ_l p̃/ρ + p/(ρ²C_l)(p_sat' − γ_l p̃ρ_l'/ρ_l), p̃ = K₀(ρ/ρ_l)^γ_l (the thermodynamic c²); mixture: p = p_sat, c from Wood's formula 1/(ρc²) = α/(ρ_v c_v²) + (1 − α)/(ρ_l c_l²) with each phase's c² at its saturation state; vapour (α = 1): p = (γ_v − 1)ρC_v T, c² = γ_v p/ρ. The homogeneous equilibrium model of Saurel et al. (1999) as formulated by Messahel et al. (2018), docs/references.rst, with one difference: the paper's liquid c² = γ_l(p + K₀)/ρ holds the saturation state fixed, where this one differentiates p_sat and ρ_l along T. Its vapour p = ρRT is the one above, (γ_v − 1)C_v = 461.3 J/(kg K). The vapour pressure jumps up from p_sat at the vapour boundary, 0.1 % at 300 K, 15 % at 500 K, 31 % at 550 K: the ideal-gas vapour leaves the saturation curve as T rises. </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00070">70</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00069">69</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6f1965104fe48291263811d7a590d297" name="a6f1965104fe48291263811d7a590d297"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6f1965104fe48291263811d7a590d297">&#9670;&#160;</a></span>WaterPhaseChange() <span class="overload">[1/2]</span></h2>
@@ -288,11 +288,11 @@ Static Private Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Values in the order of <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one defaulting to the reference&#39;s value: the vapour (gamma_v,...">params</a></span>. </p>
+<p>Values in the order of <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one with a default for water: the vapour (gamma_v, Lv0 the latent heat at T₀,...">params</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00115">115</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00114">114</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00101">cv_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00098">cv_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00097">el0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00100">gamma_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00095">gamma_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00099">K0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00089">kPsatA</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00090">kRholB</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00091">kRhovC</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00096">Lv0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00077">params</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00103">pc</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00106">psat_a</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00105">rhoc</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00107">rhol_b</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00108">rhov_c</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00102">T0</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00104">Tc</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00100">cv_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00097">cv_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00096">el0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00099">gamma_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00094">gamma_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00098">K0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00088">kPsatA</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00089">kRholB</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00090">kRhovC</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00095">Lv0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00076">params</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00102">pc</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00105">psat_a</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00104">rhoc</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00106">rhol_b</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00107">rhov_c</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00101">T0</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00103">Tc</a>.</p>
 
 </div>
 </div>
@@ -326,11 +326,11 @@ Static Private Member Functions</h2></td></tr>
 
 <p>T clamped into [t_min, <a class="el" href="#a68c404f1c09744b73b59beabeae3beca" title="The highest T the solves take: just below T_c, where θ = 0.">upperT()</a>]. </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00227">227</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00226">226</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00161">upperT()</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00160">upperT()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -373,11 +373,11 @@ Here is the caller graph for this function:</div>
 
 <p>The energy balance's u(T) at density ρ. </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00183">183</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00182">182</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00101">cv_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00098">cv_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00097">el0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00096">Lv0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00047">sphiros::detail::min1()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00102">T0</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00178">voidFraction()</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00100">cv_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00097">cv_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00096">el0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00095">Lv0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00047">sphiros::detail::min1()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00101">T0</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00177">voidFraction()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00134">energyFromPressureImpl()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00133">energyFromPressureImpl()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -425,9 +425,9 @@ Here is the caller graph for this function:</div>
 
 <p>u giving pressure p at density ρ: bisection on T over [278 K, T_c), where p increases with T at fixed ρ (below ~277 K the liquid's density rises with T and its pressure falls; at the vapour boundary p jumps up, never down, the vapour's being above p_sat over 278–565 K), then u(T). </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00134">134</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00133">133</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00183">energy()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::p</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00230">pressureSound()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00161">upperT()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00019">sphiros::detail::Dual::v</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00182">energy()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::p</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00229">pressureSound()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00160">upperT()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00019">sphiros::detail::Dual::v</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -465,9 +465,9 @@ Here is the call graph for this function:</div>
 
 <p>p and c at (ρ, u). </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00126">126</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00125">125</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00230">pressureSound()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::u</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00229">pressureSound()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::u</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -505,11 +505,11 @@ Here is the call graph for this function:</div>
 
 <p>p and c at (ρ, T): the phase from α at T, selected by masks. </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00230">230</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00229">229</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00101">cv_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00098">cv_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00100">gamma_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00095">gamma_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00099">K0</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::p</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00019">sphiros::detail::Dual::v</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00178">voidFraction()</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00100">cv_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00097">cv_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00099">gamma_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00094">gamma_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00098">K0</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00054">sphiros::p</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00019">sphiros::detail::Dual::v</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00177">voidFraction()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00134">energyFromPressureImpl()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00126">evalImpl()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00133">energyFromPressureImpl()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00125">evalImpl()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -548,11 +548,11 @@ Here is the caller graph for this function:</div>
 
 <p>p_sat, ρ_l and ρ_v at T. </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00164">164</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00163">163</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00033">sphiros::detail::exp()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00103">pc</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00038">sphiros::detail::pow()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00106">psat_a</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00109">psat_m</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00105">rhoc</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00107">rhol_b</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00110">rhol_n</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00108">rhov_c</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00111">rhov_k</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00104">Tc</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00033">sphiros::detail::exp()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00102">pc</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00038">sphiros::detail::pow()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00105">psat_a</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00108">psat_m</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00104">rhoc</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00106">rhol_b</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00109">rhol_n</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00107">rhov_c</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00110">rhov_k</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00103">Tc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00183">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00230">pressureSound()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00146">thermoStateImpl()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00182">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00229">pressureSound()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00145">thermoStateImpl()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -596,11 +596,11 @@ Here is the caller graph for this function:</div>
 <p>T at (ρ, u), with round-off over 278–565 K. </p>
 <p>In a pure phase the balance is linear in T, so T is the liquid's T_l = T₀ + (u − e_l0)/C_l or the vapour's T_v = T₀ + (u − e_l0 − L_v)/C_v, taken when the state is that phase there (ρ ≥ ρ_l(T_l), ρ ≤ ρ_v(T_v)): the balance increases with T, so that root is the one. Otherwise the state is a mixture, whose balance is smooth and convex up to the phase boundary at ρ (ρ_v(T_k) = ρ below ρ_c, ρ_l(T_k) = ρ above) and kinked there: T_k by Newton on ln ρ_sat(T) − ln ρ, then Newton on the balance from just below T_k, which converges from that side without crossing the kink (a Newton started across it cycled). Each Newton runs a fixed kNewtonIterations / 2; the phases are selected by masks. </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00201">201</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00200">200</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00227">clampT()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00101">cv_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00098">cv_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00020">sphiros::detail::Dual::d</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00097">el0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00183">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00093">kNewtonIterations</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00096">Lv0</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00105">rhoc</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00102">T0</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::u</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00161">upperT()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00019">sphiros::detail::Dual::v</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00226">clampT()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00100">cv_l</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00097">cv_v</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00020">sphiros::detail::Dual::d</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00096">el0</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00182">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00092">kNewtonIterations</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00095">Lv0</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00104">rhoc</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00101">T0</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::u</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00160">upperT()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00019">sphiros::detail::Dual::v</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00126">evalImpl()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00146">thermoStateImpl()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00125">evalImpl()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00145">thermoStateImpl()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -643,9 +643,9 @@ Here is the caller graph for this function:</div>
 
 <p>T and α at (ρ, u). </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00146">146</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00145">145</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::u</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00019">sphiros::detail::Dual::v</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00178">voidFraction()</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00031">sphiros::detail::constant()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::u</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00019">sphiros::detail::Dual::v</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00177">voidFraction()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -679,11 +679,11 @@ Here is the call graph for this function:</div>
 
 <p>The highest T the solves take: just below T_c, where θ = 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00161">161</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00160">160</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00104">Tc</a>.</p>
+<p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00103">Tc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00227">clampT()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00134">energyFromPressureImpl()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00226">clampT()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00133">energyFromPressureImpl()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -721,11 +721,11 @@ Here is the caller graph for this function:</div>
 
 <p>α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) at the saturation state s. </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00178">178</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00177">177</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="water__phase__change_8hpp_source.html#l00043">sphiros::detail::clamp01()</a>, <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::rho</a>, and <a class="el" href="field__descriptors_8hpp_source.html#l00052">sphiros::s</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00183">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00230">pressureSound()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00146">thermoStateImpl()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00182">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00229">pressureSound()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00145">thermoStateImpl()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -754,9 +754,9 @@ Here is the caller graph for this function:</div>
 
 <p>the liquid's heat capacity </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00101">101</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00100">100</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00183">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00230">pressureSound()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00182">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00229">pressureSound()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -774,9 +774,9 @@ Here is the caller graph for this function:</div>
 
 <p>the vapour's heat capacity </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00098">98</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00097">97</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00183">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00230">pressureSound()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00182">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00229">pressureSound()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -794,9 +794,9 @@ Here is the caller graph for this function:</div>
 
 <p>the liquid's energy at T₀ </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00097">97</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00096">96</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00183">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00182">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -814,9 +814,9 @@ Here is the caller graph for this function:</div>
 
 <p>the liquid's exponent </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00100">100</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00099">99</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00230">pressureSound()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00229">pressureSound()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -834,9 +834,9 @@ Here is the caller graph for this function:</div>
 
 <p>the vapour's γ </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00095">95</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00094">94</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00230">pressureSound()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00229">pressureSound()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -854,9 +854,9 @@ Here is the caller graph for this function:</div>
 
 <p>the liquid's stiffness </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00099">99</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00098">98</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00230">pressureSound()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00229">pressureSound()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -882,9 +882,9 @@ Here is the caller graph for this function:</div>
 
 <p>the temperature solve's evaluations: 8 + 8 Newton </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00093">93</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00092">92</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>.</p>
 
 </div>
 </div>
@@ -908,11 +908,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>where psat_a1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one defaulting to the reference&#39;s value: the vapour (gamma_v,...">params</a></span>; then rhol_b1, rhov_c1, 6 apart </p>
+<p>where psat_a1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one with a default for water: the vapour (gamma_v, Lv0 the latent heat at T₀,...">params</a></span>; then rhol_b1, rhov_c1, 6 apart </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00089">89</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00088">88</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -936,11 +936,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>where rhol_b1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one defaulting to the reference&#39;s value: the vapour (gamma_v,...">params</a></span> </p>
+<p>where rhol_b1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one with a default for water: the vapour (gamma_v, Lv0 the latent heat at T₀,...">params</a></span> </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00090">90</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00089">89</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -964,11 +964,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>where rhov_c1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one defaulting to the reference&#39;s value: the vapour (gamma_v,...">params</a></span> </p>
+<p>where rhov_c1 is in <span class="tt"><a class="el" href="#a9e62ae030da55a2118ea47236c3d7a00" title="The input keys, every one with a default for water: the vapour (gamma_v, Lv0 the latent heat at T₀,...">params</a></span> </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00091">91</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00090">90</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -986,9 +986,9 @@ Here is the caller graph for this function:</div>
 
 <p>the latent heat at T₀ </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00096">96</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00095">95</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00183">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00182">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -1014,7 +1014,7 @@ Here is the caller graph for this function:</div>
 
 <p>the input's <span class="tt">type</span> </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00071">71</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00070">70</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
 </div>
 </div>
@@ -1051,12 +1051,12 @@ Here is the caller graph for this function:</div>
 <div class="line">    }}</div>
 <div class="ttc" id="anamespacesphiros_html_ae912e6ee64edf45bdf987010127b7f6c"><div class="ttname"><a href="namespacesphiros.html#ae912e6ee64edf45bdf987010127b7f6c">sphiros::optional</a></div><div class="ttdeci">constexpr Param optional(const char *name, Real default_value)</div><div class="ttdoc">A parameter the input may leave out, then taking default_value.</div><div class="ttdef"><b>Definition</b> <a href="params_8hpp_source.html#l00026">params.hpp:26</a></div></div>
 </div><!-- fragment -->
-<p>The input keys, every one defaulting to the reference's value: the vapour (<span class="tt"><a class="el" href="#a1e7f118558d543e1e42e8a5004520575" title="the vapour&#39;s γ">gamma_v</a></span>, <span class="tt"><a class="el" href="#a38b316bc4df28f12974f840b37018451" title="the latent heat at T₀">Lv0</a></span> the latent heat at T₀, <span class="tt"><a class="el" href="#a6f7247e193a48cd426500bbbc0b60a28" title="the liquid&#39;s energy at T₀">el0</a></span>, <span class="tt"><a class="el" href="#a3fd59f72f94408edb712848ced5b2f7b" title="the vapour&#39;s heat capacity">cv_v</a></span>), the liquid (<span class="tt"><a class="el" href="#abb5593d45392c960daeb9224ccf543c5" title="the liquid&#39;s stiffness">K0</a></span>, <span class="tt"><a class="el" href="#ae117cb3b679d163d441a59f98af91efd" title="the liquid&#39;s exponent">gamma_l</a></span>, <span class="tt"><a class="el" href="#ae6f304bffe64c839e9c72ba9bc2d401f" title="the liquid&#39;s heat capacity">cv_l</a></span>), <span class="tt"><a class="el" href="#a5f2558b77db6e434fde163f8225aee95" title="the reference temperature">T0</a></span>, the critical point (<span class="tt"><a class="el" href="#abb73c093449a69d01320f1ef4afe2543" title="the critical pressure">pc</a></span>, <span class="tt"><a class="el" href="#ae60238e5428fe97405e0a5bf4e0cc15c" title="the critical temperature">Tc</a></span>, <span class="tt"><a class="el" href="#aa7cfab0f372d88b06384868c65328759" title="the critical density">rhoc</a></span>), then the saturation polynomials' coefficients <span class="tt">psat_a1</span>–<span class="tt">6</span>, <span class="tt">rhol_b1</span>–<span class="tt">6</span> and <span class="tt">rhov_c1</span>–<span class="tt">6</span>. </p>
+<p>The input keys, every one with a default for water: the vapour (<span class="tt"><a class="el" href="#a1e7f118558d543e1e42e8a5004520575" title="the vapour&#39;s γ">gamma_v</a></span>, <span class="tt"><a class="el" href="#a38b316bc4df28f12974f840b37018451" title="the latent heat at T₀">Lv0</a></span> the latent heat at T₀, <span class="tt"><a class="el" href="#a6f7247e193a48cd426500bbbc0b60a28" title="the liquid&#39;s energy at T₀">el0</a></span>, <span class="tt"><a class="el" href="#a3fd59f72f94408edb712848ced5b2f7b" title="the vapour&#39;s heat capacity">cv_v</a></span>), the liquid (<span class="tt"><a class="el" href="#abb5593d45392c960daeb9224ccf543c5" title="the liquid&#39;s stiffness">K0</a></span>, <span class="tt"><a class="el" href="#ae117cb3b679d163d441a59f98af91efd" title="the liquid&#39;s exponent">gamma_l</a></span>, <span class="tt"><a class="el" href="#ae6f304bffe64c839e9c72ba9bc2d401f" title="the liquid&#39;s heat capacity">cv_l</a></span>), <span class="tt"><a class="el" href="#a5f2558b77db6e434fde163f8225aee95" title="the reference temperature">T0</a></span>, the critical point (<span class="tt"><a class="el" href="#abb73c093449a69d01320f1ef4afe2543" title="the critical pressure">pc</a></span>, <span class="tt"><a class="el" href="#ae60238e5428fe97405e0a5bf4e0cc15c" title="the critical temperature">Tc</a></span>, <span class="tt"><a class="el" href="#aa7cfab0f372d88b06384868c65328759" title="the critical density">rhoc</a></span>), then the saturation polynomials' coefficients <span class="tt">psat_a1</span>–<span class="tt">6</span>, <span class="tt">rhol_b1</span>–<span class="tt">6</span> and <span class="tt">rhov_c1</span>–<span class="tt">6</span>. </p>
 <p>Their exponents, the form of the fits, are fixed: psat_m, rhol_n, rhov_k below (members, not static, as device code indexes them). </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00077">77</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00076">76</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -1074,9 +1074,9 @@ Here is the caller graph for this function:</div>
 
 <p>the critical pressure </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00103">103</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00102">102</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -1094,9 +1094,9 @@ Here is the caller graph for this function:</div>
 
 <p>p_sat's coefficients (<span class="tt">psat_a1</span>–<span class="tt">6</span>) </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00106">106</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00105">105</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -1114,9 +1114,9 @@ Here is the caller graph for this function:</div>
 
 <p>p_sat's exponents </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00109">109</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00108">108</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>.</p>
 
 </div>
 </div>
@@ -1134,9 +1134,9 @@ Here is the caller graph for this function:</div>
 
 <p>the critical density </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00105">105</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00104">104</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -1154,9 +1154,9 @@ Here is the caller graph for this function:</div>
 
 <p>ρ_l's coefficients (<span class="tt">rhol_b1</span>–<span class="tt">6</span>) </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00107">107</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00106">106</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -1174,9 +1174,9 @@ Here is the caller graph for this function:</div>
 
 <p>ρ_l's exponents </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00110">110</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00109">109</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>.</p>
 
 </div>
 </div>
@@ -1194,9 +1194,9 @@ Here is the caller graph for this function:</div>
 
 <p>ρ_v's coefficients (<span class="tt">rhov_c1</span>–<span class="tt">6</span>) </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00108">108</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00107">107</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -1214,9 +1214,9 @@ Here is the caller graph for this function:</div>
 
 <p>ρ_v's exponents </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00111">111</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00110">110</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>.</p>
 
 </div>
 </div>
@@ -1234,9 +1234,9 @@ Here is the caller graph for this function:</div>
 
 <p>the reference temperature </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00102">102</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00101">101</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00183">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00201">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00182">energy()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00200">temperature()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>
@@ -1254,9 +1254,9 @@ Here is the caller graph for this function:</div>
 
 <p>the critical temperature </p>
 
-<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00104">104</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="water__phase__change_8hpp_source.html#l00103">103</a> of file <a class="el" href="water__phase__change_8hpp_source.html">water_phase_change.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00164">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00161">upperT()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00115">WaterPhaseChange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="water__phase__change_8hpp_source.html#l00163">saturation()</a>, <a class="el" href="water__phase__change_8hpp_source.html#l00160">upperT()</a>, and <a class="el" href="water__phase__change_8hpp_source.html#l00114">WaterPhaseChange()</a>.</p>
 
 </div>
 </div>

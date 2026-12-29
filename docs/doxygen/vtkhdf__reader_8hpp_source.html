@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: io/vtkhdf_reader.hpp Source File</title>
+<title>SPHIROS: io/vtkhdf_reader.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,8 +120,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vtkhdf__reader
 </div><!--header-->
 <div class="contents">
 <a href="vtkhdf__reader_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/// \file</span><span class="comment"></span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial-Particle files and</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// checkpoints (build ticket 13). VTKHDF stores the pieces one after another in each dataset, so the</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/// Reads the Particles of a VTKHDF UnstructuredGrid file: initial-Particle files and</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/// checkpoints. VTKHDF stores the pieces one after another in each dataset, so the</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/// reader ignores piece boundaries: it reads the global point range in file order, or a contiguous block</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/// of it (a rank&#39;s share of a checkpoint). Cells are not read.</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('vtkhdf__reader
 <div class="ttc" id="anamespacesphiros_1_1io_html"><div class="ttname"><a href="namespacesphiros_1_1io.html">sphiros::io</a></div><div class="ttdef"><b>Definition</b> <a href="vtkhdf__reader_8cpp_source.html#l00015">vtkhdf_reader.cpp:15</a></div></div>
 <div class="ttc" id="anamespacesphiros_1_1io_html_a9fb63bc8e903cd5ff26133bc0bb7d492"><div class="ttname"><a href="namespacesphiros_1_1io.html#a9fb63bc8e903cd5ff26133bc0bb7d492">sphiros::io::readVTKHDF</a></div><div class="ttdeci">PointCloud readVTKHDF(const std::string &amp;path, std::optional&lt; RowRange &gt; rows)</div><div class="ttdoc">Points, every point-data array and every FieldData array of a VTKHDF UnstructuredGrid file,...</div><div class="ttdef"><b>Definition</b> <a href="vtkhdf__reader_8cpp_source.html#l00219">vtkhdf_reader.cpp:219</a></div></div>
 <div class="ttc" id="anamespacesphiros_1_1io_html_ae51e15a0fc4aba823668d743ae092e46"><div class="ttname"><a href="namespacesphiros_1_1io.html#ae51e15a0fc4aba823668d743ae092e46">sphiros::io::countVTKHDFPoints</a></div><div class="ttdeci">std::size_t countVTKHDFPoints(const std::string &amp;path)</div><div class="ttdoc">The number of points of a VTKHDF UnstructuredGrid file: the sum of NumberOfPoints over the pieces.</div><div class="ttdef"><b>Definition</b> <a href="vtkhdf__reader_8cpp_source.html#l00217">vtkhdf_reader.cpp:217</a></div></div>
-<div class="ttc" id="apoint__cloud_8hpp_html"><div class="ttname"><a href="point__cloud_8hpp.html">point_cloud.hpp</a></div><div class="ttdoc">Host arrays of Particles as a file holds them (ADR 0010): io reads a VTKHDF file into a PointCloud,...</div></div>
+<div class="ttc" id="apoint__cloud_8hpp_html"><div class="ttname"><a href="point__cloud_8hpp.html">point_cloud.hpp</a></div><div class="ttdoc">Host arrays of Particles as a file holds them: io reads a VTKHDF file into a PointCloud,...</div></div>
 <div class="ttc" id="astructsphiros_1_1PointCloud_html"><div class="ttname"><a href="structsphiros_1_1PointCloud.html">sphiros::PointCloud</a></div><div class="ttdoc">Particles on the host as a VTKHDF file holds them: coordinates and named point-data arrays,...</div><div class="ttdef"><b>Definition</b> <a href="point__cloud_8hpp_source.html#l00015">point_cloud.hpp:15</a></div></div>
 <div class="ttc" id="astructsphiros_1_1io_1_1RowRange_html"><div class="ttname"><a href="structsphiros_1_1io_1_1RowRange.html">sphiros::io::RowRange</a></div><div class="ttdoc">A block of points, [first, first + count) in file order.</div><div class="ttdef"><b>Definition</b> <a href="#l00024">vtkhdf_reader.hpp:24</a></div></div>
 <div class="ttc" id="astructsphiros_1_1io_1_1RowRange_html_a9e5507e2580c8d15359ab117329d229f"><div class="ttname"><a href="structsphiros_1_1io_1_1RowRange.html#a9e5507e2580c8d15359ab117329d229f">sphiros::io::RowRange::count</a></div><div class="ttdeci">std::size_t count</div><div class="ttdoc">the number of points</div><div class="ttdef"><b>Definition</b> <a href="#l00026">vtkhdf_reader.hpp:26</a></div></div>

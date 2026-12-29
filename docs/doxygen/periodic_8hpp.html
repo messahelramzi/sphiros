@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: common/periodic.hpp File Reference</title>
+<title>SPHIROS: common/periodic.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('periodic_8hpp.
 </div><!--header-->
 <div class="contents">
 
-<p>Periodic axes (ticket 19): the input's <span class="tt">boundaries.periodic</span>, and the device geometry the periodic ghost provider and the MPI halo share: which faces a point is near, and the shifts of its images.  
+<p>Periodic axes: the input's <span class="tt">boundaries.periodic</span>, and the device geometry the periodic ghost provider and the MPI halo share: which faces a point is near, and the shifts of its images.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
@@ -175,7 +175,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a06922e4f674a38bac108c6bfca53857b"><td class="mdescLeft">&#160;</td><td class="mdescRight">x wrapped into [lo, lo + L) along every periodic axis.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Periodic axes (ticket 19): the input's <span class="tt">boundaries.periodic</span>, and the device geometry the periodic ghost provider and the MPI halo share: which faces a point is near, and the shifts of its images. </p>
+<div class="textblock"><p>Periodic axes: the input's <span class="tt">boundaries.periodic</span>, and the device geometry the periodic ghost provider and the MPI halo share: which faces a point is near, and the shifts of its images. </p>
 <ul>
 <li>A point within <span class="tt">reach</span> of the lo face of a periodic axis has an image shifted by +L along it; one within reach of the hi face, by −L. A range of at least 2·reach makes the two exclusive.</li>
 <li>Where a point is near faces of several axes, every non-empty subset of those axes gives one image: the face images, and the corner (edge, vertex) images where the axes meet. </li>

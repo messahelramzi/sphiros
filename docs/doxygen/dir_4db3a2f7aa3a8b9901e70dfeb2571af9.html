@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: driver Directory Reference</title>
+<title>SPHIROS: driver Directory Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -128,21 +128,21 @@ Directory dependency graph for driver:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
 <tr class="memitem:checkpoint_2Ehpp" id="r_checkpoint_2Ehpp"><td class="memItemLeft"><a href="checkpoint_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="checkpoint_8hpp.html">checkpoint.hpp</a></td></tr>
-<tr class="memdesc:checkpoint_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout, written through PDI, that a run restarts from exactly. <br /></td></tr>
+<tr class="memdesc:checkpoint_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checkpoints: VTKHDF files in the output layout, written through PDI, that a run restarts from exactly. <br /></td></tr>
 <tr class="memitem:command_5Fline_2Ehpp" id="r_command_5Fline_2Ehpp"><td class="memItemLeft"><a href="command__line_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="command__line_8hpp.html">command_line.hpp</a></td></tr>
-<tr class="memdesc:command__line_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The command line (spec §10): sphiros &lt;input.yaml&gt; [&ndash;restart &lt;checkpoint.vtkhdf&gt;]. <br /></td></tr>
+<tr class="memdesc:command__line_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The command line: sphiros &lt;input.yaml&gt; [&ndash;restart &lt;checkpoint.vtkhdf&gt;]. <br /></td></tr>
 <tr class="memitem:decomposition_2Ehpp" id="r_decomposition_2Ehpp"><td class="memItemLeft"><a href="decomposition_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="decomposition_8hpp.html">decomposition.hpp</a></td></tr>
-<tr class="memdesc:decomposition_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The one-time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once, at start-up and after a restart, never during the run. <br /></td></tr>
+<tr class="memdesc:decomposition_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The one-time partition: ownership is fixed, so this runs once, at start-up and after a restart, never during the run. <br /></td></tr>
 <tr class="memitem:output_5Fobserver_2Ehpp" id="r_output_5Fobserver_2Ehpp"><td class="memItemLeft"><a href="output__observer_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="output__observer_8hpp.html">output_observer.hpp</a></td></tr>
-<tr class="memdesc:output__observer_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">output</span> observer (spec §10, §11): VTKHDF files <span class="tt">&lt;prefix&gt;_NNNNNN.vtkhdf</span>, numbered by output, and <span class="tt">&lt;prefix&gt;.vtkhdf.series</span>, ParaView's JSON file-series index (name and time per file), rewritten by rank 0 after each output. <br /></td></tr>
+<tr class="memdesc:output__observer_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">output</span> observer: VTKHDF files <span class="tt">&lt;prefix&gt;_NNNNNN.vtkhdf</span>, numbered by output, and <span class="tt">&lt;prefix&gt;.vtkhdf.series</span>, ParaView's JSON file-series index (name and time per file), rewritten by rank 0 after each output. <br /></td></tr>
 <tr class="memitem:prefix_5Fdirectory_2Ehpp" id="r_prefix_5Fdirectory_2Ehpp"><td class="memItemLeft"><a href="prefix__directory_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="prefix__directory_8hpp.html">prefix_directory.hpp</a></td></tr>
-<tr class="memdesc:prefix__directory_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The directory of an output or checkpoint prefix (spec §10, §11), created by rank 0 at start-up. <br /></td></tr>
+<tr class="memdesc:prefix__directory_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The directory of an output or checkpoint prefix, created by rank 0 at start-up. <br /></td></tr>
 <tr class="memitem:solver_5Fconfig_2Ehpp" id="r_solver_5Fconfig_2Ehpp"><td class="memItemLeft"><a href="solver__config_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="solver__config_8hpp.html">solver_config.hpp</a></td></tr>
-<tr class="memdesc:solver__config_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">From the parsed input to the Spatial solver's config (spec §4.4): the one place <span class="tt">input</span> meets <span class="tt">spatial_solvers</span>, so neither depends on the other. <br /></td></tr>
+<tr class="memdesc:solver__config_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">From the parsed input to the Spatial solver's config: the one place <span class="tt">input</span> meets <span class="tt">spatial_solvers</span>, so neither depends on the other. <br /></td></tr>
 <tr class="memitem:startup_2Ehpp" id="r_startup_2Ehpp"><td class="memItemLeft"><a href="startup_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="startup_8hpp.html">startup.hpp</a></td></tr>
-<tr class="memdesc:startup_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The host start-up switch (spec §4, ADR 0004): the one-per-Simulation choices of a validated input, dimension D, kernel, discretisation and integrator, become the template arguments of one call. <br /></td></tr>
+<tr class="memdesc:startup_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The host start-up switch: the one-per-Simulation choices of a validated input, dimension D, kernel, discretisation and integrator, become the template arguments of one call. <br /></td></tr>
 <tr class="memitem:time_5Floop_2Ehpp" id="r_time_5Floop_2Ehpp"><td class="memItemLeft"><a href="time__loop_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="time__loop_8hpp.html">time_loop.hpp</a></td></tr>
-<tr class="memdesc:time__loop_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Driver's time loop (spec §6.1): cold start, then predict → evaluate → observe → update → drift until end_time or max_steps. <br /></td></tr>
+<tr class="memdesc:time__loop_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Driver's time loop: cold start, then predict → evaluate → observe → update → drift until end_time or max_steps. <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

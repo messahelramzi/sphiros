@@ -36,7 +36,7 @@ computes it. To start from a pressure, convert it yourself; for an ideal gas
 **Vectors have D components**, D being :confval:`simulation.dimension`. A box is a pair of vectors
 ``[[lo...], [hi...]]``. A vector of the wrong length is an error.
 
-**Units.** SPHiros does no unit conversion: give every value in one consistent system.
+**Units.** SPHIROS does no unit conversion: give every value in one consistent system.
 :confval:`simulation.units` is only a label, copied into the output.
 
 **Numbers.** A real may be written as an integer (``1`` for ``1.0``); an integer key refuses
@@ -126,7 +126,8 @@ eos
       temperature T solves the energy balance at every evaluation; then
       :math:`p = K_0\big((\rho/\rho_l)^{\gamma_l} - 1\big) + p_\text{sat}` in the liquid,
       :math:`p_\text{sat}(T)` in the mixture and :math:`(\gamma_v - 1)\rho C_v T` in the vapour, with
-      the saturation curves of water. Every parameter has the reference's default: give none for water.
+      the saturation curves of water: the homogeneous equilibrium model of [Messahel2018]_. Every
+      parameter has a default for water: give none for water.
       The output fields ``temperature`` and ``void_fraction`` show the state. Valid from 278 to 565 K.
 
    The formulas, the sound speeds and the reference parameter sets are in
@@ -234,7 +235,7 @@ eos
 
    The first-order volume correction to :math:`\gamma_0` (``MieGruneisen``). With a > 0 the Grüneisen
    factor :math:`\gamma_0 + a\mu` falls to 0 in tension, at :math:`\mu = -\gamma_0/a` (ρ ≈ 0.963
-   :math:`\rho_0` for the reference water, a = 3): there p stops depending on u, and below it c² may
+   :math:`\rho_0` for the reference Fortran code's water, a = 3): there p stops depending on u, and below it c² may
    turn negative and is clamped at 0. Keep such a material out of deep tension, or use a = 0.
 
 .. confval:: eos[].gamma_v
@@ -524,7 +525,7 @@ particles
    :type: map
    :default: none (give ``lattice``, ``file`` or both)
 
-   Particles read from a VTKHDF ``UnstructuredGrid`` of vertex cells (the layout SPHiros writes,
+   Particles read from a VTKHDF ``UnstructuredGrid`` of vertex cells (the layout SPHIROS writes,
    :doc:`output`), by rank 0, then distributed. Its point data must hold ``rho`` and ``u`` (and may
    hold ``v``, zero if absent) and an integer array naming each point's Part. A pressure array is
    not read.

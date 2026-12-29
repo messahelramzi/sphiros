@@ -8,12 +8,12 @@
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="465,19,617,29,817,52,917,69,1008,91,1082,118,1111,133,1133,150,1144,164,1151,180,1157,211,1152,212,1146,181,1139,167,1129,154,1108,138,1080,122,1006,96,916,74,816,57,616,35,465,24"/>
 <area shape="rect" id="Node000005" href="$burn__fraction_8hpp.html" title="The burn fraction of a detonation&#45;products EOS (LS&#45;DYNA&#39;s F₂, *MAT_HIGH_EXPLOSIVE_BURN): the pressure..." alt="" coords="335,79,498,104"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="419,31,419,65,414,65,414,31"/>
-<area shape="rect" id="Node000008" href="$eos__base_8hpp.html" title="The EOS extension point (spec §4, §4.1; ADR 0002): per&#45;point device functions only." alt="" coords="691,79,830,104"/>
+<area shape="rect" id="Node000008" href="$eos__base_8hpp.html" title="The EOS extension point: per&#45;point device functions only." alt="" coords="691,79,830,104"/>
 <area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="465,27,693,73,691,79,464,32"/>
 <area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="390,106,285,149,283,144,388,102"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="396,152,547,177"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="428,103,456,140,452,143,424,106"/>
-<area shape="rect" id="Node000007" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time (ADR 0003)." alt="" coords="517,225,653,251"/>
+<area shape="rect" id="Node000007" href="$real_8hpp.html" title="Floating&#45;point type of every field and formula, fixed at build time." alt="" coords="517,225,653,251"/>
 <area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="408,106,385,140,380,158,386,176,409,199,438,215,471,226,503,232,502,237,469,231,436,220,406,203,381,179,375,159,380,137,403,103"/>
 <area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="831,96,982,115,1053,130,1102,150,1118,163,1131,179,1149,211,1144,214,1126,182,1114,167,1099,154,1051,135,981,120,830,101"/>
 <area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="715,107,532,151,531,146,714,101"/>
@@ -22,9 +22,9 @@
 <area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="831,93,901,99,975,109,1040,126,1065,137,1081,150,1089,165,1090,182,1080,213,1075,212,1084,181,1084,167,1077,154,1062,141,1038,131,974,114,900,104,830,98"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="792,225,884,251"/>
 <area shape="poly" id="edge12_Node000008_Node000010" title=" " alt="" coords="770,103,796,151,828,212,824,214,792,153,765,106"/>
-<area shape="rect" id="Node000011" href="$extension__type_8hpp.html" title="Requirements shared by every extension&#45;type family (ADR 0004; DEV&#45;02): trivially copyable (captured b..." alt="" coords="857,152,1067,177"/>
+<area shape="rect" id="Node000011" href="$extension__type_8hpp.html" title="Requirements shared by every extension&#45;type family (DEV&#45;02): trivially copyable (captured by value),..." alt="" coords="857,152,1067,177"/>
 <area shape="poly" id="edge13_Node000008_Node000011" title=" " alt="" coords="794,102,917,145,916,150,792,107"/>
-<area shape="rect" id="Node000013" href="$params_8hpp.html" title="Named scalar parameters of an extension type (ADR 0004)." alt="" coords="622,152,782,177"/>
+<area shape="rect" id="Node000013" href="$params_8hpp.html" title="Named scalar parameters of an extension type." alt="" coords="622,152,782,177"/>
 <area shape="poly" id="edge19_Node000008_Node000013" title=" " alt="" coords="753,106,722,143,718,140,749,103"/>
 <area shape="poly" id="edge14_Node000011_Node000004" title=" " alt="" coords="994,175,1115,219,1113,224,992,180"/>
 <area shape="poly" id="edge18_Node000011_Node000007" title=" " alt="" coords="902,180,660,225,659,220,901,175"/>

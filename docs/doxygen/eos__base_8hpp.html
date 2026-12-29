@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: eos/eos_base.hpp File Reference</title>
+<title>SPHIROS: eos/eos_base.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('eos__base_8hpp
 </div><!--header-->
 <div class="contents">
 
-<p>The EOS extension point (spec §4, §4.1; ADR 0002): per-point device functions only.  
+<p>The EOS extension point: per-point device functions only.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_Macros.hpp&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
@@ -158,16 +158,16 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
 <tr class="memitem:sphiros_3A_3AEOSType" id="r_sphiros_3A_3AEOSType"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptsphiros_1_1EOSType.html">sphiros::EOSType</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requirements on every entry of the EOS type list (DEV-02, DEV-04; ADR 0004). <br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requirements on every entry of the EOS type list (DEV-02, DEV-04). <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a7142340a7dd3d68ee40c4249db69704d" id="r_a7142340a7dd3d68ee40c4249db69704d"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
 <tr class="memitem:a7142340a7dd3d68ee40c4249db69704d template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros.html#a7142340a7dd3d68ee40c4249db69704d">sphiros::hasThermoState</a> ()</td></tr>
-<tr class="memdesc:a7142340a7dd3d68ee40c4249db69704d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether an EOS type knows T and α (defines thermoStateImpl): only then does a run hold the output fields temperature and void_fraction (<a class="el" href="namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" title="Optional field groups the Parts&#39; material models need (spec §3), and the thermo group when the output...">input::particleOptions</a>).  <br /></td></tr>
+<tr class="memdesc:a7142340a7dd3d68ee40c4249db69704d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether an EOS type knows T and α (defines thermoStateImpl): only then does a run hold the output fields temperature and void_fraction (<a class="el" href="namespacesphiros_1_1input.html#ac43e803e400a44272c772e0d3712123b" title="Optional field groups the Parts&#39; material models need, and the thermo group when the output selects t...">input::particleOptions</a>).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The EOS extension point (spec §4, §4.1; ADR 0002): per-point device functions only. </p>
+<div class="textblock"><p>The EOS extension point: per-point device functions only. </p>
 <p>No EOS launches a kernel; the Spatial solver calls eval() from its own kernels (DEV-03). </p>
 
 <p class="definition">Definition in file <a class="el" href="eos__base_8hpp_source.html">eos_base.hpp</a>.</p>

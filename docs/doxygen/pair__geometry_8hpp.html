@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: neighbour_search/pair_geometry.hpp File Reference</title>
+<title>SPHIROS: neighbour_search/pair_geometry.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pair__geometry
 </div><!--header-->
 <div class="contents">
 
-<p>Pair geometry shared by every neighbour-search backend (spec §5, ADR 0008): the separation x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d &lt; max(κh_i, κh_j).  
+<p>Pair geometry shared by every neighbour-search backend: the separation x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d &lt; max(κh_i, κh_j).  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Kokkos_Core.hpp&gt;</code><br />
 <code>#include &lt;Kokkos_MinMax.hpp&gt;</code><br />
@@ -153,10 +153,10 @@ Functions</h2></td></tr>
 <tr class="memitem:a19d2f73c5d93cfa6bb2ee64ea347d406 template"><td class="memItemLeft"><a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros_1_1detail.html#a19d2f73c5d93cfa6bb2ee64ea347d406">sphiros::detail::separation</a> (const Kokkos::View&lt; const <a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> *[D]&gt; &amp;x, int i, int j, <a class="el" href="namespacesphiros.html#ab943d23ad7f19a902a35ab4a3edfc7f6">Vec</a>&lt; D &gt; &amp;x_ij)</td></tr>
 <tr class="memdesc:a19d2f73c5d93cfa6bb2ee64ea347d406"><td class="mdescLeft">&#160;</td><td class="mdescRight">x_ij = x_i − x_j and r² = |x_ij|² from the position View.  <br /></td></tr>
 <tr class="memitem:ad2bee1c93e3be00cceee812fa49d4da1" id="r_ad2bee1c93e3be00cceee812fa49d4da1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacesphiros_1_1detail.html#ad2bee1c93e3be00cceee812fa49d4da1">sphiros::detail::isSymmetricNeighbour</a> (<a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> r2, <a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> support_i, <a class="el" href="namespacesphiros.html#a18545bb12a0d88c15970f7a5644ceac3">Real</a> support_j)</td></tr>
-<tr class="memdesc:ad2bee1c93e3be00cceee812fa49d4da1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The symmetric neighbour criterion d &lt; max(r_i, r_j), on squared distances (ADR 0008).  <br /></td></tr>
+<tr class="memdesc:ad2bee1c93e3be00cceee812fa49d4da1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The symmetric neighbour criterion d &lt; max(r_i, r_j), on squared distances.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Pair geometry shared by every neighbour-search backend (spec §5, ADR 0008): the separation x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d &lt; max(κh_i, κh_j). </p>
+<div class="textblock"><p>Pair geometry shared by every neighbour-search backend: the separation x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d &lt; max(κh_i, κh_j). </p>
 <p>Every backend selects and delivers pairs through these same functions, so the BVH and brute force pick the same pairs. ArborX-free: pair functors in spatial_solvers receive (i, j, x_ij, r²) and never see the tree. </p>
 
 <p class="definition">Definition in file <a class="el" href="pair__geometry_8hpp_source.html">pair_geometry.hpp</a>.</p>

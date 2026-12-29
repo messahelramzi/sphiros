@@ -143,7 +143,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" target="_top" xlink:title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding (spec §11):...">
+<g id="a_Node000011"><a xlink:href="namespacesphiros_1_1io.html#a05a5aadec17c29cc074e6d69dae6ff16" target="_top" xlink:title="The point&#45;data components VTKHDF stores for a real field of the given kind, after padding: a vector 3...">
 <polygon fill="white" stroke="#666666" points="737,-106 567,-106 567,-87 737,-87 737,-106"/>
 <text text-anchor="middle" x="652" y="-94" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::io::paddedComponents</text>
 </a>
@@ -271,7 +271,7 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates (spec §11).">
+<g id="a_Node000015"><a xlink:href="namespacesphiros.html#a4fc2bc2ff56104b517dcabb593c5ae13" target="_top" xlink:title="Checkpoints hold every constant, evolved and cross&#45;step field and the previous rates.">
 <polygon fill="white" stroke="#666666" points="713,-19 591,-19 591,0 713,0 713,-19"/>
 <text text-anchor="middle" x="652" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sphiros::inCheckpoint</text>
 </a>

@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="798,385,784,302,761,198,730,103,711,67,692,45,657,25,619,13,578,9,537,10,458,23,393,44,392,39,457,18,537,4,578,3,620,8,659,20,695,40,716,64,734,101,766,197,789,301,804,384"/>
 <area shape="rect" id="Node000003" href="$namespacesphiros_1_1detail.html#ae43bd5dd34ee9cba885cb989db9018bf" title="The point&#45;data fields of a checkpoint: the allocated checkpoint fields other than those io always wri..." alt="" coords="495,462,689,502"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="729,444,661,465,659,460,727,439"/>
-<area shape="rect" id="Node000006" href="$classsphiros_1_1SpatialSolver.html#a3986678f40baccbb91a0952a2e87a2d3" title="One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,..." alt="" coords="511,526,673,566"/>
+<area shape="rect" id="Node000006" href="$classsphiros_1_1SpatialSolver.html#a3986678f40baccbb91a0952a2e87a2d3" title="One rate evaluation at the current state: writes h, p, c, Ω and the rates dρ/dt, dv/dt,..." alt="" coords="511,526,673,566"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="779,451,741,485,695,517,668,529,666,524,692,512,738,481,776,447"/>
 <area shape="rect" id="Node000007" href="$classsphiros_1_1MirrorGhosts.html#a6298d2fabeddd823a8b1a6efa38f4d34" title="Copies the fields of halo point point from each mirror ghost&#39;s source into the ghost." alt="" coords="511,54,673,94"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="800,385,790,328,771,256,739,181,717,146,692,115,666,97,669,92,695,111,722,143,744,178,776,254,795,327,805,384"/>

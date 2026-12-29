@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['reference_0',['SPHiros C++ reference',['../index.html',1,'']]]
+  ['reference_0',['SPHIROS C++ reference',['../index.html',1,'']]]
 ];

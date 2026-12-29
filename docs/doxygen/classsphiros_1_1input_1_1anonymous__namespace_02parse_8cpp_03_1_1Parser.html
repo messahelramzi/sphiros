@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SPHiros: sphiros::input::anonymous_namespace{parse.cpp}::Parser Class Reference</title>
+<title>SPHIROS: sphiros::input::anonymous_namespace{parse.cpp}::Parser Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -30,9 +30,9 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">SPHiros<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">SPHIROS<span id="projectnumber">&#160;0.1.0</span>
    </div>
-   <div id="projectbrief">A portable (CPU-GPU) MPI + Kokkos SPH hydrocode</div>
+   <div id="projectbrief">Smoothed Particle Hydrodynamics for InteRactions On KokkoS</div>
   </td>
  </tr>
  </tbody>
@@ -138,7 +138,7 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:acdbf424c75363983df1dd3d5f2ab8ca4" id="r_acdbf424c75363983df1dd3d5f2ab8ca4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acdbf424c75363983df1dd3d5f2ab8ca4">fail</a> (const std::string &amp;entry, const std::string &amp;key, const std::string &amp;what) const</td></tr>
-<tr class="memdesc:acdbf424c75363983df1dd3d5f2ab8ca4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throws <a class="el" href="classsphiros_1_1input_1_1InputError.html" title="A start-up error in the input. The message names the file, the entry and the key (spec §10).">InputError</a> "&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;" (empty parts left out).  <br /></td></tr>
+<tr class="memdesc:acdbf424c75363983df1dd3d5f2ab8ca4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throws <a class="el" href="classsphiros_1_1input_1_1InputError.html" title="A start-up error in the input. The message names the file, the entry and the key.">InputError</a> "&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;" (empty parts left out).  <br /></td></tr>
 <tr class="memitem:aa3d6e8c0c929afea1c7514a24419b1a8" id="r_aa3d6e8c0c929afea1c7514a24419b1a8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa3d6e8c0c929afea1c7514a24419b1a8">requireMap</a> (const YAML::Node &amp;n, const std::string &amp;entry) const</td></tr>
 <tr class="memdesc:aa3d6e8c0c929afea1c7514a24419b1a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fails unless n is a map.  <br /></td></tr>
 <tr class="memitem:a363a843fe8dab6cab71f87d19d7b30b3" id="r_a363a843fe8dab6cab71f87d19d7b30b3"><td class="memItemLeft">const YAML::Node&#160;</td><td class="memItemRight"><a class="el" href="#a363a843fe8dab6cab71f87d19d7b30b3">requireSeq</a> (const YAML::Node &amp;parent, const std::string &amp;entry, const std::string &amp;key) const</td></tr>
@@ -584,7 +584,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Throws <a class="el" href="classsphiros_1_1input_1_1InputError.html" title="A start-up error in the input. The message names the file, the entry and the key (spec §10).">InputError</a> "&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;" (empty parts left out). </p>
+<p>Throws <a class="el" href="classsphiros_1_1input_1_1InputError.html" title="A start-up error in the input. The message names the file, the entry and the key.">InputError</a> "&lt;file&gt;: &lt;entry&gt;: &lt;key&gt;: &lt;what&gt;" (empty parts left out). </p>
 
 <p class="definition">Definition at line <a class="el" href="parse_8cpp_source.html#l00080">80</a> of file <a class="el" href="parse_8cpp_source.html">parse.cpp</a>.</p>
 
