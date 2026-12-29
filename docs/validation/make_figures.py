@@ -33,7 +33,7 @@ import harness  # noqa: E402
 
 FIGURES = Path(__file__).resolve().parent / "figures"
 DISCRETISATIONS = ("number_density", "mass", "volume")
-LABELS = {"rho": r"density $\rho$", "v": r"velocity $v$", "p": r"pressure $p$", "u": r"internal energy $u$"}
+LABELS = {"rho": r"density $\rho$", "v": r"velocity $v$", "p": r"pressure $p$", "u": r"internal energy $e_\mathrm{int}$"}
 EXACT = dict(color="black", lw=1.0, label="exact", zorder=3)
 # One colour per rung, coarse (light) to fine (dark): every rung of the ladder is drawn.
 RUNG_COLOURS = ("#9ecae1", "#4292c6", "#d6604d", "#67001f")
@@ -67,11 +67,11 @@ def options(discretisation):
 
 def suffix(discretisation):
     """The figure name's suffix and the title's note: number_density keeps the bare name."""
-    return ("", "") if discretisation == "number_density" else (f"_{discretisation}", f", {discretisation}")
+    return ("", "") if discretisation == "number_density" else (f"_{discretisation}", f", {discretisation} scheme")
 
 
 def profiles_1d(case, rungs, work, name, discretisation="number_density"):
-    """ρ, v, p, u against x at the given refinements, with the exact solution: over the case's window
+    """ρ, v, p, eint against x at the given refinements, with the exact solution: over the case's window
     where it has one (the gates measure there alone), else over its domain."""
     fig, ax = four_panels()
     lo, hi = case.window or case.domain
@@ -143,7 +143,7 @@ def sedov(work):
         ax[f].set_xlabel("r")
         ax[f].grid(lw=0.3, alpha=0.5)
     ax["u"].set_yscale("log")
-    ax["u"].set_ylim(1e-5, 1e3)  # the exact u diverges at r = 0
+    ax["u"].set_ylim(1e-5, 1e3)  # the exact eint diverges at r = 0
     ax["rho"].legend(frameon=False)
     fig.suptitle(f"Sedov–Taylor in 2D at t = {s['time']:.3g}: the Particles binned in r", fontsize=9)
     save(fig, "sedov_2d_profiles")
