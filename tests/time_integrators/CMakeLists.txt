@@ -1,3 +1,3 @@
 add_executable(leapfrog leapfrog.cpp)
-target_link_libraries(leapfrog PRIVATE sphiros_kokkos_gtest_main SPHiros::time_integrators)
+target_link_libraries(leapfrog PRIVATE sphiros_kokkos_gtest_main SPHIROS::time_integrators)
 gtest_discover_tests(leapfrog)

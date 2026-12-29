@@ -6,7 +6,7 @@ Blocked by: 14, 15
 
 ## Goal
 
-Professional HTML documentation for users and developers, built from the repository. It explains what SPHiros solves, how to run it, how it is built inside, and how it is validated, with the test cases explained and their results shown.
+Professional HTML documentation for users and developers, built from the repository. It explains what SPHIROS solves, how to run it, how it is built inside, and how it is validated, with the test cases explained and their results shown.
 
 Spec: [spec.md](../../sphiros-architecture/spec.md) (all sections are source material), ADRs in `docs/adr/`, `docs/standards/device-code.md`, `GLOSSARY.md`.
 
@@ -53,7 +53,7 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) (all sections are source mat
 ## Acceptance criteria
 
 - [x] `cmake --build <build> --target docs` builds the HTML with no Sphinx or Doxygen warnings (warnings as errors), locally and in CI.
-- [x] The user guide lets a newcomer build SPHiros and run `examples/sod.yaml` to a ParaView picture, following only the docs.
+- [x] The user guide lets a newcomer build SPHIROS and run `examples/sod.yaml` to a ParaView picture, following only the docs.
 - [x] Every input key in the parser appears in the input reference, with its default; a test fails if one is missing.
 - [x] The validation chapter shows every gated case with its set-up, exact solution, figures and L1 tables. The figures are generated from a validation run by a script that is in the repository.
 - [x] The API reference covers the public headers of `src/`.

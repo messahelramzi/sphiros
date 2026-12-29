@@ -4,7 +4,7 @@ Time integration
 The leapfrog
 ------------
 
-SPHiros integrates with the leapfrog of Liu's SPH code, generalised to a variable time step. With
+SPHIROS integrates with the leapfrog of Liu's SPH code, generalised to a variable time step. With
 f standing for ρ, u and v, :math:`\Delta t_{n-1}` the previous step and :math:`\Delta t_n` this one,
 each step is:
 

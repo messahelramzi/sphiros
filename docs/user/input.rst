@@ -36,7 +36,7 @@ computes it. To start from a pressure, convert it yourself; for an ideal gas
 **Vectors have D components**, D being :confval:`simulation.dimension`. A box is a pair of vectors
 ``[[lo...], [hi...]]``. A vector of the wrong length is an error.
 
-**Units.** SPHiros does no unit conversion: give every value in one consistent system.
+**Units.** SPHIROS does no unit conversion: give every value in one consistent system.
 :confval:`simulation.units` is only a label, copied into the output.
 
 **Numbers.** A real may be written as an integer (``1`` for ``1.0``); an integer key refuses
@@ -525,7 +525,7 @@ particles
    :type: map
    :default: none (give ``lattice``, ``file`` or both)
 
-   Particles read from a VTKHDF ``UnstructuredGrid`` of vertex cells (the layout SPHiros writes,
+   Particles read from a VTKHDF ``UnstructuredGrid`` of vertex cells (the layout SPHIROS writes,
    :doc:`output`), by rank 0, then distributed. Its point data must hold ``rho`` and ``u`` (and may
    hold ``v``, zero if absent) and an integer array naming each point's Part. A pressure array is
    not read.

@@ -26,7 +26,7 @@ Kokkos reads its own options from the command line and the environment, for exam
 Parallel runs
 -------------
 
-SPHiros is an MPI program; run it with ``mpiexec`` (or your scheduler's launcher). Any rank count
+SPHIROS is an MPI program; run it with ``mpiexec`` (or your scheduler's launcher). Any rank count
 works, one included:
 
 .. code-block:: bash

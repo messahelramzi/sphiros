@@ -5,5 +5,5 @@ if(Python3_Interpreter_FOUND)
   add_test(NAME docs_input_reference
            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_input_reference.py ${PROJECT_SOURCE_DIR})
 else()
-  message(STATUS "SPHiros: docs_input_reference skipped (no Python 3)")
+  message(STATUS "SPHIROS: docs_input_reference skipped (no Python 3)")
 endif()

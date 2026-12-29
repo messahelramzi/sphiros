@@ -1,4 +1,4 @@
-# Finds SPHiros' dependencies at their minimum versions (spec §13) and runs the toolchain checks.
+# Finds SPHIROS' dependencies at their minimum versions (spec §13) and runs the toolchain checks.
 # The exact versions CI builds are pinned in config/spack-ghci.yaml; none is lower than these minimums.
 
 include(SPHirosKokkosChecks)
@@ -21,7 +21,7 @@ endif()
 # ArborX >= 2.1 (its config uses SameMajorVersion), built with MPI for DistributedTree (ADR 0009).
 find_package(ArborX 2.1 REQUIRED CONFIG)
 if(NOT ARBORX_ENABLE_MPI)
-  message(FATAL_ERROR "ArborX ${ArborX_VERSION} was built without MPI; SPHiros needs ArborX::DistributedTree (ADR 0009)")
+  message(FATAL_ERROR "ArborX ${ArborX_VERSION} was built without MPI; SPHIROS needs ArborX::DistributedTree (ADR 0009)")
 endif()
 
 # PDI >= 1.13 with the decl_hdf5 and mpi plugins (ADR 0007). The plugins are loaded at run time, from
@@ -58,11 +58,11 @@ endif()
 set(HDF5_PREFER_PARALLEL TRUE)
 find_package(HDF5 1.10.7 REQUIRED COMPONENTS C)
 if(NOT HDF5_IS_PARALLEL)
-  message(FATAL_ERROR "HDF5 ${HDF5_VERSION} is not a parallel build; SPHiros needs parallel HDF5 (spec §11)")
+  message(FATAL_ERROR "HDF5 ${HDF5_VERSION} is not a parallel build; SPHIROS needs parallel HDF5 (spec §11)")
 endif()
 
 find_package(yaml-cpp 0.8 REQUIRED)
 find_package(CLI11 2.7 REQUIRED)
 
-message(STATUS "SPHiros dependencies: Kokkos ${Kokkos_VERSION} (${Kokkos_DEVICES}), ArborX ${ArborX_VERSION}, "
+message(STATUS "SPHIROS dependencies: Kokkos ${Kokkos_VERSION} (${Kokkos_DEVICES}), ArborX ${ArborX_VERSION}, "
                "PDI ${PDI_VERSION} (plugins in ${SPHIROS_PDI_PLUGIN_PATH}), HDF5 ${HDF5_VERSION}, yaml-cpp ${yaml-cpp_VERSION}, CLI11 ${CLI11_VERSION}")

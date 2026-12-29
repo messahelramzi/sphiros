@@ -1,7 +1,9 @@
-# SPHiros top-level build. Module layout and dependency rules: .scratch/sphiros-architecture/spec.md §2.
+# SPHIROS top-level build. Module layout and dependency rules: .scratch/sphiros-architecture/spec.md §2.
 # Version policy (spec §13): CMake declares minimums; CI builds the exact pinned set in config/spack-ghci.yaml.
 cmake_minimum_required(VERSION 3.25.2) # 3.25.2: C++20 in the CUDA language (Kokkos 5)
-project(SPHiros VERSION 0.1.0 LANGUAGES C CXX)
+project(SPHIROS VERSION 0.1.0
+        DESCRIPTION "Smoothed Particle Hydrodynamics for InteRactions On KokkoS"
+        LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

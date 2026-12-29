@@ -1,9 +1,9 @@
 add_executable(vtkhdf_reader vtkhdf_reader.cpp)
-target_link_libraries(vtkhdf_reader PRIVATE sphiros_kokkos_gtest_main SPHiros::io SPHiros::input)
+target_link_libraries(vtkhdf_reader PRIVATE sphiros_kokkos_gtest_main SPHIROS::io SPHIROS::input)
 gtest_discover_tests(vtkhdf_reader)
 
 add_executable(vtkhdf_writer vtkhdf_writer.cpp)
-target_link_libraries(vtkhdf_writer PRIVATE sphiros_mpi_gtest_main SPHiros::io)
+target_link_libraries(vtkhdf_writer PRIVATE sphiros_mpi_gtest_main SPHIROS::io)
 gtest_discover_tests(vtkhdf_writer)
 add_test(NAME vtkhdf_writer_2_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 2 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:vtkhdf_writer>)
 
@@ -80,7 +80,7 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
     set_tests_properties(sod_example_${disc}_4_ranks_h5py PROPERTIES FIXTURES_REQUIRED sod_output_${disc})
   endforeach()
 else()
-  message(STATUS "SPHiros: output end-to-end test skipped (set SPHIROS_TEST_PYTHON to a Python with h5py)")
+  message(STATUS "SPHIROS: output end-to-end test skipped (set SPHIROS_TEST_PYTHON to a Python with h5py)")
 endif()
 
 # Restart end to end (tickets 13 and 15): stopped and restarted runs against an uninterrupted one, on the

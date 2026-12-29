@@ -2,7 +2,7 @@
 
 Status: accepted
 
-SPHiros supports a **fixed set of extension types in each build**. Each family (EOS, material model, kernel, formulation, integrator, external force) has one handwritten type list in a header. A type's index in that list is its tag. Each type declares a `name` and its named scalar parameters, so the `input` module parses every type generically without the type headers including yaml-cpp.
+SPHIROS supports a **fixed set of extension types in each build**. Each family (EOS, material model, kernel, formulation, integrator, external force) has one handwritten type list in a header. A type's index in that list is its tag. Each type declares a `name` and its named scalar parameters, so the `input` module parses every type generically without the type headers including yaml-cpp.
 
 Choices fall into two kinds:
 

@@ -7,7 +7,7 @@ Assignee: Ramzi MESSAHEL
 
 ## Question
 
-What is SPHiros's relationship to the reference Fortran code's results? Which formulation is the first target: only the number-density grad-h form with the Gaussian kernel, or all its discretisations, and is the weak-compressible path in scope? For each defect in the *reference Fortran code algorithm inventory*, is it reproduced for parity or fixed, and what tolerance counts as matching the shipped results or the exact solutions? Is LS-DYNA d3plot output parity required, or a new format plus a converter? Do the dissipation terms need exact parity?
+What is SPHIROS's relationship to the reference Fortran code's results? Which formulation is the first target: only the number-density grad-h form with the Gaussian kernel, or all its discretisations, and is the weak-compressible path in scope? For each defect in the *reference Fortran code algorithm inventory*, is it reproduced for parity or fixed, and what tolerance counts as matching the shipped results or the exact solutions? Is LS-DYNA d3plot output parity required, or a new format plus a converter? Do the dissipation terms need exact parity?
 
 ## Answer
 
@@ -49,6 +49,6 @@ Resolved by grilling on 2026-12-24. The ADR is `docs/adr/0006-validate-against-e
   - L1 error of ρ, v, p and u at t_end over a resolution ladder (400/800/1600/3200 in 1D, an equivalent ladder in 2D);
   - observed convergence order of at least 0.5 for ρ and p;
   - pressure L1 no worse than the reference Fortran code's + 10% on cases 01–03 (dropped 2026-12-26);
-  - CI that fails on more than 5% L1 regression against stored SPHiros values.
+  - CI that fails on more than 5% L1 regression against stored SPHIROS values.
 
   All tolerances live in the tooling.

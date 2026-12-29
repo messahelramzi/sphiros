@@ -82,7 +82,7 @@ def profiles_1d(case, rungs, work, name, discretisation="number_density"):
         s = {k: (v[inside] if k in ("x", *harness.FIELDS) else v) for k, v in s.items()}
         o = np.argsort(s["x"])
         for f in harness.FIELDS:
-            ax[f].plot(s["x"][o], s[f][o], **style, label=f"SPHiros, N = {case.particles(r)}")
+            ax[f].plot(s["x"][o], s[f][o], **style, label=f"SPHIROS, N = {case.particles(r)}")
     exact = dict(zip(harness.FIELDS, case.exact(s["time"], x)))
     for f in harness.FIELDS:
         ax[f].plot(x, exact[f], **EXACT)
@@ -103,7 +103,7 @@ def planar_sod(work, discretisation="number_density"):
         row = np.abs(y - y[np.argmin(np.abs(y - case.height / 2))]) < 0.25 / n  # the row nearest mid-strip
         o = np.argsort(s["points"][row, 0])
         for f in harness.FIELDS:
-            ax[f].plot(s["points"][row, 0][o], ours[f][row][o], **style, label=f"SPHiros, n = {n}")
+            ax[f].plot(s["points"][row, 0][o], ours[f][row][o], **style, label=f"SPHIROS, n = {n}")
     x = np.linspace(0, 1, 4001)
     exact = case.exact({"time": s["time"], "points": np.column_stack([x, np.zeros_like(x)])})
     for f in harness.FIELDS:
@@ -132,8 +132,8 @@ def sedov(work):
                               else (np.nan,) * 3 for k in range(len(centre))])
             if n == case.ladder[-1]:
                 ax[f].fill_between(centre, stats[:, 0], stats[:, 2], color=style["color"], alpha=0.25, lw=0,
-                                   label=f"SPHiros, 5–95 %, n = {n}")
-            ax[f].plot(centre, stats[:, 1], **style, label=f"SPHiros, median, n = {n}")
+                                   label=f"SPHIROS, 5–95 %, n = {n}")
+            ax[f].plot(centre, stats[:, 1], **style, label=f"SPHIROS, median, n = {n}")
     n = case.ladder[-1]
     rr = np.linspace(1e-3, 0.8, 2000)
     exact = case.exact({"time": s["time"], "points": np.column_stack([rr, np.zeros_like(rr)])})

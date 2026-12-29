@@ -10,7 +10,7 @@
 # concretization: run Spack with SPACK_DISABLE_LOCAL_CONFIG=1 then. Unlike CI, the compiler is a
 # Spack-built GCC 15.3 and Open MPI is CUDA-aware.
 #
-# Install only through Spack: no hand-built dependency. Spack RPATHs every library and SPHiros' CMake
+# Install only through Spack: no hand-built dependency. Spack RPATHs every library and SPHIROS' CMake
 # RPATHs sphiros (with the PDI plugin directories and, with CUDA, the CUDA runtime): nothing needs
 # LD_LIBRARY_PATH.
 spack:
@@ -46,7 +46,7 @@ spack:
       package_attributes:
         git: https://github.com/CLIUtils/CLI11.git
 
-  # PDI 1.13.0 and its plugins come from SPHiros's overlay (config/spack-repo), ahead of builtin.
+  # PDI 1.13.0 and its plugins come from SPHIROS's overlay (config/spack-repo), ahead of builtin.
   repos:
     sphiros: spack-repo/spack_repo/sphiros
 
@@ -59,7 +59,7 @@ spack:
   - hdf5@1.14.6 +mpi +shared +cxx +fortran +hl
   - cmake@3.31.11
   - ninja@1.13.2
-  # SPHiros's dependencies (spec §13, the versions of config/spack-ghci.yaml; git versions where
+  # SPHIROS's dependencies (spec §13, the versions of config/spack-ghci.yaml; git versions where
   # Spack 1.2.3's recipes lack the release)
   - kokkos@git.5.3.1=5.3.1 cxxstd=20 +openmp
   - arborx@2.1 cxxstd=20 +openmp +mpi

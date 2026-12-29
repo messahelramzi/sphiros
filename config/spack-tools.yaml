@@ -1,4 +1,4 @@
-# Kokkos Tools for profiling SPHiros (space-time-stack, the kernel timer, ...): plugins loaded at run
+# Kokkos Tools for profiling SPHIROS (space-time-stack, the kernel timer, ...): plugins loaded at run
 # time by sphiros --kokkos-tools-libs=<lib>, so they need not share sphiros-dev's environment (in which
 # Spack 1.2.3's concretizer fails on them). Same compiler as config/spack-dev.yaml.
 #   spack env create sphiros-tools config/spack-tools.yaml && spack -e sphiros-tools install

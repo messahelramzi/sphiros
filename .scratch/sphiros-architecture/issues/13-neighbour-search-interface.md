@@ -7,7 +7,7 @@ Assignee: Ramzi MESSAHEL
 
 ## Question
 
-What is SPHiros's neighbour-search seam, and what policies sit behind it? Cover:
+What is SPHIROS's neighbour-search seam, and what policies sit behind it? Cover:
 
 - **Interface**: whether ArborX sits behind a `NeighbourSearch` interface.
 - **Neighbour definition**: gather (h_i) or symmetric (max(h_i, h_j), as in the reference Fortran code). Symmetric needs sphere-shaped tree leaves.

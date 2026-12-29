@@ -35,7 +35,7 @@ function(sphiros_add_coverage_target)
   find_program(SPHIROS_LCOV lcov)
   find_program(SPHIROS_GENHTML genhtml)
   if(NOT SPHIROS_GCOV OR NOT SPHIROS_LCOV OR NOT SPHIROS_GENHTML OR NOT SPHIROS_ENABLE_TESTS)
-    message(STATUS "SPHiros: target coverage skipped (needs the tests, lcov, genhtml and gcov-${_major})")
+    message(STATUS "SPHIROS: target coverage skipped (needs the tests, lcov, genhtml and gcov-${_major})")
     return()
   endif()
   include(ProcessorCount)
@@ -60,7 +60,7 @@ function(sphiros_add_coverage_target)
             --include ${PROJECT_SOURCE_DIR}/src/* --output-file ${_out}/coverage.info
     COMMAND ${CMAKE_COMMAND} -E rm -rf ${SPHIROS_COVERAGE_REPORT}
     COMMAND ${SPHIROS_GENHTML} ${_out}/coverage.info --synthesize-missing --ignore-errors unused,source,inconsistent,inconsistent
-            --prefix ${PROJECT_SOURCE_DIR} --title "SPHiros ${PROJECT_VERSION}" --legend --quiet
+            --prefix ${PROJECT_SOURCE_DIR} --title "SPHIROS ${PROJECT_VERSION}" --legend --quiet
             --output-directory ${SPHIROS_COVERAGE_REPORT}
     COMMAND ${SPHIROS_LCOV} --summary ${_out}/coverage.info --ignore-errors unused,inconsistent
     WORKING_DIRECTORY ${PROJECT_BINARY_DIR}

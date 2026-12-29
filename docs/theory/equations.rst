@@ -4,7 +4,7 @@ Governing equations and their discretisation
 The Euler equations
 -------------------
 
-SPHiros solves the compressible Euler equations in Lagrangian form,
+SPHIROS solves the compressible Euler equations in Lagrangian form,
 
 .. math::
 
@@ -265,7 +265,7 @@ A ``Newtonian`` Part of dynamic viscosity μ (:confval:`material_models`) has th
    \qquad \mathbf{D} = \tfrac12\left(\nabla\mathbf{v} + \nabla\mathbf{v}^\mathsf{T}\right),
 
 so :math:`\boldsymbol{\sigma} = -p\mathbf{I} + \boldsymbol{\tau}`, with no bulk viscosity (Stokes's
-hypothesis). The ⅓ holds in 1D and 2D too: SPHiros's 1D and 2D are planar 3D flows. The stress is
+hypothesis). The ⅓ holds in 1D and 2D too: SPHIROS's 1D and 2D are planar 3D flows. The stress is
 instantaneous: nothing is evolved.
 
 **The velocity gradient** is estimated in pass A with the weights of each discretisation's continuity

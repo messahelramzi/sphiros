@@ -1,6 +1,6 @@
 function(add_kernel_test target_name source_file)
   add_executable(${target_name} ${source_file})
-  target_link_libraries(${target_name} PRIVATE sphiros_kokkos_gtest_main SPHiros::kernels)
+  target_link_libraries(${target_name} PRIVATE sphiros_kokkos_gtest_main SPHIROS::kernels)
   gtest_discover_tests(${target_name})
 endfunction()
 

@@ -3,9 +3,9 @@
 #  - a complete standalone HTML reference (every entity, private ones included, the sources and the
 #    graphs), copied to <site>/doxygen/ and linked from the developer guide.
 # Only malformed documentation is a warning (and an error).
-PROJECT_NAME           = "SPHiros"
+PROJECT_NAME           = "SPHIROS"
 PROJECT_NUMBER         = @PROJECT_VERSION@
-PROJECT_BRIEF          = "A portable (CPU-GPU) MPI + Kokkos SPH hydrocode"
+PROJECT_BRIEF          = "Smoothed Particle Hydrodynamics for InteRactions On KokkoS"
 INPUT                  = @PROJECT_SOURCE_DIR@/docs/doxygen_mainpage.md @PROJECT_SOURCE_DIR@/src
 FILE_PATTERNS          = *.hpp *.cpp *.md
 RECURSIVE              = YES

@@ -7,7 +7,7 @@ Assignee: Claude
 
 ## Goal
 
-Add the first material model beyond Inviscid: a Newtonian viscous fluid, so SPHiros solves the compressible Navier–Stokes equations. Validate it on a viscous shear layer, Couette flow and the Taylor–Green vortex, which need two new boundary features: a moving no-slip wall and periodic boundaries.
+Add the first material model beyond Inviscid: a Newtonian viscous fluid, so SPHIROS solves the compressible Navier–Stokes equations. Validate it on a viscous shear layer, Couette flow and the Taylor–Green vortex, which need two new boundary features: a moving no-slip wall and periodic boundaries.
 
 Spec: [spec.md](../../sphiros-architecture/spec.md) §4.2, §4.4, §6.3, §8, §12; ADR 0001 (stage 7), ADR 0003 (field groups), ADR 0004 (type lists), ADR 0009 (ghosts); decision [18](../../sphiros-architecture/issues/18-material-model-interface.md) (material-model interface).
 
@@ -15,7 +15,7 @@ Spec: [spec.md](../../sphiros-architecture/spec.md) §4.2, §4.4, §6.3, §8, §
 
 `type: Newtonian` with the dynamic viscosity `mu` (Pa·s, required, ≥ 0):
 
-- τ = 2μ(D − ⅓tr(D) I), with D the symmetric part of ∇v. The ⅓ holds in 1D and 2D too: SPHiros's 1D and 2D are planar 3D flows (∂/∂z = 0, w = 0), as for the EOS.
+- τ = 2μ(D − ⅓tr(D) I), with D the symmetric part of ∇v. The ⅓ holds in 1D and 2D too: SPHIROS's 1D and 2D are planar 3D flows (∂/∂z = 0, w = 0), as for the EOS.
 - σ = −pI + τ. No bulk viscosity (Stokes's hypothesis).
 - Instantaneous: no evolved stress, no projection, no history (`has_evolved_stress = has_projection = false`, `n_hist = 0`).
 

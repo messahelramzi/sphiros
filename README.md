@@ -1,4 +1,6 @@
-# SPHiros Project
+# SPHIROS
+
+**Smoothed Particle Hydrodynamics for InteRactions On KokkoS**
 
 [![CI](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml)
 [![Documentation](https://img.shields.io/badge/docs-Sphinx-blue)](https://messahelramzi.github.io/sphiros/docs/)
@@ -9,7 +11,9 @@
 
 Both are built and published by CI (`.github/workflows/deploy.yml`) at every push to `main`.
 
-This project implements a Smoothed Particle Hydrodynamics (SPH) hydrocode designed for high-performance computing (HPC) environments. It leverages Kokkos to achieve portability and efficient execution on diverse hardware architectures (CPUs, GPUs, APUs, *etc*.). The code supports hybrid parallelism using MPI for distributed memory and Kokkos for on-node parallelism, enabling scalable simulations across diverse hardware architectures.
+SPHIROS is a performance-portable SPH code for compressible multiphysics, from shocks and viscous flows to solid mechanics. It runs on CPUs and GPUs using MPI and Kokkos.
+
+It is designed for high-performance computing (HPC): MPI for distributed memory and Kokkos for on-node parallelism, so the same sources run efficiently on CPUs, GPUs and APUs.
 
 ## Project Structure
 
@@ -191,8 +195,8 @@ The target `doc` of the same build then publishes the report in the documentatio
 
 ## References
 
-SPHiros's formulation, equations of state and 1D validation cases come from the reference Fortran
-code of Messahel and Zisis, which is not distributed with SPHiros. It is published in four chapters
+SPHIROS's formulation, equations of state and 1D validation cases come from the reference Fortran
+code of Messahel and Zisis, which is not distributed with SPHIROS. It is published in four chapters
 of H. Khawaja, M. Moatamedi (eds.), *Multiphysics Modelling of Fluid-Particulate Systems*,
 Multiphysics: Advances and Applications, Academic Press, 2020, ISBN 9780128183458:
 
@@ -205,7 +209,7 @@ Multiphysics: Advances and Applications, Academic Press, 2020, ISBN 978012818345
 - R. Messahel, I. Zisis, "13 - Conclusion: smoothed particle hydrodynamics modeling of shocks",
   pp. 355–356, [doi:10.1016/B978-0-12-818345-8.00013-5](https://doi.org/10.1016/B978-0-12-818345-8.00013-5)
 
-SPHiros does not aim to reproduce its results: it is validated against exact solutions.
+SPHIROS does not aim to reproduce its results: it is validated against exact solutions.
 
 ## License
 

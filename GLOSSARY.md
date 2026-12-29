@@ -1,11 +1,11 @@
-# SPHiros
+# SPHIROS
 
-SPHiros is a Smoothed Particle Hydrodynamics (SPH) hydrocode for fluids and solids, built to run on a range of HPC hardware.
+SPHIROS is a Smoothed Particle Hydrodynamics (SPH) hydrocode for fluids and solids, built to run on a range of HPC hardware.
 
 ## Language
 
 **Simulation**:
-A single run of SPHiros, set up by one input file. It contains one or more Parts.
+A single run of SPHIROS, set up by one input file. It contains one or more Parts.
 _Avoid_: Case, job, run
 
 **Part**:
@@ -55,7 +55,7 @@ _Avoid_: vapour fraction (that is y, the mass fraction), quality
 An EOS whose pressure depends on the density only, not on the internal energy. The internal energy still evolves, but the EOS ignores it, and the density initialiser keeps it as given.
 
 **Burn fraction**:
-The factor F = clamp((1 − V)/(1 − V_CJ), 0, 1) that scales a JWL EOS's pressure, from 0 for the unreacted explosive to 1 at the Chapman–Jouguet relative volume V_CJ. In SPHiros it follows the current density and keeps no history.
+The factor F = clamp((1 − V)/(1 − V_CJ), 0, 1) that scales a JWL EOS's pressure, from 0 for the unreacted explosive to 1 at the Chapman–Jouguet relative volume V_CJ. In SPHIROS it follows the current density and keeps no history.
 _Avoid_: Burn ratio, reaction progress (that has its own rate law)
 
 **Kernel**:
@@ -95,7 +95,7 @@ A named span of a run, one per phase (a step, a rate evaluation, its passes, a h
 _Avoid_: Timer, section, scope
 
 **Reference Fortran code**:
-The SPH code of Messahel and Zisis (2020, four chapters of *Multiphysics Modelling of Fluid-Particulate Systems*; README and docs/references.rst) whose formulation, equations of state, parameter sets and 1D validation cases SPHiros follows. It is not distributed with SPHiros, and SPHiros does not reproduce its results.
+The SPH code of Messahel and Zisis (2020, four chapters of *Multiphysics Modelling of Fluid-Particulate Systems*; README and docs/references.rst) whose formulation, equations of state, parameter sets and 1D validation cases SPHIROS follows. It is not distributed with SPHIROS, and SPHIROS does not reproduce its results.
 _Avoid_: the Fortran, the reference, the reference code, comp_sph_fortran
 
 **Time step**:
@@ -119,7 +119,7 @@ The SPH form of the continuity and momentum equations, one per Simulation: `numb
 _Avoid_: Formulation (that is `compressible`), SPH variant, scheme
 
 **Artificial viscosity**:
-The dissipation that turns kinetic energy into internal energy across shocks: a pair term on dv/dt and its heating on du/dt, for approaching pairs. SPHiros applies it along the line between the two Particles (`radial`, the default), so the heating returns exactly the work it takes; `full` applies it along the full relative velocity, which loses the shear work in 2D and 3D.
+The dissipation that turns kinetic energy into internal energy across shocks: a pair term on dv/dt and its heating on du/dt, for approaching pairs. SPHIROS applies it along the line between the two Particles (`radial`, the default), so the heating returns exactly the work it takes; `full` applies it along the full relative velocity, which loses the shear work in 2D and 3D.
 _Avoid_: Shock viscosity, AV, numerical viscosity
 
 **Resolution ladder**:

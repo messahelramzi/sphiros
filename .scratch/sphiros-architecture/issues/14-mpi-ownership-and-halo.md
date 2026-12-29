@@ -7,7 +7,7 @@ Assignee: Ramzi MESSAHEL
 
 ## Question
 
-How are Particles owned across MPI ranks, and how does the halo work? ArborX `DistributedTree` creates no ghosts, so SPHiros owns this layer. Cover:
+How are Particles owned across MPI ranks, and how does the halo work? ArborX `DistributedTree` creates no ghosts, so SPHIROS owns this layer. Cover:
 
 - **Storage**: decided by *Particle data model* (ADR 0003). Ghosts are appended after Owned Particles in the same Views, `Particles::ensureCapacity` grows them, and the field descriptors say which fields travel at each halo point.
 - **Send-lists**: how they are built (with `DistributedTree` or from domain bounds).

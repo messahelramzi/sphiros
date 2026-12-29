@@ -7,7 +7,7 @@ Assignee: Ramzi MESSAHEL
 
 ## Question
 
-What are SPHiros's modules and extension points, and what is the call sequence of one time step (neighbour search → density → EOS → forces/material model → integration → output)? Who owns the loop and which way do dependencies point? Use the reference Fortran code's call graph as reference only.
+What are SPHIROS's modules and extension points, and what is the call sequence of one time step (neighbour search → density → EOS → forces/material model → integration → output)? Who owns the loop and which way do dependencies point? Use the reference Fortran code's call graph as reference only.
 
 ## Answer
 

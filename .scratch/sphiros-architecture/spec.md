@@ -1,4 +1,4 @@
-# SPHiros architecture spec
+# SPHIROS architecture spec
 
 Status: complete, 2026-12-24. This is the destination of the wayfinder map [map.md](map.md).
 
@@ -436,7 +436,7 @@ checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
 
 **Other rules:**
 - Vectors are D-component and checked against `dimension`. Mirror-plane normals are normalised to unit length.
-- **Units:** SPHiros is unit-agnostic and does no conversion. `units` is a label copied into output metadata.
+- **Units:** SPHIROS is unit-agnostic and does no conversion. `units` is a label copied into output metadata.
 - **Dissipation key names:** `alpha_rho`, `beta_rho`, `alpha_v`, `beta_v`, `alpha_u`, `beta_u`, `conductivity_across_parts`. The user confirmed them on 2026-12-24; the defaults come from [10](issues/10-reference-parity-policy.md).
 - `examples/sod.yaml` is rewritten to this schema. Today's parallel lists (`type: [..]`, `eos_id: [..]`) go away.
 
@@ -508,14 +508,14 @@ The reference Fortran code's archived profiles were only a secondary "no worse t
   - L1 error of ρ, v, p and u at t_end over a resolution ladder (400/800/1600/3200 in 1D, an equivalent ladder in 2D);
   - observed convergence order ≥ 0.5 for ρ and p;
   - pressure L1 ≤ the reference Fortran code's + 10% on cases 01–03 (dropped 2026-12-26);
-  - CI fails on an L1 regression of more than 5% against stored SPHiros values.
+  - CI fails on an L1 regression of more than 5% against stored SPHIROS values.
 - **Tooling:** `tests/validation/` in Python (numpy, h5py, pytest), with exact Riemann solvers for ideal and stiffened gas and an exact Sedov solution.
 - **Water–air cases 02–03** decide the recommended setting for `conductivity_across_parts`.
 - **1D results** (build ticket 11, 2026-12-24; `tests/validation/`, `ctest -L validation`):
   - Ladders: the reference cases 01–03 at 400/800/1600/3200; examples/sod.yaml itself (spacings divided per rung) at 450/900/1800/3600. Case 01 runs at the reference Fortran code's dt = 1e-4 on the 400 rung, halved with each refinement (a fixed 1e-4 breaks the CFL limit at 3200, see below); the others at cfl 0.3 (user). End times are those of the reference Fortran code's archived results: 0.2, 0.01, 2.29e-4 (case 03's archived parameters hold another duration).
   - L1 is cell-width weighted, Σ w_i |f_i − f_exact(x_i)| / (b − a), applied alike to the reference Fortran code's archived profiles.
   - Every gate passes. Observed orders (ρ, p): 01 0.51, 0.98; 02 0.58, 0.69; 03 0.51, 0.85; sod 0.74, 1.02. Pressure L1 is within the reference Fortran code's + 10% at every rung, and below it everywhere but case 02 at 3200 (4.26 against 4.22); case 03 at 3200 is 8.9e5 against 2.1e6.
-  - The order gate is close on ρ for 01 and 03 (0.51): ρ converges slowly at the contact, and case 01's rung-to-rung ρ orders fall (0.86, 0.42, 0.29). A fixed dt = 1e-4 at 3200 Particles is a CFL violation, not a SPHiros defect: dt·v_sig/h ≈ 0.7 at the contact (0.08 on the 400 rung). The start-up pressure jump gives the contact Particles a ≈ 9.5e3, so v ≈ 0.95 after one step; the oscillation grows from step 9 and h collapses at step 13. The archive does not show the reference Fortran code's 3200 run at 1e-4: its parameters allow 1500 Particles at most, so the 3200 run used other parameters with an unrecorded dt. A rerun of the reference Fortran code at 3200 is not practical here (20 steps did not finish in 25 min at 12 GB). Halving dt per rung keeps dt·v_sig/h at the 400 rung's value (0.08), the reference Fortran code's own setting, so it stays. (Investigated 2026-12-25.)
+  - The order gate is close on ρ for 01 and 03 (0.51): ρ converges slowly at the contact, and case 01's rung-to-rung ρ orders fall (0.86, 0.42, 0.29). A fixed dt = 1e-4 at 3200 Particles is a CFL violation, not a SPHIROS defect: dt·v_sig/h ≈ 0.7 at the contact (0.08 on the 400 rung). The start-up pressure jump gives the contact Particles a ≈ 9.5e3, so v ≈ 0.95 after one step; the oscillation grows from step 9 and h collapses at step 13. The archive does not show the reference Fortran code's 3200 run at 1e-4: its parameters allow 1500 Particles at most, so the 3200 run used other parameters with an unrecorded dt. A rerun of the reference Fortran code at 3200 is not practical here (20 steps did not finish in 25 min at 12 GB). Halving dt per rung keeps dt·v_sig/h at the 400 rung's value (0.08), the reference Fortran code's own setting, so it stays. (Investigated 2026-12-25.)
   - **`conductivity_across_parts: false` is recommended** for multi-Part runs: on 02 and 03 every L1 is lower at every rung (03 at 3200: ρ 5.3e-1 vs 3.1, u 2.7e2 vs 3.4e3, p 6.3e5 vs 8.9e5), and case 03's orders rise to about 1. The default stays `true`, the reference Fortran code's behaviour, until the user decides.
   - The density initialiser (`initial_density: summation`) did not help these cases: worse on 01 and 03 (it smeared the contact's mass jump), neutral on 02 and sod. The reference Fortran code's cases do not use it either. Since build ticket 17 its sum for `number_density` is weighted by m_i (§7.5); it is now neutral on 01–03 (every L1 within 1% at 3200) and slightly better on sod (v 2.3e-3 against 2.8e-3 at 3600).
 - **Discretisations** (build ticket 17, 2026-12-26; `ctest -L validation`, about 23 min on 16 OpenMP threads): every 1D case and 2D planar Sod also run with `mass` and `volume`, gated alike, baselines under "<case> mass" and "<case> volume".

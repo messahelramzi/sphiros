@@ -1,7 +1,7 @@
 Theory manual
 =============
 
-The equations SPHiros solves and how it discretises them. SPHiros is an explicit, fully compressible
+The equations SPHIROS solves and how it discretises them. SPHIROS is an explicit, fully compressible
 SPH code with a variable smoothing length and the grad-h correction, with Price/Zisis artificial
 dissipation and an energy-conserving viscosity (:ref:`theory-viscosity`).
 

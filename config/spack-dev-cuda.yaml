@@ -1,4 +1,4 @@
-# The sphiros-dev-cuda Spack environment for local development: the CUDA build of SPHiros and its
+# The sphiros-dev-cuda Spack environment for local development: the CUDA build of SPHIROS and its
 # tests (cuda_arch=86, an Ampere GPU: change it for yours).
 #
 #   spack env create sphiros-dev-cuda config/spack-dev-cuda.yaml
@@ -10,7 +10,7 @@
 # concretization: run Spack with SPACK_DISABLE_LOCAL_CONFIG=1 then. Unlike CI, the compiler is a
 # Spack-built GCC 15.3 and Open MPI is CUDA-aware.
 #
-# Install only through Spack: no hand-built dependency. Spack RPATHs every library and SPHiros' CMake
+# Install only through Spack: no hand-built dependency. Spack RPATHs every library and SPHIROS' CMake
 # RPATHs sphiros (with the PDI plugin directories and, with CUDA, the CUDA runtime): nothing needs
 # LD_LIBRARY_PATH.
 spack:
@@ -46,7 +46,7 @@ spack:
       package_attributes:
         git: https://github.com/CLIUtils/CLI11.git
 
-  # PDI 1.13.0 and its plugins come from SPHiros's overlay (config/spack-repo), ahead of builtin.
+  # PDI 1.13.0 and its plugins come from SPHIROS's overlay (config/spack-repo), ahead of builtin.
   repos:
     sphiros: spack-repo/spack_repo/sphiros
 
@@ -63,7 +63,7 @@ spack:
   # %cxx=gcc@15.3.0: with CUDA the compiler preference above is not enough, and Spack 1.2.3 built every
   # package with the system GCC 15.2 (which the view excludes, so the view held only CUDA).
   - kokkos@git.5.3.1=5.3.1 cxxstd=20 +cuda cuda_arch=86 ~cuda_constexpr +wrapper +openmp +serial +hwloc +tuning %cxx=gcc@15.3.0
-  # SPHiros's other dependencies (spec §13, the versions of config/spack-ghci.yaml; git versions where
+  # SPHIROS's other dependencies (spec §13, the versions of config/spack-ghci.yaml; git versions where
   # Spack 1.2.3's recipes lack the release)
   - arborx@2.1 cxxstd=20 +cuda cuda_arch=86 +mpi
   - pdi@1.13.0 ~python ~fortran

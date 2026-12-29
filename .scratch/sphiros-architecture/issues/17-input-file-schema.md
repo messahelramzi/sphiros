@@ -7,7 +7,7 @@ Assignee: Ramzi MESSAHEL
 
 ## Question
 
-What is the full shape of a SPHiros input file, `sod.yaml` style? *From input to types* (ADR 0004) has already settled the named entries `eos:`, `material_models:` and `parts:`, strict parsing, and name references. This ticket decides the remaining sections:
+What is the full shape of a SPHIROS input file, `sod.yaml` style? *From input to types* (ADR 0004) has already settled the named entries `eos:`, `material_models:` and `parts:`, strict parsing, and name references. This ticket decides the remaining sections:
 - **Solver**: the formulation, the momentum discretisation (`mass`, `volume` or `number_density`) and the Price/Zisis dissipation coefficients, which default to the reference Fortran code's values (ADR 0006).
 - **Kernel and smoothing length**: the kernel (`gaussian` | `cubic_spline`), η (default 1.2), the discretisation (`mass` | `volume` | `number_density`), and the `initial_density: {method, shepard, tolerance, max_iterations}` block. All are settled by *Kernel and smoothing-length interface*; decide only their placement.
 - **Time integration**: the integrator, fixed `dt` or `cfl`, and the end time or step count.
@@ -54,7 +54,7 @@ checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
   - `checkpoint: {prefix, every, keep}`.
   - **Restart is the CLI flag `--restart <file>`**, not a YAML key.
 - **Boundaries.** `mirror_planes: [{point, normal, type: slip | stick}]`, with the type per plane (replacing the reference Fortran code's single global boundary type). Vectors are checked against `dimension`.
-- **Units.** SPHiros is unit-agnostic: values are in any consistent system, and there is no conversion. The optional `simulation.units` label is copied into output metadata.
+- **Units.** SPHIROS is unit-agnostic: values are in any consistent system, and there is no conversion. The optional `simulation.units` label is copied into output metadata.
 
 ## Addendum (from *Interaction across Parts*)
 

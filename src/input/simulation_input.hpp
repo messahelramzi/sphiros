@@ -57,7 +57,7 @@ struct LatticeRegion {
 
 /// A Part of a VTKHDF initial-Particle file (ADR 0010): its constant mass.
 struct FilePart {
-    int part_id = -1;  ///< the SPHiros Part the file Part maps to
+    int part_id = -1;  ///< the SPHIROS Part the file Part maps to
     Real mass   = 0;   ///< the mass of each of its Particles
 };
 

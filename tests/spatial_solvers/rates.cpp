@@ -189,7 +189,7 @@ TEST(Rates, AToolSeesEachStageAsANestedRegion) {
     Kokkos::Tools::Experimental::set_push_region_callback(nullptr);
     Kokkos::Tools::Experimental::set_pop_region_callback(nullptr);
     EXPECT_TRUE(g_regions.empty()) << "unpopped: " << (g_regions.empty() ? "" : g_regions.back());
-    // SPHiros's stages, in order and nested; ArborX's own regions (its version's) sit inside the search's.
+    // SPHIROS's stages, in order and nested; ArborX's own regions (its version's) sit inside the search's.
     std::vector<std::string> ours;
     for (const std::string& e : g_entered) {
         if (e.find(" sphiros::") != std::string::npos) ours.push_back(e);

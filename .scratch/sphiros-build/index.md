@@ -1,4 +1,4 @@
-# SPHiros build: Sod first
+# SPHIROS build: Sod first
 
 Build tickets sliced from §15 of the [architecture spec](../sphiros-architecture/spec.md). Tracker: local markdown; a ticket is takeable when every ticket it is blocked by is `Status: done`. Claim one by adding `Assignee:` under `Blocked by:`.
 

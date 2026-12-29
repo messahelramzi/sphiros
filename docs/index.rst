@@ -1,7 +1,10 @@
-SPHiros
+SPHIROS
 =======
 
-**SPHiros** is a smoothed particle hydrodynamics (SPH) code for compressible flows, written in C++20
+**Smoothed Particle Hydrodynamics for InteRactions On KokkoS**
+
+**SPHIROS** is a performance-portable SPH code for compressible multiphysics, from shocks and viscous
+flows to solid mechanics. It runs on CPUs and GPUs using MPI and Kokkos. It is written in C++20
 for distributed, heterogeneous machines: MPI between nodes, Kokkos on each node, so the same sources
 run on CPUs (OpenMP) and GPUs (CUDA, HIP). It solves the Euler equations with a variable smoothing
 length and the grad-h correction, in one, two or three dimensions, for several materials at once,

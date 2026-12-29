@@ -1,4 +1,4 @@
-"""Runs SPHiros on a validation case and measures it against the exact solution (build tickets 11, 14).
+"""Runs SPHIROS on a validation case and measures it against the exact solution (build tickets 11, 14).
 
 In 1D, L1 errors are cell-width weighted: each Particle stands for the interval between the midpoints
 to its neighbours (the end cells reach the walls), so

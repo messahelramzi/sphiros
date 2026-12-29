@@ -7,7 +7,7 @@ Assignee: Claude
 
 ## Goal
 
-Add every EOS of the reference code that SPHiros does not have yet, as input-selectable types with their parameters read from the input, never hard-wired. Then run the reference's 1D cases 04–06 (explosive gas against air and water), which the spec left for later (§12: "cases 04–06, which need JWL, Tait and Grüneisen").
+Add every EOS of the reference code that SPHIROS does not have yet, as input-selectable types with their parameters read from the input, never hard-wired. Then run the reference's 1D cases 04–06 (explosive gas against air and water), which the spec left for later (§12: "cases 04–06, which need JWL, Tait and Grüneisen").
 
 Spec: [spec.md](../../sphiros-architecture/spec.md) §4.1, §7.5, §10, §12; ADR 0002 (EOS extension point), ADR 0004 (type lists, tag dispatch); decision [10](../../sphiros-architecture/issues/10-reference-parity-policy.md).
 

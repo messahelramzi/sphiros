@@ -47,12 +47,12 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_pytest_missing)
            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
   set_tests_properties(validation_viscous_gates PROPERTIES LABELS validation TIMEOUT ${timeout_viscous} RUN_SERIAL TRUE)
 else()
-  message(STATUS "SPHiros: Python validation suite skipped (SPHIROS_TEST_PYTHON needs pytest, numpy and h5py)")
+  message(STATUS "SPHIROS: Python validation suite skipped (SPHIROS_TEST_PYTHON needs pytest, numpy and h5py)")
 endif()
 
 # examples/sod.yaml and explosive_water.yaml on 2 and 4 ranks against 1 rank, to round-off (tickets 12, 18).
 add_executable(sod_ranks sod_ranks.cpp)
-target_link_libraries(sod_ranks PRIVATE sphiros_mpi_gtest_main SPHiros::driver)
+target_link_libraries(sod_ranks PRIVATE sphiros_mpi_gtest_main SPHIROS::driver)
 target_compile_definitions(sod_ranks PRIVATE SPHIROS_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 foreach(n 2 4)
   math(EXPR cores "${n} * ${SPHIROS_TEST_THREADS}")  # n ranks of SPHIROS_TEST_THREADS threads

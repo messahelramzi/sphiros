@@ -1,4 +1,4 @@
-"""Sphinx configuration of the SPHiros documentation (build ticket 16).
+"""Sphinx configuration of the SPHIROS documentation (build ticket 16).
 
 Built by the CMake target `doc` (docs/CMakeLists.txt), which runs Doxygen first and passes its XML
 directory as SPHIROS_DOXYGEN_XML. By hand, from the repository root:
@@ -18,9 +18,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE / "_ext"))
 
-project = "SPHiros"
-author = "The SPHiros developers"
-copyright = "2026, The SPHiros developers"
+project = "SPHIROS"
+author = "The SPHIROS developers"
+copyright = "2026, The SPHIROS developers"
 version = release = os.environ.get("SPHIROS_VERSION", "0.1.0")
 
 extensions = [
@@ -56,7 +56,7 @@ breathe_show_include = True
 
 # -- HTML --------------------------------------------------------------------------------------------------
 html_theme = "sphinx_rtd_theme"
-html_title = "SPHiros documentation"
+html_title = "SPHIROS documentation"
 html_static_path = ["_static"]
 html_css_files = ["sphiros.css"]
 html_theme_options = {"navigation_depth": 3, "collapse_navigation": False}
@@ -67,7 +67,7 @@ latex_engine = "xelatex"  # Unicode text (ρ, ∇, ≤); fonts: GNU FreeFont
 # Plain booktabs tables: Sphinx's default `colorrows` style loops on \everycr ("TeX capacity
 # exceeded") with the colortbl of TeX Live 2026.
 latex_table_style = ["booktabs"]
-latex_documents = [(root_doc, "sphiros.tex", "SPHiros documentation", author, "manual")]
+latex_documents = [(root_doc, "sphiros.tex", "SPHIROS documentation", author, "manual")]
 latex_elements = {
     "papersize": "a4paper",
     "pointsize": "10pt",

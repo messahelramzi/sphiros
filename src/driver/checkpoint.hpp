@@ -213,7 +213,7 @@ Restored<D> readCheckpoint(const std::string& path, const ParticleOptions& optio
         if (it == cloud.field_data.end() || it->second.size() != 1) fail(std::string("no FieldData/") + name);
         return it->second[0];
     };
-    if (!cloud.field_data.contains(detail::kCheckpointMarker)) fail("not a SPHiros checkpoint (an output file?)");
+    if (!cloud.field_data.contains(detail::kCheckpointMarker)) fail("not a SPHIROS checkpoint (an output file?)");
     if (field(detail::kCheckpointMarker) != detail::kCheckpointFormat)
         fail("checkpoint format " + std::to_string(field(detail::kCheckpointMarker)) + ", this build reads " +
              std::to_string(detail::kCheckpointFormat));

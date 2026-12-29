@@ -6,11 +6,11 @@ References
 The reference Fortran code
 --------------------------
 
-SPHiros's formulation, its dissipation, its equations of state and parameter sets, and the 1D
+SPHIROS's formulation, its dissipation, its equations of state and parameter sets, and the 1D
 validation cases 01–07 come from the reference Fortran code of Messahel and Zisis, which is not
-distributed with SPHiros. Its introduction [MZ2020-introduction]_, method [MZ2020-methodology]_,
+distributed with SPHIROS. Its introduction [MZ2020-introduction]_, method [MZ2020-methodology]_,
 validation [MZ2020-validation]_ and conclusion [MZ2020-conclusion]_ are published as four chapters
-of *Multiphysics Modelling of Fluid-Particulate Systems*. SPHiros does not aim to reproduce its
+of *Multiphysics Modelling of Fluid-Particulate Systems*. SPHIROS does not aim to reproduce its
 results: it is validated against exact solutions (:doc:`validation/index`), and where it departs
 from the reference Fortran code, the theory pages say so.
 

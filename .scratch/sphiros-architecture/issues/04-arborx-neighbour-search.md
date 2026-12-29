@@ -29,7 +29,7 @@ Full note: `research/arborx-neighbour-search.md` on local branch `research/arbor
 
 **DistributedTree.**
 - It routes each query to the ranks whose bounds it overlaps, runs the callback on the owning rank, and returns the callback output as CRS. It does not report the rank unless the callback emits it.
-- It creates **no ghosts**, so SPHiros must own decomposition and halo exchange, then search locally over owned plus ghost Particles. `DistributedTree` is useful for building ghost send-lists.
+- It creates **no ghosts**, so SPHIROS must own decomposition and halo exchange, then search locally over owned plus ghost Particles. `DistributedTree` is useful for building ghost send-lists.
 
 **Pacman** is a field-transfer library, not SPH. It uses ArborX 2.1 with Kokkos 5.x.
 - **Worth adopting:** zero-copy predicates over rank-2 Views, the CRS-then-separate-kernel pattern, and compute-on-owner distributed output callbacks that return small fixed-size results for one-off cross-rank queries.

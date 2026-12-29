@@ -1,7 +1,7 @@
 Artificial dissipation
 ======================
 
-Shocks need dissipation. SPHiros uses the Price/Zisis form: artificial
+Shocks need dissipation. SPHIROS uses the Price/Zisis form: artificial
 viscosity on the momentum, artificial conductivity on the energy and artificial diffusion on the
 density, all driven by a signal velocity and switched on only between approaching Particles.
 

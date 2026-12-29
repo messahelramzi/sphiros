@@ -10,7 +10,7 @@ Which SPH formulation does the reference Fortran code actually implement? Cover:
 
 ## Answer
 
-The reference Fortran code is not distributed with SPHiros; its method and validation are published in Messahel & Zisis, *Smoothed particle hydrodynamics modeling of shocks*, chapters 10–13 of Khawaja & Moatamedi (eds.), *Multiphysics Modelling of Fluid-Particulate Systems*, Academic Press, 2020, pp. 285–356, ISBN 9780128183458; methodology: https://doi.org/10.1016/B978-0-12-818345-8.00011-1, validation: https://doi.org/10.1016/B978-0-12-818345-8.00012-3.
+The reference Fortran code is not distributed with SPHIROS; its method and validation are published in Messahel & Zisis, *Smoothed particle hydrodynamics modeling of shocks*, chapters 10–13 of Khawaja & Moatamedi (eds.), *Multiphysics Modelling of Fluid-Particulate Systems*, Academic Press, 2020, pp. 285–356, ISBN 9780128183458; methodology: https://doi.org/10.1016/B978-0-12-818345-8.00011-1, validation: https://doi.org/10.1016/B978-0-12-818345-8.00012-3.
 
 The reference Fortran code is explicit, fully compressible, variable-h **grad-h SPH**. Every example runs the compressible solver with the number-density discretisation and the Gaussian kernel.
 

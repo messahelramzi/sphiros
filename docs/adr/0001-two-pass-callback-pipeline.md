@@ -2,7 +2,7 @@
 
 Status: accepted
 
-A rate evaluation in SPHiros runs two pair passes, each one an ArborX pure-callback query over the local BVH of owned and ghost Particles. **Pass A** accumulates the grad-h Ω_i and dρ_i/dt. **Pass B** accumulates momentum, energy and dissipation. The two passes are separate because pass B reads Ω_j and the stress of the *neighbour* (as in the reference Fortran code, Messahel & Zisis 2020), so every Ω must be finished and refreshed on ghosts before any pass-B pair runs. The same is true for solids, which need ∇v_i before stress.
+A rate evaluation in SPHIROS runs two pair passes, each one an ArborX pure-callback query over the local BVH of owned and ghost Particles. **Pass A** accumulates the grad-h Ω_i and dρ_i/dt. **Pass B** accumulates momentum, energy and dissipation. The two passes are separate because pass B reads Ω_j and the stress of the *neighbour* (as in the reference Fortran code, Messahel & Zisis 2020), so every Ω must be finished and refreshed on ghosts before any pass-B pair runs. The same is true for solids, which need ∇v_i before stress.
 
 No neighbour list is stored. The BVH is built once per step and queried twice, once per pass. This saves the CRS memory, about 240 MB per 10⁶ Particles at 60 neighbours, and it saves building the list. The cost is a second tree traversal, and the pair loop's divergence follows the tree walk.
 

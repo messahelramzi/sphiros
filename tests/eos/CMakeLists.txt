@@ -1,6 +1,6 @@
 function(add_eos_test target_name source_file)
   add_executable(${target_name} ${source_file})
-  target_link_libraries(${target_name} PRIVATE sphiros_kokkos_gtest_main SPHiros::eos)
+  target_link_libraries(${target_name} PRIVATE sphiros_kokkos_gtest_main SPHIROS::eos)
   gtest_discover_tests(${target_name})
 endfunction()
 

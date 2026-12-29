@@ -1,5 +1,5 @@
 # Pinned set A (spec §13, ticket *Toolchain and dependency pins*). Change together with ci/install-deps.sh.
-# Only what SPHiros builds, tests or documents with: spdlog and libyaml come in through PDI and paraconf.
+# Only what SPHIROS builds, tests or documents with: spdlog and libyaml come in through PDI and paraconf.
 # Spack installs every library with an RPATH, so sphiros runs without LD_LIBRARY_PATH.
 # CI installs it from the buildcache that messahelramzi/sphiros-ci-buildcache builds from this file
 # (the first job of .github/workflows/deploy.yml).
@@ -43,7 +43,7 @@ spack:
   - py-myst-parser
   - py-matplotlib
 
-  # PDI 1.13.0 and its plugins come from SPHiros's overlay (config/spack-repo), ahead of builtin.
+  # PDI 1.13.0 and its plugins come from SPHIROS's overlay (config/spack-repo), ahead of builtin.
   repos:
     sphiros: spack-repo/spack_repo/sphiros
 

@@ -2,7 +2,7 @@ Kernels
 =======
 
 A kernel :math:`W(r, h) = \frac{\sigma_D}{h^D} f(q)`, :math:`q = r/h`, has compact support
-:math:`\kappa h`. SPHiros needs W, its gradient :math:`\nabla W = F\,\mathbf{x}_{ij}` and
+:math:`\kappa h`. SPHIROS needs W, its gradient :math:`\nabla W = F\,\mathbf{x}_{ij}` and
 :math:`\partial W/\partial h` (for Ω), and every one of them is exactly zero for
 :math:`r \ge \kappa h`.
 

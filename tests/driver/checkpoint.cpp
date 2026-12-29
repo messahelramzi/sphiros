@@ -212,7 +212,7 @@ TEST(Checkpoint, AnOutputFileIsNotACheckpoint) {
         sphiros::readCheckpoint<1>(path, {}, MPI_COMM_WORLD);
         ADD_FAILURE() << "an output file was read as a checkpoint";
     } catch (const sphiros::io::FileError& e) {
-        EXPECT_NE(std::string(e.what()).find("not a SPHiros checkpoint"), std::string::npos) << e.what();
+        EXPECT_NE(std::string(e.what()).find("not a SPHIROS checkpoint"), std::string::npos) << e.what();
     }
 }
 

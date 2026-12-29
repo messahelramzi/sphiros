@@ -7,7 +7,7 @@ Assignee: Ramzi MESSAHEL
 
 ## Question
 
-How does SPHiros do output and restart on top of PDI? Cover:
+How does SPHIROS do output and restart on top of PDI? Cover:
 
 - **Staging**: device-to-host staging (persistent vs. temporary mirrors, sync vs. async), and whether to wait for PDI PR #1022.
 - **Layout**: layout of multi-component fields (1-D per field, `[n][3]` LayoutRight, or a transposed PDI type) given LayoutLeft on CUDA.
