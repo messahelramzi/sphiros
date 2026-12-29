@@ -28,7 +28,7 @@ EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 
 @dataclass(frozen=True)
 class Region:
-    """One side of the interface: its extent, its state (ρ and p, or ρ and u for a barotropic
+    """One side of the interface: its extent, its state (ρ and p, or ρ and eint for a barotropic
     material), its eos_models model and its Particle spacing at the coarsest rung."""
     lo: float
     hi: float
@@ -36,14 +36,14 @@ class Region:
     p: float
     material: eos_models.Model
     spacing_at_coarsest: float
-    u: float = None  # given instead of p
+    eint: float = None  # given instead of p
     v: float = 0.0   # the velocity
 
     def energy(self):
-        return self.u if self.u is not None else self.material.energy(self.rho, self.p)
+        return self.eint if self.eint is not None else self.material.energy(self.rho, self.p)
 
     def pressure(self):
-        return self.p if self.p is not None else self.material.pressure(self.rho, self.u)
+        return self.p if self.p is not None else self.material.pressure(self.rho, self.eint)
 
 
 @dataclass(frozen=True)
@@ -65,7 +65,7 @@ class Case1D:
         return sum(round((r.hi - r.lo) / (r.spacing_at_coarsest / refinement)) for r in (self.left, self.right))
 
     def exact(self, t, x):
-        """ρ, v, p, u of the exact solution at time t and positions x."""
+        """ρ, v, p, eint of the exact solution at time t and positions x."""
         sides = (self.left, self.right)
         if all(isinstance(s.material, StiffenedGas) for s in sides):
             states = [riemann.State(s.rho, s.v, s.pressure(), s.material.gamma, s.material.pinf) for s in sides]
@@ -89,11 +89,11 @@ class Case1D:
         lattice = []
         for name, side in (("left", self.left), ("right", self.right)):
             parts.append(f"{{name: {name}, eos: {materials[side.material]}, material_model: inviscid}}")
-            u = side.energy()
+            eint = side.energy()
             velocity = f", v: [{side.v!r}]" if side.v else ""
             lattice.append(f"    - {{part: {name}, box: [[{side.lo!r}], [{side.hi!r}]], "
                            f"spacing: {side.spacing_at_coarsest / refinement!r}, "
-                           f"state: {{rho: {side.rho!r}, eint: {u!r}{velocity}}}}}")
+                           f"state: {{rho: {side.rho!r}, eint: {eint!r}{velocity}}}}}")
         step = f"dt: {self.dt / refinement!r}" if self.dt else f"cfl: {self.cfl!r}"
         density = ("{method: summation, shepard: true}" if summation else "{method: none}")
         lo, hi = self.domain
@@ -124,9 +124,9 @@ class Case1D:
         t_end and no checkpoint. Its states must be those of the regions, which the exact solution uses."""
         text = (EXAMPLES / self.example).read_text()
         states = [tuple(map(float, m)) for m in re.findall(r"state: \{rho:\s*([^,]+),\s*eint:\s*([^,}]+)", text)]
-        for (rho, u), side in zip(states, (self.left, self.right)):
-            if abs(rho - side.rho) > 1e-12 * side.rho or abs(u - side.energy()) > 1e-12 * u:
-                raise ValueError(f"{self.example}: lattice state ({rho}, {u}) differs from the case's {side}")
+        for (rho, eint), side in zip(states, (self.left, self.right)):
+            if abs(rho - side.rho) > 1e-12 * side.rho or abs(eint - side.energy()) > 1e-12 * eint:
+                raise ValueError(f"{self.example}: lattice state ({rho}, {eint}) differs from the case's {side}")
         if len(states) != 2 or f"end_time: {self.end_time}" not in text:
             raise ValueError(f"{self.example}: expected two lattice states and end_time {self.end_time}")
         text = re.sub(r"spacing: ([0-9.eE+-]+)", lambda m: f"spacing: {float(m.group(1)) / refinement!r}", text)
@@ -169,8 +169,8 @@ def _hot_water_pulled_apart(v0, T=550.0, overpressure=1.0e6):
     _, rhol, _ = (float(x.real) for x in water.saturation(complex(T)))
     rho = rhol * (1.0 + overpressure / water.K0) ** (1.0 / water.gamma_l)
     e = water.cv_l * (T - water.T0) + water.el0
-    return (Region(-1.0, 0.0, rho, None, water, 2.0e-3, u=e, v=-v0),
-            Region(0.0, 1.0, rho, None, water, 2.0e-3, u=e, v=v0))
+    return (Region(-1.0, 0.0, rho, None, water, 2.0e-3, eint=e, v=-v0),
+            Region(0.0, 1.0, rho, None, water, 2.0e-3, eint=e, v=v0))
 
 
 AIR_53 = StiffenedGas(5.0 / 3.0)
@@ -199,18 +199,18 @@ CASES = {
         end_time=2.29e-4, cfl=0.3),
     "04_explosive_air": Case1D(  # TNT at its reference state against air at 1 bar, 1358:1 in density
         "04_explosive_air", (0.0, 400.0), 200.0,
-        Region(0.0, 200.0, 1.63, None, TNT, 1.0, u=4.2181595e10),
+        Region(0.0, 200.0, 1.63, None, TNT, 1.0, eint=4.2181595e10),
         Region(200.0, 400.0, 1.2e-3, 1.0e6, AIR_14, 1.0),
         end_time=3.0e-4, dt=2.0e-8, units="g-cm-s"),
     "05_explosive_water_tait": Case1D(  # the reference Fortran code's case 05: TNT against Tait water at rest
         "05_explosive_water_tait", (0.0, 400.0), 200.0,
-        Region(0.0, 200.0, 1.63, None, TNT, 1.0, u=4.2181595e10),
-        Region(200.0, 400.0, 1.0, None, WATER_TAIT, 1.0, u=0.0),
+        Region(0.0, 200.0, 1.63, None, TNT, 1.0, eint=4.2181595e10),
+        Region(200.0, 400.0, 1.0, None, WATER_TAIT, 1.0, eint=0.0),
         end_time=4.0e-4, cfl=0.3, units="g-cm-s"),
     "06_explosive_water_gruneisen": Case1D(  # the reference Fortran code's case 06: E₀ = ρ₀ eint = 0.08 Mbar
         "06_explosive_water_gruneisen", (0.0, 400.0), 200.0,
-        Region(0.0, 200.0, 1.7, None, EXPLOSIVE, 1.0, u=0.08 / 1.7),
-        Region(200.0, 400.0, 1.0, None, WATER_GRUNEISEN, 1.0, u=0.0),
+        Region(0.0, 200.0, 1.7, None, EXPLOSIVE, 1.0, eint=0.08 / 1.7),
+        Region(200.0, 400.0, 1.0, None, WATER_GRUNEISEN, 1.0, eint=0.0),
         end_time=350.0, cfl=0.3, units="g-cm-us"),
     # Cavitation: hot water at 550 K pulled apart at ±10 m/s. A liquid rarefaction to
     # p_sat, then a fan into the liquid–vapour mixture at the equilibrium sound speed (~40× slower), and

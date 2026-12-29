@@ -24,5 +24,9 @@ constexpr Param required(const char* name) { return {name, false, Real(0)}; }
 constexpr Param requiredAtLeast(const char* name, Real minimum) { return {name, false, Real(0), minimum}; }
 /// A parameter the input may leave out, then taking default_value.
 constexpr Param optional(const char* name, Real default_value) { return {name, true, default_value}; }
+/// A parameter the input may leave out, then taking default_value, and otherwise gives as at least `minimum`.
+constexpr Param optionalAtLeast(const char* name, Real default_value, Real minimum) {
+    return {name, true, default_value, minimum};
+}
 
 }  // namespace sphiros

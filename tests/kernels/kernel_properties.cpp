@@ -1,7 +1,9 @@
 // Properties every kernel in the type list must have, for D = 1, 2, 3 (DEV-05): exactly 0
-// at and beyond κh, unit integral, ∂W/∂h and ∇W consistent with W, and ∇W(0) = 0.
+// at and beyond κh, unit integral, ∂W/∂h and ∇W consistent with W, and ∇W(0) = 0. The Sinc kernel keeps
+// these properties at other exponents than its default.
 #include <gtest/gtest.h>
 
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <numbers>
@@ -47,6 +49,19 @@ TYPED_TEST_SUITE(KernelProperties, typename CasesOf<sphiros::KernelTypes>::type,
 // Surface of the unit sphere in D dimensions (the D = 1 "sphere" is the two points ±1).
 constexpr Real unitSphereArea(int d) {
     return d == 1 ? 2.0 : d == 2 ? 2.0 * std::numbers::pi : 4.0 * std::numbers::pi;
+}
+
+// ∫ q^k W dV · h^{−k} = S_D ∫_0^κ q^{k+D−1} σ_D f(q) dq at h = 1, by the midpoint rule.
+template <class K, int D>
+Real moment(const K& kernel, int k) {
+    const int n   = 40000;
+    const Real dr = K::kappa / n;
+    std::vector<Real> r(n), h(n, 1.0);
+    for (int i = 0; i < n; ++i) r[i] = (i + 0.5) * dr;
+    const auto values = evalOnDevice<K, D>(kernel, r, h);
+    Real sum          = 0;
+    for (int i = 0; i < n; ++i) sum += values[i].w * std::pow(r[i], k + D - 1) * dr;
+    return unitSphereArea(D) * sum;
 }
 
 // Points strictly inside the support, away from κh so a finite difference does not cross it.
@@ -136,6 +151,32 @@ TYPED_TEST(KernelProperties, GradientVanishesAtTheOrigin) {
     }
     EXPECT_GT(at.w, 0.0);
     EXPECT_TRUE(std::isfinite(at.dwdh));
+}
+
+// The Sinc kernel at exponents other than the default: still normalised and consistent, n non-integer too.
+template <int D>
+void checkSinc(Real n) {
+    const sphiros::Sinc kernel(std::array<Real, 1>{n});
+    EXPECT_NEAR((moment<sphiros::Sinc, D>(kernel, 0)), 1.0, 1.0e-8) << "n = " << n;
+    const Real h = 0.7, step = 1.0e-6 * h;
+    const Real scale = evalOnDevice<sphiros::Sinc, D>(kernel, 0.0, h).w / h;
+    for (int k = 1; k < 12; ++k) {
+        const Real r  = k * (sphiros::Sinc::kappa - 0.2) / 12 * h;
+        const Real fd = (evalOnDevice<sphiros::Sinc, D>(kernel, r + step, h).w -
+                         evalOnDevice<sphiros::Sinc, D>(kernel, r - step, h).w) / (2 * step);
+        EXPECT_NEAR((evalOnDevice<sphiros::Sinc, D>(kernel, r, h).f * r), fd, 1.0e-7 * scale) << "n = " << n;
+        const Real fdh = (evalOnDevice<sphiros::Sinc, D>(kernel, r, h + step).w -
+                          evalOnDevice<sphiros::Sinc, D>(kernel, r, h - step).w) / (2 * step);
+        EXPECT_NEAR((evalOnDevice<sphiros::Sinc, D>(kernel, r, h).dwdh), fdh, 1.0e-7 * scale) << "n = " << n;
+    }
+}
+
+TEST(SincKernel, IsNormalisedAndConsistentAtOtherExponents) {
+    for (const Real n : {2.0, 3.0, 4.5, 8.0, 12.0}) {
+        checkSinc<1>(n);
+        checkSinc<2>(n);
+        checkSinc<3>(n);
+    }
 }
 
 }  // namespace

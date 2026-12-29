@@ -590,13 +590,25 @@ solver
 .. confval:: solver.kernel.type
    :type: string, required
 
-   ``gaussian`` (support 3h, renormalised over it) or ``cubic_spline`` (support 2h).
+   The kernel (:doc:`../theory/kernels`), with its support radius: ``gaussian`` (3h, renormalised
+   over it), ``cubic_spline`` (2h), ``quartic_spline`` (2.5h), ``quintic_spline`` (3h),
+   ``wendland_c2``, ``wendland_c4``, ``wendland_c6`` and ``sinc`` (2h).
+
+   A kernel the build leaves out (``SPHIROS_KERNELS``) is refused at start-up.
+
+.. confval:: solver.kernel.n
+   :type: real ≥ 2
+   :default: ``5``
+
+   The exponent of ``sinc``: :math:`W \propto (\sin x / x)^n`, :math:`x = \pi q/2`; a larger n gives a
+   sharper kernel. Another kernel refuses the key.
 
 .. confval:: solver.kernel.eta
    :type: real > 0
-   :default: ``1.2``
+   :default: the kernel's: 1.5 for ``wendland_c2``, 1.8 for ``wendland_c4`` and ``wendland_c6``, 1.2 for the others
 
-   The smoothing-length factor η: :math:`h_i = \eta\,(m_i/\rho_i)^{1/D}`.
+   The smoothing-length factor η: :math:`h_i = \eta\,(m_i/\rho_i)^{1/D}`. The support radius is κh,
+   that is κη particle spacings (:ref:`kernel-choice`).
 
 .. confval:: solver.dissipation
    :type: map

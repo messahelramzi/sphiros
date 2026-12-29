@@ -86,7 +86,10 @@ struct InitialDensity {
 struct SolverConfig {
     Discretisation discretisation = Discretisation::number_density;  ///< the SPH discretisation
     int kernel                    = -1;  ///< index in KernelTypes
-    Real eta                      = 1.2;  ///< the smoothing-length factor η: h = η (m/ρ)^{1/D}
+    std::vector<Real> kernel_params;      ///< the kernel's parameter values, in its `params` order
+    /// The smoothing-length factor η: h = η (m/ρ)^{1/D}. The parser sets the kernel's default_eta when the
+    /// input leaves it out.
+    Real eta = 1.2;
     Dissipation dissipation;              ///< the artificial dissipation's coefficients
     InitialDensity initial_density;       ///< how the initial densities are set
 };

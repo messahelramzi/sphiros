@@ -13,13 +13,14 @@ if(NOT SPHIROS_VALIDATION MATCHES "^(full|regression)$")
   message(FATAL_ERROR "SPHIROS_VALIDATION must be full or regression, not '${SPHIROS_VALIDATION}'")
 endif()
 if(SPHIROS_VALIDATION STREQUAL "regression")
-  set(gate_timeouts 600 600 600)
+  set(gate_timeouts 600 600 600 600)
 else()
-  set(gate_timeouts 7200 7200 7200)  # 1D: case 07 (water cavitation) takes ~17 min of it
+  set(gate_timeouts 7200 7200 7200 7200)  # 1D: case 07 (water cavitation) takes ~17 min of it
 endif()
 list(GET gate_timeouts 0 timeout_1d)
 list(GET gate_timeouts 1 timeout_2d)
 list(GET gate_timeouts 2 timeout_viscous)
+list(GET gate_timeouts 3 timeout_kernels)
 # The gates run alone (RUN_SERIAL): each sphiros run takes every core with OpenMP, and beside other
 # tests under ctest -j the threads oversubscribe the cores, 50 times slower (2.5 min for a 3 s run).
 if(SPHIROS_TEST_PYTHON)
@@ -41,6 +42,11 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_pytest_missing)
            COMMAND ${pytest_env} SPHIROS_VALIDATION_DIR=${CMAKE_CURRENT_BINARY_DIR}/runs_2d ${pytest_cmd} test_gates_2d.py
            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
   set_tests_properties(validation_2d_gates PROPERTIES LABELS validation TIMEOUT ${timeout_2d} RUN_SERIAL TRUE)
+  # Every kernel on the 1D Sod shock tube and the 2D Sedov blast.
+  add_test(NAME validation_kernel_gates
+           COMMAND ${pytest_env} SPHIROS_VALIDATION_DIR=${CMAKE_CURRENT_BINARY_DIR}/runs_kernels ${pytest_cmd} test_gates_kernels.py
+           WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+  set_tests_properties(validation_kernel_gates PROPERTIES LABELS validation TIMEOUT ${timeout_kernels} RUN_SERIAL TRUE)
   # Navier–Stokes: shear layer, Couette and Taylor–Green.
   add_test(NAME validation_viscous_gates
            COMMAND ${pytest_env} SPHIROS_VALIDATION_DIR=${CMAKE_CURRENT_BINARY_DIR}/runs_viscous ${pytest_cmd} test_gates_viscous.py

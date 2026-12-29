@@ -28,9 +28,9 @@ struct EvalKernel {
     }
 };
 
-/// Kernel values at the points (r[i], h[i]), computed on the default execution space.
+/// Kernel values of `kernel` at the points (r[i], h[i]), computed on the default execution space.
 template <class K, int D>
-std::vector<KernelValues> evalOnDevice(const std::vector<Real>& r, const std::vector<Real>& h) {
+std::vector<KernelValues> evalOnDevice(const K& kernel, const std::vector<Real>& r, const std::vector<Real>& h) {
     const std::size_t n = r.size();
     Kokkos::View<Real*> r_d("r", n), h_d("h", n);
     Kokkos::View<Real* [3]> out("out", n);
@@ -42,17 +42,29 @@ std::vector<KernelValues> evalOnDevice(const std::vector<Real>& r, const std::ve
     }
     Kokkos::deep_copy(r_d, r_h);
     Kokkos::deep_copy(h_d, h_h);
-    Kokkos::parallel_for("test::evalKernel", n, EvalKernel<K, D>{K{}, r_d, h_d, out});
+    Kokkos::parallel_for("test::evalKernel", n, EvalKernel<K, D>{kernel, r_d, h_d, out});
     auto out_h = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, out);
     std::vector<KernelValues> values(n);
     for (std::size_t i = 0; i < n; ++i) values[i] = {out_h(i, 0), out_h(i, 1), out_h(i, 2)};
     return values;
 }
 
-/// The same, at a single point.
+/// The same, for the default-constructed kernel.
+template <class K, int D>
+std::vector<KernelValues> evalOnDevice(const std::vector<Real>& r, const std::vector<Real>& h) {
+    return evalOnDevice<K, D>(K{}, r, h);
+}
+
+/// Values of `kernel` at a single point.
+template <class K, int D>
+KernelValues evalOnDevice(const K& kernel, Real r, Real h) {
+    return evalOnDevice<K, D>(kernel, std::vector<Real>{r}, std::vector<Real>{h})[0];
+}
+
+/// The same, for the default-constructed kernel.
 template <class K, int D>
 KernelValues evalOnDevice(Real r, Real h) {
-    return evalOnDevice<K, D>(std::vector<Real>{r}, std::vector<Real>{h})[0];
+    return evalOnDevice<K, D>(K{}, r, h);
 }
 
 }  // namespace sphiros::test

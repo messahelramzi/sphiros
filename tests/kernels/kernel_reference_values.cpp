@@ -7,9 +7,15 @@
 //  - the cubic spline's ∂W/∂h has no reference here; it is checked by finite difference in
 //    kernel_properties.cpp;
 //  - every value is exactly 0 for r ≥ κh (DEV-05).
+// The kernels added from the kernel literature are checked the same way against the published forms:
+// the quartic and quintic B-splines piecewise, the Wendland kernels in Dehnen and Aly's (2012) form with
+// radius R = 2h (the 1D polynomials apart), and the Sinc kernel's shape against (sin x / x)ⁿ. Their ∂W/∂h, and the Wendland kernels' F, are
+// checked by finite difference in kernel_properties.cpp.
 #include <gtest/gtest.h>
 
+#include <array>
 #include <cmath>
+#include <cstddef>
 #include <numbers>
 #include <vector>
 
@@ -20,6 +26,12 @@ namespace {
 
 using sphiros::CubicSpline;
 using sphiros::Gaussian;
+using sphiros::QuarticSpline;
+using sphiros::QuinticSpline;
+using sphiros::Sinc;
+using sphiros::WendlandC2;
+using sphiros::WendlandC4;
+using sphiros::WendlandC6;
 using sphiros::Real;
 using sphiros::test::evalOnDevice;
 using sphiros::test::KernelValues;
@@ -102,6 +114,73 @@ void checkCubicSpline() {
     }
 }
 
+// ---- Reference B-splines (piecewise), W = α_D / h^D · w(q) and F = α_D w′(q) / (h^{D+2} q) ----
+struct Spline {
+    std::vector<Real> edges;    // the knots, innermost first; the last is κ
+    std::vector<Real> weights;  // w = Σ_k weights[k] (edges[k] − q)^power for q < edges[k]
+    int power;
+    Real alpha[3];
+};
+const Spline kQuartic{{0.5, 1.5, 2.5}, {10, -5, 1}, 4, {1.0 / 24, 96 / (1199 * pi), 1 / (20 * pi)}};
+const Spline kQuintic{{1, 2, 3}, {15, -6, 1}, 5, {1.0 / 120, 7 / (478 * pi), 1 / (120 * pi)}};
+
+Real referenceSplineW(const Spline& s, int dim, Real r, Real h) {
+    const Real q = r / h;
+    Real w       = 0;
+    for (std::size_t k = 0; k < s.edges.size(); ++k)
+        if (q < s.edges[k]) w += s.weights[k] * std::pow(s.edges[k] - q, s.power);
+    return s.alpha[dim - 1] / std::pow(h, dim) * w;
+}
+Real referenceSplineF(const Spline& s, int dim, Real r, Real h) {
+    const Real q = r / h;
+    Real dw      = 0;
+    for (std::size_t k = 0; k < s.edges.size(); ++k)
+        if (q < s.edges[k]) dw -= s.power * s.weights[k] * std::pow(s.edges[k] - q, s.power - 1);
+    return s.alpha[dim - 1] / std::pow(h, dim + 2) * dw / q;
+}
+
+template <class K, int D>
+void checkSpline(const Spline& s) {
+    for (const Real h : {1.0, 0.25, 3.0}) {
+        for (int k = 0; k < 60; ++k) {  // q in [0, κ), through every knot
+            const Real q            = k * K::kappa / 60;
+            const Real r            = q * h;
+            const KernelValues ours = evalOnDevice<K, D>(r, h);
+            expectRel(ours.w, referenceSplineW(s, D, r, h), 1e-13, "W", q);
+            if (q > 0) expectRel(ours.f, referenceSplineF(s, D, r, h), 1e-11, "F", q);
+        }
+    }
+}
+
+// ---- Reference Wendland kernels (Dehnen and Aly 2012, Table 1), u = r/R, R = 2h ----
+Real referenceWendlandW(int order, int dim, Real r, Real h) {
+    const Real u = r / (2 * h);
+    if (u >= 1) return 0;
+    const Real t = 1 - u;
+    // W = b / R^D · shape(u), with the 1D polynomials apart.
+    if (dim == 1) {
+        if (order == 2) return 5.0 / 4 / (2 * h) * std::pow(t, 3) * (1 + 3 * u);
+        if (order == 4) return 3.0 / 2 / (2 * h) * std::pow(t, 5) * (1 + 5 * u + 8 * u * u);
+        return 55.0 / 32 / (2 * h) * std::pow(t, 7) * (1 + 7 * u + 19 * u * u + 21 * u * u * u);
+    }
+    const Real scale = 1 / std::pow(2 * h, dim);
+    if (order == 2) return (dim == 2 ? 7 / pi : 21 / (2 * pi)) * scale * std::pow(t, 4) * (1 + 4 * u);
+    if (order == 4)
+        return (dim == 2 ? 9 / pi : 495 / (32 * pi)) * scale * std::pow(t, 6) * (1 + 6 * u + 35.0 / 3 * u * u);
+    return (dim == 2 ? 78 / (7 * pi) : 1365 / (64 * pi)) * scale * std::pow(t, 8) *
+           (1 + 8 * u + 25 * u * u + 32 * u * u * u);
+}
+
+template <class K, int Order, int D>
+void checkWendland() {
+    for (const Real h : {1.0, 0.25, 3.0}) {
+        for (int k = 0; k < 40; ++k) {
+            const Real q = k * 0.05;
+            expectRel((evalOnDevice<K, D>(q * h, h).w), referenceWendlandW(Order, D, q * h, h), 1e-13, "W", q);
+        }
+    }
+}
+
 TEST(KernelReferenceValues, GaussianMatchesTheRenormalisedReference) {
     checkGaussian<1>();
     checkGaussian<2>();
@@ -112,6 +191,40 @@ TEST(KernelReferenceValues, CubicSplineMatchesTheReference) {
     checkCubicSpline<1>();
     checkCubicSpline<2>();
     checkCubicSpline<3>();
+}
+
+TEST(KernelReferenceValues, BSplinesMatchThePiecewiseReference) {
+    checkSpline<QuarticSpline, 1>(kQuartic);
+    checkSpline<QuarticSpline, 2>(kQuartic);
+    checkSpline<QuarticSpline, 3>(kQuartic);
+    checkSpline<QuinticSpline, 1>(kQuintic);
+    checkSpline<QuinticSpline, 2>(kQuintic);
+    checkSpline<QuinticSpline, 3>(kQuintic);
+}
+
+TEST(KernelReferenceValues, WendlandKernelsMatchDehnenAndAly) {
+    checkWendland<WendlandC2, 2, 1>();
+    checkWendland<WendlandC2, 2, 2>();
+    checkWendland<WendlandC2, 2, 3>();
+    checkWendland<WendlandC4, 4, 1>();
+    checkWendland<WendlandC4, 4, 2>();
+    checkWendland<WendlandC4, 4, 3>();
+    checkWendland<WendlandC6, 6, 1>();
+    checkWendland<WendlandC6, 6, 2>();
+    checkWendland<WendlandC6, 6, 3>();
+}
+
+TEST(KernelReferenceValues, SincShapeIsAPowerOfSinc) {
+    for (const Real n : {3.0, 5.0, 7.5}) {
+        const Sinc kernel(std::array<Real, 1>{n});
+        for (int k = 1; k < 40; ++k) {
+            const Real q = k * 0.05, h = 1.7;
+            const Real x = 0.5 * pi * q;
+            const Real w = kernel.sigma<2>() / (h * h) * std::pow(std::sin(x) / x, n);
+            expectRel((evalOnDevice<Sinc, 2>(kernel, q * h, h).w), w, 1e-13, "W", q);
+        }
+        EXPECT_DOUBLE_EQ((evalOnDevice<Sinc, 3>(kernel, 0.0, 1.0).w), kernel.sigma<3>());
+    }
 }
 
 // Hand-computed values, independent of both implementations.
@@ -128,6 +241,13 @@ TEST(KernelReferenceValues, HandComputedValues) {
     EXPECT_DOUBLE_EQ((evalOnDevice<Gaussian, 2>(0.0, 1.0).w), 0.3183491735929349);
     // D = 3: W(0) = 1 / (π^{3/2} erf 3 − 6π e⁻⁹) = 0.17966614821808718.
     EXPECT_DOUBLE_EQ((evalOnDevice<Gaussian, 3>(0.0, 1.0).w), 0.17966614821808718);
+    // Quartic, D = 1, h = 1: W(0) = (2.5⁴ − 5 · 1.5⁴ + 10 · 0.5⁴) / 24 = 14.375 / 24.
+    EXPECT_DOUBLE_EQ((evalOnDevice<QuarticSpline, 1>(0.0, 1.0).w), 14.375 / 24);
+    // Quintic, D = 1, h = 1: W(0) = (3⁵ − 6 · 2⁵ + 15) / 120 = 66 / 120.
+    EXPECT_DOUBLE_EQ((evalOnDevice<QuinticSpline, 1>(0.0, 1.0).w), 66.0 / 120);
+    // Wendland C2, D = 3, h = 1: W(0) = 21 / (16π); W(1) = 21/(16π) · (1/2)⁴ · 3.
+    EXPECT_DOUBLE_EQ((evalOnDevice<WendlandC2, 3>(0.0, 1.0).w), 21 / (16 * pi));
+    EXPECT_DOUBLE_EQ((evalOnDevice<WendlandC2, 3>(1.0, 1.0).w), 21 / (16 * pi) * 3 / 16);
 }
 
 }  // namespace

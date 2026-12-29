@@ -31,9 +31,9 @@ def test_sod_star_densities_and_wave_positions():
     assert rho_l[0] == pytest.approx(0.42632, rel=5e-5)
     assert rho_r[0] == pytest.approx(0.26557, rel=5e-5)
     # The undisturbed states beyond the rarefaction head and the shock.
-    rho, v, p, u = sample(left, right, 0.5, t, [0.5 - 1.2 * t, 0.5 + 1.8 * t])
+    rho, v, p, eint = sample(left, right, 0.5, t, [0.5 - 1.2 * t, 0.5 + 1.8 * t])
     assert rho.tolist() == [1.0, 0.125] and v.tolist() == [0.0, 0.0] and p.tolist() == [1.0, 0.1]
-    assert u[0] == pytest.approx(1.0 / (0.4 * 1.0)) and u[1] == pytest.approx(0.1 / (0.4 * 0.125))
+    assert eint[0] == pytest.approx(1.0 / (0.4 * 1.0)) and eint[1] == pytest.approx(0.1 / (0.4 * 0.125))
 
 
 def test_the_fan_is_isentropic_and_continuous():

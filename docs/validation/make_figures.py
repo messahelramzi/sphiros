@@ -11,7 +11,8 @@ has runs_1d/ and runs_2d/) to reuse them. A rung is rerun only if its input or t
 
 Writes docs/validation/figures/<name>.svg and .pdf (HTML and LaTeX); they are committed, as the docs
 build does not run the solver. Every run starts with the initial density smoothing, as the gates' do
-(tests/validation/cases_1d.py, cases_2d.py). The 1D ladders and planar Sod are drawn with each
+(tests/validation/cases_1d.py, cases_2d.py). The kernel figure (kernels_sod) draws every kernel at
+the finest rung of cases_kernels.py, from runs_kernels/. The 1D ladders and planar Sod are drawn with each
 discretisation: <name> for number_density, <name>_mass and <name>_volume. Rerun after a change of numerics, with the baselines. Name figures
 (e.g. 04_explosive_air_profiles) to write only those.
 Vector output only: matplotlib 3.11's Agg rasteriser fails with the Spack FreeType 2.14.2.
@@ -29,11 +30,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests" / "validation"))
 import cases_1d  # noqa: E402
 import cases_2d  # noqa: E402
+import cases_kernels  # noqa: E402
 import harness  # noqa: E402
 
 FIGURES = Path(__file__).resolve().parent / "figures"
 DISCRETISATIONS = ("number_density", "mass", "volume")
-LABELS = {"rho": r"density $\rho$", "v": r"velocity $v$", "p": r"pressure $p$", "u": r"internal energy $e_\mathrm{int}$"}
+LABELS = {"rho": r"density $\rho$", "v": r"velocity $v$", "p": r"pressure $p$", "eint": r"internal energy $e_\mathrm{int}$"}
 EXACT = dict(color="black", lw=1.0, label="exact", zorder=3)
 # One colour per rung, coarse (light) to fine (dark): every rung of the ladder is drawn.
 RUNG_COLOURS = ("#9ecae1", "#4292c6", "#d6604d", "#67001f")
@@ -142,8 +144,8 @@ def sedov(work):
         ax[f].set_title(LABELS[f] + (" (radial)" if f == "v" else ""))
         ax[f].set_xlabel("r")
         ax[f].grid(lw=0.3, alpha=0.5)
-    ax["u"].set_yscale("log")
-    ax["u"].set_ylim(1e-5, 1e3)  # the exact eint diverges at r = 0
+    ax["eint"].set_yscale("log")
+    ax["eint"].set_ylim(1e-5, 1e3)  # the exact eint diverges at r = 0
     ax["rho"].legend(frameon=False)
     fig.suptitle(f"Sedov–Taylor in 2D at t = {s['time']:.3g}: the Particles binned in r", fontsize=9)
     save(fig, "sedov_2d_profiles")
@@ -166,6 +168,48 @@ def sedov(work):
     save(fig, "sedov_2d_density")
 
 
+def kernel_style(kernel, i):
+    """The Gaussian dark and dashed (the reference, the other suites' kernel), the others one colour each."""
+    if kernel == "gaussian":
+        return dict(color="0.2", lw=0.9, ls="--")
+    return dict(color=plt.get_cmap("tab10")(i), lw=0.8)
+
+
+# The kernel figure's panels: (field, x window) on Sod's contact (x ≈ 0.69) and shock (x ≈ 0.85), where
+# the kernels differ; at full scale they overlap.
+KERNEL_ZOOMS = (("rho", (0.64, 0.74), "contact"), ("rho", (0.83, 0.88), "shock"),
+                ("eint", (0.64, 0.74), "contact"), ("p", (0.64, 0.74), "contact"))
+
+
+def kernels_figure(base, work, profile, xlabel, title, name):
+    """Every kernel at the finest rung against the exact solution, in the windows of KERNEL_ZOOMS.
+    profile(case, state) gives the sorted abscissa and {field: values}, then the exact solution's."""
+    fig, axes = plt.subplots(2, 2, figsize=(7.0, 4.8))
+    for i, kernel in enumerate(cases_kernels.KERNELS):
+        case = cases_kernels.CASES[(base, kernel)]
+        x, ours, xe, exact = profile(case, harness.run(case, case.ladder[-1], work))
+        for ax, (f, (lo, hi), _) in zip(axes.flat, KERNEL_ZOOMS):
+            inside = (x >= lo) & (x <= hi)
+            ax.plot(x[inside], ours[f][inside], **kernel_style(kernel, i),
+                    label=f"{kernel}, η = {cases_kernels.ETA[kernel]:g}")
+    for ax, (f, (lo, hi), where) in zip(axes.flat, KERNEL_ZOOMS):
+        inside = (xe >= lo) & (xe <= hi)
+        ax.plot(xe[inside], exact[f][inside], **EXACT)
+        ax.set_title(f"{LABELS[f]}, at the {where}")
+        ax.set_xlabel(xlabel)
+        ax.grid(lw=0.3, alpha=0.5)
+    axes[0, 0].legend(frameon=False, fontsize=6)
+    fig.suptitle(title, fontsize=9)
+    save(fig, name)
+
+
+def sod_profile(case, state):
+    lo, hi = case.window or case.domain
+    o = np.argsort(state["x"])
+    xe = np.linspace(lo, hi, 4001)
+    return state["x"][o], {f: state[f][o] for f in harness.FIELDS}, xe, dict(zip(harness.FIELDS, case.exact(state["time"], xe)))
+
+
 def main(work, only=()):
     work = Path(work).resolve()
     runs_1d, runs_2d = work / "runs_1d", work / "runs_2d"
@@ -181,6 +225,11 @@ def main(work, only=()):
             cases_1d.CASES["sod"], cases_1d.CASES["sod"].ladder, runs_1d, "sod_ladder_profiles", d))
         figures[f"sod_2d_profiles{tail}"] = lambda d=d: planar_sod(runs_2d, d)
     figures["sedov_2d"] = lambda: sedov(runs_2d)
+    runs_kernels = work / "runs_kernels"
+    sod = cases_kernels.BASES["sod"][0]
+    figures["kernels_sod"] = lambda: kernels_figure(
+        "sod", runs_kernels, sod_profile, "x",
+        f"Sod in 1D with each kernel, N = {sod.particles(sod.ladder[-1])}, t = {sod.end_time:g}", "kernels_sod")
     for name, make in figures.items():
         if not only or name in only:
             make()

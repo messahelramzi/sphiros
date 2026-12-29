@@ -7,7 +7,7 @@ linear resolutions n (Particles per unit length) with an exact solution of the i
     started from rest; exact v_x = v_w y/H − (2v_w/π) Σ_k sin(kπ(1 − y/H)) e^{−k²π²νt/H²} / k, at t_end a
     third of the way to the linear steady state.
   - taylor_green: periodic in x and y on [0, 1]², v = V (sin kx cos ky, −cos kx sin ky) e^{−2νk²t} with
-    k = 2π, and the matching pressure p₀ + (ρV²/4)(cos 2kx + cos 2ky) e^{−4νk²t} at t = 0 (as u at the
+    k = 2π, and the matching pressure p₀ + (ρV²/4)(cos 2kx + cos 2ky) e^{−4νk²t} at t = 0 (as eint at the
     uniform ρ: states are density and internal energy). Per-Particle velocities need a particle file,
     written here with h5py.
 
@@ -156,7 +156,7 @@ class TaylorGreen:
 
     def write_particles(self, n, path):
         """The lattice of n² Particles at the cell centres of [0, 1]², with the Taylor–Green v and the
-        u of its pressure, as a VTKHDF UnstructuredGrid of points (part id 0)."""
+        eint of its pressure, as a VTKHDF UnstructuredGrid of points (part id 0)."""
         import h5py
 
         s = 1.0 / n

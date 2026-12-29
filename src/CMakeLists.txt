@@ -59,7 +59,16 @@ sphiros_add_module(driver LINKS
   SPHIROS::ghosts SPHIROS::spatial_solvers SPHIROS::time_integrators SPHIROS::io SPHIROS::input
   CLI11::CLI11 MPI::MPI_CXX)
 
-add_executable(sphiros sphiros.cpp)
+# One translation unit per built kernel instantiates its run (run_simulation.hpp), so the kernels compile
+# in parallel and no single compiler holds every instantiation.
+set(_sphiros_run_sources "")
+foreach(kernel IN LISTS SPHIROS_KERNELS)
+  set(SPHIROS_RUN_KERNEL ${kernel})
+  configure_file(run_kernel.cpp.in ${CMAKE_CURRENT_BINARY_DIR}/run_kernels/run_${kernel}.cpp @ONLY)
+  list(APPEND _sphiros_run_sources ${CMAKE_CURRENT_BINARY_DIR}/run_kernels/run_${kernel}.cpp)
+endforeach()
+add_executable(sphiros sphiros.cpp ${_sphiros_run_sources})
+target_include_directories(sphiros PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(sphiros PRIVATE SPHIROS::driver)
 # The installed sphiros keeps the RPATH to every library it links outside the build tree (the
 # dependencies' own RPATHs, set by Spack, find theirs).

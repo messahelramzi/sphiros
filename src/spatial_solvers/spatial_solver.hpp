@@ -42,6 +42,7 @@
 #include "common/type_table.hpp"
 #include "eos/eos_types.hpp"
 #include "ghosts/ghost_refresh.hpp"
+#include "kernels/kernel_base.hpp"
 #include "material_models/material_model_types.hpp"
 #include "neighbour_search/bvh_search.hpp"
 #include "particles/particles.hpp"
@@ -55,6 +56,7 @@ struct SpatialSolverConfig {
     MaterialModelTable material_models;        ///< the material model instances, by type
     std::vector<TypeRef> part_eos;             ///< indexed by part_id
     std::vector<TypeRef> part_material_model;  ///< indexed by part_id
+    std::vector<Real> kernel_params;           ///< the kernel's parameter values (defaults when left out)
     Real eta = 1.2;                            ///< the smoothing-length factor η
     Dissipation dissipation;                   ///< the artificial dissipation's coefficients
     std::vector<MirrorPlane<D>> mirror_planes;  ///< the mirror-plane boundaries
@@ -450,6 +452,7 @@ class SpatialSolver {
     /// Copies the Part tables to the device and builds the ghost refresh.
     explicit SpatialSolver(const SpatialSolverConfig<D>& config)
         : config_(config),
+          kernel_(makeKernel<Kernel>(config.kernel_params)),
           part_eos_(detail::toDevice(config.part_eos, "part_eos")),
           part_model_(detail::toDevice(config.part_material_model, "part_material_model")),
           ghosts_(config.mirror_planes, config.periodic, config.comm) {
@@ -506,7 +509,7 @@ class SpatialSolver {
                 Kokkos::deep_copy(
                     Kokkos::subview(particles.grad_v, std::make_pair(0, n_owned), Kokkos::ALL, Kokkos::ALL), 0);
             search_.forEachPair(detail::PassA<D, Kernel, Disc, Gradient>{
-                Kernel{}, particles.v, particles.h, particles.mass, particles.rho, particles.omega, particles.drhodt,
+                kernel_, particles.v, particles.h, particles.mass, particles.rho, particles.omega, particles.drhodt,
                 particles.grad_v});
 
             if (vsig_.extent(0) < static_cast<std::size_t>(n_owned))
@@ -534,7 +537,7 @@ class SpatialSolver {
         {
             const ProfilingRegion pass_b("sphiros::SpatialSolver::computeRates::pass_b");
             search_.forEachPair(detail::PassB<D, Kernel, Disc, Gradient>{
-                Kernel{}, particles.mass, particles.rho, particles.h, particles.p, particles.c, particles.eint,
+                kernel_, particles.mass, particles.rho, particles.h, particles.p, particles.c, particles.eint,
                 particles.omega, particles.v, particles.part_id, part_model_, config_.material_models,
                 config_.dissipation, particles.dvdt, particles.deintdt, particles.drhodt, vsig_, particles.sigma_dev});
         }
@@ -548,6 +551,7 @@ class SpatialSolver {
     }
 
     SpatialSolverConfig<D> config_;          ///< the configuration it was built with
+    Kernel kernel_;                          ///< the kernel, from config_.kernel_params
     Kokkos::View<const TypeRef*> part_eos_;  ///< per Part, its EOS instance (device)
     Kokkos::View<const TypeRef*> part_model_;  ///< per Part, its material model instance (device)
     GhostRefresh<D> ghosts_;                 ///< the ghost refresh

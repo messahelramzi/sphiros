@@ -38,7 +38,7 @@ def test_reproduces_the_closed_form_for_ideal_gases(left, right):
 def _profiles_match(closed, general, x0, t, x, rel):
     expected = riemann.sample(*closed, x0, t, x)
     got = riemann_eos.sample(*general, x0, t, x)
-    for e, g, name in zip(expected, got, ("rho", "v", "p", "u")):
+    for e, g, name in zip(expected, got, ("rho", "v", "p", "eint")):
         np.testing.assert_allclose(g, e, rtol=rel, atol=rel * np.max(np.abs(e)), err_msg=name)
 
 

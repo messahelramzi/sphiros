@@ -1,7 +1,7 @@
 """The 1D validation gates, on each case's resolution ladder:
 
   - the observed convergence order of ρ and p is at least 0.5;
-  - no L1 of ρ, v, p, u regresses by more than 5% against baseline_1d.json.
+  - no L1 of ρ, v, p, eint regresses by more than 5% against baseline_1d.json.
 
 The default settings are gated, with each of the three discretisations: their
 baselines are stored under the case's name, and "<name> mass", "<name> volume". Every gated run starts
@@ -102,7 +102,7 @@ def test_report(work):
             results = ladder(case, work, **options)
             for n in sorted(results):
                 r = results[n]
-                lines.append(f"| {label} | {n} | {r['rho']:.4e} | {r['v']:.4e} | {r['p']:.4e} | {r['u']:.4e} |")
+                lines.append(f"| {label} | {n} | {r['rho']:.4e} | {r['v']:.4e} | {r['p']:.4e} | {r['eint']:.4e} |")
             ns = sorted(results)
             if len(ns) < 2:
                 continue

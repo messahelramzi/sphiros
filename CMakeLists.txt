@@ -13,7 +13,9 @@ list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 
 # --- Options -------------------------------------------------------------------------------------
 set(SPHIROS_DIMENSIONS "1;2;3" CACHE STRING "Spatial dimensions to instantiate (subset of 1;2;3)")
-set(SPHIROS_KERNELS "Gaussian;CubicSpline" CACHE STRING "Kernel types to instantiate")
+# Every kernel type of src/kernels/kernel_types.hpp (startup.hpp checks the two lists agree).
+set(SPHIROS_ALL_KERNELS Gaussian CubicSpline QuarticSpline QuinticSpline WendlandC2 WendlandC4 WendlandC6 Sinc)
+set(SPHIROS_KERNELS "${SPHIROS_ALL_KERNELS}" CACHE STRING "Kernel types to instantiate (subset of SPHIROS_ALL_KERNELS)")
 set(SPHIROS_TYPE_CAPACITY 8 CACHE STRING "Instances per EOS / material-model type in one Simulation")
 option(SPHIROS_ENABLE_GPU_AWARE_MPI "Pass device buffers directly to MPI in the halo exchange" OFF)
 option(SPHIROS_ENABLE_TESTS "Build the C++ unit and integration tests" ON)

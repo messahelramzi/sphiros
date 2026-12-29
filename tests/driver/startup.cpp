@@ -2,7 +2,9 @@
 // instantiation, and a combination the build trimmed is a start-up error. Also the command line.
 #include <gtest/gtest.h>
 
+#include <cstddef>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "driver/command_line.hpp"
@@ -38,10 +40,17 @@ SimulationInput inputWith(int d, int kernel, Discretisation disc) {
     return in;
 }
 
+// Every kernel of the type list with its index, the input's solver.kernel.
+template <std::size_t... Is>
+std::vector<std::pair<int, std::string>> kernelsOf(std::index_sequence<Is...>) {
+    return {std::pair{static_cast<int>(Is), std::string(sphiros::TypeAt<KernelTypes, Is>::name)}...};
+}
+
 TEST(Startup, EveryCombinationReachesItsInstantiation) {
+    const auto kernels = kernelsOf(std::make_index_sequence<KernelTypes::size>{});
+    ASSERT_EQ(kernels.size(), 8u);
     for (const int d : {1, 2, 3}) {
-        for (const auto& [kernel, name] :
-             {std::pair{kTagOf<KernelTypes, Gaussian>, "Gaussian"}, std::pair{kTagOf<KernelTypes, CubicSpline>, "CubicSpline"}}) {
+        for (const auto& [kernel, name] : kernels) {
             for (const auto& [disc, code] : {std::pair{Discretisation::number_density, "0"},
                                              std::pair{Discretisation::mass, "1"}, std::pair{Discretisation::volume, "2"}}) {
                 Probe probe;
@@ -68,6 +77,17 @@ std::string errorFor(const SimulationInput& in) {
         return e.what();
     }
     return "<no error, reached " + probe.seen + ">";
+}
+
+// SPHIROS_KERNELS is matched by whole names: a name that starts another one is not that one.
+TEST(Startup, AKernelListMatchesWholeNames) {
+    using sphiros::driver::detail::listsName;
+    static_assert(listsName(";Gaussian;WendlandC4Extra;", "WendlandC4Extra"));
+    static_assert(!listsName(";Gaussian;WendlandC4Extra;", "WendlandC4"));
+    static_assert(!listsName(";GaussianX;", "Gaussian"));
+    static_assert(listsName(";GaussianX;Gaussian;", "Gaussian"));
+    static_assert(!listsName(";;", "Sinc"));
+    EXPECT_TRUE((sphiros::driver::BuiltFromConfig::kernel<Gaussian>));
 }
 
 TEST(Startup, ATrimmedCombinationIsAStartUpError) {

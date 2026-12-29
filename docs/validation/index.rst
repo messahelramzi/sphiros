@@ -11,7 +11,10 @@ Every case runs on a resolution ladder, and these gates hold in CI:
 * the observed **order of convergence** of ρ and p is at least 0.5 (a shock-capturing scheme is
   first order at best at discontinuities, and SPH contacts converge slowly);
 * no L1 grows more than 5 % above the stored values, ``tests/validation/baseline_1d.json``,
-  ``baseline_2d.json`` and ``baseline_viscous.json``: a regression gate.
+  ``baseline_2d.json``, ``baseline_viscous.json`` and ``baseline_kernels.json``: a regression gate.
+
+Every smoothing kernel is validated on the 1D Sod shock tube (:doc:`kernels`); the other cases use
+the Gaussian.
 
 The viscous cases gate the velocity instead (:doc:`viscous`).
 
@@ -27,6 +30,7 @@ documentation is built, so they are the numbers CI enforces. The profile figures
 
    one_d
    two_d
+   kernels
    viscous
    exact
    reproducibility
@@ -42,16 +46,16 @@ Running the suite
 
 The 1D ladders take about 30 minutes (half of it case 07, the water cavitation, whose liquid sound
 speed sets a small time step), the 2D ladders about eight on 16 OpenMP threads (three
-discretisations each). Each run
-is cached in ``build/tests/validation/runs_1d``, ``runs_2d`` and ``runs_viscous`` (its input, log and output) and
-repeated only if its input or the binary changes. Each suite also writes a report of every L1, the
-ungated variants included (``validation_1d_report.md``, ``validation_2d_report.md``,
-``validation_viscous_report.md``).
+discretisations each), the kernel ladders about two. Each run is cached in
+``build/tests/validation/runs_1d``, ``runs_2d``, ``runs_kernels`` and ``runs_viscous`` (its input,
+log and output) and repeated only if its input or the binary changes. Each suite also writes a
+report of every L1, the ungated variants included (``validation_1d_report.md``,
+``validation_2d_report.md``, ``validation_kernels_report.md``, ``validation_viscous_report.md``).
 
 **CI runs them as a non-regression check.** Configured with ``-DSPHIROS_VALIDATION=regression``,
 each gated run runs only the coarsest rung of its ladder and is held to its stored values (the 5 %
 regression gate, and planarity for planar Sod); the order gates, which need the ladder, are skipped.
-The three suites then take a few minutes in all. The default, ``full``, runs everything above.
+The four suites then take a few minutes in all. The default, ``full``, runs everything above.
 
 After a deliberate change of the numerics, rewrite the stored values and the figures, and commit
 them with the change:

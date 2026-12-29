@@ -27,6 +27,7 @@
 #include "common/type_table.hpp"
 #include "eos/eos_types.hpp"
 #include "ghosts/ghost_refresh.hpp"
+#include "kernels/kernel_base.hpp"
 #include "neighbour_search/bvh_search.hpp"
 #include "particles/particles.hpp"
 #include "spatial_solvers/spatial_solver.hpp"
@@ -120,9 +121,10 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
         throw std::out_of_range("initial_density: Particles have a part_id outside [0, " +
                                 std::to_string(config.part_eos.size()) + ") on some rank");
     const Kokkos::View<const TypeRef*> part_eos = detail::toDevice(config.part_eos, "sphiros::initialiseDensity::part_eos");
-    const EOSTable eos = config.eos;
-    const Real eta     = config.eta;
-    const Real eta_d   = std::pow(eta, D);
+    const EOSTable eos  = config.eos;
+    const Kernel kernel = makeKernel<Kernel>(config.kernel_params);
+    const Real eta      = config.eta;
+    const Real eta_d    = std::pow(eta, D);
 
     // h⁰ = η (m/ρ⁰)^{1/D} and p⁰ = EOS(ρ⁰, eint⁰) (stages 1 and 2); p⁰ is kept.
     Kokkos::parallel_for("sphiros::initialiseDensity::start", n,
@@ -145,7 +147,7 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
         search.build(particles, Kernel::kappa);
         Kokkos::deep_copy(w_sum, 0);
         Kokkos::deep_copy(dwdh_sum, 0);
-        search.forEachPair(detail::SummationPass<D, Kernel, Disc>{Kernel{}, particles.mass, particles.h, w_sum, dwdh_sum});
+        search.forEachPair(detail::SummationPass<D, Kernel, Disc>{kernel, particles.mass, particles.h, w_sum, dwdh_sum});
         Kokkos::parallel_for("sphiros::initialiseDensity::newton", n,
                              detail::NewtonStep<D>{particles.mass, w_sum, dwdh_sum, particles.h, change, eta_d});
         ++iterations;
@@ -166,7 +168,7 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
         ghosts.haloPointOne(particles, Kernel::kappa);  // the ghosts carry the new ρ
         search.build(particles, Kernel::kappa);
         Kokkos::deep_copy(w_sum, 0);
-        search.forEachPair(detail::ShepardPass<D, Kernel>{Kernel{}, particles.mass, particles.rho, particles.h, w_sum});
+        search.forEachPair(detail::ShepardPass<D, Kernel>{kernel, particles.mass, particles.rho, particles.h, w_sum});
         auto rho = particles.rho;
         Kokkos::parallel_for(
             "sphiros::initialiseDensity::shepard", n, KOKKOS_LAMBDA(const int i) { rho(i) = rho(i) / w_sum(i); });

@@ -10,8 +10,8 @@ from src/:
   * every `checkKeys(node, entry, {...})` list in src/input/parse.cpp, placed by the parse function
     it sits in (PLACES below: a new parse function must be placed there, or this check fails);
   * the top-level sections (kSections);
-  * the parameters of every EOS and material-model type (`params{{required("..."), ...}}`), under
-    `eos[]` and `material_models[]`.
+  * the parameters of every EOS, material-model and kernel type (`params{{required("..."), ...}}`),
+    under `eos[]`, `material_models[]` and `solver.kernel`.
 
 The type names (`name = "IdealGas"`), the kernel names (snake case) and the selectable output fields
 (field_descriptors.hpp) must each appear in the page as ``literal`` text.
@@ -91,8 +91,8 @@ def parser_keys(root):
                 for at in place if isinstance(place, tuple) else (place,):
                     keys.update(f"{at}.{k}" for k in keys_of_call)
 
-    for family, folder in (("eos[]", "eos"), ("material_models[]", "material_models")):
-        keys.update({f"{family}.name", f"{family}.type"})
+    keys.update({"eos[].name", "eos[].type", "material_models[].name", "material_models[].type"})
+    for family, folder in (("eos[]", "eos"), ("material_models[]", "material_models"), ("solver.kernel", "kernels")):
         for header in sorted((root / "src" / folder).glob("*.hpp")):
             for params in re.findall(r"params\{\{(.*?)\}\};", header.read_text(), re.S):
                 keys.update(f"{family}.{p}" for p in re.findall(r'(?:required|optional)\w*\("(\w+)"', params))
@@ -123,9 +123,9 @@ def code_defaults(root):
         text = (root / "src" / header).read_text()
         for name, value in re.findall(r"\b(\w+)\s*=\s*([-+0-9.eE]+|true|false)\s*[,;]", text):
             found.setdefault(name, value)
-    for folder in ("eos", "material_models"):
+    for folder in ("eos", "material_models", "kernels"):
         for header in (root / "src" / folder).glob("*.hpp"):
-            found.update(re.findall(r'optional\("(\w+)",\s*([-+0-9.eE]+)\)', header.read_text()))
+            found.update(re.findall(r'optional\w*\("(\w+)",\s*([-+0-9.eE]+)[,)]', header.read_text()))
     return found
 
 

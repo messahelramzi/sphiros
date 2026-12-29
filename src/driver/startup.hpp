@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include <string>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 
@@ -17,16 +18,40 @@
 
 namespace sphiros::driver {
 
+namespace detail {
+
+/// Whether `name` is an entry of the ";A;B;" list `list`.
+constexpr bool listsName(std::string_view list, std::string_view name) {
+    for (std::size_t at = list.find(name); at != std::string_view::npos; at = list.find(name, at + 1)) {
+        if (at > 0 && list[at - 1] == ';' && at + name.size() < list.size() && list[at + name.size()] == ';')
+            return true;
+    }
+    return false;
+}
+
+/// Every kernel type is in CMake's SPHIROS_ALL_KERNELS, so SPHIROS_KERNELS can name it.
+template <class... Ks>
+constexpr bool allKernelsKnown(TypeList<Ks...>) {
+    return (listsName(SPHIROS_KERNELS_KNOWN, Ks::name) && ...);
+}
+static_assert(allKernelsKnown(KernelTypes{}), "a kernel of kernel_types.hpp is missing from SPHIROS_ALL_KERNELS");
+static_assert(KernelTypes::size + 1 == [] {
+    std::size_t semicolons = 0;
+    for (const char ch : std::string_view(SPHIROS_KERNELS_KNOWN)) semicolons += ch == ';';
+    return semicolons;
+}(), "SPHIROS_ALL_KERNELS names a kernel kernel_types.hpp does not have");
+
+}  // namespace detail
+
 /// What this build instantiates, from the CMake options (sphiros_config.hpp).
 struct BuiltFromConfig {
     /// Whether dimension D is built.
     template <int D>
     static constexpr bool dimension = (D == 1 && SPHIROS_ENABLE_DIMENSION_1) ||
                                       (D == 2 && SPHIROS_ENABLE_DIMENSION_2) || (D == 3 && SPHIROS_ENABLE_DIMENSION_3);
-    /// Whether kernel K is built.
+    /// Whether kernel K is built: SPHIROS_KERNELS names it.
     template <class K>
-    static constexpr bool kernel = (std::is_same_v<K, Gaussian> && SPHIROS_ENABLE_KERNEL_GAUSSIAN) ||
-                                   (std::is_same_v<K, CubicSpline> && SPHIROS_ENABLE_KERNEL_CUBICSPLINE);
+    static constexpr bool kernel = detail::listsName(SPHIROS_KERNELS_BUILT, K::name);
 };
 
 namespace detail {

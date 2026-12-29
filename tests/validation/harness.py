@@ -24,7 +24,7 @@ import numpy as np
 
 
 HERE = Path(__file__).resolve().parent
-FIELDS = ("rho", "v", "p", "u")
+FIELDS = ("rho", "v", "p", "eint")
 
 
 REGRESSION_ONLY = os.environ.get("SPHIROS_VALIDATION", "full") == "regression"
@@ -56,7 +56,7 @@ def l1(x, f, exact, lo, hi):
 
 def run(case, refinement, work, **options):
     """Runs one rung (cached: a finished run with the same input is not repeated) and returns the
-    final state, sorted by global id: x and v (first components), points and vel (N × 3), rho, p, u,
+    final state, sorted by global id: x and v (first components), points and vel (N × 3), rho, p, eint,
     mass when written, and the time."""
     tag = "_".join([case.name, str(case.particles(refinement))] +
                    [f"{k}-{v}" for k, v in sorted(options.items())])
@@ -87,17 +87,16 @@ def run(case, refinement, work, **options):
         g = f["VTKHDF"]
         order = np.argsort(g["PointData/global_id"][:])
         state = {"points": g["Points"][:][order], "time": float(g["FieldData/TimeValue"][0])}
-        # The output's arrays under the harness's names: the internal energy eint is its u.
-        for name, array in (("rho", "rho"), ("p", "p"), ("u", "eint"), ("mass", "mass")):
-            if array in g["PointData"]:
-                state[name] = g["PointData"][array][:][order]
+        for name in ("rho", "p", "eint", "mass"):
+            if name in g["PointData"]:
+                state[name] = g["PointData"][name][:][order]
         state["vel"] = g["PointData/v"][:][order]
     state["x"], state["v"] = state["points"][:, 0], state["vel"][:, 0]
     return state
 
 
 def errors(case, state):
-    """L1 of ρ, v, p, u against the exact solution at the state's time, over the case's window (the
+    """L1 of ρ, v, p, eint against the exact solution at the state's time, over the case's window (the
     Particles inside it) where it has one, else over its domain."""
     lo, hi = case.window or case.domain
     inside = (state["x"] >= lo) & (state["x"] <= hi)
@@ -107,7 +106,7 @@ def errors(case, state):
 
 
 def errors_2d(case, state):
-    """L1 of ρ, v, p, u against the case's exact solution, weighted by the SPH volume m / ρ."""
+    """L1 of ρ, v, p, eint against the case's exact solution, weighted by the SPH volume m / ρ."""
     exact, ours = case.exact(state), case.numerical(state)
     volume = state["mass"] / state["rho"]
     return {k: float(np.sum(volume * np.abs(ours[k] - exact[k])) / np.sum(volume)) for k in FIELDS}

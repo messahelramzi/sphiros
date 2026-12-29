@@ -6,7 +6,7 @@ L1 at t_end (cell-width weighted), per resolution.
 
 ## 01_air_air
 
-| variant | N | ρ | v | p | u |
+| variant | N | ρ | v | p | eint |
 |---|---|---|---|---|---|
 | default | 400 | 3.4746e-03 | 7.7033e-03 | 4.9289e-03 | 1.5519e-02 |
 | default | 800 | 1.9208e-03 | 3.9921e-03 | 2.4423e-03 | 9.7496e-03 |
@@ -36,7 +36,7 @@ L1 at t_end (cell-width weighted), per resolution.
 
 ## 02_water_water
 
-| variant | N | ρ | v | p | u |
+| variant | N | ρ | v | p | eint |
 |---|---|---|---|---|---|
 | default | 400 | 1.3230e-03 | 1.0968e-01 | 1.7860e+01 | 2.8458e+00 |
 | default | 800 | 8.9280e-04 | 6.9651e-02 | 1.1295e+01 | 1.9965e+00 |
@@ -71,7 +71,7 @@ L1 at t_end (cell-width weighted), per resolution.
 
 ## 03_water_air
 
-| variant | N | ρ | v | p | u |
+| variant | N | ρ | v | p | eint |
 |---|---|---|---|---|---|
 | default | 400 | 9.2300e+00 | 1.1727e+01 | 5.2301e+06 | 1.1298e+04 |
 | default | 800 | 6.0172e+00 | 7.3259e+00 | 2.8056e+06 | 7.5135e+03 |
@@ -106,7 +106,7 @@ L1 at t_end (cell-width weighted), per resolution.
 
 ## 04_explosive_air
 
-| variant | N | ρ | v | p | u |
+| variant | N | ρ | v | p | eint |
 |---|---|---|---|---|---|
 | default | 400 | 7.8200e-03 | 4.2188e+04 | 1.1707e+08 | 6.9524e+10 |
 | default | 800 | 4.9343e-03 | 2.0175e+04 | 6.1210e+07 | 3.0716e+10 |
@@ -126,7 +126,7 @@ L1 at t_end (cell-width weighted), per resolution.
 
 ## 05_explosive_water_tait
 
-| variant | N | ρ | v | p | u |
+| variant | N | ρ | v | p | eint |
 |---|---|---|---|---|---|
 | default | 400 | 4.2083e-03 | 7.2361e+02 | 2.9289e+08 | 4.9715e+08 |
 | default | 800 | 2.5531e-03 | 4.1108e+02 | 1.6880e+08 | 3.6563e+08 |
@@ -146,7 +146,7 @@ L1 at t_end (cell-width weighted), per resolution.
 
 ## 06_explosive_water_gruneisen
 
-| variant | N | ρ | v | p | u |
+| variant | N | ρ | v | p | eint |
 |---|---|---|---|---|---|
 | default | 400 | 5.7975e-03 | 6.7208e-04 | 3.2482e-04 | 5.0850e-04 |
 | default | 800 | 3.4809e-03 | 3.3938e-04 | 1.6032e-04 | 3.4752e-04 |
@@ -166,7 +166,7 @@ L1 at t_end (cell-width weighted), per resolution.
 
 ## sod
 
-| variant | N | ρ | v | p | u |
+| variant | N | ρ | v | p | eint |
 |---|---|---|---|---|---|
 | default | 450 | 7.2900e-03 | 1.8940e-02 | 6.7522e-03 | 3.2414e-02 |
 | default | 900 | 4.0502e-03 | 9.6311e-03 | 3.4003e-03 | 1.9784e-02 |

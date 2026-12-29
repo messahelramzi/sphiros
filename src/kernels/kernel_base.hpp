@@ -19,7 +19,11 @@
 
 #include <array>
 #include <concepts>
+#include <cstddef>
+#include <stdexcept>
+#include <string>
 #include <type_traits>
+#include <vector>
 
 #include "common/extension_type.hpp"
 #include "common/params.hpp"
@@ -66,23 +70,44 @@ KOKKOS_INLINE_FUNCTION constexpr Real supportMask(Real r, Real support_radius) {
     return static_cast<Real>(r < support_radius);
 }
 
-/// What a kernel provides in dimension D: the Impl methods (not the base forwarders) and σ_D.
+/// What a kernel provides in dimension D: the Impl methods (not the base forwarders) and σ_D, static or,
+/// for a kernel whose normalisation depends on its parameters, a member.
 template <class T, int D>
 concept KernelInD = requires(const T& k, Real r, Real h) {
     { k.template WImpl<D>(r, h) } -> std::same_as<Real>;
     { k.template gradWFactorImpl<D>(r, h) } -> std::same_as<Real>;
     { k.template dWdhImpl<D>(r, h) } -> std::same_as<Real>;
-    { T::template sigma<D>() } -> std::same_as<Real>;
+    { k.template sigma<D>() } -> std::same_as<Real>;
 };
 
 }  // namespace detail
 
 /// Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05). The Impl
-/// methods are checked directly, for D = 1, 2, 3; κ must be a positive compile-time constant.
+/// methods are checked directly, for D = 1, 2, 3; κ and the default smoothing-length factor η must be
+/// positive compile-time constants.
 template <class T>
 concept KernelType = ExtensionType<T, KernelBase> && requires {
     { T::kappa } -> std::convertible_to<Real>;
-} && std::bool_constant<(T::kappa > 0)>::value && detail::KernelInD<T, 1> && detail::KernelInD<T, 2> &&
-                     detail::KernelInD<T, 3>;
+    { T::default_eta } -> std::convertible_to<Real>;
+} && std::bool_constant<(T::kappa > 0)>::value && std::bool_constant<(T::default_eta > 0)>::value &&
+                     detail::KernelInD<T, 1> && detail::KernelInD<T, 2> && detail::KernelInD<T, 3>;
+
+/// The kernel K built from its parameter values, in its `params` order (host only). Values left out at the
+/// end take their defaults, so a configuration that gives none builds the default kernel.
+template <KernelType K>
+K makeKernel(const std::vector<Real>& values) {
+    if (values.size() > K::params.size())
+        throw std::invalid_argument(std::string("kernel ") + K::name + ": " + std::to_string(values.size()) +
+                                    " parameter values for " + std::to_string(K::params.size()) + " parameters");
+    std::array<Real, K::params.size()> all{};
+    std::size_t i = 0;  // range-for: a kernel may declare no parameters
+    for (const auto& p : K::params) {
+        if (i < values.size()) all[i] = values[i];
+        else if (p.has_default) all[i] = p.default_value;
+        else throw std::invalid_argument(std::string("kernel ") + K::name + ": no value for " + p.name);
+        ++i;
+    }
+    return K(all);
+}
 
 }  // namespace sphiros

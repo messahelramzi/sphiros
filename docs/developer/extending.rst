@@ -40,10 +40,15 @@ Adding a material model or a kernel
 The same pattern: a type with ``name`` and ``params``, a CRTP base (``MaterialModelBase``,
 ``KernelBase``), a concept (``MaterialModelType``, ``KernelType``) and a type list
 (``material_model_types.hpp``, ``kernel_types.hpp``). A kernel provides ``W``, ``gradWFactor`` and
-``dWdh`` for each D, a support factor ``kappa`` and the normalisation ``sigma<D>()``, all exactly
-zero for r ≥ κh; the templated kernel test in ``tests/kernels/`` then checks its normalisation,
-support and derivatives. Kernels are one per Simulation, so the start-up dispatch instantiates the
-solver for the new one, and ``SPHIROS_KERNELS`` lists it.
+``dWdh`` for each D, all exactly zero for r ≥ κh; a support factor ``kappa``; the η an input that
+leaves :confval:`solver.kernel.eta` out takes, ``default_eta``; and the normalisation ``sigma<D>()``
+(static, or a member when it depends on the kernel's parameters, as for ``Sinc``). A
+kernel given by a radial shape derives from ``RadialKernel`` (``radial_kernel.hpp``) and supplies
+only f(q), f′(q)/q and σ\ :sub:`D`. The templated kernel test in ``tests/kernels/`` then checks its
+normalisation, support and derivatives. Its parameters are read from ``solver.kernel`` and reach it
+through ``makeKernel``. Kernels are one per Simulation, so the start-up dispatch instantiates the
+solver for the new one: add it to ``SPHIROS_ALL_KERNELS`` in ``CMakeLists.txt`` too (``startup.hpp``
+checks the two lists agree at compile time).
 
 Adding an input key
 -------------------

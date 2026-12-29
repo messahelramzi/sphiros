@@ -68,8 +68,8 @@ class Sedov:
         return (self.energy / (self.alpha * self.rho0)) ** (1.0 / (self.nu + 2)) * t ** (2.0 / (self.nu + 2))
 
     def sample(self, r, t):
-        """ρ, radial v, p and u = p / ((γ − 1) ρ) at radii r (an array) and time t > 0. Ahead of the shock
-        the gas is at rest at ρ₀, p₀; behind it the exact solution for p₀ = 0. u is +∞ at the centre."""
+        """ρ, radial v, p and eint = p / ((γ − 1) ρ) at radii r (an array) and time t > 0. Ahead of the shock
+        the gas is at rest at ρ₀, p₀; behind it the exact solution for p₀ = 0. eint is +∞ at the centre."""
         r = np.asarray(r, dtype=float)
         r_s = self.shock_radius(t)
         D = self.delta * r_s / t
@@ -79,5 +79,5 @@ class Sedov:
         v = np.where(inside, D * np.interp(lam, self._lam, self._f), 0.0)
         p = np.where(inside, self.rho0 * D**2 * np.interp(lam, self._lam, self._h), self.p0)
         with np.errstate(divide="ignore"):
-            u = np.where(rho > 0, p / ((self.gamma - 1.0) * np.where(rho > 0, rho, 1.0)), np.inf)
-        return rho, v, p, u
+            eint = np.where(rho > 0, p / ((self.gamma - 1.0) * np.where(rho > 0, rho, 1.0)), np.inf)
+        return rho, v, p, eint

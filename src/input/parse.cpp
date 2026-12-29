@@ -201,6 +201,16 @@ class Parser {
         std::vector<std::string> allowed{"name", "type"};
         for (const auto& p : T::params) allowed.emplace_back(p.name);
         checkKeys(n, entry, allowed);
+        const auto values = readParams<T>(n, entry);
+        try {
+            return table.add(T(values));
+        } catch (const std::length_error& e) {
+            fail(entry, "type", e.what());
+        }
+    }
+    /// The parameter values of type T read from n, in its `params` order, defaults filled in.
+    template <class T>
+    std::array<Real, T::params.size()> readParams(const YAML::Node& n, const std::string& entry) const {
         std::array<Real, T::params.size()> values{};
         std::size_t i = 0;  // range-for: a type may declare no parameters
         for (const auto& p : T::params) {
@@ -212,11 +222,7 @@ class Parser {
             else fail(entry, p.name, "missing required parameter");
             ++i;
         }
-        try {
-            return table.add(T(values));
-        } catch (const std::length_error& e) {
-            fail(entry, "type", e.what());
-        }
+        return values;
     }
     /// Builds the instance named by `type` from the family's type list.
     template <class Table, class... Ts>
@@ -251,6 +257,33 @@ class Parser {
         for (std::size_t i = 0; i < names.size(); ++i)
             if (names[i] == value) return static_cast<int>(i);
         fail(entry, "type", "unknown kernel '" + value + "' (known: " + join(names) + ")");
+    }
+    /// `keys` and the parameter names of kernel `index`.
+    template <class... Ks>
+    static std::vector<std::string> withKernelParams(std::vector<std::string> keys, TypeList<Ks...>, int index) {
+        int i = 0;
+        (void)((i++ == index && ([&] { for (const auto& p : Ks::params) keys.emplace_back(p.name); }(), true)) || ...);
+        return keys;
+    }
+    /// The default smoothing-length factor η of kernel `index`.
+    template <class... Ks>
+    static Real kernelDefaultEta(TypeList<Ks...>, int index) {
+        Real eta = 0;
+        int i    = 0;
+        (void)((i++ == index && (eta = Ks::default_eta, true)) || ...);
+        return eta;
+    }
+    /// The parameter values of kernel `index` read from n, defaults filled in.
+    template <class... Ks>
+    std::vector<Real> kernelParams(TypeList<Ks...>, int index, const YAML::Node& n, const std::string& entry) const {
+        std::vector<Real> values;
+        int i = 0;
+        (void)((i++ == index && ([&] {
+                    const auto read = readParams<Ks>(n, entry);
+                    values.assign(read.begin(), read.end());
+                }(), true)) ||
+               ...);
+        return values;
     }
 
     // -- sections --
@@ -421,9 +454,13 @@ void Parser::parseSolver(const YAML::Node& root, SimulationInput& s) const {
                                Discretisation::number_density);
 
     const YAML::Node kernel = require(n, "solver", "kernel");
-    checkKeys(kernel, "solver.kernel", {"type", "eta"});
+    requireMap(kernel, "solver.kernel");
     s.solver.kernel = kernelIndex(KernelTypes{}, string(kernel, "solver.kernel", "type"), "solver.kernel");
-    if (kernel["eta"]) s.solver.eta = positive(kernel, "solver.kernel", "eta");
+    // type, eta and the chosen kernel's own parameters.
+    checkKeys(kernel, "solver.kernel", withKernelParams({"type", "eta"}, KernelTypes{}, s.solver.kernel));
+    s.solver.kernel_params = kernelParams(KernelTypes{}, s.solver.kernel, kernel, "solver.kernel");
+    s.solver.eta = kernel["eta"] ? positive(kernel, "solver.kernel", "eta")
+                                 : kernelDefaultEta(KernelTypes{}, s.solver.kernel);
 
     if (const YAML::Node d = n["dissipation"]) {
         const std::string e = "solver.dissipation";

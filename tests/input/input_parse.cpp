@@ -172,6 +172,29 @@ TEST(InputParse, AnUnknownKeyIsAnError) {
               "sod.yaml: solver.initial_density: shepard: unknown key (expected one of: method)");
 }
 
+TEST(InputParse, AKernelTakesItsOwnParametersOnly) {
+    // sinc's exponent n: given, or its default 5.
+    SimulationInput s = parse(withEdit("{type: gaussian, eta: 1.2}", "{type: sinc, n: 7.5, eta: 1.2}"), "sod.yaml");
+    EXPECT_EQ(s.solver.kernel, (sphiros::kTagOf<sphiros::KernelTypes, sphiros::Sinc>));
+    EXPECT_EQ(s.solver.kernel_params, (std::vector<Real>{7.5}));
+    s = parse(withEdit("{type: gaussian, eta: 1.2}", "{type: sinc}"), "sod.yaml");
+    EXPECT_EQ(s.solver.kernel_params, (std::vector<Real>{5.0}));
+    // A kernel without parameters gives none, and refuses another kernel's.
+    s = parse(withEdit("{type: gaussian, eta: 1.2}", "{type: wendland_c4}"), "sod.yaml");
+    EXPECT_EQ(s.solver.kernel, (sphiros::kTagOf<sphiros::KernelTypes, sphiros::WendlandC4>));
+    EXPECT_TRUE(s.solver.kernel_params.empty());
+    // η left out: the kernel's own default (Wendland C4 1.8, C2 1.5); given, it wins.
+    EXPECT_DOUBLE_EQ(s.solver.eta, 1.8);
+    s = parse(withEdit("{type: gaussian, eta: 1.2}", "{type: wendland_c2}"), "sod.yaml");
+    EXPECT_DOUBLE_EQ(s.solver.eta, 1.5);
+    s = parse(withEdit("{type: gaussian, eta: 1.2}", "{type: wendland_c2, eta: 1.3}"), "sod.yaml");
+    EXPECT_DOUBLE_EQ(s.solver.eta, 1.3);
+    EXPECT_EQ(errorFor(withEdit("{type: gaussian, eta: 1.2}", "{type: gaussian, n: 3}")),
+              "sod.yaml: solver.kernel: n: unknown key (expected one of: type, eta)");
+    EXPECT_EQ(errorFor(withEdit("{type: gaussian, eta: 1.2}", "{type: sinc, n: 1.5}")),
+              "sod.yaml: solver.kernel: n: must be at least 2, got 1.5");
+}
+
 TEST(InputParse, AMissingRequiredParameterIsAnError) {
     EXPECT_EQ(errorFor(withEdit("type: IdealGas, gamma: 1.4, ", "type: IdealGas, ")),
               "sod.yaml: eos[0] 'gas': gamma: missing required parameter");
@@ -187,7 +210,8 @@ TEST(InputParse, AnUnknownTypeIsAnError) {
     EXPECT_EQ(errorFor(withEdit("type: Inviscid", "type: Elastic")),
               "sod.yaml: material_models[0] 'inviscid': type: unknown material-model type 'Elastic' (known: Inviscid, Newtonian)");
     EXPECT_EQ(errorFor(withEdit("type: gaussian", "type: quintic")),
-              "sod.yaml: solver.kernel: type: unknown kernel 'quintic' (known: gaussian, cubic_spline)");
+              "sod.yaml: solver.kernel: type: unknown kernel 'quintic' (known: gaussian, cubic_spline, "
+              "quartic_spline, quintic_spline, wendland_c2, wendland_c4, wendland_c6, sinc)");
     EXPECT_EQ(errorFor(withEdit("number_density", "density")),
               "sod.yaml: solver: discretisation: unknown value 'density' (known: number_density, mass, volume)");
     EXPECT_EQ(errorFor(withEdit("viscosity: full}", "viscosity: tensor}")),

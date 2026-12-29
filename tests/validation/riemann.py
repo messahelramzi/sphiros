@@ -13,7 +13,7 @@ import numpy as np
 
 
 def internal_energy(gamma, pinf, rho, p):
-    """Specific internal energy of a stiffened gas: u = (p + γ p∞) / ((γ − 1) ρ)."""
+    """Specific internal energy of a stiffened gas: eint = (p + γ p∞) / ((γ − 1) ρ)."""
     return (p + gamma * pinf) / ((gamma - 1.0) * rho)
 
 
@@ -101,7 +101,7 @@ def _side(s, p_star, u_star, xi, sign):
 
 
 def sample(left, right, x0, t, x):
-    """ρ, v, p and the specific internal energy u at positions x (array) and time t > 0, for an
+    """ρ, v, p and the specific internal energy eint at positions x (array) and time t > 0, for an
     interface at x0. Each point takes the material of its side of the contact."""
     p_star, u_star = star(left, right)
     x = np.asarray(x, dtype=float)
@@ -111,5 +111,5 @@ def sample(left, right, x0, t, x):
         s, sign = (left, -1.0) if xi < u_star else (right, 1.0)
         rho, v, p = _side(s, p_star, u_star, xi, sign)
         out[:, k] = rho, v, p, s.energy(rho, p)
-    rho, v, p, u = (row.reshape(x.shape) for row in out)
-    return rho, v, p, u
+    rho, v, p, eint = (row.reshape(x.shape) for row in out)
+    return rho, v, p, eint

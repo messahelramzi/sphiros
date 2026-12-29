@@ -14,7 +14,7 @@ resolutions (Particles per unit length along x), so their convergence orders com
 
 Both run with the default, energy-conserving radial viscosity and with the initial density
 smoothing (initial_density: {method: summation, shepard: true}): it keeps each
-Particle's pressure and recomputes u at the smoothed density. Planar Sod runs with each discretisation:
+Particle's pressure and recomputes eint at the smoothed density. Planar Sod runs with each discretisation:
 its masses differ across the contact, where the three differ.
 """
 from dataclasses import dataclass
@@ -64,7 +64,7 @@ class PlanarSod2D:
     gamma: float = 1.4
     left: tuple = (1.0, 1.0)  # (ρ, p)
     right: tuple = (0.125, 0.1)
-    gated: tuple = ("rho", "v", "p", "u")  # fields of the regression gate
+    gated: tuple = ("rho", "v", "p", "eint")  # fields of the regression gate
     planar: bool = True  # v_y must stay 0
     discretisations: tuple = ("number_density", "mass", "volume")  # run; the masses differ across the contact
     order_gated: tuple = ("number_density",)  # mass and volume: orders reported (test_gates_2d.py)
@@ -76,23 +76,23 @@ class PlanarSod2D:
         s = 1.0 / n
         lattice = []
         for part, lo, hi, (rho, p) in (("left", 0.0, 0.5, self.left), ("right", 0.5, 1.0, self.right)):
-            u = internal_energy(self.gamma, 0.0, rho, p)
+            eint = internal_energy(self.gamma, 0.0, rho, p)
             lattice.append(f"    - {{part: {part}, box: [[{lo!r}, 0.0], [{hi!r}, {self.height!r}]], spacing: {s!r}, "
-                           f"state: {{rho: {rho!r}, eint: {u!r}}}}}")
+                           f"state: {{rho: {rho!r}, eint: {eint!r}}}}}")
         return _yaml(self.name, f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
                      "{name: left, eos: gas, material_model: inviscid}, {name: right, eos: gas, material_model: inviscid}",
                      lattice, self.cfl, self.end_time, self.height, prefix, discretisation=discretisation,
                      summation=summation)
 
     def exact(self, state):
-        """ρ, v (the x component; the Particle's v is its v_x), p, u at the Particles."""
+        """ρ, v (the x component; the Particle's v is its v_x), p, eint at the Particles."""
         left = State(self.left[0], 0.0, self.left[1], self.gamma)
         right = State(self.right[0], 0.0, self.right[1], self.gamma)
-        rho, v, p, u = sample(left, right, 0.5, state["time"], state["points"][:, 0])
-        return {"rho": rho, "v": v, "p": p, "u": u}
+        rho, v, p, eint = sample(left, right, 0.5, state["time"], state["points"][:, 0])
+        return {"rho": rho, "v": v, "p": p, "eint": eint}
 
     def numerical(self, state):
-        return {"rho": state["rho"], "v": state["vel"][:, 0], "p": state["p"], "u": state["u"]}
+        return {"rho": state["rho"], "v": state["vel"][:, 0], "p": state["p"], "eint": state["eint"]}
 
 
 @dataclass(frozen=True)
@@ -122,7 +122,7 @@ class Sedov2D:
         a = k * s
         boxes = ((0.0, 0.0, a, a, u_hot), (a, 0.0, 1.0, a, u0), (0.0, a, 1.0, 1.0, u0))
         lattice = [f"    - {{part: gas, box: [[{x0!r}, {y0!r}], [{x1!r}, {y1!r}]], spacing: {s!r}, "
-                   f"state: {{rho: {self.rho0!r}, eint: {u!r}}}}}" for x0, y0, x1, y1, u in boxes]
+                   f"state: {{rho: {self.rho0!r}, eint: {eint!r}}}}}" for x0, y0, x1, y1, eint in boxes]
         return _yaml(self.name, f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
                      "{name: gas, eos: gas, material_model: inviscid}", lattice, self.cfl, self.end_time, 1.0, prefix,
                      dict(self.dissipation), summation=summation)
@@ -133,14 +133,14 @@ class Sedov2D:
 
     def exact(self, state):
         r = np.hypot(state["points"][:, 0], state["points"][:, 1])
-        rho, v, p, u = self.solution.sample(r, state["time"])
-        return {"rho": rho, "v": v, "p": p, "u": u}
+        rho, v, p, eint = self.solution.sample(r, state["time"])
+        return {"rho": rho, "v": v, "p": p, "eint": eint}
 
     def numerical(self, state):
         x = state["points"][:, :2]
         r = np.hypot(x[:, 0], x[:, 1])
         radial = np.sum(state["vel"][:, :2] * x, axis=1) / r
-        return {"rho": state["rho"], "v": radial, "p": state["p"], "u": state["u"]}
+        return {"rho": state["rho"], "v": radial, "p": state["p"], "eint": state["eint"]}
 
 
 CASES = {"sod_2d": PlanarSod2D(), "sedov_2d": Sedov2D()}

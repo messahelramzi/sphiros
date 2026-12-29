@@ -9,7 +9,9 @@ values the CI regression gate holds; the viscous cases' fields are the velocity 
                      and .pdf            as SVG for HTML and PDF for LaTeX (`.. image:: ….*` picks);
   validation/_generated/compare_<case>.rst the three discretisations side by side:
                                            the finest rung's L1 and the fitted orders, for every case
-                                           with "<case> mass" and "<case> volume" baselines.
+                                           with "<case> mass" and "<case> volume" baselines;
+  validation/_generated/kernels_<case>.rst every kernel on the case (cases_kernels.py, baseline_kernels.json):
+                                           the finest rung's L1 and the fitted orders.
 
 Figures are vector: matplotlib 3.11's Agg rasteriser fails on every glyph with the Spack FreeType
 2.14.2 ("raster overflow"), and vector output is sharper anyway.
@@ -26,9 +28,9 @@ from _write import write_if_changed
 DOCS = Path(__file__).resolve().parents[1]
 VALIDATION = DOCS.parent / "tests" / "validation"
 OUT = DOCS / "validation" / "_generated"
-FIELDS = ("rho", "v", "p", "u")
-LABELS = {"rho": "ρ", "v": "v", "p": "p", "u": "eint"}
-TEX = {"rho": r"$\rho$", "v": r"$v$", "p": r"$p$", "u": r"$e_\mathrm{int}$"}
+FIELDS = ("rho", "v", "p", "eint")
+LABELS = {"rho": "ρ", "v": "v", "p": "p", "eint": "eint"}
+TEX = {"rho": r"$\rho$", "v": r"$v$", "p": r"$p$", "eint": r"$e_\mathrm{int}$"}
 
 
 def _order(ns, values):
@@ -114,10 +116,26 @@ def _compare(name, baseline, rung_column, fields=FIELDS):
     write_if_changed(OUT / f"compare_{name}.rst", "\n".join(lines) + "\n")
 
 
+def _kernels(base, baseline, kernels, rung_column, fields):
+    """Every kernel on one case: its finest rung's L1 and the orders of ρ and p over the ladder."""
+    lines = [".. list-table::", "   :header-rows: 1", "   :class: sphiros-numbers", ""]
+    lines.append("   * - " + "\n     - ".join(["kernel", rung_column] + [f"L1 {LABELS[f]}" for f in fields] +
+                                             ["order ρ", "order p"]))
+    for kernel in kernels:
+        results = {int(n): v for n, v in baseline[f"{base} {kernel}"].items()}
+        ns = sorted(results)
+        finest = results[ns[-1]]
+        orders = [f"{_order(ns, [results[n][f] for n in ns]):.2f}" if len(ns) > 1 else "" for f in ("rho", "p")]
+        lines.append("   * - " + "\n     - ".join([f"``{kernel}``", str(ns[-1])] + [f"{finest[f]:.3e}" for f in fields] +
+                                                 orders))
+    write_if_changed(OUT / f"kernels_{base}.rst", "\n".join(lines) + "\n")
+
+
 def generate(app=None):
     sys.path.insert(0, str(VALIDATION))
     import cases_1d
     import cases_2d
+    import cases_kernels
     import cases_viscous
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -134,6 +152,9 @@ def generate(app=None):
         _case(name, baseline_viscous[name], "n", "Particles per unit length n", particles=case.particles,
               fields=VISCOUS_FIELDS, gated=("v",))
         _compare(name, baseline_viscous, "n", VISCOUS_FIELDS)
+    baseline_kernels = json.loads((VALIDATION / "baseline_kernels.json").read_text())
+    for base, (_, _, fields) in cases_kernels.BASES.items():
+        _kernels(base, baseline_kernels, cases_kernels.KERNELS, "n" if base == "sedov_2d" else "N", fields)
 
 
 def setup(app):

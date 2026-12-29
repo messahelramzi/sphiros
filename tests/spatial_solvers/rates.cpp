@@ -309,13 +309,16 @@ struct Case {
     using Kernel           = K;
     static constexpr int d = Dim;
 };
+// The reference Fortran code's two kernels in every D, and every other kernel in 2D (the kernel tests
+// cover each one in every D; here they meet the solver).
 using Cases = testing::Types<Case<Gaussian, 1>, Case<Gaussian, 2>, Case<Gaussian, 3>, Case<CubicSpline, 1>,
-                             Case<CubicSpline, 2>, Case<CubicSpline, 3>>;
+                             Case<CubicSpline, 2>, Case<CubicSpline, 3>, Case<sphiros::QuarticSpline, 2>,
+                             Case<sphiros::QuinticSpline, 2>, Case<sphiros::WendlandC2, 2>,
+                             Case<sphiros::WendlandC4, 2>, Case<sphiros::WendlandC6, 2>, Case<sphiros::Sinc, 2>>;
 struct CaseName {
     template <class C>
     static std::string GetName(int) {
-        return std::string(std::is_same_v<typename C::Kernel, Gaussian> ? "Gaussian" : "CubicSpline") + "_D" +
-               std::to_string(C::d);
+        return std::string(C::Kernel::name) + "_D" + std::to_string(C::d);
     }
 };
 
@@ -424,11 +427,11 @@ TYPED_TEST_SUITE(Conservation, Dims, DimName);
 /// Σ m_i dv_i and Σ m_i (du_i + v_i·dv_i), each against the sum of the magnitudes of its terms.
 /// Returns the energy rate relative to that sum. The cloud's Parts differ in mass by 0.6, so every
 /// discretisation's mass weights are exercised.
-template <int D, Discretisation Disc = kND>
+template <int D, Discretisation Disc = kND, class Kernel = Gaussian>
 Real expectConserved(const SpatialSolverConfig<D>& cfg, bool energy) {
     const std::vector<Seed<D>> seeds = cloud<D>(cloudSize<D>(), 2024u + D, 0.6);
     Particles<D> p                   = makeParticles<D>(seeds);
-    SpatialSolver<D, Gaussian, Disc> solver(cfg);
+    SpatialSolver<D, Kernel, Disc> solver(cfg);
     solver.computeRates(p);
     const Rates<D> r = ratesOf<D>(p);
     Vec<D> mom{}, mom_abs{};
@@ -463,6 +466,37 @@ void expectConservedForEachDissipation() {
     expectConserved<D, Disc>(cfg, true);
     cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_eint = 0;  // pressure terms alone
     expectConserved<D, Disc>(cfg, true);
+}
+
+// Every kernel's pair terms are antisymmetric, negative lobes included: momentum and energy hold to
+// round-off on the jittered two-Part cloud, with the default dissipation.
+TYPED_TEST(UniformLattice, ConservesMomentumAndEnergyOnACloud) {
+    constexpr int D = TypeParam::d;
+    expectConserved<D, kND, typename TypeParam::Kernel>(twoGases<D>(), true);
+}
+
+// The kernel's parameters reach the solver: the Sinc exponent n changes the rates.
+TEST(KernelParameters, TheSincExponentReachesTheSolver) {
+    const std::vector<Seed<1>> seeds = cloud<1>(cloudSize<1>(), 7u, 0.6);
+    std::vector<Real> drhodt[2];
+    int k = 0;
+    for (const Real n : {5.0, 9.0}) {
+        SpatialSolverConfig<1> cfg = twoGases<1>();
+        cfg.kernel_params          = {n};
+        Particles<1> p             = makeParticles<1>(seeds);
+        SpatialSolver<1, sphiros::Sinc, kND> solver(cfg);
+        solver.computeRates(p);
+        drhodt[k++] = ratesOf<1>(p).drhodt;
+    }
+    Real largest = 0;
+    for (std::size_t i = 0; i < seeds.size(); ++i) largest = std::max(largest, std::abs(drhodt[0][i] - drhodt[1][i]));
+    EXPECT_GT(largest, 1e-3);
+    // The default (no values) is n = 5.
+    SpatialSolverConfig<1> cfg = twoGases<1>();
+    Particles<1> p             = makeParticles<1>(seeds);
+    SpatialSolver<1, sphiros::Sinc, kND> solver(cfg);
+    solver.computeRates(p);
+    EXPECT_EQ(ratesOf<1>(p).drhodt, drhodt[0]);
 }
 
 TYPED_TEST(Conservation, MomentumAndEnergyWithFullDissipationAndAcrossParts) {

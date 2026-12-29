@@ -39,6 +39,10 @@ The SPH literature
 
 The works the theory manual (:doc:`theory/index`) and the ``WaterPhaseChange`` EOS cite.
 
+.. [Cabezon2008] R. M. Cabezón, D. García-Senz, A. Relaño, "A one-parameter family of interpolating
+   kernels for smoothed particle hydrodynamics studies", *Journal of Computational Physics* 227(19),
+   8523–8540, 2008.
+
 .. [Dehnen2012] W. Dehnen, H. Aly, "Improving convergence in smoothed particle hydrodynamics
    simulations without pairing instability", *Monthly Notices of the Royal Astronomical Society*
    425(2), 1068–1082, 2012.
@@ -84,6 +88,9 @@ The works the theory manual (:doc:`theory/index`) and the ``WaterPhaseChange`` E
    Springer-Verlag and R. Oldenbourg, 1989.
 
 .. [Wallis1969] G. B. Wallis, *One-dimensional Two-phase Flow*, McGraw-Hill, 1969.
+
+.. [Wendland1995] H. Wendland, "Piecewise polynomial, positive definite and compactly supported
+   radial functions of minimal degree", *Advances in Computational Mathematics* 4, 389–396, 1995.
 
 .. [Zisis2015] I. Zisis, B. van der Linden, C. Giannopapa, B. Koren, "On the derivation of SPH
    schemes for shocks through inhomogeneous media", *International Journal of Multiphysics* 9(2),

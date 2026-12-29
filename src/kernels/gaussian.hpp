@@ -20,6 +20,7 @@ struct Gaussian : KernelBase<Gaussian> {
     static constexpr const char* name = "Gaussian";  ///< the input's `type` is gaussian
     static constexpr std::array<Param, 0> params{};  ///< no parameters
     static constexpr Real kappa = 3.0;               ///< the support radius in units of h
+    static constexpr Real default_eta = 1.2;         ///< η when solver.kernel.eta is left out
 
     /// 1 / Z_D: Z_1 = √π erf 3, Z_2 = π (1 − e⁻⁹), Z_3 = π^{3/2} erf 3 − 6π e⁻⁹ (erf is not constexpr,
     /// so the values are literals; kernel_reference_values.cpp recomputes them).

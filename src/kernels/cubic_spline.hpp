@@ -28,6 +28,7 @@ struct CubicSpline : KernelBase<CubicSpline> {
     static constexpr const char* name = "CubicSpline";  ///< the input's `type` is cubic_spline
     static constexpr std::array<Param, 0> params{};     ///< no parameters
     static constexpr Real kappa = 2.0;                  ///< the support radius in units of h
+    static constexpr Real default_eta = 1.2;            ///< η when solver.kernel.eta is left out
 
     /// The normalisation σ_D: 2/3, 10/(7π), 1/π for D = 1, 2, 3.
     template <int D>

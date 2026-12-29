@@ -7,7 +7,7 @@
     the contact with resolution: 8e-15 at n = 100, 3e-10 at 400, and 4e-2 at 800 with the initial
     density smoothing (6e-3 without), mid-strip. The n = 800 rung is reported, not gated
    ;
-  - no gated L1 regresses by more than 5% against baseline_2d.json (Sedov's u is +∞ at the exact
+  - no gated L1 regresses by more than 5% against baseline_2d.json (Sedov's eint is +∞ at the exact
     centre, so it is reported, not gated).
 
 Every run starts with the initial density smoothing (cases_2d.py). Each case runs with the
@@ -103,7 +103,7 @@ def test_report(work):
         for n in sorted(results):
             state, r = results[n]
             planar = np.max(np.abs(state["vel"][:, 1])) / np.max(np.abs(state["vel"][:, 0]))
-            lines.append(f"| {n} | {case.particles(n)} | {r['rho']:.4e} | {r['v']:.4e} | {r['p']:.4e} | {r['u']:.4e} | "
+            lines.append(f"| {n} | {case.particles(n)} | {r['rho']:.4e} | {r['v']:.4e} | {r['p']:.4e} | {r['eint']:.4e} | "
                          + (f"{planar:.1e} |" if case.planar else "- |"))
         ns = sorted(results)
         if len(ns) > 1:

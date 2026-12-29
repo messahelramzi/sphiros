@@ -40,9 +40,9 @@ def test_behind_the_shock_are_the_strong_shock_values():
 
 def test_ahead_of_the_shock_is_the_ambient_gas_and_inside_the_pressure_stays_finite():
     s = Sedov(gamma=1.4, nu=2, p0=1e-5)
-    rho, v, p, u = s.sample(np.array([0.0, 1e-4, 0.3, 2.0]), 0.25)
+    rho, v, p, eint = s.sample(np.array([0.0, 1e-4, 0.3, 2.0]), 0.25)
     assert (rho[3], v[3], p[3]) == (1.0, 0.0, 1e-5)
-    assert u[3] == pytest.approx(1e-5 / 0.4)
+    assert eint[3] == pytest.approx(1e-5 / 0.4)
     # The centre: ρ → 0, v → 0, p → a finite plateau (0.37 p_shock for γ = 1.4, ν = 2).
     assert rho[0] == 0.0 and v[0] == 0.0
     assert 0.0 < p[0] < p[2] and np.isfinite(p).all()

@@ -108,8 +108,11 @@ Build options
    The spatial dimensions compiled in. Each dimension instantiates the whole solver, so trimming the
    list shortens the build; an input with another dimension is refused at start-up.
 
-``SPHIROS_KERNELS`` (default ``Gaussian;CubicSpline``)
-   The kernels compiled in, likewise.
+``SPHIROS_KERNELS`` (default: all eight, ``SPHIROS_ALL_KERNELS``)
+   The kernels compiled in, likewise: each one instantiates the solver for every dimension and
+   scheme, so a build for one kernel, such as ``-DSPHIROS_KERNELS=WendlandC2``, is much shorter. A
+   build directory configured before a kernel was added keeps its cached list; reconfigure with the
+   option to add it.
 
 ``SPHIROS_PDI_PLUGIN_PATH`` (found when empty)
    The directories of the PDI ``decl_hdf5`` and ``mpi`` plugins, written into the PDI configuration
