@@ -66,7 +66,8 @@ def run(directory, ranks, text, restart=None, expect_failure=False):
     command = [mpiexec, "-n", str(ranks), *os.environ.get("SPHIROS_MPIEXEC_PREFLAGS", "").split(), sphiros, "input.yaml"]
     if restart:
         command += ["--restart", str(restart)]
-    env = dict(os.environ, OMP_NUM_THREADS="1", OMP_PROC_BIND="false")
+    threads = os.environ.get("SPHIROS_TEST_THREADS", "1")  # per rank (tests/io/CMakeLists.txt)
+    env = dict(os.environ, OMP_NUM_THREADS=threads, OMP_PROC_BIND="false")
     result = subprocess.run(command, cwd=directory, env=env, capture_output=True, text=True, timeout=600)
     failed = result.returncode != 0
     assert failed == expect_failure, (command, result.returncode, result.stdout, result.stderr)

@@ -58,9 +58,39 @@ numerics rewrites them (``SPHIROS_UPDATE_BASELINE=1``) in the same commit, with 
 documentation's tables follow automatically, and the profile figures are regenerated with
 ``docs/validation/make_figures.py`` (:doc:`../validation/index`).
 
+Coverage
+--------
+
+Configure a Debug build with ``-DSPHIROS_COVERAGE=ON`` (GCC; lcov and genhtml on the ``PATH``, as in
+``config/spack-ghci.yaml``) and build the target ``coverage``: it runs the tests, but the
+validation gates and the tests labelled ``slow``, and writes the line and function coverage of
+``src/`` to ``<build>/coverage/html/index.html``. The ``slow`` ones are the long simulation runs
+(the 2D Sedov example, the 3D restarts, Sod and the explosive against water on 2 and 4 ranks):
+instrumented, they run about 15 times slower than optimised and outlast their timeouts, while the
+shorter runs execute the same driver, output and restart code. The coverage build compiles at
+``-O1`` with plain counter updates (``cmake/SPHirosCoverage.cmake``), and gives the simulation runs
+``SPHIROS_TEST_THREADS`` OpenMP threads per rank, a quarter of the cores by default: each reserves
+its ranks × threads cores, so ctest runs fewer of them at once.
+
+.. code-block:: bash
+
+   cmake -B build-coverage -S . -DCMAKE_BUILD_TYPE=Debug -DSPHIROS_COVERAGE=ON
+   cmake --build build-coverage -j 4
+   cmake --build build-coverage --target coverage
+
+The target ``doc`` publishes the report in the documentation, under ``coverage/``, when the build has
+one: its own (``SPHIROS_COVERAGE_REPORT``, by default ``<build>/coverage/html``) or another build's,
+``-DSPHIROS_COVERAGE_REPORT=<debug build>/coverage/html``, as CI does.
+
+.. only:: html
+
+   The report of this documentation's build: `coverage/index.html <../coverage/index.html>`_ (absent
+   when the documentation was built without one).
+
 Labels and the CUDA check
 -------------------------
 
+The long simulation runs carry the label ``slow``; they run everywhere but in the target ``coverage``.
 The validation ladders carry the ctest label ``validation`` (long); everything else runs in a few
 minutes. With ``-DSPHIROS_VALIDATION=regression`` (CI) the gates run only the coarsest rung of each
 ladder, against the stored values, and the order gates are skipped (:doc:`../validation/index`). On a machine with an NVIDIA GPU, build a CUDA configuration (Kokkos with ``+cuda``,

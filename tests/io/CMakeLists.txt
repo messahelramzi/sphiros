@@ -20,46 +20,48 @@ if(SPHIROS_TEST_PYTHON)
 endif()
 if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   set(run_dir ${CMAKE_CURRENT_BINARY_DIR}/end_to_end)
+  math(EXPR ranks_4_cores "4 * ${SPHIROS_TEST_THREADS}")  # 4 ranks of SPHIROS_TEST_THREADS threads
   file(MAKE_DIRECTORY ${run_dir})
-  add_test(NAME output_end_to_end_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false
+  add_test(NAME output_end_to_end_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=${SPHIROS_TEST_THREADS}
            $<TARGET_FILE:sphiros> ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/small_tube.yaml
            WORKING_DIRECTORY ${run_dir})
-  set_tests_properties(output_end_to_end_run PROPERTIES FIXTURES_SETUP small_tube_output)
+  set_tests_properties(output_end_to_end_run PROPERTIES FIXTURES_SETUP small_tube_output PROCESSORS ${SPHIROS_TEST_THREADS})
   add_test(NAME output_end_to_end_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/read_output.py ${run_dir}/small_tube_out)
   set_tests_properties(output_end_to_end_h5py PROPERTIES FIXTURES_REQUIRED small_tube_output)
-  add_test(NAME sod_example_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false
+  add_test(NAME sod_example_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=${SPHIROS_TEST_THREADS}
            $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sod.yaml WORKING_DIRECTORY ${run_dir})
-  set_tests_properties(sod_example_run PROPERTIES FIXTURES_SETUP sod_output)
+  set_tests_properties(sod_example_run PROPERTIES FIXTURES_SETUP sod_output PROCESSORS ${SPHIROS_TEST_THREADS})
   add_test(NAME sod_example_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/out)
   set_tests_properties(sod_example_h5py PROPERTIES FIXTURES_REQUIRED sod_output)
   # The output fields temperature and void_fraction of the water EOS (ticket 20).
-  add_test(NAME water_thermo_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false
+  add_test(NAME water_thermo_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=${SPHIROS_TEST_THREADS}
            $<TARGET_FILE:sphiros> ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/water_thermo.yaml
            WORKING_DIRECTORY ${run_dir})
-  set_tests_properties(water_thermo_run PROPERTIES FIXTURES_SETUP water_thermo_output)
+  set_tests_properties(water_thermo_run PROPERTIES FIXTURES_SETUP water_thermo_output PROCESSORS ${SPHIROS_TEST_THREADS})
   add_test(NAME water_thermo_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_water_thermo.py ${run_dir}/water_thermo_out)
   set_tests_properties(water_thermo_h5py PROPERTIES FIXTURES_REQUIRED water_thermo_output)
   # The same example on 4 ranks (ticket 12): one VTKHDF piece per rank, the same checks.
   file(MAKE_DIRECTORY ${run_dir}/ranks_4)
-  add_test(NAME sod_example_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=1
+  add_test(NAME sod_example_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=${SPHIROS_TEST_THREADS}
            ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sod.yaml
            WORKING_DIRECTORY ${run_dir}/ranks_4)
-  set_tests_properties(sod_example_4_ranks_run PROPERTIES FIXTURES_SETUP sod_output_4_ranks PROCESSORS 4)
+  set_tests_properties(sod_example_4_ranks_run PROPERTIES FIXTURES_SETUP sod_output_4_ranks PROCESSORS ${ranks_4_cores})
   add_test(NAME sod_example_4_ranks_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/ranks_4/out 4)
   set_tests_properties(sod_example_4_ranks_h5py PROPERTIES FIXTURES_REQUIRED sod_output_4_ranks)
   # examples/sedov_2d.yaml on 4 ranks: snapshots, energy conservation and the shock radius.
   file(MAKE_DIRECTORY ${run_dir}/sedov_2d)
-  add_test(NAME sedov_2d_example_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=1
+  add_test(NAME sedov_2d_example_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=${SPHIROS_TEST_THREADS}
            ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sedov_2d.yaml
            WORKING_DIRECTORY ${run_dir}/sedov_2d)
-  set_tests_properties(sedov_2d_example_run PROPERTIES FIXTURES_SETUP sedov_2d_output PROCESSORS 4 TIMEOUT 600)
+  set_tests_properties(sedov_2d_example_run PROPERTIES FIXTURES_SETUP sedov_2d_output PROCESSORS ${ranks_4_cores} TIMEOUT 600
+                       LABELS slow)
   add_test(NAME sedov_2d_example_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sedov_output.py ${run_dir}/sedov_2d/out 4)
-  set_tests_properties(sedov_2d_example_h5py PROPERTIES FIXTURES_REQUIRED sedov_2d_output)
+  set_tests_properties(sedov_2d_example_h5py PROPERTIES FIXTURES_REQUIRED sedov_2d_output LABELS slow)
   # The example with the other two discretisations on 4 ranks (ticket 17): the same checks.
   file(READ ${PROJECT_SOURCE_DIR}/examples/sod.yaml sod_text)
   foreach(disc mass volume)
@@ -69,10 +71,10 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
     endif()
     file(MAKE_DIRECTORY ${run_dir}/${disc}_4)
     file(WRITE ${run_dir}/${disc}_4/sod_${disc}.yaml "${disc_text}")
-    add_test(NAME sod_example_${disc}_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=1
+    add_test(NAME sod_example_${disc}_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=${SPHIROS_TEST_THREADS}
              ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:sphiros> sod_${disc}.yaml
              WORKING_DIRECTORY ${run_dir}/${disc}_4)
-    set_tests_properties(sod_example_${disc}_4_ranks_run PROPERTIES FIXTURES_SETUP sod_output_${disc} PROCESSORS 4)
+    set_tests_properties(sod_example_${disc}_4_ranks_run PROPERTIES FIXTURES_SETUP sod_output_${disc} PROCESSORS ${ranks_4_cores})
     add_test(NAME sod_example_${disc}_4_ranks_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
              ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/${disc}_4/out 4)
     set_tests_properties(sod_example_${disc}_4_ranks_h5py PROPERTIES FIXTURES_REQUIRED sod_output_${disc})
@@ -95,11 +97,15 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
       set(name restart_end_to_end_${tag}${before}_to_${after}_ranks)
       add_test(NAME ${name}
                COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
-                       "SPHIROS_MPIEXEC_PREFLAGS=${restart_preflags}"
+                       "SPHIROS_MPIEXEC_PREFLAGS=${restart_preflags}" SPHIROS_TEST_THREADS=${SPHIROS_TEST_THREADS}
                        ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_restart.py
                        $<TARGET_FILE:sphiros> ${MPIEXEC_EXECUTABLE} ${before} ${after}
                        ${CMAKE_CURRENT_BINARY_DIR}/restart_${tag}${before}_${after} ${input})
-      set_tests_properties(${name} PROPERTIES PROCESSORS 4 TIMEOUT 900)
+      math(EXPR restart_cores "4 * ${SPHIROS_TEST_THREADS}")
+      set_tests_properties(${name} PROPERTIES PROCESSORS ${restart_cores} TIMEOUT 900)
+      if(tag STREQUAL "3d_")
+        set_tests_properties(${name} PROPERTIES LABELS slow)  # minutes each in a coverage build
+      endif()
     endforeach()
   endforeach()
 endif()

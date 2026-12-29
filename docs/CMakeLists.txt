@@ -1,6 +1,8 @@
 # The documentation (build ticket 16): Doxygen of src/ (XML for the API pages, and the complete
 # standalone C++ reference in HTML), then Sphinx with Breathe and MyST, warnings as errors. Targets:
-#   doc       HTML in <build>/docs/html (index.html), the Doxygen reference in its doxygen/; docs is the same
+#   doc       HTML in <build>/docs/html (index.html), the Doxygen reference in its doxygen/, and the
+#             coverage report SPHIROS_COVERAGE_REPORT in its coverage/ when there is one (target
+#             coverage, cmake/SPHirosCoverage.cmake; CI passes the Debug build's); docs is the same
 #   doc_pdf   the PDF manual in <build>/docs/latex/sphiros.pdf (needs LaTeX and latexmk)
 # Needs Doxygen and sphinx-build from a Python with sphinx_rtd_theme, breathe, myst_parser, matplotlib,
 # numpy and h5py; maths is rendered by latex and dvisvgm (sphinx.ext.imgmath). Graphviz's dot, when
@@ -35,6 +37,8 @@ add_custom_target(doc
   COMMAND ${sphinx} -b html ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_BINARY_DIR}/html
   COMMAND ${CMAKE_COMMAND} -E rm -rf ${CMAKE_CURRENT_BINARY_DIR}/html/doxygen
   COMMAND ${CMAKE_COMMAND} -E copy_directory ${SPHIROS_DOXYGEN_DIR}/html ${CMAKE_CURRENT_BINARY_DIR}/html/doxygen
+  COMMAND ${CMAKE_COMMAND} -DSRC=${SPHIROS_COVERAGE_REPORT} -DDST=${CMAKE_CURRENT_BINARY_DIR}/html/coverage
+          -P ${CMAKE_CURRENT_SOURCE_DIR}/copy_coverage.cmake
   COMMENT "Sphinx HTML in ${CMAKE_CURRENT_BINARY_DIR}/html, the Doxygen reference in its doxygen/"
   VERBATIM)
 add_dependencies(doc doc_doxygen)

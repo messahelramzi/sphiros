@@ -21,6 +21,11 @@ and is validated against exact solutions.
 * :doc:`api/index`: the public C++ interface; :doc:`developer/cpp_reference` for the complete Doxygen
   reference.
 
+.. only:: html
+
+   The `coverage report <coverage/index.html>`_ shows which lines of ``src/`` the tests run
+   (:doc:`developer/testing`).
+
 .. toctree::
    :maxdepth: 2
    :caption: User guide

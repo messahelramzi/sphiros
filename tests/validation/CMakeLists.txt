@@ -55,11 +55,13 @@ add_executable(sod_ranks sod_ranks.cpp)
 target_link_libraries(sod_ranks PRIVATE sphiros_mpi_gtest_main SPHiros::driver)
 target_compile_definitions(sod_ranks PRIVATE SPHIROS_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 foreach(n 2 4)
+  math(EXPR cores "${n} * ${SPHIROS_TEST_THREADS}")  # n ranks of SPHIROS_TEST_THREADS threads
   add_test(NAME sod_ranks_${n} COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} ${n} ${MPIEXEC_PREFLAGS} $<TARGET_FILE:sod_ranks>)
-  set_tests_properties(sod_ranks_${n} PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=1;OMP_PROC_BIND=false" PROCESSORS ${n} TIMEOUT 300)
+  set_tests_properties(sod_ranks_${n} PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=${SPHIROS_TEST_THREADS};OMP_PROC_BIND=false" PROCESSORS ${cores} TIMEOUT 300
+                       LABELS slow)
   # Validation case 05, JWL against Tait water (ticket 18): mixed EOS types across the rank boundaries.
   add_test(NAME explosive_water_ranks_${n} COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} ${n} ${MPIEXEC_PREFLAGS} $<TARGET_FILE:sod_ranks>)
   set_tests_properties(explosive_water_ranks_${n} PROPERTIES
-    ENVIRONMENT "OMP_NUM_THREADS=1;OMP_PROC_BIND=false;SPHIROS_RANKS_INPUT=${PROJECT_SOURCE_DIR}/examples/explosive_water.yaml"
-    PROCESSORS ${n} TIMEOUT 300)
+    ENVIRONMENT "OMP_NUM_THREADS=${SPHIROS_TEST_THREADS};OMP_PROC_BIND=false;SPHIROS_RANKS_INPUT=${PROJECT_SOURCE_DIR}/examples/explosive_water.yaml"
+    PROCESSORS ${cores} TIMEOUT 300 LABELS slow)
 endforeach()

@@ -69,6 +69,25 @@ jobs:
         spack concretize --fresh
         spack install --fail-fast
 
+    # First, so that the documentation below publishes its report. Coverage of the code, not the
+    # numerics: the target coverage runs the tests without the validation gates (cmake/SPHirosCoverage.cmake).
+    - name: Debug build & coverage
+      shell: spack-sh {0}
+      run: |
+        spack env activate sphiros
+        cmake -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_CXX_STANDARD="20" \
+            -DCMAKE_CXX_COMPILER="mpicxx" \
+            -DCMAKE_CXX_EXTENSIONS="OFF" \
+            -DCMAKE_INSTALL_RPATH_USE_LINK_PATH="ON" \
+            -DSPHIROS_TEST_PYTHON="$(command -v python3)" \
+            -DSPHIROS_COVERAGE=ON \
+            -DSPHIROS_ENABLE_DOCS=OFF \
+            -DMPIEXEC_PREFLAGS=--oversubscribe \
+            -B build-debug -S .
+        cmake --build build-debug -j "$(nproc)"
+        cmake --build build-debug --target coverage
+
     - name: Release build & test & documentation
       shell: spack-sh {0}
       run: |
@@ -81,6 +100,7 @@ jobs:
             -DCMAKE_INSTALL_RPATH_USE_LINK_PATH="ON" \
             -DSPHIROS_TEST_PYTHON="$(command -v python3)" \
             -DSPHIROS_VALIDATION=regression \
+            -DSPHIROS_COVERAGE_REPORT="$PWD/build-debug/coverage/html" \
             -DMPIEXEC_PREFLAGS=--oversubscribe \
             -B build-release -S .
 
@@ -91,45 +111,20 @@ jobs:
         # (SPHIROS_VALIDATION=regression): the coarsest rung of each ladder against its stored values.
         ctest --test-dir build-release -j "$(nproc)" --output-on-failure
 
-        # Documentation, warnings as errors (Doxygen and Sphinx): HTML and the PDF manual.
+        # Documentation, warnings as errors (Doxygen and Sphinx): HTML, with the coverage report of the
+        # Debug build under coverage/ (SPHIROS_COVERAGE_REPORT), and the PDF manual.
         cmake --build build-release --target doc
         cmake --build build-release --target doc_pdf
-  
-    - name: Debug build & test & coverage
-      shell: spack-sh {0}
-      run: |
-        spack env activate sphiros
-
-        cmake -DCMAKE_BUILD_TYPE=Debug \
-            -DCMAKE_CXX_STANDARD="20" \
-            -DCMAKE_CXX_COMPILER="mpicxx" \
-            -DCMAKE_CXX_EXTENSIONS="OFF" \
-            -DCMAKE_EXPORT_COMPILE_COMMANDS="ON" \
-            -DCMAKE_INSTALL_RPATH_USE_LINK_PATH="ON" \
-            -DMPIEXEC_PREFLAGS=--oversubscribe \
-            -B build-debug -S .
-  
-        cmake --build build-debug -j "$(nproc)"
-
-        cd build-debug
-  
-        # Coverage of the code, not the numerics: the validation gates run in the Release job only.
-        ctest -j "$(nproc)" --output-on-failure -LE validation
-
-        lcov --ignore-errors mismatch --gcov-tool /usr/bin/gcov-13 --capture --directory . --output-file coverage.info
-        lcov --remove coverage.info '13/*' '/opt/view/*' --output-file coverage.info
-        genhtml coverage.info --synthesize-missing --output-directory coverage
-
-        cd ..
 
     # Publishing runs only outside pull requests: a PR (from a fork, read-only token) must not go red on it.
-    - name: Copy documentation and coverage to a combined folder
+    - name: Copy the documentation and the coverage report to one folder
       if: github.event_name != 'pull_request'
       run: |
         mkdir -p deploy
         cp -r build-release/docs/html deploy/docs
         cp build-release/docs/latex/sphiros.pdf deploy/docs/
-        cp -r build-debug/coverage deploy/coverage
+        # The report is in the documentation (docs/coverage/); coverage/ stays for older links.
+        cp -r build-debug/coverage/html deploy/coverage
 
     - name: Deploy Coverage & Documentation
       if: github.event_name != 'pull_request'

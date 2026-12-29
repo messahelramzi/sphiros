@@ -1,5 +1,14 @@
 # SPHiros Project
 
+[![CI](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml)
+[![Documentation](https://img.shields.io/badge/docs-Sphinx-blue)](https://messahelramzi.github.io/sphiros/docs/)
+[![Coverage](https://img.shields.io/badge/coverage-lcov-green)](https://messahelramzi.github.io/sphiros/docs/coverage/)
+
+- **Documentation:** [https://messahelramzi.github.io/sphiros/docs/](https://messahelramzi.github.io/sphiros/docs/) (HTML), [PDF manual](https://messahelramzi.github.io/sphiros/docs/sphiros.pdf)
+- **Coverage report:** [https://messahelramzi.github.io/sphiros/docs/coverage/](https://messahelramzi.github.io/sphiros/docs/coverage/), the lines of `src/` the tests run
+
+Both are built and published by CI (`.github/workflows/deploy.yml`) at every push to `main`.
+
 This project implements a Smoothed Particle Hydrodynamics (SPH) hydrocode designed for high-performance computing (HPC) environments. It leverages Kokkos to achieve portability and efficient execution on diverse hardware architectures (CPUs, GPUs, APUs, *etc*.). The code supports hybrid parallelism using MPI for distributed memory and Kokkos for on-node parallelism, enabling scalable simulations across diverse hardware architectures.
 
 ## Project Structure
@@ -8,7 +17,7 @@ This project implements a Smoothed Particle Hydrodynamics (SPH) hydrocode design
 sphiros
 ├── .github/workflows/            # CI: deploy.yml (build, tests, docs), ci-backends.yml, gpu.yml, sycl-nightly.yml
 ├── ci/                           # CI helper scripts (GPU tests, dependency installs)
-├── cmake/                        # CMake modules (dependencies, Kokkos checks, forbidden includes)
+├── cmake/                        # CMake modules (dependencies, Kokkos checks, coverage, forbidden includes)
 ├── config/                       # Spack environments (dev, CI, CUDA, HIP) and the PDI recipe overlay
 ├── docs/                         # Sphinx + Doxygen documentation, ADRs, coding standards
 ├── examples/                     # Input files
@@ -151,15 +160,22 @@ cmake --build build --target doc       # HTML: build/docs/html/index.html
 cmake --build build --target doc_pdf   # PDF:  build/docs/latex/sphiros.pdf
 ```
 Warnings are errors. See `docs/developer/documentation.rst` for how the documentation is organised.
+The published documentation is at [https://messahelramzi.github.io/sphiros/docs/](https://messahelramzi.github.io/sphiros/docs/).
 
 ## Building coverage report
 
-A `Debug` build with GCC or Clang compiles with `--coverage`. Run the tests, then collect the report
-with lcov, for example:
+Configure a `Debug` build with `-DSPHIROS_COVERAGE=ON` (GCC, with lcov 2 and genhtml on the `PATH`:
+both are in `config/spack-ghci.yaml`) and build the target `coverage`. It runs the tests, without the
+validation gates and the long simulation runs labelled `slow`, and writes the coverage of `src/` to
+`build-coverage/coverage/html/index.html`:
 ```bash
-lcov --capture --directory build --output-file coverage.info
-genhtml coverage.info --output-directory coverage
+cmake -B build-coverage -S . -DCMAKE_BUILD_TYPE=Debug -DSPHIROS_COVERAGE=ON
+cmake --build build-coverage -j 4
+cmake --build build-coverage --target coverage
 ```
+The target `doc` of the same build then publishes the report in the documentation, under `coverage/`
+(or another build's, with `-DSPHIROS_COVERAGE_REPORT=<path>/coverage/html`, as CI does). See
+`docs/developer/testing.rst`. CI's report: [https://messahelramzi.github.io/sphiros/docs/coverage/](https://messahelramzi.github.io/sphiros/docs/coverage/).
 
 ## License
 

@@ -131,6 +131,17 @@ Build options
 ``SPHIROS_ENABLE_DOCS`` (default ``ON``)
    The documentation targets, when Doxygen and Sphinx are found (below).
 
+``SPHIROS_COVERAGE`` (default ``OFF``)
+   Compile with ``--coverage -O1`` (GCC; use with ``CMAKE_BUILD_TYPE=Debug``) and add the target
+   ``coverage``, which runs the tests and writes an lcov HTML report (:doc:`../developer/testing`).
+
+``SPHIROS_TEST_THREADS`` (default ``1``; a quarter of the cores with ``SPHIROS_COVERAGE``)
+   OpenMP threads per process of the tests that run simulations; each reserves its ranks × threads
+   cores from ``ctest -j``.
+
+``SPHIROS_COVERAGE_REPORT`` (default ``<build>/coverage/html``)
+   The coverage report the target ``doc`` publishes under ``coverage/``, when it exists.
+
 Checking the build
 ------------------
 

@@ -16,6 +16,25 @@ set(SPHIROS_TYPE_CAPACITY 8 CACHE STRING "Instances per EOS / material-model typ
 option(SPHIROS_ENABLE_GPU_AWARE_MPI "Pass device buffers directly to MPI in the halo exchange (ADR 0009)" OFF)
 option(SPHIROS_ENABLE_TESTS "Build the C++ unit and integration tests" ON)
 option(SPHIROS_ENABLE_DOCS "Add the documentation targets doc (HTML) and doc_pdf (docs/CMakeLists.txt)" ON)
+option(SPHIROS_COVERAGE "Compile with --coverage (GCC) and add the target coverage (cmake/SPHirosCoverage.cmake)" OFF)
+# OpenMP threads per process of the tests that run simulations (examples, restarts, ranks); each
+# reserves its ranks × threads cores (PROCESSORS), so ctest -j <cores> runs fewer at once. In a
+# coverage build, whose slower code otherwise outlasts their timeouts, a quarter of the cores (their
+# 4 ranks then fill the machine); 1 elsewhere.
+if(SPHIROS_COVERAGE)
+  include(ProcessorCount)
+  ProcessorCount(_sphiros_cores)
+  math(EXPR _sphiros_test_threads "${_sphiros_cores} / 4")
+  if(_sphiros_test_threads LESS 1)
+    set(_sphiros_test_threads 1)
+  endif()
+else()
+  set(_sphiros_test_threads 1)
+endif()
+set(SPHIROS_TEST_THREADS ${_sphiros_test_threads} CACHE STRING
+    "OpenMP threads per process of the tests that run simulations (each reserves ranks x threads cores)")
+set(SPHIROS_COVERAGE_REPORT "${PROJECT_BINARY_DIR}/coverage/html" CACHE PATH
+    "The coverage report the target doc copies into its HTML as coverage/, when it exists")
 
 include(SPHirosOptions)
 sphiros_validate_options()
@@ -23,10 +42,10 @@ sphiros_validate_options()
 # --- Dependencies (minimum versions, spec §13) ---------------------------------------------------
 include(SPHirosDependencies)
 
-# --- Coverage (Debug, GCC/Clang) -----------------------------------------------------------------
-if(CMAKE_BUILD_TYPE STREQUAL "Debug" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-  add_compile_options(--coverage)
-  add_link_options(--coverage)
+# --- Coverage (SPHIROS_COVERAGE, GCC) ------------------------------------------------------------
+if(SPHIROS_COVERAGE)
+  include(SPHirosCoverage)
+  sphiros_enable_coverage()
 endif()
 
 # Copy the examples folder to the build directory
@@ -37,6 +56,10 @@ add_subdirectory(src)
 if(SPHIROS_ENABLE_TESTS)
   enable_testing()
   add_subdirectory(tests)
+endif()
+
+if(SPHIROS_COVERAGE)
+  sphiros_add_coverage_target()
 endif()
 
 # --- Documentation -------------------------------------------------------------------------------
