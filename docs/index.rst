@@ -1,6 +1,11 @@
 SPHIROS
 =======
 
+.. image:: _static/sphiros-wordmark-paraview.*
+   :alt: SPHIROS
+   :width: 640px
+   :align: center
+
 **Smoothed Particle Hydrodynamics for InteRactions On KokkoS**
 
 **SPHIROS** is a performance-portable SPH code for compressible multiphysics, from shocks and viscous

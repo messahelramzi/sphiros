@@ -1,6 +1,8 @@
-# SPHIROS
+<p align="center">
+  <img src="docs/_static/sphiros-wordmark-paraview.svg" alt="SPHIROS" width="640">
+</p>
 
-**Smoothed Particle Hydrodynamics for InteRactions On KokkoS**
+<p align="center"><b>Smoothed Particle Hydrodynamics for InteRactions On KokkoS</b></p>
 
 [![CI](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml)
 [![Documentation](https://img.shields.io/badge/docs-Sphinx-blue)](https://messahelramzi.github.io/sphiros/docs/)

@@ -19,8 +19,8 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE / "_ext"))
 
 project = "SPHIROS"
-author = "The SPHIROS developers"
-copyright = "2026, The SPHIROS developers"
+author = "Ramzi Messahel, Iason Zisis"
+copyright = "2026, Ramzi Messahel, Iason Zisis"
 version = release = os.environ.get("SPHIROS_VERSION", "0.1.0")
 
 extensions = [
@@ -59,7 +59,10 @@ html_theme = "sphinx_rtd_theme"
 html_title = "SPHIROS documentation"
 html_static_path = ["_static"]
 html_css_files = ["sphiros.css"]
-html_theme_options = {"navigation_depth": 3, "collapse_navigation": False}
+# The wordmark has a white background: sphiros.css frames it as a white card on the theme's blue header.
+html_logo = "_static/sphiros-sidebar.png"
+html_favicon = "_static/favicon.ico"
+html_theme_options = {"navigation_depth": 3, "collapse_navigation": False, "logo_only": True}
 html_show_sourcelink = False
 
 # -- LaTeX / PDF -----------------------------------------------------------------------------------------
@@ -68,6 +71,7 @@ latex_engine = "xelatex"  # Unicode text (ρ, ∇, ≤); fonts: GNU FreeFont
 # exceeded") with the colortbl of TeX Live 2026.
 latex_table_style = ["booktabs"]
 latex_documents = [(root_doc, "sphiros.tex", "SPHIROS documentation", author, "manual")]
+latex_logo = "_static/sphiros-wordmark-paraview.png"  # LaTeX cannot use SVG
 latex_elements = {
     "papersize": "a4paper",
     "pointsize": "10pt",

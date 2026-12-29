@@ -3,3 +3,7 @@
 table.sphiros-numbers td, table.sphiros-numbers th { text-align: right; font-variant-numeric: tabular-nums; }
 table.sphiros-numbers td:first-child, table.sphiros-numbers th:first-child { text-align: left; }
 .rst-content dl.cpp { margin-bottom: 1.2em; }
+/* The logo (white background) as a white card on the blue sidebar header. */
+.wy-side-nav-search .wy-dropdown > a img.logo, .wy-side-nav-search > a img.logo {
+  background: #fff; border-radius: 6px; padding: 6px 8px; width: 200px; max-width: 100%;
+}
