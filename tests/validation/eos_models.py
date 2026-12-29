@@ -185,7 +185,7 @@ class MieGruneisen(Model):
                 "S3": self.S3, "a": self.a}
 
 
-# The Oldenbourg saturation polynomials of water (the reference Fortran code's):
+# The Oldenbourg saturation polynomials of water (Schmidt and Grigull 1989, docs/references.rst):
 # ln(p_sat/p_c) = (T_c/T) Σ aᵢ θ^mᵢ,
 # ρ_l,sat/ρ_c = 1 + Σ bᵢ θ^nᵢ, ln(ρ_v,sat/ρ_c) = Σ cᵢ θ^kᵢ, θ = 1 − T/T_c.
 WATER_PSAT = ((-7.85823, 1.0), (1.83991, 1.5), (-11.7811, 3.0), (22.6705, 3.5), (-15.9393, 4.0), (1.77516, 7.5))

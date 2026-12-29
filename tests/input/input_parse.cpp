@@ -154,7 +154,7 @@ time_integration: {scheme: leapfrog, dt: 1.0e-6, end_time: 1.0e-5}
     const auto& water = s.eos.get<sphiros::kTagOf<sphiros::EOSTypes, sphiros::WaterPhaseChange>>(0);
     EXPECT_EQ(water.K0, 2.2e9);
     EXPECT_EQ(water.rhov_c[5], -60.0);
-    EXPECT_EQ(water.gamma_l, 7.5);  // the reference Fortran code's values
+    EXPECT_EQ(water.gamma_l, 7.5);  // the defaults
     EXPECT_EQ(water.Tc, 647.096);
     EXPECT_EQ(water.psat_a[0], -7.85823);
     EXPECT_EQ(water.rhol_b[5], -6.75615e5);

@@ -15,7 +15,7 @@ namespace {
 using sphiros::Real;
 using sphiros::WaterPhaseChange;
 
-// The reference Fortran code's water, every parameter at its default.
+// Water, every parameter at its default.
 WaterPhaseChange water() {
     std::array<Real, WaterPhaseChange::params.size()> values{};
     for (std::size_t k = 0; k < values.size(); ++k) values[k] = WaterPhaseChange::params[k].default_value;
