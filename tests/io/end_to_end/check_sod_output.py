@@ -1,6 +1,6 @@
-"""Checks the output of examples/sod.yaml (build ticket 10 acceptance): 21 files at t = 0.01 k, each with
+"""Checks the output of examples/sod.yaml: 21 files at t = 0.01 k, each with
 the 450 Particles and the selected fields, ρ within the initial states' bounds (up to overshoot).
-An optional second argument is the rank count: each file then has that many pieces (ticket 12)."""
+An optional second argument is the rank count: each file then has that many pieces."""
 import json
 import sys
 from pathlib import Path

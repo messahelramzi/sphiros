@@ -1,5 +1,5 @@
 /// \file
-/// The EOS extension point (spec §4, §4.1; ADR 0002): per-point device functions only. No EOS launches a
+/// The EOS extension point: per-point device functions only. No EOS launches a
 /// kernel; the Spatial solver calls eval() from its own kernels (DEV-03).
 #pragma once
 
@@ -59,7 +59,7 @@ struct EOSBase {
     KOKKOS_FUNCTION const Impl& impl() const { return static_cast<const Impl&>(*this); }
 };
 
-/// Requirements on every entry of the EOS type list (DEV-02, DEV-04; ADR 0004). The Impl methods are
+/// Requirements on every entry of the EOS type list (DEV-02, DEV-04). The Impl methods are
 /// checked directly: a base forwarder's declared return type would satisfy a requires-expression alone.
 template <class T>
 concept EOSType = ExtensionType<T, EOSBase> && requires(const T& eos, Real rho, Real u, Real p) {

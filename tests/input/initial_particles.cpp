@@ -1,4 +1,4 @@
-// input::buildParticles (spec §10, ADR 0010): lattice regions and VTKHDF point clouds become Owned
+// input::buildParticles: lattice regions and VTKHDF point clouds become Owned
 // Particles with the expected count, positions, masses, state, Part ids and global ids.
 #include <gtest/gtest.h>
 

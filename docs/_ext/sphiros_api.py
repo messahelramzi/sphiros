@@ -1,4 +1,4 @@
-"""Generates the API reference pages (build ticket 16): api/_generated/<module>.rst for every module
+"""Generates the API reference pages: api/_generated/<module>.rst for every module
 directory of src/, listing what each of its files declares.
 
 Breathe's `doxygenfile` cannot serve here: a file's classes sit inside namespaces, and rendering the
@@ -9,7 +9,7 @@ the file that declares it, one Breathe directive each. Internals are left out: t
 anonymous namespaces, template specialisations and nested types (shown inside their class). The
 complete reference, internals included, is Doxygen's own HTML (developer/cpp_reference.rst).
 
-The module summaries are those of the architecture (spec §2); a new module needs one here.
+The module summaries are those of the architecture; a new module needs one here.
 """
 import os
 import xml.etree.ElementTree as ET

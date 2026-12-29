@@ -1,4 +1,4 @@
-# Nightly, non-blocking SYCL compile-only check (ticket *SYCL commitment*): keeps device code SYCL-safe.
+# Nightly, non-blocking SYCL compile-only check: keeps device code SYCL-safe.
 name: SYCL nightly
 
 on:

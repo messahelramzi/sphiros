@@ -1,5 +1,5 @@
 /// \file
-/// Periodic boundary ghosts (ticket 19), the provider that runs after the MPI halo and before the
+/// Periodic boundary ghosts, the provider that runs after the MPI halo and before the
 /// mirror ghosts in the ghost refresh:
 ///
 ///  - Sources are every Particle already in the store (Owned, then MPI Ghosts). A source within reach

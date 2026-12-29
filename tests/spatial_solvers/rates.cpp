@@ -1,6 +1,6 @@
-// The rate-evaluation seam (spec §6.3, §7, build tickets 08 and 17): SpatialSolver::computeRates for
+// The rate-evaluation seam: SpatialSolver::computeRates for
 // Inviscid Parts and the three discretisations, through the BVH and the brute-force neighbour backend.
-//  - Two Particles against values from an independent transcription of the spec's formulas.
+//  - Two Particles against values from an independent transcription of the formulas.
 //  - A uniform lattice in a box of slip mirror planes stays at rest.
 //  - Pair terms are antisymmetric: total momentum (and, where the viscosity form allows, energy) rates
 //    sum to zero on a cloud with no ghosts.
@@ -257,7 +257,7 @@ TEST(Rates, TwoParticlesIn2DWithTheFullViscosity) {
         0.27878791554570853);
 }
 
-// The matched forms of the other discretisations (spec §4.4): Ω with m_j, continuity and momentum
+// The matched forms of the other discretisations: Ω with m_j, continuity and momentum
 // weighted by m_j (mass) or V_j (volume). The pair's masses differ (1 and 0.8), so each form differs.
 constexpr Discretisation kMass   = Discretisation::mass;
 constexpr Discretisation kVolume = Discretisation::volume;
@@ -495,8 +495,8 @@ TYPED_TEST(Conservation, MassMatchesNumberDensityWithEqualMasses) {
     }
 }
 
-// The full momentum dissipation uses the whole v_ij while the energy term returns only ½ v_r²
-// (spec §7.4), so in 2D and 3D shear loses kinetic energy without heating: energy is exact in 1D only,
+// The full momentum dissipation uses the whole v_ij while the energy term returns only ½ v_r²,
+// so in 2D and 3D shear loses kinetic energy without heating: energy is exact in 1D only,
 // where v_ij = v_r r̂, or with α_v = 0.
 TYPED_TEST(Conservation, TheFullViscosityConservesEnergyIn1DOnly) {
     constexpr int D            = TypeParam::value;
@@ -576,7 +576,7 @@ TEST(Rates, APartIdOutsideThePartTablesIsAnError) {
     EXPECT_THROW(solver.computeRates(p), std::out_of_range);
 }
 
-// ---- The Newtonian viscous fluid (ticket 19) -------------------------------------------------------
+// ---- The Newtonian viscous fluid -------------------------------------------------------
 
 /// Part 0: IdealGas γ = 1.4, Newtonian of viscosity mu. Part 1: StiffenedGas γ = 2, p∞ = 0.2, Newtonian.
 template <int D>

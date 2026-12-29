@@ -25,7 +25,7 @@ sphiros
 ├── ci/                           # CI helper scripts (GPU tests, dependency installs)
 ├── cmake/                        # CMake modules (dependencies, Kokkos checks, coverage, forbidden includes)
 ├── config/                       # Spack environments (dev, CI, CUDA, HIP, Kokkos Tools) and the PDI recipe overlay
-├── docs/                         # Sphinx + Doxygen documentation, ADRs, coding standards
+├── docs/                         # Sphinx + Doxygen documentation, coding standards
 ├── examples/                     # Input files
 │   ├── sod.yaml                  # Sod shock tube (1D)
 │   ├── sedov_2d.yaml             # Sedov–Taylor blast wave (2D, quarter domain)

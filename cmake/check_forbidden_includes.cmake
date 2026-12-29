@@ -1,4 +1,4 @@
-# Source scan for DEV-07 and the module dependency rules (spec §2). Runs as the sphiros_check_includes
+# Source scan for DEV-07 and the module dependency rules. Runs as the sphiros_check_includes
 # build step (src/CMakeLists.txt), so a violation stops the build; tests/standards checks the scan itself.
 #   cmake -DSRC_DIR=<path to src> -P cmake/check_forbidden_includes.cmake
 # Target links already forbid these dependencies, but a Spack view puts every header on one include
@@ -26,7 +26,7 @@ foreach(rel IN LISTS _files)
     elseif(NOT module STREQUAL "neighbour_search" AND inc MATCHES "^ArborX")
       set(rule "DEV-07: only neighbour_search includes ArborX")
     elseif(module IN_LIST _device_modules AND inc MATCHES "^(io|input)/")
-      set(rule "spec §2: no device-side module includes io or input")
+      set(rule "no device-side module includes io or input")
     endif()
     if(rule)
       list(APPEND _violations "src/${rel}: #include ${inc}  (${rule})")

@@ -1,4 +1,4 @@
-// Per-point behaviour of each EOS type (spec §4.1). Expected values are worked by hand for the ideal and
+// Per-point behaviour of each EOS type. Expected values are worked by hand for the ideal and
 // stiffened gases; for the others they are printed by tests/validation/eos_models.py, whose sound speed
 // comes from the thermodynamic identity by complex-step derivatives, not from the formulas tested here.
 #include <gtest/gtest.h>

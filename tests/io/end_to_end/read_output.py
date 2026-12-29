@@ -1,4 +1,4 @@
-"""Reads the output of small_tube.yaml back with h5py (build ticket 10 acceptance): the .series index;
+"""Reads the output of small_tube.yaml back with h5py: the .series index;
 in every file the sizes, the per-piece cells, the global ids, and fields that must agree at one tⁿ
 (p from the EOS and h from ρ, each computed at the same evaluation); and the t = 0 file against the
 input lattice."""

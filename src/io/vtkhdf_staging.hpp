@@ -1,5 +1,5 @@
 /// \file
-/// Host staging for VTKHDF output (spec §11, ADR 0007), temporary until PDI reads Kokkos Views:
+/// Host staging for VTKHDF output, temporary until PDI reads Kokkos Views:
 /// persistent host mirrors, one per field, regrown with the store's capacity; a synchronous deep_copy;
 /// a reorder of the Owned rows from the device layout to row-major; vectors padded to 3 components,
 /// symmetric tensors to 6 (VTK order xx, yy, zz, xy, yz, xz) and the full tensor to 9.

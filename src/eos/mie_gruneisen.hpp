@@ -1,5 +1,5 @@
 /// \file
-/// Mie–Grüneisen EOS with a cubic shock-velocity Hugoniot, in LS-DYNA's form (*EOS_GRUNEISEN, spec §4.1).
+/// Mie–Grüneisen EOS with a cubic shock-velocity Hugoniot, in LS-DYNA's form (*EOS_GRUNEISEN).
 #pragma once
 
 #include <Kokkos_MathematicalFunctions.hpp>

@@ -1,5 +1,5 @@
 /// \file
-/// Small per-point vector and tensor values for device code (spec §3): D-vectors, symmetric tensors in
+/// Small per-point vector and tensor values for device code: D-vectors, symmetric tensors in
 /// a fixed Voigt-like order, and the full D×D velocity gradient stored row-major.
 #pragma once
 

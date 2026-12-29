@@ -1,5 +1,5 @@
 /// \file
-/// What a validated input file describes (spec §10): the host-side result of input::parse. Every name
+/// What a validated input file describes: the host-side result of input::parse. Every name
 /// is resolved: EOS and material-model instances live in their TypeTables and Parts refer to them by
 /// (tag, slot); Parts are numbered densely in input order (`part_id`).
 #pragma once
@@ -22,7 +22,7 @@
 
 namespace sphiros::input {
 
-/// A start-up error in the input. The message names the file, the entry and the key (spec §10).
+/// A start-up error in the input. The message names the file, the entry and the key.
 class InputError : public std::runtime_error {
    public:
     using std::runtime_error::runtime_error;
@@ -44,7 +44,7 @@ struct PartInfo {
     TypeRef material_model;           ///< its material model instance in SimulationInput::material_models
 };
 
-/// One lattice region: Particles at the cell centres lo + (i + ½)·spacing of a box (spec §10).
+/// One lattice region: Particles at the cell centres lo + (i + ½)·spacing of a box.
 struct LatticeRegion {
     int part_id = -1;          ///< the Part of its Particles
     std::vector<Real> lo;      ///< the box's lower corner, D components
@@ -55,13 +55,13 @@ struct LatticeRegion {
     std::vector<Real> v;  ///< D components
 };
 
-/// A Part of a VTKHDF initial-Particle file (ADR 0010): its constant mass.
+/// A Part of a VTKHDF initial-Particle file: its constant mass.
 struct FilePart {
     int part_id = -1;  ///< the SPHIROS Part the file Part maps to
     Real mass   = 0;   ///< the mass of each of its Particles
 };
 
-/// A VTKHDF initial-Particle file (ADR 0010).
+/// A VTKHDF initial-Particle file.
 struct FileSource {
     std::string path;        ///< as written in the input, relative paths resolved against its directory
     std::string part_field;  ///< point-data array holding each Particle's file Part id
@@ -98,7 +98,7 @@ struct TimeIntegration {
     std::optional<Real> dt;   ///< exactly one of dt and cfl
     std::optional<Real> cfl;  ///< the CFL number of the variable time step
     std::optional<std::int64_t> max_steps;  ///< a step limit, if any
-    /// A dt below this (or NaN) stops the run with a checkpoint to debug from (user, 2026-12-25).
+    /// A dt below this (or NaN) stops the run with a checkpoint to debug from.
     Real dt_min = 1.0e-30;
 };
 

@@ -1,5 +1,5 @@
 /// \file
-/// Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ) (spec §4.1, §14).
+/// Stiffened gas EOS: p = (γ−1)ρu − γp∞, clamped below at pcutoff; c = √(γ(p+p∞)/ρ).
 #pragma once
 
 #include <Kokkos_MathematicalFunctions.hpp>

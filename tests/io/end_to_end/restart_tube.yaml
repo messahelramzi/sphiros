@@ -1,4 +1,4 @@
-# The restart end-to-end check (build ticket 13): a 1D shock tube of 100 + 50 Particles at a CFL dt,
+# The restart end-to-end check: a 1D shock tube of 100 + 50 Particles at a CFL dt,
 # output every 0.005 and a checkpoint every 10 steps. check_restart.py runs it whole, stopped and
 # restarted, and stopped by dt_min and restarted, and compares the output.
 simulation:       {name: restart_tube, dimension: 1, units: "SI"}

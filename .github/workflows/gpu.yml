@@ -1,4 +1,4 @@
-# GPU test suites on the self-hosted runner (spec §13). Never triggered by a plain pull_request:
+# GPU test suites on the self-hosted runner. Never triggered by a plain pull_request:
 # only a push to main, a manual dispatch, or a PR a maintainer labels `run-gpu`.
 # The runner must be registered as ephemeral (`./config.sh --ephemeral`) with labels
 # `self-hosted, linux, gpu`, hold no secrets, and provide an NVIDIA driver and CUDA >= 12.2.

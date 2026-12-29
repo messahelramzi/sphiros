@@ -2,16 +2,16 @@
  * @file sphiros.cpp
  * @brief Main entry point: sphiros <input.yaml> [--restart <checkpoint.vtkhdf>].
  *
- * Parses the command line and the input (spec §10), reads the initial-Particle file if any (ADR 0010),
+ * Parses the command line and the input, reads the initial-Particle file if any,
  * and runs the start-up dispatch to the instantiation for the input's dimension, kernel, discretisation
- * and integrator (spec §4). At a cold start rank 0 creates the initial Particles; with --restart every
- * rank reads a contiguous block of the checkpoint, on any rank count (spec §11, build ticket 13). The
- * one-time partition hands each rank an equal space-filling-curve block, which it sorts by (Part, cell)
- * (spec §3, §8). Then the time loop runs to end_time (spec §6.1), or resumes at the checkpoint's step,
+ * and integrator. At a cold start rank 0 creates the initial Particles; with --restart every
+ * rank reads a contiguous block of the checkpoint, on any rank count. The
+ * one-time partition hands each rank an equal space-filling-curve block, which it sorts by (Part, cell).
+ * Then the time loop runs to end_time, or resumes at the checkpoint's step,
  * writing VTKHDF output and checkpoints when the input has `output` and `checkpoint` sections.
  *
  * A dt below time_integration.dt_min (or NaN) stops the run: it writes a checkpoint of the state at
- * that step, to restart from and debug, and exits with an error naming it (user, 2026-12-25).
+ * that step, to restart from and debug, and exits with an error naming it.
  */
 #include <mpi.h>
 

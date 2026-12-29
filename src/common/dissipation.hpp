@@ -1,5 +1,5 @@
 /// \file
-/// Price/Zisis dissipation coefficients (spec §7.4): parsed by `input`, used by `spatial_solvers`.
+/// Price/Zisis dissipation coefficients: parsed by `input`, used by `spatial_solvers`.
 #pragma once
 
 #include <type_traits>
@@ -8,13 +8,13 @@
 
 namespace sphiros {
 
-/// The momentum dissipation's direction (spec §7.4): `radial` projects it on r̂_ij, α_v v_sig v_r r̂, so
+/// The momentum dissipation's direction: `radial` projects it on r̂_ij, α_v v_sig v_r r̂, so
 /// the ½ α_v v_sig v_r² heating returns exactly the kinetic energy it takes (total energy is conserved in
 /// every D); `full` uses the full v_ij, which loses the shear part in 2D and 3D. The
-/// two are identical in 1D. Default radial (user, 2026-12-25: Sedov 2D lost 24% of its energy).
+/// two are identical in 1D. Default radial (Sedov 2D lost 24% of its energy).
 enum class Viscosity { radial, full };
 
-/// The coefficients of the Price/Zisis artificial dissipation (spec §7.4): α sets each term's strength
+/// The coefficients of the Price/Zisis artificial dissipation: α sets each term's strength
 /// and β the weight of the compression in its signal velocity. Trivially copyable: captured by value.
 struct Dissipation {
     Real alpha_rho = 0.5;  ///< strength of the density diffusion (0 switches it off)

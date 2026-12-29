@@ -1,4 +1,4 @@
-// The MPI halo behind the ghost-refresh seam (spec §8, build ticket 12), run on 1, 2 and 4 ranks. Every
+// The MPI halo behind the ghost-refresh seam, run on 1, 2 and 4 ranks. Every
 // rank generates the same Particle cloud and keeps the Particles it owns; the expected ghost and pair
 // sets come from a brute force over the whole cloud and its mirror images, gathered on every rank:
 //
@@ -7,7 +7,7 @@
 //  - every Owned Particle's pairs (MPI ghosts, mirror ghosts of Owned and MPI ghosts, corner images)
 //    are those of the brute force;
 //  - halo point 2 brings Ω to every ghost, MPI and mirror alike;
-//  - with periodic axes (ticket 19), the same holds with the periodic images in the brute force: the
+//  - with periodic axes, the same holds with the periodic images in the brute force: the
 //    MPI halo brings the remote Particles the images need, on any rank count.
 #include <gtest/gtest.h>
 #include <mpi.h>

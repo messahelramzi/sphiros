@@ -1,4 +1,4 @@
-// The Driver's time loop (spec §6.1, build ticket 09) with hand-made rate evaluations: fixed dt and CFL
+// The Driver's time loop with hand-made rate evaluations: fixed dt and CFL
 // (dt_n from the evaluation at tⁿ, reduced over ranks), the end_time clamp, max_steps, and observers
 // that see every field at the same tⁿ.
 #include <gtest/gtest.h>
@@ -147,7 +147,7 @@ TEST(TimeLoop, ObserversSeeEveryFieldAtTheSameTime) {
     EXPECT_GT(seen, 3);
 }
 
-// ---- Restart (build ticket 13) ---------------------------------------------------------------------
+// ---- Restart ---------------------------------------------------------------------
 
 /// Rates that depend on the state (ρ' = −ρ, u' = ρ, v' = −x), and a CFL bound that does too, so a
 /// resume that evaluated again or chose dt from anything but the saved bound would drift.

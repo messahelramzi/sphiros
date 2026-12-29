@@ -1,4 +1,4 @@
-// The Newtonian viscous fluid (ticket 19): τ = 2μ(D − ⅓tr(D)I) with D the symmetric part of ∇v, the
+// The Newtonian viscous fluid: τ = 2μ(D − ⅓tr(D)I) with D the symmetric part of ∇v, the
 // kinematic viscosity μ/ρ for the viscous time step, and dispatch through the material-model table.
 // Expected values are worked by hand from the formula (non-symmetric ∇v with a non-zero trace).
 #include <gtest/gtest.h>

@@ -2,7 +2,7 @@
 /// The burn fraction of a detonation-products EOS (LS-DYNA's F₂, *MAT_HIGH_EXPLOSIVE_BURN): the
 /// pressure is scaled by F = clamp((1 − V)/(1 − V_CJ), 0, 1) with V = ρ₀/ρ the relative volume, so the
 /// explosive takes up pressure as it is compressed and is fully burnt at the Chapman–Jouguet volume. It is
-/// stateless: F follows the current density, and an expanding Particle unburns (spec §4.1; ticket 18).
+/// stateless: F follows the current density, and an expanding Particle unburns.
 #pragma once
 
 #include <Kokkos_Macros.hpp>

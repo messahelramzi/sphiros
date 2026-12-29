@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds SPHIROS for CUDA and runs the full test suite on the local GPU (spec §13). This is the
+# Builds SPHIROS for CUDA and runs the full test suite on the local GPU. This is the
 # documented way to run the GPU suites by hand until the self-hosted runner exists; the GPU workflow
 # (.github/workflows/gpu.yml) calls the same script.
 #

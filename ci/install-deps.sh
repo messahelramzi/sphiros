@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the pinned source dependencies (spec §13) for one Kokkos backend into a prefix.
+# Builds the pinned source dependencies for one Kokkos backend into a prefix.
 # Used by the CUDA, HIP and SYCL compile-only CI jobs and the self-hosted GPU job; the OpenMP job uses
 # the Spack environment config/spack-ghci.yaml instead.
 #
@@ -14,7 +14,7 @@ set -euo pipefail
 backend=${1:?backend: openmp|cuda|hip|sycl}
 prefix=$(realpath -m "${2:?prefix}")
 
-# Pinned set A (spec §13). Change here and in config/spack-ghci.yaml together.
+# Pinned set A. Change here and in config/spack-ghci.yaml together.
 KOKKOS_VERSION=5.3.1
 ARBORX_VERSION=v2.1
 PDI_VERSION=1.13.0

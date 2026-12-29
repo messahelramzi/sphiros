@@ -1,6 +1,6 @@
-// The density initialiser (spec §7.5, build ticket 11) against a host oracle that solves the same
+// The density initialiser against a host oracle that solves the same
 // equations another way: every Particle and every mirror image summed by brute force, and h found by
-// bisection instead of Newton. The sum's mass factor follows the discretisation (ticket 17): m_i for
+// bisection instead of Newton. The sum's mass factor follows the discretisation: m_i for
 // number_density, m_j for mass and volume. Also: p is kept, the Shepard filter, and non-convergence is
 // an error.
 #include <gtest/gtest.h>

@@ -1,4 +1,4 @@
-# Build-rule tests (spec §2, §13; docs/standards/device-code.md).
+# Build-rule tests (docs/standards/device-code.md).
 # The DEV-07 scan over the real src/ runs as the sphiros_check_includes build step (src/CMakeLists.txt);
 # these tests check that the scan itself rejects what it must.
 

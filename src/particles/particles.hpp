@@ -1,5 +1,5 @@
 /// \file
-/// The single struct-of-arrays Particle store (spec §3, ADR 0003).
+/// The single struct-of-arrays Particle store.
 #pragma once
 
 #include <Kokkos_Core.hpp>
@@ -240,7 +240,7 @@ class Particles : public ParticleFields<D> {
     const ViewOf<Id>& field() const { return fieldOf<Id>(*this); }
 
     /// Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not
-    /// (allocated(descriptor.group) tells which). The host-side descriptor list of spec §3.
+    /// (allocated(descriptor.group) tells which). The host-side descriptor list.
     template <class F>
     void forEachField(F&& f) { visitAll(*this, f, std::make_index_sequence<kFieldCount>{}); }
     /// forEachField on a const store.

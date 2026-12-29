@@ -1,4 +1,4 @@
-"""The 2D viscous validation cases (ticket 19), Navier–Stokes with a Newtonian fluid, each on a ladder of
+"""The 2D viscous validation cases, Navier–Stokes with a Newtonian fluid, each on a ladder of
 linear resolutions n (Particles per unit length) with an exact solution of the incompressible equations:
 
   - shear_layer: v_x = ±v₀ on either side of y = 0, periodic in x on [0, 0.4], slip walls at y = ±0.5;

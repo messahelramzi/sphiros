@@ -1,4 +1,4 @@
-"""Exact Riemann solver for any EOS of eos_models.py (spec §12, build ticket 18).
+"""Exact Riemann solver for any EOS of eos_models.py.
 
 Each side K is a state (ρ_K, v_K, e_K) of its own model. The star pressure p* solves
 f_L(p*) + f_R(p*) + v_R − v_L = 0, with f_K increasing in p:
@@ -7,7 +7,7 @@ f_L(p*) + f_R(p*) + v_R − v_L = 0, with f_K increasing in p:
   - rarefaction (p < p_K): the isentrope de/dρ = p/ρ² from (ρ_K, e_K), integrated by RK4 in ln ρ with
     cubic Hermite interpolation between nodes (both derivatives are known exactly); f_K = ∫_{ρ_K}^{ρ} c/ρ dρ.
 Inside a fan, v ∓ ∫ c/ρ dρ is constant and the characteristic v ∓ c passes through x/t (Toro, "Riemann
-Solvers and Numerical Methods for Fluid Dynamics", §4.5, with the general EOS of Menikoff & Plohr 1989).
+Solvers and Numerical Methods for Fluid Dynamics", with the general EOS of Menikoff & Plohr 1989).
 
 For a stiffened gas it reproduces riemann.py's closed form (test_riemann_eos.py). Vacuum is not handled.
 """

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Reference values for tests/spatial_solvers/rates.cpp (TwoParticles*): run with python3.
-# An independent transcription of spec §7.1-7.4 (the three discretisations, §4.4) for two Particles with the cubic spline, eta = 1.2,
-# IdealGas gamma = 1.4 and the default Price/Zisis coefficients. viscosity = 'radial' (the default, spec §7.4)
+# An independent transcription of the rate equations (docs/theory/equations.rst; the three discretisations) for two Particles with the cubic spline, eta = 1.2,
+# IdealGas gamma = 1.4 and the default Price/Zisis coefficients. viscosity = 'radial' (the default)
 # projects the momentum dissipation on r_ij, v_r r^; 'full' uses the full v_ij.
 from math import sqrt, pi
 

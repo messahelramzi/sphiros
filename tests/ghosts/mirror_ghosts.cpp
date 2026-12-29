@@ -1,4 +1,4 @@
-// The ghost-refresh seam with the mirror provider on one rank (spec §8, build ticket 07). Expected
+// The ghost-refresh seam with the mirror provider on one rank. Expected
 // ghosts are hand-worked literals: reflected positions, slip (normal velocity reflected) and stick
 // (v_g = −v) velocities, corner/edge/vertex images as successive reflections in orthogonal planes
 // (in 2D, the point reflection through the corner), carried fields copied from the source, s and
@@ -327,7 +327,7 @@ TEST(MirrorGhosts, PlanesNeitherOrthogonalNorParallelAreRejected) {
     EXPECT_THROW(GhostRefresh<2>({{{0, 0}, {-2, 0}, MirrorType::slip}}), std::invalid_argument);  // not unit
 }
 
-// A moving stick wall (ticket 19): its ghost's velocity is 2v_w − v, a no-slip wall moving at v_w.
+// A moving stick wall: its ghost's velocity is 2v_w − v, a no-slip wall moving at v_w.
 // Plane y = 1 moves at (0.5, 0); the parallel wall y = 0 is fixed (v' = −v).
 TEST(MirrorGhosts, AMovingStickWallGivesTwiceItsVelocityMinusV) {
     Particles<2> p = makeParticles<2>({{{0.3, 0.95}, {1, 2}, 0.1}, {{0.6, 0.05}, {3, 4}, 0.1}});

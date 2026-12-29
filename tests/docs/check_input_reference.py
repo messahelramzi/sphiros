@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""The input reference (docs/user/input.rst) documents every key the parser accepts, and only those
-(build ticket 16).
+"""The input reference (docs/user/input.rst) documents every key the parser accepts, and only those.
 
 Usage: check_input_reference.py <repository root>
 

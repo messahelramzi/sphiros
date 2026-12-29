@@ -1,4 +1,4 @@
-// io::readVTKHDF (ADR 0010): every piece of a VTKHDF UnstructuredGrid, in file order, with every
+// io::readVTKHDF: every piece of a VTKHDF UnstructuredGrid, in file order, with every
 // point-data array as doubles; and the whole path from a YAML `particles.file` entry to Particles.
 #include <gtest/gtest.h>
 

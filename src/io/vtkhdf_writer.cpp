@@ -1,6 +1,5 @@
 /// \file
-/// VTKHDF output: the HDF5 skeleton on rank 0, then the per-point datasets through PDI decl_hdf5
-/// (spec §11, ADR 0007).
+/// VTKHDF output: the HDF5 skeleton on rank 0, then the per-point datasets through PDI decl_hdf5.
 #include "io/vtkhdf_writer.hpp"
 
 #include <hdf5.h>

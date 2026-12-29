@@ -1,4 +1,4 @@
-"""The restart acceptance of build tickets 13 and 15, end to end with the sphiros binary and h5py.
+"""The restart acceptance, end to end with the sphiros binary and h5py.
 
 Usage: check_restart.py <sphiros> <mpiexec> <ranks before> <ranks after> <work dir> [<case>]
 
@@ -13,8 +13,8 @@ three ways in <work dir>:
   dt_min   on <ranks before> with a dt_min the run soon meets: it must fail, naming the checkpoint it
            wrote; then --restart from that checkpoint on <ranks after> with the default dt_min.
 Both must give the reference's files and series. In 1D, bit for bit on any rank counts: a restart
-re-partitions and re-sorts the Particles (user, 2026-12-25), but in 1D the order of the neighbour sums
-does not change with them (as for ticket 12's rank-count independence). In 2D and 3D (user, 2026-12-25):
+re-partitions and re-sorts the Particles, but in 1D the order of the neighbour sums
+does not change with them (as for the rank-count independence of a run). In 2D and 3D:
 bit for bit on the same rank count; on another, within a relative ROUND_OFF of each array's largest
 magnitude (and the series times within ROUND_OFF), since the pair sums change order with the partition.
 Measured: at most 6e-16 in 2D, 4e-15 in 3D, as much as an uninterrupted run on another rank count; any

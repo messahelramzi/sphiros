@@ -1,4 +1,4 @@
-# 2D Sedov–Taylor blast wave, cylindrical (spec §12; validated as sedov_2d in docs/validation/two_d).
+# 2D Sedov–Taylor blast wave, cylindrical (validated as sedov_2d in docs/validation/two_d).
 # A point explosion of energy E = 1 (for the whole plane) in a cold gas, ρ₀ = 1, p₀ = 1e-5, γ = 1.4.
 # By symmetry only the quarter [0, 1]² is modelled: slip planes at x = 0 and y = 0 are the symmetry
 # axes, those at x = 1 and y = 1 are walls the shock does not reach by t = 0.25 (it is at r ≈ 0.50).

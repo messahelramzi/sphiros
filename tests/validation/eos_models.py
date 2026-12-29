@@ -1,4 +1,4 @@
-"""Reference EOS models (spec §4.1, build ticket 18), independent of the C++ ones in src/eos.
+"""Reference EOS models, independent of the C++ ones in src/eos.
 
 Each model gives the pressure p(ρ, e) from its formula and nothing else: the speed of sound comes from
 the thermodynamic identity c² = ∂p/∂ρ|_e + (p/ρ²) ∂p/∂e|_ρ, with both derivatives taken by complex step
@@ -197,7 +197,7 @@ WATER_RHOV = ((-2.02957, 2 / 6), (-2.68781, 4 / 6), (-5.38107, 8 / 6), (-17.3151
 
 @dataclass(frozen=True)
 class WaterPhaseChange(Model):
-    """Water as liquid, liquid–vapour mixture at saturation, or vapour (build ticket 20), SI units.
+    """Water as liquid, liquid–vapour mixture at saturation, or vapour, SI units.
 
     T solves the energy balance e = (1 − y) e_l(T) + y e_v(T), with e_l = C_l(T − T₀) + e_l0,
     e_v = C_v(T − T₀) + e_l0 + L_v, the void fraction α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) and the

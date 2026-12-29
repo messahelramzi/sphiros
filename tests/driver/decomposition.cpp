@@ -1,4 +1,4 @@
-// The one-time partition (spec §3, §8, build tickets 12 and 13), on 1, 2, 3 and 4 ranks: rank 0 holds
+// The one-time partition, on 1, 2, 3 and 4 ranks: rank 0 holds
 // every Particle (a cold start) or every rank holds some (a restart); afterwards each rank holds one
 // block of a space-filling-curve order, the block sizes differ by at most one, every Particle is on
 // exactly one rank, and every field arrives with its Particle.
@@ -226,7 +226,7 @@ Particles<D> spreadParticles(std::size_t n, const std::function<sphiros::Vec<D>(
 }
 
 TEST(Decomposition, ParticlesSpreadOverTheRanksEndInTheBlocksOfTheRootPartition) {
-    // A restart (ticket 13): every rank reads a block of the checkpoint, and the partition must give
+    // A restart: every rank reads a block of the checkpoint, and the partition must give
     // the blocks a cold start from one rank would. In 1D the store order of each block is checked too.
     const std::size_t n = 101;
     const auto position = [](std::int64_t g) { return sphiros::Vec<1>{std::sin(0.1 * g) + 0.002 * g}; };

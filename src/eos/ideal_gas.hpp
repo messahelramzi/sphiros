@@ -1,5 +1,5 @@
 /// \file
-/// Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ) (spec §4.1).
+/// Ideal gas EOS: p = (γ−1)ρu, clamped below at pcutoff; c = √(γp/ρ).
 #pragma once
 
 #include <Kokkos_MathematicalFunctions.hpp>

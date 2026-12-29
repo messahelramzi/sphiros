@@ -1,5 +1,5 @@
 /// \file
-/// O(N²) neighbour search behind the same seam as BVHSearch (spec §4.6, §5): the test reference and a
+/// O(N²) neighbour search behind the same seam as BVHSearch: the test reference and a
 /// fallback for tiny problems. Each Owned Particle checks every Particle, Owned and Ghost.
 #pragma once
 
@@ -41,7 +41,7 @@ struct BruteForcePairs {
 template <int D>
 class BruteForceSearch {
    public:
-    /// Records the Particles' positions and supports κh. Call after h is updated (spec §5); like
+    /// Records the Particles' positions and supports κh. Call after h is updated; like
     /// BVHSearch it keeps the x and h Views, so rebuild after ensureCapacity or a permutation.
     void build(const Particles<D>& particles, Real kappa) {
         const ProfilingRegion region("sphiros::BruteForceSearch::build");

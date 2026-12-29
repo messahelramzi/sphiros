@@ -1,4 +1,4 @@
-# The 2D restart end-to-end check (build ticket 15): planar Sod on the strip [0, 1] × [0, 0.1], 50 × 5
+# The 2D restart end-to-end check: planar Sod on the strip [0, 1] × [0, 0.1], 50 × 5
 # Particles, slip mirror planes on all four sides (the corner ghosts are exercised), output every 0.01,
 # a checkpoint every 10 steps. check_restart.py runs it whole, stopped and restarted, and stopped by
 # dt_min and restarted, and compares the output.

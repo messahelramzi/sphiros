@@ -1,5 +1,5 @@
 /// \file
-/// VTKHDF UnstructuredGrid output (spec §11, ADR 0007): one file per output step, one VTK_VERTEX cell per
+/// VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per
 /// Particle, one piece per rank (empty pieces allowed).
 ///
 ///  1. Rank 0 writes the skeleton with the HDF5 C API: the VTKHDF group, its Type/Version string
@@ -52,14 +52,14 @@ struct Piece {
     std::vector<PointArray> arrays;             ///< the selected point-data arrays
 };
 
-/// The point-data components VTKHDF stores for a real field of the given kind, after padding (spec §11):
+/// The point-data components VTKHDF stores for a real field of the given kind, after padding:
 /// a vector 3, a symmetric tensor 6, the full tensor 9, a scalar 1.
 constexpr int paddedComponents(FieldKind kind) {
     return kind == FieldKind::Vector ? 3 : kind == FieldKind::SymTensor ? 6 : kind == FieldKind::Tensor ? 9 : 1;
 }
 
 /// What the file records about the step: TimeValue, Step and the Units attribute, plus any further
-/// FieldData scalars (a checkpoint's clock, spec §11).
+/// FieldData scalars (a checkpoint's clock).
 struct StepInfo {
     double time       = 0;  ///< TimeValue
     std::int64_t step = 0;  ///< Step

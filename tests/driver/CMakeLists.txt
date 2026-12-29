@@ -16,7 +16,7 @@ target_link_libraries(output_observer PRIVATE sphiros_mpi_gtest_main SPHIROS::dr
 gtest_discover_tests(output_observer)
 add_test(NAME output_observer_2_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 2 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:output_observer>)
 
-# The one-time partition on 1 to 4 ranks (ticket 12).
+# The one-time partition on 1 to 4 ranks.
 add_executable(decomposition decomposition.cpp)
 target_link_libraries(decomposition PRIVATE sphiros_mpi_gtest_main SPHIROS::driver)
 foreach(n 1 2 3 4)
@@ -24,7 +24,7 @@ foreach(n 1 2 3 4)
   set_tests_properties(decomposition_${n}_ranks PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=1;OMP_PROC_BIND=false" PROCESSORS ${n} TIMEOUT 300)
 endforeach()
 
-# Checkpoints (ticket 13): the round trip, any rank count reading its blocks, the observer.
+# Checkpoints: the round trip, any rank count reading its blocks, the observer.
 add_executable(checkpoint checkpoint.cpp)
 target_link_libraries(checkpoint PRIVATE sphiros_mpi_gtest_main SPHIROS::driver)
 foreach(n 1 2)

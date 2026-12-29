@@ -1,4 +1,4 @@
-# 1D explosive against water (validation case 05, spec §12; build ticket 18), in g, cm and s: pressures
+# 1D explosive against water (validation case 05), in g, cm and s: pressures
 # in dyn/cm² (1 Mbar = 1e12 dyn/cm²), energies in erg/g.
 # Left, 0 to 200 cm: TNT detonation products (JWL), ρ = 1.63 at u = 4.2181595e10, so p = 7.775e10.
 # Right, 200 to 400 cm: water (Tait) at rest, ρ = 1, p = A = 1e6; Tait is barotropic, so u is not used

@@ -1,4 +1,4 @@
-# The documentation (build ticket 16): Doxygen of src/ (XML for the API pages, and the complete
+# The documentation: Doxygen of src/ (XML for the API pages, and the complete
 # standalone C++ reference in HTML), then Sphinx with Breathe and MyST, warnings as errors. Targets:
 #   doc       HTML in <build>/docs/html (index.html), the Doxygen reference in its doxygen/, and the
 #             coverage report SPHIROS_COVERAGE_REPORT in its coverage/ when there is one (target
@@ -42,7 +42,7 @@ add_custom_target(doc
   COMMENT "Sphinx HTML in ${CMAKE_CURRENT_BINARY_DIR}/html, the Doxygen reference in its doxygen/"
   VERBATIM)
 add_dependencies(doc doc_doxygen)
-add_custom_target(docs DEPENDS doc)  # the ticket's name for it; CI uses doc
+add_custom_target(docs DEPENDS doc)  # an alias; CI uses doc
 
 find_program(SPHIROS_LATEXMK latexmk)
 if(SPHIROS_LATEXMK)

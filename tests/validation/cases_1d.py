@@ -1,4 +1,4 @@
-"""The 1D validation cases (spec §12, build tickets 11 and 18): six two-material Riemann problems (air/air,
+"""The 1D validation cases: six two-material Riemann problems (air/air,
 water/water, water/air, and an explosive against air, Tait water and Grüneisen water) and
 examples/sod.yaml, each on a resolution ladder.
 
@@ -77,7 +77,7 @@ class Case1D:
 
     def yaml(self, refinement, prefix, conductivity_across_parts=True, summation=True, discretisation="number_density"):
         """The input file text for one rung of the ladder; summation: the initial density smoothing
-        (initial_density: {method: summation, shepard: true}), on by default (user, 2026-12-27)."""
+        (initial_density: {method: summation, shepard: true}), on by default."""
         if self.example:
             return self._example_yaml(refinement, prefix, conductivity_across_parts, summation, discretisation)
         eos, parts = [], []
@@ -212,7 +212,7 @@ CASES = {
         Region(0.0, 200.0, 1.7, None, EXPLOSIVE, 1.0, u=0.08 / 1.7),
         Region(200.0, 400.0, 1.0, None, WATER_GRUNEISEN, 1.0, u=0.0),
         end_time=350.0, cfl=0.3, units="g-cm-us"),
-    # Cavitation (build ticket 20): hot water at 550 K pulled apart at ±10 m/s. A liquid rarefaction to
+    # Cavitation: hot water at 550 K pulled apart at ±10 m/s. A liquid rarefaction to
     # p_sat, then a fan into the liquid–vapour mixture at the equilibrium sound speed (~40× slower), and
     # a cavity of void fraction ~0.2 at rest around x = 0. Measured in |x| ≤ 0.05, which the walls' own
     # waves (the water pushes into them) reach only after t = 0.95/c_l ≈ 5.2e-4.

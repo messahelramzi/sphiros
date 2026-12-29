@@ -1,4 +1,4 @@
-# Module targets and their dependency rules (spec §2). Dependencies point inward; no device-side
+# Module targets and their dependency rules. Dependencies point inward; no device-side
 # module links `io` or `input`; only `neighbour_search` links ArborX; `eos`, `kernels` and
 # `material_models` link neither yaml-cpp nor ArborX (DEV-07, also enforced by the
 # sphiros_check_includes build step below).
@@ -43,7 +43,7 @@ sphiros_add_module(spatial_solvers LINKS
   SPHIROS::particles SPHIROS::eos SPHIROS::material_models SPHIROS::kernels
   SPHIROS::neighbour_search SPHIROS::ghosts)
 
-# Sees only `particles` and the rate-evaluation interface (ADR 0001, ticket 16).
+# Sees only `particles` and the rate-evaluation interface.
 sphiros_add_module(time_integrators LINKS SPHIROS::particles)
 
 # Host-side modules.

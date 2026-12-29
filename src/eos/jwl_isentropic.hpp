@@ -1,6 +1,6 @@
 /// \file
 /// JWL along the Chapman–Jouguet isentrope: p = F·(A e^{−R₁V} + B e^{−R₂V} + C V^{−(1+ω)}), V = ρ₀/ρ, with
-/// an optional burn fraction F (spec §4.1).
+/// an optional burn fraction F.
 #pragma once
 
 #include <Kokkos_MathematicalFunctions.hpp>

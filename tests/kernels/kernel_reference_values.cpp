@@ -1,4 +1,4 @@
-// The kernels against reference implementations of their textbook formulas (spec §4.3): the
+// The kernels against reference implementations of their textbook formulas: the
 // untruncated Gaussian, W = π^{−D/2} / h^D · exp(−q²), and the cubic B-spline of Monaghan and Lattanzio
 // (1985), written piecewise with branches as they are usually published. Each returns W, the scalar F
 // of ∇W = F · dx and, for the Gaussian, ∂W/∂h. Intended differences, and only these:

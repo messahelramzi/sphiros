@@ -1,4 +1,4 @@
-// driver::dispatch (spec §4): the input's one-per-Simulation choices reach the matching template
+// driver::dispatch: the input's one-per-Simulation choices reach the matching template
 // instantiation, and a combination the build trimmed is a start-up error. Also the command line.
 #include <gtest/gtest.h>
 

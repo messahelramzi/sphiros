@@ -1,5 +1,5 @@
 /// \file
-/// Checkpoints (spec §11, ADR 0010, build ticket 13): VTKHDF files in the output layout, written through
+/// Checkpoints: VTKHDF files in the output layout, written through
 /// PDI, that a run restarts from exactly.
 ///
 ///  - Content, as float64 point data: every constant, evolved and cross-step field and the previous
@@ -8,8 +8,8 @@
 ///  - Written at the observe point, so the fields are those at tⁿ: f^{n−½}, f'ⁿ, fⁿ and xⁿ. The restart
 ///    then makes step n's update with no extra rate evaluation.
 ///  - Files `<prefix>_SSSSSSSS.vtkhdf`, SSSSSSSS the step. `every: {steps: n}` writes at steps n, 2n, …;
-///    `every: {time: τ}` at the first observation at or after each kτ. Checkpoints never shorten dt
-///    (user, 2026-12-25), so turning them on or off leaves the solution unchanged. Only the `keep` latest
+///    `every: {time: τ}` at the first observation at or after each kτ. Checkpoints never shorten dt,
+///    so turning them on or off leaves the solution unchanged. Only the `keep` latest
 ///    are kept.
 ///  - Read in two phases (the count, then the data), each rank a contiguous block of the file whatever
 ///    the rank count that wrote it; the one-time partition then redistributes the blocks.

@@ -1,4 +1,4 @@
-// Properties every kernel in the type list must have, for D = 1, 2, 3 (spec §4.3, DEV-05): exactly 0
+// Properties every kernel in the type list must have, for D = 1, 2, 3 (DEV-05): exactly 0
 // at and beyond κh, unit integral, ∂W/∂h and ∇W consistent with W, and ∇W(0) = 0.
 #include <gtest/gtest.h>
 

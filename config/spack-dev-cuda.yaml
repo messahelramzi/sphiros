@@ -63,7 +63,7 @@ spack:
   # %cxx=gcc@15.3.0: with CUDA the compiler preference above is not enough, and Spack 1.2.3 built every
   # package with the system GCC 15.2 (which the view excludes, so the view held only CUDA).
   - kokkos@git.5.3.1=5.3.1 cxxstd=20 +cuda cuda_arch=86 ~cuda_constexpr +wrapper +openmp +serial +hwloc +tuning %cxx=gcc@15.3.0
-  # SPHIROS's other dependencies (spec §13, the versions of config/spack-ghci.yaml; git versions where
+  # SPHIROS's other dependencies (the versions of config/spack-ghci.yaml; git versions where
   # Spack 1.2.3's recipes lack the release)
   - arborx@2.1 cxxstd=20 +cuda cuda_arch=86 +mpi
   - pdi@1.13.0 ~python ~fortran

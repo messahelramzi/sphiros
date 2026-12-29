@@ -1,6 +1,6 @@
-// Checkpoints (spec §11, build ticket 13): a checkpoint written by CheckpointWriter and read back by
+// Checkpoints: a checkpoint written by CheckpointWriter and read back by
 // readCheckpoint restores every checkpoint field and the clock bit for bit, each rank holding a
-// contiguous block of the file (any rank count), for D = 1, 2, 3 (ticket 15); the observer's naming,
+// contiguous block of the file (any rank count), for D = 1, 2, 3; the observer's naming,
 // timing and keep. Runs on 1 and 2 ranks.
 #include <gtest/gtest.h>
 

@@ -1,5 +1,5 @@
 /// \file
-/// Floating-point type of every field and formula, fixed at build time (ADR 0003).
+/// Floating-point type of every field and formula, fixed at build time.
 #pragma once
 
 namespace sphiros {

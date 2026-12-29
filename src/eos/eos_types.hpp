@@ -1,5 +1,5 @@
 /// \file
-/// The closed list of EOS types in this build (ADR 0004). To add a type: write its class, satisfying
+/// The closed list of EOS types in this build. To add a type: write its class, satisfying
 /// EOSType, and add it here. Its index in the list is its tag.
 #pragma once
 
@@ -76,7 +76,7 @@ KOKKOS_INLINE_FUNCTION PressureSound evalEOS(const EOSTable& table, TypeRef ref,
     return table.visit(ref, detail::EvalEOS{rho, u});
 }
 
-/// u with p = EOS(ρ, u) for the EOS instance `ref`: the density initialiser keeps p (spec §7.5). Where p
+/// u with p = EOS(ρ, u) for the EOS instance `ref`: the density initialiser keeps p. Where p
 /// does not depend on the energy, the current energy u is kept.
 KOKKOS_INLINE_FUNCTION Real energyFromPressure(const EOSTable& table, TypeRef ref, Real rho, Real p, Real u) {
     return table.visit(ref, detail::EnergyFromPressure{rho, p, u});

@@ -1,4 +1,4 @@
-// The water phase-change EOS (build ticket 20) per point. Expected values are printed by
+// The water phase-change EOS per point. Expected values are printed by
 // tests/validation/eos_models.py (WaterPhaseChange), an independent model: it solves T by bisection
 // and takes the liquid and vapour sound speeds from the thermodynamic identity by complex step.
 #include <gtest/gtest.h>

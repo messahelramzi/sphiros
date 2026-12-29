@@ -1,4 +1,4 @@
-"""Sphinx configuration of the SPHIROS documentation (build ticket 16).
+"""Sphinx configuration of the SPHIROS documentation.
 
 Built by the CMake target `doc` (docs/CMakeLists.txt), which runs Doxygen first and passes its XML
 directory as SPHIROS_DOXYGEN_XML. By hand, from the repository root:
@@ -43,9 +43,9 @@ imgmath_use_preview = True
 imgmath_font_size = 13
 imgmath_latex_preamble = r"\usepackage{amsmath}\usepackage{amssymb}\usepackage{bm}"
 
-# -- Markdown (ADRs, standards, glossary) --------------------------------------------------------------
+# -- Markdown (standards, glossary) --------------------------------------------------------------
 myst_heading_anchors = 3
-# The ADRs link to the design tickets in .scratch/, which are not part of the site.
+# CONTRIBUTING.md links to repository files (LICENSE, docs/standards/) that are not pages of the site.
 suppress_warnings = ["myst.xref_missing"]
 
 # -- API reference -----------------------------------------------------------------------------------------

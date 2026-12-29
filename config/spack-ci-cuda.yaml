@@ -1,5 +1,5 @@
 # The CUDA compile-only CI job (.github/workflows/ci-backends.yml): the pinned set A of
-# config/spack-ghci.yaml (spec §13), with Kokkos and ArborX on the CUDA backend. Change together.
+# config/spack-ghci.yaml, with Kokkos and ArborX on the CUDA backend. Change together.
 # CI installs it from the buildcache that messahelramzi/sphiros-ci-buildcache builds from this file.
 # Hosted runners have no GPU: CI builds SPHIROS and its tests, and runs nothing.
 spack:

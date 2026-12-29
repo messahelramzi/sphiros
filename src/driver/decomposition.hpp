@@ -1,14 +1,14 @@
 /// \file
-/// The one-time partition (spec §3, §8, ADR 0009): ownership is fixed, so this runs once, at start-up
+/// The one-time partition: ownership is fixed, so this runs once, at start-up
 /// and after a restart, never during the run.
 ///
 /// The Particles may start on any ranks: on rank 0 alone at a cold start, in contiguous blocks of the
-/// checkpoint after a restart (build ticket 13). They are ordered along a Morton (Z-order) curve over
+/// checkpoint after a restart. They are ordered along a Morton (Z-order) curve over
 /// their global bounding box, ties broken by (rank, store order), and the order is split into equal
 /// blocks: rank r gets the r-th block, the first N mod P ranks one Particle more. Only the keys go to
 /// rank 0, which sorts them and sends each Particle's place in the order back to its rank; then every
 /// allocated field goes with its Particle (MPI_Alltoallv, one message per field). From rank 0 alone this
-/// is the cold-start partition of ticket 12. The caller then sorts each rank's block by (Part, cell).
+/// is the cold-start partition. The caller then sorts each rank's block by (Part, cell).
 #pragma once
 
 #include <mpi.h>

@@ -21,7 +21,6 @@ CMakePresets.json
 *.lib
 
 # Generated documentation (Doxygen output under docs/)
-docs/adr/
 docs/html/
 docs/latex/
 

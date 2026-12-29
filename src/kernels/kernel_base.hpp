@@ -1,9 +1,9 @@
 /// \file
-/// The Kernel extension point (spec §4.3; ADR 0002): per-pair device functions only. No kernel type
+/// The Kernel extension point: per-pair device functions only. No kernel type
 /// launches a Kokkos kernel; the Spatial solver calls these from its pair callbacks (DEV-03).
 ///
 /// The dimension D is a template parameter of the functions, not of the type: the kernel is one choice
-/// per Simulation, and D is fixed by the Spatial solver instantiation (ADR 0005).
+/// per Simulation, and D is fixed by the Spatial solver instantiation.
 ///
 /// Conventions, for every kernel and every D:
 ///  - W(r, h) = σ_D / h^D · f(r/h), with ∫W dV = 1;
@@ -77,7 +77,7 @@ concept KernelInD = requires(const T& k, Real r, Real h) {
 
 }  // namespace detail
 
-/// Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05; ADR 0004). The Impl
+/// Requirements on every entry of the kernel type list (DEV-02, DEV-04, DEV-05). The Impl
 /// methods are checked directly, for D = 1, 2, 3; κ must be a positive compile-time constant.
 template <class T>
 concept KernelType = ExtensionType<T, KernelBase> && requires {

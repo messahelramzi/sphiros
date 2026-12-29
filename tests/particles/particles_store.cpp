@@ -1,4 +1,4 @@
-// Behaviour of the Particles<D> store (spec §3, ADR 0003), for D = 1, 2, 3.
+// Behaviour of the Particles<D> store, for D = 1, 2, 3.
 #include <gtest/gtest.h>
 
 #include <algorithm>
@@ -138,7 +138,7 @@ TYPED_TEST(ParticlesStore, GrowsByTheGrowthFactorOrToTheRequestWhicheverIsLarger
     EXPECT_EQ(particles.capacity(), 100u);
 }
 
-// Spec §3 field classes, in descriptor order. Written out here, not read from the code.
+// The field classes, in descriptor order. Written out here, not read from the code.
 const std::vector<std::string> kSpecFieldNames = {
     // constant
     "mass", "part_id", "global_id",
@@ -152,7 +152,7 @@ const std::vector<std::string> kSpecFieldNames = {
     // rates, kept across steps as Liu's previous rates (dsdt: evolved-stress group)
     "dvdt", "drhodt", "dudt", "dsdt"};
 
-// Component count per Particle that spec §3 gives each field shape, NSym(D) = 1, 3, 6.
+// Component count per Particle of each field shape, NSym(D) = 1, 3, 6.
 std::size_t specComponents(sphiros::FieldKind kind, int D, int n_hist_max) {
     using sphiros::FieldKind;
     const int nsym[] = {0, 1, 3, 6};
@@ -210,7 +210,7 @@ TYPED_TEST(ParticlesStore, RejectsCountsBeyondCapacityAndAPermutationOfTheWrongL
     EXPECT_THROW(particles.permute(perm), std::invalid_argument);
 }
 
-// The fields spec §3 puts in each optional group. Written out here, not read from the code.
+// The fields of each optional group. Written out here, not read from the code.
 const std::vector<std::string> kGradientGroup      = {"grad_v", "sigma_dev"};
 const std::vector<std::string> kEvolvedStressGroup = {"s", "history", "s_half", "dsdt"};
 const std::vector<std::string> kThermoGroup         = {"temperature", "void_fraction"};
@@ -277,7 +277,7 @@ TEST(FieldDescriptors, CarryTheSpecHaloPointsAndClasses) {
         ADD_FAILURE() << "no descriptor " << name;
         return sphiros::kFieldDescriptors[0];
     };
-    // Spec §3 table and §6.3 stages 3 and 6.
+    // The field table, and the halo points 1 and 2 of the rate evaluation.
     for (auto name : {"mass", "part_id", "global_id", "x", "v", "rho", "u", "s", "history", "h", "p", "c"})
         EXPECT_EQ(find(name).halo, HaloPoint::One) << name;
     for (auto name : {"omega", "grad_v"}) EXPECT_EQ(find(name).halo, HaloPoint::Two) << name;
@@ -291,12 +291,12 @@ TEST(FieldDescriptors, CarryTheSpecHaloPointsAndClasses) {
     EXPECT_EQ(find("omega").field_class, FieldClass::Derived);
     EXPECT_EQ(find("dudt").field_class, FieldClass::Rate);
 
-    // Checkpoints hold constant, evolved, cross-step fields and the previous rates (spec §3, §11).
+    // Checkpoints hold constant, evolved, cross-step fields and the previous rates.
     EXPECT_TRUE(sphiros::inCheckpoint(FieldClass::Rate));
     EXPECT_TRUE(sphiros::inCheckpoint(FieldClass::CrossStep));
     EXPECT_FALSE(sphiros::inCheckpoint(FieldClass::Derived));
 
-    // x, global id and part_id are always written (spec §11); the input's example fields are selectable.
+    // x, global id and part_id are always written; the input's example fields are selectable.
     for (auto name : {"x", "global_id", "part_id"})
         EXPECT_EQ(find(name).output, sphiros::OutputFlag::Always) << name;
     for (auto name : {"rho", "p", "u", "v", "h"})

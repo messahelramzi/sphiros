@@ -1,4 +1,4 @@
-// Periodic boundaries behind the ghost-refresh seam (ticket 19), on one rank. Expected ghosts are
+// Periodic boundaries behind the ghost-refresh seam, on one rank. Expected ghosts are
 // hand-worked literals:
 //  - a Particle within κh_max of a periodic face gets an image shifted by ±L along that axis, and
 //    corner images where two periodic axes meet; every field travels unchanged but x;

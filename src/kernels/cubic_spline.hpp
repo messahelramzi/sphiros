@@ -1,5 +1,5 @@
 /// \file
-/// Cubic B-spline kernel, κ = 2 (spec §4.3).
+/// Cubic B-spline kernel, κ = 2.
 ///
 /// The textbook form (Monaghan and Lattanzio 1985) is
 ///   W = fac · (2/3 − q² + q³/2) for q ≤ 1,  fac/6 · (2 − q)³ for 1 < q ≤ 2,

@@ -1,4 +1,4 @@
-"""Exact Riemann solver for two stiffened gases (spec §12, build ticket 11).
+"""Exact Riemann solver for two stiffened gases.
 
 Each side K has its own EOS p = (γ_K − 1) ρ e − γ_K p∞_K; p∞ = 0 is the ideal gas. With p̄ = p + p∞
 the stiffened gas behaves as an ideal gas in p̄ (Toro, "Riemann Solvers and Numerical Methods for Fluid

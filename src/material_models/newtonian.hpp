@@ -1,5 +1,5 @@
 /// \file
-/// Newtonian viscous fluid (ticket 19): σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v.
+/// Newtonian viscous fluid: σ = −pI + τ with τ = 2μ(D − ⅓tr(D)I), D the symmetric part of ∇v.
 /// The ⅓ holds in 1D and 2D too: those are planar 3D flows (∂/∂z = 0, w = 0). No bulk viscosity.
 #pragma once
 

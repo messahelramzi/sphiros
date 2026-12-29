@@ -1,5 +1,5 @@
 /// \file
-/// Remote symmetric neighbours through an ArborX DistributedTree (spec §8, ADR 0009): the send-list
+/// Remote symmetric neighbours through an ArborX DistributedTree: the send-list
 /// query of the MPI halo, built once per step at halo point 1.
 ///
 ///  - Leaves are the Owned Particles of every rank, Sphere{x_j, κh_j}, each valued by its (owner rank,

@@ -1,15 +1,15 @@
 Writing documentation
 =====================
 
-This documentation is Sphinx (reStructuredText, plus Markdown through MyST for the ADRs, the coding
+This documentation is Sphinx (reStructuredText, plus Markdown through MyST for the coding
 standard and the glossary), with the C++ reference from Doxygen, through Breathe and as Doxygen's own HTML. Build it with
 ``cmake --build build --target doc`` (:doc:`../user/install`); warnings are errors in both tools.
 
 ``docs/``
    ``conf.py``, the pages (``user/``, ``theory/``, ``validation/``, ``developer/``, ``api/``) and
    ``Doxyfile.in``, ``doxygen_mainpage.md`` (the Doxygen reference's front page) and
-   ``check_doc_coverage.py``. The ADRs (``docs/adr/``) and ``docs/standards/device-code.md`` are pages as they
-   stand; ``GLOSSARY.md`` and ``CONTRIBUTING.md`` are included from the repository root.
+   ``check_doc_coverage.py``. ``docs/standards/device-code.md`` is a page as it
+   stands; ``GLOSSARY.md`` and ``CONTRIBUTING.md`` are included from the repository root.
 
 ``docs/_ext/``
    Two extensions run when the build starts: ``sphiros_validation`` writes the validation tables and

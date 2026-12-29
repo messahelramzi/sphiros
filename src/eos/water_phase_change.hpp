@@ -1,5 +1,5 @@
 /// \file
-/// The water phase-change EOS (build ticket 20): liquid, liquid–vapour mixture at saturation, or vapour,
+/// The water phase-change EOS: liquid, liquid–vapour mixture at saturation, or vapour,
 /// with the saturation curves of water. Stateless: T is solved at every evaluation.
 #pragma once
 
@@ -48,7 +48,7 @@ KOKKOS_INLINE_FUNCTION Dual min1(Dual a) { return {Kokkos::min(a.v, Real(1)), a.
 
 }  // namespace detail
 
-/// Water as liquid, liquid–vapour mixture at saturation, or vapour (build ticket 20), SI units.
+/// Water as liquid, liquid–vapour mixture at saturation, or vapour, SI units.
 ///
 /// With θ = 1 − T/T_c, the saturation curves are the Oldenbourg polynomials
 /// ln(p_sat/p_c) = (T_c/T) Σ aᵢθ^mᵢ, ρ_l/ρ_c = 1 + Σ bᵢθ^nᵢ, ln(ρ_v/ρ_c) = Σ cᵢθ^kᵢ. The void fraction is
@@ -62,7 +62,7 @@ KOKKOS_INLINE_FUNCTION Dual min1(Dual a) { return {Kokkos::min(a.v, Real(1)), a.
 ///                    each phase's c² at its saturation state;
 ///   vapour  (α = 1): p = (γ_v − 1)ρC_v T, c² = γ_v p/ρ.
 /// Four differences from the reference Fortran code's model (Messahel & Zisis 2020, docs/references.rst),
-/// which it otherwise follows (user, 2026-12-28): its
+/// which it otherwise follows: its
 /// vapour pressure (γ_v − 1)ρu counts the latent heat and jumps ×5–6 from p_sat at the vapour boundary
 /// (here the jump is 0.1 % at 300 K, 15 % at 500 K, 31 % at 550 K: the ideal-gas vapour leaves the
 /// saturation curve as T rises); its Wood formula takes the mixture density for the phases'; its

@@ -7,7 +7,7 @@ target_link_libraries(vtkhdf_writer PRIVATE sphiros_mpi_gtest_main SPHIROS::io)
 gtest_discover_tests(vtkhdf_writer)
 add_test(NAME vtkhdf_writer_2_ranks COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 2 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:vtkhdf_writer>)
 
-# End to end (ticket 10 acceptance): sphiros runs small_tube.yaml and the examples, then h5py reads
+# End to end: sphiros runs small_tube.yaml and the examples, then h5py reads
 # the output back.
 # Needs a Python that imports h5py: set SPHIROS_TEST_PYTHON (and SPHIROS_TEST_PYTHONPATH if its
 # packages live elsewhere); without one the check is skipped.
@@ -35,7 +35,7 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   add_test(NAME sod_example_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sod_output.py ${run_dir}/out)
   set_tests_properties(sod_example_h5py PROPERTIES FIXTURES_REQUIRED sod_output)
-  # The output fields temperature and void_fraction of the water EOS (ticket 20).
+  # The output fields temperature and void_fraction of the water EOS.
   add_test(NAME water_thermo_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=${SPHIROS_TEST_THREADS}
            $<TARGET_FILE:sphiros> ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/water_thermo.yaml
            WORKING_DIRECTORY ${run_dir})
@@ -43,7 +43,7 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   add_test(NAME water_thermo_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_water_thermo.py ${run_dir}/water_thermo_out)
   set_tests_properties(water_thermo_h5py PROPERTIES FIXTURES_REQUIRED water_thermo_output)
-  # The same example on 4 ranks (ticket 12): one VTKHDF piece per rank, the same checks.
+  # The same example on 4 ranks: one VTKHDF piece per rank, the same checks.
   file(MAKE_DIRECTORY ${run_dir}/ranks_4)
   add_test(NAME sod_example_4_ranks_run COMMAND ${CMAKE_COMMAND} -E env OMP_PROC_BIND=false OMP_NUM_THREADS=${SPHIROS_TEST_THREADS}
            ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 ${MPIEXEC_PREFLAGS} $<TARGET_FILE:sphiros> ${PROJECT_SOURCE_DIR}/examples/sod.yaml
@@ -62,7 +62,7 @@ if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)
   add_test(NAME sedov_2d_example_h5py COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${SPHIROS_TEST_PYTHONPATH}
            ${SPHIROS_TEST_PYTHON} -P -s ${CMAKE_CURRENT_SOURCE_DIR}/end_to_end/check_sedov_output.py ${run_dir}/sedov_2d/out 4)
   set_tests_properties(sedov_2d_example_h5py PROPERTIES FIXTURES_REQUIRED sedov_2d_output LABELS slow)
-  # The example with the other two discretisations on 4 ranks (ticket 17): the same checks.
+  # The example with the other two discretisations on 4 ranks: the same checks.
   file(READ ${PROJECT_SOURCE_DIR}/examples/sod.yaml sod_text)
   foreach(disc mass volume)
     string(REPLACE "discretisation:  number_density" "discretisation:  ${disc}" disc_text "${sod_text}")
@@ -83,7 +83,7 @@ else()
   message(STATUS "SPHIROS: output end-to-end test skipped (set SPHIROS_TEST_PYTHON to a Python with h5py)")
 endif()
 
-# Restart end to end (tickets 13 and 15): stopped and restarted runs against an uninterrupted one, on the
+# Restart end to end: stopped and restarted runs against an uninterrupted one, on the
 # same and on other rank counts; bit for bit in 1D, and in 2D and 3D on the same rank count, to round-off
 # otherwise (check_restart.py). The 1D tests keep their names: restart_end_to_end_<before>_to_<after>_ranks.
 if(SPHIROS_TEST_PYTHON AND NOT sphiros_h5py_missing)

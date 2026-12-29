@@ -1,4 +1,4 @@
-// The start-up sort of the Owned Particles by (Part, space-filling-curve cell) (spec §3, ticket 09).
+// The start-up sort of the Owned Particles by (Part, space-filling-curve cell).
 #include <gtest/gtest.h>
 
 #include <Kokkos_Core.hpp>

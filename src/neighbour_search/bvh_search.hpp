@@ -1,5 +1,5 @@
 /// \file
-/// Exact symmetric SPH neighbours through an ArborX BVH (spec §5, ADR 0008), promoted from the
+/// Exact symmetric SPH neighbours through an ArborX BVH, promoted from the
 /// prototype on branch prototype/symmetric-neighbour-search.
 ///
 ///  - Leaves hold only a Particle index; an IndexableGetter gives Sphere{x_j, κh_j} over Owned + Ghost.
@@ -150,7 +150,7 @@ class BVHSearch {
 
    public:
     /// Builds the tree over Owned + Ghost Particles with leaf radii κh. Call once per step, after h is
-    /// updated, so leaf radii and queries use the same h (spec §5). The search keeps the Particles' x
+    /// updated, so leaf radii and queries use the same h. The search keeps the Particles' x
     /// and h Views: rebuild after any change to x or h, after ensureCapacity and after a permutation.
     /// Predicate sorting is left at ArborX's default; turning it off for (Part, cell)-sorted Particles
     /// is performance tuning.

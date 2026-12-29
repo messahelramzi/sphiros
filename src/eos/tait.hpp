@@ -1,5 +1,5 @@
 /// \file
-/// Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ) (spec §4.1).
+/// Tait EOS: p = B((ρ/ρ₀)^γ − 1) + A, clamped below at pcutoff; c = √(γB(ρ/ρ₀)^γ/ρ).
 #pragma once
 
 #include <Kokkos_MathematicalFunctions.hpp>

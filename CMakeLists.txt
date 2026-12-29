@@ -1,5 +1,5 @@
-# SPHIROS top-level build. Module layout and dependency rules: .scratch/sphiros-architecture/spec.md §2.
-# Version policy (spec §13): CMake declares minimums; CI builds the exact pinned set in config/spack-ghci.yaml.
+# SPHIROS top-level build. Module layout and dependency rules: src/CMakeLists.txt.
+# Version policy: CMake declares minimums; CI builds the exact pinned set in config/spack-ghci.yaml.
 cmake_minimum_required(VERSION 3.25.2) # 3.25.2: C++20 in the CUDA language (Kokkos 5)
 project(SPHIROS VERSION 0.1.0
         DESCRIPTION "Smoothed Particle Hydrodynamics for InteRactions On KokkoS"
@@ -12,10 +12,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 
 # --- Options -------------------------------------------------------------------------------------
-set(SPHIROS_DIMENSIONS "1;2;3" CACHE STRING "Spatial dimensions to instantiate (subset of 1;2;3), ADR 0005")
-set(SPHIROS_KERNELS "Gaussian;CubicSpline" CACHE STRING "Kernel types to instantiate, ADR 0004")
-set(SPHIROS_TYPE_CAPACITY 8 CACHE STRING "Instances per EOS / material-model type in one Simulation, ADR 0004")
-option(SPHIROS_ENABLE_GPU_AWARE_MPI "Pass device buffers directly to MPI in the halo exchange (ADR 0009)" OFF)
+set(SPHIROS_DIMENSIONS "1;2;3" CACHE STRING "Spatial dimensions to instantiate (subset of 1;2;3)")
+set(SPHIROS_KERNELS "Gaussian;CubicSpline" CACHE STRING "Kernel types to instantiate")
+set(SPHIROS_TYPE_CAPACITY 8 CACHE STRING "Instances per EOS / material-model type in one Simulation")
+option(SPHIROS_ENABLE_GPU_AWARE_MPI "Pass device buffers directly to MPI in the halo exchange" OFF)
 option(SPHIROS_ENABLE_TESTS "Build the C++ unit and integration tests" ON)
 option(SPHIROS_ENABLE_DOCS "Add the documentation targets doc (HTML) and doc_pdf (docs/CMakeLists.txt)" ON)
 option(SPHIROS_COVERAGE "Compile with --coverage (GCC) and add the target coverage (cmake/SPHirosCoverage.cmake)" OFF)
@@ -41,7 +41,7 @@ set(SPHIROS_COVERAGE_REPORT "${PROJECT_BINARY_DIR}/coverage/html" CACHE PATH
 include(SPHirosOptions)
 sphiros_validate_options()
 
-# --- Dependencies (minimum versions, spec §13) ---------------------------------------------------
+# --- Dependencies (minimum versions) ---------------------------------------------------
 include(SPHirosDependencies)
 
 # --- Coverage (SPHIROS_COVERAGE, GCC) ------------------------------------------------------------

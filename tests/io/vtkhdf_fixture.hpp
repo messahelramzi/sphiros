@@ -1,5 +1,5 @@
 // Test-only VTKHDF writer (serial HDF5 C API): a valid UnstructuredGrid of vertex cells, one piece per
-// PointCloud, written the way VTK and ParaView lay it out. The production writer is PDI (ticket 10).
+// PointCloud, written the way VTK and ParaView lay it out. The production writer is PDI.
 #pragma once
 
 #include <hdf5.h>

@@ -1,5 +1,5 @@
 /// \file
-/// The MPI halo provider of the ghost refresh (spec §8, ADR 0009): fixed ownership, send-lists from a
+/// The MPI halo provider of the ghost refresh: fixed ownership, send-lists from a
 /// DistributedTree once per step, both halo points over the same lists.
 ///
 ///  - Halo point 1: remoteNeighbours gives the (rank, index) of every remote Owned Particle this rank

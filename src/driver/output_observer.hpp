@@ -1,12 +1,12 @@
 /// \file
-/// The `output` observer (spec §10, §11): VTKHDF files `<prefix>_NNNNNN.vtkhdf`, numbered by output,
+/// The `output` observer: VTKHDF files `<prefix>_NNNNNN.vtkhdf`, numbered by output,
 /// and `<prefix>.vtkhdf.series`, ParaView's JSON file-series index (name and time per file), rewritten
 /// by rank 0 after each output.
 ///
 /// every.steps writes when step % steps == 0. every.time writes at t = k·every, k = 0, 1, …: the
-/// observer asks the time loop to land there exactly (user, 2026-12-24), so each file is at its time.
+/// observer asks the time loop to land there exactly, so each file is at its time.
 ///
-/// After a restart (build ticket 13) the numbering goes on from the outputs the run had made up to the
+/// After a restart the numbering goes on from the outputs the run had made up to the
 /// checkpoint's tⁿ (tⁿ included: it was observed before the checkpoint was written), and the series
 /// keeps the entries up to tⁿ from the existing index, dropping any of a later, abandoned run.
 #pragma once

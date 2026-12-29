@@ -1,5 +1,5 @@
 /// \file
-/// Requirements shared by every extension-type family (ADR 0004; DEV-02): trivially copyable (captured
+/// Requirements shared by every extension-type family (DEV-02): trivially copyable (captured
 /// by value), derived from its CRTP base, a `name` and named scalar `params`, and constructible from
 /// the parameter values in declaration order.
 #pragma once

@@ -1,8 +1,8 @@
 /// \file
 /// Per-type, fixed-capacity instance tables for the mixed-per-Particle families (EOS, material model),
-/// captured by value into kernels (ADR 0002, ADR 0004). A TypeRef (tag, slot) names one instance; device
+/// captured by value into kernels. A TypeRef (tag, slot) names one instance; device
 /// code selects it with the tag through a fold over the list's indices: one `tag == I` branch per type,
-/// the "tag + switch" of ADR 0002 written without a hand-maintained switch.
+/// the "tag + switch" dispatch written without a hand-maintained switch.
 #pragma once
 
 #include <Kokkos_Array.hpp>
@@ -52,7 +52,7 @@ class TypeTableImpl<TypeList<Ts...>, Capacity, std::index_sequence<Is...>> : Typ
     static constexpr int kCapacity = Capacity;  ///< the instances each type may hold
 
     /// Adds an instance and returns its (tag, slot). Host only. Throws, naming the type and the limit,
-    /// when the type already holds Capacity instances (a start-up error, ADR 0004).
+    /// when the type already holds Capacity instances (a start-up error).
     template <class T>
     TypeRef add(const T& instance) {
         constexpr int tag = kTagOf<List, T>;
@@ -78,7 +78,7 @@ class TypeTableImpl<TypeList<Ts...>, Capacity, std::index_sequence<Is...>> : Typ
     }
 
     /// f(instance) for the instance ref names. Every f(T) must return the same type R. Input validation
-    /// guarantees a known tag (ADR 0004); a Kokkos debug build aborts on an unknown one, a release build
+    /// guarantees a known tag; a Kokkos debug build aborts on an unknown one, a release build
     /// returns R{}. The fold expands to one branch per type: no virtuals, function pointers or tuples.
     template <class F>
     KOKKOS_FUNCTION auto visit(TypeRef ref, const F& f) const {

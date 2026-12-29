@@ -1,5 +1,5 @@
 /// \file
-/// Strict YAML parsing of the input schema (spec §10; ADR 0004, ADR 0010). Unknown keys, missing required
+/// Strict YAML parsing of the input schema. Unknown keys, missing required
 /// keys, unknown type names and dangling references are errors naming the file, the entry and the key.
 /// Extension types are parsed generically from their `name` and `params` declarations.
 #include <yaml-cpp/yaml.h>
@@ -400,7 +400,7 @@ FileSource Parser::parseFile(const YAML::Node& n, const std::string& entry) cons
         checkKeys(kv.second, sub, {"part", "mass"});
         if (f.part_map.count(id)) fail(entry + ".part_map", std::to_string(id), "duplicate file Part id");
         const FilePart fp{partId(kv.second, sub, "part"), positive(kv.second, sub, "mass")};
-        for (const auto& [other_id, other] : f.part_map)  // the mass is constant per Part (ADR 0010)
+        for (const auto& [other_id, other] : f.part_map)  // the mass is constant per Part
             if (other.part_id == fp.part_id && other.mass != fp.mass)
                 fail(sub, "mass", "differs from the mass of file id " + std::to_string(other_id) + " for the same Part");
         f.part_map[id] = fp;
@@ -528,7 +528,7 @@ void Parser::parseBoundaries(const YAML::Node& root, SimulationInput& s) const {
         for (const PeriodicAxis& a : s.periodic)
             if (std::abs(plane.normal[a.axis]) > 1e-12)
                 fail(e, "normal", std::string("crosses the periodic axis ") + kAxis[a.axis]);
-        // Mirror images need pairwise orthogonal or parallel planes (spec §8); normals are unit here.
+        // Mirror images need pairwise orthogonal or parallel planes; normals are unit here.
         for (std::size_t j = 0; j < s.mirror_planes.size(); ++j) {
             Real c = 0;
             for (std::size_t k = 0; k < plane.normal.size(); ++k) c += plane.normal[k] * s.mirror_planes[j].normal[k];
@@ -568,7 +568,7 @@ void Parser::parseOutput(const YAML::Node& root, SimulationInput& s) const {
             out.fields.push_back(d->id);
         }
     } else {
-        // Default: every selectable evolved and derived field of the core group (spec §10).
+        // Default: every selectable evolved and derived field of the core group.
         for (const auto& fd : kFieldDescriptors)
             if ((fd.field_class == FieldClass::Evolved || fd.field_class == FieldClass::Derived) &&
                 fd.output == OutputFlag::Selectable && fd.group == FieldGroup::Core)

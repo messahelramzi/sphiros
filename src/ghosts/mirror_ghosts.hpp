@@ -1,5 +1,5 @@
 /// \file
-/// Mirror-plane boundary ghosts (spec §8, ADR 0009), the provider that runs after the MPI halo in the
+/// Mirror-plane boundary ghosts, the provider that runs after the MPI halo in the
 /// ghost refresh:
 ///
 ///  - Sources are every Particle already in the store (Owned, then MPI Ghosts). A source within κh_max
@@ -125,7 +125,7 @@ KOKKOS_INLINE_FUNCTION void reflectColumns(Tensor<D>& m, const Vec<D>& n, Real i
     }
 }
 
-/// Voigt-like index of the symmetric component (a, b), spec §3 order.
+/// Voigt-like index of the symmetric component (a, b), in the order of tensors.hpp.
 template <int D>
 KOKKOS_INLINE_FUNCTION int symIndex(int a, int b) {
     if constexpr (D == 1) {

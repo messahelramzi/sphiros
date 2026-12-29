@@ -1,4 +1,4 @@
-// VTKHDF output (spec §11, build ticket 10): Particles written through the staging, the HDF5 skeleton
+// VTKHDF output: Particles written through the staging, the HDF5 skeleton
 // and PDI decl_hdf5, then read back with the HDF5 C API and checked against the VTKHDF 2.0
 // UnstructuredGrid layout. Runs on 1 rank and on 2 ranks (rank 1 then holds an empty piece in one test).
 #include <gtest/gtest.h>

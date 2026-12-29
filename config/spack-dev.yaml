@@ -59,7 +59,7 @@ spack:
   - hdf5@1.14.6 +mpi +shared +cxx +fortran +hl
   - cmake@3.31.11
   - ninja@1.13.2
-  # SPHIROS's dependencies (spec §13, the versions of config/spack-ghci.yaml; git versions where
+  # SPHIROS's dependencies (the versions of config/spack-ghci.yaml; git versions where
   # Spack 1.2.3's recipes lack the release)
   - kokkos@git.5.3.1=5.3.1 cxxstd=20 +openmp
   - arborx@2.1 cxxstd=20 +openmp +mpi

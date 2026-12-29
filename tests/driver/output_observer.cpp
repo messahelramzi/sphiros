@@ -1,4 +1,4 @@
-// The output observer in the time loop (spec §10, §11, build ticket 10), with hand-made rates: which
+// The output observer in the time loop, with hand-made rates: which
 // steps write a file, the file names, the ParaView .series index, and every.time landing each file on
 // its time exactly.
 #include <gtest/gtest.h>
@@ -189,7 +189,7 @@ TEST(OutputObserver, TemperatureAndVoidFractionAreLeftOutWhenNoPartsEOSGivesThem
 }
 
 TEST(OutputObserver, AfterARestartFilesAreNumberedOnAndTheSeriesKeepsTheEarlierOnes) {
-    // A run to 0.25, then a restart from its final clock to 0.5 (ticket 13): the same files and series
+    // A run to 0.25, then a restart from its final clock to 0.5: the same files and series
     // as one run to 0.5. The series also lists a file of a later, abandoned run, which the restart drops.
     const std::string dir = freshDirectory("restart");
     sphiros::input::OutputConfig config;

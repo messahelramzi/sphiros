@@ -1,5 +1,5 @@
 /// \file
-/// Host-side field descriptors of the Particle store (spec §3, ADR 0003). They drive the halo
+/// Host-side field descriptors of the Particle store. They drive the halo
 /// exchange, output and restart, so none of those modules hard-codes field names.
 #pragma once
 
@@ -11,23 +11,23 @@
 
 namespace sphiros {
 
-/// Every field has exactly one class (spec §3).
+/// Every field has exactly one class.
 enum class FieldClass {
     Constant,   ///< m, part_id, global id: set once.
     Evolved,    ///< x, v, rho, u (+ s, history): advanced by the time integrator.
     CrossStep,  ///< Leapfrog half-step values, kept across steps, owned slots only.
     Derived,    ///< Recomputed every step from the evolved state.
     Rate,       ///< Time derivatives of the Owned Particles, kept as Liu's previous rates. Only dsdt is
-                ///< also written on ghost slots (spec §6.3 stage 7, read by pass B); it is never carried in a halo.
+                ///< also written on ghost slots (read by pass B); it is never carried in a halo.
 };
 
-/// Where the ghost refresh carries a field (spec §6.3 stages 3 and 6).
+/// Where the ghost refresh carries a field.
 enum class HaloPoint { None, One, Two };
 
-/// Whether output may write a field: Always (x, global id, part_id, spec §11), when selected, or never.
+/// Whether output may write a field: Always (x, global id, part_id), when selected, or never.
 enum class OutputFlag { Never, Selectable, Always };
 
-/// The optional groups are allocated for every Particle or for none (spec §3).
+/// The optional groups are allocated for every Particle or for none.
 enum class FieldGroup {
     Core,           ///< Always allocated.
     Gradient,       ///< grad_v, sigma_dev: when any Part's material model is not Inviscid.
@@ -68,7 +68,7 @@ struct FieldDescriptor {
     OutputFlag output;       ///< whether output may select it
 };
 
-/// Checkpoints hold every constant, evolved and cross-step field and the previous rates (spec §11).
+/// Checkpoints hold every constant, evolved and cross-step field and the previous rates.
 constexpr bool inCheckpoint(FieldClass field_class) { return field_class != FieldClass::Derived; }
 
 /// The number of fields.

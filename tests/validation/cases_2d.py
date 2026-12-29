@@ -1,4 +1,4 @@
-"""The 2D validation cases (spec §12, build ticket 14, user 2026-12-25), each on a ladder of linear
+"""The 2D validation cases, each on a ladder of linear
 resolutions (Particles per unit length along x), so their convergence orders compare with 1D's.
 
   - sod_2d: planar Sod (γ = 1.4, the states of examples/sod.yaml) on the strip [0, 1] × [0, 0.05], with
@@ -9,13 +9,13 @@ resolutions (Particles per unit length along x), so their convergence orders com
     and walls at x = 1 and y = 1 (no wave reaches them by t_end): ρ₀ = 1, p₀ = 1e-5, γ = 1.4, E = 1 for
     the whole plane. The quarter's E / 4 is the internal energy of its 2 × 2 corner Particles. At
     t_end = 0.25 the shock is at r ≈ 0.50. Exact: sedov.Sedov, radial velocity. Density diffusion is off
-    (alpha_rho: 0, user 2026-12-25): with the default 0.5 the interior pressure falls to an eighth of the
-    exact plateau at n = 100 and the pressure L1 grows with resolution (spec §12).
+    (alpha_rho: 0): with the default 0.5 the interior pressure falls to an eighth of the
+    exact plateau at n = 100 and the pressure L1 grows with resolution.
 
-Both run with the default, energy-conserving radial viscosity (spec §7.4) and with the initial density
-smoothing (initial_density: {method: summation, shepard: true}, user 2026-12-27): it keeps each
-Particle's pressure and recomputes u at the smoothed density. Planar Sod runs with each discretisation
-(build ticket 17): its masses differ across the contact, where the three differ.
+Both run with the default, energy-conserving radial viscosity and with the initial density
+smoothing (initial_density: {method: summation, shepard: true}): it keeps each
+Particle's pressure and recomputes u at the smoothed density. Planar Sod runs with each discretisation:
+its masses differ across the contact, where the three differ.
 """
 from dataclasses import dataclass
 from functools import cached_property

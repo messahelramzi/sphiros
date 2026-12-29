@@ -1,4 +1,4 @@
-# Compile-only builds for the GPU backends on every PR (spec §13). The OpenMP build, tests, docs and
+# Compile-only builds for the GPU backends on every PR. The OpenMP build, tests, docs and
 # coverage run in deploy.yml through the Spack environment config/spack-ghci.yaml.
 #
 # Each backend has its Spack environment, config/spack-ci-cuda.yaml and config/spack-ci-hip.yaml. As in

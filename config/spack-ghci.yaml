@@ -1,4 +1,4 @@
-# Pinned set A (spec §13, ticket *Toolchain and dependency pins*). Change together with ci/install-deps.sh.
+# Pinned set A. Change together with ci/install-deps.sh.
 # Only what SPHIROS builds, tests or documents with: spdlog and libyaml come in through PDI and paraconf.
 # Spack installs every library with an RPATH, so sphiros runs without LD_LIBRARY_PATH.
 # CI installs it from the buildcache that messahelramzi/sphiros-ci-buildcache builds from this file
@@ -35,7 +35,7 @@ spack:
   - py-numpy
   - py-h5py +mpi
   - py-pytest
-  # The documentation (build ticket 16): Sphinx, its theme, Breathe (Doxygen XML), MyST, matplotlib.
+  # The documentation: Sphinx, its theme, Breathe (Doxygen XML), MyST, matplotlib.
   # LaTeX for the maths and the PDF comes from apt (.github/workflows/deploy.yml).
   - py-sphinx@8
   - py-sphinx-rtd-theme

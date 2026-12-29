@@ -1,5 +1,5 @@
 /// \file
-/// Liu's leapfrog (spec §6.2, §4.5; Liu and Liu 2003), generalised to a variable dt. f stands for ρ, u and v:
+/// Liu's leapfrog (Liu and Liu 2003), generalised to a variable dt. f stands for ρ, u and v:
 ///
 ///   predict   fⁿ = f^{n−½} + (dt_{n−1}/2)·f'^{n−1},  then project(predict)
 ///   evaluate  f'ⁿ at (xⁿ, fⁿ)                        (the rate evaluation; observers run after it)

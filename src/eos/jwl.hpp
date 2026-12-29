@@ -1,6 +1,6 @@
 /// \file
 /// JWL EOS of detonation products: p = F·(A(1 − ω/(R₁V))e^{−R₁V} + B(1 − ω/(R₂V))e^{−R₂V} + ωρu), V = ρ₀/ρ,
-/// with an optional burn fraction F (spec §4.1).
+/// with an optional burn fraction F.
 #pragma once
 
 #include <Kokkos_MathematicalFunctions.hpp>

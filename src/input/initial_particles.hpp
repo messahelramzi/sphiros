@@ -1,7 +1,7 @@
 /// \file
-/// The initial Particles of a Simulation (spec §10, ADR 0010): lattice regions, then the Particles of a
+/// The initial Particles of a Simulation: lattice regions, then the Particles of a
 /// VTKHDF file, as Owned Particles with global ids 0..n−1. Built on the rank that creates the initial
-/// Particles; the one-time partition distributes them (ADR 0009).
+/// Particles; the one-time partition distributes them.
 #pragma once
 
 #include <Kokkos_Core.hpp>
@@ -56,7 +56,7 @@ inline std::size_t latticeCount(const LatticeRegion& r) {
 
 }  // namespace detail
 
-/// Optional field groups the Parts' material models need (spec §3), and the thermo group when the
+/// Optional field groups the Parts' material models need, and the thermo group when the
 /// output selects temperature or void_fraction and some Part's EOS knows them (WaterPhaseChange):
 /// never allocated to hold zeros. The output writer leaves the two fields out otherwise.
 inline ParticleOptions particleOptions(const SimulationInput& in) {

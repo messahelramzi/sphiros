@@ -1,8 +1,8 @@
 /// \file
-/// The ghost-refresh seam (spec §6.3 stages 3 and 6, §8): one entry point per halo point, with the
+/// The ghost-refresh seam: one entry point per halo point, with the
 /// providers run in a fixed order. Ghost slots hold MPI ghosts first, then periodic images, then mirror
-/// ghosts, so a periodic image's source may be an MPI ghost and a mirror ghost's source any of them
-/// (ADR 0009). On one rank there are no MPI ghosts.
+/// ghosts, so a periodic image's source may be an MPI ghost and a mirror ghost's source any of them.
+/// On one rank there are no MPI ghosts.
 #pragma once
 
 #include <cmath>

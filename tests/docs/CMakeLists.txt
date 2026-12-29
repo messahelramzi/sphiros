@@ -1,4 +1,4 @@
-# The input reference documents every key the parser accepts, and only those (build ticket 16):
+# The input reference documents every key the parser accepts, and only those:
 # a standard-library Python check over src/ and docs/user/input.rst, so it runs without the doc tools.
 find_package(Python3 COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)

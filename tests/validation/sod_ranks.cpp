@@ -1,4 +1,4 @@
-// A 1D input on several ranks against one (spec §8, build tickets 12 and 18): rank 0 runs the whole tube
+// A 1D input on several ranks against one: rank 0 runs the whole tube
 // alone on MPI_COMM_SELF, then every rank runs it partitioned on MPI_COMM_WORLD, through the MPI halo.
 // The two may differ only by round-off: the pair sums run in another order. The input is
 // examples/sod.yaml, or the file SPHIROS_RANKS_INPUT names (examples/explosive_water.yaml in ctest).

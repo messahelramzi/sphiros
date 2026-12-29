@@ -1,4 +1,4 @@
-"""The viscous validation gates (ticket 19), on each case's ladder of linear resolutions, gated like
+"""The viscous validation gates, on each case's ladder of linear resolutions, gated like
 sod_2d (test_gates_2d.py):
 
   - the observed convergence order of the velocity L1, against the linear resolution, is at least 0.5

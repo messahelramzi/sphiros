@@ -1,8 +1,8 @@
-// The neighbour-search seam (spec §5, ADR 0008), both backends, D = 1, 2, 3, with a 3× jump in h and
+// The neighbour-search seam, both backends, D = 1, 2, 3, with a 3× jump in h and
 // Ghost Particles after the Owned ones: every Owned Particle gets exactly its symmetric neighbour set
 // d < max(κh_i, κh_j) (checked against a host reference), its self pair exactly once, and one callback
 // per pair (calls = pairs + N). The counting functor writes only to i, without atomics, as the pair
-// passes do (spec §5), so a race between callbacks of one i would show up as a wrong count.
+// passes do, so a race between callbacks of one i would show up as a wrong count.
 #include <gtest/gtest.h>
 
 #include <Kokkos_Core.hpp>
@@ -65,7 +65,7 @@ struct CountPairs {
     Tally t;
     Kokkos::View<int*> bad_r2;  // r² disagrees with x_ij
     KOKKOS_FUNCTION void operator()(int i, int j, const Vec<D>& x_ij, Real r2) const {
-        ++t.calls(i);  // gather into i only, no atomics (spec §5)
+        ++t.calls(i);  // gather into i only, no atomics
         if (j == i) {
             ++t.self(i);
         } else {

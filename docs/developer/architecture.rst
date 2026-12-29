@@ -77,8 +77,3 @@ All files are VTKHDF (:doc:`../user/output`): output, checkpoints and initial-Pa
 are written through PDI's ``decl_hdf5`` plugin, each rank its own piece, after rank 0 has made the
 file's skeleton with the HDF5 C API (PDI 1.13 cannot write string attributes). Until PDI handles
 Kokkos Views, ``io`` stages each field through a persistent host mirror.
-
-Decisions
----------
-
-Every choice above has its reasons in an architecture decision record (:doc:`decisions`).

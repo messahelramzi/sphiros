@@ -1,4 +1,4 @@
-"""Checks the output of water_thermo.yaml (build ticket 20): in every file, the temperature and void
+"""Checks the output of water_thermo.yaml: in every file, the temperature and void
 fraction of each water Particle are the reference model's at its written (ρ, u), and both are 0 on the
 gas, whose EOS knows neither. The reference model solves T by bisection, independently of the code."""
 import json

@@ -1,4 +1,4 @@
-"""Exact Sedov–Taylor blast wave (spec §12, build ticket 14): a point energy E released at t = 0 into a
+"""Exact Sedov–Taylor blast wave: a point energy E released at t = 0 into a
 gas of density ρ₀ at rest (p₀ → 0), in ν = 1, 2, 3 dimensions (planar, cylindrical, spherical).
 
 The flow is self-similar in λ = r / r_s(t), with r_s = (E / (α ρ₀))^{1/(ν+2)} t^{2/(ν+2)} and the shock

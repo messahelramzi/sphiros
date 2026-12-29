@@ -1,4 +1,4 @@
-// Liu's leapfrog behind the TimeIntegrator seam (spec §6.2, build ticket 09), driven by hand-made rate
+// Liu's leapfrog behind the TimeIntegrator seam, driven by hand-made rate
 // functions instead of the SPH solver:
 //  - at a fixed dt, the textbook fixed-step leapfrog loop (Liu and Liu 2003), written out literally
 //    below, is reproduced bit for bit;

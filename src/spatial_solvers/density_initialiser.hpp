@@ -1,5 +1,5 @@
 /// \file
-/// The density initialiser (spec §7.5): optional, at start-up after the partition, default `none`.
+/// The density initialiser: optional, at start-up after the partition, default `none`.
 ///
 ///  1. For each Owned Particle, a Newton solve for h of η^D m_i / h^D = Σ_j m_* W(r_ij, h), starting from
 ///     h = η (m_i/ρ_i)^{1/D}; then ρ_i = m_i (η/h_i)^D. The ghosts and the BVH are rebuilt every
@@ -9,7 +9,7 @@
 ///  3. The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i, u⁰_i), which
 ///     keeps u⁰_i where p does not depend on the energy (a barotropic EOS).
 /// The sums run over every neighbour (any Part, ghosts included), the self term included. m_* is the
-/// discretisation's mass factor, as in Ω (spec §7.1): m_i for number_density (the sum is then m_i times
+/// discretisation's mass factor, as in Ω: m_i for number_density (the sum is then m_i times
 /// the number density), m_j for mass and volume.
 #pragma once
 
@@ -103,8 +103,7 @@ struct ShepardPass {
 
 namespace detail {
 /// The maximum over the ranks of a single-rank run: the local maximum itself. A named function, not a
-/// lambda default argument, because Sphinx's C++ parser cannot read a lambda in the API reference
-/// (build ticket 16).
+/// lambda default argument, because Sphinx's C++ parser cannot read a lambda in the API reference.
 inline Real singleRankMax(Real local) { return local; }
 }  // namespace detail
 

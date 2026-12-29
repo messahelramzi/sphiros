@@ -1,5 +1,5 @@
 /// \file
-/// The directory of an output or checkpoint prefix (spec §10, §11), created by rank 0 at start-up.
+/// The directory of an output or checkpoint prefix, created by rank 0 at start-up.
 #pragma once
 
 #include <mpi.h>

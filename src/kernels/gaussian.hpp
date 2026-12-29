@@ -1,5 +1,5 @@
 /// \file
-/// Gaussian kernel, truncated at κ = 3 and renormalised over that support (spec §4.3).
+/// Gaussian kernel, truncated at κ = 3 and renormalised over that support.
 ///
 /// σ_D = 1 / Z_D with Z_D = ∫_{q<3} exp(−q²) dV, in place of the untruncated π^{−D/2}, so W integrates
 /// to exactly 1 over its support:

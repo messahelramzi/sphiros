@@ -1,5 +1,5 @@
 /// \file
-/// Named scalar parameters of an extension type (ADR 0004). `input` parses every type generically from
+/// Named scalar parameters of an extension type. `input` parses every type generically from
 /// these declarations, so type headers never include yaml-cpp.
 #pragma once
 

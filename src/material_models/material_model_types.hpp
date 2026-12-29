@@ -1,5 +1,5 @@
 /// \file
-/// The closed list of material-model types in this build (ADR 0004). To add a type: write its class,
+/// The closed list of material-model types in this build. To add a type: write its class,
 /// satisfying MaterialModelType, and add it here. Its index in the list is its tag.
 #pragma once
 

@@ -1,5 +1,5 @@
 /// \file
-/// Periodic axes (ticket 19): the input's `boundaries.periodic`, and the device geometry the periodic
+/// Periodic axes: the input's `boundaries.periodic`, and the device geometry the periodic
 /// ghost provider and the MPI halo share: which faces a point is near, and the shifts of its images.
 ///
 ///  - A point within `reach` of the lo face of a periodic axis has an image shifted by +L along it; one

@@ -1,4 +1,4 @@
-# Configure-time checks on the Kokkos installation (spec §13, ticket *Toolchain and dependency pins*).
+# Configure-time checks on the Kokkos installation.
 
 # Fails when relaxed constexpr is enabled. Clang-CUDA turns Kokkos_ENABLE_CUDA_CONSTEXPR ON by default;
 # SPHIROS device code must not rely on calling host constexpr functions from device code.

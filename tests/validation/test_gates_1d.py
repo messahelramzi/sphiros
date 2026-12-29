@@ -1,16 +1,16 @@
-"""The 1D validation gates (spec §12, build tickets 11 and 18), on each case's resolution ladder:
+"""The 1D validation gates, on each case's resolution ladder:
 
   - the observed convergence order of ρ and p is at least 0.5;
   - no L1 of ρ, v, p, u regresses by more than 5% against baseline_1d.json.
 
-The default settings are gated, with each of the three discretisations (build ticket 17): their
+The default settings are gated, with each of the three discretisations: their
 baselines are stored under the case's name, and "<name> mass", "<name> volume". Every gated run starts
 with the initial density smoothing (initial_density: {method: summation, shepard: true}, user
 2026-12-27; without it case 03 with volume converges at order 0.40 in ρ, its L1 stalling at the
 contact). Cases 02 and 03 also run with conductivity_across_parts false, and cases 01–03 and sod
 without the smoothing; those runs are reported (validation_1d_report.md in the work directory), not
-gated. Cases 04–06 (build
-ticket 18) run only their gated ladders: case 04's fixed dt makes each ladder a few minutes. Set
+gated. Cases 04–06
+run only their gated ladders: case 04's fixed dt makes each ladder a few minutes. Set
 SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. With SPHIROS_VALIDATION=regression
 (harness.py) only the coarsest rung of each gated run runs, regression-gated, and the report has only
 the gated runs.

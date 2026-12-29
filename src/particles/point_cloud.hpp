@@ -1,5 +1,5 @@
 /// \file
-/// Host arrays of Particles as a file holds them (ADR 0010): `io` reads a VTKHDF file into a PointCloud,
+/// Host arrays of Particles as a file holds them: `io` reads a VTKHDF file into a PointCloud,
 /// and `input` turns it into Particles. Plain data, so neither module depends on the other.
 #pragma once
 

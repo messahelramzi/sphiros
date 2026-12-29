@@ -1,4 +1,4 @@
-# A small 1D shock tube for the output end-to-end check (build ticket 10): 20 + 10 Particles, fixed dt,
+# A small 1D shock tube for the output end-to-end check: 20 + 10 Particles, fixed dt,
 # every field written every 0.01. read_output.py checks the files it produces.
 simulation:       {name: small_tube, dimension: 1, units: "SI"}
 eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]

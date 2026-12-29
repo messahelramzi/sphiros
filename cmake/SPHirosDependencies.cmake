@@ -1,4 +1,4 @@
-# Finds SPHIROS' dependencies at their minimum versions (spec §13) and runs the toolchain checks.
+# Finds SPHIROS' dependencies at their minimum versions and runs the toolchain checks.
 # The exact versions CI builds are pinned in config/spack-ghci.yaml; none is lower than these minimums.
 
 include(SPHirosKokkosChecks)
@@ -18,13 +18,13 @@ if("CUDA" IN_LIST Kokkos_DEVICES)
   list(APPEND CMAKE_INSTALL_RPATH "${CUDAToolkit_LIBRARY_DIR}")
 endif()
 
-# ArborX >= 2.1 (its config uses SameMajorVersion), built with MPI for DistributedTree (ADR 0009).
+# ArborX >= 2.1 (its config uses SameMajorVersion), built with MPI for DistributedTree.
 find_package(ArborX 2.1 REQUIRED CONFIG)
 if(NOT ARBORX_ENABLE_MPI)
-  message(FATAL_ERROR "ArborX ${ArborX_VERSION} was built without MPI; SPHIROS needs ArborX::DistributedTree (ADR 0009)")
+  message(FATAL_ERROR "ArborX ${ArborX_VERSION} was built without MPI; SPHIROS needs ArborX::DistributedTree")
 endif()
 
-# PDI >= 1.13 with the decl_hdf5 and mpi plugins (ADR 0007). The plugins are loaded at run time, from
+# PDI >= 1.13 with the decl_hdf5 and mpi plugins. The plugins are loaded at run time, from
 # PDI_PLUGIN_PATH, then from the plugin_path of io's PDI configuration, then next to libpdi. Spack
 # installs each plugin in its own prefix, so the directories found here go into that plugin_path:
 # sphiros then runs without PDI_PLUGIN_PATH or LD_LIBRARY_PATH.
@@ -53,12 +53,11 @@ if(NOT SPHIROS_PDI_PLUGIN_PATH)
       FORCE)
 endif()
 
-# HDF5 >= 1.10.7, parallel: io writes the VTKHDF skeleton and reads VTKHDF files through the HDF5 C API
-# (ADR 0007, ADR 0010).
+# HDF5 >= 1.10.7, parallel: io writes the VTKHDF skeleton and reads VTKHDF files through the HDF5 C API.
 set(HDF5_PREFER_PARALLEL TRUE)
 find_package(HDF5 1.10.7 REQUIRED COMPONENTS C)
 if(NOT HDF5_IS_PARALLEL)
-  message(FATAL_ERROR "HDF5 ${HDF5_VERSION} is not a parallel build; SPHIROS needs parallel HDF5 (spec §11)")
+  message(FATAL_ERROR "HDF5 ${HDF5_VERSION} is not a parallel build; SPHIROS needs parallel HDF5")
 endif()
 
 find_package(yaml-cpp 0.8 REQUIRED)

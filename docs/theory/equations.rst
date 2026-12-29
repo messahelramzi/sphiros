@@ -141,7 +141,7 @@ Equations of state
    heat capacity leaves the saturation curve with rising T. Prefer the model for liquid and mixture
    states, and for vapour at moderate temperatures.
 
-   Four differences from the reference Fortran code, which it otherwise follows (user, 2026-12-28): its vapour
+   Four differences from the reference Fortran code, which it otherwise follows: its vapour
    pressure :math:`(\gamma_v - 1)\rho u` counts the latent heat in u and jumps five- to sixfold at
    the vapour boundary; its Wood formula takes the mixture density for each phase's; its balance
    takes :math:`\rho u/\rho_l` for the liquid's energy; its :math:`\mathrm{d}\rho_l/\mathrm{d}T`

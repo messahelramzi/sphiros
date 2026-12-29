@@ -1,4 +1,4 @@
-# 1D validation report (build tickets 11, 17 and 18; initial density smoothing on, refreshed 2026-12-27)
+# 1D validation report (17 and 18; initial density smoothing on, refreshed 2026-12-27)
 
 Written by `test_gates_1d.py::test_report` (copied from the run directory); the gates use baseline_1d.json.
 

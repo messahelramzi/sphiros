@@ -1,4 +1,4 @@
-// The driver's conversion from SimulationInput to the Spatial solver's config (build ticket 08).
+// The driver's conversion from SimulationInput to the Spatial solver's config.
 #include <gtest/gtest.h>
 
 #include <string>

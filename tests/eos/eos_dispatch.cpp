@@ -1,4 +1,4 @@
-// Mixed per-Particle EOS dispatch (spec §4, ADR 0002/0004): one kernel over Particles of several Parts,
+// Mixed per-Particle EOS dispatch: one kernel over Particles of several Parts,
 // each Part pointing at an instance of a different EOS type, matches each instance called on the host.
 #include <gtest/gtest.h>
 
@@ -24,7 +24,7 @@ using sphiros::TypeRef;
 constexpr int kParts = 3;
 using PartRefs       = Kokkos::Array<TypeRef, kParts>;
 
-// What the EOS stage does (spec §6.3 stage 2): Part -> (tag, slot), then the tag + switch per Particle.
+// What the EOS stage does: Part -> (tag, slot), then the tag + switch per Particle.
 void evalEOSStage(const EOSTable& table, const PartRefs& part_eos, const Kokkos::View<const int*>& part_id,
                   const Kokkos::View<const Real*>& rho, const Kokkos::View<const Real*>& u,
                   const Kokkos::View<Real*>& p, const Kokkos::View<Real*>& c) {

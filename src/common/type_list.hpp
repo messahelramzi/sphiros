@@ -1,5 +1,5 @@
 /// \file
-/// Closed compile-time type lists (ADR 0004). A type's index in its family's list is its tag.
+/// Closed compile-time type lists. A type's index in its family's list is its tag.
 /// Compile-time only: no std::tuple, nothing here exists at run time.
 #pragma once
 

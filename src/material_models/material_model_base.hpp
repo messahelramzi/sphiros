@@ -1,5 +1,5 @@
 /// \file
-/// The material-model extension point (spec §4.2, ticket 18): per-point device functions only, called by
+/// The material-model extension point: per-point device functions only, called by
 /// the Spatial solver's stage 7 and pass B (DEV-03). σ = −pI + σ_dev; the model supplies σ_dev.
 #pragma once
 
@@ -80,7 +80,7 @@ concept MaterialModelInD = requires(const T& m, MaterialState<D>& state, const T
      });
 }  // namespace detail
 
-/// Requirements on every entry of the material-model type list (DEV-02, DEV-04; ADR 0004).
+/// Requirements on every entry of the material-model type list (DEV-02, DEV-04).
 template <class T>
 concept MaterialModelType = ExtensionType<T, MaterialModelBase> && requires(const T& m, Real c_eos, Real rho) {
     { T::has_evolved_stress } -> std::convertible_to<bool>;

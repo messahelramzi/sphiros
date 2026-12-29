@@ -1,4 +1,4 @@
-"""Generates the validation chapter's tables and convergence plots (build ticket 16).
+"""Generates the validation chapter's tables and convergence plots.
 
 When the build starts, every case of tests/validation/cases_1d.py, cases_2d.py and cases_viscous.py
 gets, from the committed baselines (baseline_1d.json, baseline_2d.json, baseline_viscous.json, the
@@ -7,7 +7,7 @@ values the CI regression gate holds; the viscous cases' fields are the velocity 
   validation/_generated/table_<case>.rst   an L1 table per resolution with the fitted orders;
   validation/_generated/order_<case>.svg   L1 against resolution, log-log, with the fitted slopes,
                      and .pdf            as SVG for HTML and PDF for LaTeX (`.. image:: ….*` picks);
-  validation/_generated/compare_<case>.rst the three discretisations side by side (build ticket 17):
+  validation/_generated/compare_<case>.rst the three discretisations side by side:
                                            the finest rung's L1 and the fitted orders, for every case
                                            with "<case> mass" and "<case> volume" baselines.
 

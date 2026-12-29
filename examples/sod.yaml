@@ -1,4 +1,4 @@
-# 1D Sod shock tube (spec §10, §15). Left state ρ = 1, p = 1; right state ρ = 0.125, p = 0.1; γ = 1.4.
+# 1D Sod shock tube. Left state ρ = 1, p = 1; right state ρ = 0.125, p = 0.1; γ = 1.4.
 # States are given as density and internal energy, u = p / ((γ − 1) ρ): 2.5 on the left, 2.0 on the right.
 # Equal Particle masses: 400 Particles at spacing 0.00125 on the left, 50 at 0.01 on the right.
 simulation:       {name: sod, dimension: 1, units: "SI"}

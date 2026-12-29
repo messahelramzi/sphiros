@@ -1,23 +1,22 @@
-"""The 2D validation gates (spec §12, build ticket 14), on each case's ladder of linear resolutions:
+"""The 2D validation gates, on each case's ladder of linear resolutions:
 
   - the observed convergence order of ρ and p, against the linear resolution, is at least 0.5, for the
     discretisations each case lists in order_gated;
   - planar Sod stays planar: |v_y| stays at round-off, ≤ 1e-8 max |v_x|, up to n = 400 (a mirror-corner
     fault would show at once). With the radial viscosity, which does not damp shear, round-off grows at
     the contact with resolution: 8e-15 at n = 100, 3e-10 at 400, and 4e-2 at 800 with the initial
-    density smoothing (6e-3 without), mid-strip (spec §12). The n = 800 rung is reported, not gated
-    (user, 2026-12-27);
+    density smoothing (6e-3 without), mid-strip. The n = 800 rung is reported, not gated
+   ;
   - no gated L1 regresses by more than 5% against baseline_2d.json (Sedov's u is +∞ at the exact
     centre, so it is reported, not gated).
 
 Every run starts with the initial density smoothing (cases_2d.py). Each case runs with the
-discretisations it lists (build ticket 17: planar Sod with all three, stored as "sod_2d", "sod_2d
+discretisations it lists (planar Sod with all three, stored as "sod_2d", "sod_2d
 mass", "sod_2d volume"); all are regression-gated. The planarity and order gates hold for
 number_density only: with mass and volume a transverse instability grows from round-off at the
 contact, where the masses jump 8:1, to 16–30% of max |v_x| at n = 400 and 800, and with the smoothing
 their orders fall to 0.42 (p, mass) and 0.49 (ρ, volume). It is a property of those forms, which is
-why number_density is the default (user, 2026-12-26); their orders and v_y are reported (user,
-2026-12-27).
+why number_density is the default; their orders and v_y are reported.
 
 Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. With SPHIROS_VALIDATION=regression
 (harness.py) only the coarsest rung of each run runs, regression- and planarity-gated. The report is written to

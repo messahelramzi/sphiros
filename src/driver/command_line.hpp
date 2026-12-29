@@ -1,5 +1,5 @@
 /// \file
-/// The command line (spec §10): sphiros <input.yaml> [--restart <checkpoint.vtkhdf>].
+/// The command line: sphiros <input.yaml> [--restart <checkpoint.vtkhdf>].
 #pragma once
 
 #include <CLI/CLI.hpp>

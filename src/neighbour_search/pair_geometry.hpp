@@ -1,5 +1,5 @@
 /// \file
-/// Pair geometry shared by every neighbour-search backend (spec §5, ADR 0008): the separation
+/// Pair geometry shared by every neighbour-search backend: the separation
 /// x_ij = x_i − x_j, r² = |x_ij|², and the symmetric criterion d < max(κh_i, κh_j). Every backend selects
 /// and delivers pairs through these same functions, so the BVH and brute force pick the same pairs.
 /// ArborX-free: pair functors in spatial_solvers receive (i, j, x_ij, r²) and never see the tree.
@@ -28,7 +28,7 @@ KOKKOS_INLINE_FUNCTION Real separation(const Kokkos::View<const Real* [D]>& x, i
     return squaredNorm<D>(x_ij);
 }
 
-/// The symmetric neighbour criterion d < max(r_i, r_j), on squared distances (ADR 0008).
+/// The symmetric neighbour criterion d < max(r_i, r_j), on squared distances.
 KOKKOS_INLINE_FUNCTION bool isSymmetricNeighbour(Real r2, Real support_i, Real support_j) {
     const Real r = Kokkos::max(support_i, support_j);
     return r2 < r * r;

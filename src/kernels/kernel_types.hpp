@@ -1,7 +1,7 @@
 /// \file
-/// The closed list of kernel types in this build (ADR 0004). To add a type: write its class, satisfying
+/// The closed list of kernel types in this build. To add a type: write its class, satisfying
 /// KernelType, and add it here. The kernel is one per Simulation: the Spatial solver is instantiated per
-/// kernel (spec §4, ticket 08), and SPHIROS_KERNELS trims those instantiations, not this list.
+/// kernel, and SPHIROS_KERNELS trims those instantiations, not this list.
 #pragma once
 
 #include "common/type_list.hpp"

@@ -1,6 +1,6 @@
 /// \file
-/// Reads the Particles of a VTKHDF UnstructuredGrid file (ADR 0010): initial-Particle files and
-/// checkpoints (build ticket 13). VTKHDF stores the pieces one after another in each dataset, so the
+/// Reads the Particles of a VTKHDF UnstructuredGrid file: initial-Particle files and
+/// checkpoints. VTKHDF stores the pieces one after another in each dataset, so the
 /// reader ignores piece boundaries: it reads the global point range in file order, or a contiguous block
 /// of it (a rank's share of a checkpoint). Cells are not read.
 #pragma once

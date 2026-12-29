@@ -1,6 +1,6 @@
 /// \file
-/// VTKHDF reading through the HDF5 C API (ADR 0010). Serial: the rank that creates the initial Particles
-/// reads the whole file; the one-time partition distributes them (ADR 0009).
+/// VTKHDF reading through the HDF5 C API. Serial: the rank that creates the initial Particles
+/// reads the whole file; the one-time partition distributes them.
 #include "io/vtkhdf_reader.hpp"
 
 #include <hdf5.h>

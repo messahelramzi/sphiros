@@ -1,4 +1,4 @@
-// The Inviscid material model (spec §4.2): Euler, σ = −pI, so zero deviatoric stress; and its dispatch
+// The Inviscid material model: Euler, σ = −pI, so zero deviatoric stress; and its dispatch
 // through the material-model table from inside a kernel.
 #include <gtest/gtest.h>
 

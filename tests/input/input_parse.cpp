@@ -1,4 +1,4 @@
-// input::parse (spec §10): the schema example parses into a resolved SimulationInput, and every class of input
+// input::parse: the schema example parses into a resolved SimulationInput, and every class of input
 // error is a start-up error whose message names the file, the entry and the key.
 #include <gtest/gtest.h>
 
@@ -16,7 +16,7 @@ using sphiros::input::InputError;
 using sphiros::input::parse;
 using sphiros::input::SimulationInput;
 
-// The spec-§10 example (examples/sod.yaml).
+// The schema example (examples/sod.yaml).
 const std::string kSod = R"(
 simulation:       {name: sod, dimension: 1, units: "SI"}
 eos:              [ {name: gas, type: IdealGas, gamma: 1.4, pcutoff: 1.0e-6} ]
@@ -130,10 +130,10 @@ time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
     EXPECT_DOUBLE_EQ(s.solver.eta, 1.2);
     EXPECT_DOUBLE_EQ(s.solver.dissipation.alpha_rho, 0.5);  // the defaults
     EXPECT_DOUBLE_EQ(s.solver.dissipation.beta_u, 1.0);
-    EXPECT_EQ(s.solver.dissipation.viscosity, sphiros::Viscosity::radial);  // energy-conserving (user, 2026-12-25)
+    EXPECT_EQ(s.solver.dissipation.viscosity, sphiros::Viscosity::radial);  // energy-conserving
     EXPECT_EQ(s.solver.initial_density.method, sphiros::input::InitialDensityMethod::none);
     EXPECT_DOUBLE_EQ(*s.time.dt, 1.0e-3);
-    EXPECT_EQ(s.time.dt_min, 1.0e-30);  // very low: only a collapsed or NaN dt stops a run (user, 2026-12-25)
+    EXPECT_EQ(s.time.dt_min, 1.0e-30);  // very low: only a collapsed or NaN dt stops a run
     EXPECT_TRUE(s.mirror_planes.empty());
     EXPECT_FALSE(s.output.has_value());
     EXPECT_FALSE(s.checkpoint.has_value());
@@ -222,7 +222,7 @@ TEST(InputParse, VectorsMustHaveDimensionComponents) {
               "sod.yaml: boundaries.mirror_planes[0]: normal: expected 1 component (dimension 1), got 2");
 }
 
-// Mirror ghosts need pairwise orthogonal or parallel planes (spec §8): a wedge has no finite image set.
+// Mirror ghosts need pairwise orthogonal or parallel planes: a wedge has no finite image set.
 TEST(InputParse, MirrorPlanesMustBeOrthogonalOrParallel) {
     const auto with = [](const std::string& planes) {
         return R"(
@@ -245,7 +245,7 @@ boundaries:
               "t.yaml: boundaries.mirror_planes[1]: normal: neither orthogonal nor parallel to mirror_planes[0]");
 }
 
-// ---- Navier–Stokes (ticket 19): the Newtonian model, moving walls, periodic axes --------------------
+// ---- Navier–Stokes: the Newtonian model, moving walls, periodic axes --------------------
 
 // A 2D input with a Newtonian fluid; `boundaries` replaced by the argument.
 std::string viscous(const std::string& boundaries, const std::string& model = "{name: water, type: Newtonian, mu: 1.0e-3}") {

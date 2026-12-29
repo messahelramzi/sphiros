@@ -1,7 +1,7 @@
 /// \file
-/// The compressible Spatial solver (spec §4.4, §6.3, §7): computeRates runs the nine stages of one rate
+/// The compressible Spatial solver: computeRates runs the nine stages of one rate
 /// evaluation in place on the Particle store. This build covers Inviscid Parts and the three
-/// discretisations (spec §4.4), each with its matched Ω, continuity and momentum:
+/// discretisations, each with its matched Ω, continuity and momentum:
 ///
 ///   number_density  Ω with m_i  dρ_i/dt = (m_i/Ω_i) Σ v_ij·∇W_i   dv_i/dt = −(1/m_i) Σ (P_i V_i²/Ω_i ∇W_i + P_j V_j²/Ω_j ∇W_j)
 ///   mass            Ω with m_j  dρ_i/dt = (1/Ω_i) Σ m_j v_ij·∇W_i  dv_i/dt = −Σ m_j (P_i/(Ω_i ρ_i²) ∇W_i + P_j/(Ω_j ρ_j²) ∇W_j)
@@ -20,7 +20,7 @@
 ///   8 pass B: momentum, PdV energy, Price/Zisis dissipation, max v_sig    owned i
 ///   9 external forces: none yet; assembly is done in place by stages 6 and 8
 ///
-/// Pair functors gather into i only, with no atomics (spec §5). Masks replace branches in the pair
+/// Pair functors gather into i only, with no atomics. Masks replace branches in the pair
 /// terms (G-02): the dissipation applies to approaching pairs through a 0/1 factor.
 #pragma once
 
@@ -59,7 +59,7 @@ struct SpatialSolverConfig {
     Dissipation dissipation;                   ///< the artificial dissipation's coefficients
     std::vector<MirrorPlane<D>> mirror_planes;  ///< the mirror-plane boundaries
     std::vector<PeriodicAxis> periodic;         ///< the periodic axes
-    MPI_Comm comm = MPI_COMM_SELF;  ///< the ranks sharing the Particles (the MPI halo, spec §8)
+    MPI_Comm comm = MPI_COMM_SELF;  ///< the ranks sharing the Particles (the MPI halo)
 };
 
 /// What one rate evaluation reports to the Driver.
@@ -457,7 +457,7 @@ class SpatialSolver {
             throw std::invalid_argument("SpatialSolver: part_eos and part_material_model differ in size");
     }
 
-    /// One rate evaluation at the current state (spec §6.3): writes h, p, c, Ω and the rates dρ/dt,
+    /// One rate evaluation at the current state: writes h, p, c, Ω and the rates dρ/dt,
     /// dv/dt, du/dt of the Owned Particles, and rebuilds the ghosts.
     RateStats computeRates(Particles<D>& particles) {
         const ProfilingRegion region("sphiros::SpatialSolver::computeRates");
@@ -479,7 +479,7 @@ class SpatialSolver {
                                                       config_.eos});
     }
 
-    /// Forwards to each Part's material model (spec §4.4). Inviscid has no projection, so this does
+    /// Forwards to each Part's material model. Inviscid has no projection, so this does
     /// nothing until a model with has_projection exists.
     void project(Particles<D>&, ProjectionMode) const {}
 

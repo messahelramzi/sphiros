@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Profile figures of the validation chapter (build ticket 16), against the exact solutions.
+"""Profile figures of the validation chapter, against the exact solutions.
 
 Usage (from the repository root, with a Python that has numpy, h5py and matplotlib):
 
