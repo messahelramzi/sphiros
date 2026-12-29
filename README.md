@@ -5,7 +5,7 @@
 <p align="center"><b>Smoothed Particle Hydrodynamics for InteRactions On KokkoS</b></p>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/messahelramzi/sphiros/deploy.yml?branch=main&label=CI&logo=github)](https://github.com/messahelramzi/sphiros/actions/workflows/deploy.yml)
-[![CUDA and HIP builds](https://img.shields.io/github/actions/workflow/status/messahelramzi/sphiros/ci-backends.yml?branch=main&label=CUDA%20%7C%20HIP&logo=github)](https://github.com/messahelramzi/sphiros/actions/workflows/ci-backends.yml)
+[![CUDA and HIP compile-only builds](https://img.shields.io/github/actions/workflow/status/messahelramzi/sphiros/ci-backends.yml?branch=main&label=CUDA%20%7C%20HIP%20compile-only&logo=github)](https://github.com/messahelramzi/sphiros/actions/workflows/ci-backends.yml)
 [![Documentation](https://img.shields.io/github/deployments/messahelramzi/sphiros/github-pages?label=docs&logo=readthedocs&logoColor=white)](https://messahelramzi.github.io/sphiros/docs/)
 [![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmessahelramzi.github.io%2Fsphiros%2Fcoverage%2Fbadge.json&logo=codecov&logoColor=white)](https://messahelramzi.github.io/sphiros/docs/coverage/)
 
