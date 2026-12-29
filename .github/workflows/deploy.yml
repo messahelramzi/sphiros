@@ -125,6 +125,13 @@ jobs:
         cp build-release/docs/latex/sphiros.pdf deploy/docs/
         # The report is in the documentation (docs/coverage/); coverage/ stays for older links.
         cp -r build-debug/coverage/html deploy/coverage
+        # The site's root (https://<owner>.github.io/sphiros/) has nothing of its own: send it to the docs.
+        cat > deploy/index.html <<'HTML'
+        <!DOCTYPE html>
+        <html lang="en"><head><meta charset="utf-8"><title>SPHiros</title>
+        <meta http-equiv="refresh" content="0; url=docs/"><link rel="canonical" href="docs/"></head>
+        <body><p><a href="docs/">SPHiros documentation</a> · <a href="docs/coverage/">coverage report</a></p></body></html>
+        HTML
 
     - name: Deploy Coverage & Documentation
       if: github.event_name != 'pull_request'
