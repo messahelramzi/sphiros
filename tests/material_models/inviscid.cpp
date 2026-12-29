@@ -8,7 +8,9 @@
 
 #include "material_models/material_model_types.hpp"
 
-namespace {
+// A named namespace: nvcc reports (#177) the members of an anonymous namespace's types that only the
+// static_asserts use.
+namespace inviscid_test {
 
 using sphiros::Inviscid;
 using sphiros::MaterialModelTable;
@@ -123,4 +125,4 @@ TYPED_TEST(InviscidModel, DispatchedFromAKernelThroughTheMaterialTable) {
         for (int k = 0; k < sphiros::NSym(D); ++k) EXPECT_EQ(h(i, k), 0.0) << "particle " << i;
 }
 
-}  // namespace
+}  // namespace inviscid_test

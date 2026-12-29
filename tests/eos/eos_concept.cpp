@@ -7,7 +7,9 @@
 
 #include "eos/eos_types.hpp"
 
-namespace {
+// A named namespace: nvcc reports (#177) the members of an anonymous namespace's types that only the
+// static_asserts use.
+namespace eos_concept_test {
 
 using sphiros::EOSBase;
 using sphiros::EOSType;
@@ -78,4 +80,4 @@ static_assert(sphiros::kTagOf<sphiros::EOSTypes, Good> == -1);
 
 TEST(EOSConcept, ChecksAreCompileTime) { SUCCEED(); }
 
-}  // namespace
+}  // namespace eos_concept_test

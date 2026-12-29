@@ -1,5 +1,8 @@
 find_package(GTest REQUIRED)
 include(GoogleTest)
+# List each binary's tests when ctest runs, not after it links: a build on a machine without a GPU
+# (the CUDA and HIP CI jobs) cannot run a device binary.
+set(CMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE PRE_TEST)
 
 add_subdirectory(support)
 add_subdirectory(standards)

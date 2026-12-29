@@ -7,7 +7,9 @@
 
 #include "kernels/kernel_types.hpp"
 
-namespace {
+// A named namespace: nvcc reports (#177) the members of an anonymous namespace's types that only the
+// static_asserts use.
+namespace kernel_concept_test {
 
 using sphiros::KernelBase;
 using sphiros::KernelType;
@@ -107,4 +109,4 @@ static_assert(!KernelType<NotTriviallyCopyable>);
 
 TEST(KernelConcept, AdmitsTheKernelsAndRejectsBrokenTypesAtCompileTime) { SUCCEED(); }
 
-}  // namespace
+}  // namespace kernel_concept_test

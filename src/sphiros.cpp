@@ -110,7 +110,7 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
                 particles            = std::move(restored.particles);
                 resume               = restored.clock;
                 // The restart's first step updates before any rate evaluation checks the Parts.
-                if (detail::countBadPartIds(particles.part_id, particles.n_owned(), in.parts.size()) > 0)
+                if (sphiros::detail::countBadPartIds(particles.part_id, particles.n_owned(), in.parts.size()) > 0)
                     throw io::FileError(*cl.restart + ": a part_id names no Part of " + in.file);
             } else if (rank == 0) {
                 particles = input::buildParticles<D>(in, cloud ? &*cloud : nullptr);

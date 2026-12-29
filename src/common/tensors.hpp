@@ -4,6 +4,7 @@
 #pragma once
 
 #include <Kokkos_Array.hpp>
+#include <Kokkos_Macros.hpp>
 
 #include "common/real.hpp"
 
@@ -13,8 +14,9 @@ namespace sphiros {
 template <int D>
 using Vec = Kokkos::Array<Real, D>;
 
-/// Number of independent components of a symmetric D×D tensor: 1, 3, 6.
-constexpr int NSym(int D) { return D * (D + 1) / 2; }
+/// Number of independent components of a symmetric D×D tensor: 1, 3, 6. A device function too:
+/// Kokkos is built without relaxed constexpr (docs/standards/device-code.md).
+KOKKOS_INLINE_FUNCTION constexpr int NSym(int D) { return D * (D + 1) / 2; }
 
 /// Symmetric D×D tensor, NSym(D) components: D=1 (xx); D=2 (xx, yy, xy); D=3 (xx, yy, zz, xy, xz, yz).
 template <int D>
