@@ -27,7 +27,7 @@ the signal velocities are
 .. math::
 
    v_{\text{sig},k} = \sqrt{c_i^2 + \beta_k v_r^2} + \sqrt{c_j^2 + \beta_k v_r^2} - v_r,
-   \qquad k \in \{\rho, v, u\}.
+   \qquad k \in \{\rho, v, e_\text{int}\}.
 
 For approaching pairs (:math:`\mathbf{v}_{ij}\cdot\mathbf{x}_{ij} < 0`):
 
@@ -37,15 +37,15 @@ For approaching pairs (:math:`\mathbf{v}_{ij}\cdot\mathbf{x}_{ij} < 0`):
        \alpha_\rho\frac{p_i - p_j}{v_{\text{sig},\rho}}\,\hat F,\\
    \Delta\frac{\mathrm{d}\mathbf{v}_i}{\mathrm{d}t} &= \sum_j \frac{m_j}{\bar\rho}\,
        \alpha_v v_{\text{sig},v}\, v_r\hat{\mathbf{r}}\,\hat F,\\
-   \Delta\frac{\mathrm{d}u_i}{\mathrm{d}t} &= -\sum_j \frac{m_j}{\bar\rho}\Big(
-       \tfrac12\alpha_v v_{\text{sig},v} v_r^2 - \chi_{ij}\,\alpha_u v_{\text{sig},u}(u_i - u_j)\Big)\hat F,
+   \Delta\frac{\mathrm{d}e_{\text{int},i}}{\mathrm{d}t} &= -\sum_j \frac{m_j}{\bar\rho}\Big(
+       \tfrac12\alpha_v v_{\text{sig},v} v_r^2 - \chi_{ij}\,\alpha_{e_\text{int}} v_{\text{sig},e_\text{int}}(e_{\text{int},i} - e_{\text{int},j})\Big)\hat F,
 
 where :math:`\chi_{ij}` is 1, or 0 for Particles of different Parts when
 :confval:`solver.dissipation.conductivity_across_parts` is ``false``.
 
 The density diffusion is driven by the pressure difference, not the density difference, so it
 vanishes at a contact in pressure equilibrium. The defaults are α\ :sub:`ρ` = 0.5,
-β\ :sub:`ρ` = 1, α\ :sub:`v` = 1, β\ :sub:`v` = 2, α\ :sub:`u` = 0.5, β\ :sub:`u` = 1
+β\ :sub:`ρ` = 1, α\ :sub:`v` = 1, β\ :sub:`v` = 2, α\ :sub:`eint` = 0.5, β\ :sub:`eint` = 1
 (:confval:`solver.dissipation`).
 
 .. _theory-viscosity:

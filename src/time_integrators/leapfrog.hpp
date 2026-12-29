@@ -1,5 +1,5 @@
 /// \file
-/// Liu's leapfrog (Liu and Liu 2003), generalised to a variable dt. f stands for ρ, u and v:
+/// Liu's leapfrog (Liu and Liu 2003), generalised to a variable dt. f stands for ρ, eint and v:
 ///
 ///   predict   fⁿ = f^{n−½} + (dt_{n−1}/2)·f'^{n−1},  then project(predict)
 ///   evaluate  f'ⁿ at (xⁿ, fⁿ)                        (the rate evaluation; observers run after it)
@@ -48,23 +48,23 @@ concept RateEvaluation = requires(S solver, Particles<D>& particles, ProjectionM
 
 namespace detail {
 
-/// target = base + factor·rate for ρ, u and v of the Owned Particles.
+/// target = base + factor·rate for ρ, eint and v of the Owned Particles.
 template <int D>
 struct Kick {
     Kokkos::View<Real*> rho;                ///< ρ, written
-    Kokkos::View<Real*> u;                  ///< u, written
+    Kokkos::View<Real*> eint;               ///< eint, written
     Kokkos::View<Real* [D]> v;              ///< v, written
     Kokkos::View<const Real*> rho_base;     ///< the ρ stepped from
-    Kokkos::View<const Real*> u_base;       ///< the u stepped from
+    Kokkos::View<const Real*> eint_base;    ///< the eint stepped from
     Kokkos::View<const Real*> drhodt;       ///< dρ/dt
-    Kokkos::View<const Real*> dudt;         ///< du/dt
+    Kokkos::View<const Real*> deintdt;      ///< deint/dt
     Kokkos::View<const Real* [D]> v_base;   ///< the v stepped from
     Kokkos::View<const Real* [D]> dvdt;     ///< dv/dt
     Real factor;                            ///< the step: dt_{n−1}/2 (predict) or (dt_{n−1} + dt_n)/2 (update)
     /// Steps Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
-        rho(i) = rho_base(i) + factor * drhodt(i);
-        u(i)   = u_base(i) + factor * dudt(i);
+        rho(i)  = rho_base(i) + factor * drhodt(i);
+        eint(i) = eint_base(i) + factor * deintdt(i);
         for (int k = 0; k < D; ++k) v(i, k) = v_base(i, k) + factor * dvdt(i, k);
     }
 };
@@ -73,17 +73,17 @@ struct Kick {
 template <int D>
 struct KeepProjectedAndDrift {
     Kokkos::View<const Real*> rho;     ///< ρ^{n+½}
-    Kokkos::View<const Real*> u;       ///< u^{n+½}
+    Kokkos::View<const Real*> eint;    ///< eint^{n+½}
     Kokkos::View<const Real* [D]> v;   ///< v^{n+½}
     Kokkos::View<Real*> rho_half;      ///< the half-step ρ, written
-    Kokkos::View<Real*> u_half;        ///< the half-step u, written
+    Kokkos::View<Real*> eint_half;     ///< the half-step eint, written
     Kokkos::View<Real* [D]> v_half;    ///< the half-step v, written
     Kokkos::View<Real* [D]> x;         ///< positions, drifted
     Real dt;                           ///< dt_n
     /// Keeps and drifts Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
-        rho_half(i) = rho(i);
-        u_half(i)   = u(i);
+        rho_half(i)  = rho(i);
+        eint_half(i) = eint(i);
         for (int k = 0; k < D; ++k) {
             v_half(i, k) = v(i, k);
             x(i, k)      = x(i, k) + dt * v(i, k);
@@ -107,7 +107,7 @@ class Leapfrog {
             throw std::logic_error("Leapfrog: evolved stress is not integrated yet (solids, after Sod)");
         const auto n = std::make_pair(std::size_t(0), particles.n_owned());
         Kokkos::deep_copy(Kokkos::subview(particles.rho_half, n), Kokkos::subview(particles.rho, n));
-        Kokkos::deep_copy(Kokkos::subview(particles.u_half, n), Kokkos::subview(particles.u, n));
+        Kokkos::deep_copy(Kokkos::subview(particles.eint_half, n), Kokkos::subview(particles.eint, n));
         Kokkos::deep_copy(Kokkos::subview(particles.v_half, n, Kokkos::ALL), Kokkos::subview(particles.v, n, Kokkos::ALL));
         clock.dt_previous = 0;
         return solver.computeRates(particles);
@@ -118,8 +118,8 @@ class Leapfrog {
     auto evaluate(Particles<D>& particles, Solver& solver, const Clock& clock) {
         const ProfilingRegion region("sphiros::Leapfrog::evaluate");
         Kokkos::parallel_for("sphiros::Leapfrog::predict", static_cast<int>(particles.n_owned()),
-                             detail::Kick<D>{particles.rho, particles.u, particles.v, particles.rho_half,
-                                             particles.u_half, particles.drhodt, particles.dudt, particles.v_half,
+                             detail::Kick<D>{particles.rho, particles.eint, particles.v, particles.rho_half,
+                                             particles.eint_half, particles.drhodt, particles.deintdt, particles.v_half,
                                              particles.dvdt, Real(0.5) * clock.dt_previous});
         solver.project(particles, ProjectionMode::predict);
         return solver.computeRates(particles);
@@ -132,13 +132,13 @@ class Leapfrog {
         const ProfilingRegion region("sphiros::Leapfrog::advance");
         const int n = static_cast<int>(particles.n_owned());
         Kokkos::parallel_for("sphiros::Leapfrog::update", n,
-                             detail::Kick<D>{particles.rho, particles.u, particles.v, particles.rho_half,
-                                             particles.u_half, particles.drhodt, particles.dudt, particles.v_half,
+                             detail::Kick<D>{particles.rho, particles.eint, particles.v, particles.rho_half,
+                                             particles.eint_half, particles.drhodt, particles.deintdt, particles.v_half,
                                              particles.dvdt, Real(0.5) * (clock.dt_previous + dt)});
         solver.project(particles, ProjectionMode::update);
         Kokkos::parallel_for("sphiros::Leapfrog::drift", n,
-                             detail::KeepProjectedAndDrift<D>{particles.rho, particles.u, particles.v,
-                                                              particles.rho_half, particles.u_half, particles.v_half,
+                             detail::KeepProjectedAndDrift<D>{particles.rho, particles.eint, particles.v,
+                                                              particles.rho_half, particles.eint_half, particles.v_half,
                                                               particles.x, dt});
         clock.dt_previous = dt;
     }

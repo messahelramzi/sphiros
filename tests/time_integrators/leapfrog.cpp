@@ -2,7 +2,7 @@
 // functions instead of the SPH solver:
 //  - at a fixed dt, the textbook fixed-step leapfrog loop (Liu and Liu 2003), written out literally
 //    below, is reproduced bit for bit;
-//  - with a variable dt and constant rates, x is quadratic and v, ρ, u are linear in t, which the
+//  - with a variable dt and constant rates, x is quadratic and v, ρ, eint are linear in t, which the
 //    variable-dt generalisation must reproduce exactly;
 //  - project(predict) follows the predictor and project(update) the update.
 #include <gtest/gtest.h>
@@ -32,25 +32,25 @@ struct Stats {
 /// Host copies of the state the integrator advances.
 template <int D>
 struct State {
-    std::vector<Real> rho, u, rho_half, u_half;
+    std::vector<Real> rho, eint, rho_half, eint_half;
     std::vector<std::vector<Real>> x, v, v_half;  // [i][k]
 };
 
 template <int D>
 State<D> stateOf(const Particles<D>& p) {
-    const auto x  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
-    const auto v  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
-    const auto vh = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v_half);
-    const auto r  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
-    const auto rh = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho_half);
-    const auto u  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.u);
-    const auto uh = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.u_half);
+    const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
+    const auto v    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
+    const auto vh   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v_half);
+    const auto r    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
+    const auto rh   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho_half);
+    const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
+    const auto uh   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint_half);
     State<D> s;
     for (std::size_t i = 0; i < p.n_owned(); ++i) {
         s.rho.push_back(r(i));
-        s.u.push_back(u(i));
+        s.eint.push_back(eint(i));
         s.rho_half.push_back(rh(i));
-        s.u_half.push_back(uh(i));
+        s.eint_half.push_back(uh(i));
         s.x.emplace_back(D);
         s.v.emplace_back(D);
         s.v_half.emplace_back(D);
@@ -63,18 +63,18 @@ State<D> stateOf(const Particles<D>& p) {
     return s;
 }
 
-/// The hand-made rate function: dρ/dt = x₀ − 0.3ρ, du/dt = ρ v₀, dv_k/dt = u − x_k, evaluated on the
+/// The hand-made rate function: dρ/dt = x₀ − 0.3ρ, deint/dt = ρ v₀, dv_k/dt = eint − x_k, evaluated on the
 /// host from the store's current state.
 template <int D>
-void handMadeRates(const State<D>& s, std::vector<Real>& drho, std::vector<Real>& du, std::vector<std::vector<Real>>& dv) {
+void handMadeRates(const State<D>& s, std::vector<Real>& drho, std::vector<Real>& deint, std::vector<std::vector<Real>>& dv) {
     const std::size_t n = s.rho.size();
     drho.assign(n, 0);
-    du.assign(n, 0);
+    deint.assign(n, 0);
     dv.assign(n, std::vector<Real>(D));
     for (std::size_t i = 0; i < n; ++i) {
         drho[i] = s.x[i][0] - 0.3 * s.rho[i];
-        du[i]   = s.rho[i] * s.v[i][0];
-        for (int k = 0; k < D; ++k) dv[i][k] = s.u[i] - s.x[i][k];
+        deint[i]   = s.rho[i] * s.v[i][0];
+        for (int k = 0; k < D; ++k) dv[i][k] = s.eint[i] - s.x[i][k];
     }
 }
 
@@ -86,19 +86,19 @@ struct HandMadeSolver {
     Stats computeRates(Particles<D>& p) {
         log.push_back("rates");
         const State<D> s = stateOf<D>(p);
-        std::vector<Real> drho, du;
+        std::vector<Real> drho, deint;
         std::vector<std::vector<Real>> dv;
-        handMadeRates<D>(s, drho, du, dv);
+        handMadeRates<D>(s, drho, deint, dv);
         auto hdrho = Kokkos::create_mirror_view(p.drhodt);
-        auto hdu   = Kokkos::create_mirror_view(p.dudt);
+        auto hdu   = Kokkos::create_mirror_view(p.deintdt);
         auto hdv   = Kokkos::create_mirror_view(p.dvdt);
         for (std::size_t i = 0; i < s.rho.size(); ++i) {
             hdrho(i) = drho[i];
-            hdu(i)   = du[i];
+            hdu(i)   = deint[i];
             for (int k = 0; k < D; ++k) hdv(i, k) = dv[i][k];
         }
         Kokkos::deep_copy(p.drhodt, hdrho);
-        Kokkos::deep_copy(p.dudt, hdu);
+        Kokkos::deep_copy(p.deintdt, hdu);
         Kokkos::deep_copy(p.dvdt, hdv);
         return {0.25};
     }
@@ -112,22 +112,22 @@ template <int D>
 Particles<D> seeded(std::size_t n) {
     Particles<D> p(n, {});
     p.setCounts(n, 0);
-    auto x = Kokkos::create_mirror_view(p.x);
-    auto v = Kokkos::create_mirror_view(p.v);
-    auto r = Kokkos::create_mirror_view(p.rho);
-    auto u = Kokkos::create_mirror_view(p.u);
+    auto x    = Kokkos::create_mirror_view(p.x);
+    auto v    = Kokkos::create_mirror_view(p.v);
+    auto r    = Kokkos::create_mirror_view(p.rho);
+    auto eint = Kokkos::create_mirror_view(p.eint);
     for (std::size_t i = 0; i < n; ++i) {
         for (int k = 0; k < D; ++k) {
             x(i, k) = 0.1 * static_cast<Real>(i) + 0.05 * k;
             v(i, k) = 0.2 - 0.03 * static_cast<Real>(i) + 0.01 * k;
         }
-        r(i) = 1.0 + 0.1 * static_cast<Real>(i);
-        u(i) = 2.0 - 0.2 * static_cast<Real>(i);
+        r(i)    = 1.0 + 0.1 * static_cast<Real>(i);
+        eint(i) = 2.0 - 0.2 * static_cast<Real>(i);
     }
     Kokkos::deep_copy(p.x, x);
     Kokkos::deep_copy(p.v, v);
     Kokkos::deep_copy(p.rho, r);
-    Kokkos::deep_copy(p.u, u);
+    Kokkos::deep_copy(p.eint, eint);
     return p;
 }
 
@@ -136,32 +136,32 @@ Particles<D> seeded(std::size_t n) {
 /// arrays with the drift, and the copies back.
 template <int D>
 State<D> referenceLoop(State<D> s, Real dt, int steps) {
-    std::vector<Real> drho, du;
+    std::vector<Real> drho, deint;
     std::vector<std::vector<Real>> dv;
     const std::size_t n = s.rho.size();
-    handMadeRates<D>(s, drho, du, dv);  // rates
+    handMadeRates<D>(s, drho, deint, dv);  // rates
     for (std::size_t i = 0; i < n; ++i) {  // half step
         s.rho[i] = s.rho[i] + 0.5 * dt * drho[i];
         for (int k = 0; k < D; ++k) s.v[i][k] = s.v[i][k] + 0.5 * dt * dv[i][k];
-        s.u[i] = s.u[i] + 0.5 * dt * du[i];
+        s.eint[i] = s.eint[i] + 0.5 * dt * deint[i];
     }
     for (std::size_t i = 0; i < n; ++i)
         for (int k = 0; k < D; ++k) s.x[i][k] = s.x[i][k] + dt * s.v[i][k];
-    s.rho_half = s.rho, s.u_half = s.u, s.v_half = s.v;
+    s.rho_half = s.rho, s.eint_half = s.eint, s.v_half = s.v;
     for (int step = 1; step < steps; ++step) {
         for (std::size_t i = 0; i < n; ++i) {  // half step
             s.rho[i] = s.rho[i] + 0.5 * dt * drho[i];
             for (int k = 0; k < D; ++k) s.v[i][k] = s.v[i][k] + 0.5 * dt * dv[i][k];
-            s.u[i] = s.u[i] + 0.5 * dt * du[i];
+            s.eint[i] = s.eint[i] + 0.5 * dt * deint[i];
         }
-        handMadeRates<D>(s, drho, du, dv);  // rates
+        handMadeRates<D>(s, drho, deint, dv);  // rates
         for (std::size_t i = 0; i < n; ++i) {  // full step
             s.rho_half[i] = s.rho_half[i] + dt * drho[i];
             for (int k = 0; k < D; ++k) s.v_half[i][k] = s.v_half[i][k] + dt * dv[i][k];
-            s.u_half[i] = s.u_half[i] + dt * du[i];
+            s.eint_half[i] = s.eint_half[i] + dt * deint[i];
             for (int k = 0; k < D; ++k) s.x[i][k] = s.x[i][k] + dt * s.v_half[i][k];
         }
-        s.rho = s.rho_half, s.u = s.u_half, s.v = s.v_half;  // advance on half timestep
+        s.rho = s.rho_half, s.eint = s.eint_half, s.v = s.v_half;  // advance on half timestep
     }
     return s;
 }
@@ -194,9 +194,9 @@ void expectReferenceLoopBitForBit() {
     for (std::size_t i = 0; i < got.rho.size(); ++i) {
         SCOPED_TRACE("Particle " + std::to_string(i));
         EXPECT_EQ(got.rho_half[i], expected.rho_half[i]);
-        EXPECT_EQ(got.u_half[i], expected.u_half[i]);
+        EXPECT_EQ(got.eint_half[i], expected.eint_half[i]);
         EXPECT_EQ(got.rho[i], expected.rho[i]);
-        EXPECT_EQ(got.u[i], expected.u[i]);
+        EXPECT_EQ(got.eint[i], expected.eint[i]);
         for (int k = 0; k < D; ++k) {
             EXPECT_EQ(got.x[i][k], expected.x[i][k]);
             EXPECT_EQ(got.v_half[i][k], expected.v_half[i][k]);
@@ -208,14 +208,14 @@ void expectReferenceLoopBitForBit() {
 TEST(Leapfrog, ReproducesTheReferenceLoopBitForBitAtAFixedDt1D) { expectReferenceLoopBitForBit<1>(); }
 TEST(Leapfrog, ReproducesTheReferenceLoopBitForBitAtAFixedDt2D) { expectReferenceLoopBitForBit<2>(); }
 
-/// Constant rates a (ρ), b (u), g (v): the exact solution is ρ = ρ₀ + a t, u = u₀ + b t, v = v₀ + g t,
+/// Constant rates a (ρ), b (eint), g (v): the exact solution is ρ = ρ₀ + a t, eint = eint₀ + b t, v = v₀ + g t,
 /// x = x₀ + v₀ t + g t²/2.
 struct ConstantRates {
     static constexpr Real a = 0.7, b = -1.3, g = 2.5;
     std::vector<Real> rho_at_rates, v_at_rates;  // the predicted fⁿ each evaluation sees
     Stats computeRates(Particles<1>& p) {
         Kokkos::deep_copy(p.drhodt, a);
-        Kokkos::deep_copy(p.dudt, b);
+        Kokkos::deep_copy(p.deintdt, b);
         Kokkos::deep_copy(p.dvdt, g);
         const State<1> s = stateOf<1>(p);
         rho_at_rates.push_back(s.rho[0]);
@@ -244,7 +244,7 @@ TEST(Leapfrog, AVariableDtIsExactForConstantRates) {
     // The half-step values are at t − dt_last/2.
     const Real t_half = t - dts.back() / 2;
     EXPECT_NEAR(s.rho_half[0], s0.rho[0] + ConstantRates::a * t_half, 1e-15);
-    EXPECT_NEAR(s.u_half[0], s0.u[0] + ConstantRates::b * t_half, 1e-15);
+    EXPECT_NEAR(s.eint_half[0], s0.eint[0] + ConstantRates::b * t_half, 1e-15);
     EXPECT_NEAR(s.v_half[0][0], v0 + ConstantRates::g * t_half, 1e-15);
 }
 

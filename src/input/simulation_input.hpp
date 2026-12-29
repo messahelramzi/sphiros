@@ -50,8 +50,8 @@ struct LatticeRegion {
     std::vector<Real> lo;      ///< the box's lower corner, D components
     std::vector<Real> hi;      ///< the box's upper corner, D components
     Real spacing = 0;          ///< the lattice spacing
-    Real rho = 0;              ///< density
-    Real u   = 0;  ///< specific internal energy; the EOS gives the pressure
+    Real rho  = 0;             ///< density
+    Real eint = 0;  ///< specific internal energy; the EOS gives the pressure
     std::vector<Real> v;  ///< D components
 };
 

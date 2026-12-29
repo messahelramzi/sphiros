@@ -10,23 +10,23 @@ SPHIROS solves the compressible Euler equations in Lagrangian form,
 
    \frac{\mathrm{d}\rho}{\mathrm{d}t} = -\rho\,\nabla\cdot\mathbf{v}, \qquad
    \frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} = \frac{1}{\rho}\nabla\cdot\boldsymbol{\sigma}, \qquad
-   \frac{\mathrm{d}u}{\mathrm{d}t} = \frac{1}{\rho}\,\boldsymbol{\sigma}:\nabla\mathbf{v}, \qquad
+   \frac{\mathrm{d}e_\text{int}}{\mathrm{d}t} = \frac{1}{\rho}\,\boldsymbol{\sigma}:\nabla\mathbf{v}, \qquad
    \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} = \mathbf{v},
 
-with the stress :math:`\boldsymbol{\sigma} = -p\mathbf{I} + \mathbf{s}`, the pressure from each
-Part's equation of state, :math:`p = p(\rho, u)`, and the deviatoric stress :math:`\mathbf{s}` from
-its material model: zero for ``Inviscid`` (the Euler equations) and the viscous stress for
-``Newtonian`` (the Navier–Stokes equations, :ref:`theory-viscous-stress`). The state is always density
-and internal energy; the pressure is derived.
+with the stress :math:`\boldsymbol{\sigma} = -p\mathbf{I} + \mathbf{s}`, the pressure from each Part's
+equation of state, :math:`p = p(\rho, e_\text{int})`, and the deviatoric stress :math:`\mathbf{s}` from
+its material model: zero for ``Inviscid`` (the Euler equations) and the viscous stress for ``Newtonian``
+(the Navier–Stokes equations, :ref:`theory-viscous-stress`). The state is always density and internal
+energy; the pressure is derived.
 
 Equations of state
 ------------------
 
-``IdealGas``
-   :math:`p = \max\big((\gamma - 1)\rho u,\ p_\text{cutoff}\big)`, :math:`c = \sqrt{\gamma p/\rho}`.
+``IdealGas`` :math:`p = \max\big((\gamma - 1)\rho e_\text{int},\ p_\text{cutoff}\big)`,
+:math:`c = \sqrt{\gamma p/\rho}`.
 
 ``StiffenedGas``
-   :math:`p = \max\big((\gamma - 1)\rho u - \gamma p_\infty,\ p_\text{cutoff}\big)`,
+   :math:`p = \max\big((\gamma - 1)\rho e_\text{int} - \gamma p_\infty,\ p_\text{cutoff}\big)`,
    :math:`c = \sqrt{\gamma (p + p_\infty)/\rho}`. Water is modelled with γ = 4.4,
    :math:`p_\infty` = 6e8 Pa (or γ = 7.15, :math:`p_\infty` = 3309 in scaled units).
 
@@ -41,15 +41,16 @@ Equations of state
 
    .. math::
 
-      p = F\,\big(g(V) + \omega\rho u\big), \qquad
+      p = F\,\big(g(V) + \omega\rho e_\text{int}\big), \qquad
       g(V) = A\Big(1 - \frac{\omega}{R_1 V}\Big)e^{-R_1 V} + B\Big(1 - \frac{\omega}{R_2 V}\Big)e^{-R_2 V},
 
-   and the sound speed from :math:`c^2 = \partial p/\partial\rho|_u + (p/\rho^2)\,\partial p/\partial u|_\rho`,
+   and the sound speed from
+   :math:`c^2 = \partial p/\partial\rho|_{e_\text{int}} + (p/\rho^2)\,\partial p/\partial e_\text{int}|_\rho`,
 
    .. math::
 
-      c^2 = F\Big(\omega u - \frac{V}{\rho}\,g'(V)\Big) + F'\big(g + \omega\rho u\big)
-            + F^2\,\frac{\omega\,(g + \omega\rho u)}{\rho},
+      c^2 = F\Big(\omega e_\text{int} - \frac{V}{\rho}\,g'(V)\Big) + F'\big(g + \omega\rho e_\text{int}\big)
+            + F^2\,\frac{\omega\,(g + \omega\rho e_\text{int})}{\rho},
 
    clamped at 0. F is the burn fraction (:confval:`eos[].v_cj`), 1 by default. The reference Fortran code's
    sets: TNT in g, cm, s, :math:`\rho_0` = 1.63, A = 5.484e12, B = 9.375e10 dyn/cm², :math:`R_1` =
@@ -66,7 +67,7 @@ Equations of state
    :math:`V_\text{CJ}` = 0.7403311.
 
 ``MieGruneisen``
-   With :math:`\mu = \rho/\rho_0 - 1`, :math:`p = f(\mu) + (\gamma_0 + a\mu)\rho_0 u`, where
+   With :math:`\mu = \rho/\rho_0 - 1`, :math:`p = f(\mu) + (\gamma_0 + a\mu)\rho_0 e_\text{int}`, where
 
    .. math::
 
@@ -77,10 +78,10 @@ Equations of state
         \rho_0 c_0^2\,\mu & \mu \le 0 \text{ (tension)},
       \end{cases}
 
-   and :math:`c^2 = \big(f'(\mu) + a\rho_0 u\big)/\rho_0 + p(\gamma_0 + a\mu)\rho_0/\rho^2`, clamped at 0.
-   Both branches meet at μ = 0 with f = 0 and :math:`f' = \rho_0 c_0^2`, so p and c are continuous.
-   The reference Fortran code's water in g, cm, µs: :math:`\rho_0` = 1, :math:`c_0` = 0.1484 cm/µs,
-   :math:`\gamma_0` = 0.11, :math:`S_1` = 1.979, a = 3.
+   and :math:`c^2 = \big(f'(\mu) + a\rho_0 e_\text{int}\big)/\rho_0 + p(\gamma_0 + a\mu)\rho_0/\rho^2`,
+   clamped at 0. Both branches meet at μ = 0 with f = 0 and :math:`f' = \rho_0 c_0^2`, so p and c are
+   continuous. The reference Fortran code's water in g, cm, µs: :math:`\rho_0` = 1, :math:`c_0` = 0.1484
+   cm/µs, :math:`\gamma_0` = 0.11, :math:`S_1` = 1.979, a = 3.
 
 ``WaterPhaseChange``
    Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, in SI units: the
@@ -110,18 +111,19 @@ Equations of state
 
    .. math::
 
-      u = (1 - y)\,e_l(T) + y\,e_v(T), \qquad e_l = C_l(T - T_0) + e_{l0}, \qquad
+      e_\text{int} = (1 - y)\,e_l(T) + y\,e_v(T), \qquad e_l = C_l(T - T_0) + e_{l0}, \qquad
       e_v = C_v(T - T_0) + e_{l0} + L_v,
 
    with a fixed count of evaluations. In a pure phase the balance is linear in T: T is the liquid's
-   :math:`T_0 + (u - e_{l0})/C_l` or the vapour's :math:`T_0 + (u - e_{l0} - L_v)/C_v`, taken when the
-   state is that phase there (the balance increases with T, so that root is the only one). In a
-   mixture the balance is smooth and convex up to the phase boundary at ρ, :math:`T_k` with
-   :math:`\rho_v(T_k) = \rho` below :math:`\rho_c` or :math:`\rho_l(T_k) = \rho` above, and has a
-   kink there; 8 Newton iterations on :math:`\ln\rho_\text{sat}(T) = \ln\rho` find
-   :math:`T_k`, then 8 on the balance from just below it converge without crossing the kink (a
-   Newton started across it can cycle). They reach round-off over 278–565 K in every phase; near the
-   critical point the balance has two roots, so the model is documented for 278–565 K. Then, by phase,
+   :math:`T_0 + (e_\text{int} - e_{l0})/C_l` or the vapour's
+   :math:`T_0 + (e_\text{int} - e_{l0} - L_v)/C_v`, taken when the state is that phase there (the
+   balance increases with T, so that root is the only one). In a mixture the balance is smooth and
+   convex up to the phase boundary at ρ, :math:`T_k` with :math:`\rho_v(T_k) = \rho` below
+   :math:`\rho_c` or :math:`\rho_l(T_k) = \rho` above, and has a kink there; 8 Newton iterations on
+   :math:`\ln\rho_\text{sat}(T) = \ln\rho` find :math:`T_k`, then 8 on the balance from just below it
+   converge without crossing the kink (a Newton started across it can cycle). They reach round-off over
+   278–565 K in every phase; near the critical point the balance has two roots, so the model is
+   documented for 278–565 K. Then, by phase,
 
    .. math::
 
@@ -164,11 +166,11 @@ The burn fraction
    it is. It follows the current density: there is no burn history, so an explosive that expands
    back past :math:`\rho_0` loses its pressure. Without :confval:`eos[].v_cj`, F = 1.
 
-Each EOS also inverts itself, :math:`u(\rho, p)`, for the density initialiser. ``WaterPhaseChange``
-bisects on T over [278 K, :math:`T_c`), where p rises with T at fixed ρ (below 277 K the liquid's
-density rises with T, and its pressure falls), then takes u from the balance. Where p does not
-depend on u (``Tait``, ``JWLIsentropic``, a ``JWL`` with F = 0), the initialiser keeps the given u,
-and the pressure follows the summed density.
+Each EOS also inverts itself, :math:`e_\text{int}(\rho, p)`, for the density initialiser.
+``WaterPhaseChange`` bisects on T over [278 K, :math:`T_c`), where p rises with T at fixed ρ (below 277
+K the liquid's density rises with T, and its pressure falls), then takes eint from the balance. Where p
+does not depend on eint (``Tait``, ``JWLIsentropic``, a ``JWL`` with F = 0), the initialiser keeps the
+given eint, and the pressure follows the summed density.
 
 The sound speeds are checked in the unit tests against the thermodynamic identity, by finite
 differences in C++ and by complex-step derivatives in an independent Python model
@@ -196,19 +198,19 @@ Since h depends on ρ, the kernel gradients pick up a correction factor
    \Omega_i = 1 - \frac{\partial h_i}{\partial \rho_i}\sum_j m_*\,\frac{\partial W_{ij}(h_i)}{\partial h},
    \qquad \frac{\partial h_i}{\partial \rho_i} = -\frac{h_i}{D\rho_i},
 
-with :math:`m_* = m_i` for the ``number_density`` discretisation (:math:`m_j` for the others). The
+with :math:`m_* = m_i` for the number density scheme (:math:`m_j` for the others). The
 sum runs over every neighbour, the Particle itself included.
 
-Density and momentum: the three discretisations
------------------------------------------------
+Density and momentum: the three schemes
+---------------------------------------
 
-The :confval:`solver.discretisation` selects a matched set: the mass factor of Ω, the continuity
-equation and the momentum equation. Below, :math:`\nabla W_i = \nabla W_{ij}(h_i)`,
+The :confval:`solver.discretisation` selects the scheme, a matched set: the mass factor of Ω, the
+continuity equation and the momentum equation. Below, :math:`\nabla W_i = \nabla W_{ij}(h_i)`,
 :math:`\nabla W_j = \nabla W_{ij}(h_j)`, :math:`V_j = m_j/\rho_j`, and the momentum is written for an
 inviscid fluid (σ = −pI). Density diffusion and viscosity are added to each in the same way
 (:doc:`dissipation`).
 
-``number_density`` (the default), with :math:`m_* = m_i`:
+The number density scheme, ``number_density`` (the default), with :math:`m_* = m_i`:
 
 .. math::
 
@@ -220,7 +222,7 @@ inviscid fluid (σ = −pI). Density diffusion and viscosity are added to each i
 For a general material the momentum has σ in place of −p:
 :math:`\frac{1}{m_i}\sum_j\big[\boldsymbol{\sigma}_i V_i^2/\Omega_i\,\nabla W_i + \boldsymbol{\sigma}_j V_j^2/\Omega_j\,\nabla W_j\big]`.
 
-``mass``, with :math:`m_* = m_j`:
+The mass scheme, ``mass``, with :math:`m_* = m_j`:
 
 .. math::
 
@@ -229,7 +231,7 @@ For a general material the momentum has σ in place of −p:
    \frac{\mathrm{d}\mathbf{v}_i}{\mathrm{d}t} = -\sum_j m_j\left[
      \frac{p_i}{\Omega_i\rho_i^2}\nabla W_i + \frac{p_j}{\Omega_j\rho_j^2}\nabla W_j\right].
 
-``volume``, with :math:`m_* = m_j`:
+The volume scheme, ``volume``, with :math:`m_* = m_j`:
 
 .. math::
 
@@ -238,7 +240,7 @@ For a general material the momentum has σ in place of −p:
    \frac{\mathrm{d}\mathbf{v}_i}{\mathrm{d}t} = -\frac{1}{\rho_i}\sum_j V_j\left[
      \frac{p_i}{\Omega_i}\nabla W_i + \frac{p_j}{\Omega_j}\nabla W_j\right].
 
-With one mass for every Particle, ``mass`` and ``number_density`` are the same equations; the three
+With one mass for every Particle, the mass and number density schemes are the same equations; the three
 differ where the masses differ, which (masses being constant per Part) is across Parts. In each, the
 pair terms are antisymmetric, so total momentum is conserved exactly, and the energy equation below
 matches the continuity equation, so total energy is conserved too.
@@ -247,11 +249,11 @@ Energy
 ------
 
 The internal energy follows the compression work, taken from the continuity rate before diffusion
-(in every discretisation):
+(in every scheme):
 
 .. math::
 
-   \frac{\mathrm{d}u_i}{\mathrm{d}t} = \frac{p_i}{\rho_i^2}\left(\frac{\mathrm{d}\rho_i}{\mathrm{d}t}\right)_\text{continuity}
+   \frac{\mathrm{d}e_{\text{int},i}}{\mathrm{d}t} = \frac{p_i}{\rho_i^2}\left(\frac{\mathrm{d}\rho_i}{\mathrm{d}t}\right)_\text{continuity}
    + \frac{1}{\rho_i}\,\mathbf{s}_i:\mathbf{D}_i + \text{viscous heating and conduction}.
 
 The dissipation terms are in :doc:`dissipation`.
@@ -272,7 +274,7 @@ so :math:`\boldsymbol{\sigma} = -p\mathbf{I} + \boldsymbol{\tau}`, with no bulk 
 hypothesis). The ⅓ holds in 1D and 2D too: SPHIROS's 1D and 2D are planar 3D flows. The stress is
 instantaneous: nothing is evolved.
 
-**The velocity gradient** is estimated in pass A with the weights of each discretisation's continuity
+**The velocity gradient** is estimated in pass A with the weights of each scheme's continuity
 equation, so that :math:`\operatorname{tr}\nabla\mathbf{v}_i = -(\mathrm{d}\rho_i/\mathrm{d}t)/\rho_i`
 exactly:
 
@@ -283,12 +285,12 @@ exactly:
    -\frac{1}{\Omega_i}\sum_j V_j\,\mathbf{v}_{ij}\otimes\nabla W_i \;(\texttt{volume}).
 
 Halo point 2 carries ∇v to the ghosts (a mirror ghost's is reflected), and stage 7 computes τ on
-owned and ghost Particles alike. Pass B adds τ to each discretisation's momentum equation with the
+owned and ghost Particles alike. Pass B adds τ to each scheme's momentum equation with the
 weights of its pressure term (σ in place of −p above), and the energy equation gains the heating
 
 .. math::
 
-   \left(\frac{\mathrm{d}u_i}{\mathrm{d}t}\right)_\text{viscous} = \frac{1}{\rho_i}\,\boldsymbol{\tau}_i:\nabla\mathbf{v}_i .
+   \left(\frac{\mathrm{d}e_{\text{int},i}}{\mathrm{d}t}\right)_\text{viscous} = \frac{1}{\rho_i}\,\boldsymbol{\tau}_i:\nabla\mathbf{v}_i .
 
 With the matched estimators the kinetic energy pass B removes is exactly this heating, so total energy
 is conserved to round-off (``tests/spatial_solvers/rates.cpp``). An inviscid run compiles none of it:
@@ -319,15 +321,15 @@ neighbours' masses: at a density jump the two disagree. The optional density ini
 
 1. For each Particle, solve for h by Newton iteration
    :math:`\eta^D m_i/h^D = \sum_j m_* W(r_{ij}, h)`, then set :math:`\rho_i = m_i(\eta/h_i)^D`.
-   :math:`m_*` is the discretisation's mass factor, as in Ω: with ``number_density`` the sum is
-   :math:`m_i` times the number density, with ``mass`` and ``volume`` the summation density.
+   :math:`m_*` is the scheme's mass factor, as in Ω: with the number density scheme the sum is
+   :math:`m_i` times the number density, with the mass and volume schemes the summation density.
    The neighbour search is rebuilt at every iteration; the loop stops at the relative tolerance or
    fails after ``max_iterations``.
 2. Optionally apply the Shepard filter,
    :math:`\rho_i \leftarrow \rho_i/\sum_j V_j W_{ij}`.
-3. Keep the initial pressure: :math:`u_i` is recomputed from the EOS at the new density.
+3. Keep the initial pressure: :math:`e_{\text{int},i}` is recomputed from the EOS at the new density.
 
 The sums run over all neighbours, whatever their Part. Every validation run starts with it, with the
-Shepard filter: with ``number_density`` it is neutral on the 1D cases and better on Sod, while
-``mass`` and ``volume``, whose sums weight the neighbours' masses, smear a contact's mass jump
+Shepard filter: with the number density scheme it is neutral on the 1D cases and better on Sod,
+while the mass and volume schemes, whose sums weight the neighbours' masses, smear a contact's mass jump
 (:doc:`../validation/one_d`). The input default is ``none``.

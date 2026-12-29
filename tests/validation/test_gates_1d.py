@@ -93,7 +93,7 @@ def test_report(work):
         variants += [("conductivity_across_parts: false", {"conductivity_across_parts": False})]
         variants += [("initial_density: none", {"summation": False})]
     for name, case in CASES.items():
-        lines += [f"## {name}", "", "| variant | N | ρ | v | p | u |", "|---|---|---|---|---|---|"]
+        lines += [f"## {name}", "", "| variant | N | ρ | v | p | eint |", "|---|---|---|---|---|---|"]
         for label, options in variants:
             if "conductivity_across_parts" in options and name not in ("02_water_water", "03_water_air"):
                 continue

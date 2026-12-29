@@ -11,14 +11,15 @@ The fluid is an ideal gas (γ = 1.4) at ρ = 1 and p₀ = 1, so the Mach number 
 flows are incompressible to O(Ma²). A larger p₀ is worse: at p₀ = 10 the SPH gradient's error on the
 background pressure, once the lattice deforms, outweighs the dynamic pressure a thousandfold and the
 Taylor–Green vortex reverses, with or without viscosity. The artificial viscosity is kept at
-:math:`\alpha_v = 0.1` (:math:`\alpha_\rho = \alpha_u = 0`): the stress, built from the SPH ∇v, does not
-see a lattice-scale zig-zag, which Couette's impulsive start excites; :math:`\alpha_v = 0.1` damps it
-and adds a viscosity of order :math:`\alpha_v c h / 8 \approx 2\times10^{-4}` at n = 80, against
-ν = 0.01 to 0.05. Every run starts with the initial density smoothing.
+:math:`\alpha_v = 0.1` (:math:`\alpha_\rho = \alpha_{e_\text{int}} = 0`): the stress, built from the SPH
+∇v, does not see a lattice-scale zig-zag, which Couette's impulsive start excites;
+:math:`\alpha_v = 0.1` damps it and adds a viscosity of order
+:math:`\alpha_v c h / 8 \approx 2\times10^{-4}` at n = 80, against ν = 0.01 to 0.05. Every run starts
+with the initial density smoothing.
 
-**Gates.** The velocity's order of convergence is at least 0.5 with ``number_density`` for the shear
-layer and Taylor–Green; no velocity L1 grows more than 5 % above ``baseline_viscous.json``, in any
-discretisation. Couette's order is reported, not gated: it sits on the floor below from n = 20.
+**Gates.** The velocity's order of convergence is at least 0.5 with the number density scheme for the
+shear layer and Taylor–Green; no velocity L1 grows more than 5 % above ``baseline_viscous.json``, in any
+scheme. Couette's order is reported, not gated: it sits on the floor below from n = 20.
 
 **The floor.** The errors level off at 5e-4 to 1.5e-3, 0.5–1.5 % of the velocity scale. It is SPH at a
 fixed η on a sheared lattice: as the rows slide past each other the kernel sums change with their
@@ -61,11 +62,11 @@ Taylor–Green vortex
 -------------------
 
 Periodic in x and y on [0, 1]², :math:`\mathbf{v} = V(\sin kx\cos ky, -\cos kx\sin ky)\,e^{-2\nu k^2 t}`
-with k = 2π, V = 0.1, and the matching pressure :math:`p_0 + (\rho V^2/4)(\cos 2kx + \cos 2ky)` at
-t = 0, given as u at the uniform density from a particle file (``particles.file``). ν = 0.05, t = 0.25
-(amplitude factor 0.37): without viscosity SPH loses amplitude to particle disorder (half of it by
-t = 1 at n = 40), so the physical decay must dominate. At n = 80 the fitted amplitude is 0.03746
-against the exact 0.03727.
+with k = 2π, V = 0.1, and the matching pressure :math:`p_0 + (\rho V^2/4)(\cos 2kx + \cos 2ky)` at t =
+0, given as ``eint`` at the uniform density from a particle file (``particles.file``). ν = 0.05, t =
+0.25 (amplitude factor 0.37): without viscosity SPH loses amplitude to particle disorder (half of it by
+t = 1 at n = 40), so the physical decay must dominate. At n = 80 the fitted amplitude is 0.03746 against
+the exact 0.03727.
 
 .. include:: _generated/table_taylor_green.rst
 

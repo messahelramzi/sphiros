@@ -19,8 +19,8 @@ phases = set()
 for f in files:
     with h5py.File(out / f["name"], "r") as h:
         g = h["VTKHDF/PointData"]
-        assert set(g.keys()) == {"global_id", "part_id", "rank", "rho", "u", "p", "temperature", "void_fraction"}
-        part, rho, u = g["part_id"][:], g["rho"][:], g["u"][:]
+        assert set(g.keys()) == {"global_id", "part_id", "rank", "rho", "eint", "p", "temperature", "void_fraction"}
+        part, rho, u = g["part_id"][:], g["rho"][:], g["eint"][:]
         T, alpha = g["temperature"][:], g["void_fraction"][:]
     gas = part == 2
     assert gas.sum() == 20 and np.all(T[gas] == 0) and np.all(alpha[gas] == 0), f["name"]

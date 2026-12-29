@@ -44,7 +44,7 @@ Particles<D> rootParticles(std::size_t n, const std::function<sphiros::Vec<D>(st
     Particles<D> p(n, options);
     p.setCounts(n, 0);
     auto x = Kokkos::create_mirror_view(p.x), v = Kokkos::create_mirror_view(p.v);
-    auto rho = Kokkos::create_mirror_view(p.rho), u = Kokkos::create_mirror_view(p.u);
+    auto rho = Kokkos::create_mirror_view(p.rho), eint = Kokkos::create_mirror_view(p.eint);
     auto m = Kokkos::create_mirror_view(p.mass), rho_half = Kokkos::create_mirror_view(p.rho_half);
     auto gid = Kokkos::create_mirror_view(p.global_id);
     auto part = Kokkos::create_mirror_view(p.part_id);
@@ -56,7 +56,7 @@ Particles<D> rootParticles(std::size_t n, const std::function<sphiros::Vec<D>(st
             v(k, a) = value(g, 1 + a);
         }
         rho(k)      = value(g, 5);
-        u(k)        = value(g, 6);
+        eint(k)     = value(g, 6);
         m(k)        = value(g, 7);
         rho_half(k) = value(g, 8);
         gid(k)      = g;
@@ -65,7 +65,7 @@ Particles<D> rootParticles(std::size_t n, const std::function<sphiros::Vec<D>(st
     Kokkos::deep_copy(p.x, x);
     Kokkos::deep_copy(p.v, v);
     Kokkos::deep_copy(p.rho, rho);
-    Kokkos::deep_copy(p.u, u);
+    Kokkos::deep_copy(p.eint, eint);
     Kokkos::deep_copy(p.mass, m);
     Kokkos::deep_copy(p.rho_half, rho_half);
     Kokkos::deep_copy(p.global_id, gid);
@@ -77,8 +77,8 @@ template <int D>
 void expectFieldsFollowTheirParticles(const Particles<D>& p, const std::function<sphiros::Vec<D>(std::int64_t)>& position) {
     const auto x = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
     const auto v = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
-    const auto rho = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
-    const auto u = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.u);
+    const auto rho  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
+    const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
     const auto m = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
     const auto rho_half = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho_half);
     const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
@@ -91,7 +91,7 @@ void expectFieldsFollowTheirParticles(const Particles<D>& p, const std::function
             EXPECT_EQ(v(k, a), value(g, 1 + a));
         }
         EXPECT_EQ(rho(k), value(g, 5));
-        EXPECT_EQ(u(k), value(g, 6));
+        EXPECT_EQ(eint(k), value(g, 6));
         EXPECT_EQ(m(k), value(g, 7));
         EXPECT_EQ(rho_half(k), value(g, 8));
         EXPECT_EQ(part(k), static_cast<int>(g % 4));
@@ -193,7 +193,7 @@ Particles<D> spreadParticles(std::size_t n, const std::function<sphiros::Vec<D>(
     Particles<D> p(n, {});
     std::size_t mine = 0;
     auto x = Kokkos::create_mirror_view(p.x), v = Kokkos::create_mirror_view(p.v);
-    auto rho = Kokkos::create_mirror_view(p.rho), u = Kokkos::create_mirror_view(p.u);
+    auto rho = Kokkos::create_mirror_view(p.rho), eint = Kokkos::create_mirror_view(p.eint);
     auto m = Kokkos::create_mirror_view(p.mass), rho_half = Kokkos::create_mirror_view(p.rho_half);
     auto gid = Kokkos::create_mirror_view(p.global_id);
     auto part = Kokkos::create_mirror_view(p.part_id);
@@ -206,7 +206,7 @@ Particles<D> spreadParticles(std::size_t n, const std::function<sphiros::Vec<D>(
             v(mine, a) = value(g, 1 + a);
         }
         rho(mine)      = value(g, 5);
-        u(mine)        = value(g, 6);
+        eint(mine)     = value(g, 6);
         m(mine)        = value(g, 7);
         rho_half(mine) = value(g, 8);
         gid(mine)      = g;
@@ -216,7 +216,7 @@ Particles<D> spreadParticles(std::size_t n, const std::function<sphiros::Vec<D>(
     Kokkos::deep_copy(p.x, x);
     Kokkos::deep_copy(p.v, v);
     Kokkos::deep_copy(p.rho, rho);
-    Kokkos::deep_copy(p.u, u);
+    Kokkos::deep_copy(p.eint, eint);
     Kokkos::deep_copy(p.mass, m);
     Kokkos::deep_copy(p.rho_half, rho_half);
     Kokkos::deep_copy(p.global_id, gid);

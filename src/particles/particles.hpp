@@ -130,12 +130,12 @@ struct ParticleFields {
     ViewOf<FieldKind::Vector> x;            ///< position
     ViewOf<FieldKind::Vector> v;            ///< velocity
     ViewOf<FieldKind::Scalar> rho;          ///< density ρ
-    ViewOf<FieldKind::Scalar> u;            ///< specific internal energy
+    ViewOf<FieldKind::Scalar> eint;         ///< specific internal energy
     ViewOf<FieldKind::SymTensor> s;         ///< deviatoric stress (evolved-stress group)
     ViewOf<FieldKind::History> history;     ///< the material model's history variables (evolved-stress group)
     // leapfrog cross-step
     ViewOf<FieldKind::Scalar> rho_half;     ///< ρ at the half step t^{n−½}
-    ViewOf<FieldKind::Scalar> u_half;       ///< u at the half step
+    ViewOf<FieldKind::Scalar> eint_half;    ///< eint at the half step
     ViewOf<FieldKind::Vector> v_half;       ///< v at the half step
     ViewOf<FieldKind::SymTensor> s_half;    ///< s at the half step (evolved-stress group)
     // derived per step
@@ -150,7 +150,7 @@ struct ParticleFields {
     // rates (also Liu's previous rates)
     ViewOf<FieldKind::Vector> dvdt;         ///< dv/dt
     ViewOf<FieldKind::Scalar> drhodt;       ///< dρ/dt
-    ViewOf<FieldKind::Scalar> dudt;         ///< du/dt
+    ViewOf<FieldKind::Scalar> deintdt;      ///< deint/dt
     ViewOf<FieldKind::SymTensor> dsdt;      ///< ds/dt (evolved-stress group)
 };
 
@@ -273,11 +273,11 @@ class Particles : public ParticleFields<D> {
         else if constexpr (Id == FieldId::x)         return self.x;
         else if constexpr (Id == FieldId::v)         return self.v;
         else if constexpr (Id == FieldId::rho)       return self.rho;
-        else if constexpr (Id == FieldId::u)         return self.u;
+        else if constexpr (Id == FieldId::eint)      return self.eint;
         else if constexpr (Id == FieldId::s)         return self.s;
         else if constexpr (Id == FieldId::history)   return self.history;
         else if constexpr (Id == FieldId::rho_half)  return self.rho_half;
-        else if constexpr (Id == FieldId::u_half)    return self.u_half;
+        else if constexpr (Id == FieldId::eint_half) return self.eint_half;
         else if constexpr (Id == FieldId::v_half)    return self.v_half;
         else if constexpr (Id == FieldId::s_half)    return self.s_half;
         else if constexpr (Id == FieldId::h)         return self.h;
@@ -290,7 +290,7 @@ class Particles : public ParticleFields<D> {
         else if constexpr (Id == FieldId::void_fraction) return self.void_fraction;
         else if constexpr (Id == FieldId::dvdt)      return self.dvdt;
         else if constexpr (Id == FieldId::drhodt)    return self.drhodt;
-        else if constexpr (Id == FieldId::dudt)      return self.dudt;
+        else if constexpr (Id == FieldId::deintdt)   return self.deintdt;
         else if constexpr (Id == FieldId::dsdt)      return self.dsdt;
         else static_assert(detail::kNoViewMember<Id>, "FieldId has no View member");
         // clang-format on

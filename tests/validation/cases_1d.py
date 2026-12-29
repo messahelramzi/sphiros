@@ -93,7 +93,7 @@ class Case1D:
             velocity = f", v: [{side.v!r}]" if side.v else ""
             lattice.append(f"    - {{part: {name}, box: [[{side.lo!r}], [{side.hi!r}]], "
                            f"spacing: {side.spacing_at_coarsest / refinement!r}, "
-                           f"state: {{rho: {side.rho!r}, u: {u!r}{velocity}}}}}")
+                           f"state: {{rho: {side.rho!r}, eint: {u!r}{velocity}}}}}")
         step = f"dt: {self.dt / refinement!r}" if self.dt else f"cfl: {self.cfl!r}"
         density = ("{method: summation, shepard: true}" if summation else "{method: none}")
         lo, hi = self.domain
@@ -114,7 +114,7 @@ class Case1D:
             "boundaries:",
             f"  mirror_planes:  [ {{point: [{lo!r}], normal: [-1.0], type: slip}}, "
             f"{{point: [{hi!r}], normal: [1.0], type: slip}} ]",
-            f"output:           {{prefix: {prefix}, every: {{time: {self.end_time!r}}}, fields: [rho, p, u, v]}}",
+            f"output:           {{prefix: {prefix}, every: {{time: {self.end_time!r}}}, fields: [rho, p, eint, v]}}",
             "",
         ])
 
@@ -123,7 +123,7 @@ class Case1D:
         """The example's own text with the lattice spacings divided by the refinement, one output at
         t_end and no checkpoint. Its states must be those of the regions, which the exact solution uses."""
         text = (EXAMPLES / self.example).read_text()
-        states = [tuple(map(float, m)) for m in re.findall(r"state: \{rho:\s*([^,]+),\s*u:\s*([^,}]+)", text)]
+        states = [tuple(map(float, m)) for m in re.findall(r"state: \{rho:\s*([^,]+),\s*eint:\s*([^,}]+)", text)]
         for (rho, u), side in zip(states, (self.left, self.right)):
             if abs(rho - side.rho) > 1e-12 * side.rho or abs(u - side.energy()) > 1e-12 * u:
                 raise ValueError(f"{self.example}: lattice state ({rho}, {u}) differs from the case's {side}")
@@ -131,7 +131,7 @@ class Case1D:
             raise ValueError(f"{self.example}: expected two lattice states and end_time {self.end_time}")
         text = re.sub(r"spacing: ([0-9.eE+-]+)", lambda m: f"spacing: {float(m.group(1)) / refinement!r}", text)
         text = re.sub(r"(?m)^output:.*$", f"output:           {{prefix: {prefix}, every: {{time: {self.end_time!r}}}, "
-                                          "fields: [rho, p, u, v]}", text)
+                                          "fields: [rho, p, eint, v]}", text)
         text = re.sub(r"(?m)^checkpoint:.*\n?", "", text)
         text = text.replace("conductivity_across_parts: true",
                             f"conductivity_across_parts: {str(conductivity_across_parts).lower()}")
@@ -207,7 +207,7 @@ CASES = {
         Region(0.0, 200.0, 1.63, None, TNT, 1.0, u=4.2181595e10),
         Region(200.0, 400.0, 1.0, None, WATER_TAIT, 1.0, u=0.0),
         end_time=4.0e-4, cfl=0.3, units="g-cm-s"),
-    "06_explosive_water_gruneisen": Case1D(  # the reference Fortran code's case 06: E₀ = ρ₀u = 0.08 Mbar
+    "06_explosive_water_gruneisen": Case1D(  # the reference Fortran code's case 06: E₀ = ρ₀ eint = 0.08 Mbar
         "06_explosive_water_gruneisen", (0.0, 400.0), 200.0,
         Region(0.0, 200.0, 1.7, None, EXPLOSIVE, 1.0, u=0.08 / 1.7),
         Region(200.0, 400.0, 1.0, None, WATER_GRUNEISEN, 1.0, u=0.0),

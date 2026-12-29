@@ -46,7 +46,7 @@ struct JWLIsentropic : EOSBase<JWLIsentropic> {
           burn(values[7]) {}
 
     /// Pressure and speed of sound at density rho; the internal energy is not used.
-    KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real /*u*/) const {
+    KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real /*eint*/) const {
         const Real v     = rho0 / rho;
         const Real e1    = A * Kokkos::exp(-R1 * v), e2 = B * Kokkos::exp(-R2 * v);
         const Real power = C * Kokkos::pow(v, -(1 + omega));
@@ -56,8 +56,8 @@ struct JWLIsentropic : EOSBase<JWLIsentropic> {
         const Real c2       = f.F * dps_drho + f.dF_drho * ps;
         return {f.F * ps, Kokkos::sqrt(Kokkos::max(c2, Real(0)))};
     }
-    /// p does not depend on the energy: the current energy u is kept.
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real /*rho*/, Real /*p*/, Real u) const { return u; }
+    /// p does not depend on the energy: the current energy eint is kept.
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real /*rho*/, Real /*p*/, Real eint) const { return eint; }
 };
 
 static_assert(EOSType<JWLIsentropic>);

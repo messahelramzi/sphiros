@@ -9,7 +9,7 @@
 ///  - dt is clamped so the run lands exactly on end_time and on every time an observer asks for (the
 ///    output times); t is then set to that time, not accumulated. The final state is
 ///    evaluated and observed at end_time, so a run of N steps makes N + 1 evaluations and observations.
-///  - Observers run after each evaluation: x = xⁿ, ρ, u, v are fⁿ, and h, p, c and the rates were just
+///  - Observers run after each evaluation: x = xⁿ, ρ, eint, v are fⁿ, and h, p, c and the rates were just
 ///    computed from them.
 #pragma once
 

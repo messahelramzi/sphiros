@@ -38,12 +38,12 @@ std::vector<PointCloud> twoPieces() {
     a.points               = {0.0, 0.0, 0.0, 1.0, 0.5, 0.0};
     a.point_data["partId"] = {1, {1, 2}};
     a.point_data["rho"]    = {1, {1.0, 1.25}};
-    a.point_data["u"]      = {1, {2.0, 3.0}};
+    a.point_data["eint"]   = {1, {2.0, 3.0}};
     a.point_data["v"]      = {3, {0.1, 0.2, 0.0, 0.3, 0.4, 0.0}};
     b.points               = {2.0, 1.5, 0.0};
     b.point_data["partId"] = {1, {2}};
     b.point_data["rho"]    = {1, {0.5}};
-    b.point_data["u"]      = {1, {4.0}};
+    b.point_data["eint"]   = {1, {4.0}};
     b.point_data["v"]      = {3, {0.5, 0.6, 0.0}};
     return {a, b};
 }
@@ -106,14 +106,14 @@ time_integration: {cfl: 0.3, end_time: 1.0}
     ASSERT_EQ(p.n_owned(), 3u);
     const auto mass = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
     const auto part = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.part_id);
-    const auto u    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.u);
+    const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
     const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
     EXPECT_EQ(mass(0), 0.5);
     EXPECT_EQ(mass(1), 0.25);
     EXPECT_EQ(mass(2), 0.25);
     EXPECT_EQ(part(0), 0);
     EXPECT_EQ(part(2), 1);
-    EXPECT_EQ(u(2), 4.0);
+    EXPECT_EQ(eint(2), 4.0);
     EXPECT_EQ(x(2, 1), 1.5);
 }
 

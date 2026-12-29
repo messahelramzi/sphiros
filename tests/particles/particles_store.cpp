@@ -143,14 +143,14 @@ const std::vector<std::string> kSpecFieldNames = {
     // constant
     "mass", "part_id", "global_id",
     // evolved state (s, history: evolved-stress group)
-    "x", "v", "rho", "u", "s", "history",
+    "x", "v", "rho", "eint", "s", "history",
     // leapfrog cross-step (s_half: evolved-stress group)
-    "rho_half", "u_half", "v_half", "s_half",
+    "rho_half", "eint_half", "v_half", "s_half",
     // derived per step (grad_v, sigma_dev: gradient group; temperature, void_fraction: thermo group,
     // filled only for output)
     "h", "p", "c", "omega", "grad_v", "sigma_dev", "temperature", "void_fraction",
     // rates, kept across steps as Liu's previous rates (dsdt: evolved-stress group)
-    "dvdt", "drhodt", "dudt", "dsdt"};
+    "dvdt", "drhodt", "deintdt", "dsdt"};
 
 // Component count per Particle of each field shape, NSym(D) = 1, 3, 6.
 std::size_t specComponents(sphiros::FieldKind kind, int D, int n_hist_max) {
@@ -278,18 +278,18 @@ TEST(FieldDescriptors, CarryTheSpecHaloPointsAndClasses) {
         return sphiros::kFieldDescriptors[0];
     };
     // The field table, and the halo points 1 and 2 of the rate evaluation.
-    for (auto name : {"mass", "part_id", "global_id", "x", "v", "rho", "u", "s", "history", "h", "p", "c"})
+    for (auto name : {"mass", "part_id", "global_id", "x", "v", "rho", "eint", "s", "history", "h", "p", "c"})
         EXPECT_EQ(find(name).halo, HaloPoint::One) << name;
     for (auto name : {"omega", "grad_v"}) EXPECT_EQ(find(name).halo, HaloPoint::Two) << name;
-    for (auto name : {"rho_half", "u_half", "v_half", "s_half", "sigma_dev", "temperature", "void_fraction", "dvdt",
-                      "drhodt", "dudt", "dsdt"})
+    for (auto name : {"rho_half", "eint_half", "v_half", "s_half", "sigma_dev", "temperature", "void_fraction", "dvdt",
+                      "drhodt", "deintdt", "dsdt"})
         EXPECT_EQ(find(name).halo, HaloPoint::None) << name;
 
     EXPECT_EQ(find("global_id").field_class, FieldClass::Constant);
-    EXPECT_EQ(find("u").field_class, FieldClass::Evolved);
+    EXPECT_EQ(find("eint").field_class, FieldClass::Evolved);
     EXPECT_EQ(find("v_half").field_class, FieldClass::CrossStep);
     EXPECT_EQ(find("omega").field_class, FieldClass::Derived);
-    EXPECT_EQ(find("dudt").field_class, FieldClass::Rate);
+    EXPECT_EQ(find("deintdt").field_class, FieldClass::Rate);
 
     // Checkpoints hold constant, evolved, cross-step fields and the previous rates.
     EXPECT_TRUE(sphiros::inCheckpoint(FieldClass::Rate));
@@ -299,7 +299,7 @@ TEST(FieldDescriptors, CarryTheSpecHaloPointsAndClasses) {
     // x, global id and part_id are always written; the input's example fields are selectable.
     for (auto name : {"x", "global_id", "part_id"})
         EXPECT_EQ(find(name).output, sphiros::OutputFlag::Always) << name;
-    for (auto name : {"rho", "p", "u", "v", "h"})
+    for (auto name : {"rho", "p", "eint", "v", "h"})
         EXPECT_EQ(find(name).output, sphiros::OutputFlag::Selectable) << name;
 }
 

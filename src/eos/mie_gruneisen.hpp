@@ -11,9 +11,10 @@
 
 namespace sphiros {
 
-/// The Mie–Grüneisen EOS, with μ = ρ/ρ₀ − 1 and k = ρ₀c₀²: p = f(μ) + (γ₀ + aμ)ρ₀u, where in compression
+/// The Mie–Grüneisen EOS, with μ = ρ/ρ₀ − 1 and k = ρ₀c₀²: p = f(μ) + (γ₀ + aμ)ρ₀ eint, where in compression
 /// (μ > 0) f = kμ(1 + (1 − γ₀/2)μ − (a/2)μ²)/D², D = 1 − (S₁ − 1)μ − S₂μ²/(1 + μ) − S₃μ³/(1 + μ)², and in
-/// tension f = kμ. c² = ∂p/∂ρ|_u + (p/ρ²) ∂p/∂u|_ρ = (f' + aρ₀u)/ρ₀ + p(γ₀ + aμ)ρ₀/ρ², clamped at 0.
+/// tension f = kμ. c² = ∂p/∂ρ|_eint + (p/ρ²) ∂p/∂eint|_ρ = (f' + aρ₀ eint)/ρ₀ + p(γ₀ + aμ)ρ₀/ρ²,
+/// clamped at 0.
 ///
 /// Both branches meet at μ = 0 with f = 0 and f' = k, so they are evaluated branch-free: the compression
 /// form at max(μ, 0) and the tension form at min(μ, 0), each 0 on the other side, and f' is the
@@ -44,21 +45,21 @@ struct MieGruneisen : EOSBase<MieGruneisen> {
           S3(values[5]),
           a(values[6]) {}
 
-    /// Pressure and speed of sound at density rho and specific internal energy u.
-    KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real u) const {
+    /// Pressure and speed of sound at density rho and specific internal energy eint.
+    KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real eint) const {
         const Real mu       = rho / rho0 - 1;
         const Real gruneisen = gamma0 + a * mu;
-        const Real p        = cold(mu) + gruneisen * rho0 * u;
-        const Real c2       = (coldSlope(mu) + a * rho0 * u) / rho0 + p * gruneisen * rho0 / (rho * rho);
+        const Real p        = cold(mu) + gruneisen * rho0 * eint;
+        const Real c2       = (coldSlope(mu) + a * rho0 * eint) / rho0 + p * gruneisen * rho0 / (rho * rho);
         return {p, Kokkos::sqrt(Kokkos::max(c2, Real(0)))};
     }
     /// The specific internal energy giving pressure p at density rho; where γ₀ + aμ = 0, p does not
-    /// depend on the energy, and the current energy u is kept.
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p, Real u) const {
+    /// depend on the energy, and the current energy eint is kept.
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p, Real eint) const {
         const Real mu        = rho / rho0 - 1;
         const Real gruneisen = gamma0 + a * mu;
         const Real depends   = Real(gruneisen != 0);
-        return depends * (p - cold(mu)) / ((gruneisen + (1 - depends)) * rho0) + (1 - depends) * u;
+        return depends * (p - cold(mu)) / ((gruneisen + (1 - depends)) * rho0) + (1 - depends) * eint;
     }
 
    private:

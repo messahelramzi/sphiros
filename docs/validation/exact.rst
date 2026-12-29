@@ -11,7 +11,7 @@ The exact solution of the 1D Riemann problem for ideal and stiffened gases, poss
 gas on each side (Toro, *Riemann Solvers and Numerical Methods for Fluid Dynamics*, ch. 4; a
 stiffened gas is an ideal gas in :math:`p + p_\infty`, after Ivings, Causon & Toro 1998). The
 star-region pressure solves :math:`f_L(p^*) + f_R(p^*) + v_R - v_L = 0`; the solution is then
-sampled at :math:`x/t`, giving ρ, v, p and u through every wave. Vacuum is not handled.
+sampled at :math:`x/t`, giving ρ, v, p and eint through every wave. Vacuum is not handled.
 
 Its tests check the star states of Toro's five ideal-gas tests (his Table 4.2), the Sod wave
 positions, an independent exact water–air profile (case 03), the Rankine–Hugoniot conditions across
@@ -23,23 +23,24 @@ The Riemann problem for any EOS (``riemann_eos.py``)
 
 For the explosive cases 04–06, the same star-pressure equation with wave curves for any EOS of
 ``eos_models.py`` (Menikoff & Plohr, *Rev. Mod. Phys.* 61, 1989). Each side is a state
-(:math:`\rho_K, v_K, u_K`) of its own model.
+(:math:`\rho_K, v_K, e_{\text{int},K}`) of its own model.
 
 * **A shock** (:math:`p > p_K`) reaches the state on the Hugoniot,
-  :math:`u = u_K + \tfrac12 (p + p_K)(\tau_K - \tau)` with :math:`p(1/\tau, u) = p`, found by root-finding
-  from :math:`\tau_K` downwards (the weak branch); :math:`f_K = \sqrt{(p - p_K)(\tau_K - \tau)}`.
-* **A rarefaction** (:math:`p < p_K`) follows the isentrope :math:`\mathrm{d}u/\mathrm{d}\rho = p/\rho^2`,
-  integrated by fourth-order Runge–Kutta in :math:`\ln\rho` (steps of 1e-3) with cubic Hermite
-  interpolation between the nodes, whose derivatives are exact;
-  :math:`f_K = \int_{\rho_K}^{\rho} c/\rho\,\mathrm{d}\rho`. In the fan, the characteristic
+  :math:`e_\text{int} = e_{\text{int},K} + \tfrac12 (p + p_K)(\tau_K - \tau)` with
+  :math:`p(1/\tau, e_\text{int}) = p`, found by root-finding from :math:`\tau_K` downwards (the weak
+  branch); :math:`f_K = \sqrt{(p - p_K)(\tau_K - \tau)}`.
+* **A rarefaction** (:math:`p < p_K`) follows the isentrope
+  :math:`\mathrm{d}e_\text{int}/\mathrm{d}\rho = p/\rho^2`, integrated by fourth-order Runge–Kutta in
+  :math:`\ln\rho` (steps of 1e-3) with cubic Hermite interpolation between the nodes, whose derivatives
+  are exact; :math:`f_K = \int_{\rho_K}^{\rho} c/\rho\,\mathrm{d}\rho`. In the fan, the characteristic
   :math:`v \mp c` passes through :math:`x/t` and :math:`v \mp \int c/\rho\,\mathrm{d}\rho` is constant.
 
 The models give p from their formulas only; their sound speed comes from the thermodynamic identity
-:math:`c^2 = \partial p/\partial\rho|_u + (p/\rho^2)\,\partial p/\partial u|_\rho` by complex-step
-derivatives, so the solver does not share the C++ sound speeds it validates. Its tests check that it
-reproduces ``riemann.py``'s closed form for Toro's tests, Sod and the water–air case, that a JWL
-without its exponential terms is the ideal gas of γ = 1 + ω, and, on the three explosive cases, the
-Rankine–Hugoniot conditions across the shock and the isentrope and characteristics across the fan.
+:math:`c^2 = \partial p/\partial\rho|_{e_\text{int}} + (p/\rho^2)\,\partial p/\partial e_\text{int}|_\rho`
+by complex-step derivatives, so the solver does not share the C++ sound speeds it validates. Its tests
+check that it reproduces ``riemann.py``'s closed form for Toro's tests, Sod and the water–air case, that
+a JWL without its exponential terms is the ideal gas of γ = 1 + ω, and, on the three explosive cases,
+the Rankine–Hugoniot conditions across the shock and the isentrope and characteristics across the fan.
 
 Sedov–Taylor (``sedov.py``)
 ---------------------------

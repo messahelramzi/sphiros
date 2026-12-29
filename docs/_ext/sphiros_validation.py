@@ -27,8 +27,8 @@ DOCS = Path(__file__).resolve().parents[1]
 VALIDATION = DOCS.parent / "tests" / "validation"
 OUT = DOCS / "validation" / "_generated"
 FIELDS = ("rho", "v", "p", "u")
-LABELS = {"rho": "ρ", "v": "v", "p": "p", "u": "u"}
-TEX = {"rho": r"$\rho$", "v": r"$v$", "p": r"$p$", "u": r"$u$"}
+LABELS = {"rho": "ρ", "v": "v", "p": "p", "u": "eint"}
+TEX = {"rho": r"$\rho$", "v": r"$v$", "p": r"$p$", "u": r"$e_\mathrm{int}$"}
 
 
 def _order(ns, values):
@@ -102,12 +102,12 @@ def _compare(name, baseline, rung_column, fields=FIELDS):
     if not all(k in baseline for k in keys):
         return
     lines = [".. list-table::", "   :header-rows: 1", "   :class: sphiros-numbers", ""]
-    lines.append("   * - " + "\n     - ".join(["discretisation", ""] + [LABELS[f] for f in fields]))
+    lines.append("   * - " + "\n     - ".join(["scheme", ""] + [LABELS[f] for f in fields]))
     for d, key in zip(DISCRETISATIONS, keys):
         results = {int(n): v for n, v in baseline[key].items()}
         ns = sorted(results)
         finest = results[ns[-1]]
-        lines.append("   * - " + "\n     - ".join([f"``{d}``", f"L1, {rung_column} = {ns[-1]}"] +
+        lines.append("   * - " + "\n     - ".join([f"{d.replace('_', ' ')} scheme", f"L1, {rung_column} = {ns[-1]}"] +
                                                  [f"{finest[f]:.3e}" for f in fields]))
         lines.append("   * - " + "\n     - ".join(["", "order"] +
                                                  [f"{_order(ns, [results[n][f] for n in ns]):.2f}" for f in fields]))

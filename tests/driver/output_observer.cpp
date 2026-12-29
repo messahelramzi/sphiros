@@ -48,7 +48,7 @@ struct Stats {
 struct LinearDensity {
     Stats computeRates(Particles<1>& p) {
         Kokkos::deep_copy(p.drhodt, 1.0);
-        Kokkos::deep_copy(p.dudt, 0.0);
+        Kokkos::deep_copy(p.deintdt, 0.0);
         Kokkos::deep_copy(p.dvdt, 0.0);
         return {1.0};
     }

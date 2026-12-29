@@ -66,7 +66,7 @@ class GhostRefresh {
     }
 
     /// Halo point 1: wraps the Owned positions into the periodic ranges, then rebuilds every ghost from
-    /// scratch, carrying m, part_id, global id, x, v, ρ, u, h, p, c (+ s, history). Call after the EOS
+    /// scratch, carrying m, part_id, global id, x, v, ρ, eint, h, p, c (+ s, history). Call after the EOS
     /// on Owned Particles, before the tree is built. Collective over the communicator.
     void haloPointOne(Particles<D>& particles, Real kappa) {
         const ProfilingRegion region("sphiros::GhostRefresh::haloPointOne");

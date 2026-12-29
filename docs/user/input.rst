@@ -30,8 +30,9 @@ Conventions
 -----------
 
 **States are density and specific internal energy.** Input never gives a pressure: the Part's EOS
-computes it. To start from a pressure, convert it yourself; for an ideal gas
-:math:`u = p / ((\gamma - 1)\rho)`.
+computes it. The internal energy's key and field name is ``eint``; the equations write it
+:math:`e_\text{int}`. To start from a pressure, convert it yourself; for an ideal gas
+:math:`e_\text{int} = p / ((\gamma - 1)\rho)`.
 
 **Vectors have D components**, D being :confval:`simulation.dimension`. A box is a pair of vectors
 ``[[lo...], [hi...]]``. A vector of the wrong length is an error.
@@ -90,22 +91,22 @@ eos
    The EOS type. The parameters it accepts are below; any other key is an error.
 
    ``IdealGas``
-      :math:`p = (\gamma - 1)\rho u`, clamped below at ``pcutoff``;
+      :math:`p = (\gamma - 1)\rho e_\text{int}`, clamped below at ``pcutoff``;
       :math:`c = \sqrt{\gamma p / \rho}`. Parameters ``gamma`` (required) and ``pcutoff``.
 
    ``StiffenedGas``
-      :math:`p = (\gamma - 1)\rho u - \gamma p_\infty`, clamped below at ``pcutoff``;
+      :math:`p = (\gamma - 1)\rho e_\text{int} - \gamma p_\infty`, clamped below at ``pcutoff``;
       :math:`c = \sqrt{\gamma (p + p_\infty) / \rho}`. Parameters ``gamma`` and ``pinf`` (required)
       and ``pcutoff``.
 
    ``Tait``
       A weakly compressible liquid, :math:`p = B\big((\rho/\rho_0)^\gamma - 1\big) + A`, clamped below at
       ``pcutoff``; :math:`c = \sqrt{\gamma B (\rho/\rho_0)^\gamma / \rho}`. Barotropic: p does not depend
-      on u. Parameters ``rho0``, ``B``, ``gamma`` (required), ``A`` and ``pcutoff``.
+      on eint. Parameters ``rho0``, ``B``, ``gamma`` (required), ``A`` and ``pcutoff``.
 
    ``JWL``
       Detonation products, :math:`p = F\,\big(A(1 - \tfrac{\omega}{R_1 V})e^{-R_1 V}
-      + B(1 - \tfrac{\omega}{R_2 V})e^{-R_2 V} + \omega\rho u\big)` with :math:`V = \rho_0/\rho`, and F the
+      + B(1 - \tfrac{\omega}{R_2 V})e^{-R_2 V} + \omega\rho e_\text{int}\big)` with :math:`V = \rho_0/\rho`, and F the
       burn fraction (``v_cj``). Parameters ``rho0``, ``A``, ``B``, ``R1``, ``R2``, ``omega``
       (required) and ``v_cj``.
 
@@ -117,8 +118,8 @@ eos
    ``MieGruneisen``
       A solid or liquid under shock, in LS-DYNA's form with :math:`\mu = \rho/\rho_0 - 1`: in
       compression :math:`p = \rho_0 c_0^2\mu\big(1 + (1 - \tfrac{\gamma_0}{2})\mu - \tfrac{a}{2}\mu^2\big)/D^2
-      + (\gamma_0 + a\mu)\rho_0 u`, :math:`D = 1 - (S_1 - 1)\mu - S_2\tfrac{\mu^2}{1+\mu}
-      - S_3\tfrac{\mu^3}{(1+\mu)^2}`; in tension :math:`p = \rho_0 c_0^2\mu + (\gamma_0 + a\mu)\rho_0 u`.
+      + (\gamma_0 + a\mu)\rho_0 e_\text{int}`, :math:`D = 1 - (S_1 - 1)\mu - S_2\tfrac{\mu^2}{1+\mu}
+      - S_3\tfrac{\mu^3}{(1+\mu)^2}`; in tension :math:`p = \rho_0 c_0^2\mu + (\gamma_0 + a\mu)\rho_0 e_\text{int}`.
       Parameters ``rho0``, ``c0``, ``gamma0``, ``S1`` (required), ``S2``, ``S3`` and ``a``.
 
    ``WaterPhaseChange``
@@ -199,7 +200,7 @@ eos
    up pressure as it is compressed and is fully burnt at :math:`V_\text{CJ}`. F follows the current
    density, with no history: an explosive that expands past :math:`\rho_0` returns to F = 0. The
    default ``1`` (and any value from 1 up) turns it off, F = 1. Where F = 0, the density
-   initialiser keeps the given u.
+   initialiser keeps the given ``eint``.
 
 .. confval:: eos[].c0
    :type: real, required
@@ -235,8 +236,9 @@ eos
 
    The first-order volume correction to :math:`\gamma_0` (``MieGruneisen``). With a > 0 the Grüneisen
    factor :math:`\gamma_0 + a\mu` falls to 0 in tension, at :math:`\mu = -\gamma_0/a` (ρ ≈ 0.963
-   :math:`\rho_0` for the reference Fortran code's water, a = 3): there p stops depending on u, and below it c² may
-   turn negative and is clamped at 0. Keep such a material out of deep tension, or use a = 0.
+   :math:`\rho_0` for the reference Fortran code's water, a = 3): there p stops depending on eint, and
+   below it c² may turn negative and is clamped at 0. Keep such a material out of deep tension, or use
+   a = 0.
 
 .. confval:: eos[].gamma_v
    :type: real
@@ -510,10 +512,10 @@ particles
 
    The density ρ.
 
-.. confval:: particles.lattice[].state.u
+.. confval:: particles.lattice[].state.eint
    :type: real, required
 
-   The specific internal energy u.
+   The specific internal energy.
 
 .. confval:: particles.lattice[].state.v
    :type: vector
@@ -526,7 +528,7 @@ particles
    :default: none (give ``lattice``, ``file`` or both)
 
    Particles read from a VTKHDF ``UnstructuredGrid`` of vertex cells (the layout SPHIROS writes,
-   :doc:`output`), by rank 0, then distributed. Its point data must hold ``rho`` and ``u`` (and may
+   :doc:`output`), by rank 0, then distributed. Its point data must hold ``rho`` and ``eint`` (and may
    hold ``v``, zero if absent) and an integer array naming each point's Part. A pressure array is
    not read.
 
@@ -575,10 +577,10 @@ solver
    :type: string
    :default: ``number_density``
 
-   The SPH discretisation: ``number_density``, ``mass`` or ``volume``: the matched density equation,
-   momentum equation and Ω mass factor (:doc:`../theory/equations`), also used by the density
-   initialiser. They differ only across Parts of different mass; the validation compares them
-   (:doc:`../validation/index`).
+   The SPH scheme: ``number_density`` (the number density scheme), ``mass`` (the mass scheme) or
+   ``volume`` (the volume scheme): the matched density equation, momentum equation and Ω mass factor
+   (:doc:`../theory/equations`), also used by the density initialiser. The schemes differ only across
+   Parts of different mass; the validation compares them (:doc:`../validation/index`).
 
 .. confval:: solver.kernel
    :type: map, required
@@ -628,17 +630,17 @@ solver
 
    β\ :sub:`v`, in the viscosity's signal velocity (and the CFL estimate's).
 
-.. confval:: solver.dissipation.alpha_u
+.. confval:: solver.dissipation.alpha_eint
    :type: real
    :default: ``0.5``
 
-   α\ :sub:`u`, artificial conductivity.
+   α\ :sub:`eint`, artificial conductivity.
 
-.. confval:: solver.dissipation.beta_u
+.. confval:: solver.dissipation.beta_eint
    :type: real
    :default: ``1.0``
 
-   β\ :sub:`u`, in the conductivity's signal velocity.
+   β\ :sub:`eint`, in the conductivity's signal velocity.
 
 .. confval:: solver.dissipation.conductivity_across_parts
    :type: boolean
@@ -660,7 +662,7 @@ solver
 
    An optional start-up pass that replaces the given densities by kernel sums consistent with the
    smoothing lengths (:ref:`theory-density-initialiser`). It keeps each Particle's initial pressure:
-   u is recomputed from the EOS at the new density. It is skipped at a restart.
+   ``eint`` is recomputed from the EOS at the new density. It is skipped at a restart.
 
 .. confval:: solver.initial_density.method
    :type: string, required
@@ -842,7 +844,7 @@ output
 
 .. confval:: output.fields
    :type: list of names
-   :default: ``[v, rho, u, h, p, c, omega]``
+   :default: ``[v, rho, eint, h, p, c, omega]``
 
    The point-data fields to write:
 
@@ -850,14 +852,14 @@ output
    ``mass``            Particle mass m
    ``v``               velocity
    ``rho``             density ρ
-   ``u``               specific internal energy u
+   ``eint``            specific internal energy
    ``h``               smoothing length h
    ``p``               pressure p (from the EOS)
    ``c``               sound speed c (from the EOS)
    ``omega``           the grad-h correction Ω
    ``dvdt``            acceleration
    ``drhodt``          density rate
-   ``dudt``            internal-energy rate
+   ``deintdt``         internal-energy rate
    ``grad_v``          velocity gradient (when a material model needs it)
    ``sigma_dev``       deviatoric stress (likewise)
    ``s``               evolved deviatoric stress (solids)

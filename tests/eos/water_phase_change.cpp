@@ -23,7 +23,7 @@ WaterPhaseChange water() {
 }
 
 struct Reference {
-    Real rho, u, p, c, T, alpha;
+    Real rho, eint, p, c, T, alpha;
 };
 
 // Compressed liquid, a mixture of void fraction 0.3, one of 0.99 and vapour, at four temperatures.
@@ -51,18 +51,18 @@ constexpr Reference kStates[] = {
 TEST(WaterPhaseChange, PressureAndSoundSpeedMatchTheReferenceModelInEveryPhase) {
     const auto eos = water();
     for (const Reference& s : kStates) {
-        const auto pc = eos.eval(s.rho, s.u);
-        EXPECT_NEAR(pc.p, s.p, 1e-9 * s.p) << "rho " << s.rho << " u " << s.u;
-        EXPECT_NEAR(pc.c, s.c, 1e-7 * s.c) << "rho " << s.rho << " u " << s.u;
+        const auto pc = eos.eval(s.rho, s.eint);
+        EXPECT_NEAR(pc.p, s.p, 1e-9 * s.p) << "rho " << s.rho << " eint " << s.eint;
+        EXPECT_NEAR(pc.c, s.c, 1e-7 * s.c) << "rho " << s.rho << " eint " << s.eint;
     }
 }
 
 TEST(WaterPhaseChange, TemperatureAndVoidFractionMatchTheReferenceModel) {
     const auto eos = water();
     for (const Reference& s : kStates) {
-        const auto state = eos.thermoState(s.rho, s.u);
-        EXPECT_NEAR(state.T, s.T, 1e-9 * s.T) << "rho " << s.rho << " u " << s.u;
-        EXPECT_NEAR(state.alpha, s.alpha, 1e-9) << "rho " << s.rho << " u " << s.u;
+        const auto state = eos.thermoState(s.rho, s.eint);
+        EXPECT_NEAR(state.T, s.T, 1e-9 * s.T) << "rho " << s.rho << " eint " << s.eint;
+        EXPECT_NEAR(state.alpha, s.alpha, 1e-9) << "rho " << s.rho << " eint " << s.eint;
     }
 }
 
@@ -70,19 +70,19 @@ TEST(WaterPhaseChange, SoundSpeedIsThermodynamicallyConsistentInTheLiquidAndTheV
     const auto eos = water();
     for (const Reference& s : kStates) {
         if (s.alpha != 0.0 && s.alpha != 1.0) continue;  // the mixture's is Wood's, not the identity
-        const Real hr = 1e-6 * s.rho, hu = 1e-6 * s.u;
-        const Real dp_drho = (eos.eval(s.rho + hr, s.u).p - eos.eval(s.rho - hr, s.u).p) / (2 * hr);
-        const Real dp_du   = (eos.eval(s.rho, s.u + hu).p - eos.eval(s.rho, s.u - hu).p) / (2 * hu);
-        const auto pc      = eos.eval(s.rho, s.u);
+        const Real hr = 1e-6 * s.rho, hu = 1e-6 * s.eint;
+        const Real dp_drho = (eos.eval(s.rho + hr, s.eint).p - eos.eval(s.rho - hr, s.eint).p) / (2 * hr);
+        const Real dp_du   = (eos.eval(s.rho, s.eint + hu).p - eos.eval(s.rho, s.eint - hu).p) / (2 * hu);
+        const auto pc      = eos.eval(s.rho, s.eint);
         EXPECT_NEAR(pc.c * pc.c, dp_drho + pc.p / (s.rho * s.rho) * dp_du, 1e-5 * pc.c * pc.c)
-            << "rho " << s.rho << " u " << s.u;
+            << "rho " << s.rho << " eint " << s.eint;
     }
 }
 
-// States at a known T, from the reference model's balance: (ρ, u, T). At each T: compressed liquid,
+// States at a known T, from the reference model's balance: (ρ, eint, T). At each T: compressed liquid,
 // mixtures of void fraction 0.1, 0.9 and 0.999, and vapour; then the hard cases (below).
 struct Known {
-    Real rho, u, T;
+    Real rho, eint, T;
 };
 constexpr Known kSweep[] = {
     {1019.8566800711629, 29291.100000000097, 280.0},
@@ -154,7 +154,7 @@ constexpr Known kSweep[] = {
 TEST(WaterPhaseChange, TheTemperatureConvergesOverTheRangeInEveryPhase) {
     const auto eos = water();
     for (const Known& s : kSweep) {
-        EXPECT_NEAR(eos.thermoState(s.rho, s.u).T, s.T, 1e-10 * s.T) << "rho " << s.rho << " u " << s.u;
+        EXPECT_NEAR(eos.thermoState(s.rho, s.eint).T, s.T, 1e-10 * s.T) << "rho " << s.rho << " eint " << s.eint;
     }
 }
 
@@ -162,13 +162,13 @@ TEST(WaterPhaseChange, EnergyFromPressureInvertsEvalOverTheRange) {
     // eval's Newton temperature against energyFromPressure's bisection: two solvers of one model.
     const auto eos = water();
     for (const Known& s : kSweep) {
-        const Real p = eos.eval(s.rho, s.u).p;
-        EXPECT_NEAR(eos.energyFromPressure(s.rho, p, 0.0), s.u, 1e-9 * s.u) << "rho " << s.rho << " T " << s.T;
+        const Real p = eos.eval(s.rho, s.eint).p;
+        EXPECT_NEAR(eos.energyFromPressure(s.rho, p, 0.0), s.eint, 1e-9 * s.eint) << "rho " << s.rho << " T " << s.T;
     }
 }
 
 TEST(WaterPhaseChange, PressureIsContinuousIntoTheMixtureAndNearlySoIntoTheVapour) {
-    // (ρ, u, p) at 350 K just above and below ρ_l, then just above and below ρ_v: the reference model's
+    // (ρ, eint, p) at 350 K just above and below ρ_l, then just above and below ρ_v: the reference model's
     // p, p_sat = 41689.675 Pa in the mixture. Into the vapour (γ_v − 1)ρC_v T is 0.8 % above p_sat.
     constexpr Real kEdges[][3] = {
     {973.6945668725898, 322311.1000000001, 41692.150079462044},

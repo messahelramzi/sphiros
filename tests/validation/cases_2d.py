@@ -49,7 +49,7 @@ def _yaml(name, eos, parts, lattice, cfl, end_time, top, prefix, dissipation=Non
         f"time_integration: {{scheme: leapfrog, cfl: {cfl!r}, end_time: {end_time!r}}}",
         "boundaries:",
         "  mirror_planes:  " + MIRRORS_BOX.format(top=top),
-        f"output:           {{prefix: {prefix}, every: {{time: {end_time!r}}}, fields: [rho, p, u, v, mass]}}",
+        f"output:           {{prefix: {prefix}, every: {{time: {end_time!r}}}, fields: [rho, p, eint, v, mass]}}",
         "",
     ])
 
@@ -78,7 +78,7 @@ class PlanarSod2D:
         for part, lo, hi, (rho, p) in (("left", 0.0, 0.5, self.left), ("right", 0.5, 1.0, self.right)):
             u = internal_energy(self.gamma, 0.0, rho, p)
             lattice.append(f"    - {{part: {part}, box: [[{lo!r}, 0.0], [{hi!r}, {self.height!r}]], spacing: {s!r}, "
-                           f"state: {{rho: {rho!r}, u: {u!r}}}}}")
+                           f"state: {{rho: {rho!r}, eint: {u!r}}}}}")
         return _yaml(self.name, f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
                      "{name: left, eos: gas, material_model: inviscid}, {name: right, eos: gas, material_model: inviscid}",
                      lattice, self.cfl, self.end_time, self.height, prefix, discretisation=discretisation,
@@ -106,7 +106,7 @@ class Sedov2D:
     p0: float = 1.0e-5
     energy: float = 1.0  # the whole plane's; the quarter holds a quarter
     hot: int = 2  # the hot corner is hot × hot Particles
-    gated: tuple = ("rho", "v", "p")  # u is +∞ at the centre of the exact solution: reported only
+    gated: tuple = ("rho", "v", "p")  # eint is +∞ at the centre of the exact solution: reported only
     dissipation: tuple = (("alpha_rho", 0.0),)  # (key, value) pairs: the dataclass is frozen
     planar: bool = False
     discretisations: tuple = ("number_density",)  # one mass: mass is number_density; volume is not gated here
@@ -122,7 +122,7 @@ class Sedov2D:
         a = k * s
         boxes = ((0.0, 0.0, a, a, u_hot), (a, 0.0, 1.0, a, u0), (0.0, a, 1.0, 1.0, u0))
         lattice = [f"    - {{part: gas, box: [[{x0!r}, {y0!r}], [{x1!r}, {y1!r}]], spacing: {s!r}, "
-                   f"state: {{rho: {self.rho0!r}, u: {u!r}}}}}" for x0, y0, x1, y1, u in boxes]
+                   f"state: {{rho: {self.rho0!r}, eint: {u!r}}}}}" for x0, y0, x1, y1, u in boxes]
         return _yaml(self.name, f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
                      "{name: gas, eos: gas, material_model: inviscid}", lattice, self.cfl, self.end_time, 1.0, prefix,
                      dict(self.dissipation), summation=summation)

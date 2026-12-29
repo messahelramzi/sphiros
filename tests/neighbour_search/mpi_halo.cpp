@@ -100,7 +100,7 @@ Particles<2> ownedParticles(const std::vector<Seed>& seeds, const std::function<
     Particles<2> p(n, options);
     p.setCounts(n, 0);
     auto x = Kokkos::create_mirror_view(p.x), v = Kokkos::create_mirror_view(p.v);
-    auto h = Kokkos::create_mirror_view(p.h), rho = Kokkos::create_mirror_view(p.rho), u = Kokkos::create_mirror_view(p.u);
+    auto h = Kokkos::create_mirror_view(p.h), rho = Kokkos::create_mirror_view(p.rho), eint = Kokkos::create_mirror_view(p.eint);
     auto m = Kokkos::create_mirror_view(p.mass), pr = Kokkos::create_mirror_view(p.p), c = Kokkos::create_mirror_view(p.c);
     auto gid = Kokkos::create_mirror_view(p.global_id);
     auto part = Kokkos::create_mirror_view(p.part_id);
@@ -112,7 +112,7 @@ Particles<2> ownedParticles(const std::vector<Seed>& seeds, const std::function<
         }
         h(k)    = s.h;
         rho(k)  = rhoOf(s.gid);
-        u(k)    = uOf(s.gid);
+        eint(k) = uOf(s.gid);
         m(k)    = 0.01 + 1e-4 * s.gid;
         pr(k)   = 3.0 * s.gid;
         c(k)    = 0.5 * s.gid;
@@ -123,7 +123,7 @@ Particles<2> ownedParticles(const std::vector<Seed>& seeds, const std::function<
     Kokkos::deep_copy(p.v, v);
     Kokkos::deep_copy(p.h, h);
     Kokkos::deep_copy(p.rho, rho);
-    Kokkos::deep_copy(p.u, u);
+    Kokkos::deep_copy(p.eint, eint);
     Kokkos::deep_copy(p.mass, m);
     Kokkos::deep_copy(p.p, pr);
     Kokkos::deep_copy(p.c, c);
@@ -230,16 +230,16 @@ TEST_P(MPIHalo, TheMPIGhostsAreExactlyTheRemoteNeighboursWithTheirFields) {
                 if (owner(seeds[j.gid]) != rank() && symmetric(i.x, i.h, j.x, j.h)) expected.insert(j.gid);
 
     const std::size_t n_mpi = ghosts.mpiGhostCount();
-    const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
-    const auto x   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
-    const auto v   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
-    const auto h   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.h);
-    const auto rho = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
-    const auto u   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.u);
-    const auto m   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
-    const auto pr  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.p);
-    const auto c   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.c);
-    const auto pid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.part_id);
+    const auto gid  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
+    const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
+    const auto v    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
+    const auto h    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.h);
+    const auto rho  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
+    const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
+    const auto m    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
+    const auto pr   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.p);
+    const auto c    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.c);
+    const auto pid  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.part_id);
     std::set<std::int64_t> got;
     for (std::size_t g = p.n_owned(); g < p.n_owned() + n_mpi; ++g) {
         EXPECT_TRUE(got.insert(gid(g)).second) << "gid " << gid(g) << " is an MPI ghost twice";
@@ -251,7 +251,7 @@ TEST_P(MPIHalo, TheMPIGhostsAreExactlyTheRemoteNeighboursWithTheirFields) {
         EXPECT_EQ(v(g, 1), s.v[1]);
         EXPECT_EQ(h(g), s.h);
         EXPECT_EQ(rho(g), rhoOf(s.gid));
-        EXPECT_EQ(u(g), uOf(s.gid));
+        EXPECT_EQ(eint(g), uOf(s.gid));
         EXPECT_EQ(m(g), 0.01 + 1e-4 * s.gid);
         EXPECT_EQ(pr(g), 3.0 * s.gid);
         EXPECT_EQ(c(g), 0.5 * s.gid);

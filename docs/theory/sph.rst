@@ -117,23 +117,22 @@ Lagrangian of the Particle system, its kinetic energy minus its internal energy,
 
 .. math::
 
-   L = \sum_j m_j\left(\tfrac12|\mathbf{v}_j|^2 - u_j(\rho_j, s_j)\right).
+   L = \sum_j m_j\left(\tfrac12|\mathbf{v}_j|^2 - e_{\text{int},j}(\rho_j, s_j)\right).
 
 Each Particle is a small thermodynamic system; with no dissipation its entropy :math:`s_j` is
-constant and the first law gives :math:`\mathrm{d}u = (p/\rho^2)\,\mathrm{d}\rho`. The
+constant and the first law gives :math:`\mathrm{d}e_\text{int} = (p/\rho^2)\,\mathrm{d}\rho`. The
 Euler–Lagrange equations then turn every Particle's dependence on its neighbours' positions,
 :math:`\partial\rho_j/\partial\mathbf{x}_i`, into a force. Since h depends on ρ, that derivative
 carries the factor :math:`1/\Omega_j`, where Ω gathers the :math:`\partial W/\partial h` terms.
 
-Each density estimate gives its own matched set of Ω, continuity and momentum equations: the
-*m-scheme*, the *n-scheme* and the *v-scheme* of the reference Fortran code [MZ2020-methodology]_
-[Zisis2015]_, which are SPHIROS's ``mass``, ``number_density`` (the default) and ``volume``
-discretisations (:confval:`solver.discretisation`). Because they come from a Lagrangian, each
-conserves mass (Particle masses are constant), momentum and total energy exactly in the
-semi-discrete equations [Monaghan2005]_ [Price2012]_.
-With h held fixed and Ω = 1 they fall back to weakly compressible schemes. The three differ only where
-the Particle masses differ, that is across a material interface; there the choice matters
-(:doc:`../validation/one_d`).
+Each density estimate gives its own matched set of Ω, continuity and momentum equations: the *m-scheme*,
+the *n-scheme* and the *v-scheme* of the reference Fortran code [MZ2020-methodology]_ [Zisis2015]_,
+which are SPHIROS's mass scheme (``mass``), number density scheme (``number_density``, the default) and
+volume scheme (``volume``) (:confval:`solver.discretisation`). Because they come from a Lagrangian, each
+conserves mass (Particle masses are constant), momentum and total energy exactly in the semi-discrete
+equations [Monaghan2005]_ [Price2012]_. With h held fixed and Ω = 1 they fall back to weakly
+compressible schemes. The three differ only where the Particle masses differ, that is across a material
+interface; there the choice matters (:doc:`../validation/one_d`).
 
 What the principle leaves out
 -----------------------------

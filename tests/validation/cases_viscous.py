@@ -45,7 +45,7 @@ import numpy as np
 
 GAMMA, RHO0, P0 = 1.4, 1.0, 1.0
 U0 = P0 / ((GAMMA - 1.0) * RHO0)
-DISSIPATION = "{alpha_rho: 0.0, alpha_v: 0.1, alpha_u: 0.0}"
+DISSIPATION = "{alpha_rho: 0.0, alpha_v: 0.1, alpha_eint: 0.0}"
 
 
 def _yaml(name, mu, particles, end_time, boundaries, prefix, discretisation, summation, cfl=0.3):
@@ -62,14 +62,14 @@ def _yaml(name, mu, particles, end_time, boundaries, prefix, discretisation, sum
         f"time_integration: {{scheme: leapfrog, cfl: {cfl!r}, end_time: {end_time!r}}}",
         "boundaries:",
         *boundaries,
-        f"output:           {{prefix: {prefix}, every: {{time: {end_time!r}}}, fields: [rho, p, u, v, mass]}}",
+        f"output:           {{prefix: {prefix}, every: {{time: {end_time!r}}}, fields: [rho, p, eint, v, mass]}}",
         "",
     ])
 
 
 def _box(lo, hi, s, v=(0.0, 0.0)):
     return (f"    - {{part: fluid, box: [[{lo[0]!r}, {lo[1]!r}], [{hi[0]!r}, {hi[1]!r}]], spacing: {s!r}, "
-            f"state: {{rho: {RHO0!r}, u: {U0!r}, v: [{v[0]!r}, {v[1]!r}]}}}}")
+            f"state: {{rho: {RHO0!r}, eint: {U0!r}, v: [{v[0]!r}, {v[1]!r}]}}}}")
 
 
 @dataclass(frozen=True)
@@ -181,7 +181,7 @@ class TaylorGreen:
             g.create_dataset("Types", data=np.zeros(0, dtype=np.uint8))
             d = g.create_group("PointData")
             d.create_dataset("rho", data=np.full(x.size, RHO0))
-            d.create_dataset("u", data=p / ((GAMMA - 1.0) * RHO0))
+            d.create_dataset("eint", data=p / ((GAMMA - 1.0) * RHO0))
             d.create_dataset("v", data=vel)
             d.create_dataset("part", data=np.zeros(x.size))
 

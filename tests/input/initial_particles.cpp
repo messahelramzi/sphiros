@@ -34,7 +34,7 @@ TEST(InitialParticles, TheSodLatticeHasTheExpectedCountMassesAndEnergies) {
     ASSERT_EQ(p.n_owned(), 450u);
     EXPECT_EQ(p.n_ghost(), 0u);
     const auto mass = onHost(p.mass);
-    const auto u    = onHost(p.u);
+    const auto eint = onHost(p.eint);
     const auto rho  = onHost(p.rho);
     const auto x    = onHost(p.x);
     const auto v    = onHost(p.v);
@@ -45,8 +45,8 @@ TEST(InitialParticles, TheSodLatticeHasTheExpectedCountMassesAndEnergies) {
         SCOPED_TRACE("i = " + std::to_string(i));
         // Equal masses: 1 × 0.00125 = 0.125 × 0.01.
         EXPECT_NEAR(mass(i), 0.00125, 1e-15);
-        // u as given: p / ((γ − 1) ρ) = 1 / (0.4 × 1) = 2.5 and 0.1 / (0.4 × 0.125) = 2.
-        EXPECT_DOUBLE_EQ(u(i), left ? 2.5 : 2.0);
+        // eint as given: p / ((γ − 1) ρ) = 1 / (0.4 × 1) = 2.5 and 0.1 / (0.4 × 0.125) = 2.
+        EXPECT_DOUBLE_EQ(eint(i), left ? 2.5 : 2.0);
         EXPECT_DOUBLE_EQ(rho(i), left ? 1.0 : 0.125);
         EXPECT_EQ(part(i), left ? 0 : 1);
         EXPECT_EQ(gid(i), static_cast<std::int64_t>(i));
@@ -68,7 +68,7 @@ eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]
 material_models:  [ {name: inv, type: Inviscid} ]
 parts:            [ {name: a, eos: gas, material_model: inv}, {name: b, eos: gas, material_model: inv} ]
 particles:
-  lattice: [ {part: a, box: [[0, 0], [1, 0.5]], spacing: 0.5, state: {rho: 2.0, u: 3.0, v: [1.0, -1.0]}} ]
+  lattice: [ {part: a, box: [[0, 0], [1, 0.5]], spacing: 0.5, state: {rho: 2.0, eint: 3.0, v: [1.0, -1.0]}} ]
   file:    {path: cloud.vtkhdf, part_field: partId, part_map: {7: {part: b, mass: 0.25}}}
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {dt: 1.0e-3, end_time: 1.0}
@@ -79,7 +79,7 @@ PointCloud twoPointCloud() {
     c.points               = {0.1, 0.2, 0.0, 0.3, 0.4, 0.0};
     c.point_data["partId"] = {1, {7, 7}};
     c.point_data["rho"]    = {1, {1.5, 1.6}};
-    c.point_data["u"]      = {1, {4.0, 5.0}};
+    c.point_data["eint"]   = {1, {4.0, 5.0}};
     return c;
 }
 
@@ -94,7 +94,7 @@ TEST(InitialParticles, A2DLatticeAndAFileCombineLatticeFirst) {
     const auto v    = onHost(p.v);
     const auto mass = onHost(p.mass);
     const auto rho  = onHost(p.rho);
-    const auto u    = onHost(p.u);
+    const auto eint = onHost(p.eint);
     const auto part = onHost(p.part_id);
     // Lattice, axis 0 fastest; mass = ρ × spacing².
     EXPECT_DOUBLE_EQ(x(0, 0), 0.25);
@@ -104,13 +104,13 @@ TEST(InitialParticles, A2DLatticeAndAFileCombineLatticeFirst) {
     EXPECT_DOUBLE_EQ(mass(0), 0.5);
     EXPECT_DOUBLE_EQ(v(1, 0), 1.0);
     EXPECT_DOUBLE_EQ(v(1, 1), -1.0);
-    // File: the Part's constant mass, per-Particle rho, u and v.
+    // File: the Part's constant mass, per-Particle rho, eint and v.
     EXPECT_DOUBLE_EQ(x(3, 0), 0.3);
     EXPECT_DOUBLE_EQ(x(3, 1), 0.4);
     EXPECT_DOUBLE_EQ(mass(2), 0.25);
     EXPECT_DOUBLE_EQ(mass(3), 0.25);
     EXPECT_DOUBLE_EQ(rho(3), 1.6);
-    EXPECT_DOUBLE_EQ(u(2), 4.0);
+    EXPECT_DOUBLE_EQ(eint(2), 4.0);
     EXPECT_DOUBLE_EQ(v(3, 0), 7.0);
     EXPECT_DOUBLE_EQ(v(3, 1), 6.0);
     EXPECT_EQ(part(0), 0);
@@ -137,8 +137,8 @@ std::string errorFor(const PointCloud& c) {
 
 TEST(InitialParticles, AFileThatDoesNotMatchTheInputIsAnError) {
     PointCloud c = twoPointCloud();
-    c.point_data.erase("u");
-    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: no point-data array 'u'");
+    c.point_data.erase("eint");
+    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: no point-data array 'eint'");
 
     c = twoPointCloud();
     c.point_data["partId"].values[1] = 3;
@@ -157,8 +157,8 @@ TEST(InitialParticles, AFileThatDoesNotMatchTheInputIsAnError) {
     EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: rho at point 0 is not positive");
 
     c = twoPointCloud();
-    c.point_data["u"].values[1] = std::numeric_limits<double>::quiet_NaN();
-    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: u at point 1 is not finite");
+    c.point_data["eint"].values[1] = std::numeric_limits<double>::quiet_NaN();
+    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: eint at point 1 is not finite");
 
     c = twoPointCloud();
     c.point_data["v"] = {3, {0.0, 0.0, 0.0, 1.0, 2.0, 0.5}};  // out-of-plane velocity in 2D
@@ -183,7 +183,7 @@ eos:              [ {name: water, type: WaterPhaseChange} ]
 material_models:  [ {name: inv, type: Inviscid} ]
 parts:            [ {name: a, eos: water, material_model: inv} ]
 particles:
-  lattice: [ {part: a, box: [[0], [1]], spacing: 0.5, state: {rho: 1000.0, u: 8.4e4}} ]
+  lattice: [ {part: a, box: [[0], [1]], spacing: 0.5, state: {rho: 1000.0, eint: 8.4e4}} ]
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {scheme: leapfrog, dt: 1.0e-6, end_time: 1.0e-5}
 )";

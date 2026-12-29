@@ -25,19 +25,19 @@ parts:            [ {name: left,  eos: gas, material_model: inviscid},
                     {name: right, eos: gas, material_model: inviscid} ]
 particles:
   lattice:
-    - {part: left,  box: [[0.0], [0.5]], spacing: 0.00125, state: {rho: 1.0,   u: 2.5, v: [0.0]}}
-    - {part: right, box: [[0.5], [1.0]], spacing: 0.01,    state: {rho: 0.125, u: 2.0, v: [0.0]}}
+    - {part: left,  box: [[0.0], [0.5]], spacing: 0.00125, state: {rho: 1.0,   eint: 2.5, v: [0.0]}}
+    - {part: right, box: [[0.5], [1.0]], spacing: 0.01,    state: {rho: 0.125, eint: 2.0, v: [0.0]}}
 solver:
   formulation:     compressible
   discretisation:  number_density
   kernel:          {type: gaussian, eta: 1.2}
   dissipation:     {alpha_rho: 0.5, beta_rho: 1.0, alpha_v: 1.0, beta_v: 2.0,
-                    alpha_u: 0.5, beta_u: 1.0, conductivity_across_parts: true, viscosity: full}
+                    alpha_eint: 0.5, beta_eint: 1.0, conductivity_across_parts: true, viscosity: full}
   initial_density: {method: none}
 time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.2}
 boundaries:
   mirror_planes:  [ {point: [0.0], normal: [-1.0], type: slip}, {point: [1.0], normal: [1.0], type: slip} ]
-output:           {prefix: out/sod, every: {time: 0.01}, fields: [rho, p, u, v, h]}
+output:           {prefix: out/sod, every: {time: 0.01}, fields: [rho, p, eint, v, h]}
 checkpoint:       {prefix: chk/sod, every: {steps: 500}, keep: 2}
 )";
 
@@ -81,8 +81,8 @@ TEST(InputParse, TheSpecExampleParsesIntoAResolvedSetup) {
     // Lattice states are density and internal energy.
     ASSERT_EQ(s.lattice.size(), 2u);
     EXPECT_EQ(s.lattice[1].part_id, 1);
-    EXPECT_DOUBLE_EQ(s.lattice[0].u, 2.5);
-    EXPECT_DOUBLE_EQ(s.lattice[1].u, 2.0);
+    EXPECT_DOUBLE_EQ(s.lattice[0].eint, 2.5);
+    EXPECT_DOUBLE_EQ(s.lattice[1].eint, 2.0);
     EXPECT_DOUBLE_EQ(s.lattice[1].spacing, 0.01);
     EXPECT_EQ(s.lattice[0].hi, std::vector<Real>{0.5});
 
@@ -103,7 +103,7 @@ TEST(InputParse, TheSpecExampleParsesIntoAResolvedSetup) {
     ASSERT_TRUE(s.output.has_value());
     EXPECT_DOUBLE_EQ(*s.output->every.time, 0.01);
     EXPECT_EQ(s.output->fields,
-              (std::vector<FieldId>{FieldId::rho, FieldId::p, FieldId::u, FieldId::v, FieldId::h}));
+              (std::vector<FieldId>{FieldId::rho, FieldId::p, FieldId::eint, FieldId::v, FieldId::h}));
     ASSERT_TRUE(s.checkpoint.has_value());
     EXPECT_EQ(*s.checkpoint->every.steps, 500);
     EXPECT_EQ(s.checkpoint->keep, 2);
@@ -116,20 +116,20 @@ eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]
 material_models:  [ {name: inv, type: Inviscid} ]
 parts:            [ {name: a, eos: gas, material_model: inv} ]
 particles:
-  lattice: [ {part: a, box: [[0, 0], [1, 1]], spacing: 0.5, state: {rho: 1.0, u: 3.0}} ]
+  lattice: [ {part: a, box: [[0, 0], [1, 1]], spacing: 0.5, state: {rho: 1.0, eint: 3.0}} ]
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
 )",
                           "t.yaml");
     EXPECT_EQ(s.simulation.units, "");
     EXPECT_DOUBLE_EQ(s.eos.get<0>(0).pcutoff, 0.0);
-    EXPECT_DOUBLE_EQ(s.lattice[0].u, 3.0);
+    EXPECT_DOUBLE_EQ(s.lattice[0].eint, 3.0);
     EXPECT_EQ(s.lattice[0].v, (std::vector<Real>{0.0, 0.0}));
     EXPECT_EQ(s.solver.kernel, (sphiros::kTagOf<sphiros::KernelTypes, sphiros::CubicSpline>));
     EXPECT_EQ(s.solver.discretisation, Discretisation::number_density);
     EXPECT_DOUBLE_EQ(s.solver.eta, 1.2);
     EXPECT_DOUBLE_EQ(s.solver.dissipation.alpha_rho, 0.5);  // the defaults
-    EXPECT_DOUBLE_EQ(s.solver.dissipation.beta_u, 1.0);
+    EXPECT_DOUBLE_EQ(s.solver.dissipation.beta_eint, 1.0);
     EXPECT_EQ(s.solver.dissipation.viscosity, sphiros::Viscosity::radial);  // energy-conserving
     EXPECT_EQ(s.solver.initial_density.method, sphiros::input::InitialDensityMethod::none);
     EXPECT_DOUBLE_EQ(*s.time.dt, 1.0e-3);
@@ -146,7 +146,7 @@ eos:              [ {name: water, type: WaterPhaseChange, K0: 2.2e9, rhov_c6: -6
 material_models:  [ {name: inv, type: Inviscid} ]
 parts:            [ {name: a, eos: water, material_model: inv} ]
 particles:
-  lattice: [ {part: a, box: [[0], [1]], spacing: 0.5, state: {rho: 1000.0, u: 8.4e4}} ]
+  lattice: [ {part: a, box: [[0], [1]], spacing: 0.5, state: {rho: 1000.0, eint: 8.4e4}} ]
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {scheme: leapfrog, dt: 1.0e-6, end_time: 1.0e-5}
 )",
@@ -202,17 +202,17 @@ TEST(InputParse, ADanglingNameIsAnError) {
               "sod.yaml: parts[0] 'left': material_model: no material model named 'viscous'");
     EXPECT_EQ(errorFor(withEdit("{part: right,", "{part: middle,")),
               "sod.yaml: particles.lattice[1]: part: no Part named 'middle'");
-    EXPECT_EQ(errorFor(withEdit("fields: [rho, p, u, v, h]", "fields: [rho, pressure]")),
+    EXPECT_EQ(errorFor(withEdit("fields: [rho, p, eint, v, h]", "fields: [rho, pressure]")),
               "sod.yaml: output: fields: unknown output field 'pressure'");
 }
 
 TEST(InputParse, AStateIsDensityAndInternalEnergyNeverPressure) {
-    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   u: 2.5,", "state: {rho: 1.0,   p: 1.0,")),
-              "sod.yaml: particles.lattice[0].state: p: unknown key (expected one of: rho, u, v)");
-    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   u: 2.5,", "state: {rho: 1.0,")),
-              "sod.yaml: particles.lattice[0].state: u: missing required key");
-    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   u: 2.5,", "state: {rho: 1.0,   u: .nan,")),
-              "sod.yaml: particles.lattice[0].state: u: is not finite");
+    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   eint: 2.5,", "state: {rho: 1.0,   p: 1.0,")),
+              "sod.yaml: particles.lattice[0].state: p: unknown key (expected one of: rho, eint, v)");
+    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   eint: 2.5,", "state: {rho: 1.0,")),
+              "sod.yaml: particles.lattice[0].state: eint: missing required key");
+    EXPECT_EQ(errorFor(withEdit("state: {rho: 1.0,   eint: 2.5,", "state: {rho: 1.0,   eint: .nan,")),
+              "sod.yaml: particles.lattice[0].state: eint: is not finite");
 }
 
 TEST(InputParse, VectorsMustHaveDimensionComponents) {
@@ -231,7 +231,7 @@ eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]
 material_models:  [ {name: inv, type: Inviscid} ]
 parts:            [ {name: a, eos: gas, material_model: inv} ]
 particles:
-  lattice: [ {part: a, box: [[0, 0], [1, 1]], spacing: 0.5, state: {rho: 1.0, u: 3.0}} ]
+  lattice: [ {part: a, box: [[0, 0], [1, 1]], spacing: 0.5, state: {rho: 1.0, eint: 3.0}} ]
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
 boundaries:
@@ -255,7 +255,7 @@ eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]
 material_models:  [ )" + model + R"( ]
 parts:            [ {name: a, eos: gas, material_model: water} ]
 particles:
-  lattice: [ {part: a, box: [[0, 0], [1, 1]], spacing: 0.5, state: {rho: 1.0, u: 3.0}} ]
+  lattice: [ {part: a, box: [[0, 0], [1, 1]], spacing: 0.5, state: {rho: 1.0, eint: 3.0}} ]
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
 boundaries:

@@ -53,7 +53,7 @@ KOKKOS_INLINE_FUNCTION Dual min1(Dual a) { return {Kokkos::min(a.v, Real(1)), a.
 /// With θ = 1 − T/T_c, the saturation curves are the Oldenbourg polynomials
 /// ln(p_sat/p_c) = (T_c/T) Σ aᵢθ^mᵢ, ρ_l/ρ_c = 1 + Σ bᵢθ^nᵢ, ln(ρ_v/ρ_c) = Σ cᵢθ^kᵢ. The void fraction is
 /// α = clamp((ρ − ρ_l)/(ρ_v − ρ_l), 0, 1) and the vapour mass fraction y = min(αρ_v/ρ, 1). T solves the
-/// energy balance u = (1 − y)e_l(T) + y e_v(T), e_l = C_l(T − T₀) + e_l0, e_v = C_v(T − T₀) + e_l0 + L_v,
+/// energy balance eint = (1 − y)e_l(T) + y e_v(T), e_l = C_l(T − T₀) + e_l0, e_v = C_v(T − T₀) + e_l0 + L_v,
 /// exactly in a pure phase and by 8 + 8 Newton iterations in a mixture (temperature(); round-off over
 /// 278–565 K; near the critical point the balance has two roots). Then
 ///   liquid  (α = 0): p = K₀((ρ/ρ_l)^γ_l − 1) + p_sat, c² = γ_l p̃/ρ + p/(ρ²C_l)(p_sat' − γ_l p̃ρ_l'/ρ_l),
@@ -121,16 +121,16 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
         }
     }
 
-    /// p and c at (ρ, u).
-    KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real u) const {
-        const Real T = temperature(rho, u);
+    /// p and c at (ρ, eint).
+    KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real eint) const {
+        const Real T = temperature(rho, eint);
         return pressureSound(rho, T);
     }
 
-    /// u giving pressure p at density ρ: bisection on T over [278 K, T_c), where p increases with T at
+    /// eint giving pressure p at density ρ: bisection on T over [278 K, T_c), where p increases with T at
     /// fixed ρ (below ~277 K the liquid's density rises with T and its pressure falls; at the vapour
-    /// boundary p jumps up, never down, the vapour's being above p_sat over 278–565 K), then u(T).
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p, Real /*u*/) const {
+    /// boundary p jumps up, never down, the vapour's being above p_sat over 278–565 K), then eint(T).
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real rho, Real p, Real /*eint*/) const {
         Real lo = 278.0, hi = upperT();
         for (int it = 0; it < 64; ++it) {
             const Real mid   = Real(0.5) * (lo + hi);
@@ -141,9 +141,9 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
         return energy(rho, detail::constant(Real(0.5) * (lo + hi))).v;
     }
 
-    /// T and α at (ρ, u).
-    KOKKOS_FUNCTION ThermoState thermoStateImpl(Real rho, Real u) const {
-        const Real T = temperature(rho, u);
+    /// T and α at (ρ, eint).
+    KOKKOS_FUNCTION ThermoState thermoStateImpl(Real rho, Real eint) const {
+        const Real T = temperature(rho, eint);
         const Saturation s = saturation(detail::constant(T));
         return {T, voidFraction(detail::constant(rho), s).v};
     }
@@ -178,7 +178,7 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
         return detail::clamp01((rho - s.rhol) / (s.rhov - s.rhol));
     }
 
-    /// The energy balance's u(T) at density ρ.
+    /// The energy balance's eint(T) at density ρ.
     KOKKOS_FUNCTION detail::Dual energy(Real rho, detail::Dual T) const {
         using detail::constant;
         const Saturation s       = saturation(T);
@@ -189,16 +189,16 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
         return el + y * (ev - el);
     }
 
-    /// T at (ρ, u), with round-off over 278–565 K. In a pure phase the balance is linear in T, so T is
-    /// the liquid's T_l = T₀ + (u − e_l0)/C_l or the vapour's T_v = T₀ + (u − e_l0 − L_v)/C_v, taken
+    /// T at (ρ, eint), with round-off over 278–565 K. In a pure phase the balance is linear in T, so T is
+    /// the liquid's T_l = T₀ + (eint − e_l0)/C_l or the vapour's T_v = T₀ + (eint − e_l0 − L_v)/C_v, taken
     /// when the state is that phase there (ρ ≥ ρ_l(T_l), ρ ≤ ρ_v(T_v)): the balance increases with T,
     /// so that root is the one. Otherwise the state is a mixture, whose balance is smooth and convex up
     /// to the phase boundary at ρ (ρ_v(T_k) = ρ below ρ_c, ρ_l(T_k) = ρ above) and kinked there: T_k by
     /// Newton on ln ρ_sat(T) − ln ρ, then Newton on the balance from just below T_k, which converges
     /// from that side without crossing the kink (a Newton started across it cycled). Each Newton runs a
     /// fixed kNewtonIterations / 2; the phases are selected by masks.
-    KOKKOS_FUNCTION Real temperature(Real rho, Real u) const {
-        const Real T_v = T0 + (u - el0 - Lv0) / cv_v, T_l = T0 + (u - el0) / cv_l;
+    KOKKOS_FUNCTION Real temperature(Real rho, Real eint) const {
+        const Real T_v = T0 + (eint - el0 - Lv0) / cv_v, T_l = T0 + (eint - el0) / cv_l;
         const Real vapour = Real(rho <= saturation(detail::constant(clampT(T_v, 200))).rhov.v);
         const Real liquid = Real(rho >= saturation(detail::constant(clampT(T_l, 200))).rhol.v) *
                             Real(T_l <= upperT()) * (1 - vapour);
@@ -217,7 +217,7 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
         for (int it = 0; it < kNewtonIterations / 2; ++it) {
             const detail::Dual e = energy(rho, {T, 1});
             // e increases with T over the documented range (e.d > 0); the floor keeps the step finite.
-            T = Kokkos::min(Kokkos::max(T - (e.v - u) / Kokkos::max(e.d, Real(1e-300)), lo), T_k);
+            T = Kokkos::min(Kokkos::max(T - (e.v - eint) / Kokkos::max(e.d, Real(1e-300)), lo), T_k);
         }
         return liquid * T_l + vapour * T_v + (1 - liquid - vapour) * T;
     }
@@ -232,7 +232,7 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
         const Real unclamped = (rho - rhol) / (rhov - rhol);
         const Real liquid = Real(unclamped <= 0), vapour = Real(unclamped >= 1), mixture = 1 - liquid - vapour;
         const Real alpha  = voidFraction(detail::constant(rho), s).v;
-        // Liquid: the thermodynamic c² of K₀((ρ/ρ_l(T))^γ_l − 1) + p_sat(T), T = T(u) alone.
+        // Liquid: the thermodynamic c² of K₀((ρ/ρ_l(T))^γ_l − 1) + p_sat(T), T = T(eint) alone.
         const auto liquid_c2 = [&](Real r, Real p, Real stiff) {
             return gamma_l * stiff / r + p / (r * r * cv_l) * (s.psat.d - gamma_l * stiff / rhol * s.rhol.d);
         };

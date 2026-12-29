@@ -6,8 +6,8 @@
 ///     iteration, because the reach κh changes. The loop stops when the largest relative change of h
 ///     (over every rank) is below the tolerance; not converging in max_iterations is a start-up error.
 ///  2. An optional Shepard filter: ρ_i ← ρ_i / Σ_j V_j W(r_ij, h_i), V_j = m_j/ρ_j.
-///  3. The initial pressure p = EOS(ρ⁰, u⁰) is kept: u_i = energyFromPressure(ρ_i, p_i, u⁰_i), which
-///     keeps u⁰_i where p does not depend on the energy (a barotropic EOS).
+///  3. The initial pressure p = EOS(ρ⁰, eint⁰) is kept: eint_i = energyFromPressure(ρ_i, p_i, eint⁰_i), which
+///     keeps eint⁰_i where p does not depend on the energy (a barotropic EOS).
 /// The sums run over every neighbour (any Part, ghosts included), the self term included. m_* is the
 /// discretisation's mass factor, as in Ω: m_i for number_density (the sum is then m_i times
 /// the number density), m_j for mass and volume.
@@ -124,10 +124,11 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
     const Real eta     = config.eta;
     const Real eta_d   = std::pow(eta, D);
 
-    // h⁰ = η (m/ρ⁰)^{1/D} and p⁰ = EOS(ρ⁰, u⁰) (stages 1 and 2); p⁰ is kept.
+    // h⁰ = η (m/ρ⁰)^{1/D} and p⁰ = EOS(ρ⁰, eint⁰) (stages 1 and 2); p⁰ is kept.
     Kokkos::parallel_for("sphiros::initialiseDensity::start", n,
-                         detail::SmoothingLengthAndEOS<D>{particles.mass, particles.rho, particles.u, particles.part_id,
-                                                          particles.h, particles.p, particles.c, part_eos, eos, eta});
+                         detail::SmoothingLengthAndEOS<D>{particles.mass, particles.rho, particles.eint,
+                                                          particles.part_id, particles.h, particles.p, particles.c,
+                                                          part_eos, eos, eta});
     Kokkos::View<Real*> p0(Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::initialiseDensity::p0"), n);
     Kokkos::deep_copy(p0, Kokkos::subview(particles.p, std::make_pair(0, n)));
 
@@ -171,11 +172,13 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
             "sphiros::initialiseDensity::shepard", n, KOKKOS_LAMBDA(const int i) { rho(i) = rho(i) / w_sum(i); });
     }
     {
-        auto rho = particles.rho, u = particles.u;
+        auto rho = particles.rho, eint = particles.eint;
         auto part = particles.part_id;
         Kokkos::parallel_for(
             "sphiros::initialiseDensity::energy", n,
-            KOKKOS_LAMBDA(const int i) { u(i) = energyFromPressure(eos, part_eos(part(i)), rho(i), p0(i), u(i)); });
+            KOKKOS_LAMBDA(const int i) {
+                eint(i) = energyFromPressure(eos, part_eos(part(i)), rho(i), p0(i), eint(i));
+            });
     }
     particles.setCounts(particles.n_owned(), 0);  // the ghosts were for the sums only
     return iterations;

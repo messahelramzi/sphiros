@@ -25,25 +25,25 @@ using sphiros::Real;
 using sphiros::StiffenedGas;
 using sphiros::Tait;
 
-// c² = ∂p/∂ρ|_u + (p/ρ²) ∂p/∂u|_ρ, the derivatives by central differences of eval's p.
+// c² = ∂p/∂ρ|_eint + (p/ρ²) ∂p/∂eint|_ρ, the derivatives by central differences of eval's p.
 template <class EOS>
 void expectThermodynamicallyConsistent(const EOS& eos, std::initializer_list<std::pair<Real, Real>> states) {
-    for (const auto& [rho, u] : states) {
-        const Real hr = 1e-6 * rho, hu = 1e-6 * std::max(std::abs(u), Real(1));
-        const Real dp_drho = (eos.eval(rho + hr, u).p - eos.eval(rho - hr, u).p) / (2 * hr);
-        const Real dp_du   = (eos.eval(rho, u + hu).p - eos.eval(rho, u - hu).p) / (2 * hu);
-        const auto pc      = eos.eval(rho, u);
+    for (const auto& [rho, eint] : states) {
+        const Real hr = 1e-6 * rho, hu = 1e-6 * std::max(std::abs(eint), Real(1));
+        const Real dp_drho = (eos.eval(rho + hr, eint).p - eos.eval(rho - hr, eint).p) / (2 * hr);
+        const Real dp_du   = (eos.eval(rho, eint + hu).p - eos.eval(rho, eint - hu).p) / (2 * hu);
+        const auto pc      = eos.eval(rho, eint);
         EXPECT_NEAR(pc.c * pc.c, dp_drho + pc.p / (rho * rho) * dp_du, 1e-6 * pc.c * pc.c)
-            << "rho " << rho << " u " << u;
+            << "rho " << rho << " eint " << eint;
     }
 }
 
-// Expects p and c at (rho, u) to match the reference model's values.
+// Expects p and c at (rho, eint) to match the reference model's values.
 template <class EOS>
-void expectReference(const EOS& eos, Real rho, Real u, Real p, Real c) {
-    const auto pc = eos.eval(rho, u);
-    EXPECT_NEAR(pc.p, p, 1e-12 * std::abs(p)) << "rho " << rho << " u " << u;
-    EXPECT_NEAR(pc.c, c, 1e-10 * c) << "rho " << rho << " u " << u;
+void expectReference(const EOS& eos, Real rho, Real eint, Real p, Real c) {
+    const auto pc = eos.eval(rho, eint);
+    EXPECT_NEAR(pc.p, p, 1e-12 * std::abs(p)) << "rho " << rho << " eint " << eint;
+    EXPECT_NEAR(pc.c, c, 1e-10 * c) << "rho " << rho << " eint " << eint;
 }
 
 // Water in g/cm³ and dyn/cm², the reference Fortran code's case 05 (eos_models.WATER_TAIT_CGS).
@@ -55,7 +55,7 @@ StiffenedGas stiffenedGas(Real gamma, Real pinf, Real pcutoff) {
 }
 
 TEST(IdealGas, PressureAndSoundSpeedFollowTheIdealGasLaw) {
-    // p = (γ−1)ρu = 0.4 · 2 · 3 = 2.4;  c = √(γp/ρ) = √(1.4 · 2.4 / 2) = √1.68
+    // p = (γ−1)ρ eint = 0.4 · 2 · 3 = 2.4;  c = √(γp/ρ) = √(1.4 · 2.4 / 2) = √1.68
     const auto pc = idealGas(1.4, 0.0).eval(2.0, 3.0);
     EXPECT_DOUBLE_EQ(pc.p, 2.4);
     EXPECT_DOUBLE_EQ(pc.c, 1.296148139681572);
@@ -69,15 +69,15 @@ TEST(IdealGas, PressureIsClampedAtPcutoff) {
 TEST(IdealGas, EnergyFromPressureInvertsEval) {
     const auto eos = idealGas(1.4, 1.0e-6);
     for (Real rho : {0.125, 1.0, 7.5})
-        for (Real u : {0.5, 2.5, 1.0e3}) {
-            const Real p = eos.eval(rho, u).p;
-            EXPECT_NEAR(eos.energyFromPressure(rho, p, -1.0), u, 1e-12 * u) << "rho " << rho << " u " << u;
+        for (Real eint : {0.5, 2.5, 1.0e3}) {
+            const Real p = eos.eval(rho, eint).p;
+            EXPECT_NEAR(eos.energyFromPressure(rho, p, -1.0), eint, 1e-12 * eint) << "rho " << rho << " eint " << eint;
         }
 }
 
 TEST(StiffenedGas, SoundSpeedIsTheSquareRootNotItsSquare) {
-    // Water-like: γ = 4.4, p∞ = 6e8, ρ = 1000, u = 1e6.
-    // p = (γ−1)ρu − γp∞ = 3.4e9 − 2.64e9 = 7.6e8;  c = √(γ(p+p∞)/ρ) = √(4.4 · 1.36e9 / 1000) = √5.984e6
+    // Water-like: γ = 4.4, p∞ = 6e8, ρ = 1000, eint = 1e6.
+    // p = (γ−1)ρ eint − γp∞ = 3.4e9 − 2.64e9 = 7.6e8;  c = √(γ(p+p∞)/ρ) = √(4.4 · 1.36e9 / 1000) = √5.984e6
     const auto pc = stiffenedGas(4.4, 6.0e8, -1.0e12).eval(1000.0, 1.0e6);
     EXPECT_NEAR(pc.p, 7.6e8, 1e-6);
     EXPECT_NEAR(pc.c, 2446.2215762273054, 1e-9);
@@ -93,9 +93,9 @@ TEST(StiffenedGas, WithZeroPinfItIsTheIdealGas) {
 TEST(StiffenedGas, EnergyFromPressureInvertsEval) {
     const auto eos = stiffenedGas(4.4, 6.0e8, -1.0e12);
     for (Real rho : {990.0, 1000.0, 1100.0})
-        for (Real u : {6.0e5, 1.0e6, 3.0e6}) {
-            const Real p = eos.eval(rho, u).p;
-            EXPECT_NEAR(eos.energyFromPressure(rho, p, -1.0), u, 1e-9 * u) << "rho " << rho << " u " << u;
+        for (Real eint : {6.0e5, 1.0e6, 3.0e6}) {
+            const Real p = eos.eval(rho, eint).p;
+            EXPECT_NEAR(eos.energyFromPressure(rho, p, -1.0), eint, 1e-9 * eint) << "rho " << rho << " eint " << eint;
         }
 }
 
@@ -148,9 +148,10 @@ TEST(JWL, EnergyFromPressureInvertsEval) {
     for (const auto& [eos, rhos] : {std::pair{tnt(), std::array<Real, 3>{0.8, 1.63, 2.5}},
                                     std::pair{tnt(0.74), std::array<Real, 3>{1.7, 1.9, 2.5}}})
         for (Real rho : rhos)
-            for (Real u : {1.0e10, 4.2e10}) {
-                const Real p = eos.eval(rho, u).p;
-                EXPECT_NEAR(eos.energyFromPressure(rho, p, -1.0), u, 1e-9 * u) << "rho " << rho << " u " << u;
+            for (Real eint : {1.0e10, 4.2e10}) {
+                const Real p = eos.eval(rho, eint).p;
+                EXPECT_NEAR(eos.energyFromPressure(rho, p, -1.0), eint, 1e-9 * eint)
+                    << "rho " << rho << " eint " << eint;
             }
 }
 
@@ -208,9 +209,9 @@ TEST(MieGruneisen, PressureAndSoundSpeedAreContinuousBetweenTensionAndCompressio
 TEST(MieGruneisen, EnergyFromPressureInvertsEval) {
     const auto eos = gruneisenWater();
     for (Real rho : {0.995, 1.0, 1.2, 1.6})
-        for (Real u : {0.001, 0.02}) {
-            const Real p = eos.eval(rho, u).p;
-            EXPECT_NEAR(eos.energyFromPressure(rho, p, -1.0), u, 1e-9 * u) << "rho " << rho << " u " << u;
+        for (Real eint : {0.001, 0.02}) {
+            const Real p = eos.eval(rho, eint).p;
+            EXPECT_NEAR(eos.energyFromPressure(rho, p, -1.0), eint, 1e-9 * eint) << "rho " << rho << " eint " << eint;
         }
 }
 

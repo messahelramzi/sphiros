@@ -378,10 +378,10 @@ LatticeRegion Parser::parseLattice(const YAML::Node& n, const std::string& entry
     }
     const YAML::Node state = require(n, entry, "state");
     // Density and internal energy: the EOS computes the pressure (no pressure in input).
-    checkKeys(state, entry + ".state", {"rho", "u", "v"});
-    r.rho = positive(state, entry + ".state", "rho");
-    r.u   = real(state, entry + ".state", "u");
-    if (!std::isfinite(r.u)) fail(entry + ".state", "u", "is not finite");
+    checkKeys(state, entry + ".state", {"rho", "eint", "v"});
+    r.rho  = positive(state, entry + ".state", "rho");
+    r.eint = real(state, entry + ".state", "eint");
+    if (!std::isfinite(r.eint)) fail(entry + ".state", "eint", "is not finite");
     r.v = state["v"] ? vector(state, entry + ".state", "v") : std::vector<Real>(dim_, Real(0));
     return r;
 }
@@ -427,12 +427,12 @@ void Parser::parseSolver(const YAML::Node& root, SimulationInput& s) const {
 
     if (const YAML::Node d = n["dissipation"]) {
         const std::string e = "solver.dissipation";
-        checkKeys(d, e, {"alpha_rho", "beta_rho", "alpha_v", "beta_v", "alpha_u", "beta_u", "conductivity_across_parts",
-                       "viscosity"});
+        checkKeys(d, e, {"alpha_rho", "beta_rho", "alpha_v", "beta_v", "alpha_eint", "beta_eint",
+                       "conductivity_across_parts", "viscosity"});
         auto& c = s.solver.dissipation;
         for (auto [key, field] : std::initializer_list<std::pair<const char*, Real*>>{
-                 {"alpha_rho", &c.alpha_rho}, {"beta_rho", &c.beta_rho}, {"alpha_v", &c.alpha_v},
-                 {"beta_v", &c.beta_v},       {"alpha_u", &c.alpha_u},   {"beta_u", &c.beta_u}}) {
+                 {"alpha_rho", &c.alpha_rho}, {"beta_rho", &c.beta_rho},     {"alpha_v", &c.alpha_v},
+                 {"beta_v", &c.beta_v},       {"alpha_eint", &c.alpha_eint}, {"beta_eint", &c.beta_eint}}) {
             if (d[key]) *field = realOf(d[key], e, key);
         }
         if (d["conductivity_across_parts"])

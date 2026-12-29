@@ -26,11 +26,11 @@ using PartRefs       = Kokkos::Array<TypeRef, kParts>;
 
 // What the EOS stage does: Part -> (tag, slot), then the tag + switch per Particle.
 void evalEOSStage(const EOSTable& table, const PartRefs& part_eos, const Kokkos::View<const int*>& part_id,
-                  const Kokkos::View<const Real*>& rho, const Kokkos::View<const Real*>& u,
+                  const Kokkos::View<const Real*>& rho, const Kokkos::View<const Real*>& eint,
                   const Kokkos::View<Real*>& p, const Kokkos::View<Real*>& c) {
     Kokkos::parallel_for(
         "test::evalEOSStage", rho.extent(0), KOKKOS_LAMBDA(const int i) {
-            const PressureSound pc = sphiros::evalEOS(table, part_eos[part_id(i)], rho(i), u(i));
+            const PressureSound pc = sphiros::evalEOS(table, part_eos[part_id(i)], rho(i), eint(i));
             p(i)                   = pc.p;
             c(i)                   = pc.c;
         });
@@ -53,27 +53,27 @@ TEST(EOSDispatch, MixedPerParticleDispatchMatchesEachPartsInstanceOnTheHost) {
     // Parts interleaved, as after spatial sorting and ghost append: no grouping by Part.
     const int n = 97;
     Kokkos::View<int*> part_id("part_id", n);
-    Kokkos::View<Real*> rho("rho", n), u("u", n), p("p", n), c("c", n);
+    Kokkos::View<Real*> rho("rho", n), eint("eint", n), p("p", n), c("c", n);
     auto part_h = Kokkos::create_mirror(part_id);
     auto rho_h  = Kokkos::create_mirror(rho);
-    auto u_h    = Kokkos::create_mirror(u);
+    auto eint_h = Kokkos::create_mirror(eint);
     for (int i = 0; i < n; ++i) {
         part_h(i) = (i * 7 + i / 5) % kParts;
         rho_h(i)  = 0.5 + 0.015 * i;
-        u_h(i)    = 2.0 + 0.02 * ((i * 13) % 97);
+        eint_h(i) = 2.0 + 0.02 * ((i * 13) % 97);
     }
     Kokkos::deep_copy(part_id, part_h);
     Kokkos::deep_copy(rho, rho_h);
-    Kokkos::deep_copy(u, u_h);
+    Kokkos::deep_copy(eint, eint_h);
 
-    evalEOSStage(table, part_eos, part_id, rho, u, p, c);
+    evalEOSStage(table, part_eos, part_id, rho, eint, p, c);
 
     auto p_h = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p);
     auto c_h = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, c);
     for (int i = 0; i < n; ++i) {
-        const PressureSound expected = part_h(i) == 0   ? left.eval(rho_h(i), u_h(i))
-                                       : part_h(i) == 1 ? core.eval(rho_h(i), u_h(i))
-                                                        : right.eval(rho_h(i), u_h(i));
+        const PressureSound expected = part_h(i) == 0   ? left.eval(rho_h(i), eint_h(i))
+                                       : part_h(i) == 1 ? core.eval(rho_h(i), eint_h(i))
+                                                        : right.eval(rho_h(i), eint_h(i));
         EXPECT_DOUBLE_EQ(p_h(i), expected.p) << "particle " << i << " part " << part_h(i);
         EXPECT_DOUBLE_EQ(c_h(i), expected.c) << "particle " << i << " part " << part_h(i);
     }
@@ -85,14 +85,14 @@ using TypeRefs       = Kokkos::Array<TypeRef, kTypes>;  // the instances' table 
 // eval, then energyFromPressure at the pressure found, through the table (a free function: CUDA lambdas
 // may not live in a test body).
 void evalAndInvert(const EOSTable& table, const TypeRefs& refs, const Kokkos::View<const int*>& type,
-                   const Kokkos::View<const Real*>& rho, const Kokkos::View<const Real*>& u,
-                   const Kokkos::View<Real*>& p, const Kokkos::View<Real*>& c, const Kokkos::View<Real*>& u_back) {
+                   const Kokkos::View<const Real*>& rho, const Kokkos::View<const Real*>& eint,
+                   const Kokkos::View<Real*>& p, const Kokkos::View<Real*>& c, const Kokkos::View<Real*>& eint_back) {
     Kokkos::parallel_for(
         "test::everyType", rho.extent(0), KOKKOS_LAMBDA(const int i) {
-            const PressureSound pc = sphiros::evalEOS(table, refs[type(i)], rho(i), u(i));
+            const PressureSound pc = sphiros::evalEOS(table, refs[type(i)], rho(i), eint(i));
             p(i)                   = pc.p;
             c(i)                   = pc.c;
-            u_back(i)              = sphiros::energyFromPressure(table, refs[type(i)], rho(i), pc.p, u(i));
+            eint_back(i)           = sphiros::energyFromPressure(table, refs[type(i)], rho(i), pc.p, eint(i));
         });
 }
 
@@ -118,25 +118,25 @@ TEST(EOSDispatch, EveryEOSTypeDispatchesToItsOwnInstance) {
 
     const int n = 120;
     Kokkos::View<int*> type("type", n);
-    Kokkos::View<Real*> rho("rho", n), u("u", n), p("p", n), c("c", n), u_back("u_back", n);
+    Kokkos::View<Real*> rho("rho", n), eint("eint", n), p("p", n), c("c", n), eint_back("eint_back", n);
     auto type_h = Kokkos::create_mirror(type);
     auto rho_h  = Kokkos::create_mirror(rho);
-    auto u_h    = Kokkos::create_mirror(u);
-    const Real rho_of[kTypes] = {1.0, 1000.0, 1.0, 1.63, 1.84, 1.0}, u_of[kTypes] = {2.0, 1.0e6, 0.0, 4.0e10, 0.0, 0.01};
+    auto eint_h = Kokkos::create_mirror(eint);
+    const Real rho_of[kTypes] = {1.0, 1000.0, 1.0, 1.63, 1.84, 1.0}, eint_of[kTypes] = {2.0, 1.0e6, 0.0, 4.0e10, 0.0, 0.01};
     for (int i = 0; i < n; ++i) {
         type_h(i) = (i * 5 + i / 7) % kTypes;
         rho_h(i)  = rho_of[type_h(i)] * (0.9 + 0.002 * i);
-        u_h(i)    = u_of[type_h(i)] * (1.0 + 0.01 * (i % 11));
+        eint_h(i) = eint_of[type_h(i)] * (1.0 + 0.01 * (i % 11));
     }
     Kokkos::deep_copy(type, type_h);
     Kokkos::deep_copy(rho, rho_h);
-    Kokkos::deep_copy(u, u_h);
-    evalAndInvert(table, refs, type, rho, u, p, c, u_back);
-    auto p_h  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p);
-    auto c_h  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, c);
-    auto ub_h = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, u_back);
+    Kokkos::deep_copy(eint, eint_h);
+    evalAndInvert(table, refs, type, rho, eint, p, c, eint_back);
+    auto p_h     = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p);
+    auto c_h     = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, c);
+    auto eintb_h = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, eint_back);
     for (int i = 0; i < n; ++i) {
-        const Real r = rho_h(i), e = u_h(i);
+        const Real r = rho_h(i), e = eint_h(i);
         PressureSound expected{};
         Real e_back = 0;
         switch (type_h(i)) {
@@ -150,7 +150,7 @@ TEST(EOSDispatch, EveryEOSTypeDispatchesToItsOwnInstance) {
         // Device and host may round differently (fused multiply-add on CUDA).
         EXPECT_NEAR(p_h(i), expected.p, 1e-12 * std::abs(expected.p)) << "particle " << i << " type " << type_h(i);
         EXPECT_NEAR(c_h(i), expected.c, 1e-12 * expected.c) << "particle " << i << " type " << type_h(i);
-        EXPECT_NEAR(ub_h(i), e_back, 1e-9 * std::abs(e_back) + 1e-14) << "particle " << i << " type " << type_h(i);
+        EXPECT_NEAR(eintb_h(i), e_back, 1e-9 * std::abs(e_back) + 1e-14) << "particle " << i << " type " << type_h(i);
     }
 }
 

@@ -14,7 +14,7 @@ namespace sphiros {
 /// Every field has exactly one class.
 enum class FieldClass {
     Constant,   ///< m, part_id, global id: set once.
-    Evolved,    ///< x, v, rho, u (+ s, history): advanced by the time integrator.
+    Evolved,    ///< x, v, rho, eint (+ s, history): advanced by the time integrator.
     CrossStep,  ///< Leapfrog half-step values, kept across steps, owned slots only.
     Derived,    ///< Recomputed every step from the evolved state.
     Rate,       ///< Time derivatives of the Owned Particles, kept as Liu's previous rates. Only dsdt is
@@ -49,10 +49,10 @@ enum class FieldKind {
 /// One entry per field, in a fixed order; FieldId indexes kFieldDescriptors.
 enum class FieldId {
     mass, part_id, global_id,
-    x, v, rho, u, s, history,
-    rho_half, u_half, v_half, s_half,
+    x, v, rho, eint, s, history,
+    rho_half, eint_half, v_half, s_half,
     h, p, c, omega, grad_v, sigma_dev, temperature, void_fraction,
-    dvdt, drhodt, dudt, dsdt,
+    dvdt, drhodt, deintdt, dsdt,
     Count
 };
 
@@ -84,11 +84,11 @@ inline constexpr std::array<FieldDescriptor, kFieldCount> kFieldDescriptors{{
     {FieldId::x,         "x",         FieldClass::Evolved,   FieldKind::Vector,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Always},
     {FieldId::v,         "v",         FieldClass::Evolved,   FieldKind::Vector,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},
     {FieldId::rho,       "rho",       FieldClass::Evolved,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},
-    {FieldId::u,         "u",         FieldClass::Evolved,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},
+    {FieldId::eint,      "eint",      FieldClass::Evolved,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},
     {FieldId::s,         "s",         FieldClass::Evolved,   FieldKind::SymTensor, FieldGroup::EvolvedStress, HaloPoint::One,  OutputFlag::Selectable},
     {FieldId::history,   "history",   FieldClass::Evolved,   FieldKind::History,   FieldGroup::EvolvedStress, HaloPoint::One,  OutputFlag::Never},
     {FieldId::rho_half,  "rho_half",  FieldClass::CrossStep, FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Never},
-    {FieldId::u_half,    "u_half",    FieldClass::CrossStep, FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Never},
+    {FieldId::eint_half, "eint_half", FieldClass::CrossStep, FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Never},
     {FieldId::v_half,    "v_half",    FieldClass::CrossStep, FieldKind::Vector,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Never},
     {FieldId::s_half,    "s_half",    FieldClass::CrossStep, FieldKind::SymTensor, FieldGroup::EvolvedStress, HaloPoint::None, OutputFlag::Never},
     {FieldId::h,         "h",         FieldClass::Derived,   FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::One,  OutputFlag::Selectable},
@@ -101,7 +101,7 @@ inline constexpr std::array<FieldDescriptor, kFieldCount> kFieldDescriptors{{
     {FieldId::void_fraction, "void_fraction", FieldClass::Derived, FieldKind::Scalar, FieldGroup::Thermo, HaloPoint::None, OutputFlag::Selectable},
     {FieldId::dvdt,      "dvdt",      FieldClass::Rate,      FieldKind::Vector,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},
     {FieldId::drhodt,    "drhodt",    FieldClass::Rate,      FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},
-    {FieldId::dudt,      "dudt",      FieldClass::Rate,      FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},
+    {FieldId::deintdt,   "deintdt",   FieldClass::Rate,      FieldKind::Scalar,    FieldGroup::Core,          HaloPoint::None, OutputFlag::Selectable},
     {FieldId::dsdt,      "dsdt",      FieldClass::Rate,      FieldKind::SymTensor, FieldGroup::EvolvedStress, HaloPoint::None, OutputFlag::Selectable},
 }};
 // clang-format on

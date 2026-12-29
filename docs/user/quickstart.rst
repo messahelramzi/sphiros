@@ -20,14 +20,14 @@ Read it section by section (:doc:`input` has every key):
 * **eos**: one ideal gas, γ = 1.4, shared by both Parts.
 * **parts**: two Parts, ``left`` and ``right``, so the two states can be told apart in the output
   (``part_id``).
-* **particles**: two lattice regions. The states are given as density and internal energy:
-  :math:`u = p/((\gamma-1)\rho)` gives 2.5 on the left (ρ = 1, p = 1) and 2.0 on the right
+* **particles**: two lattice regions. The states are given as density and internal energy (``eint``):
+  :math:`e_\text{int} = p/((\gamma-1)\rho)` gives 2.5 on the left (ρ = 1, p = 1) and 2.0 on the right
   (ρ = 0.125, p = 0.1). The spacings 0.00125 and 0.01 make every Particle's mass equal
   (ρ × spacing = 1.25e-3): 400 Particles on the left, 50 on the right.
 * **solver**: the Gaussian kernel with η = 1.2 and the default dissipation, written out.
 * **time_integration**: a variable time step at CFL 0.3, up to t = 0.2.
 * **boundaries**: a slip wall at each end, x = 0 and x = 1.
-* **output**: ρ, p, u, v and h every 0.01, to ``out/sod_*.vtkhdf``.
+* **output**: ρ, p, ``eint``, v and h every 0.01, to ``out/sod_*.vtkhdf``.
 * **checkpoint**: a checkpoint every 500 steps, the two latest kept, in ``chk/``.
 
 Running it

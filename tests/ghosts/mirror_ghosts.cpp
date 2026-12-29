@@ -61,31 +61,31 @@ Particles<D> makeParticles(const std::vector<Seed<D>>& seeds, ParticleOptions op
     const std::size_t n = seeds.size();
     Particles<D> p(n, options);
     p.setCounts(n, 0);
-    auto x   = Kokkos::create_mirror_view(p.x);
-    auto v   = Kokkos::create_mirror_view(p.v);
-    auto h   = Kokkos::create_mirror_view(p.h);
-    auto m   = Kokkos::create_mirror_view(p.mass);
-    auto pid = Kokkos::create_mirror_view(p.part_id);
-    auto gid = Kokkos::create_mirror_view(p.global_id);
-    auto rho = Kokkos::create_mirror_view(p.rho);
-    auto u   = Kokkos::create_mirror_view(p.u);
-    auto pr  = Kokkos::create_mirror_view(p.p);
-    auto c   = Kokkos::create_mirror_view(p.c);
-    auto om  = Kokkos::create_mirror_view(p.omega);
+    auto x    = Kokkos::create_mirror_view(p.x);
+    auto v    = Kokkos::create_mirror_view(p.v);
+    auto h    = Kokkos::create_mirror_view(p.h);
+    auto m    = Kokkos::create_mirror_view(p.mass);
+    auto pid  = Kokkos::create_mirror_view(p.part_id);
+    auto gid  = Kokkos::create_mirror_view(p.global_id);
+    auto rho  = Kokkos::create_mirror_view(p.rho);
+    auto eint = Kokkos::create_mirror_view(p.eint);
+    auto pr   = Kokkos::create_mirror_view(p.p);
+    auto c    = Kokkos::create_mirror_view(p.c);
+    auto om   = Kokkos::create_mirror_view(p.omega);
     for (std::size_t i = 0; i < n; ++i) {
         for (int k = 0; k < D; ++k) {
             x(i, k) = seeds[i].x[k];
             v(i, k) = seeds[i].v[k];
         }
-        h(i)   = seeds[i].h;
-        m(i)   = 0.1 * static_cast<Real>(i + 1);
-        pid(i) = static_cast<int>(i) + 1;
-        gid(i) = 100 + static_cast<std::int64_t>(i);
-        rho(i) = 1.0 + static_cast<Real>(i);
-        u(i)   = 10.0 + static_cast<Real>(i);
-        pr(i)  = 20.0 + static_cast<Real>(i);
-        c(i)   = 30.0 + static_cast<Real>(i);
-        om(i)  = 40.0 + static_cast<Real>(i);
+        h(i)    = seeds[i].h;
+        m(i)    = 0.1 * static_cast<Real>(i + 1);
+        pid(i)  = static_cast<int>(i) + 1;
+        gid(i)  = 100 + static_cast<std::int64_t>(i);
+        rho(i)  = 1.0 + static_cast<Real>(i);
+        eint(i) = 10.0 + static_cast<Real>(i);
+        pr(i)   = 20.0 + static_cast<Real>(i);
+        c(i)    = 30.0 + static_cast<Real>(i);
+        om(i)   = 40.0 + static_cast<Real>(i);
     }
     Kokkos::deep_copy(p.x, x);
     Kokkos::deep_copy(p.v, v);
@@ -94,7 +94,7 @@ Particles<D> makeParticles(const std::vector<Seed<D>>& seeds, ParticleOptions op
     Kokkos::deep_copy(p.part_id, pid);
     Kokkos::deep_copy(p.global_id, gid);
     Kokkos::deep_copy(p.rho, rho);
-    Kokkos::deep_copy(p.u, u);
+    Kokkos::deep_copy(p.eint, eint);
     Kokkos::deep_copy(p.p, pr);
     Kokkos::deep_copy(p.c, c);
     Kokkos::deep_copy(p.omega, om);
@@ -131,16 +131,16 @@ void expectGhosts(const Particles<D>& p, const GhostRefresh<D>& refresh, const s
     const std::size_t n0 = p.n_owned();
     const auto src       = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, refresh.mirrorSources());
     ASSERT_EQ(src.extent(0), expected.size());
-    const auto x   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
-    const auto v   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
-    const auto h   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.h);
-    const auto m   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
-    const auto pid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.part_id);
-    const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
-    const auto rho = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
-    const auto u   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.u);
-    const auto pr  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.p);
-    const auto c   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.c);
+    const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
+    const auto v    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
+    const auto h    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.h);
+    const auto m    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
+    const auto pid  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.part_id);
+    const auto gid  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
+    const auto rho  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
+    const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
+    const auto pr   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.p);
+    const auto c    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.c);
 
     std::vector<bool> used(expected.size(), false);
     for (std::size_t g = 0; g < expected.size(); ++g) {
@@ -164,7 +164,7 @@ void expectGhosts(const Particles<D>& p, const GhostRefresh<D>& refresh, const s
         EXPECT_EQ(pid(slot), pid(s));
         EXPECT_EQ(gid(slot), gid(s));
         EXPECT_EQ(rho(slot), rho(s));
-        EXPECT_EQ(u(slot), u(s));
+        EXPECT_EQ(eint(slot), eint(s));
         EXPECT_EQ(pr(slot), pr(s));
         EXPECT_EQ(c(slot), c(s));
     }

@@ -83,7 +83,7 @@ template <int D>
 struct SmoothingLengthAndEOS {
     Kokkos::View<const Real*> mass;         ///< masses
     Kokkos::View<const Real*> rho;          ///< densities
-    Kokkos::View<const Real*> u;            ///< specific internal energies
+    Kokkos::View<const Real*> eint;         ///< specific internal energies
     Kokkos::View<const int*> part_id;       ///< Parts
     Kokkos::View<Real*> h;                  ///< smoothing lengths, written
     Kokkos::View<Real*> p;                  ///< pressures, written
@@ -94,7 +94,7 @@ struct SmoothingLengthAndEOS {
     /// h, p and c of Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
         h(i)                  = eta * Kokkos::pow(mass(i) / rho(i), Real(1) / D);
-        const PressureSound s = evalEOS(eos, part_eos(part_id(i)), rho(i), u(i));
+        const PressureSound s = evalEOS(eos, part_eos(part_id(i)), rho(i), eint(i));
         p(i)                  = s.p;
         c(i)                  = s.c;
     }
@@ -103,7 +103,7 @@ struct SmoothingLengthAndEOS {
 /// T and α of Owned Particle i from its Part's EOS, for the output fields of the thermo group.
 struct ThermoStateStage {
     Kokkos::View<const Real*> rho;          ///< densities
-    Kokkos::View<const Real*> u;            ///< specific internal energies
+    Kokkos::View<const Real*> eint;         ///< specific internal energies
     Kokkos::View<const int*> part_id;       ///< Parts
     Kokkos::View<Real*> temperature;        ///< temperatures, written
     Kokkos::View<Real*> void_fraction;      ///< void fractions, written
@@ -111,7 +111,7 @@ struct ThermoStateStage {
     EOSTable eos;                           ///< the EOS instances
     /// T and α of Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
-        const ThermoState s = thermoState(eos, part_eos(part_id(i)), rho(i), u(i));
+        const ThermoState s = thermoState(eos, part_eos(part_id(i)), rho(i), eint(i));
         temperature(i)      = s.T;
         void_fraction(i)    = s.alpha;
     }
@@ -159,7 +159,7 @@ struct PassA {
 
 /// Stage 6 (owned): Ω_i = 1 − (∂h/∂ρ) Σ m_* ∂W/∂h with ∂h/∂ρ = −h/(Dρ) (m_* = m_i for number_density,
 /// already in the sum otherwise), and dρ_i/dt from the continuity sum: ×m_i/Ω_i (number_density), ÷Ω_i
-/// (mass), ×ρ_i/Ω_i (volume). Also starts pass B's accumulators: du/dt with the PdV term from
+/// (mass), ×ρ_i/Ω_i (volume). Also starts pass B's accumulators: deint/dt with the PdV term from
 /// continuity (before the density diffusion is added), dv/dt = 0 and v_sig = 0. With Gradient, ∇v_i from
 /// its sum with the factor that makes tr ∇v_i = −(dρ_i/dt)/ρ_i: −V_i/Ω_i, −1/(ρ_iΩ_i), −1/Ω_i.
 template <int D, Discretisation Disc, bool Gradient = false>
@@ -170,7 +170,7 @@ struct FinishPassA {
     Kokkos::View<const Real*> p;     ///< pressures
     Kokkos::View<Real*> omega;       ///< in: Σ ∂W/∂h; out: Ω
     Kokkos::View<Real*> drhodt;      ///< in: Σ v_ij·∇W; out: dρ/dt
-    Kokkos::View<Real*> dudt;        ///< out: the PdV term
+    Kokkos::View<Real*> deintdt;     ///< out: the PdV term
     Kokkos::View<Real*> vsig;        ///< out: 0
     Kokkos::View<Real* [D]> dvdt;    ///< out: 0
     Kokkos::View<Real* [D][D]> grad_v;  ///< in: the ∇v sum; out: ∇v (Gradient only)
@@ -188,8 +188,8 @@ struct FinishPassA {
             omega(i)  = 1 + h(i) / (D * rho(i)) * dWdh_sum;
             drhodt(i) = rho(i) / omega(i) * continuity_sum;
         }
-        dudt(i)   = p(i) / (rho(i) * rho(i)) * drhodt(i);
-        vsig(i)   = 0;
+        deintdt(i) = p(i) / (rho(i) * rho(i)) * drhodt(i);
+        vsig(i)    = 0;
         for (int k = 0; k < D; ++k) dvdt(i, k) = 0;
         if constexpr (Gradient) {
             Real factor = -1 / omega(i);  // volume
@@ -225,7 +225,7 @@ struct MaterialStress {
     Kokkos::View<const TypeRef*> part_model;  ///< per Part, its material model instance
     MaterialModelTable models;                ///< the material model instances
     Kokkos::View<Real* [NSym(D)]> sigma_dev;  ///< deviatoric stresses, written
-    Kokkos::View<Real*> dudt;                 ///< du/dt, the heating added (Owned)
+    Kokkos::View<Real*> deintdt;              ///< deint/dt, the heating added (Owned)
     /// ∇v of i, and σ_dev(i) written.
     KOKKOS_FUNCTION Real stress(const int i, Tensor<D>& g) const {
         for (int a = 0; a < D; ++a)
@@ -240,7 +240,7 @@ struct MaterialStress {
     /// An Owned Particle: σ_dev and the heating.
     KOKKOS_FUNCTION void operator()(Owned, const int i) const {
         Tensor<D> g;
-        dudt(i) += stress(i, g) / rho(i);
+        deintdt(i) += stress(i, g) / rho(i);
     }
     /// A ghost: σ_dev.
     KOKKOS_FUNCTION void operator()(Ghost, const int i) const {
@@ -307,7 +307,7 @@ KOKKOS_INLINE_FUNCTION StressWeights stressWeights(Real m_i, Real m_j, Real rho_
     }
 }
 
-/// Pass B: momentum (discretisation Disc, σ = −pI), Price/Zisis dissipation on ρ, v and u for
+/// Pass B: momentum (discretisation Disc, σ = −pI), Price/Zisis dissipation on ρ, v and eint for
 /// approaching pairs, and the largest v_sig,v of i. The momentum dissipation acts along v_r r̂ (radial)
 /// or v_ij (full), blended by a 0/1 factor (G-02). The dissipation is the same in every discretisation.
 /// With Gradient, momentum gains the deviatoric stress term of σ = −pI + τ.
@@ -319,7 +319,7 @@ struct PassB {
     Kokkos::View<const Real*> h;             ///< smoothing lengths
     Kokkos::View<const Real*> p;             ///< pressures
     Kokkos::View<const Real*> c;             ///< sound speeds
-    Kokkos::View<const Real*> u;             ///< specific internal energies
+    Kokkos::View<const Real*> eint;          ///< specific internal energies
     Kokkos::View<const Real*> omega;         ///< grad-h factors Ω
     Kokkos::View<const Real* [D]> v;         ///< velocities
     Kokkos::View<const int*> part_id;        ///< Parts
@@ -327,7 +327,7 @@ struct PassB {
     MaterialModelTable models;               ///< the material model instances
     Dissipation diss;                        ///< the dissipation coefficients
     Kokkos::View<Real* [D]> dvdt;            ///< dv/dt, accumulated
-    Kokkos::View<Real*> dudt;                ///< du/dt, accumulated
+    Kokkos::View<Real*> deintdt;             ///< deint/dt, accumulated
     Kokkos::View<Real*> drhodt;              ///< dρ/dt, the density diffusion added
     Kokkos::View<Real*> vsig;                ///< the largest viscous signal velocity of i
     Kokkos::View<const Real* [NSym(D)]> sigma_dev;  ///< deviatoric stresses τ (Gradient only)
@@ -356,7 +356,7 @@ struct PassB {
         const Real c_j       = effectiveSoundSpeed(models, part_model(part_id(j)), c(j), rho(j));
         const Real vsig_rho  = signalVelocity(c_i, c_j, v_r, diss.beta_rho);
         const Real vsig_v    = signalVelocity(c_i, c_j, v_r, diss.beta_v);
-        const Real vsig_u    = signalVelocity(c_i, c_j, v_r, diss.beta_u);
+        const Real vsig_u    = signalVelocity(c_i, c_j, v_r, diss.beta_eint);
         const Real approach  = static_cast<Real>(vx < 0);
         const Real conducts  = static_cast<Real>(static_cast<int>(diss.conductivity_across_parts) |
                                                   static_cast<int>(part_id(i) == part_id(j)));
@@ -368,8 +368,8 @@ struct PassB {
             dvdt(i, k) += pressure * x_ij[k] + weight * diss.alpha_v * vsig_v * viscous;
         }
         drhodt(i) += weight * diss.alpha_rho * (p(i) - p(j)) / (vsig_rho + static_cast<Real>(vsig_rho == 0));
-        dudt(i) -= weight * (Real(0.5) * diss.alpha_v * vsig_v * v_r * v_r -
-                             conducts * diss.alpha_u * vsig_u * (u(i) - u(j)));
+        deintdt(i) -= weight * (Real(0.5) * diss.alpha_v * vsig_v * v_r * v_r -
+                             conducts * diss.alpha_eint * vsig_u * (eint(i) - eint(j)));
         vsig(i) = Kokkos::max(vsig(i), vsig_v);
 
         if constexpr (Gradient) {
@@ -442,7 +442,7 @@ inline Kokkos::View<const TypeRef*> toDevice(const std::vector<TypeRef>& refs, c
 }  // namespace detail
 
 /// The compressible spatial solver: computeRates runs the stages of one rate evaluation (h, the EOS, the
-/// ghost refresh, the neighbour passes for Ω, dρ/dt, dv/dt and du/dt, and the CFL bound) in place on the
+/// ghost refresh, the neighbour passes for Ω, dρ/dt, dv/dt and deint/dt, and the CFL bound) in place on the
 /// store, for kernel Kernel, discretisation Disc and neighbour search Search.
 template <int D, class Kernel, Discretisation Disc, template <int> class Search = BVHSearch>
 class SpatialSolver {
@@ -458,7 +458,7 @@ class SpatialSolver {
     }
 
     /// One rate evaluation at the current state: writes h, p, c, Ω and the rates dρ/dt,
-    /// dv/dt, du/dt of the Owned Particles, and rebuilds the ghosts.
+    /// dv/dt, deint/dt of the Owned Particles, and rebuilds the ghosts.
     RateStats computeRates(Particles<D>& particles) {
         const ProfilingRegion region("sphiros::SpatialSolver::computeRates");
         // A host branch, once per evaluation: the gradient group's passes are separate instantiations,
@@ -474,7 +474,7 @@ class SpatialSolver {
         const ProfilingRegion region("sphiros::SpatialSolver::fillThermoState");
         if (!particles.allocated(FieldGroup::Thermo)) return;
         Kokkos::parallel_for("sphiros::SpatialSolver::thermo_state", static_cast<int>(particles.n_owned()),
-                             detail::ThermoStateStage{particles.rho, particles.u, particles.part_id,
+                             detail::ThermoStateStage{particles.rho, particles.eint, particles.part_id,
                                                       particles.temperature, particles.void_fraction, part_eos_,
                                                       config_.eos});
     }
@@ -491,7 +491,7 @@ class SpatialSolver {
         detail::checkPartIds(particles.part_id, particles.n_owned(), config_.part_eos.size());
 
         Kokkos::parallel_for("sphiros::SpatialSolver::h_and_eos", n_owned,
-                             detail::SmoothingLengthAndEOS<D>{particles.mass, particles.rho, particles.u,
+                             detail::SmoothingLengthAndEOS<D>{particles.mass, particles.rho, particles.eint,
                                                               particles.part_id, particles.h, particles.p, particles.c,
                                                               part_eos_, config_.eos, config_.eta});
 
@@ -514,7 +514,7 @@ class SpatialSolver {
             Kokkos::parallel_for("sphiros::SpatialSolver::finish_pass_a", n_owned,
                                  detail::FinishPassA<D, Disc, Gradient>{particles.mass, particles.rho, particles.h,
                                                                         particles.p, particles.omega, particles.drhodt,
-                                                                        particles.dudt, vsig_, particles.dvdt,
+                                                                        particles.deintdt, vsig_, particles.dvdt,
                                                                         particles.grad_v});
         }
         ghosts_.haloPointTwo(particles);
@@ -523,7 +523,7 @@ class SpatialSolver {
             const ProfilingRegion stress("sphiros::SpatialSolver::computeRates::stress");
             using Stage7 = detail::MaterialStress<D>;
             const Stage7 stage7{particles.rho, particles.p, particles.part_id, particles.grad_v,
-                                part_model_, config_.material_models, particles.sigma_dev, particles.dudt};
+                                part_model_, config_.material_models, particles.sigma_dev, particles.deintdt};
             const int n_total = static_cast<int>(particles.size());
             Kokkos::parallel_for("sphiros::SpatialSolver::stress_owned",
                                  Kokkos::RangePolicy<typename Stage7::Owned>(0, n_owned), stage7);
@@ -534,9 +534,9 @@ class SpatialSolver {
         {
             const ProfilingRegion pass_b("sphiros::SpatialSolver::computeRates::pass_b");
             search_.forEachPair(detail::PassB<D, Kernel, Disc, Gradient>{
-                Kernel{}, particles.mass, particles.rho, particles.h, particles.p, particles.c, particles.u,
+                Kernel{}, particles.mass, particles.rho, particles.h, particles.p, particles.c, particles.eint,
                 particles.omega, particles.v, particles.part_id, part_model_, config_.material_models,
-                config_.dissipation, particles.dvdt, particles.dudt, particles.drhodt, vsig_, particles.sigma_dev});
+                config_.dissipation, particles.dvdt, particles.deintdt, particles.drhodt, vsig_, particles.sigma_dev});
         }
 
         const ProfilingRegion dt_bounds("sphiros::SpatialSolver::computeRates::dt_bounds");

@@ -25,14 +25,14 @@ struct Stats {
     Real min_h_over_vsig;
 };
 
-/// Constant rates a (ρ), b (u), g (v); h is set to ρ at each evaluation, standing in for the derived
+/// Constant rates a (ρ), b (eint), g (v); h is set to ρ at each evaluation, standing in for the derived
 /// fields. The k-th evaluation reports min h/v_sig = 0.1 (k + 1).
 struct ConstantRates {
     static constexpr Real a = 0.7, b = -1.3, g = 2.5;
     int evaluations = 0;
     Stats computeRates(Particles<1>& p) {
         Kokkos::deep_copy(p.drhodt, a);
-        Kokkos::deep_copy(p.dudt, b);
+        Kokkos::deep_copy(p.deintdt, b);
         Kokkos::deep_copy(p.dvdt, g);
         Kokkos::deep_copy(p.h, p.rho);
         return {0.1 * (++evaluations)};
@@ -48,7 +48,7 @@ Particles<1> oneParticle() {
     Kokkos::deep_copy(p.x, kX0);
     Kokkos::deep_copy(p.v, kV0);
     Kokkos::deep_copy(p.rho, kRho0);
-    Kokkos::deep_copy(p.u, kU0);
+    Kokkos::deep_copy(p.eint, kU0);
     return p;
 }
 
@@ -119,23 +119,23 @@ TEST(TimeLoop, WithCflEachDtFollowsTheLatestEstimate) {
 }
 
 // Constant rates: at every tⁿ the observers see x = x₀ + v₀t + gt²/2, v = v₀ + gt, ρ = ρ₀ + at,
-// u = u₀ + bt, the rates of that evaluation and h computed from that ρ.
+// eint = eint₀ + bt, the rates of that evaluation and h computed from that ρ.
 TEST(TimeLoop, ObserversSeeEveryFieldAtTheSameTime) {
     Particles<1> p = oneParticle();
     ConstantRates solver;
     int seen = 0;
     const std::vector<sphiros::Observer<1>> observers = {[&](const Particles<1>& q, const Clock& c) {
-        const Real t = c.time;
-        const auto x = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.x);
-        const auto v = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.v);
-        const auto r = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.rho);
-        const auto u = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.u);
-        const auto h = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.h);
-        const auto a = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.dvdt);
+        const Real t    = c.time;
+        const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.x);
+        const auto v    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.v);
+        const auto r    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.rho);
+        const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.eint);
+        const auto h    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.h);
+        const auto a    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.dvdt);
         EXPECT_NEAR(x(0, 0), kX0 + kV0 * t + 0.5 * ConstantRates::g * t * t, 1e-14) << t;
         EXPECT_NEAR(v(0, 0), kV0 + ConstantRates::g * t, 1e-14) << t;
         EXPECT_NEAR(r(0), kRho0 + ConstantRates::a * t, 1e-14) << t;
-        EXPECT_NEAR(u(0), kU0 + ConstantRates::b * t, 1e-14) << t;
+        EXPECT_NEAR(eint(0), kU0 + ConstantRates::b * t, 1e-14) << t;
         EXPECT_EQ(h(0), r(0)) << t;
         EXPECT_EQ(a(0, 0), ConstantRates::g);
         ++seen;
@@ -149,18 +149,18 @@ TEST(TimeLoop, ObserversSeeEveryFieldAtTheSameTime) {
 
 // ---- Restart ---------------------------------------------------------------------
 
-/// Rates that depend on the state (ρ' = −ρ, u' = ρ, v' = −x), and a CFL bound that does too, so a
+/// Rates that depend on the state (ρ' = −ρ, eint' = ρ, v' = −x), and a CFL bound that does too, so a
 /// resume that evaluated again or chose dt from anything but the saved bound would drift.
 struct StateRates {
     int evaluations = 0;
     Stats computeRates(Particles<1>& p) {
         ++evaluations;
-        const auto rho = p.rho, drhodt = p.drhodt, dudt = p.dudt;
+        const auto rho = p.rho, drhodt = p.drhodt, deintdt = p.deintdt;
         const auto x = p.x, dvdt = p.dvdt;
         Kokkos::parallel_for(
             "test::StateRates", p.n_owned(), KOKKOS_LAMBDA(const int i) {
                 drhodt(i)  = -rho(i);
-                dudt(i)    = rho(i);
+                deintdt(i) = rho(i);
                 dvdt(i, 0) = -x(i, 0);
             });
         auto h = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);

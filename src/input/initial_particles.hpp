@@ -101,11 +101,11 @@ Particles<D> buildParticles(const SimulationInput& in, const PointCloud* file) {
 
     std::size_t n = 0;
     for (const auto& r : in.lattice) n += detail::latticeCount(r);
-    const PointCloud::Array *part_ids = nullptr, *rho = nullptr, *u = nullptr, *v = nullptr;
+    const PointCloud::Array *part_ids = nullptr, *rho = nullptr, *eint = nullptr, *v = nullptr;
     if (file) {
         part_ids = array(in.file_source->part_field, 1, true);
         rho      = array("rho", 1, true);
-        u        = array("u", 1, true);
+        eint     = array("eint", 1, true);
         v        = array("v", 3, false);
         n += file->size();
     }
@@ -117,7 +117,7 @@ Particles<D> buildParticles(const SimulationInput& in, const PointCloud* file) {
     auto x    = Kokkos::create_mirror(particles.x);
     auto vel  = Kokkos::create_mirror(particles.v);
     auto dens = Kokkos::create_mirror(particles.rho);
-    auto ener = Kokkos::create_mirror(particles.u);
+    auto ener = Kokkos::create_mirror(particles.eint);
 
     std::size_t i = 0;
     for (const auto& r : in.lattice) {
@@ -135,7 +135,7 @@ Particles<D> buildParticles(const SimulationInput& in, const PointCloud* file) {
             mass(i) = r.rho * volume;
             part(i) = r.part_id;
             dens(i) = r.rho;
-            ener(i) = r.u;
+            ener(i) = r.eint;
         }
     }
 
@@ -154,7 +154,7 @@ Particles<D> buildParticles(const SimulationInput& in, const PointCloud* file) {
                 throw InputError(where + "coordinate " + std::to_string(k) + at + " is not 0 in a " +
                                  std::to_string(D) + "D simulation");
         if (!(rho->values[j] > 0)) throw InputError(where + "rho" + at + " is not positive");
-        if (!std::isfinite(u->values[j])) throw InputError(where + "u" + at + " is not finite");
+        if (!std::isfinite(eint->values[j])) throw InputError(where + "eint" + at + " is not finite");
         for (int k = D; v && k < v->components; ++k)
             if (v->values[static_cast<std::size_t>(v->components) * j + k] != 0)
                 throw InputError(where + "v component " + std::to_string(k) + at + " is not 0 in a " +
@@ -166,7 +166,7 @@ Particles<D> buildParticles(const SimulationInput& in, const PointCloud* file) {
         mass(i) = mapped->second.mass;
         part(i) = mapped->second.part_id;
         dens(i) = rho->values[j];
-        ener(i) = u->values[j];
+        ener(i) = eint->values[j];
     }
 
     Kokkos::deep_copy(particles.mass, mass);
@@ -174,7 +174,7 @@ Particles<D> buildParticles(const SimulationInput& in, const PointCloud* file) {
     Kokkos::deep_copy(particles.x, x);
     Kokkos::deep_copy(particles.v, vel);
     Kokkos::deep_copy(particles.rho, dens);
-    Kokkos::deep_copy(particles.u, ener);
+    Kokkos::deep_copy(particles.eint, ener);
     particles.assignGlobalIds(0);
     return particles;
 }

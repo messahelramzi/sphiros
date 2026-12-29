@@ -99,7 +99,7 @@ def test_report(work):
     for name, discretisation in RUNS:
         case = CASES[name]
         results = ladder(case, work, discretisation)
-        lines += [f"## {label(name, discretisation)}", "", "| n | Particles | ρ | v | p | u | max abs v_y / max abs v_x |", "|---|---|---|---|---|---|---|"]
+        lines += [f"## {label(name, discretisation)}", "", "| n | Particles | ρ | v | p | eint | max abs v_y / max abs v_x |", "|---|---|---|---|---|---|---|"]
         for n in sorted(results):
             state, r = results[n]
             planar = np.max(np.abs(state["vel"][:, 1])) / np.max(np.abs(state["vel"][:, 0]))

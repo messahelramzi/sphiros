@@ -7,7 +7,7 @@ the Navier–Stokes equations for viscous flows (:doc:`viscous`).
 
 Every case runs on a resolution ladder, and these gates hold in CI:
 
-* the L1 error of ρ, v, p and u is measured at the final time on every rung;
+* the L1 error of ρ, v, p and eint is measured at the final time on every rung;
 * the observed **order of convergence** of ρ and p is at least 0.5 (a shock-capturing scheme is
   first order at best at discontinuities, and SPH contacts converge slowly);
 * no L1 grows more than 5 % above the stored values, ``tests/validation/baseline_1d.json``,
@@ -15,8 +15,8 @@ Every case runs on a resolution ladder, and these gates hold in CI:
 
 The viscous cases gate the velocity instead (:doc:`viscous`).
 
-The cases run with each of the three discretisations (:ref:`validation-discretisations`); the
-figures show the default, ``number_density``.
+The cases run with each of the three schemes (:ref:`validation-discretisations`); the figures
+show the default, the number density scheme.
 
 The tables and convergence plots in this chapter are generated from those stored values when the
 documentation is built, so they are the numbers CI enforces. The profile figures come from the runs

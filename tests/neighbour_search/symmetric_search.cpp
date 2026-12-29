@@ -89,9 +89,9 @@ Particles<D> scattered(std::size_t n, std::size_t n_owned, Real h0, unsigned see
     auto x = Kokkos::create_mirror(p.x);
     auto h = Kokkos::create_mirror(p.h);
     std::mt19937 gen(seed);
-    std::uniform_real_distribution<Real> u(0.0, 1.0);
+    std::uniform_real_distribution<Real> eint(0.0, 1.0);
     for (std::size_t i = 0; i < n; ++i) {
-        for (int k = 0; k < D; ++k) x(i, k) = u(gen);
+        for (int k = 0; k < D; ++k) x(i, k) = eint(gen);
         h(i) = x(i, 0) < 0.5 ? h0 : 3 * h0;
     }
     Kokkos::deep_copy(p.x, x);

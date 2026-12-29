@@ -87,9 +87,10 @@ def run(case, refinement, work, **options):
         g = f["VTKHDF"]
         order = np.argsort(g["PointData/global_id"][:])
         state = {"points": g["Points"][:][order], "time": float(g["FieldData/TimeValue"][0])}
-        for name in ("rho", "p", "u", "mass"):
-            if name in g["PointData"]:
-                state[name] = g["PointData"][name][:][order]
+        # The output's arrays under the harness's names: the internal energy eint is its u.
+        for name, array in (("rho", "rho"), ("p", "p"), ("u", "eint"), ("mass", "mass")):
+            if array in g["PointData"]:
+                state[name] = g["PointData"][array][:][order]
         state["vel"] = g["PointData/v"][:][order]
     state["x"], state["v"] = state["points"][:, 0], state["vel"][:, 0]
     return state

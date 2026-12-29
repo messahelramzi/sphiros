@@ -29,7 +29,7 @@ for f in files:
         g = h["VTKHDF"]
         assert g["NumberOfPoints"].shape[0] == ranks, f["name"]
         pd = g["PointData"]
-        m, u, v, x, rho = pd["mass"][:], pd["u"][:], pd["v"][:], g["Points"][:], pd["rho"][:]
+        m, u, v, x, rho = pd["mass"][:], pd["eint"][:], pd["v"][:], g["Points"][:], pd["rho"][:]
         assert m.size == 10000, (f["name"], m.size)
         energy = float(np.sum(m * (u + 0.5 * np.sum(v**2, axis=1))))
         assert abs(energy - (0.25 + cold)) < 1e-3 * 0.25, (f["time"], energy)

@@ -37,7 +37,7 @@ constexpr Discretisation kND = Discretisation::number_density;
 
 struct Seed {
     std::vector<Real> x;
-    Real m, rho, u;
+    Real m, rho, eint;
     int part;
 };
 
@@ -57,22 +57,22 @@ template <int D>
 Particles<D> makeParticles(const std::vector<Seed>& seeds) {
     Particles<D> p(seeds.size(), {});
     p.setCounts(seeds.size(), 0);
-    auto x = Kokkos::create_mirror_view(p.x);
-    auto m = Kokkos::create_mirror_view(p.mass);
-    auto r = Kokkos::create_mirror_view(p.rho);
-    auto u = Kokkos::create_mirror_view(p.u);
-    auto q = Kokkos::create_mirror_view(p.part_id);
+    auto x    = Kokkos::create_mirror_view(p.x);
+    auto m    = Kokkos::create_mirror_view(p.mass);
+    auto r    = Kokkos::create_mirror_view(p.rho);
+    auto eint = Kokkos::create_mirror_view(p.eint);
+    auto q    = Kokkos::create_mirror_view(p.part_id);
     for (std::size_t i = 0; i < seeds.size(); ++i) {
         for (int k = 0; k < D; ++k) x(i, k) = seeds[i].x[k];
-        m(i) = seeds[i].m;
-        r(i) = seeds[i].rho;
-        u(i) = seeds[i].u;
-        q(i) = seeds[i].part;
+        m(i)    = seeds[i].m;
+        r(i)    = seeds[i].rho;
+        eint(i) = seeds[i].eint;
+        q(i)    = seeds[i].part;
     }
     Kokkos::deep_copy(p.x, x);
     Kokkos::deep_copy(p.mass, m);
     Kokkos::deep_copy(p.rho, r);
-    Kokkos::deep_copy(p.u, u);
+    Kokkos::deep_copy(p.eint, eint);
     Kokkos::deep_copy(p.part_id, q);
     return p;
 }
@@ -204,33 +204,33 @@ TEST(DensityInitialiser, ThePressureIsKeptAndTheEnergyRecomputed) {
     const std::vector<Seed> seeds = tube();
     Particles<1> p                = makeParticles<1>(seeds);
     sphiros::initialiseDensity<1, Gaussian, kND>(p, gas<1>(tubePlanes()), DensitySummation{});
-    const std::vector<Real> rho = host(p.rho, 40), u = host(p.u, 40);
+    const std::vector<Real> rho = host(p.rho, 40), eint = host(p.eint, 40);
     bool changed = false;
     for (std::size_t i = 0; i < seeds.size(); ++i) {
-        const Real p0 = (kGamma - 1) * seeds[i].rho * seeds[i].u;
-        EXPECT_NEAR((kGamma - 1) * rho[i] * u[i], p0, 1e-13 * p0) << i;
-        changed |= std::abs(u[i] - seeds[i].u) > 1e-6;
+        const Real p0 = (kGamma - 1) * seeds[i].rho * seeds[i].eint;
+        EXPECT_NEAR((kGamma - 1) * rho[i] * eint[i], p0, 1e-13 * p0) << i;
+        changed |= std::abs(eint[i] - seeds[i].eint) > 1e-6;
     }
-    EXPECT_TRUE(changed) << "the interface Particles' ρ, hence u, must change";
+    EXPECT_TRUE(changed) << "the interface Particles' ρ, hence eint, must change";
 }
 
 TEST(DensityInitialiser, ABarotropicPartKeepsItsEnergyAndAnIdealGasPartItsPressure) {
-    // Part 0 is Tait water, whose p does not depend on u: its u stays as given while ρ changes. Part 1
+    // Part 0 is Tait water, whose p does not depend on eint: its eint stays as given while ρ changes. Part 1
     // is still the ideal gas, whose p is kept.
     const std::vector<Seed> seeds = tube();
     Particles<1> p                = makeParticles<1>(seeds);
     auto cfg                      = gas<1>(tubePlanes());
     cfg.part_eos[0]               = cfg.eos.add(sphiros::Tait({1.0, 3.31e9, 7.15, 1.0e6, 0.0}));
     sphiros::initialiseDensity<1, Gaussian, kND>(p, cfg, DensitySummation{});
-    const std::vector<Real> rho = host(p.rho, 40), u = host(p.u, 40);
+    const std::vector<Real> rho = host(p.rho, 40), eint = host(p.eint, 40);
     bool rho_changed = false;
     for (std::size_t i = 0; i < seeds.size(); ++i) {
         if (seeds[i].part == 0) {
-            EXPECT_EQ(u[i], seeds[i].u) << i;
+            EXPECT_EQ(eint[i], seeds[i].eint) << i;
             rho_changed |= std::abs(rho[i] - seeds[i].rho) > 1e-6 * seeds[i].rho;
         } else {
-            const Real p0 = (kGamma - 1) * seeds[i].rho * seeds[i].u;
-            EXPECT_NEAR((kGamma - 1) * rho[i] * u[i], p0, 1e-13 * p0) << i;
+            const Real p0 = (kGamma - 1) * seeds[i].rho * seeds[i].eint;
+            EXPECT_NEAR((kGamma - 1) * rho[i] * eint[i], p0, 1e-13 * p0) << i;
         }
     }
     EXPECT_TRUE(rho_changed) << "the Tait Part's ρ must change, or the test shows nothing";

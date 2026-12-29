@@ -57,7 +57,7 @@ def test_water_air_matches_the_reference_exact_profile():
     assert pr[0] == pytest.approx(1.4191e7, rel=5e-5) and pr[1] == pytest.approx(1.0e5)
     _, _, p_tail, _ = sample(water, air, x0, t, [0.390792 + 1e-6, 0.390792 - 1e-3])
     assert p_tail[0] == pytest.approx(1.4191e7, rel=5e-5) and p_tail[1] > 1.4191e7
-    # Each side keeps its own EOS: u = (p + γ p∞) / ((γ − 1) ρ).
+    # Each side keeps its own EOS: eint = (p + γ p∞) / ((γ − 1) ρ).
     assert e[0] == pytest.approx((pr[0]) / (0.4 * rho[0]))
 
 

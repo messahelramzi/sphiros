@@ -39,17 +39,17 @@ constexpr bool hasThermoState() {
 template <class Impl>
 struct EOSBase {
     /// (p, c) from density and specific internal energy.
-    KOKKOS_FUNCTION PressureSound eval(Real rho, Real u) const { return impl().evalImpl(rho, u); }
+    KOKKOS_FUNCTION PressureSound eval(Real rho, Real eint) const { return impl().evalImpl(rho, eint); }
     /// Specific internal energy that gives pressure p at density rho (the density initialiser). Where p
-    /// does not depend on the energy (a barotropic EOS, a JWL burn fraction of 0), the current energy u
+    /// does not depend on the energy (a barotropic EOS, a JWL burn fraction of 0), the current energy eint
     /// is returned unchanged.
-    KOKKOS_FUNCTION Real energyFromPressure(Real rho, Real p, Real u) const {
-        return impl().energyFromPressureImpl(rho, p, u);
+    KOKKOS_FUNCTION Real energyFromPressure(Real rho, Real p, Real eint) const {
+        return impl().energyFromPressureImpl(rho, p, eint);
     }
-    /// T and α at (ρ, u), from thermoStateImpl where the type defines it, else {0, 0}.
-    KOKKOS_FUNCTION ThermoState thermoState(Real rho, Real u) const {
-        if constexpr (requires(const Impl& e) { e.thermoStateImpl(rho, u); })
-            return impl().thermoStateImpl(rho, u);
+    /// T and α at (ρ, eint), from thermoStateImpl where the type defines it, else {0, 0}.
+    KOKKOS_FUNCTION ThermoState thermoState(Real rho, Real eint) const {
+        if constexpr (requires(const Impl& e) { e.thermoStateImpl(rho, eint); })
+            return impl().thermoStateImpl(rho, eint);
         else
             return {Real(0), Real(0)};
     }
@@ -62,9 +62,9 @@ struct EOSBase {
 /// Requirements on every entry of the EOS type list (DEV-02, DEV-04). The Impl methods are
 /// checked directly: a base forwarder's declared return type would satisfy a requires-expression alone.
 template <class T>
-concept EOSType = ExtensionType<T, EOSBase> && requires(const T& eos, Real rho, Real u, Real p) {
-    { eos.evalImpl(rho, u) } -> std::same_as<PressureSound>;
-    { eos.energyFromPressureImpl(rho, p, u) } -> std::same_as<Real>;
+concept EOSType = ExtensionType<T, EOSBase> && requires(const T& eos, Real rho, Real eint, Real p) {
+    { eos.evalImpl(rho, eint) } -> std::same_as<PressureSound>;
+    { eos.energyFromPressureImpl(rho, p, eint) } -> std::same_as<Real>;
 };
 
 }  // namespace sphiros

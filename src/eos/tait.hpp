@@ -32,12 +32,12 @@ struct Tait : EOSBase<Tait> {
         : rho0(values[0]), B(values[1]), gamma(values[2]), A(values[3]), pcutoff(values[4]) {}
 
     /// Pressure and speed of sound at density rho; the internal energy is not used.
-    KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real /*u*/) const {
+    KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real /*eint*/) const {
         const Real stiff = B * Kokkos::pow(rho / rho0, gamma);
         return {Kokkos::max(stiff - B + A, pcutoff), Kokkos::sqrt(gamma * stiff / rho)};
     }
-    /// p does not depend on the energy: the current energy u is kept.
-    KOKKOS_FUNCTION Real energyFromPressureImpl(Real /*rho*/, Real /*p*/, Real u) const { return u; }
+    /// p does not depend on the energy: the current energy eint is kept.
+    KOKKOS_FUNCTION Real energyFromPressureImpl(Real /*rho*/, Real /*p*/, Real eint) const { return eint; }
 };
 
 static_assert(EOSType<Tait>);

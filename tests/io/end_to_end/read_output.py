@@ -26,7 +26,7 @@ for name, t in zip(names, times):
         assert list(g["NumberOfPoints"][:]) == [n]
         assert g["FieldData/TimeValue"][0] == t
         assert g["Points"].shape == (n, 3), g["Points"].shape
-        for field, shape in {"rho": (n,), "p": (n,), "u": (n,), "h": (n,), "v": (n, 3),
+        for field, shape in {"rho": (n,), "p": (n,), "eint": (n,), "h": (n,), "v": (n, 3),
                              "global_id": (n,), "part_id": (n,), "rank": (n,)}.items():
             assert g["PointData"][field].shape == shape, (name, field, g["PointData"][field].shape)
         assert np.all(g["Types"][:] == 1)
@@ -36,7 +36,7 @@ for name, t in zip(names, times):
         assert np.array_equal(np.sort(g["PointData/global_id"][:]), np.arange(n))
         assert np.all(g["PointData/rank"][:] == 0)  # one piece, written by rank 0
         pd = g["PointData"]
-        rho, u, p, h, part = (pd[k][:] for k in ("rho", "u", "p", "h", "part_id"))
+        rho, u, p, h, part = (pd[k][:] for k in ("rho", "eint", "p", "h", "part_id"))
         mass = np.where(part == 0, 0.025, 0.125 * 0.05)  # constant per Part: rho * spacing
         assert np.all(np.isfinite(g["Points"][:])) and np.all(np.isfinite(pd["v"][:]))
         assert np.allclose(p, 0.4 * rho * u, rtol=1e-12), (name, p - 0.4 * rho * u)  # ideal gas, gamma 1.4
@@ -46,7 +46,7 @@ with h5py.File(out / names[0], "r") as f:
     g = f["VTKHDF"]
     order = np.argsort(g["PointData/global_id"][:])  # compare by global id, never by array order
     x = g["Points"][:][order]
-    rho, u, p = (g["PointData"][k][:][order] for k in ("rho", "u", "p"))
+    rho, u, p = (g["PointData"][k][:][order] for k in ("rho", "eint", "p"))
     v, part = g["PointData/v"][:][order], g["PointData/part_id"][:][order]
     left = part == 0
     assert left.sum() == 20 and (~left).sum() == 10

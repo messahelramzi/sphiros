@@ -56,7 +56,7 @@ The validation cases (:doc:`../validation/index`) are generated per resolution b
 directory under ``build/tests/validation/runs_1d`` and ``runs_2d`` holds its ``input.yaml``, its log
 and its output: for instance ``runs_2d/sedov_2d_10000/input.yaml``, the 2D Sedov–Taylor blast at
 100 × 100 Particles, which shows a multi-region lattice, a disabled density diffusion and mirror
-symmetry planes (the hot corner's u = (E/4)/(4 m) = 625):
+symmetry planes (the hot corner's ``eint`` = (E/4)/(4 m) = 625):
 
 .. code-block:: yaml
 
@@ -66,12 +66,12 @@ symmetry planes (the hot corner's u = (E/4)/(4 m) = 625):
    parts:            [ {name: gas, eos: gas, material_model: inviscid} ]
    particles:
      lattice:
-       - {part: gas, box: [[0.0, 0.0], [0.02, 0.02]], spacing: 0.01, state: {rho: 1.0, u: 625.0}}
-       - {part: gas, box: [[0.02, 0.0], [1.0, 0.02]], spacing: 0.01, state: {rho: 1.0, u: 2.5000000000000008e-05}}
-       - {part: gas, box: [[0.0, 0.02], [1.0, 1.0]], spacing: 0.01, state: {rho: 1.0, u: 2.5000000000000008e-05}}
+       - {part: gas, box: [[0.0, 0.0], [0.02, 0.02]], spacing: 0.01, state: {rho: 1.0, eint: 625.0}}
+       - {part: gas, box: [[0.02, 0.0], [1.0, 0.02]], spacing: 0.01, state: {rho: 1.0, eint: 2.5000000000000008e-05}}
+       - {part: gas, box: [[0.0, 0.02], [1.0, 1.0]], spacing: 0.01, state: {rho: 1.0, eint: 2.5000000000000008e-05}}
    solver:           {discretisation: number_density, kernel: {type: gaussian, eta: 1.2}, dissipation: {alpha_rho: 0.0}}
    time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 0.25}
    boundaries:
      mirror_planes:  [ {point: [0.0, 0.0], normal: [-1.0, 0.0], type: slip}, {point: [1.0, 0.0], normal: [1.0, 0.0], type: slip},
                        {point: [0.0, 0.0], normal: [0.0, -1.0], type: slip}, {point: [0.0, 1.0], normal: [0.0, 1.0], type: slip} ]
-   output:           {prefix: out/run, every: {time: 0.25}, fields: [rho, p, u, v, mass]}
+   output:           {prefix: out/run, every: {time: 0.25}, fields: [rho, p, eint, v, mass]}

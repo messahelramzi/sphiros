@@ -5,7 +5,7 @@ The leapfrog
 ------------
 
 SPHIROS integrates with the leapfrog of Liu's SPH code, generalised to a variable time step. With
-f standing for ρ, u and v, :math:`\Delta t_{n-1}` the previous step and :math:`\Delta t_n` this one,
+f standing for ρ, eint and v, :math:`\Delta t_{n-1}` the previous step and :math:`\Delta t_n` this one,
 each step is:
 
 1. **Predict** the state at :math:`t^n` from the half step:
@@ -52,7 +52,7 @@ Each evaluation runs these stages:
 == =============================================== ==============================================
 1  h from ρ                                        every owned Particle
 2  the EOS: p and c                                every owned Particle, each by its Part's EOS
-3  ghost refresh: the MPI halo, the periodic       the ghosts get m, x, v, ρ, u, h, p, c; the
+3  ghost refresh: the MPI halo, the periodic       the ghosts get m, x, v, ρ, eint, h, p, c; the
    images, then the mirror ghosts                  owned positions wrap into the periodic ranges
 4  build the neighbour search                      over owned and ghost Particles
 5  pass A over the pairs                           Ω's sum, the continuity rate (and ∇v)

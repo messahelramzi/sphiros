@@ -31,19 +31,19 @@ using sphiros::Real;
 constexpr sphiros::Discretisation kNumberDensity = sphiros::Discretisation::number_density;
 using Solver = sphiros::SpatialSolver<1, sphiros::Gaussian, kNumberDensity>;
 
-constexpr int kFields = 5;  // x, v, rho, p, u
+constexpr int kFields = 5;  // x, v, rho, p, eint
 
 /// The Owned Particles' fields, indexed by global id, gathered on rank 0 of comm.
 std::vector<std::vector<Real>> gatherByGlobalId(const sphiros::Particles<1>& p, std::size_t total, MPI_Comm comm) {
-    const auto x   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
-    const auto v   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
-    const auto rho = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
-    const auto pr  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.p);
-    const auto u   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.u);
-    const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
+    const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
+    const auto v    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
+    const auto rho  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
+    const auto pr   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.p);
+    const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
+    const auto gid  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
     std::vector<Real> mine;
     for (std::size_t k = 0; k < p.n_owned(); ++k)
-        mine.insert(mine.end(), {static_cast<Real>(gid(k)), x(k, 0), v(k, 0), rho(k), pr(k), u(k)});
+        mine.insert(mine.end(), {static_cast<Real>(gid(k)), x(k, 0), v(k, 0), rho(k), pr(k), eint(k)});
     int rank = 0, size = 1;
     MPI_Comm_rank(comm, &rank);
     MPI_Comm_size(comm, &size);
@@ -92,7 +92,7 @@ TEST(Ranks, MatchesTheSingleRankRunToRoundOff) {
     if (rank != 0) return;
 
     EXPECT_EQ(clock.step, reference_steps);
-    const char* names[kFields] = {"x", "v", "rho", "p", "u"};
+    const char* names[kFields] = {"x", "v", "rho", "p", "eint"};
     for (int f = 0; f < kFields; ++f) {
         Real scale = 0;  // the field's magnitude in the tube
         for (std::size_t g = 0; g < total_all; ++g) scale = std::max(scale, std::abs(reference[g][f]));
@@ -147,14 +147,14 @@ TEST(SodRanks, TheDensitySummationMatchesTheSingleRankOne) {
     EXPECT_EQ(iterations, reference_iterations);
     const auto result = gatherByGlobalId(particles, total_all, MPI_COMM_WORLD);
     if (rank != 0) return;
-    Real worst_rho = 0, worst_u = 0;
+    Real worst_rho = 0, worst_eint = 0;
     for (std::size_t g = 0; g < total_all; ++g) {
-        worst_rho = std::max(worst_rho, std::abs(result[g][2] - reference[g][2]));
-        worst_u   = std::max(worst_u, std::abs(result[g][4] - reference[g][4]) / 2.5);
+        worst_rho  = std::max(worst_rho, std::abs(result[g][2] - reference[g][2]));
+        worst_eint = std::max(worst_eint, std::abs(result[g][4] - reference[g][4]) / 2.5);
     }
-    std::printf("Density summation on %d ranks vs 1: max |drho| = %.3e, |du| = %.3e\n", size, worst_rho, worst_u);
+    std::printf("Density summation on %d ranks vs 1: max |drho| = %.3e, |deint| = %.3e\n", size, worst_rho, worst_eint);
     EXPECT_LT(worst_rho, 1e-10);
-    EXPECT_LT(worst_u, 1e-10);
+    EXPECT_LT(worst_eint, 1e-10);
     // The summation changed ρ near the contact (else the comparison would be empty).
     EXPECT_GT(std::abs(reference[399][2] - 1.0), 1e-3);
 }

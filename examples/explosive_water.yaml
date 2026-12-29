@@ -1,7 +1,7 @@
 # 1D explosive against water (validation case 05), in g, cm and s: pressures
 # in dyn/cm² (1 Mbar = 1e12 dyn/cm²), energies in erg/g.
-# Left, 0 to 200 cm: TNT detonation products (JWL), ρ = 1.63 at u = 4.2181595e10, so p = 7.775e10.
-# Right, 200 to 400 cm: water (Tait) at rest, ρ = 1, p = A = 1e6; Tait is barotropic, so u is not used
+# Left, 0 to 200 cm: TNT detonation products (JWL), ρ = 1.63 at eint = 4.2181595e10, so p = 7.775e10.
+# Right, 200 to 400 cm: water (Tait) at rest, ρ = 1, p = A = 1e6; Tait is barotropic, so eint is not used
 # by the EOS (it still evolves). Equal spacing, so the masses jump 1.63:1 at the interface.
 simulation:       {name: explosive_water, dimension: 1, units: "g-cm-s"}
 eos:              [ {name: tnt, type: JWL, rho0: 1.63, A: 5.484e12, B: 9.375e10, R1: 4.94, R2: 1.21, omega: 0.28},
@@ -11,8 +11,8 @@ parts:            [ {name: explosive, eos: tnt,   material_model: inviscid},
                     {name: water,     eos: water, material_model: inviscid} ]
 particles:
   lattice:
-    - {part: explosive, box: [[0.0], [200.0]],   spacing: 1.0, state: {rho: 1.63, u: 4.2181595e10, v: [0.0]}}
-    - {part: water,     box: [[200.0], [400.0]], spacing: 1.0, state: {rho: 1.0,  u: 0.0,          v: [0.0]}}
+    - {part: explosive, box: [[0.0], [200.0]],   spacing: 1.0, state: {rho: 1.63, eint: 4.2181595e10, v: [0.0]}}
+    - {part: water,     box: [[200.0], [400.0]], spacing: 1.0, state: {rho: 1.0,  eint: 0.0,          v: [0.0]}}
 solver:
   formulation:     compressible
   discretisation:  number_density
@@ -22,4 +22,4 @@ solver:
 time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 4.0e-4}
 boundaries:
   mirror_planes:  [ {point: [0.0], normal: [-1.0], type: slip}, {point: [400.0], normal: [1.0], type: slip} ]
-output:           {prefix: out/explosive_water, every: {time: 5.0e-5}, fields: [rho, p, u, v, h]}
+output:           {prefix: out/explosive_water, every: {time: 5.0e-5}, fields: [rho, p, eint, v, h]}

@@ -62,7 +62,7 @@ SpatialSolverConfig<D> twoGases() {
 template <int D>
 struct Seed {
     Vec<D> x, v;
-    Real m, rho, u;
+    Real m, rho, eint;
     int part = 0;
 };
 
@@ -71,27 +71,27 @@ Particles<D> makeParticles(const std::vector<Seed<D>>& seeds, const sphiros::Par
     const std::size_t n = seeds.size();
     Particles<D> p(n, options);
     p.setCounts(n, 0);
-    auto x   = Kokkos::create_mirror_view(p.x);
-    auto v   = Kokkos::create_mirror_view(p.v);
-    auto m   = Kokkos::create_mirror_view(p.mass);
-    auto rho = Kokkos::create_mirror_view(p.rho);
-    auto u   = Kokkos::create_mirror_view(p.u);
-    auto pid = Kokkos::create_mirror_view(p.part_id);
+    auto x    = Kokkos::create_mirror_view(p.x);
+    auto v    = Kokkos::create_mirror_view(p.v);
+    auto m    = Kokkos::create_mirror_view(p.mass);
+    auto rho  = Kokkos::create_mirror_view(p.rho);
+    auto eint = Kokkos::create_mirror_view(p.eint);
+    auto pid  = Kokkos::create_mirror_view(p.part_id);
     for (std::size_t i = 0; i < n; ++i) {
         for (int k = 0; k < D; ++k) {
             x(i, k) = seeds[i].x[k];
             v(i, k) = seeds[i].v[k];
         }
-        m(i)   = seeds[i].m;
-        rho(i) = seeds[i].rho;
-        u(i)   = seeds[i].u;
-        pid(i) = seeds[i].part;
+        m(i)    = seeds[i].m;
+        rho(i)  = seeds[i].rho;
+        eint(i) = seeds[i].eint;
+        pid(i)  = seeds[i].part;
     }
     Kokkos::deep_copy(p.x, x);
     Kokkos::deep_copy(p.v, v);
     Kokkos::deep_copy(p.mass, m);
     Kokkos::deep_copy(p.rho, rho);
-    Kokkos::deep_copy(p.u, u);
+    Kokkos::deep_copy(p.eint, eint);
     Kokkos::deep_copy(p.part_id, pid);
     return p;
 }
@@ -99,21 +99,21 @@ Particles<D> makeParticles(const std::vector<Seed<D>>& seeds, const sphiros::Par
 /// The Owned Particles' rates on the host.
 template <int D>
 struct Rates {
-    std::vector<Real> drhodt, dudt, h, omega;
+    std::vector<Real> drhodt, deintdt, h, omega;
     std::vector<Vec<D>> dvdt;
 };
 
 template <int D>
 Rates<D> ratesOf(const Particles<D>& p) {
-    const auto drho = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.drhodt);
-    const auto du   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.dudt);
-    const auto dv   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.dvdt);
-    const auto h    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.h);
-    const auto om   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.omega);
+    const auto drho  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.drhodt);
+    const auto deint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.deintdt);
+    const auto dv    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.dvdt);
+    const auto h     = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.h);
+    const auto om    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.omega);
     Rates<D> r;
     for (std::size_t i = 0; i < p.n_owned(); ++i) {
         r.drhodt.push_back(drho(i));
-        r.dudt.push_back(du(i));
+        r.deintdt.push_back(deint(i));
         r.h.push_back(h(i));
         r.omega.push_back(om(i));
         Vec<D> a;
@@ -124,14 +124,14 @@ Rates<D> ratesOf(const Particles<D>& p) {
 }
 
 // ---- Two Particles: values from tests/spatial_solvers/two_particles.py --------------------------------
-// Cubic spline, η = 1.2, IdealGas γ = 1.4, default dissipation; m = 1, 0.8; ρ = 1, 1.25; u = 2.5, 2.4
+// Cubic spline, η = 1.2, IdealGas γ = 1.4, default dissipation; m = 1, 0.8; ρ = 1, 1.25; eint = 2.5, 2.4
 // (p = 1, 1.2); an approaching pair. The 2D pair's v_ij is oblique to x_ij, which tells the default
 // radial momentum dissipation (along x_ij) from the full v_ij.
 template <int D>
 struct Expected {
     Real h, omega, drhodt;
     Vec<D> dvdt;
-    Real dudt;
+    Real deintdt;
 };
 
 template <int D, template <int> class Search, Discretisation Disc = kND>
@@ -148,7 +148,7 @@ void expectTwoParticles(const SpatialSolverConfig<D>& cfg, const std::vector<See
         EXPECT_NEAR(r.omega[i], expected[i].omega, tol);
         EXPECT_NEAR(r.drhodt[i], expected[i].drhodt, tol);
         for (int k = 0; k < D; ++k) EXPECT_NEAR(r.dvdt[i][k], expected[i].dvdt[k], tol);
-        EXPECT_NEAR(r.dudt[i], expected[i].dudt, tol);
+        EXPECT_NEAR(r.deintdt[i], expected[i].deintdt, tol);
     }
     EXPECT_NEAR(stats.min_h_over_vsig, min_h_over_vsig, tol);
 }
@@ -215,7 +215,7 @@ TEST(Rates, AToolSeesEachStageAsANestedRegion) {
 }
 TEST(Rates, TwoParticlesMatchTheReferenceWithBruteForce) { expectTwoParticles1D<BruteForceSearch>(); }
 
-// Particle 1 in Part 1 (also IdealGas γ = 1.4): without conductivity across Parts only du/dt changes.
+// Particle 1 in Part 1 (also IdealGas γ = 1.4): without conductivity across Parts only deint/dt changes.
 TEST(Rates, TwoParticlesWithoutConductivityAcrossParts) {
     SpatialSolverConfig<1> cfg = twoGases<1>();
     cfg.part_eos[1]            = cfg.part_eos[0];
@@ -223,8 +223,8 @@ TEST(Rates, TwoParticlesWithoutConductivityAcrossParts) {
     std::vector<Seed<1>> seeds = kPair1D;
     seeds[1].part              = 1;
     std::array<Expected<1>, 2> expected = kPair1DRates;
-    expected[0].dudt                    = 6.206304240967757;
-    expected[1].dudt                    = 6.882093491057232;
+    expected[0].deintdt                 = 6.206304240967757;
+    expected[1].deintdt                 = 6.882093491057232;
     expectTwoParticles<1, BVHSearch>(cfg, seeds, expected, 0.09454940353504626);
 }
 
@@ -325,7 +325,7 @@ TYPED_TEST_SUITE(UniformLattice, Cases, CaseName);
 
 /// n^D cells of the unit box, Particles at the cell centres.
 template <int D>
-std::vector<Seed<D>> lattice(int n, Real rho, Real u) {
+std::vector<Seed<D>> lattice(int n, Real rho, Real eint) {
     const Real dx = 1.0 / n;
     std::vector<Seed<D>> seeds;
     int total = 1;
@@ -334,9 +334,9 @@ std::vector<Seed<D>> lattice(int n, Real rho, Real u) {
         Seed<D> s{};
         int rest = c;
         for (int k = 0; k < D; ++k, rest /= n) s.x[k] = (rest % n + 0.5) * dx;
-        s.m   = rho * std::pow(dx, D);
-        s.rho = rho;
-        s.u   = u;
+        s.m    = rho * std::pow(dx, D);
+        s.rho  = rho;
+        s.eint = eint;
         seeds.push_back(s);
     }
     return seeds;
@@ -360,10 +360,10 @@ std::vector<MirrorPlane<D>> unitBox(MirrorType type) {
 TYPED_TEST(UniformLattice, StaysAtRestInABoxOfSlipMirrorPlanes) {
     constexpr int D   = TypeParam::d;
     const int n       = D == 1 ? 32 : D == 2 ? 16 : 10;
-    const Real rho    = 1.0, u = 2.5;  // p = 1, c = √1.4
+    const Real rho    = 1.0, eint = 2.5;  // p = 1, c = √1.4
     SpatialSolverConfig<D> cfg = twoGases<D>();
     cfg.mirror_planes          = unitBox<D>(MirrorType::slip);
-    Particles<D> p             = makeParticles<D>(lattice<D>(n, rho, u));
+    Particles<D> p             = makeParticles<D>(lattice<D>(n, rho, eint));
     SpatialSolver<D, typename TypeParam::Kernel, kND> solver(cfg);
     const RateStats stats = solver.computeRates(p);
     const Rates<D> r      = ratesOf<D>(p);
@@ -375,7 +375,7 @@ TYPED_TEST(UniformLattice, StaysAtRestInABoxOfSlipMirrorPlanes) {
         EXPECT_NEAR(r.h[i], h, 1e-15) << i;
         for (int k = 0; k < D; ++k) EXPECT_NEAR(r.dvdt[i][k], 0.0, 1e-11 * scale) << "i = " << i << ", k = " << k;
         EXPECT_EQ(r.drhodt[i], 0.0) << i;
-        EXPECT_EQ(r.dudt[i], 0.0) << i;
+        EXPECT_EQ(r.deintdt[i], 0.0) << i;
     }
     // At rest every pair has v_sig = 2c.
     EXPECT_NEAR(stats.min_h_over_vsig, h / (2 * std::sqrt(1.4)), 1e-15);
@@ -384,13 +384,13 @@ TYPED_TEST(UniformLattice, StaysAtRestInABoxOfSlipMirrorPlanes) {
 
 // ---- Antisymmetric pair terms on a cloud with no ghosts --------------------------------------------
 
-/// A jittered lattice of two Parts with random ρ, u and v: real compressions, a 1.5× spread in h.
+/// A jittered lattice of two Parts with random ρ, eint and v: real compressions, a 1.5× spread in h.
 /// Part 1's mass is `mass_ratio` times Part 0's (masses are constant per Part).
 template <int D>
 std::vector<Seed<D>> cloud(int n, unsigned seed, Real mass_ratio = 1) {
     std::vector<Seed<D>> seeds = lattice<D>(n, 1.0, 2.0);
     std::mt19937 gen(seed);
-    std::uniform_real_distribution<Real> jitter(-0.2, 0.2), rho(0.8, 1.2), u(1.0, 3.0), v(-0.5, 0.5);
+    std::uniform_real_distribution<Real> jitter(-0.2, 0.2), rho(0.8, 1.2), eint(1.0, 3.0), v(-0.5, 0.5);
     const Real dx = 1.0 / n;
     for (std::size_t i = 0; i < seeds.size(); ++i) {
         for (int k = 0; k < D; ++k) {
@@ -398,7 +398,7 @@ std::vector<Seed<D>> cloud(int n, unsigned seed, Real mass_ratio = 1) {
             seeds[i].v[k] = v(gen);
         }
         seeds[i].rho  = rho(gen);
-        seeds[i].u    = u(gen);
+        seeds[i].eint = eint(gen);
         seeds[i].part = seeds[i].x[0] < 0.5 ? 0 : 1;
         if (seeds[i].part == 1) seeds[i].m *= mass_ratio;
     }
@@ -440,8 +440,8 @@ Real expectConserved(const SpatialSolverConfig<D>& cfg, bool energy) {
             mom_abs[k] += std::abs(seeds[i].m * r.dvdt[i][k]);
             kin += seeds[i].v[k] * r.dvdt[i][k];
         }
-        e += seeds[i].m * (r.dudt[i] + kin);
-        e_abs += std::abs(seeds[i].m * r.dudt[i]) + std::abs(seeds[i].m * kin);
+        e += seeds[i].m * (r.deintdt[i] + kin);
+        e_abs += std::abs(seeds[i].m * r.deintdt[i]) + std::abs(seeds[i].m * kin);
     }
     for (int k = 0; k < D; ++k) {
         EXPECT_GT(mom_abs[k], 0);
@@ -461,7 +461,7 @@ void expectConservedForEachDissipation() {
     expectConserved<D, Disc>(cfg, true);
     cfg.dissipation.conductivity_across_parts = false;
     expectConserved<D, Disc>(cfg, true);
-    cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_u = 0;  // pressure terms alone
+    cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_eint = 0;  // pressure terms alone
     expectConserved<D, Disc>(cfg, true);
 }
 
@@ -490,7 +490,7 @@ TYPED_TEST(Conservation, MassMatchesNumberDensityWithEqualMasses) {
     for (std::size_t i = 0; i < seeds.size(); ++i) {
         EXPECT_NEAR(ra.omega[i], rb.omega[i], 1e-13 * std::abs(rb.omega[i])) << i;
         EXPECT_NEAR(ra.drhodt[i], rb.drhodt[i], 1e-12 * (1 + std::abs(rb.drhodt[i]))) << i;
-        EXPECT_NEAR(ra.dudt[i], rb.dudt[i], 1e-12 * (1 + std::abs(rb.dudt[i]))) << i;
+        EXPECT_NEAR(ra.deintdt[i], rb.deintdt[i], 1e-12 * (1 + std::abs(rb.deintdt[i]))) << i;
         for (int k = 0; k < D; ++k) EXPECT_NEAR(ra.dvdt[i][k], rb.dvdt[i][k], 1e-12 * (1 + std::abs(rb.dvdt[i][k]))) << i;
     }
 }
@@ -529,7 +529,7 @@ void expectBackendsAgree() {
     for (std::size_t i = 0; i < seeds.size(); ++i) {
         EXPECT_NEAR(ra.omega[i], rb.omega[i], 1e-12 * std::abs(rb.omega[i])) << i;
         EXPECT_NEAR(ra.drhodt[i], rb.drhodt[i], 1e-11 * (1 + std::abs(rb.drhodt[i]))) << i;
-        EXPECT_NEAR(ra.dudt[i], rb.dudt[i], 1e-11 * (1 + std::abs(rb.dudt[i]))) << i;
+        EXPECT_NEAR(ra.deintdt[i], rb.deintdt[i], 1e-11 * (1 + std::abs(rb.deintdt[i]))) << i;
         for (int k = 0; k < D; ++k) EXPECT_NEAR(ra.dvdt[i][k], rb.dvdt[i][k], 1e-11 * (1 + std::abs(rb.dvdt[i][k]))) << i;
     }
 }
@@ -562,10 +562,10 @@ TEST(Rates, ProjectLeavesAnInviscidStoreUnchanged) {
     SpatialSolver<1, CubicSpline, kND> solver(cfg);
     solver.project(p, ProjectionMode::predict);
     solver.project(p, ProjectionMode::update);
-    const auto rho = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
-    const auto u   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.u);
+    const auto rho  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
+    const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
     EXPECT_EQ(rho(1), 1.25);
-    EXPECT_EQ(u(1), 2.4);
+    EXPECT_EQ(eint(1), 2.4);
 }
 
 TEST(Rates, APartIdOutsideThePartTablesIsAnError) {
@@ -617,7 +617,7 @@ void expectUniformShear() {
     for (auto& s : seeds) s.v[0] = gamma * s.x[1];
     Particles<D> p             = makeParticles<D>(seeds, withGradients());
     SpatialSolverConfig<D> cfg = twoViscousGases<D>(mu);
-    cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_u = 0;  // the stress heating alone
+    cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_eint = 0;  // the stress heating alone
     SpatialSolver<D, Gaussian, Disc> solver(cfg);
     const RateStats stats                   = solver.computeRates(p);
     const Rates<D> r                      = ratesOf<D>(p);
@@ -637,7 +637,7 @@ void expectUniformShear() {
         EXPECT_NEAR(g[i][1], gamma, 1e-3 * gamma) << i;
         EXPECT_NEAR(g[i][2], 0.0, 1e-3 * gamma) << i;
         EXPECT_NEAR(g[i][3], 0.0, 1e-3 * gamma) << i;
-        EXPECT_NEAR(r.dudt[i], mu * gamma * gamma / rho, 3e-3 * mu * gamma * gamma / rho) << i;
+        EXPECT_NEAR(r.deintdt[i], mu * gamma * gamma / rho, 3e-3 * mu * gamma * gamma / rho) << i;
     }
     EXPECT_GT(interior, 0);
 }
@@ -653,7 +653,7 @@ TEST(ViscousRates, UniformShearHasItsGradientAndHeatingWithVolume) { expectUnifo
 template <int D, Discretisation Disc>
 void expectViscousConservation() {
     SpatialSolverConfig<D> cfg = twoViscousGases<D>(0.3);
-    cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_u = 0;
+    cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_eint = 0;
     const std::vector<Seed<D>> seeds = cloud<D>(cloudSize<D>(), 2024u + D, 0.6);
     Particles<D> p                   = makeParticles<D>(seeds, withGradients());
     Particles<D> euler               = makeParticles<D>(seeds);
@@ -673,8 +673,8 @@ void expectViscousConservation() {
             kin += seeds[i].v[k] * r.dvdt[i][k];
             kin_euler += seeds[i].v[k] * e.dvdt[i][k];
         }
-        energy += seeds[i].m * (r.dudt[i] + kin);
-        energy_abs += std::abs(seeds[i].m * r.dudt[i]) + std::abs(seeds[i].m * kin);
+        energy += seeds[i].m * (r.deintdt[i] + kin);
+        energy_abs += std::abs(seeds[i].m * r.deintdt[i]) + std::abs(seeds[i].m * kin);
         viscous_work += seeds[i].m * (kin - kin_euler);
     }
     for (int k = 0; k < D; ++k) EXPECT_LT(std::abs(mom[k]), 1e-13 * mom_abs[k]) << "momentum, axis " << k;

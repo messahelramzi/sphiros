@@ -46,7 +46,7 @@ def case(D, x, v, m, rho, u, part, conductivity_across_parts=True, viscosity='ra
             dv = [d + m[j]/rb*av*vs(bv)*vk*Fh for d, vk in zip(dv, visc)]
             a_u = au if (conductivity_across_parts or part[i] == part[j]) else 0
             du -= m[j]/rb*(0.5*av*vs(bv)*vr**2 - a_u*vs(bu)*(u[i]-u[j]))*Fh
-        out.append(dict(h=h[i], omega=Om[i], drhodt=drc+drd, dvdt=dv, dudt=du, h_over_vsig=h[i]/max(2*c[i], vs(bv))))
+        out.append(dict(h=h[i], omega=Om[i], drhodt=drc+drd, dvdt=dv, deintdt=du, h_over_vsig=h[i]/max(2*c[i], vs(bv))))
     return out
 
 def show(name, out):
