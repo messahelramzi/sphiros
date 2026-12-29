@@ -77,3 +77,16 @@ latex_elements = {
     "pointsize": "10pt",
     "preamble": r"\usepackage{amsmath}\usepackage{bm}",
 }
+
+
+# -- Incremental rebuilds in one process -----------------------------------------------------------------
+def _forget_imgmath_tempdir(app, exc):
+    """imgmath removes its temporary directory after a build but keeps the attribute naming it, so the
+    next build in the same process (an editor's live preview) writes into the removed directory. Runs
+    after imgmath's own clean-up (priority 900 > 500), so the next build makes a fresh one."""
+    if hasattr(app.builder, "_imgmath_tempdir"):
+        del app.builder._imgmath_tempdir
+
+
+def setup(app):
+    app.connect("build-finished", _forget_imgmath_tempdir, priority=900)
