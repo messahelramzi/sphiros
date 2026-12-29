@@ -24,10 +24,12 @@ spack:
   - pdiplugin-decl-hdf5@1.13.0 +mpi
   - pdiplugin-mpi@1.13.0
   - googletest@git.v1.18.0=1.18.0 cxxstd=20
-  # gfx90a (MI200), the architecture of ci/install-deps.sh; the hip package's hipcc is SPHiros's compiler.
+  # gfx942 (MI300X), the architecture of ci/install-deps.sh; the hip package's hipcc is SPHiros's compiler.
+  # Not gfx90a: the Kokkos recipe passes it as Kokkos_ARCH_VEGA90A, a name Kokkos 5 no longer has
+  # (only AMD_GFX90A), so Kokkos found no architecture; gfx942 maps to Kokkos_ARCH_AMD_GFX942.
   - hip@7.2.3
-  - kokkos@git.5.3.1=5.3.1 cxxstd=20 +rocm amdgpu_target=gfx90a +openmp +serial +hwloc
-  - arborx@2.1 cxxstd=20 +rocm amdgpu_target=gfx90a +mpi
+  - kokkos@git.5.3.1=5.3.1 cxxstd=20 +rocm amdgpu_target=gfx942 +openmp +serial +hwloc
+  - arborx@2.1 cxxstd=20 +rocm amdgpu_target=gfx942 +mpi
 
   # PDI 1.13.0 and its plugins come from SPHiros's overlay (config/spack-repo), ahead of builtin.
   repos:

@@ -21,7 +21,7 @@ PDI_VERSION=1.13.0
 CLI11_VERSION=v2.7.2
 
 : "${CUDA_ARCH:=AMPERE86}"   # Kokkos_ARCH_<...> for CUDA builds
-: "${HIP_ARCH:=AMD_GFX90A}"  # Kokkos_ARCH_<...> for HIP builds
+: "${HIP_ARCH:=AMD_GFX942}"  # Kokkos_ARCH_<...> for HIP builds
 jobs=$(nproc)
 : "${SPHIROS_DEPS:=kokkos arborx pdi cli11}"
 want() { [[ " $SPHIROS_DEPS " == *" $1 "* ]]; }
