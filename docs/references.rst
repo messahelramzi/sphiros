@@ -33,3 +33,44 @@ from the reference Fortran code, the theory pages say so.
    of shocks", chapter 13 in H. Khawaja, M. Moatamedi (eds.), *Multiphysics Modelling of
    Fluid-Particulate Systems*, Multiphysics: Advances and Applications, Academic Press, 2020,
    pp. 355–356, ISBN 9780128183458. https://doi.org/10.1016/B978-0-12-818345-8.00013-5
+
+The SPH literature
+------------------
+
+The works the theory manual (:doc:`theory/index`) cites.
+
+.. [Dehnen2012] W. Dehnen, H. Aly, "Improving convergence in smoothed particle hydrodynamics
+   simulations without pairing instability", *Monthly Notices of the Royal Astronomical Society*
+   425(2), 1068–1082, 2012.
+
+.. [Hu2006] X. Y. Hu, N. A. Adams, "A multi-phase SPH method for macroscopic and mesoscopic flows",
+   *Journal of Computational Physics* 213, 844–861, 2006.
+
+.. [Liu2003] G. R. Liu, M. B. Liu, *Smoothed Particle Hydrodynamics: A Meshfree Particle Method*,
+   World Scientific, 2003.
+
+.. [Monaghan1983] J. J. Monaghan, R. A. Gingold, "Shock simulation by the particle method SPH",
+   *Journal of Computational Physics* 52, 374–389, 1983.
+
+.. [Monaghan1992] J. J. Monaghan, "Smoothed particle hydrodynamics", *Annual Review of Astronomy and
+   Astrophysics* 30, 543–574, 1992.
+
+.. [Monaghan1997] J. J. Monaghan, "SPH and Riemann solvers", *Journal of Computational Physics*
+   136(2), 298–307, 1997.
+
+.. [Monaghan2005] J. J. Monaghan, "Smoothed particle hydrodynamics", *Reports on Progress in Physics*
+   68(8), 1703–1759, 2005.
+
+.. [Price2008] D. J. Price, "Modelling discontinuities and Kelvin–Helmholtz instabilities in SPH",
+   *Journal of Computational Physics* 227(24), 10040–10057, 2008.
+
+.. [Price2012] D. J. Price, "Smoothed particle hydrodynamics and magnetohydrodynamics", *Journal of
+   Computational Physics* 231(3), 759–794, 2012. https://doi.org/10.1016/j.jcp.2010.12.011
+
+.. [Randles1996] P. W. Randles, L. D. Libersky, "Smoothed particle hydrodynamics: some recent
+   improvements and applications", *Computer Methods in Applied Mechanics and Engineering* 139,
+   375–408, 1996.
+
+.. [Zisis2015] I. Zisis, B. van der Linden, C. Giannopapa, B. Koren, "On the derivation of SPH
+   schemes for shocks through inhomogeneous media", *International Journal of Multiphysics* 9(2),
+   83–99, 2015.

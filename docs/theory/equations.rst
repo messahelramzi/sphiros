@@ -323,5 +323,7 @@ neighbours' masses: at a density jump the two disagree. The optional density ini
    :math:`\rho_i \leftarrow \rho_i/\sum_j V_j W_{ij}`.
 3. Keep the initial pressure: :math:`u_i` is recomputed from the EOS at the new density.
 
-The sums run over all neighbours, whatever their Part. On the 1D validation cases it does not
-improve the results (it smears the mass jump at the contact).
+The sums run over all neighbours, whatever their Part. Every validation run starts with it, with the
+Shepard filter: with ``number_density`` it is neutral on the 1D cases and better on Sod, while
+``mass`` and ``volume``, whose sums weight the neighbours' masses, smear a contact's mass jump
+(:doc:`../validation/one_d`). The input default is ``none``.

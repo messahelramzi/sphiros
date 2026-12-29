@@ -19,7 +19,12 @@ each step is:
 
 The first step starts from the initial state: :math:`f^{1/2} = f^0 + \tfrac12\Delta t_0\,\dot f^0`.
 There is one rate evaluation per step; at a fixed time step it is the classic leapfrog of Liu and
-Liu (2003).
+Liu [Liu2003]_.
+
+The leapfrog is a central difference in time: the rates at :math:`t^n` advance the half-step values
+from :math:`t^{n-1/2}` to :math:`t^{n+1/2}`, so the scheme is second-order accurate, explicit, and
+costs one rate evaluation per step. Being explicit, it is stable only if information does not cross
+more than a fraction of a smoothing length per step: the Courant–Friedrichs–Lewy bound below.
 
 The time step
 -------------

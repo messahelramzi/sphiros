@@ -6,6 +6,23 @@ A kernel :math:`W(r, h) = \frac{\sigma_D}{h^D} f(q)`, :math:`q = r/h`, has compa
 :math:`\partial W/\partial h` (for Ω), and every one of them is exactly zero for
 :math:`r \ge \kappa h`.
 
+.. figure:: figures/kernels_1d.*
+   :width: 48%
+
+.. figure:: figures/kernel_gradients_1d.*
+   :width: 48%
+
+   Common SPH kernels in 1D on a common support radius, each normalised to integrate to one: the
+   kernels (top) and their gradients (bottom). The Gaussian and the cubic (M4) B-spline are SPHIROS's;
+   the quartic (M5) and quintic (M6) B-splines and the Wendland C2 and C4 kernels are shown for
+   comparison. After [MZ2020-methodology]_.
+
+The choice of kernel trades smoothness and accuracy against the support's size, hence the number
+of neighbours and the cost of each pair pass. The B-splines and the truncated Gaussian are not
+positive definite in Fourier space, which can let Particles pair up when the neighbour count is
+large; the Wendland kernels are, by construction [Dehnen2012]_. SPHIROS provides the two kernels of
+the reference Fortran code; a new kernel is a type to add (:doc:`../developer/extending`).
+
 Gaussian (``gaussian``)
 -----------------------
 

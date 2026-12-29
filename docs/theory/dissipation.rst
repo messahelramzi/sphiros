@@ -5,6 +5,21 @@ Shocks need dissipation. SPHIROS uses the Price/Zisis form: artificial
 viscosity on the momentum, artificial conductivity on the energy and artificial diffusion on the
 density, all driven by a signal velocity and switched on only between approaching Particles.
 
+The variational equations (:doc:`sph`) are reversible; across a shock, kinetic energy must become
+heat. Weakly compressible codes add Monaghan's artificial viscosity [Monaghan1983]_, a pressure-like
+term that acts in compression, like the von Neumann–Richtmyer viscosity of grid codes. SPHIROS
+follows instead the generic form of Monaghan and Price [Monaghan1997]_ [Price2008]_ [Price2012]_: for
+each conserved quantity, a diffusion of its difference across the pair, scaled by a signal velocity,
+with the structure of an approximate Riemann solver. The heating term restores the total energy that
+the viscosity removes from the kinetic energy.
+
+The density term is the reference Fortran code's addition for interfaces between materials
+[MZ2020-methodology]_: without it, a shock reaching a material interface leaves spurious pressure
+spikes, because the continuity equation assumes the density is differentiable there. Diffusing the
+density itself would smear a jump that is physical, so the term diffuses the **pressure** difference,
+divided by a signal velocity to keep the units of a density rate. It vanishes at a contact in
+pressure equilibrium.
+
 For a pair with :math:`v_r = \mathbf{v}_{ij}\cdot\hat{\mathbf{r}}`, :math:`\bar\rho = (\rho_i + \rho_j)/2`
 and :math:`\hat F = \hat{\mathbf{r}}\cdot\tfrac12\big(\nabla W_{ij}(h_i) + \nabla W_{ij}(h_j)\big)`,
 the signal velocities are
