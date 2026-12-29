@@ -3,7 +3,7 @@
 /// PDI, that a run restarts from exactly.
 ///
 ///  - Content, as float64 point data: every constant, evolved and cross-step field and the previous
-///    rates (inCheckpoint), with x, global id and part_id as in output; as FieldData, the clock: time,
+///    rates (inCheckpoint), with x, global id, part_id and rank as in output; as FieldData, the clock: time,
 ///    step, dt_{n−1} and the CFL bound at tⁿ, plus the dimension and a format marker.
 ///  - Written at the observe point, so the fields are those at tⁿ: f^{n−½}, f'ⁿ, fⁿ and xⁿ. The restart
 ///    then makes step n's update with no extra rate evaluation.
@@ -63,7 +63,7 @@ inline void refuseEvolvedStress(const ParticleOptions& options) {
 }
 
 /// The point-data fields of a checkpoint: the allocated checkpoint fields other than those io always
-/// writes (x, global id, part_id).
+/// writes (x, global id, part_id, rank).
 template <int D>
 std::vector<FieldId> checkpointFields(const Particles<D>& particles) {
     std::vector<FieldId> fields;

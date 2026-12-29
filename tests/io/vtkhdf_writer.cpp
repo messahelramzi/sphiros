@@ -150,6 +150,10 @@ void writeAndCheck(const std::string& name, std::size_t (*count)(int), const std
         EXPECT_EQ(gid[g], g);
         EXPECT_EQ(pid[g], g % 3);
     }
+    // Each piece's rows carry the rank that wrote them.
+    std::vector<std::int32_t> expected_rank;
+    for (int r = 0; r < ranks(); ++r) expected_rank.insert(expected_rank.end(), count(r), r);
+    EXPECT_EQ(readDataset<std::int32_t>(file, "VTKHDF/PointData/rank", H5T_NATIVE_INT32), expected_rank);
     std::vector<hsize_t> dims;
     const auto points = readDataset<double>(file, "VTKHDF/Points", H5T_NATIVE_DOUBLE, &dims);
     EXPECT_EQ(dims, (std::vector<hsize_t>{static_cast<hsize_t>(total), 3}));

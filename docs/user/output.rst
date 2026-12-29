@@ -29,8 +29,9 @@ one ``VTK_VERTEX`` cell; each MPI rank writes one piece. The groups and datasets
 =================================  =====================================================================
 ``/VTKHDF``                        attributes ``Type`` = ``UnstructuredGrid``, ``Version`` = (2, 0), ``Units``
 ``/VTKHDF/Points``                 (N, 3) positions; components beyond D are 0
-``/VTKHDF/PointData/<field>``      the selected fields (:confval:`output.fields`), plus ``global_id`` and
-                                   ``part_id``; vectors have 3 components, symmetric tensors 6
+``/VTKHDF/PointData/<field>``      the selected fields (:confval:`output.fields`), plus ``global_id``,
+                                   ``part_id`` and ``rank``; vectors have 3 components, symmetric
+                                   tensors 6
 ``/VTKHDF/FieldData/TimeValue``    the time
 ``/VTKHDF/FieldData/Step``         the step number
 ``NumberOfPoints``, ``Offsets``,   the per-piece VTK cell structure
@@ -40,7 +41,8 @@ one ``VTK_VERTEX`` cell; each MPI rank writes one piece. The groups and datasets
 ``global_id`` is a Particle's identity: it never changes, whatever the rank count, so it matches a
 Particle across files. Rows are not in ``global_id`` order (each rank writes its own Particles in its
 own order); sort by it to compare files. ``part_id`` is the index of the Particle's Part in
-:confval:`parts`.
+:confval:`parts`. ``rank`` is the MPI rank that owned the Particle at that step, the same for every
+row of a piece; it shows the domain decomposition and changes as Particles move between ranks.
 
 ParaView
 --------
@@ -51,6 +53,7 @@ as 5.11, have no reader for ``.vtkhdf``).
 * Points are drawn as *Points* or *Point Gaussian*; colour by ``rho``, ``p``…
 * In 1D, *Plot Data* (or *Plot Over Line*) plots a field against x.
 * *Threshold* on ``part_id`` separates the Parts.
+* Colour by ``rank`` to see the domain decomposition.
 
 Python
 ------

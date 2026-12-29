@@ -51,7 +51,8 @@ std::string pdiConfiguration() {
         "      VTKHDF/Offsets:      {type: array, subtype: int64,  size: '$n_global + $n_pieces'}\n"
         "      VTKHDF/Types:        {type: array, subtype: uint8,  size: $n_global}\n"
         "      VTKHDF/PointData/global_id: {type: array, subtype: int64, size: $n_global}\n"
-        "      VTKHDF/PointData/part_id:   {type: array, subtype: int32, size: $n_global}\n";
+        "      VTKHDF/PointData/part_id:   {type: array, subtype: int32, size: $n_global}\n"
+        "      VTKHDF/PointData/rank:      {type: array, subtype: int32, size: $n_global}\n";
     for (int c : {1, 3, 6, 9}) {
         if (names[c].empty()) continue;
         const std::string size = c == 1 ? "$n_global" : "[$n_global, " + std::to_string(c) + "]";
@@ -66,6 +67,7 @@ std::string pdiConfiguration() {
         "      vtk_types:        {dataset: VTKHDF/Types, dataset_selection: {start: $point_start}}\n"
         "      vtk_global_id:    {dataset: VTKHDF/PointData/global_id, dataset_selection: {start: $point_start}}\n"
         "      vtk_part_id:      {dataset: VTKHDF/PointData/part_id, dataset_selection: {start: $point_start}}\n"
+        "      vtk_rank:         {dataset: VTKHDF/PointData/rank, dataset_selection: {start: $point_start}}\n"
         "      vtk_scalar:       {dataset: 'VTKHDF/PointData/${vtk_name}', dataset_selection: {start: $point_start}}\n";
     for (const char* d : {"vtk_vector", "vtk_sym_tensor", "vtk_tensor"})
         writes += std::string("      ") + d +
@@ -92,6 +94,7 @@ std::string pdiConfiguration() {
            "  vtk_types:        {type: array, subtype: uint8, size: $n_local}\n"
            "  vtk_global_id:    {type: array, subtype: int64, size: $n_local}\n"
            "  vtk_part_id:      {type: array, subtype: int32, size: $n_local}\n"
+           "  vtk_rank:         {type: array, subtype: int32, size: $n_local}\n"
            "  vtk_scalar:       {type: array, subtype: double, size: $n_local}\n"
            "  vtk_vector:       {type: array, subtype: double, size: [$n_local, 3]}\n"
            "  vtk_sym_tensor:   {type: array, subtype: double, size: [$n_local, 6]}\n"
@@ -199,6 +202,7 @@ void writeSkeleton(const std::string& path, const std::vector<std::int64_t>& cou
     dataset(root.get(), "Types", H5T_NATIVE_UINT8, std::vector<std::uint8_t>{});
     dataset(point_data.get(), "global_id", H5T_NATIVE_INT64, std::vector<std::int64_t>{});
     dataset(point_data.get(), "part_id", H5T_NATIVE_INT32, std::vector<std::int32_t>{});
+    dataset(point_data.get(), "rank", H5T_NATIVE_INT32, std::vector<std::int32_t>{});
     for (const PointArray& a : arrays)
         dataset(point_data.get(), a.name.c_str(), H5T_NATIVE_DOUBLE, std::vector<double>{}, a.components);
 }
@@ -268,6 +272,7 @@ void writeVTKHDF(const std::string& path, const Piece& piece, const StepInfo& in
     std::iota(connectivity.begin(), connectivity.end(), std::int64_t(0));
     std::iota(offsets.begin(), offsets.end(), std::int64_t(0));
     const std::vector<std::uint8_t> types(piece.n, kVtkVertex);
+    const std::vector<std::int32_t> owner(piece.n, static_cast<std::int32_t>(rank));  // the rank of each Particle
     const std::int64_t n_pieces = ranks, offsets_start = point_start + rank;
     const int path_size         = static_cast<int>(path.size());
 
@@ -285,6 +290,7 @@ void writeVTKHDF(const std::string& path, const Piece& piece, const StepInfo& in
     expose("vtk_types", types.data());
     expose("vtk_global_id", piece.global_id);
     expose("vtk_part_id", piece.part_id);
+    expose("vtk_rank", owner.data());
     for (const PointArray& a : piece.arrays) {
         const char* descriptor = pointDataDescriptor(a.components);
         const int name_size    = static_cast<int>(a.name.size());

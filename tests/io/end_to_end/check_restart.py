@@ -115,6 +115,8 @@ def compare(reference, candidate, label):
         a, b = fields(reference / "out" / name), fields(candidate / "out" / name)
         assert a.keys() == b.keys(), (label, name)
         for key in a:
+            if key == "rank" and before != after:
+                continue  # the decomposition, not the state: it changes with the rank count
             assert same(a[key], b[key]), (label, name, key, np.max(np.abs(a[key] - b[key])))
     print(f"{label}: {len(ref)} files " + ("bit for bit" if BITWISE else f"within {ROUND_OFF:g}"))
 

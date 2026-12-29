@@ -27,13 +27,14 @@ for name, t in zip(names, times):
         assert g["FieldData/TimeValue"][0] == t
         assert g["Points"].shape == (n, 3), g["Points"].shape
         for field, shape in {"rho": (n,), "p": (n,), "u": (n,), "h": (n,), "v": (n, 3),
-                             "global_id": (n,), "part_id": (n,)}.items():
+                             "global_id": (n,), "part_id": (n,), "rank": (n,)}.items():
             assert g["PointData"][field].shape == shape, (name, field, g["PointData"][field].shape)
         assert np.all(g["Types"][:] == 1)
         assert list(g["NumberOfCells"][:]) == [n] and list(g["NumberOfConnectivityIds"][:]) == [n]
         assert np.array_equal(g["Offsets"][:], np.arange(n + 1))
         assert np.array_equal(g["Connectivity"][:], np.arange(n))
         assert np.array_equal(np.sort(g["PointData/global_id"][:]), np.arange(n))
+        assert np.all(g["PointData/rank"][:] == 0)  # one piece, written by rank 0
         pd = g["PointData"]
         rho, u, p, h, part = (pd[k][:] for k in ("rho", "u", "p", "h", "part_id"))
         mass = np.where(part == 0, 0.025, 0.125 * 0.05)  # constant per Part: rho * spacing

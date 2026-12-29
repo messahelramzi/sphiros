@@ -1,6 +1,7 @@
 /// \file
 /// VTKHDF UnstructuredGrid output: one file per output step, one VTK_VERTEX cell per
-/// Particle, one piece per rank (empty pieces allowed).
+/// Particle, one piece per rank (empty pieces allowed). Every file carries the writing rank of each
+/// Particle as the int32 point data `rank`, beside `global_id` and `part_id`.
 ///
 ///  1. Rank 0 writes the skeleton with the HDF5 C API: the VTKHDF group, its Type/Version string
 ///     attributes (PDI 1.13 cannot write strings), the `units` label, the per-piece counts and the
@@ -68,7 +69,7 @@ struct StepInfo {
 };
 
 /// Whether io writes a field as point data when asked: the Selectable fields (output) and the other
-/// real fields a checkpoint holds (the half-step values). x, global id and part_id are always written;
+/// real fields a checkpoint holds (the half-step values). x, global id, part_id and rank are always written;
 /// history is not written yet (solids, after Sod).
 constexpr bool writablePointData(const FieldDescriptor& f) {
     const bool real = f.kind == FieldKind::Scalar || f.kind == FieldKind::Vector || f.kind == FieldKind::SymTensor ||

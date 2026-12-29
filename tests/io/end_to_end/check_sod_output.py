@@ -21,7 +21,9 @@ for f in files:
         pieces = g["NumberOfPoints"][:]
         assert len(pieces) == ranks and pieces.sum() == 450 and pieces.min() >= 450 // ranks, pieces
         assert sorted(g["PointData/global_id"][:]) == list(range(450))
-        assert set(g["PointData"].keys()) == {"global_id", "part_id", "rho", "p", "u", "v", "h"}
+        assert set(g["PointData"].keys()) == {"global_id", "part_id", "rank", "rho", "p", "u", "v", "h"}
+        # Piece r's rows carry rank r.
+        assert np.array_equal(g["PointData/rank"][:], np.repeat(np.arange(ranks), pieces)), f["name"]
         rho = g["PointData/rho"][:]
         assert 0.1 < rho.min() and rho.max() < 1.1, (f["name"], rho.min(), rho.max())
 print(f"check_sod_output: 21 files, 450 Particles each, {ranks} piece(s)")
