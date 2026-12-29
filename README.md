@@ -68,7 +68,6 @@ sphiros
 ├── .clang-tidy
 ├── .gitignore
 ├── CMakeLists.txt                # CMake build configuration
-├── CMakePresets.json
 ├── CONTRIBUTING.md
 ├── GLOSSARY.md                   # The project's vocabulary
 ├── README.md                     # Project documentation

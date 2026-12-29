@@ -98,8 +98,8 @@ The executable is ``build/src/sphiros``. The backend is whatever Kokkos was buil
 sources build for OpenMP, CUDA and HIP. With CUDA, the compiler is Kokkos' ``nvcc_wrapper`` (set
 ``OMPI_CXX`` to it when compiling through ``mpicxx``).
 
-``CMakePresets.json`` holds presets for a local Spack view (``Release``, ``RelWithDebInfo``,
-``Debug``); adjust its prefix paths to your machine.
+A ``CMakePresets.json`` of your own, with your machine's prefix paths, stays local: the repository
+ignores it.
 
 Build options
 -------------
