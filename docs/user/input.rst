@@ -126,8 +126,8 @@ eos
       temperature T solves the energy balance at every evaluation; then
       :math:`p = K_0\big((\rho/\rho_l)^{\gamma_l} - 1\big) + p_\text{sat}` in the liquid,
       :math:`p_\text{sat}(T)` in the mixture and :math:`(\gamma_v - 1)\rho C_v T` in the vapour, with
-      the saturation curves of water. Every parameter has the reference Fortran code's default
-      (:ref:`reference-fortran-code`): give none for water.
+      the saturation curves of water: the homogeneous equilibrium model of [Messahel2018]_. Every
+      parameter has a default for water: give none for water.
       The output fields ``temperature`` and ``void_fraction`` show the state. Valid from 278 to 565 K.
 
    The formulas, the sound speeds and the reference parameter sets are in

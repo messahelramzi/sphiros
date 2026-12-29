@@ -164,7 +164,7 @@ Riemann problem still holds at t_end.
 Case 07: water cavitation
 -------------------------
 
-Hot water (``WaterPhaseChange``, the reference Fortran code's parameters) at 550 K, compressed to
+Hot water (``WaterPhaseChange``, the default parameters) at 550 K, compressed to
 :math:`p = p_\text{sat} + 1` MPa (ρ = 756.27 kg/m³, u = 1.1595e6 J/kg), fills [−1, 1] m; the left
 half moves at −10 m/s, the right half at +10 m/s. Each side rarefies: a liquid fan at
 :math:`c_l` ≈ 1820 m/s down to :math:`p_\text{sat}`, then a narrow fan into the liquid–vapour

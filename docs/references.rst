@@ -37,7 +37,7 @@ from the reference Fortran code, the theory pages say so.
 The SPH literature
 ------------------
 
-The works the theory manual (:doc:`theory/index`) cites.
+The works the theory manual (:doc:`theory/index`) and the ``WaterPhaseChange`` EOS cite.
 
 .. [Dehnen2012] W. Dehnen, H. Aly, "Improving convergence in smoothed particle hydrodynamics
    simulations without pairing instability", *Monthly Notices of the Royal Astronomical Society*
@@ -48,6 +48,11 @@ The works the theory manual (:doc:`theory/index`) cites.
 
 .. [Liu2003] G. R. Liu, M. B. Liu, *Smoothed Particle Hydrodynamics: A Meshfree Particle Method*,
    World Scientific, 2003.
+
+.. [Messahel2018] R. Messahel, C. Regan, M. Souli, C. Ruiu, "Numerical investigation of homogeneous
+   equilibrium model and fluid-structure interaction for multiphase water flows in pipes",
+   *International Journal of Multiphase Flow* 98, 56–66, 2018.
+   https://doi.org/10.1016/j.ijmultiphaseflow.2017.08.016
 
 .. [Monaghan1983] J. J. Monaghan, R. A. Gingold, "Shock simulation by the particle method SPH",
    *Journal of Computational Physics* 52, 374–389, 1983.
@@ -70,6 +75,15 @@ The works the theory manual (:doc:`theory/index`) cites.
 .. [Randles1996] P. W. Randles, L. D. Libersky, "Smoothed particle hydrodynamics: some recent
    improvements and applications", *Computer Methods in Applied Mechanics and Engineering* 139,
    375–408, 1996.
+
+.. [Saurel1999] R. Saurel, J. P. Cocchi, P. B. Butler, "Numerical study of cavitation in the wake
+   of a hypervelocity underwater projectile", *Journal of Propulsion and Power* 15(4), 513–522, 1999.
+   https://doi.org/10.2514/2.5473
+
+.. [Schmidt1989] E. Schmidt, U. Grigull, *Properties of Water and Steam in SI-Units*, 4th edition,
+   Springer-Verlag and R. Oldenbourg, 1989.
+
+.. [Wallis1969] G. B. Wallis, *One-dimensional Two-phase Flow*, McGraw-Hill, 1969.
 
 .. [Zisis2015] I. Zisis, B. van der Linden, C. Giannopapa, B. Koren, "On the derivation of SPH
    schemes for shocks through inhomogeneous media", *International Journal of Multiphysics* 9(2),

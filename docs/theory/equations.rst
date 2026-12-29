@@ -83,8 +83,12 @@ Equations of state
    :math:`\gamma_0` = 0.11, :math:`S_1` = 1.979, a = 3.
 
 ``WaterPhaseChange``
-   Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, after the reference Fortran code's
-   model [MZ2020-methodology]_, in SI units. With :math:`\theta = 1 - T/T_c`, the saturation curves are
+   Water as compressed liquid, liquid–vapour mixture at saturation, or vapour, in SI units: the
+   homogeneous equilibrium model (HEM) of Saurel et al. [Saurel1999]_ for water, as formulated by
+   Messahel et al. [Messahel2018]_. In the mixture the two phases share one velocity, one pressure
+   and one temperature, the saturation ones: :math:`p = p_\text{sat}(T)`, and the mixture's density
+   and energy are averages of the saturated liquid's and vapour's. The saturation curves are the
+   Oldenbourg polynomials [Schmidt1989]_; with :math:`\theta = 1 - T/T_c`,
 
    .. math::
 
@@ -130,7 +134,7 @@ Equations of state
    In the liquid :math:`c^2 = \gamma_l\tilde p/\rho + p/(\rho^2 C_l)\,\big(p_\text{sat}' -
    \gamma_l\tilde p\,\rho_l'/\rho_l\big)` with :math:`\tilde p = K_0(\rho/\rho_l)^{\gamma_l}` and the
    derivatives along T: the thermodynamic sound speed. In the vapour :math:`c^2 = \gamma_v p/\rho`. In
-   the mixture, Wood's formula :math:`1/(\rho c^2) = \alpha/(\rho_v c_v^2) + (1 - \alpha)/(\rho_l c_l^2)`
+   the mixture, Wood's (or Wallis's [Wallis1969]_) formula :math:`1/(\rho c^2) = \alpha/(\rho_v c_v^2) + (1 - \alpha)/(\rho_l c_l^2)`
    with each phase's :math:`c^2` at its saturation state. Wood's c is above the mixture's
    thermodynamic one (the homogeneous equilibrium sound speed: at α = 0.01, 20 times lower at 550 K
    and nearly 400 times at 300 K), which sets the waves; the code takes Wood's for the dissipation and the time step.
@@ -141,13 +145,13 @@ Equations of state
    heat capacity leaves the saturation curve with rising T. Prefer the model for liquid and mixture
    states, and for vapour at moderate temperatures.
 
-   Four differences from the reference Fortran code, which it otherwise follows: its vapour
-   pressure :math:`(\gamma_v - 1)\rho u` counts the latent heat in u and jumps five- to sixfold at
-   the vapour boundary; its Wood formula takes the mixture density for each phase's; its balance
-   takes :math:`\rho u/\rho_l` for the liquid's energy; its :math:`\mathrm{d}\rho_l/\mathrm{d}T`
-   has a spurious :math:`\rho_c/(T - T_c)` (its sum starts at 1), which changes the liquid's
-   :math:`c^2` by up to 1.3 % at 565 K. Here the derivatives are exact. The reference Fortran code's
-   parameters are the defaults:
+   It follows [Messahel2018]_ in every equation but one, the liquid's sound speed: the paper's
+   :math:`c_l^2 = \gamma_l(p + K_0)/\rho` is a Tait liquid's at a fixed saturation state, while
+   SPHIROS also differentiates :math:`p_\text{sat}` and :math:`\rho_l` along T, as above. The
+   paper's vapour law :math:`p = \rho R T`, R = 461.5 J/(kg K), is the one above, since
+   :math:`(\gamma_v - 1) C_v` = 461.3 J/(kg K). Three defaults differ from the paper's values
+   (:math:`\gamma_l` = 7.15, :math:`C_l` = 4180 J/(kg K), :math:`L_v` = 2.7533e6 J/kg there).
+   The defaults:
    :math:`\gamma_v` = 1.327, :math:`L_v` = 2.5013e6 J/kg, :math:`e_{l0}` = 617 J/kg,
    :math:`C_v` = 1410.8 and :math:`C_l` = 4186 J/(kg K), :math:`K_0` = 3.3e8 Pa, :math:`\gamma_l` = 7.5,
    :math:`T_0` = 273.15 K, :math:`p_c` = 2.2064e7 Pa, :math:`T_c` = 647.096 K,
