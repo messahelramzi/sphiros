@@ -30,7 +30,8 @@ sphiros
 ├── examples/                     # Input files
 │   ├── sod.yaml                  # Sod shock tube (1D)
 │   ├── sedov_2d.yaml             # Sedov–Taylor blast wave (2D, quarter domain)
-│   └── explosive_water.yaml      # An explosive against water (1D)
+│   ├── explosive_water.yaml      # An explosive against water (1D)
+│   └── shock_bubble/             # Mach 1.22 shock on an R22 or helium cylinder (2D, half domain), with its Particle generator
 ├── src/                          # Source code
 │   ├── common/                   # Real, small tensors, TypeList/TypeTable, parameter declarations
 │   ├── driver/                   # Command line, start-up, time loop, output, checkpoints, decomposition

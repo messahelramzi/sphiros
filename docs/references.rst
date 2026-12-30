@@ -47,6 +47,9 @@ The works the theory manual (:doc:`theory/index`) and the ``WaterPhaseChange`` E
    simulations without pairing instability", *Monthly Notices of the Royal Astronomical Society*
    425(2), 1068–1082, 2012.
 
+.. [Haas1987] J.-F. Haas, B. Sturtevant, "Interaction of weak shock waves with cylindrical and
+   spherical gas inhomogeneities", *Journal of Fluid Mechanics* 181, 41–76, 1987.
+
 .. [Hu2006] X. Y. Hu, N. A. Adams, "A multi-phase SPH method for macroscopic and mesoscopic flows",
    *Journal of Computational Physics* 213, 844–861, 2006.
 
@@ -75,6 +78,10 @@ The works the theory manual (:doc:`theory/index`) and the ``WaterPhaseChange`` E
 
 .. [Price2012] D. J. Price, "Smoothed particle hydrodynamics and magnetohydrodynamics", *Journal of
    Computational Physics* 231(3), 759–794, 2012. https://doi.org/10.1016/j.jcp.2010.12.011
+
+.. [Quirk1996] J. J. Quirk, S. Karni, "On the dynamics of a shock–bubble interaction", *Journal of
+   Fluid Mechanics* 318, 129–163, 1996. ICASE Report 94-75:
+   https://ntrs.nasa.gov/citations/19950015908
 
 .. [Randles1996] P. W. Randles, L. D. Libersky, "Smoothed particle hydrodynamics: some recent
    improvements and applications", *Computer Methods in Applied Mechanics and Engineering* 139,

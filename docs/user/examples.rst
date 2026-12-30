@@ -1,8 +1,8 @@
 Examples
 ========
 
-Every input file in the repository is a working example. They are run by the tests, so they stay
-valid as the code changes.
+Every input file in the repository is a working example. All but the shock–bubble cases are run by the
+tests, so they stay valid as the code changes.
 
 The examples
 ------------
@@ -25,6 +25,23 @@ The examples
    A detonation-products explosive (``JWL``) against water (``Tait``) in 1D, in g, cm and s: two EOS
    types with their own units, validated as case 05 in :doc:`../validation/one_d`. The rank tests run
    it on 2 and 4 ranks against 1.
+
+``examples/shock_bubble/r22.yaml`` and ``helium.yaml``
+   A Mach 1.22 shock in air hits a cylinder of refrigerant R22 or of helium, in 2D: the experiment of
+   [Haas1987]_ in the set-up of [Quirk1996]_, on the upper half of the shock tube. The YAML describes the
+   problem; the Particles come from a VTKHDF file (:confval:`particles.file`) that the script
+   ``shock_bubble.py`` writes at the resolution you choose, together with the Parts' masses in the YAML:
+
+   .. code-block:: bash
+
+      cd examples/shock_bubble
+      python3 shock_bubble.py helium.yaml --ny 100    # 100 Particles over the half height, 200 000 in all
+      sphiros helium.yaml
+
+   The script needs numpy, h5py and PyYAML.
+
+   .. literalinclude:: ../../examples/shock_bubble/helium.yaml
+      :language: yaml
 
 Test inputs
 -----------

@@ -1,0 +1,36 @@
+# 2D shock-bubble interaction: a Mach 1.22 shock in air hits a cylinder of refrigerant R22, 50 mm across
+# (experiment: Haas & Sturtevant 1987; set-up: Quirk & Karni 1996). SI units.
+# By symmetry only the half y >= 0 of the 89 mm high shock tube is modelled. The bubble's centre is the
+# origin; the shock starts at x = 44.5 mm, travels towards -x and reaches the bubble at t = 47 us.
+#
+# shock_bubble.py makes the Particles and sets the two masses below, for the resolution you choose:
+#   python3 shock_bubble.py r22.yaml --ny 50     (50 Particles over the half height, 50000 in all)
+#   sphiros r22.yaml
+# R22 is 3.15 times as dense as air: the bubble focuses the shock.
+simulation:       {name: shock_bubble_r22, dimension: 2, units: "SI"}
+eos:              [ {name: air, type: IdealGas, gamma: 1.4}, {name: r22, type: IdealGas, gamma: 1.249} ]
+material_models:  [ {name: inviscid, type: Inviscid} ]
+parts:            [ {name: air, eos: air, material_model: inviscid}, {name: r22, eos: r22, material_model: inviscid} ]
+particles:
+  file:
+    path:       r22.vtkhdf
+    part_field: part_id
+    part_map:   # the masses are written by shock_bubble.py: do not edit
+      0: {part: air, mass: 9.703225e-07}
+      1: {part: r22, mass: 3.060247884615384e-06}
+solver:
+  formulation:     compressible
+  discretisation:  number_density
+  kernel:          {type: gaussian, eta: 1.2}
+  # The jump of eint at the bubble's edge is physical (two gases at one p and T): conducting across it
+  # would set the bubble moving before the shock arrives.
+  dissipation:     {conductivity_across_parts: false}
+  initial_density: {method: none}
+time_integration: {scheme: leapfrog, cfl: 0.3, end_time: 1.0e-3}
+boundaries:
+  mirror_planes:  # the symmetry axis y = 0, the tube's wall, and the two ends
+    - {point: [0.0, 0.0],     normal: [0.0, -1.0], type: slip}
+    - {point: [0.0, 0.0445],  normal: [0.0, 1.0],  type: slip}
+    - {point: [-0.3115, 0.0], normal: [-1.0, 0.0], type: slip}
+    - {point: [0.4324787691480785, 0.0], normal: [1.0, 0.0], type: slip}
+output:           {prefix: out/r22, every: {time: 1.0e-5}, fields: [rho, p, eint, v, h, mass]}
