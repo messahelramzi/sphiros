@@ -8,6 +8,7 @@ Clamps compare real parts, which keeps the complex step through them.
 The C++ unit tests (tests/eos/eos_point.cpp) quote values printed by `python3 eos_models.py`; the
 exact Riemann solver for general EOS (riemann_eos.py) and the 1D cases use these models.
 """
+
 from dataclasses import dataclass
 import cmath
 import math
@@ -126,13 +127,23 @@ class JWL(Model):
 
     def p(self, rho, e):
         v = self.rho0 / rho
-        p = (self.A * (1.0 - self.omega / (self.R1 * v)) * cmath.exp(-self.R1 * v)
-             + self.B * (1.0 - self.omega / (self.R2 * v)) * cmath.exp(-self.R2 * v) + self.omega * rho * e)
+        p = (
+            self.A * (1.0 - self.omega / (self.R1 * v)) * cmath.exp(-self.R1 * v)
+            + self.B * (1.0 - self.omega / (self.R2 * v)) * cmath.exp(-self.R2 * v)
+            + self.omega * rho * e
+        )
         return _burn(self.rho0, self.v_cj, rho) * p
 
     def keys(self):
-        return {"rho0": self.rho0, "A": self.A, "B": self.B, "R1": self.R1, "R2": self.R2, "omega": self.omega,
-                "v_cj": self.v_cj}
+        return {
+            "rho0": self.rho0,
+            "A": self.A,
+            "B": self.B,
+            "R1": self.R1,
+            "R2": self.R2,
+            "omega": self.omega,
+            "v_cj": self.v_cj,
+        }
 
 
 @dataclass(frozen=True)
@@ -154,8 +165,16 @@ class JWLIsentropic(Model):
         return _burn(self.rho0, self.v_cj, rho) * p
 
     def keys(self):
-        return {"rho0": self.rho0, "A": self.A, "B": self.B, "C": self.C, "R1": self.R1, "R2": self.R2,
-                "omega": self.omega, "v_cj": self.v_cj}
+        return {
+            "rho0": self.rho0,
+            "A": self.A,
+            "B": self.B,
+            "C": self.C,
+            "R1": self.R1,
+            "R2": self.R2,
+            "omega": self.omega,
+            "v_cj": self.v_cj,
+        }
 
 
 @dataclass(frozen=True)
@@ -181,18 +200,37 @@ class MieGruneisen(Model):
         return cold + (self.gamma0 + self.a * mu) * self.rho0 * e
 
     def keys(self):
-        return {"rho0": self.rho0, "c0": self.c0, "gamma0": self.gamma0, "S1": self.S1, "S2": self.S2,
-                "S3": self.S3, "a": self.a}
+        return {
+            "rho0": self.rho0,
+            "c0": self.c0,
+            "gamma0": self.gamma0,
+            "S1": self.S1,
+            "S2": self.S2,
+            "S3": self.S3,
+            "a": self.a,
+        }
 
 
 # The Oldenbourg saturation polynomials of water (Schmidt and Grigull 1989, docs/references.rst):
 # ln(p_sat/p_c) = (T_c/T) Σ aᵢ θ^mᵢ,
 # ρ_l,sat/ρ_c = 1 + Σ bᵢ θ^nᵢ, ln(ρ_v,sat/ρ_c) = Σ cᵢ θ^kᵢ, θ = 1 − T/T_c.
 WATER_PSAT = ((-7.85823, 1.0), (1.83991, 1.5), (-11.7811, 3.0), (22.6705, 3.5), (-15.9393, 4.0), (1.77516, 7.5))
-WATER_RHOL = ((1.99206, 1 / 3), (1.10123, 2 / 3), (-0.512506, 5 / 3), (-1.75263, 16 / 3), (-45.4485, 43 / 3),
-              (-6.75615e5, 110 / 3))
-WATER_RHOV = ((-2.02957, 2 / 6), (-2.68781, 4 / 6), (-5.38107, 8 / 6), (-17.3151, 18 / 6), (-44.6384, 37 / 6),
-              (-64.3486, 71 / 6))
+WATER_RHOL = (
+    (1.99206, 1 / 3),
+    (1.10123, 2 / 3),
+    (-0.512506, 5 / 3),
+    (-1.75263, 16 / 3),
+    (-45.4485, 43 / 3),
+    (-6.75615e5, 110 / 3),
+)
+WATER_RHOV = (
+    (-2.02957, 2 / 6),
+    (-2.68781, 4 / 6),
+    (-5.38107, 8 / 6),
+    (-17.3151, 18 / 6),
+    (-44.6384, 37 / 6),
+    (-64.3486, 71 / 6),
+)
 
 
 @dataclass(frozen=True)
@@ -207,6 +245,7 @@ class WaterPhaseChange(Model):
     c: the thermodynamic identity in the liquid and the vapour; in the mixture Wood's formula,
     1/(ρc²) = α/(ρ_v c_v²) + (1 − α)/(ρ_l c_l²), with each phase's c² at its saturation state.
     """
+
     gamma_v: float = 1.327
     Lv0: float = 2.5013e6
     el0: float = 617.0
@@ -268,8 +307,7 @@ class WaterPhaseChange(Model):
     def p_phases(self, rho, T):
         """(liquid, mixture, vapour) pressures at (ρ, T)."""
         psat, rhol, _ = self.saturation(T)
-        return (self.K0 * ((rho / rhol) ** self.gamma_l - 1.0) + psat, psat,
-                (self.gamma_v - 1.0) * rho * self.cv_v * T)
+        return (self.K0 * ((rho / rhol) ** self.gamma_l - 1.0) + psat, psat, (self.gamma_v - 1.0) * rho * self.cv_v * T)
 
     def p(self, rho, e):
         T = self.temperature(rho, e)
@@ -279,12 +317,14 @@ class WaterPhaseChange(Model):
 
     def _phase_c2(self, phase, rho, e):
         """c² of one phase's pressure at (ρ, e) by the identity, T from the balance of that phase alone."""
+
         def p(r, en):
             if phase == "liquid":
                 T = (en - self.el0) / self.cv_l + self.T0
                 return self.p_phases(r, T)[0]
             T = (en - self.el0 - self.Lv0) / self.cv_v + self.T0
             return self.p_phases(r, T)[2]
+
         hr, he = _STEP * rho, _STEP * max(abs(e), 1.0)
         dp_drho = p(complex(rho, hr), complex(e)).imag / hr
         dp_de = p(complex(rho), complex(e, he)).imag / he
@@ -309,10 +349,12 @@ class WaterPhaseChange(Model):
         """e with p(ρ, e) = p: bisection on T over [278 K, T_c), where p increases with T at fixed ρ (below
         ~277 K the liquid's density rises with T, and its pressure falls), then e from the balance."""
         lo, hi = 278.0, self.Tc * (1.0 - 1e-12)
+
         def pressure_at(T):
             alpha, _ = self.fractions(complex(rho), complex(T))
             liquid, mixture, vapour = (float(v.real) for v in self.p_phases(complex(rho), complex(T)))
             return liquid if alpha.real == 0.0 else (vapour if alpha.real == 1.0 else mixture)
+
         for _ in range(200):
             mid = 0.5 * (lo + hi)
             lo, hi = (mid, hi) if pressure_at(mid) < p else (lo, mid)
@@ -320,15 +362,17 @@ class WaterPhaseChange(Model):
         return float(self.balance(complex(rho), complex(0.0), complex(T)).real)
 
     def keys(self):
-        return {k: getattr(self, k) for k in ("gamma_v", "Lv0", "el0", "cv_v", "K0", "gamma_l", "cv_l", "T0",
-                                              "pc", "Tc", "rhoc")}
+        return {
+            k: getattr(self, k)
+            for k in ("gamma_v", "Lv0", "el0", "cv_v", "K0", "gamma_l", "cv_l", "T0", "pc", "Tc", "rhoc")
+        }
 
 
 # The reference Fortran code's parameter sets, with their units.
-TNT_CGS = JWL(1.63, 5.484e12, 9.375e10, 4.94, 1.21, 0.28)                 # g/cm³, dyn/cm² (case 05)
-EXPLOSIVE_MBAR = JWL(1.7, 5.4094, 0.093726, 4.5, 1.1, 0.35)              # g/cm³, Mbar (case 06)
+TNT_CGS = JWL(1.63, 5.484e12, 9.375e10, 4.94, 1.21, 0.28)  # g/cm³, dyn/cm² (case 05)
+EXPLOSIVE_MBAR = JWL(1.7, 5.4094, 0.093726, 4.5, 1.1, 0.35)  # g/cm³, Mbar (case 06)
 PBX9501_ISENTROPE = JWLIsentropic(1.84, 8.545, 0.20493, 0.00754, 4.6, 1.35, 0.25)  # Mbar
-WATER_TAIT_CGS = Tait(1.0, 3.31e9, 7.15, 1.0e6, 220.2726)                # g/cm³, dyn/cm² (case 05)
+WATER_TAIT_CGS = Tait(1.0, 3.31e9, 7.15, 1.0e6, 220.2726)  # g/cm³, dyn/cm² (case 05)
 WATER_GRUNEISEN_MBAR = MieGruneisen(1.0, 0.1484, 0.11, 1.979, 0.0, 0.0, 3.0)  # g/cm³, cm/µs (case 06)
 
 
@@ -338,8 +382,11 @@ if __name__ == "__main__":  # the values quoted by tests/eos/eos_point.cpp
         ("JWL TNT", TNT_CGS, [(1.63, 4.2181595e10), (0.8, 2.0e10), (2.0, 5.0e10)]),
         ("JWL TNT burn 0.74", JWL(1.63, 5.484e12, 9.375e10, 4.94, 1.21, 0.28, 0.74), [(1.9, 4.0e10), (2.5, 4.0e10)]),
         ("JWL isentrope", PBX9501_ISENTROPE, [(1.84, 0.0), (2.4, 0.0), (1.2, 0.0)]),
-        ("JWL isentrope burn 0.74", JWLIsentropic(1.84, 8.545, 0.20493, 0.00754, 4.6, 1.35, 0.25, 0.7403311),
-         [(2.1, 0.0)]),
+        (
+            "JWL isentrope burn 0.74",
+            JWLIsentropic(1.84, 8.545, 0.20493, 0.00754, 4.6, 1.35, 0.25, 0.7403311),
+            [(2.1, 0.0)],
+        ),
         ("Gruneisen water", WATER_GRUNEISEN_MBAR, [(1.2, 0.01), (0.9, 0.01), (1.0, 0.02)]),
         ("Gruneisen S2 S3", MieGruneisen(2.7, 0.53, 1.97, 1.5, 0.3, 0.1, 0.48), [(3.0, 0.05)]),
     ]
@@ -348,10 +395,26 @@ if __name__ == "__main__":  # the values quoted by tests/eos/eos_point.cpp
             print(f"{label:28s} rho {rho!r:8} e {e!r:14} p {model.pressure(rho, e)!r:24} c {model.c(rho, e)!r}")
     # WaterPhaseChange (SI): compressed liquid, two mixtures and vapour at four temperatures; states (ρ, e).
     water = WaterPhaseChange()
-    for rho, e in [(1008.0, 7.0e4), (700.0, 8.0e4), (10.0, 1.2e5), (0.007, 2.53e6),
-                   (983.0, 3.2e5), (680.0, 3.4e5), (10.0, 5.0e5), (0.13, 2.65e6),
-                   (899.0, 7.4e5), (625.0, 7.8e5), (13.7, 1.0e6), (2.4, 2.8e6),
-                   (763.0, 1.17e6), (540.0, 1.2e6), (38.7, 1.5e6), (15.7, 2.92e6)]:
+    for rho, e in [
+        (1008.0, 7.0e4),
+        (700.0, 8.0e4),
+        (10.0, 1.2e5),
+        (0.007, 2.53e6),
+        (983.0, 3.2e5),
+        (680.0, 3.4e5),
+        (10.0, 5.0e5),
+        (0.13, 2.65e6),
+        (899.0, 7.4e5),
+        (625.0, 7.8e5),
+        (13.7, 1.0e6),
+        (2.4, 2.8e6),
+        (763.0, 1.17e6),
+        (540.0, 1.2e6),
+        (38.7, 1.5e6),
+        (15.7, 2.92e6),
+    ]:
         T, alpha = water.state(rho, e)
-        print(f"water rho {rho!r:8} e {e!r:10} p {water.pressure(rho, e)!r:24} c {water.c(rho, e)!r:22} "
-              f"T {T!r:20} alpha {alpha!r}")
+        print(
+            f"water rho {rho!r:8} e {e!r:10} p {water.pressure(rho, e)!r:24} c {water.c(rho, e)!r:22} "
+            f"T {T!r:20} alpha {alpha!r}"
+        )

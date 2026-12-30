@@ -29,7 +29,7 @@ namespace sphiros {
 template <int D>
 struct SymmetricSphere {
     ArborX::Point<D, Real> centre;  ///< x_i
-    Real support;  ///< κh_i
+    Real support;                   ///< κh_i
     /// The centre, for ArborX's ordering of the queries.
     KOKKOS_FUNCTION const ArborX::Point<D, Real>& centroid() const { return centre; }
     /// The radius κh_i.
@@ -94,8 +94,8 @@ struct LeafSphere {
 /// The queries: one SymmetricSphere per Owned Particle, tagged with its index.
 template <int D>
 struct OwnedQueries {
-    LeafSphere<D> leaf;    ///< the spheres, from which each query's is taken
-    std::size_t n_owned;   ///< the number of queries
+    LeafSphere<D> leaf;   ///< the spheres, from which each query's is taken
+    std::size_t n_owned;  ///< the number of queries
 };
 
 /// Turns an ArborX match (query i, value j) into f(i, j, x_ij, r²).
@@ -146,7 +146,7 @@ template <int D>
 class BVHSearch {
     using MemorySpace = Kokkos::DefaultExecutionSpace::memory_space;  ///< where the tree lives
     /// The BVH: leaves hold a Particle index, their spheres from LeafSphere.
-    using Tree        = ArborX::BoundingVolumeHierarchy<MemorySpace, int, detail::LeafSphere<D>>;
+    using Tree = ArborX::BoundingVolumeHierarchy<MemorySpace, int, detail::LeafSphere<D>>;
 
    public:
     /// Builds the tree over Owned + Ghost Particles with leaf radii κh. Call once per step, after h is

@@ -46,9 +46,8 @@ void startUp(const sphiros::driver::CommandLine& cl, int rank) {
     });
 
     const app::RunContext context{cl, rank, in, cloud};
-    driver::dispatch(in, [&]<int D, class K, Discretisation Disc, Integrator I>() {
-        app::runSimulation<D, K, Disc, I>(context);
-    });
+    driver::dispatch(
+        in, [&]<int D, class K, Discretisation Disc, Integrator I>() { app::runSimulation<D, K, Disc, I>(context); });
 }
 
 /// Runs startUp on every rank and agrees on the outcome of the start-up, so all ranks fail together (no

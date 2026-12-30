@@ -1,7 +1,7 @@
 /// \file
 /// One-per-Simulation choices that are template parameters of the Spatial solver and the integrator,
-/// and the per-plane mirror rule: `input` parses them, the start-up dispatch turns them into template arguments, and the
-/// device-side modules use them without including `input`.
+/// and the per-plane mirror rule: `input` parses them, the start-up dispatch turns them into template arguments, and
+/// the device-side modules use them without including `input`.
 #pragma once
 
 namespace sphiros {

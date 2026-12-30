@@ -11,6 +11,7 @@ Solvers and Numerical Methods for Fluid Dynamics", with the general EOS of Menik
 
 For a stiffened gas it reproduces riemann.py's closed form (test_riemann_eos.py). Vacuum is not handled.
 """
+
 from dataclasses import dataclass
 import math
 

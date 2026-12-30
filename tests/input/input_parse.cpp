@@ -120,7 +120,7 @@ particles:
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
 )",
-                          "t.yaml");
+                                    "t.yaml");
     EXPECT_EQ(s.simulation.units, "");
     EXPECT_DOUBLE_EQ(s.eos.get<0>(0).pcutoff, 0.0);
     EXPECT_DOUBLE_EQ(s.lattice[0].eint, 3.0);
@@ -150,8 +150,8 @@ particles:
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {scheme: leapfrog, dt: 1.0e-6, end_time: 1.0e-5}
 )",
-                          "t.yaml");
-    const auto& water = s.eos.get<sphiros::kTagOf<sphiros::EOSTypes, sphiros::WaterPhaseChange>>(0);
+                                    "t.yaml");
+    const auto& water       = s.eos.get<sphiros::kTagOf<sphiros::EOSTypes, sphiros::WaterPhaseChange>>(0);
     EXPECT_EQ(water.K0, 2.2e9);
     EXPECT_EQ(water.rhov_c[5], -60.0);
     EXPECT_EQ(water.gamma_l, 7.5);  // the defaults
@@ -200,15 +200,16 @@ TEST(InputParse, AMissingRequiredParameterIsAnError) {
               "sod.yaml: eos[0] 'gas': gamma: missing required parameter");
     EXPECT_EQ(errorFor(withEdit("{name: sod, dimension: 1, units: \"SI\"}", "{name: sod}")),
               "sod.yaml: simulation: dimension: missing required key");
-    EXPECT_EQ(errorFor(withEdit("cfl: 0.3, ", "")),
-              "sod.yaml: time_integration: give exactly one of dt and cfl");
+    EXPECT_EQ(errorFor(withEdit("cfl: 0.3, ", "")), "sod.yaml: time_integration: give exactly one of dt and cfl");
 }
 
 TEST(InputParse, AnUnknownTypeIsAnError) {
     EXPECT_EQ(errorFor(withEdit("type: IdealGas", "type: IdealGaz")),
-              "sod.yaml: eos[0] 'gas': type: unknown EOS type 'IdealGaz' (known: IdealGas, StiffenedGas, Tait, JWL, JWLIsentropic, MieGruneisen, WaterPhaseChange)");
+              "sod.yaml: eos[0] 'gas': type: unknown EOS type 'IdealGaz' (known: IdealGas, StiffenedGas, Tait, JWL, "
+              "JWLIsentropic, MieGruneisen, WaterPhaseChange)");
     EXPECT_EQ(errorFor(withEdit("type: Inviscid", "type: Elastic")),
-              "sod.yaml: material_models[0] 'inviscid': type: unknown material-model type 'Elastic' (known: Inviscid, Newtonian)");
+              "sod.yaml: material_models[0] 'inviscid': type: unknown material-model type 'Elastic' (known: Inviscid, "
+              "Newtonian)");
     EXPECT_EQ(errorFor(withEdit("type: gaussian", "type: quintic")),
               "sod.yaml: solver.kernel: type: unknown kernel 'quintic' (known: gaussian, cubic_spline, "
               "quartic_spline, quintic_spline, wendland_c2, wendland_c4, wendland_c6, sinc)");
@@ -259,31 +260,38 @@ particles:
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
 boundaries:
-  mirror_planes: )" + planes + "\n";
+  mirror_planes: )" +
+               planes + "\n";
     };
-    EXPECT_NO_THROW(parse(with("[ {point: [0, 0], normal: [-1, 0], type: slip}, {point: [0, 0], normal: [0, -1], type: stick},"
-                               " {point: [1, 1], normal: [2, 0], type: slip} ]"),
-                          "t.yaml"));
-    EXPECT_EQ(errorFor(with("[ {point: [0, 0], normal: [-1, 0], type: slip}, {point: [0, 0], normal: [-1, -1], type: slip} ]"),
-                       "t.yaml"),
-              "t.yaml: boundaries.mirror_planes[1]: normal: neither orthogonal nor parallel to mirror_planes[0]");
+    EXPECT_NO_THROW(
+        parse(with("[ {point: [0, 0], normal: [-1, 0], type: slip}, {point: [0, 0], normal: [0, -1], type: stick},"
+                   " {point: [1, 1], normal: [2, 0], type: slip} ]"),
+              "t.yaml"));
+    EXPECT_EQ(
+        errorFor(
+            with("[ {point: [0, 0], normal: [-1, 0], type: slip}, {point: [0, 0], normal: [-1, -1], type: slip} ]"),
+            "t.yaml"),
+        "t.yaml: boundaries.mirror_planes[1]: normal: neither orthogonal nor parallel to mirror_planes[0]");
 }
 
 // ---- Navier–Stokes: the Newtonian model, moving walls, periodic axes --------------------
 
 // A 2D input with a Newtonian fluid; `boundaries` replaced by the argument.
-std::string viscous(const std::string& boundaries, const std::string& model = "{name: water, type: Newtonian, mu: 1.0e-3}") {
+std::string viscous(const std::string& boundaries,
+                    const std::string& model = "{name: water, type: Newtonian, mu: 1.0e-3}") {
     return R"(
 simulation:       {name: t, dimension: 2}
 eos:              [ {name: gas, type: IdealGas, gamma: 1.4} ]
-material_models:  [ )" + model + R"( ]
+material_models:  [ )" +
+           model + R"( ]
 parts:            [ {name: a, eos: gas, material_model: water} ]
 particles:
   lattice: [ {part: a, box: [[0, 0], [1, 1]], spacing: 0.5, state: {rho: 1.0, eint: 3.0}} ]
 solver:           {kernel: {type: cubic_spline}}
 time_integration: {scheme: leapfrog, dt: 1.0e-3, end_time: 1.0}
 boundaries:
-)" + boundaries + "\n";
+)" + boundaries +
+           "\n";
 }
 
 TEST(InputParse, ANewtonianFluidHasANonNegativeViscosity) {
@@ -301,24 +309,25 @@ TEST(InputParse, ANewtonianFluidHasANonNegativeViscosity) {
 }
 
 TEST(InputParse, AStickPlaneTakesATangentialVelocity) {
-    const SimulationInput s = parse(
-        viscous("  mirror_planes: [ {point: [0, 1], normal: [0, 1], type: stick, velocity: [0.5, 0]},"
-                " {point: [0, 0], normal: [0, -1], type: stick} ]"),
-        "t.yaml");
+    const SimulationInput s =
+        parse(viscous("  mirror_planes: [ {point: [0, 1], normal: [0, 1], type: stick, velocity: [0.5, 0]},"
+                      " {point: [0, 0], normal: [0, -1], type: stick} ]"),
+              "t.yaml");
     ASSERT_EQ(s.mirror_planes.size(), 2u);
     EXPECT_EQ(s.mirror_planes[0].velocity, (std::vector<Real>{0.5, 0.0}));
     EXPECT_EQ(s.mirror_planes[1].velocity, (std::vector<Real>{0.0, 0.0}));
     EXPECT_EQ(errorFor(viscous("  mirror_planes: [ {point: [0, 1], normal: [0, 1], type: slip, velocity: [0.5, 0]} ]"),
                        "t.yaml"),
               "t.yaml: boundaries.mirror_planes[0]: velocity: only a stick plane takes a velocity");
-    EXPECT_EQ(errorFor(viscous("  mirror_planes: [ {point: [0, 1], normal: [0, 1], type: stick, velocity: [0.5, 0.1]} ]"),
-                       "t.yaml"),
-              "t.yaml: boundaries.mirror_planes[0]: velocity: must be tangential to the plane");
+    EXPECT_EQ(
+        errorFor(viscous("  mirror_planes: [ {point: [0, 1], normal: [0, 1], type: stick, velocity: [0.5, 0.1]} ]"),
+                 "t.yaml"),
+        "t.yaml: boundaries.mirror_planes[0]: velocity: must be tangential to the plane");
 }
 
 TEST(InputParse, PeriodicAxesNameAnAxisAndARange) {
-    const SimulationInput s = parse(viscous("  periodic: [ {axis: x, range: [0, 1]}, {axis: y, range: [-0.5, 0.5]} ]"),
-                                    "t.yaml");
+    const SimulationInput s =
+        parse(viscous("  periodic: [ {axis: x, range: [0, 1]}, {axis: y, range: [-0.5, 0.5]} ]"), "t.yaml");
     ASSERT_EQ(s.periodic.size(), 2u);
     EXPECT_EQ(s.periodic[0].axis, 0);
     EXPECT_EQ(s.periodic[0].lo, 0.0);
@@ -364,8 +373,8 @@ TEST(InputParse, DtMinIsAPositiveNumber) {
 
 TEST(InputParse, AFilePartMapIsChecked) {
     const auto with = [&](const std::string& map) {
-        return withEdit("particles:\n  lattice:", "particles:\n  file: {path: c.vtkhdf, part_field: id, part_map: " + map +
-                                                       "}\n  lattice:");
+        return withEdit("particles:\n  lattice:",
+                        "particles:\n  file: {path: c.vtkhdf, part_field: id, part_map: " + map + "}\n  lattice:");
     };
     EXPECT_EQ(errorFor(with("{1: {part: left, mass: 1.0}, 2: {part: left, mass: 2.0}}")),
               "sod.yaml: particles.file.part_map[2]: mass: differs from the mass of file id 1 for the same Part");
@@ -376,7 +385,8 @@ TEST(InputParse, AFilePartMapIsChecked) {
 }
 
 TEST(InputParse, AYamlSyntaxErrorNamesTheFile) {
-    EXPECT_EQ(errorFor("simulation: {name: sod"), "sod.yaml: invalid YAML: end of map flow not found (line 1, column 1)");
+    EXPECT_EQ(errorFor("simulation: {name: sod"),
+              "sod.yaml: invalid YAML: end of map flow not found (line 1, column 1)");
 }
 
 }  // namespace

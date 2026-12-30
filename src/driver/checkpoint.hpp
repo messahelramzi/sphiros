@@ -54,7 +54,7 @@ inline constexpr const char* kMinHOverVsig     = "MinHOverVsig";       ///< the 
 inline constexpr const char* kViscousDt        = "ViscousDt";          ///< the viscous bound at tⁿ (absent: +∞)
 inline constexpr const char* kDimension        = "Dimension";          ///< D
 inline constexpr const char* kCheckpointMarker = "SPHirosCheckpoint";  ///< holds kCheckpointFormat
-inline constexpr double kCheckpointFormat     = 1;                     ///< the checkpoint format version
+inline constexpr double kCheckpointFormat      = 1;                    ///< the checkpoint format version
 
 /// A checkpoint of an evolved-stress store would need history, which io does not write yet.
 inline void refuseEvolvedStress(const ParticleOptions& options) {
@@ -159,8 +159,9 @@ class CheckpointWriter {
     void adoptEarlier(std::int64_t step) {
         const std::filesystem::path prefix(config_.prefix);
         const std::filesystem::path dir = prefix.parent_path().empty() ? "." : prefix.parent_path();
-        const std::regex name(std::regex_replace(prefix.filename().string(), std::regex(R"([.^$|()\[\]{}*+?\\])"), R"(\$&)") +
-                              R"(_(\d{8,})\.vtkhdf)");
+        const std::regex name(
+            std::regex_replace(prefix.filename().string(), std::regex(R"([.^$|()\[\]{}*+?\\])"), R"(\$&)") +
+            R"(_(\d{8,})\.vtkhdf)");
         std::vector<std::pair<std::int64_t, std::string>> found;
         std::error_code ec;
         for (const auto& entry : std::filesystem::directory_iterator(dir, ec)) {
@@ -174,12 +175,12 @@ class CheckpointWriter {
         for (const auto& f : found) written_.push_back(f.second);
     }
 
-    input::CheckpointConfig config_;  ///< the `checkpoint` section
-    std::string units_;               ///< the Units attribute of every file
-    MPI_Comm comm_;                   ///< the ranks writing each file together
-    int rank_            = 0;         ///< this rank in comm_
-    std::int64_t next_k_ = 0;         ///< by time: the k of the next checkpoint time kτ
-    io::VTKHDFStaging<D> staging_;    ///< the host copies written from
+    input::CheckpointConfig config_;   ///< the `checkpoint` section
+    std::string units_;                ///< the Units attribute of every file
+    MPI_Comm comm_;                    ///< the ranks writing each file together
+    int rank_            = 0;          ///< this rank in comm_
+    std::int64_t next_k_ = 0;          ///< by time: the k of the next checkpoint time kτ
+    io::VTKHDFStaging<D> staging_;     ///< the host copies written from
     std::deque<std::string> written_;  ///< rank 0: the files counted by keep, oldest first
 };
 
@@ -202,8 +203,8 @@ Restored<D> readCheckpoint(const std::string& path, const ParticleOptions& optio
     int rank = 0, ranks = 1;
     MPI_Comm_rank(comm, &rank);
     MPI_Comm_size(comm, &ranks);
-    const std::size_t total     = io::countVTKHDFPoints(path);
-    const auto [first, count]   = detail::equalBlock(total, rank, ranks);
+    const std::size_t total   = io::countVTKHDFPoints(path);
+    const auto [first, count] = detail::equalBlock(total, rank, ranks);
     const io::RowRange rows{first, count};
     const PointCloud cloud = io::readVTKHDF(path, rows);
 
@@ -234,7 +235,7 @@ Restored<D> readCheckpoint(const std::string& path, const ParticleOptions& optio
             values     = &it->second.values;
             components = it->second.components;
         }
-        using V           = std::remove_cvref_t<decltype(view)>;
+        using V            = std::remove_cvref_t<decltype(view)>;
         const int expected = d.kind == FieldKind::Vector ? 3 : 1;
         if (components != expected)
             fail("PointData/" + std::string(d.name) + " has " + std::to_string(components) + " components, expected " +

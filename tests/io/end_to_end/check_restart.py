@@ -20,6 +20,7 @@ magnitude (and the series times within ROUND_OFF), since the pair sums change or
 Measured: at most 6e-16 in 2D, 4e-15 in 3D, as much as an uninterrupted run on another rank count; any
 restart fault (a field lost, a stale half step) shows at 1e-6 or more. The runs are short, so the
 round-off cannot grow."""
+
 import json
 import os
 import re
@@ -34,10 +35,11 @@ import numpy as np
 
 ROUND_OFF = 1e-12
 
+
 class Case(NamedTuple):
-    name: str               # the output and checkpoint prefix name
-    dt_min_at_start: str    # above dt₀: the run stops at step 0
-    dt_min_mid_run: str     # the CFL dt falls below it at mid_run_step
+    name: str  # the output and checkpoint prefix name
+    dt_min_at_start: str  # above dt₀: the run stops at step 0
+    dt_min_mid_run: str  # the CFL dt falls below it at mid_run_step
     mid_run_step: int
     bitwise_across_ranks: bool  # 1D: bit for bit on any rank counts
 
@@ -63,7 +65,14 @@ STOP_STEP = 20  # max_steps of the stopped run: a multiple of the checkpoint int
 def run(directory, ranks, text, restart=None, expect_failure=False):
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "input.yaml").write_text(text)
-    command = [mpiexec, "-n", str(ranks), *os.environ.get("SPHIROS_MPIEXEC_PREFLAGS", "").split(), sphiros, "input.yaml"]
+    command = [
+        mpiexec,
+        "-n",
+        str(ranks),
+        *os.environ.get("SPHIROS_MPIEXEC_PREFLAGS", "").split(),
+        sphiros,
+        "input.yaml",
+    ]
     if restart:
         command += ["--restart", str(restart)]
     threads = os.environ.get("SPHIROS_TEST_THREADS", "1")  # per rank (tests/io/CMakeLists.txt)

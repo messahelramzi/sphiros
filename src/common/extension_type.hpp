@@ -17,10 +17,10 @@ namespace sphiros {
 /// family's CRTP base: trivially copyable and default constructible, derived from Base<T>, with a
 /// `name` and a `params` array of Param, and constructible from the parameter values in that order.
 template <class T, template <class> class Base>
-concept ExtensionType = std::is_trivially_copyable_v<T> && std::is_default_constructible_v<T> &&
-                        std::derived_from<T, Base<T>> && requires {
-                            { T::name } -> std::convertible_to<const char*>;
-                            { T::params.size() } -> std::convertible_to<std::size_t>;
-                        } && std::constructible_from<T, const std::array<Real, T::params.size()>&>;
+concept ExtensionType =
+    std::is_trivially_copyable_v<T> && std::is_default_constructible_v<T> && std::derived_from<T, Base<T>> && requires {
+        { T::name } -> std::convertible_to<const char*>;
+        { T::params.size() } -> std::convertible_to<std::size_t>;
+    } && std::constructible_from<T, const std::array<Real, T::params.size()>&>;
 
 }  // namespace sphiros

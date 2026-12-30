@@ -155,10 +155,12 @@ void expectGhosts(const Particles<D>& p, const GhostRefresh<D>& refresh, const s
         }
         bool found = false;
         for (std::size_t e = 0; e < expected.size() && !found; ++e) {
-            if (used[e] || expected[e].source != s || !near<D>(expected[e].x, gx) || !near<D>(expected[e].v, gv)) continue;
+            if (used[e] || expected[e].source != s || !near<D>(expected[e].x, gx) || !near<D>(expected[e].v, gv))
+                continue;
             used[e] = found = true;
         }
-        EXPECT_TRUE(found) << "unexpected ghost from source " << s << " at " << show<D>(gx) << " with v " << show<D>(gv);
+        EXPECT_TRUE(found) << "unexpected ghost from source " << s << " at " << show<D>(gx) << " with v "
+                           << show<D>(gv);
         EXPECT_EQ(h(slot), h(s));
         EXPECT_EQ(m(slot), m(s));
         EXPECT_EQ(pid(slot), pid(s));
@@ -172,7 +174,8 @@ void expectGhosts(const Particles<D>& p, const GhostRefresh<D>& refresh, const s
 
 template <class T>
 class MirrorGhosts : public testing::Test {};
-using Dims = testing::Types<std::integral_constant<int, 1>, std::integral_constant<int, 2>, std::integral_constant<int, 3>>;
+using Dims =
+    testing::Types<std::integral_constant<int, 1>, std::integral_constant<int, 2>, std::integral_constant<int, 3>>;
 struct DimName {
     template <class T>
     static std::string GetName(int) {
@@ -223,7 +226,8 @@ TYPED_TEST(MirrorGhosts, HaloPointTwoCopiesOmegaFromTheSource) {
     Particles<D> p  = makeParticles<D>({{vec<D>({0.5, 0.5, 0.5}), vec<D>({0, 0, 0}), 0.1},
                                         {vec<D>({0.05, 0.5, 0.5}), vec<D>({0, 0, 0}), 0.1},
                                         {vec<D>({0.95, 0.5, 0.5}), vec<D>({0, 0, 0}), 0.1}});
-    GhostRefresh<D> refresh({{Vec<D>{}, axis<D>(0, -1), MirrorType::slip}, {axis<D>(0, 1), axis<D>(0, 1), MirrorType::stick}});
+    GhostRefresh<D> refresh(
+        {{Vec<D>{}, axis<D>(0, -1), MirrorType::slip}, {axis<D>(0, 1), axis<D>(0, 1), MirrorType::stick}});
     refresh.haloPointOne(p, kKappa);
     ASSERT_EQ(p.n_ghost(), 2u);
     // Pass A finishes Ω on the Owned Particles after halo point 1.
@@ -282,7 +286,7 @@ TEST(MirrorGhosts, Corner2DFollowsThePointReflectionRule) {
         Particles<2> p = makeParticles<2>({{{0.95, 0.9}, {1, 2}, 0.1}});
         GhostRefresh<2> refresh({{{1, 1}, {1, 0}, type}, {{1, 1}, {0, 1}, type}});
         refresh.haloPointOne(p, kKappa);
-        const Real s = type == MirrorType::slip ? -1 : 1;
+        const Real s    = type == MirrorType::slip ? -1 : 1;
         const Vec<2> vx = type == MirrorType::slip ? Vec<2>{-1, 2} : Vec<2>{-1, -2};
         const Vec<2> vy = type == MirrorType::slip ? Vec<2>{1, -2} : Vec<2>{-1, -2};
         expectGhosts<2>(p, refresh, {{0, {1.05, 0.9}, vx}, {0, {0.95, 1.1}, vy}, {0, {1.05, 1.1}, {s * 1, s * 2}}});

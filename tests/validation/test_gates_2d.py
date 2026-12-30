@@ -22,6 +22,7 @@ Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. With SPHIRO
 (harness.py) only the coarsest rung of each run runs, regression- and planarity-gated. The report is written to
 validation_2d_report.md in the work directory.
 """
+
 import os
 from pathlib import Path
 
@@ -89,8 +90,13 @@ def test_planar_flow_stays_planar(name, discretisation, work):
 @pytest.mark.parametrize("name, discretisation", RUNS)
 def test_no_regression_against_the_stored_values(name, discretisation, work):
     case = CASES[name]
-    check_baseline(BASELINE, label(name, discretisation),
-                   {n: errs for n, (_, errs) in ladder(case, work, discretisation).items()}, case.gated, REGRESSION_MARGIN)
+    check_baseline(
+        BASELINE,
+        label(name, discretisation),
+        {n: errs for n, (_, errs) in ladder(case, work, discretisation).items()},
+        case.gated,
+        REGRESSION_MARGIN,
+    )
 
 
 def test_report(work):
@@ -99,12 +105,19 @@ def test_report(work):
     for name, discretisation in RUNS:
         case = CASES[name]
         results = ladder(case, work, discretisation)
-        lines += [f"## {label(name, discretisation)}", "", "| n | Particles | ρ | v | p | eint | max abs v_y / max abs v_x |", "|---|---|---|---|---|---|---|"]
+        lines += [
+            f"## {label(name, discretisation)}",
+            "",
+            "| n | Particles | ρ | v | p | eint | max abs v_y / max abs v_x |",
+            "|---|---|---|---|---|---|---|",
+        ]
         for n in sorted(results):
             state, r = results[n]
             planar = np.max(np.abs(state["vel"][:, 1])) / np.max(np.abs(state["vel"][:, 0]))
-            lines.append(f"| {n} | {case.particles(n)} | {r['rho']:.4e} | {r['v']:.4e} | {r['p']:.4e} | {r['eint']:.4e} | "
-                         + (f"{planar:.1e} |" if case.planar else "- |"))
+            lines.append(
+                f"| {n} | {case.particles(n)} | {r['rho']:.4e} | {r['v']:.4e} | {r['p']:.4e} | {r['eint']:.4e} | "
+                + (f"{planar:.1e} |" if case.planar else "- |")
+            )
         ns = sorted(results)
         if len(ns) > 1:
             orders = {f: order_of_convergence(ns, [results[n][1][f] for n in ns]) for f in FIELDS}

@@ -24,13 +24,13 @@ struct JWLIsentropic : EOSBase<JWLIsentropic> {
                                                   required("R1"), required("R2"), required("omega"),
                                                   optional("v_cj", 1.0)}};
 
-    Real rho0  = 0;      ///< the explosive's initial density ρ₀
-    Real A     = 0;      ///< the first pressure coefficient
-    Real B     = 0;      ///< the second pressure coefficient
-    Real C     = 0;      ///< the power-law coefficient
-    Real R1    = 0;      ///< the first decay rate R₁
-    Real R2    = 0;      ///< the second decay rate R₂
-    Real omega = 0;      ///< the Grüneisen coefficient ω
+    Real rho0  = 0;     ///< the explosive's initial density ρ₀
+    Real A     = 0;     ///< the first pressure coefficient
+    Real B     = 0;     ///< the second pressure coefficient
+    Real C     = 0;     ///< the power-law coefficient
+    Real R1    = 0;     ///< the first decay rate R₁
+    Real R2    = 0;     ///< the second decay rate R₂
+    Real omega = 0;     ///< the Grüneisen coefficient ω
     BurnFraction burn;  ///< F, from `v_cj`
 
     JWLIsentropic() = default;  ///< unset parameters (all 0)
@@ -47,10 +47,10 @@ struct JWLIsentropic : EOSBase<JWLIsentropic> {
 
     /// Pressure and speed of sound at density rho; the internal energy is not used.
     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real /*eint*/) const {
-        const Real v     = rho0 / rho;
-        const Real e1    = A * Kokkos::exp(-R1 * v), e2 = B * Kokkos::exp(-R2 * v);
-        const Real power = C * Kokkos::pow(v, -(1 + omega));
-        const Real ps    = e1 + e2 + power;
+        const Real v  = rho0 / rho;
+        const Real e1 = A * Kokkos::exp(-R1 * v), e2 = B * Kokkos::exp(-R2 * v);
+        const Real power    = C * Kokkos::pow(v, -(1 + omega));
+        const Real ps       = e1 + e2 + power;
         const Real dps_drho = v / rho * (R1 * e1 + R2 * e2 + (1 + omega) * power / v);
         const BurnValue f   = burn.at(v, rho);
         const Real c2       = f.F * dps_drho + f.dF_drho * ps;

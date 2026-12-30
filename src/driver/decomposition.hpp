@@ -85,7 +85,8 @@ void exchangeRows(const V& view, const std::vector<int>& send_rows, const std::v
     const auto host     = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, view);
     std::vector<T> send(send_rows.size() * c), recv(recv_slots.size() * c);
     for (std::size_t j = 0; j < send_rows.size(); ++j)
-        for (std::size_t a = 0; a < c; ++a) send[j * c + a] = rowElement(host, static_cast<std::size_t>(send_rows[j]), a);
+        for (std::size_t a = 0; a < c; ++a)
+            send[j * c + a] = rowElement(host, static_cast<std::size_t>(send_rows[j]), a);
     std::vector<int> send_offsets(send_counts.size() + 1, 0), recv_offsets(recv_counts.size() + 1, 0);
     std::partial_sum(send_counts.begin(), send_counts.end(), send_offsets.begin() + 1);
     std::partial_sum(recv_counts.begin(), recv_counts.end(), recv_offsets.begin() + 1);
@@ -97,7 +98,8 @@ void exchangeRows(const V& view, const std::vector<int>& send_rows, const std::v
              "partition", "MPI_Alltoallv");
     MPI_Type_free(&row);
     for (std::size_t j = 0; j < recv_slots.size(); ++j)
-        for (std::size_t a = 0; a < c; ++a) rowElement(host, static_cast<std::size_t>(recv_slots[j]), a) = recv[j * c + a];
+        for (std::size_t a = 0; a < c; ++a)
+            rowElement(host, static_cast<std::size_t>(recv_slots[j]), a) = recv[j * c + a];
     Kokkos::deep_copy(view, host);
 }
 
@@ -162,8 +164,11 @@ void partition(Particles<D>& particles, MPI_Comm comm) {
 
     // The blocks of the order: rank r holds places [first_r, first_r + count_r).
     std::vector<int> first(size + 1, 0);
-    for (int r = 0; r < size; ++r) first[r + 1] = first[r] + static_cast<int>(detail::equalBlock(n_total, r, size).second);
-    const auto owner = [&](int k) { return static_cast<int>(std::upper_bound(first.begin(), first.end(), k) - first.begin()) - 1; };
+    for (int r = 0; r < size; ++r)
+        first[r + 1] = first[r] + static_cast<int>(detail::equalBlock(n_total, r, size).second);
+    const auto owner = [&](int k) {
+        return static_cast<int>(std::upper_bound(first.begin(), first.end(), k) - first.begin()) - 1;
+    };
 
     // Send in place order: the rows to each rank are contiguous, and each carries its place.
     std::vector<int> send_rows(n);

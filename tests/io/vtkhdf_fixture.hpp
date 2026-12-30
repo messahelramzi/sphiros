@@ -14,7 +14,7 @@ namespace sphiros::test {
 
 struct FixtureOptions {
     std::string type          = "UnstructuredGrid";
-    bool variable_length_type = true;  // h5py writes variable-length strings, VTK fixed-length
+    bool variable_length_type = true;   // h5py writes variable-length strings, VTK fixed-length
     bool steps                = false;  // add a Steps group, as in a time-series file
 };
 
@@ -39,7 +39,7 @@ inline void writeVTKHDF(const std::string& path, const std::vector<PointCloud>& 
     const std::int64_t version[2] = {2, 1};
     hsize_t two                   = 2;
     hid_t space                   = H5Screate_simple(1, &two, nullptr);
-    hid_t attr = H5Acreate2(root, "Version", H5T_STD_I64LE, space, H5P_DEFAULT, H5P_DEFAULT);
+    hid_t attr                    = H5Acreate2(root, "Version", H5T_STD_I64LE, space, H5P_DEFAULT, H5P_DEFAULT);
     H5Awrite(attr, H5T_NATIVE_INT64, version);
     H5Aclose(attr);
     H5Sclose(space);

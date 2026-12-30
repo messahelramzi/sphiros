@@ -29,7 +29,7 @@ namespace {
 
 using sphiros::Real;
 constexpr sphiros::Discretisation kNumberDensity = sphiros::Discretisation::number_density;
-using Solver = sphiros::SpatialSolver<1, sphiros::Gaussian, kNumberDensity>;
+using Solver                                     = sphiros::SpatialSolver<1, sphiros::Gaussian, kNumberDensity>;
 
 constexpr int kFields = 5;  // x, v, rho, p, eint
 
@@ -69,7 +69,7 @@ TEST(Ranks, MatchesTheSingleRankRunToRoundOff) {
     const input::SimulationInput in = input::parseFile(path);
 
     std::vector<std::vector<Real>> reference;
-    std::size_t total = 0;
+    std::size_t total         = 0;
     long long reference_steps = 0;
     if (rank == 0) {
         Particles<1> alone = input::buildParticles<1>(in, nullptr);
@@ -82,7 +82,8 @@ TEST(Ranks, MatchesTheSingleRankRunToRoundOff) {
     unsigned long long total_all = total;
     MPI_Bcast(&total_all, 1, MPI_UNSIGNED_LONG_LONG, 0, MPI_COMM_WORLD);
 
-    Particles<1> particles = rank == 0 ? input::buildParticles<1>(in, nullptr) : Particles<1>(0, input::particleOptions(in));
+    Particles<1> particles =
+        rank == 0 ? input::buildParticles<1>(in, nullptr) : Particles<1>(0, input::particleOptions(in));
     partition(particles, MPI_COMM_WORLD);
     sortByPartAndCell(particles);
     EXPECT_GT(particles.n_owned(), 0u);
@@ -99,8 +100,8 @@ TEST(Ranks, MatchesTheSingleRankRunToRoundOff) {
         Real worst = 0;
         for (std::size_t g = 0; g < total_all; ++g)
             worst = std::max(worst, std::abs(result[g][f] - reference[g][f]) / scale);
-        std::printf("%s on %d ranks vs 1: max |d%s| / max |%s| = %.3e\n", in.simulation.name.c_str(), size,
-                    names[f], names[f], worst);
+        std::printf("%s on %d ranks vs 1: max |d%s| / max |%s| = %.3e\n", in.simulation.name.c_str(), size, names[f],
+                    names[f], worst);
         EXPECT_LT(worst, 1e-10) << names[f];  // NaN fails too
     }
 }
@@ -116,30 +117,31 @@ TEST(SodRanks, TheDensitySummationMatchesTheSingleRankOne) {
     int rank = 0, size = 1;
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &size);
-    input::SimulationInput in = input::parseFile(std::string(SPHIROS_SOURCE_DIR) + "/examples/sod.yaml");
+    input::SimulationInput in        = input::parseFile(std::string(SPHIROS_SOURCE_DIR) + "/examples/sod.yaml");
     in.solver.initial_density.method = input::InitialDensityMethod::summation;
-    const auto global_max = [](Real local) {
+    const auto global_max            = [](Real local) {
         Real global = 0;
         MPI_Allreduce(&local, &global, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
         return global;
     };
 
     std::vector<std::vector<Real>> reference;
-    std::size_t total = 0;
+    std::size_t total        = 0;
     int reference_iterations = 0;
     if (rank == 0) {
         Particles<1> alone = input::buildParticles<1>(in, nullptr);
         total              = alone.n_owned();
         sortByPartAndCell(alone);
-        reference_iterations = initialiseDensity<1, Gaussian, kNumberDensity>(alone, spatialSolverConfig<1>(in, MPI_COMM_SELF),
-                                                                              densitySummation(in));
+        reference_iterations = initialiseDensity<1, Gaussian, kNumberDensity>(
+            alone, spatialSolverConfig<1>(in, MPI_COMM_SELF), densitySummation(in));
         reference = gatherByGlobalId(alone, total, MPI_COMM_SELF);
     }
     unsigned long long total_all = total;
     MPI_Bcast(&total_all, 1, MPI_UNSIGNED_LONG_LONG, 0, MPI_COMM_WORLD);
     MPI_Bcast(&reference_iterations, 1, MPI_INT, 0, MPI_COMM_WORLD);
 
-    Particles<1> particles = rank == 0 ? input::buildParticles<1>(in, nullptr) : Particles<1>(0, input::particleOptions(in));
+    Particles<1> particles =
+        rank == 0 ? input::buildParticles<1>(in, nullptr) : Particles<1>(0, input::particleOptions(in));
     partition(particles, MPI_COMM_WORLD);
     sortByPartAndCell(particles);
     const int iterations = initialiseDensity<1, Gaussian, kNumberDensity>(

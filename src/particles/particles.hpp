@@ -32,19 +32,40 @@ namespace detail {
 template <int D, FieldKind K>
 struct ViewFor;
 /// Int fields: an integer per Particle.
-template <int D> struct ViewFor<D, FieldKind::Int>       { using type = Kokkos::View<int*>; /**< the View type */ };
+template <int D>
+struct ViewFor<D, FieldKind::Int> {
+    using type = Kokkos::View<int*>; /**< the View type */
+};
 /// GlobalId fields: a 64-bit id per Particle.
-template <int D> struct ViewFor<D, FieldKind::GlobalId>  { using type = Kokkos::View<std::int64_t*>; /**< the View type */ };
+template <int D>
+struct ViewFor<D, FieldKind::GlobalId> {
+    using type = Kokkos::View<std::int64_t*>; /**< the View type */
+};
 /// Scalar fields: a Real per Particle.
-template <int D> struct ViewFor<D, FieldKind::Scalar>    { using type = Kokkos::View<Real*>; /**< the View type */ };
+template <int D>
+struct ViewFor<D, FieldKind::Scalar> {
+    using type = Kokkos::View<Real*>; /**< the View type */
+};
 /// Vector fields: D components per Particle.
-template <int D> struct ViewFor<D, FieldKind::Vector>    { using type = Kokkos::View<Real* [D]>; /**< the View type */ };
+template <int D>
+struct ViewFor<D, FieldKind::Vector> {
+    using type = Kokkos::View<Real* [D]>; /**< the View type */
+};
 /// SymTensor fields: the NSym(D) independent components per Particle.
-template <int D> struct ViewFor<D, FieldKind::SymTensor> { using type = Kokkos::View<Real* [NSym(D)]>; /**< the View type */ };
+template <int D>
+struct ViewFor<D, FieldKind::SymTensor> {
+    using type = Kokkos::View<Real * [NSym(D)]>; /**< the View type */
+};
 /// Tensor fields: D × D components per Particle.
-template <int D> struct ViewFor<D, FieldKind::Tensor>    { using type = Kokkos::View<Real* [D][D]>; /**< the View type */ };
+template <int D>
+struct ViewFor<D, FieldKind::Tensor> {
+    using type = Kokkos::View<Real* [D][D]>; /**< the View type */
+};
 /// History fields: n_hist_max history variables per Particle.
-template <int D> struct ViewFor<D, FieldKind::History>   { using type = Kokkos::View<Real**>; /**< the View type */ };
+template <int D>
+struct ViewFor<D, FieldKind::History> {
+    using type = Kokkos::View<Real**>; /**< the View type */
+};
 
 /// A View of type V with `rows` rows; a rank-2 dynamic View (history) also gets `columns` columns.
 template <class V, class Alloc>
@@ -90,8 +111,9 @@ struct PermuteRows {
 template <class V>
 void permuteRows(const V& view, const Kokkos::View<const int*>& perm, std::size_t n) {
     if (n == 0) return;
-    const V old = allocateRows<V>(Kokkos::view_alloc(Kokkos::WithoutInitializing, std::string(view.label()) + "_permute"),
-                                  n, view.rank_dynamic == 2 ? view.extent(1) : 0);
+    const V old =
+        allocateRows<V>(Kokkos::view_alloc(Kokkos::WithoutInitializing, std::string(view.label()) + "_permute"), n,
+                        view.rank_dynamic == 2 ? view.extent(1) : 0);
     if constexpr (V::rank == 1)
         Kokkos::deep_copy(old, Kokkos::subview(view, std::make_pair(std::size_t(0), n)));
     else if constexpr (V::rank == 2)
@@ -127,31 +149,31 @@ struct ParticleFields {
     ViewOf<FieldKind::Int> part_id;         ///< the Particle's Part
     ViewOf<FieldKind::GlobalId> global_id;  ///< the permanent global id
     // evolved state
-    ViewOf<FieldKind::Vector> x;            ///< position
-    ViewOf<FieldKind::Vector> v;            ///< velocity
-    ViewOf<FieldKind::Scalar> rho;          ///< density ρ
-    ViewOf<FieldKind::Scalar> eint;         ///< specific internal energy
-    ViewOf<FieldKind::SymTensor> s;         ///< deviatoric stress (evolved-stress group)
-    ViewOf<FieldKind::History> history;     ///< the material model's history variables (evolved-stress group)
+    ViewOf<FieldKind::Vector> x;         ///< position
+    ViewOf<FieldKind::Vector> v;         ///< velocity
+    ViewOf<FieldKind::Scalar> rho;       ///< density ρ
+    ViewOf<FieldKind::Scalar> eint;      ///< specific internal energy
+    ViewOf<FieldKind::SymTensor> s;      ///< deviatoric stress (evolved-stress group)
+    ViewOf<FieldKind::History> history;  ///< the material model's history variables (evolved-stress group)
     // leapfrog cross-step
-    ViewOf<FieldKind::Scalar> rho_half;     ///< ρ at the half step t^{n−½}
-    ViewOf<FieldKind::Scalar> eint_half;    ///< eint at the half step
-    ViewOf<FieldKind::Vector> v_half;       ///< v at the half step
-    ViewOf<FieldKind::SymTensor> s_half;    ///< s at the half step (evolved-stress group)
+    ViewOf<FieldKind::Scalar> rho_half;   ///< ρ at the half step t^{n−½}
+    ViewOf<FieldKind::Scalar> eint_half;  ///< eint at the half step
+    ViewOf<FieldKind::Vector> v_half;     ///< v at the half step
+    ViewOf<FieldKind::SymTensor> s_half;  ///< s at the half step (evolved-stress group)
     // derived per step
-    ViewOf<FieldKind::Scalar> h;            ///< smoothing length h = η (m/ρ)^{1/D}
-    ViewOf<FieldKind::Scalar> p;            ///< pressure, from the EOS
-    ViewOf<FieldKind::Scalar> c;            ///< speed of sound, from the EOS
-    ViewOf<FieldKind::Scalar> omega;        ///< the grad-h factor Ω
-    ViewOf<FieldKind::Tensor> grad_v;       ///< velocity gradient, grad_v(i, a, b) = ∂v_a/∂x_b (gradient group)
-    ViewOf<FieldKind::SymTensor> sigma_dev; ///< deviatoric stress from the material model (gradient group)
-    ViewOf<FieldKind::Scalar> temperature;  ///< T from the EOS, 0 where it has none (thermo group, at output)
-    ViewOf<FieldKind::Scalar> void_fraction;///< α from the EOS, 0 where it has none (thermo group, at output)
+    ViewOf<FieldKind::Scalar> h;              ///< smoothing length h = η (m/ρ)^{1/D}
+    ViewOf<FieldKind::Scalar> p;              ///< pressure, from the EOS
+    ViewOf<FieldKind::Scalar> c;              ///< speed of sound, from the EOS
+    ViewOf<FieldKind::Scalar> omega;          ///< the grad-h factor Ω
+    ViewOf<FieldKind::Tensor> grad_v;         ///< velocity gradient, grad_v(i, a, b) = ∂v_a/∂x_b (gradient group)
+    ViewOf<FieldKind::SymTensor> sigma_dev;   ///< deviatoric stress from the material model (gradient group)
+    ViewOf<FieldKind::Scalar> temperature;    ///< T from the EOS, 0 where it has none (thermo group, at output)
+    ViewOf<FieldKind::Scalar> void_fraction;  ///< α from the EOS, 0 where it has none (thermo group, at output)
     // rates (also Liu's previous rates)
-    ViewOf<FieldKind::Vector> dvdt;         ///< dv/dt
-    ViewOf<FieldKind::Scalar> drhodt;       ///< dρ/dt
-    ViewOf<FieldKind::Scalar> deintdt;      ///< deint/dt
-    ViewOf<FieldKind::SymTensor> dsdt;      ///< ds/dt (evolved-stress group)
+    ViewOf<FieldKind::Vector> dvdt;     ///< dv/dt
+    ViewOf<FieldKind::Scalar> drhodt;   ///< dρ/dt
+    ViewOf<FieldKind::Scalar> deintdt;  ///< deint/dt
+    ViewOf<FieldKind::SymTensor> dsdt;  ///< ds/dt (evolved-stress group)
 };
 
 /// One store for every Part's Particles: Owned Particles in [0, n_owned), Ghost Particles after them
@@ -175,14 +197,14 @@ class Particles : public ParticleFields<D> {
             if (!allocated(field.group)) return;
             using V = std::remove_reference_t<decltype(view)>;
             view    = detail::allocateRows<V>(std::string(field.name), capacity_,
-                                           static_cast<std::size_t>(options_.n_hist_max));
+                                              static_cast<std::size_t>(options_.n_hist_max));
         });
     }
 
-    std::size_t n_owned() const { return n_owned_; }           ///< the number of Owned Particles
-    std::size_t n_ghost() const { return n_ghost_; }           ///< the number of Ghost Particles
-    std::size_t size() const { return n_owned_ + n_ghost_; }   ///< Owned plus Ghost
-    std::size_t capacity() const { return capacity_; }         ///< the rows allocated per field
+    std::size_t n_owned() const { return n_owned_; }             ///< the number of Owned Particles
+    std::size_t n_ghost() const { return n_ghost_; }             ///< the number of Ghost Particles
+    std::size_t size() const { return n_owned_ + n_ghost_; }     ///< Owned plus Ghost
+    std::size_t capacity() const { return capacity_; }           ///< the rows allocated per field
     const ParticleOptions& options() const { return options_; }  ///< the options it was built with
 
     /// Whether the fields of `group` are allocated in this store.
@@ -234,18 +256,26 @@ class Particles : public ParticleFields<D> {
 
     /// The View of field Id.
     template <FieldId Id>
-    ViewOf<Id>& field() { return fieldOf<Id>(*this); }
+    ViewOf<Id>& field() {
+        return fieldOf<Id>(*this);
+    }
     /// The View of field Id (const).
     template <FieldId Id>
-    const ViewOf<Id>& field() const { return fieldOf<Id>(*this); }
+    const ViewOf<Id>& field() const {
+        return fieldOf<Id>(*this);
+    }
 
     /// Calls f(descriptor, view) for every field, in kFieldDescriptors order, allocated or not
     /// (allocated(descriptor.group) tells which). The host-side descriptor list.
     template <class F>
-    void forEachField(F&& f) { visitAll(*this, f, std::make_index_sequence<kFieldCount>{}); }
+    void forEachField(F&& f) {
+        visitAll(*this, f, std::make_index_sequence<kFieldCount>{});
+    }
     /// forEachField on a const store.
     template <class F>
-    void forEachField(F&& f) const { visitAll(*this, f, std::make_index_sequence<kFieldCount>{}); }
+    void forEachField(F&& f) const {
+        visitAll(*this, f, std::make_index_sequence<kFieldCount>{});
+    }
 
    private:
     /// Calls f(descriptor, view) for every field I, in order.
@@ -305,10 +335,10 @@ class Particles : public ParticleFields<D> {
     static_assert(sizeof(ParticleFields<D>) == descriptorViewBytes(std::make_index_sequence<kFieldCount>{}),
                   "ParticleFields<D> must hold exactly one View per entry of kFieldDescriptors");
 
-    ParticleOptions options_;    ///< the optional groups requested
-    std::size_t n_owned_  = 0;   ///< the Owned Particles, slots [0, n_owned_)
-    std::size_t n_ghost_  = 0;   ///< the Ghost Particles, after the Owned
-    std::size_t capacity_ = 0;   ///< the rows allocated per field
+    ParticleOptions options_;   ///< the optional groups requested
+    std::size_t n_owned_  = 0;  ///< the Owned Particles, slots [0, n_owned_)
+    std::size_t n_ghost_  = 0;  ///< the Ghost Particles, after the Owned
+    std::size_t capacity_ = 0;  ///< the rows allocated per field
 };
 
 }  // namespace sphiros

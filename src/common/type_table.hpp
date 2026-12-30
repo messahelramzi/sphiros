@@ -59,8 +59,8 @@ class TypeTableImpl<TypeList<Ts...>, Capacity, std::index_sequence<Is...>> : Typ
         static_assert(tag >= 0, "TypeTable::add: the type is not in this table's type list");
         auto& slots = static_cast<SlotsOf<tag>&>(*this);
         if (slots.count == Capacity)
-            throw std::length_error(std::string("more than ") + std::to_string(Capacity) + " instances of " +
-                                    T::name + " (raise SPHIROS_TYPE_CAPACITY)");
+            throw std::length_error(std::string("more than ") + std::to_string(Capacity) + " instances of " + T::name +
+                                    " (raise SPHIROS_TYPE_CAPACITY)");
         slots.items[slots.count] = instance;
         return {tag, slots.count++};
     }

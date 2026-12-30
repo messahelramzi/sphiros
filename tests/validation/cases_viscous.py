@@ -37,6 +37,7 @@ amplitude to particle disorder (half of it by t = 1 at n = 40), so the physical 
 The error measure is the SPH-volume weighted L1 of the velocity, |v − v_exact| (the Euclidean norm),
 over Σ V_i.
 """
+
 from dataclasses import dataclass
 from math import erf, pi
 from pathlib import Path
@@ -49,27 +50,32 @@ DISSIPATION = "{alpha_rho: 0.0, alpha_v: 0.1, alpha_eint: 0.0}"
 
 
 def _yaml(name, mu, particles, end_time, boundaries, prefix, discretisation, summation, cfl=0.3):
-    return "\n".join([
-        f"simulation:       {{name: {name}, dimension: 2, units: SI}}",
-        f"eos:              [ {{name: gas, type: IdealGas, gamma: {GAMMA!r}}} ]",
-        f"material_models:  [ {{name: fluid, type: Newtonian, mu: {mu!r}}} ]",
-        "parts:            [ {name: fluid, eos: gas, material_model: fluid} ]",
-        "particles:",
-        *particles,
-        f"solver:           {{discretisation: {discretisation}, kernel: {{type: gaussian, eta: 1.2}}, "
-        f"dissipation: {DISSIPATION}"
-        + (", initial_density: {method: summation, shepard: true}" if summation else "") + "}",
-        f"time_integration: {{scheme: leapfrog, cfl: {cfl!r}, end_time: {end_time!r}}}",
-        "boundaries:",
-        *boundaries,
-        f"output:           {{prefix: {prefix}, every: {{time: {end_time!r}}}, fields: [rho, p, eint, v, mass]}}",
-        "",
-    ])
+    return "\n".join(
+        [
+            f"simulation:       {{name: {name}, dimension: 2, units: SI}}",
+            f"eos:              [ {{name: gas, type: IdealGas, gamma: {GAMMA!r}}} ]",
+            f"material_models:  [ {{name: fluid, type: Newtonian, mu: {mu!r}}} ]",
+            "parts:            [ {name: fluid, eos: gas, material_model: fluid} ]",
+            "particles:",
+            *particles,
+            f"solver:           {{discretisation: {discretisation}, kernel: {{type: gaussian, eta: 1.2}}, "
+            f"dissipation: {DISSIPATION}"
+            + (", initial_density: {method: summation, shepard: true}" if summation else "")
+            + "}",
+            f"time_integration: {{scheme: leapfrog, cfl: {cfl!r}, end_time: {end_time!r}}}",
+            "boundaries:",
+            *boundaries,
+            f"output:           {{prefix: {prefix}, every: {{time: {end_time!r}}}, fields: [rho, p, eint, v, mass]}}",
+            "",
+        ]
+    )
 
 
 def _box(lo, hi, s, v=(0.0, 0.0)):
-    return (f"    - {{part: fluid, box: [[{lo[0]!r}, {lo[1]!r}], [{hi[0]!r}, {hi[1]!r}]], spacing: {s!r}, "
-            f"state: {{rho: {RHO0!r}, eint: {U0!r}, v: [{v[0]!r}, {v[1]!r}]}}}}")
+    return (
+        f"    - {{part: fluid, box: [[{lo[0]!r}, {lo[1]!r}], [{hi[0]!r}, {hi[1]!r}]], spacing: {s!r}, "
+        f"state: {{rho: {RHO0!r}, eint: {U0!r}, v: [{v[0]!r}, {v[1]!r}]}}}}"
+    )
 
 
 @dataclass(frozen=True)
@@ -89,11 +95,16 @@ class ShearLayer:
 
     def yaml(self, n, prefix, discretisation="number_density", summation=True):
         s = 1.0 / n
-        lattice = ["  lattice:", _box((0.0, -0.5), (self.length, 0.0), s, (-self.v0, 0.0)),
-                   _box((0.0, 0.0), (self.length, 0.5), s, (self.v0, 0.0))]
-        walls = ["  periodic:       [ {axis: x, range: [0.0, " + repr(self.length) + "]} ]",
-                 "  mirror_planes:  [ {point: [0.0, -0.5], normal: [0.0, -1.0], type: slip}, "
-                 "{point: [0.0, 0.5], normal: [0.0, 1.0], type: slip} ]"]
+        lattice = [
+            "  lattice:",
+            _box((0.0, -0.5), (self.length, 0.0), s, (-self.v0, 0.0)),
+            _box((0.0, 0.0), (self.length, 0.5), s, (self.v0, 0.0)),
+        ]
+        walls = [
+            "  periodic:       [ {axis: x, range: [0.0, " + repr(self.length) + "]} ]",
+            "  mirror_planes:  [ {point: [0.0, -0.5], normal: [0.0, -1.0], type: slip}, "
+            "{point: [0.0, 0.5], normal: [0.0, 1.0], type: slip} ]",
+        ]
         return _yaml(self.name, self.nu * RHO0, lattice, self.end_time, walls, prefix, discretisation, summation)
 
     def exact_velocity(self, points, t):
@@ -122,16 +133,19 @@ class Couette:
     def yaml(self, n, prefix, discretisation="number_density", summation=True):
         s = 1.0 / n
         lattice = ["  lattice:", _box((0.0, 0.0), (self.length, self.height), s)]
-        walls = ["  periodic:       [ {axis: x, range: [0.0, " + repr(self.length) + "]} ]",
-                 "  mirror_planes:  [ {point: [0.0, 0.0], normal: [0.0, -1.0], type: stick}, "
-                 f"{{point: [0.0, {self.height!r}], normal: [0.0, 1.0], type: stick, velocity: [{self.v_wall!r}, 0.0]}} ]"]
+        walls = [
+            "  periodic:       [ {axis: x, range: [0.0, " + repr(self.length) + "]} ]",
+            "  mirror_planes:  [ {point: [0.0, 0.0], normal: [0.0, -1.0], type: stick}, "
+            f"{{point: [0.0, {self.height!r}], normal: [0.0, 1.0], type: stick, velocity: [{self.v_wall!r}, 0.0]}} ]",
+        ]
         return _yaml(self.name, self.nu * RHO0, lattice, self.end_time, walls, prefix, discretisation, summation)
 
     def exact_velocity(self, points, t):
         eta = points[:, 1] / self.height
         k = np.arange(1, self.terms + 1)[:, None]
-        series = np.sum(np.sin(k * pi * (1.0 - eta)) * np.exp(-(k * pi) ** 2 * self.nu * t / self.height ** 2) / k,
-                        axis=0)
+        series = np.sum(
+            np.sin(k * pi * (1.0 - eta)) * np.exp(-((k * pi) ** 2) * self.nu * t / self.height**2) / k, axis=0
+        )
         vx = self.v_wall * (eta - 2.0 / pi * series)
         return np.stack([vx, np.zeros_like(vx)], axis=1)
 
@@ -165,9 +179,10 @@ class TaylorGreen:
         x, y = x.ravel(), y.ravel()
         k, v0 = self.k, self.v0
         points = np.stack([x, y, np.zeros_like(x)], axis=1)
-        vel = np.stack([v0 * np.sin(k * x) * np.cos(k * y), -v0 * np.cos(k * x) * np.sin(k * y), np.zeros_like(x)],
-                       axis=1)
-        p = P0 + RHO0 * v0 ** 2 / 4.0 * (np.cos(2 * k * x) + np.cos(2 * k * y))
+        vel = np.stack(
+            [v0 * np.sin(k * x) * np.cos(k * y), -v0 * np.cos(k * x) * np.sin(k * y), np.zeros_like(x)], axis=1
+        )
+        p = P0 + RHO0 * v0**2 / 4.0 * (np.cos(2 * k * x) + np.cos(2 * k * y))
         with h5py.File(path, "w") as f:
             g = f.create_group("VTKHDF")
             g.attrs["Version"] = np.array([2, 1], dtype=np.int64)
@@ -187,7 +202,9 @@ class TaylorGreen:
 
     def yaml(self, n, prefix, discretisation="number_density", summation=True):
         mass = RHO0 / (n * n)
-        source = [f"  file: {{path: particles_{n}.vtkhdf, part_field: part, part_map: {{0: {{part: fluid, mass: {mass!r}}}}}}}"]
+        source = [
+            f"  file: {{path: particles_{n}.vtkhdf, part_field: part, part_map: {{0: {{part: fluid, mass: {mass!r}}}}}}}"
+        ]
         walls = ["  periodic:       [ {axis: x, range: [0.0, 1.0]}, {axis: y, range: [0.0, 1.0]} ]"]
         return _yaml(self.name, self.nu * RHO0, source, self.end_time, walls, prefix, discretisation, summation)
 
@@ -196,7 +213,7 @@ class TaylorGreen:
         self.write_particles(n, Path(directory) / f"particles_{n}.vtkhdf")
 
     def decay(self, t):
-        return np.exp(-2.0 * self.nu * self.k ** 2 * t)
+        return np.exp(-2.0 * self.nu * self.k**2 * t)
 
     def exact_velocity(self, points, t):
         x, y, k = points[:, 0], points[:, 1], self.k
@@ -209,8 +226,11 @@ def velocity_error(case, state):
     volume = state["mass"] / state["rho"]
     exact = case.exact_velocity(state["points"], state["time"])
     err = np.linalg.norm(state["vel"][:, :2] - exact, axis=1)
-    return {"v": float(np.sum(volume * err) / np.sum(volume)), "v_max": float(np.max(err)),
-            "rho": float(np.sum(volume * np.abs(state["rho"] - RHO0)) / np.sum(volume))}
+    return {
+        "v": float(np.sum(volume * err) / np.sum(volume)),
+        "v_max": float(np.max(err)),
+        "rho": float(np.sum(volume * np.abs(state["rho"] - RHO0)) / np.sum(volume)),
+    }
 
 
 CASES = {"shear_layer": ShearLayer(), "couette": Couette(), "taylor_green": TaylorGreen()}

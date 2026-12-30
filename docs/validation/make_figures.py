@@ -17,6 +17,7 @@ discretisation: <name> for number_density, <name>_mass and <name>_volume. Rerun 
 (e.g. 04_explosive_air_profiles) to write only those.
 Vector output only: matplotlib 3.11's Agg rasteriser fails with the Spack FreeType 2.14.2.
 """
+
 import sys
 from pathlib import Path
 
@@ -35,7 +36,12 @@ import harness  # noqa: E402
 
 FIGURES = Path(__file__).resolve().parent / "figures"
 DISCRETISATIONS = ("number_density", "mass", "volume")
-LABELS = {"rho": r"density $\rho$", "v": r"velocity $v$", "p": r"pressure $p$", "eint": r"internal energy $e_\mathrm{int}$"}
+LABELS = {
+    "rho": r"density $\rho$",
+    "v": r"velocity $v$",
+    "p": r"pressure $p$",
+    "eint": r"internal energy $e_\mathrm{int}$",
+}
 EXACT = dict(color="black", lw=1.0, label="exact", zorder=3)
 # One colour per rung, coarse (light) to fine (dark): every rung of the ladder is drawn.
 RUNG_COLOURS = ("#9ecae1", "#4292c6", "#d6604d", "#67001f")
@@ -43,7 +49,9 @@ FINE = dict(color=RUNG_COLOURS[-1], lw=0.9)
 
 
 def rung_styles(n):
-    return [dict(color=c, lw=0.8) for c in RUNG_COLOURS[len(RUNG_COLOURS) - n:]]
+    return [dict(color=c, lw=0.8) for c in RUNG_COLOURS[len(RUNG_COLOURS) - n :]]
+
+
 plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "legend.fontsize": 7, "svg.hashsalt": "sphiros"})
 
 
@@ -114,8 +122,10 @@ def planar_sod(work, discretisation="number_density"):
         ax[f].set_xlabel("x")
         ax[f].grid(lw=0.3, alpha=0.5)
     ax["rho"].legend(frameon=False)
-    fig.suptitle(f"planar Sod in 2D at t = {s['time']:.3g}{suffix(discretisation)[1]}, the row of Particles at "
-                 "mid-strip", fontsize=9)
+    fig.suptitle(
+        f"planar Sod in 2D at t = {s['time']:.3g}{suffix(discretisation)[1]}, the row of Particles at mid-strip",
+        fontsize=9,
+    )
     save(fig, "sod_2d_profiles" + suffix(discretisation)[0])
 
 
@@ -130,11 +140,22 @@ def sedov(work):
         centre = 0.5 * (edges[1:] + edges[:-1])
         which = np.digitize(r, edges) - 1
         for f in harness.FIELDS:
-            stats = np.array([np.percentile(ours[f][which == k], (5, 50, 95)) if np.any(which == k)
-                              else (np.nan,) * 3 for k in range(len(centre))])
+            stats = np.array(
+                [
+                    np.percentile(ours[f][which == k], (5, 50, 95)) if np.any(which == k) else (np.nan,) * 3
+                    for k in range(len(centre))
+                ]
+            )
             if n == case.ladder[-1]:
-                ax[f].fill_between(centre, stats[:, 0], stats[:, 2], color=style["color"], alpha=0.25, lw=0,
-                                   label=f"SPHIROS, 5–95 %, n = {n}")
+                ax[f].fill_between(
+                    centre,
+                    stats[:, 0],
+                    stats[:, 2],
+                    color=style["color"],
+                    alpha=0.25,
+                    lw=0,
+                    label=f"SPHIROS, 5–95 %, n = {n}",
+                )
             ax[f].plot(centre, stats[:, 1], **style, label=f"SPHIROS, median, n = {n}")
     n = case.ladder[-1]
     rr = np.linspace(1e-3, 0.8, 2000)
@@ -152,11 +173,13 @@ def sedov(work):
 
     # The density field: mass per cell of a 100 × 100 grid over the quarter.
     bins = 100
-    mass, _, _ = np.histogram2d(s["points"][:, 0], s["points"][:, 1], bins=bins, range=((0, 1), (0, 1)),
-                                weights=s["mass"])
+    mass, _, _ = np.histogram2d(
+        s["points"][:, 0], s["points"][:, 1], bins=bins, range=((0, 1), (0, 1)), weights=s["mass"]
+    )
     fig, ax = plt.subplots(figsize=(4.2, 3.6))
-    image = ax.imshow(mass.T * bins * bins, origin="lower", extent=(0, 1, 0, 1), cmap="viridis",
-                      interpolation="nearest")
+    image = ax.imshow(
+        mass.T * bins * bins, origin="lower", extent=(0, 1, 0, 1), cmap="viridis", interpolation="nearest"
+    )
     phi = np.linspace(0, np.pi / 2, 200)
     rs = case.solution.shock_radius(s["time"])
     ax.plot(rs * np.cos(phi), rs * np.sin(phi), color="white", lw=0.8, ls="--", label="exact shock")
@@ -177,8 +200,12 @@ def kernel_style(kernel, i):
 
 # The kernel figure's panels: (field, x window) on Sod's contact (x ≈ 0.69) and shock (x ≈ 0.85), where
 # the kernels differ; at full scale they overlap.
-KERNEL_ZOOMS = (("rho", (0.64, 0.74), "contact"), ("rho", (0.83, 0.88), "shock"),
-                ("eint", (0.64, 0.74), "contact"), ("p", (0.64, 0.74), "contact"))
+KERNEL_ZOOMS = (
+    ("rho", (0.64, 0.74), "contact"),
+    ("rho", (0.83, 0.88), "shock"),
+    ("eint", (0.64, 0.74), "contact"),
+    ("p", (0.64, 0.74), "contact"),
+)
 
 
 def kernels_figure(base, work, profile, xlabel, title, name):
@@ -190,8 +217,12 @@ def kernels_figure(base, work, profile, xlabel, title, name):
         x, ours, xe, exact = profile(case, harness.run(case, case.ladder[-1], work))
         for ax, (f, (lo, hi), _) in zip(axes.flat, KERNEL_ZOOMS):
             inside = (x >= lo) & (x <= hi)
-            ax.plot(x[inside], ours[f][inside], **kernel_style(kernel, i),
-                    label=f"{kernel}, η = {cases_kernels.ETA[kernel]:g}")
+            ax.plot(
+                x[inside],
+                ours[f][inside],
+                **kernel_style(kernel, i),
+                label=f"{kernel}, η = {cases_kernels.ETA[kernel]:g}",
+            )
     for ax, (f, (lo, hi), where) in zip(axes.flat, KERNEL_ZOOMS):
         inside = (xe >= lo) & (xe <= hi)
         ax.plot(xe[inside], exact[f][inside], **EXACT)
@@ -207,7 +238,12 @@ def sod_profile(case, state):
     lo, hi = case.window or case.domain
     o = np.argsort(state["x"])
     xe = np.linspace(lo, hi, 4001)
-    return state["x"][o], {f: state[f][o] for f in harness.FIELDS}, xe, dict(zip(harness.FIELDS, case.exact(state["time"], xe)))
+    return (
+        state["x"][o],
+        {f: state[f][o] for f in harness.FIELDS},
+        xe,
+        dict(zip(harness.FIELDS, case.exact(state["time"], xe))),
+    )
 
 
 def main(work, only=()):
@@ -217,19 +253,33 @@ def main(work, only=()):
     # Every ladder with each discretisation the gates run (Sedov: one mass, number_density only).
     for d in DISCRETISATIONS:
         tail = suffix(d)[0]
-        for name in ("01_air_air", "02_water_water", "03_water_air", "04_explosive_air", "05_explosive_water_tait",
-                     "06_explosive_water_gruneisen", "07_water_cavitation"):
-            figures[f"{name}_profiles{tail}"] = (lambda n=name, d=d: profiles_1d(
-                cases_1d.CASES[n], cases_1d.CASES[n].ladder, runs_1d, f"{n}_profiles", d))
-        figures[f"sod_ladder_profiles{tail}"] = (lambda d=d: profiles_1d(
-            cases_1d.CASES["sod"], cases_1d.CASES["sod"].ladder, runs_1d, "sod_ladder_profiles", d))
+        for name in (
+            "01_air_air",
+            "02_water_water",
+            "03_water_air",
+            "04_explosive_air",
+            "05_explosive_water_tait",
+            "06_explosive_water_gruneisen",
+            "07_water_cavitation",
+        ):
+            figures[f"{name}_profiles{tail}"] = lambda n=name, d=d: profiles_1d(
+                cases_1d.CASES[n], cases_1d.CASES[n].ladder, runs_1d, f"{n}_profiles", d
+            )
+        figures[f"sod_ladder_profiles{tail}"] = lambda d=d: profiles_1d(
+            cases_1d.CASES["sod"], cases_1d.CASES["sod"].ladder, runs_1d, "sod_ladder_profiles", d
+        )
         figures[f"sod_2d_profiles{tail}"] = lambda d=d: planar_sod(runs_2d, d)
     figures["sedov_2d"] = lambda: sedov(runs_2d)
     runs_kernels = work / "runs_kernels"
     sod = cases_kernels.BASES["sod"][0]
     figures["kernels_sod"] = lambda: kernels_figure(
-        "sod", runs_kernels, sod_profile, "x",
-        f"Sod in 1D with each kernel, N = {sod.particles(sod.ladder[-1])}, t = {sod.end_time:g}", "kernels_sod")
+        "sod",
+        runs_kernels,
+        sod_profile,
+        "x",
+        f"Sod in 1D with each kernel, N = {sod.particles(sod.ladder[-1])}, t = {sod.end_time:g}",
+        "kernels_sod",
+    )
     for name, make in figures.items():
         if not only or name in only:
             make()

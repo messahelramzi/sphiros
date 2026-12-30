@@ -22,16 +22,19 @@ namespace sphiros {
 struct QuarticSpline : RadialKernel<QuarticSpline> {
     static constexpr const char* name = "QuarticSpline";  ///< the input's `type` is quartic_spline
     static constexpr std::array<Param, 0> params{};       ///< no parameters
-    static constexpr Real kappa = 2.5;                    ///< the support radius in units of h
+    static constexpr Real kappa       = 2.5;              ///< the support radius in units of h
     static constexpr Real default_eta = 1.2;              ///< η when solver.kernel.eta is left out
 
     /// σ_D: 1/24, 96/(1199π), 1/(20π) for D = 1, 2, 3.
     template <int D>
     KOKKOS_FUNCTION static constexpr Real sigma() {
         static_assert(D >= 1 && D <= 3);
-        if constexpr (D == 1) return 1.0 / 24.0;
-        else if constexpr (D == 2) return 96.0 / (1199.0 * Kokkos::numbers::pi);
-        else return 1.0 / (20.0 * Kokkos::numbers::pi);
+        if constexpr (D == 1)
+            return 1.0 / 24.0;
+        else if constexpr (D == 2)
+            return 96.0 / (1199.0 * Kokkos::numbers::pi);
+        else
+            return 1.0 / (20.0 * Kokkos::numbers::pi);
     }
 
     QuarticSpline() = default;  ///< the kernel has no state
@@ -66,16 +69,19 @@ struct QuarticSpline : RadialKernel<QuarticSpline> {
 struct QuinticSpline : RadialKernel<QuinticSpline> {
     static constexpr const char* name = "QuinticSpline";  ///< the input's `type` is quintic_spline
     static constexpr std::array<Param, 0> params{};       ///< no parameters
-    static constexpr Real kappa = 3.0;                    ///< the support radius in units of h
+    static constexpr Real kappa       = 3.0;              ///< the support radius in units of h
     static constexpr Real default_eta = 1.2;              ///< η when solver.kernel.eta is left out
 
     /// σ_D: 1/120, 7/(478π), 1/(120π) for D = 1, 2, 3.
     template <int D>
     KOKKOS_FUNCTION static constexpr Real sigma() {
         static_assert(D >= 1 && D <= 3);
-        if constexpr (D == 1) return 1.0 / 120.0;
-        else if constexpr (D == 2) return 7.0 / (478.0 * Kokkos::numbers::pi);
-        else return 1.0 / (120.0 * Kokkos::numbers::pi);
+        if constexpr (D == 1)
+            return 1.0 / 120.0;
+        else if constexpr (D == 2)
+            return 7.0 / (478.0 * Kokkos::numbers::pi);
+        else
+            return 1.0 / (120.0 * Kokkos::numbers::pi);
     }
 
     QuinticSpline() = default;  ///< the kernel has no state

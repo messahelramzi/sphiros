@@ -46,7 +46,7 @@ Particles<D> rootParticles(std::size_t n, const std::function<sphiros::Vec<D>(st
     auto x = Kokkos::create_mirror_view(p.x), v = Kokkos::create_mirror_view(p.v);
     auto rho = Kokkos::create_mirror_view(p.rho), eint = Kokkos::create_mirror_view(p.eint);
     auto m = Kokkos::create_mirror_view(p.mass), rho_half = Kokkos::create_mirror_view(p.rho_half);
-    auto gid = Kokkos::create_mirror_view(p.global_id);
+    auto gid  = Kokkos::create_mirror_view(p.global_id);
     auto part = Kokkos::create_mirror_view(p.part_id);
     for (std::size_t k = 0; k < n; ++k) {
         const std::int64_t g = static_cast<std::int64_t>((k * 37) % n);  // 37 is coprime with the sizes used
@@ -74,15 +74,16 @@ Particles<D> rootParticles(std::size_t n, const std::function<sphiros::Vec<D>(st
 }
 
 template <int D>
-void expectFieldsFollowTheirParticles(const Particles<D>& p, const std::function<sphiros::Vec<D>(std::int64_t)>& position) {
-    const auto x = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
-    const auto v = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
-    const auto rho  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
-    const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
-    const auto m = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
+void expectFieldsFollowTheirParticles(const Particles<D>& p,
+                                      const std::function<sphiros::Vec<D>(std::int64_t)>& position) {
+    const auto x        = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
+    const auto v        = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
+    const auto rho      = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
+    const auto eint     = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
+    const auto m        = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
     const auto rho_half = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho_half);
-    const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
-    const auto part = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.part_id);
+    const auto gid      = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
+    const auto part     = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.part_id);
     for (std::size_t k = 0; k < p.n_owned(); ++k) {
         const std::int64_t g = gid(k);
         const auto xg        = position(g);
@@ -114,8 +115,10 @@ std::vector<std::int64_t> allGlobalIds(const Particles<D>& p) {
 
 TEST(Decomposition, EqualBlocksHoldEveryParticleOnceWithItsFields) {
     const std::size_t n = 101;  // not a multiple of 2, 3 or 4
-    const auto position = [](std::int64_t g) { return sphiros::Vec<2>{std::fmod(0.37 * g, 1.0), std::fmod(0.61 * g, 1.0)}; };
-    Particles<2> p      = rootParticles<2>(n, position);
+    const auto position = [](std::int64_t g) {
+        return sphiros::Vec<2>{std::fmod(0.37 * g, 1.0), std::fmod(0.61 * g, 1.0)};
+    };
+    Particles<2> p = rootParticles<2>(n, position);
     sphiros::partition(p, MPI_COMM_WORLD);
 
     EXPECT_EQ(p.n_ghost(), 0u);
@@ -195,7 +198,7 @@ Particles<D> spreadParticles(std::size_t n, const std::function<sphiros::Vec<D>(
     auto x = Kokkos::create_mirror_view(p.x), v = Kokkos::create_mirror_view(p.v);
     auto rho = Kokkos::create_mirror_view(p.rho), eint = Kokkos::create_mirror_view(p.eint);
     auto m = Kokkos::create_mirror_view(p.mass), rho_half = Kokkos::create_mirror_view(p.rho_half);
-    auto gid = Kokkos::create_mirror_view(p.global_id);
+    auto gid  = Kokkos::create_mirror_view(p.global_id);
     auto part = Kokkos::create_mirror_view(p.part_id);
     for (std::size_t k = 0; k < n; ++k) {
         if (static_cast<int>(k % ranks()) != rank()) continue;
@@ -245,7 +248,7 @@ TEST(Decomposition, In2DSpreadParticlesEndInTheSameBlocksAsFromRankZero) {
     const auto position = [](std::int64_t g) {
         return sphiros::Vec<2>{std::fmod(0.6180339887 * g, 1.0), std::fmod(0.4142135624 * g, 1.0)};
     };
-    Particles<2> root   = rootParticles<2>(n, position);
+    Particles<2> root = rootParticles<2>(n, position);
     sphiros::partition(root, MPI_COMM_WORLD);
     Particles<2> spread = spreadParticles<2>(n, position);
     sphiros::partition(spread, MPI_COMM_WORLD);

@@ -40,7 +40,7 @@ std::uint64_t morton(const std::uint32_t (&cell)[D], int bits) {
 template <int D>
 void sortByPartAndCell(Particles<D>& particles) {
     const ProfilingRegion region("sphiros::sortByPartAndCell");
-    constexpr int bits  = 21;
+    constexpr int bits = 21;
     static_assert(bits * D <= 64, "the Morton code must fit in 64 bits");
     const std::size_t n = particles.n_owned();
     if (n == 0) return;
@@ -74,9 +74,8 @@ void sortByPartAndCell(Particles<D>& particles) {
 
     std::vector<int> order(n);
     std::iota(order.begin(), order.end(), 0);
-    std::stable_sort(order.begin(), order.end(), [&](int a, int b) {
-        return part(a) != part(b) ? part(a) < part(b) : code[a] < code[b];
-    });
+    std::stable_sort(order.begin(), order.end(),
+                     [&](int a, int b) { return part(a) != part(b) ? part(a) < part(b) : code[a] < code[b]; });
     Kokkos::View<int*> perm("sort_by_part_and_cell", n);
     auto host_perm = Kokkos::create_mirror_view(perm);
     for (std::size_t i = 0; i < n; ++i) host_perm(i) = order[i];

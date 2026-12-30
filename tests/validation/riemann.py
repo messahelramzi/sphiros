@@ -6,6 +6,7 @@ Dynamics", ch. 4, with the substitution of Ivings, Causon & Toro 1998), so the s
 f_L(p*) + f_R(p*) + u_R − u_L = 0 with Toro's shock / rarefaction branches in p̄_K. Vacuum is not
 handled: p* + p∞_K must stay positive on both sides.
 """
+
 from dataclasses import dataclass
 import math
 
@@ -43,8 +44,10 @@ def _f(p, s):
         root = math.sqrt(a / (pb + b))
         return (pb - pbk) * root, root * (1.0 - 0.5 * (pb - pbk) / (pb + b))
     ratio = pb / pbk  # rarefaction
-    return (2.0 * s.c / (g - 1.0) * (ratio ** ((g - 1.0) / (2.0 * g)) - 1.0),
-            ratio ** (-(g + 1.0) / (2.0 * g)) / (s.rho * s.c))
+    return (
+        2.0 * s.c / (g - 1.0) * (ratio ** ((g - 1.0) / (2.0 * g)) - 1.0),
+        ratio ** (-(g + 1.0) / (2.0 * g)) / (s.rho * s.c),
+    )
 
 
 def star(left, right):

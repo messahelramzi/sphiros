@@ -1,6 +1,7 @@
 """The exact Sedov–Taylor solution, against independent values: the energy
 constant α of Kamm & Timmes ("On efficient generation of numerically robust Sedov solutions", LA-UR-07-2849,
 2007, table 2), the swept-mass identity, and the strong-shock jump conditions."""
+
 import math
 
 import numpy as np

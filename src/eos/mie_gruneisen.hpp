@@ -22,9 +22,8 @@ namespace sphiros {
 struct MieGruneisen : EOSBase<MieGruneisen> {
     static constexpr const char* name = "MieGruneisen";  ///< the input's `type`
     /// The input keys: `rho0`, `c0`, `gamma0`, `S1`, and `S2`, `S3`, `a` (default 0).
-    static constexpr std::array<Param, 7> params{{required("rho0"), required("c0"), required("gamma0"),
-                                                  required("S1"), optional("S2", 0.0), optional("S3", 0.0),
-                                                  optional("a", 0.0)}};
+    static constexpr std::array<Param, 7> params{{required("rho0"), required("c0"), required("gamma0"), required("S1"),
+                                                  optional("S2", 0.0), optional("S3", 0.0), optional("a", 0.0)}};
 
     Real rho0   = 0;  ///< the reference density ρ₀
     Real c0     = 0;  ///< the bulk sound speed c₀ (the intercept of the shock-velocity fit)
@@ -47,10 +46,10 @@ struct MieGruneisen : EOSBase<MieGruneisen> {
 
     /// Pressure and speed of sound at density rho and specific internal energy eint.
     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real eint) const {
-        const Real mu       = rho / rho0 - 1;
+        const Real mu        = rho / rho0 - 1;
         const Real gruneisen = gamma0 + a * mu;
-        const Real p        = cold(mu) + gruneisen * rho0 * eint;
-        const Real c2       = (coldSlope(mu) + a * rho0 * eint) / rho0 + p * gruneisen * rho0 / (rho * rho);
+        const Real p         = cold(mu) + gruneisen * rho0 * eint;
+        const Real c2        = (coldSlope(mu) + a * rho0 * eint) / rho0 + p * gruneisen * rho0 / (rho * rho);
         return {p, Kokkos::sqrt(Kokkos::max(c2, Real(0)))};
     }
     /// The specific internal energy giving pressure p at density rho; where γ₀ + aμ = 0, p does not
@@ -74,7 +73,7 @@ struct MieGruneisen : EOSBase<MieGruneisen> {
         const Real k = rho0 * c0 * c0, m = Kokkos::max(mu, Real(0));
         const Real n  = k * m * (1 + (1 - gamma0 / 2) * m - a / 2 * m * m);
         const Real dn = k * (1 + (2 - gamma0) * m - Real(1.5) * a * m * m);
-        const Real d  = denominator(m), q = 1 + m;
+        const Real d = denominator(m), q = 1 + m;
         const Real dd = -(S1 - 1) - S2 * m * (2 + m) / (q * q) - S3 * m * m * (3 + m) / (q * q * q);
         return dn / (d * d) - 2 * n * dd / (d * d * d);
     }

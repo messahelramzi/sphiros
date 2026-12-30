@@ -9,8 +9,8 @@
 //  - every value is exactly 0 for r ≥ κh (DEV-05).
 // The kernels added from the kernel literature are checked the same way against the published forms:
 // the quartic and quintic B-splines piecewise, the Wendland kernels in Dehnen and Aly's (2012) form with
-// radius R = 2h (the 1D polynomials apart), and the Sinc kernel's shape against (sin x / x)ⁿ. Their ∂W/∂h, and the Wendland kernels' F, are
-// checked by finite difference in kernel_properties.cpp.
+// radius R = 2h (the 1D polynomials apart), and the Sinc kernel's shape against (sin x / x)ⁿ. Their ∂W/∂h, and the
+// Wendland kernels' F, are checked by finite difference in kernel_properties.cpp.
 #include <gtest/gtest.h>
 
 #include <array>
@@ -28,18 +28,20 @@ using sphiros::CubicSpline;
 using sphiros::Gaussian;
 using sphiros::QuarticSpline;
 using sphiros::QuinticSpline;
+using sphiros::Real;
 using sphiros::Sinc;
 using sphiros::WendlandC2;
 using sphiros::WendlandC4;
 using sphiros::WendlandC6;
-using sphiros::Real;
 using sphiros::test::evalOnDevice;
 using sphiros::test::KernelValues;
 
 constexpr Real pi = std::numbers::pi;
 
 // ---- Reference Gaussian (untruncated) ----
-Real referenceGaussianFac(int dim) { return dim == 1 ? 1 / std::sqrt(pi) : dim == 2 ? 1 / pi : 1 / (pi * std::sqrt(pi)); }
+Real referenceGaussianFac(int dim) {
+    return dim == 1 ? 1 / std::sqrt(pi) : dim == 2 ? 1 / pi : 1 / (pi * std::sqrt(pi));
+}
 
 Real referenceGaussianW(int dim, Real r, Real h) {  // W
     const Real q2 = (r / h) * (r / h);
@@ -74,7 +76,7 @@ Real referenceCubicF(int dim, Real r, Real h) {  // ∇W = F · dx
 // π^{D/2} / Z_D: the renormalised σ_D over the untruncated one.
 Real gaussianRenormalisation(int dim) {
     const Real e9 = std::exp(-9.0);
-    const Real z  = dim == 1 ? std::sqrt(pi) * std::erf(3.0)
+    const Real z  = dim == 1   ? std::sqrt(pi) * std::erf(3.0)
                     : dim == 2 ? pi * (1 - e9)
                                : std::pow(pi, 1.5) * std::erf(3.0) - 6 * pi * e9;
     return std::pow(pi, dim / 2.0) / z;

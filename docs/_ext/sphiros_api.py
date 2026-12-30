@@ -11,6 +11,7 @@ complete reference, internals included, is Doxygen's own HTML (developer/cpp_ref
 
 The module summaries are those of the architecture; a new module needs one here.
 """
+
 import os
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -24,24 +25,27 @@ OUT = DOCS / "api" / "_generated"
 
 MODULES = {  # in dependency order, innermost first
     "common": "``Real``, small tensors, ``TypeList`` and ``TypeTable``, parameter declarations, the "
-              "dissipation settings.",
+    "dissipation settings.",
     "particles": "The ``Particles<D>`` store, the field descriptors, the (Part, cell) sort and the host "
-                 "``PointCloud``.",
+    "``PointCloud``.",
     "eos": "The equations of state, their CRTP base, the ``EOSType`` concept and the type list.",
     "material_models": "The material models, their base, concept and type list.",
     "kernels": "The smoothing kernels, their base, concept and type list.",
     "neighbour_search": "Exact symmetric neighbour search: the ArborX BVH, the distributed tree for MPI "
-                        "send-lists, and the brute force for tests.",
+    "send-lists, and the brute force for tests.",
     "ghosts": "Ghost Particles: the MPI halo, mirror planes and the ghost refresh.",
     "spatial_solvers": "The rate evaluation (the spatial solver) and the density initialiser.",
     "time_integrators": "The leapfrog.",
     "io": "VTKHDF files: the writer, the reader and the host staging.",
     "input": "The strict YAML parser, the parsed input and the initial Particles.",
-    "driver": "The time loop, the start-up dispatch, the partition, observers, checkpoints and the "
-              "command line.",
+    "driver": "The time loop, the start-up dispatch, the partition, observers, checkpoints and the command line.",
 }
-MEMBER_DIRECTIVES = {"function": "doxygenfunction", "typedef": "doxygentypedef", "enum": "doxygenenum",
-                     "variable": "doxygenvariable"}
+MEMBER_DIRECTIVES = {
+    "function": "doxygenfunction",
+    "typedef": "doxygentypedef",
+    "enum": "doxygenenum",
+    "variable": "doxygenvariable",
+}
 
 
 def _public(name):
@@ -89,7 +93,8 @@ def entities(xml_dir):
                 if m.get("kind") == "function" and counts[short] > 1:  # overloads need their arguments
                     signature = (m.find("argsstring").text or "()").split(")")[0] + ")"
                 by_file[_relative(location.get("file"))].append(
-                    (int(location.get("line", 0)), MEMBER_DIRECTIVES[m.get("kind")], f"{name}::{short}", signature))
+                    (int(location.get("line", 0)), MEMBER_DIRECTIVES[m.get("kind")], f"{name}::{short}", signature)
+                )
     return by_file
 
 

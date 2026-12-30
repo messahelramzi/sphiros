@@ -1,12 +1,13 @@
 """Checks the output of examples/sedov_2d.yaml (python3 check_sedov_output.py <out dir> [ranks]):
 
-  - the series holds the eleven snapshots t = 0, 0.025, …, 0.25, each with all 10 000 Particles (and one
-    piece per rank);
-  - the total energy Σ m (u + |v|²/2) stays E/4 + the cold gas's to 1e-3: nothing leaves the quarter,
-    and the radial viscosity conserves energy;
-  - at t = 0.25 the density peak lies within 3 % of the exact shock radius (tests/validation/sedov.py),
-    and every Particle stays in the quarter.
+- the series holds the eleven snapshots t = 0, 0.025, …, 0.25, each with all 10 000 Particles (and one
+  piece per rank);
+- the total energy Σ m (u + |v|²/2) stays E/4 + the cold gas's to 1e-3: nothing leaves the quarter,
+  and the radial viscosity conserves energy;
+- at t = 0.25 the density peak lies within 3 % of the exact shock radius (tests/validation/sedov.py),
+  and every Particle stays in the quarter.
 """
+
 import json
 import sys
 from pathlib import Path

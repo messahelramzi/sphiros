@@ -86,11 +86,13 @@ concept KernelInD = requires(const T& k, Real r, Real h) {
 /// methods are checked directly, for D = 1, 2, 3; κ and the default smoothing-length factor η must be
 /// positive compile-time constants.
 template <class T>
-concept KernelType = ExtensionType<T, KernelBase> && requires {
-    { T::kappa } -> std::convertible_to<Real>;
-    { T::default_eta } -> std::convertible_to<Real>;
-} && std::bool_constant<(T::kappa > 0)>::value && std::bool_constant<(T::default_eta > 0)>::value &&
-                     detail::KernelInD<T, 1> && detail::KernelInD<T, 2> && detail::KernelInD<T, 3>;
+concept KernelType =
+    ExtensionType<T, KernelBase> &&
+    requires {
+        { T::kappa } -> std::convertible_to<Real>;
+        { T::default_eta } -> std::convertible_to<Real>;
+    } && std::bool_constant<(T::kappa > 0)>::value && std::bool_constant<(T::default_eta > 0)>::value &&
+    detail::KernelInD<T, 1> && detail::KernelInD<T, 2> && detail::KernelInD<T, 3>;
 
 /// The kernel K built from its parameter values, in its `params` order (host only). Values left out at the
 /// end take their defaults, so a configuration that gives none builds the default kernel.
@@ -102,9 +104,12 @@ K makeKernel(const std::vector<Real>& values) {
     std::array<Real, K::params.size()> all{};
     std::size_t i = 0;  // range-for: a kernel may declare no parameters
     for (const auto& p : K::params) {
-        if (i < values.size()) all[i] = values[i];
-        else if (p.has_default) all[i] = p.default_value;
-        else throw std::invalid_argument(std::string("kernel ") + K::name + ": no value for " + p.name);
+        if (i < values.size())
+            all[i] = values[i];
+        else if (p.has_default)
+            all[i] = p.default_value;
+        else
+            throw std::invalid_argument(std::string("kernel ") + K::name + ": no value for " + p.name);
         ++i;
     }
     return K(all);

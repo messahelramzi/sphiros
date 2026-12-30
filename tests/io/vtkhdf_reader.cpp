@@ -80,7 +80,8 @@ TEST_F(VTKHDFReader, RejectsFilesThatAreNotAVTKHDFUnstructuredGrid) {
     EXPECT_EQ(errorFor(path("text.vtkhdf")), path("text.vtkhdf") + ": cannot open as HDF5");
     EXPECT_EQ(errorFor(path("missing.vtkhdf")), path("missing.vtkhdf") + ": cannot open as HDF5");
     writeVTKHDF(path("poly.vtkhdf"), twoPieces(), {"PolyData", true});
-    EXPECT_EQ(errorFor(path("poly.vtkhdf")), path("poly.vtkhdf") + ": VTKHDF Type is 'PolyData', expected 'UnstructuredGrid'");
+    EXPECT_EQ(errorFor(path("poly.vtkhdf")),
+              path("poly.vtkhdf") + ": VTKHDF Type is 'PolyData', expected 'UnstructuredGrid'");
     writeVTKHDF(path("series.vtkhdf"), twoPieces(), {"UnstructuredGrid", true, /*steps=*/true});
     EXPECT_EQ(errorFor(path("series.vtkhdf")),
               path("series.vtkhdf") + ": a time series (VTKHDF Steps group); give a single-step file");

@@ -53,9 +53,9 @@ namespace detail {
 /// The distributed tree's values: Owned Particle j of this rank as (Sphere{x_j, κh_j}, its key).
 template <int D>
 struct OwnedLeaves {
-    LeafSphere<D> leaf;    ///< the spheres of this rank's Particles
-    std::size_t n_owned;   ///< the number of Owned Particles, the values
-    int rank;              ///< this rank, for each value's key
+    LeafSphere<D> leaf;   ///< the spheres of this rank's Particles
+    std::size_t n_owned;  ///< the number of Owned Particles, the values
+    int rank;             ///< this rank, for each value's key
 };
 
 /// Explicit query spheres: the shifted queries of the periodic images.
@@ -165,15 +165,16 @@ Kokkos::View<SymmetricSphere<D>*> boundaryQueries(const Particles<D>& particles,
         all[2 * D * rank + 2 * a]     = Kokkos::Experimental::infinity_v<Real>;
         all[2 * D * rank + 2 * a + 1] = -Kokkos::Experimental::infinity_v<Real>;
     }
-    Kokkos::View<Real**, Kokkos::LayoutRight> boxes(Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::boundaryQueries::boxes"),
-                               ranks, 2 * D);
-    Kokkos::deep_copy(boxes, Kokkos::View<const Real**, Kokkos::LayoutRight, Kokkos::HostSpace, Kokkos::MemoryUnmanaged>(
-                                 all.data(), ranks, 2 * D));
+    Kokkos::View<Real**, Kokkos::LayoutRight> boxes(
+        Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::boundaryQueries::boxes"), ranks, 2 * D);
+    Kokkos::deep_copy(boxes,
+                      Kokkos::View<const Real**, Kokkos::LayoutRight, Kokkos::HostSpace, Kokkos::MemoryUnmanaged>(
+                          all.data(), ranks, 2 * D));
 
     // 1 where Particle i's sphere meets another rank's box: squared distance to the box within (κh_i)².
     const auto meets = KOKKOS_LAMBDA(const int i) {
-        const Real r  = kappa * h(i) * (1 + Real(1e-12));
-        Real any      = 0;
+        const Real r = kappa * h(i) * (1 + Real(1e-12));
+        Real any     = 0;
         for (int q = 0; q < ranks; ++q) {
             Real d2 = 0;
             for (int a = 0; a < D; ++a) {
@@ -253,7 +254,7 @@ Kokkos::View<RemoteKey*> remoteNeighbours(const Particles<D>& particles, Real ka
     const ExecutionSpace space;
     const detail::LeafSphere<D> leaf{particles.x, particles.h, kappa};
     const ArborX::DistributedTree<MemorySpace, Value> tree(comm, space,
-                                                            detail::OwnedLeaves<D>{leaf, particles.n_owned(), rank});
+                                                           detail::OwnedLeaves<D>{leaf, particles.n_owned(), rank});
     Kokkos::View<Value*, MemorySpace> values("sphiros::remoteNeighbours::values", 0);
     Kokkos::View<int*, MemorySpace> offsets("sphiros::remoteNeighbours::offsets", 0);
     tree.query(space, detail::SphereQueries<D>{detail::boundaryQueries<D>(particles, kappa, comm)}, values, offsets);
@@ -263,8 +264,9 @@ Kokkos::View<RemoteKey*> remoteNeighbours(const Particles<D>& particles, Real ka
     Kokkos::View<Value*, MemorySpace> more("sphiros::remoteNeighbours::periodic_values", 0);
     Kokkos::View<int*, MemorySpace> more_offsets("sphiros::remoteNeighbours::periodic_offsets", 0);
     tree.query(space, detail::SphereQueries<D>{shifted}, more, more_offsets);
-    Kokkos::View<Value*, MemorySpace> all(Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::remoteNeighbours::all"),
-                                          values.extent(0) + more.extent(0));
+    Kokkos::View<Value*, MemorySpace> all(
+        Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::remoteNeighbours::all"),
+        values.extent(0) + more.extent(0));
     Kokkos::deep_copy(Kokkos::subview(all, std::make_pair(std::size_t{0}, values.extent(0))), values);
     Kokkos::deep_copy(Kokkos::subview(all, std::make_pair(values.extent(0), all.extent(0))), more);
     return detail::remoteKeys(all, rank);

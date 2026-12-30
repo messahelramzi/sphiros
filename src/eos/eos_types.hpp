@@ -34,8 +34,8 @@ static_assert(std::is_trivially_copyable_v<EOSTable>, "EOSTable is captured by v
 namespace detail {
 /// The visitor that evaluates an EOS instance at (ρ, eint).
 struct EvalEOS {
-    Real rho;  ///< density
-    Real eint; ///< specific internal energy
+    Real rho;   ///< density
+    Real eint;  ///< specific internal energy
     /// p and c of `eos` at (rho, eint).
     template <class EOS>
     KOKKOS_FUNCTION PressureSound operator()(const EOS& eos) const {
@@ -45,9 +45,9 @@ struct EvalEOS {
 
 /// The visitor that inverts an EOS instance: eint from (ρ, p), or the current eint where p does not depend on it.
 struct EnergyFromPressure {
-    Real rho;  ///< density
-    Real p;    ///< pressure
-    Real eint; ///< the current specific internal energy
+    Real rho;   ///< density
+    Real p;     ///< pressure
+    Real eint;  ///< the current specific internal energy
     /// The specific internal energy giving p at rho for `eos`.
     template <class EOS>
     KOKKOS_FUNCTION Real operator()(const EOS& eos) const {
@@ -56,8 +56,8 @@ struct EnergyFromPressure {
 };
 /// The visitor that asks an EOS instance for T and α (0 for an EOS that knows neither).
 struct ThermoStateOf {
-    Real rho;  ///< density
-    Real eint; ///< specific internal energy
+    Real rho;   ///< density
+    Real eint;  ///< specific internal energy
     /// T and α of `eos` at (rho, eint).
     template <class EOS>
     KOKKOS_FUNCTION ThermoState operator()(const EOS& eos) const {

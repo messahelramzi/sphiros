@@ -81,14 +81,15 @@ void runSimulation(const RunContext& context) {
     if (rank == 0) {
         int ranks = 1;
         MPI_Comm_size(MPI_COMM_WORLD, &ranks);
-        std::printf("%s: %dD, %llu Particles in %zu Parts on %d ranks, kernel %s, discretisation %s, integrator leapfrog\n",
-                    in.simulation.name.c_str(), D, total, in.parts.size(), ranks, K::name, discretisationName(Disc));
+        std::printf(
+            "%s: %dD, %llu Particles in %zu Parts on %d ranks, kernel %s, discretisation %s, integrator leapfrog\n",
+            in.simulation.name.c_str(), D, total, in.parts.size(), ranks, K::name, discretisationName(Disc));
         if (resume)
             std::printf("restart from %s: step %lld, t = %.6e\n", cl.restart->c_str(),
                         static_cast<long long>(resume->step), resume->time);
     }
     const SpatialSolverConfig<D> solver_config = spatialSolverConfig<D>(in, MPI_COMM_WORLD);
-    std::vector<Observer<D>> observers = {[&](const Particles<D>&, const Clock& clock) {
+    std::vector<Observer<D>> observers         = {[&](const Particles<D>&, const Clock& clock) {
         if (rank == 0 && clock.step % 500 == 0)
             std::printf("  step %8lld  t = %.6e  last dt = %.3e\n", static_cast<long long>(clock.step), clock.time,
                         clock.dt_previous);
@@ -105,8 +106,8 @@ void runSimulation(const RunContext& context) {
     try {
         if (!resume && in.solver.initial_density.method == input::InitialDensityMethod::summation) {
             static_assert(std::is_same_v<Real, double>, "the reduction sends MPI_DOUBLE");
-            const int iterations = initialiseDensity<D, K, Disc>(
-                particles, solver_config, densitySummation(in), [](Real local) {
+            const int iterations =
+                initialiseDensity<D, K, Disc>(particles, solver_config, densitySummation(in), [](Real local) {
                     Real global = 0;
                     MPI_Allreduce(&local, &global, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
                     return global;
@@ -152,10 +153,10 @@ void runSimulation(const RunContext& context) {
 }  // namespace sphiros::app
 
 /// Instantiates runSimulation<D, K, Disc, leapfrog> for one dimension D and every discretisation.
-#define SPHIROS_INSTANTIATE_RUN_D(K, D)                                                                         \
-    template void sphiros::app::runSimulation<D, K, sphiros::Discretisation::number_density,                   \
-                                              sphiros::Integrator::leapfrog>(const sphiros::app::RunContext&); \
-    template void sphiros::app::runSimulation<D, K, sphiros::Discretisation::mass,                             \
-                                              sphiros::Integrator::leapfrog>(const sphiros::app::RunContext&); \
-    template void sphiros::app::runSimulation<D, K, sphiros::Discretisation::volume,                           \
-                                              sphiros::Integrator::leapfrog>(const sphiros::app::RunContext&);
+#define SPHIROS_INSTANTIATE_RUN_D(K, D)                                                                              \
+    template void sphiros::app::runSimulation<D, K, sphiros::Discretisation::number_density,                         \
+                                              sphiros::Integrator::leapfrog>(const sphiros::app::RunContext&);       \
+    template void sphiros::app::runSimulation<D, K, sphiros::Discretisation::mass, sphiros::Integrator::leapfrog>(   \
+        const sphiros::app::RunContext&);                                                                            \
+    template void sphiros::app::runSimulation<D, K, sphiros::Discretisation::volume, sphiros::Integrator::leapfrog>( \
+        const sphiros::app::RunContext&);

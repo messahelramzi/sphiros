@@ -30,9 +30,9 @@ constexpr Real kKappa = 3.0;  // the Gaussian's support factor
 template <template <int> class Backend, int Dim>
 struct Case {
     template <int D>
-    using Search                    = Backend<D>;
-    static constexpr int d          = Dim;
-    static constexpr bool brute     = std::is_same_v<Backend<1>, sphiros::BruteForceSearch<1>>;
+    using Search                = Backend<D>;
+    static constexpr int d      = Dim;
+    static constexpr bool brute = std::is_same_v<Backend<1>, sphiros::BruteForceSearch<1>>;
 };
 
 using Cases = testing::Types<Case<sphiros::BVHSearch, 1>, Case<sphiros::BVHSearch, 2>, Case<sphiros::BVHSearch, 3>,
@@ -56,8 +56,13 @@ struct Tally {
     Kokkos::View<std::int64_t*> sum_j, sum_j2;
     Kokkos::View<Real*> sum_r2, sum_dx0;
     explicit Tally(std::size_t n)
-        : calls("calls", n), neighbours("neighbours", n), self("self", n), sum_j("sum_j", n), sum_j2("sum_j2", n),
-          sum_r2("sum_r2", n), sum_dx0("sum_dx0", n) {}
+        : calls("calls", n),
+          neighbours("neighbours", n),
+          self("self", n),
+          sum_j("sum_j", n),
+          sum_j2("sum_j2", n),
+          sum_r2("sum_r2", n),
+          sum_dx0("sum_dx0", n) {}
 };
 
 template <int D>
@@ -101,8 +106,8 @@ Particles<D> scattered(std::size_t n, std::size_t n_owned, Real h0, unsigned see
 
 template <class TypeParam>
 void checkAgainstHostReference(std::size_t n, std::size_t n_owned, Real h0) {
-    constexpr int D = TypeParam::d;
-    using Search    = typename TypeParam::template Search<D>;
+    constexpr int D      = TypeParam::d;
+    using Search         = typename TypeParam::template Search<D>;
     const Particles<D> p = scattered<D>(n, n_owned, h0, 12345u + D);
 
     Search search;
@@ -127,7 +132,7 @@ void checkAgainstHostReference(std::size_t n, std::size_t n_owned, Real h0) {
     int wrong_sets = 0, wrong_self = 0;
     for (std::size_t i = 0; i < n_owned; ++i) {
         // Host reference: every Particle j (Owned or Ghost) with d < max(κh_i, κh_j).
-        int ref_nb = 0;
+        int ref_nb          = 0;
         std::int64_t ref_sj = 0, ref_sj2 = 0;
         Real ref_r2 = 0, ref_dx = 0, ref_abs_dx = 0;
         for (std::size_t j = 0; j < n; ++j) {
@@ -161,17 +166,21 @@ void checkAgainstHostReference(std::size_t n, std::size_t n_owned, Real h0) {
 
 // h0 gives tens of neighbours per Particle at n = 3000 in each dimension.
 template <int D>
-constexpr Real kH0 = D == 1 ? 1.0e-3 : D == 2 ? 0.015 : 0.05;
+constexpr Real kH0 = D == 1   ? 1.0e-3
+                     : D == 2 ? 0.015
+                              : 0.05;
 
 TYPED_TEST(SymmetricSearch, EveryOwnedParticleGetsExactlyItsSymmetricNeighbours) {
     checkAgainstHostReference<TypeParam>(3000, 2400, kH0<TypeParam::d>);
 }
 
-TYPED_TEST(SymmetricSearch, WithoutGhostsToo) { checkAgainstHostReference<TypeParam>(1500, 1500, 2 * kH0<TypeParam::d>); }
+TYPED_TEST(SymmetricSearch, WithoutGhostsToo) {
+    checkAgainstHostReference<TypeParam>(1500, 1500, 2 * kH0<TypeParam::d>);
+}
 
 TYPED_TEST(SymmetricSearch, NoOwnedParticlesMeansNoCallbacks) {
-    constexpr int D = TypeParam::d;
-    using Search    = typename TypeParam::template Search<D>;
+    constexpr int D      = TypeParam::d;
+    using Search         = typename TypeParam::template Search<D>;
     const Particles<D> p = scattered<D>(50, 0, kH0<D>, 7u);
     Search search;
     search.build(p, kKappa);

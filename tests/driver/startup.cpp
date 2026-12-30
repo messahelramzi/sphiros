@@ -16,8 +16,8 @@ using sphiros::CubicSpline;
 using sphiros::Discretisation;
 using sphiros::Gaussian;
 using sphiros::Integrator;
-using sphiros::kTagOf;
 using sphiros::KernelTypes;
+using sphiros::kTagOf;
 using sphiros::input::InputError;
 using sphiros::input::SimulationInput;
 
@@ -33,9 +33,9 @@ struct Probe {
 
 SimulationInput inputWith(int d, int kernel, Discretisation disc) {
     SimulationInput in;
-    in.file                 = "t.yaml";
-    in.simulation.dimension = d;
-    in.solver.kernel        = kernel;
+    in.file                  = "t.yaml";
+    in.simulation.dimension  = d;
+    in.solver.kernel         = kernel;
     in.solver.discretisation = disc;
     return in;
 }
@@ -51,8 +51,9 @@ TEST(Startup, EveryCombinationReachesItsInstantiation) {
     ASSERT_EQ(kernels.size(), 8u);
     for (const int d : {1, 2, 3}) {
         for (const auto& [kernel, name] : kernels) {
-            for (const auto& [disc, code] : {std::pair{Discretisation::number_density, "0"},
-                                             std::pair{Discretisation::mass, "1"}, std::pair{Discretisation::volume, "2"}}) {
+            for (const auto& [disc, code] :
+                 {std::pair{Discretisation::number_density, "0"}, std::pair{Discretisation::mass, "1"},
+                  std::pair{Discretisation::volume, "2"}}) {
                 Probe probe;
                 sphiros::driver::dispatch(inputWith(d, kernel, disc), probe);
                 EXPECT_EQ(probe.seen, std::to_string(d) + " " + name + " " + code + " leapfrog");

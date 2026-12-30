@@ -37,7 +37,7 @@ TEST(Newtonian, DeclaresItsInputKeys) {
 TEST(Newtonian, StressIn1DKeepsTheThirdOfTheTrace) {
     const Newtonian model(std::array<Real, 1>{1.5});
     MaterialState<1> state{};
-    state.rho = 2.0;
+    state.rho              = 2.0;
     const SymTensor<1> tau = model.deviatoricStress<1>(state, Tensor<1>{3.0});
     EXPECT_NEAR(tau[0], 6.0, kTol);  // D = 3, D − ⅓trD = 2, τ = 2 · 1.5 · 2
 }
@@ -60,8 +60,7 @@ TEST(Newtonian, StressIn3DIsTwiceMuTimesTheDeviatoricStrainRate) {
     state.rho = 1.0;
     // ∇v = [[1, 2, 3], [4, 5, 6], [7, 8, 10]]: trD = 16, D_xy = 3, D_xz = 5, D_yz = 7; 2μ = 4.
     // Deviator diagonal: 1 − 16/3 = −13/3, 5 − 16/3 = −1/3, 10 − 16/3 = 14/3.
-    const SymTensor<3> tau =
-        model.deviatoricStress<3>(state, Tensor<3>{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0});
+    const SymTensor<3> tau = model.deviatoricStress<3>(state, Tensor<3>{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0});
     EXPECT_NEAR(tau[0], -52.0 / 3.0, kTol);  // xx
     EXPECT_NEAR(tau[1], -4.0 / 3.0, kTol);   // yy
     EXPECT_NEAR(tau[2], 56.0 / 3.0, kTol);   // zz
@@ -98,8 +97,8 @@ void dispatchBoth(const MaterialModelTable& table, const TypeRef inviscid, const
         "test::newtonian_dispatch", 2, KOKKOS_LAMBDA(const int i) {
             const TypeRef ref = i == 0 ? inviscid : newtonian;
             MaterialState<2> state{};
-            state.rho              = 4.0;
-            const SymTensor<2> s   = sphiros::deviatoricStress<2>(table, ref, state, Tensor<2>{1.0, 2.0, 0.0, -3.0});
+            state.rho            = 4.0;
+            const SymTensor<2> s = sphiros::deviatoricStress<2>(table, ref, state, Tensor<2>{1.0, 2.0, 0.0, -3.0});
             for (int k = 0; k < 3; ++k) tau(i, k) = s[k];
             nu(i) = sphiros::kinematicViscosity(table, ref, state.rho);
         });

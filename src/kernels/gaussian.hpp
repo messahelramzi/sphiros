@@ -19,7 +19,7 @@ namespace sphiros {
 struct Gaussian : KernelBase<Gaussian> {
     static constexpr const char* name = "Gaussian";  ///< the input's `type` is gaussian
     static constexpr std::array<Param, 0> params{};  ///< no parameters
-    static constexpr Real kappa = 3.0;               ///< the support radius in units of h
+    static constexpr Real kappa       = 3.0;         ///< the support radius in units of h
     static constexpr Real default_eta = 1.2;         ///< η when solver.kernel.eta is left out
 
     /// 1 / Z_D: Z_1 = √π erf 3, Z_2 = π (1 − e⁻⁹), Z_3 = π^{3/2} erf 3 − 6π e⁻⁹ (erf is not constexpr,
@@ -27,9 +27,12 @@ struct Gaussian : KernelBase<Gaussian> {
     template <int D>
     KOKKOS_FUNCTION static constexpr Real sigma() {
         static_assert(D >= 1 && D <= 3);
-        if constexpr (D == 1) return 0.5642020470513833;
-        else if constexpr (D == 2) return 0.3183491735929349;
-        else return 0.17966614821808718;
+        if constexpr (D == 1)
+            return 0.5642020470513833;
+        else if constexpr (D == 2)
+            return 0.3183491735929349;
+        else
+            return 0.17966614821808718;
     }
 
     Gaussian() = default;  ///< the kernel has no state

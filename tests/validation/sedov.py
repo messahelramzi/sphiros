@@ -13,6 +13,7 @@ integrated inward from the strong-shock jump at λ = 1: f = 2/(γ+1), g = (γ+1)
 The energy E = σ_ν ρ₀ D² r_s^ν ∫₀¹ (g f² / 2 + h / (γ − 1)) λ^{ν−1} dλ fixes α = σ_ν δ² ∫…,
 with σ = 2, 2π, 4π. Near the centre f → λ/γ, g → 0 and h → a finite plateau.
 """
+
 import math
 
 import numpy as np
@@ -61,8 +62,11 @@ class Sedov:
 
     def profile(self, lam):
         """(ρ/ρ₀, v/D, p/(ρ₀D²)) at λ ≤ 1."""
-        return (float(np.interp(lam, self._lam, self._g)), float(np.interp(lam, self._lam, self._f)),
-                float(np.interp(lam, self._lam, self._h)))
+        return (
+            float(np.interp(lam, self._lam, self._g)),
+            float(np.interp(lam, self._lam, self._f)),
+            float(np.interp(lam, self._lam, self._h)),
+        )
 
     def shock_radius(self, t):
         return (self.energy / (self.alpha * self.rho0)) ** (1.0 / (self.nu + 2)) * t ** (2.0 / (self.nu + 2))

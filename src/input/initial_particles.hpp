@@ -27,9 +27,8 @@ namespace detail {
 template <class... Ms, std::size_t... Is>
 void addMaterialNeeds(TypeList<Ms...>, std::index_sequence<Is...>, int tag, ParticleOptions& o) {
     (void)((tag == static_cast<int>(Is) &&
-            (o.gradient_group |= !std::is_same_v<Ms, Inviscid>,
-             o.evolved_stress_group |= Ms::has_evolved_stress, o.n_hist_max = std::max(o.n_hist_max, Ms::n_hist),
-             true)) ||
+            (o.gradient_group |= !std::is_same_v<Ms, Inviscid>, o.evolved_stress_group |= Ms::has_evolved_stress,
+             o.n_hist_max = std::max(o.n_hist_max, Ms::n_hist), true)) ||
            ...);
 }
 
@@ -82,7 +81,8 @@ Particles<D> buildParticles(const SimulationInput& in, const PointCloud* file) {
         throw InputError(in.file + ": simulation: dimension: is " + std::to_string(in.simulation.dimension) +
                          ", but Particles<" + std::to_string(D) + "> was requested");
     if (in.file_source.has_value() != (file != nullptr))
-        throw InputError(in.file + ": particles.file: the point cloud must be given exactly when the input names a file");
+        throw InputError(in.file +
+                         ": particles.file: the point cloud must be given exactly when the input names a file");
 
     const std::string where = in.file + ": particles.file: " + (in.file_source ? in.file_source->path : "") + ": ";
     // A point-data array with `components` values per point (v may also have D).
@@ -140,11 +140,12 @@ Particles<D> buildParticles(const SimulationInput& in, const PointCloud* file) {
     }
 
     for (std::size_t j = 0; file && j < file->size(); ++j, ++i) {
-        const std::string at = " at point " + std::to_string(j);
+        const std::string at  = " at point " + std::to_string(j);
         const double id_value = part_ids->values[j];
-        const bool integral   = std::isfinite(id_value) && std::abs(id_value) < 9.0e15 && id_value == std::floor(id_value);
-        const auto id         = integral ? static_cast<std::int64_t>(id_value) : std::int64_t{-1};
-        const auto mapped     = in.file_source->part_map.find(id);
+        const bool integral =
+            std::isfinite(id_value) && std::abs(id_value) < 9.0e15 && id_value == std::floor(id_value);
+        const auto id     = integral ? static_cast<std::int64_t>(id_value) : std::int64_t{-1};
+        const auto mapped = in.file_source->part_map.find(id);
         if (!integral || mapped == in.file_source->part_map.end())
             throw InputError(where + in.file_source->part_field + " = " +
                              (integral ? std::to_string(id) : std::to_string(id_value)) + at +

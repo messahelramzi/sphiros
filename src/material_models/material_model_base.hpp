@@ -26,7 +26,6 @@ struct MaterialState {
     SymTensor<D> s{};  ///< the evolved deviatoric stress
 };
 
-
 /// CRTP base of every material model: KOKKOS_FUNCTION forwarders to the public Impl methods (DEV-06).
 template <class Impl>
 struct MaterialModelBase {
@@ -74,10 +73,10 @@ template <class T, int D>
 concept MaterialModelInD = requires(const T& m, MaterialState<D>& state, const Tensor<D>& grad_v) {
     { m.template deviatoricStressImpl<D>(state, grad_v) } -> std::same_as<SymTensor<D>>;
 } && (!T::has_evolved_stress || requires(const T& m, const MaterialState<D>& state, const Tensor<D>& grad_v) {
-         { m.template deviatoricRateImpl<D>(state, grad_v) } -> std::same_as<SymTensor<D>>;
-     }) && (!T::has_projection || requires(const T& m, MaterialState<D>& state) {
-         m.template projectImpl<D>(state, ProjectionMode::update);
-     });
+                               { m.template deviatoricRateImpl<D>(state, grad_v) } -> std::same_as<SymTensor<D>>;
+                           }) && (!T::has_projection || requires(const T& m, MaterialState<D>& state) {
+                               m.template projectImpl<D>(state, ProjectionMode::update);
+                           });
 }  // namespace detail
 
 /// Requirements on every entry of the material-model type list (DEV-02, DEV-04).

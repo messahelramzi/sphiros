@@ -28,8 +28,9 @@ const char* pointDataDescriptor(int components) {
         case 3: return "vtk_vector";
         case 6: return "vtk_sym_tensor";
         case 9: return "vtk_tensor";
-        default: throw std::invalid_argument("writeVTKHDF: a point-data array has " + std::to_string(components) +
-                                             " components; expected 1, 3, 6 or 9");
+        default:
+            throw std::invalid_argument("writeVTKHDF: a point-data array has " + std::to_string(components) +
+                                        " components; expected 1, 3, 6 or 9");
     }
 }
 
@@ -56,8 +57,8 @@ std::string pdiConfiguration() {
     for (int c : {1, 3, 6, 9}) {
         if (names[c].empty()) continue;
         const std::string size = c == 1 ? "$n_global" : "[$n_global, " + std::to_string(c) + "]";
-        datasets += "      'VTKHDF/PointData/(" + alternation(names[c]) + ")': {type: array, subtype: double, size: " +
-                    size + "}\n";
+        datasets += "      'VTKHDF/PointData/(" + alternation(names[c]) +
+                    ")': {type: array, subtype: double, size: " + size + "}\n";
     }
 
     std::string writes =
@@ -74,7 +75,8 @@ std::string pdiConfiguration() {
                   ": {dataset: 'VTKHDF/PointData/${vtk_name}', dataset_selection: {start: [$point_start, 0]}}\n";
 
     // The directories of the decl_hdf5 and mpi plugins, found by CMake (cmake/SPHirosDependencies.cmake).
-    return "plugin_path: " SPHIROS_PDI_PLUGIN_PATH "\n"
+    return "plugin_path: " SPHIROS_PDI_PLUGIN_PATH
+           "\n"
            "logging: warn\n"
            "metadata:\n"
            "  vtk_comm: MPI_Comm\n"
@@ -161,7 +163,7 @@ void stringAttribute(hid_t object, const char* name, const std::string& value) {
 /// A dataset of `values`, with `columns` columns when columns > 1.
 template <class T>
 void dataset(hid_t group, const char* name, hid_t type, const std::vector<T>& values, hsize_t columns = 1) {
-    const hsize_t dims[2] = {values.size() / columns, columns};
+    const hsize_t dims[2]  = {values.size() / columns, columns};
     const std::string what = std::string("write dataset ") + name;
     const Handle space(H5Screate_simple(columns > 1 ? 2 : 1, dims, nullptr), H5Sclose, what);
     const Handle set(H5Dcreate2(group, name, type, space.get(), H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT), H5Dclose, what);
@@ -274,7 +276,7 @@ void writeVTKHDF(const std::string& path, const Piece& piece, const StepInfo& in
     const std::vector<std::uint8_t> types(piece.n, kVtkVertex);
     const std::vector<std::int32_t> owner(piece.n, static_cast<std::int32_t>(rank));  // the rank of each Particle
     const std::int64_t n_pieces = ranks, offsets_start = point_start + rank;
-    const int path_size         = static_cast<int>(path.size());
+    const int path_size = static_cast<int>(path.size());
 
     expose("vtk_comm", &writers);
     expose("vtk_path_size", &path_size);

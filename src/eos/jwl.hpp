@@ -23,12 +23,12 @@ struct JWL : EOSBase<JWL> {
     static constexpr std::array<Param, 7> params{{required("rho0"), required("A"), required("B"), required("R1"),
                                                   required("R2"), required("omega"), optional("v_cj", 1.0)}};
 
-    Real rho0  = 0;      ///< the explosive's initial density ρ₀
-    Real A     = 0;      ///< the first pressure coefficient
-    Real B     = 0;      ///< the second pressure coefficient
-    Real R1    = 0;      ///< the first decay rate R₁
-    Real R2    = 0;      ///< the second decay rate R₂
-    Real omega = 0;      ///< the Grüneisen coefficient ω
+    Real rho0  = 0;     ///< the explosive's initial density ρ₀
+    Real A     = 0;     ///< the first pressure coefficient
+    Real B     = 0;     ///< the second pressure coefficient
+    Real R1    = 0;     ///< the first decay rate R₁
+    Real R2    = 0;     ///< the second decay rate R₂
+    Real omega = 0;     ///< the Grüneisen coefficient ω
     BurnFraction burn;  ///< F, from `v_cj`
 
     JWL() = default;  ///< unset parameters (all 0)
@@ -46,10 +46,9 @@ struct JWL : EOSBase<JWL> {
     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real eint) const {
         const Real v  = rho0 / rho;
         const Real e1 = A * Kokkos::exp(-R1 * v), e2 = B * Kokkos::exp(-R2 * v);
-        const Real g  = cold(v);
-        const Real dg_dv =
-            e1 * (omega / (R1 * v * v) - R1 + omega / v) + e2 * (omega / (R2 * v * v) - R2 + omega / v);
-        const Real products = g + omega * rho * eint;   // the products' pressure, before F
+        const Real g     = cold(v);
+        const Real dg_dv = e1 * (omega / (R1 * v * v) - R1 + omega / v) + e2 * (omega / (R2 * v * v) - R2 + omega / v);
+        const Real products = g + omega * rho * eint;          // the products' pressure, before F
         const Real dp_drho  = omega * eint - v / rho * dg_dv;  // ∂/∂ρ at fixed eint (dV/dρ = −V/ρ)
         const BurnValue f   = burn.at(v, rho);
         const Real c2       = f.F * dp_drho + f.dF_drho * products + f.F * f.F * omega * products / rho;

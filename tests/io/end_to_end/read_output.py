@@ -2,6 +2,7 @@
 in every file the sizes, the per-piece cells, the global ids, and fields that must agree at one tⁿ
 (p from the EOS and h from ρ, each computed at the same evaluation); and the t = 0 file against the
 input lattice."""
+
 import json
 import math
 import sys
@@ -26,8 +27,16 @@ for name, t in zip(names, times):
         assert list(g["NumberOfPoints"][:]) == [n]
         assert g["FieldData/TimeValue"][0] == t
         assert g["Points"].shape == (n, 3), g["Points"].shape
-        for field, shape in {"rho": (n,), "p": (n,), "eint": (n,), "h": (n,), "v": (n, 3),
-                             "global_id": (n,), "part_id": (n,), "rank": (n,)}.items():
+        for field, shape in {
+            "rho": (n,),
+            "p": (n,),
+            "eint": (n,),
+            "h": (n,),
+            "v": (n, 3),
+            "global_id": (n,),
+            "part_id": (n,),
+            "rank": (n,),
+        }.items():
             assert g["PointData"][field].shape == shape, (name, field, g["PointData"][field].shape)
         assert np.all(g["Types"][:] == 1)
         assert list(g["NumberOfCells"][:]) == [n] and list(g["NumberOfConnectivityIds"][:]) == [n]

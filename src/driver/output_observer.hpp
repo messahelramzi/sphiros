@@ -118,8 +118,9 @@ class OutputWriter {
     /// The number of outputs up to and including `start`, and the series entries up to then. The pattern
     /// reads back exactly what writeSeries writes; change them together.
     void resumeAfter(const Clock& start) {
-        next_index_ = config_.every.steps ? start.step / *config_.every.steps + 1
-                                          : static_cast<std::int64_t>(std::floor((start.time + slack()) / *config_.every.time)) + 1;
+        next_index_ = config_.every.steps
+                          ? start.step / *config_.every.steps + 1
+                          : static_cast<std::int64_t>(std::floor((start.time + slack()) / *config_.every.time)) + 1;
         if (rank_ != 0) return;
         std::ifstream in(config_.prefix + ".vtkhdf.series");
         std::stringstream text;
@@ -128,7 +129,8 @@ class OutputWriter {
         const std::regex entry(R"re(\{ "name" : "((?:[^"\\]|\\.)*)", "time" : ([^ }]+) \})re");
         for (auto it = std::sregex_iterator(s.begin(), s.end(), entry); it != std::sregex_iterator(); ++it) {
             const Real t = std::stod((*it)[2].str());
-            if (t <= start.time + (config_.every.time ? slack() : 0)) files_.emplace_back(jsonUnescaped((*it)[1].str()), t);
+            if (t <= start.time + (config_.every.time ? slack() : 0))
+                files_.emplace_back(jsonUnescaped((*it)[1].str()), t);
         }
     }
 
@@ -166,14 +168,14 @@ class OutputWriter {
         std::filesystem::rename(path + ".tmp", path);  // a reader never sees a half-written index
     }
 
-    input::OutputConfig config_;    ///< the `output` section
-    std::string units_;             ///< the Units attribute of every file
-    MPI_Comm comm_;                 ///< the ranks writing each file together
-    int rank_ = 0;                  ///< this rank in comm_
-    io::VTKHDFStaging<D> staging_;  ///< the host copies written from
+    input::OutputConfig config_;                        ///< the `output` section
+    std::string units_;                                 ///< the Units attribute of every file
+    MPI_Comm comm_;                                     ///< the ranks writing each file together
+    int rank_ = 0;                                      ///< this rank in comm_
+    io::VTKHDFStaging<D> staging_;                      ///< the host copies written from
     std::function<void(const Particles<D>&)> prepare_;  ///< run before each write, if set
-    std::int64_t next_index_ = 0;   ///< the number of the next file
-    std::vector<std::pair<std::string, Real>> files_;  ///< the series entries: file name and time
+    std::int64_t next_index_ = 0;                       ///< the number of the next file
+    std::vector<std::pair<std::string, Real>> files_;   ///< the series entries: file name and time
 };
 
 }  // namespace sphiros

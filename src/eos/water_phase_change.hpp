@@ -74,46 +74,55 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
     /// and `rhov_c1`–`6`. Their exponents, the form of the fits, are fixed: psat_m, rhol_n, rhov_k below
     /// (members, not static, as device code indexes them).
     static constexpr std::array<Param, 29> params{{
-        optional("gamma_v", 1.327),    optional("Lv0", 2.5013e6),    optional("el0", 617.0),
-        optional("cv_v", 1410.8),      optional("K0", 3.3e8),        optional("gamma_l", 7.5),
-        optional("cv_l", 4186.0),      optional("T0", 273.15),       optional("pc", 2.2064e7),
-        optional("Tc", 647.096),       optional("rhoc", 322.0),
-        optional("psat_a1", -7.85823), optional("psat_a2", 1.83991), optional("psat_a3", -11.7811),
-        optional("psat_a4", 22.6705),  optional("psat_a5", -15.9393), optional("psat_a6", 1.77516),
-        optional("rhol_b1", 1.99206),  optional("rhol_b2", 1.10123), optional("rhol_b3", -0.512506),
-        optional("rhol_b4", -1.75263), optional("rhol_b5", -45.4485), optional("rhol_b6", -6.75615e5),
-        optional("rhov_c1", -2.02957), optional("rhov_c2", -2.68781), optional("rhov_c3", -5.38107),
-        optional("rhov_c4", -17.3151), optional("rhov_c5", -44.6384), optional("rhov_c6", -64.3486),
+        optional("gamma_v", 1.327),    optional("Lv0", 2.5013e6),       optional("el0", 617.0),
+        optional("cv_v", 1410.8),      optional("K0", 3.3e8),           optional("gamma_l", 7.5),
+        optional("cv_l", 4186.0),      optional("T0", 273.15),          optional("pc", 2.2064e7),
+        optional("Tc", 647.096),       optional("rhoc", 322.0),         optional("psat_a1", -7.85823),
+        optional("psat_a2", 1.83991),  optional("psat_a3", -11.7811),   optional("psat_a4", 22.6705),
+        optional("psat_a5", -15.9393), optional("psat_a6", 1.77516),    optional("rhol_b1", 1.99206),
+        optional("rhol_b2", 1.10123),  optional("rhol_b3", -0.512506),  optional("rhol_b4", -1.75263),
+        optional("rhol_b5", -45.4485), optional("rhol_b6", -6.75615e5), optional("rhov_c1", -2.02957),
+        optional("rhov_c2", -2.68781), optional("rhov_c3", -5.38107),   optional("rhov_c4", -17.3151),
+        optional("rhov_c5", -44.6384), optional("rhov_c6", -64.3486),
     }};
-    static constexpr int kPsatA = 11;  ///< where psat_a1 is in `params`; then rhol_b1, rhov_c1, 6 apart
+    static constexpr int kPsatA = 11;          ///< where psat_a1 is in `params`; then rhol_b1, rhov_c1, 6 apart
     static constexpr int kRholB = kPsatA + 6;  ///< where rhol_b1 is in `params`
     static constexpr int kRhovC = kRholB + 6;  ///< where rhov_c1 is in `params`
     static_assert(kRhovC + 6 == params.size());
     static constexpr int kNewtonIterations = 16;  ///< the temperature solve's evaluations: 8 + 8 Newton
 
-    Real gamma_v = 0;  ///< the vapour's γ
-    Real Lv0     = 0;  ///< the latent heat at T₀
-    Real el0     = 0;  ///< the liquid's energy at T₀
-    Real cv_v    = 0;  ///< the vapour's heat capacity
-    Real K0      = 0;  ///< the liquid's stiffness
-    Real gamma_l = 0;  ///< the liquid's exponent
-    Real cv_l    = 0;  ///< the liquid's heat capacity
-    Real T0      = 0;  ///< the reference temperature
-    Real pc      = 0;  ///< the critical pressure
-    Real Tc      = 0;  ///< the critical temperature
-    Real rhoc    = 0;  ///< the critical density
-    Real psat_a[6]{};  ///< p_sat's coefficients (`psat_a1`–`6`)
-    Real rhol_b[6]{};  ///< ρ_l's coefficients (`rhol_b1`–`6`)
-    Real rhov_c[6]{};  ///< ρ_v's coefficients (`rhov_c1`–`6`)
-    Real psat_m[6] = {1.0, 1.5, 3.0, 3.5, 4.0, 7.5};                                ///< p_sat's exponents
-    Real rhol_n[6] = {1.0 / 3, 2.0 / 3, 5.0 / 3, 16.0 / 3, 43.0 / 3, 110.0 / 3};    ///< ρ_l's exponents
-    Real rhov_k[6] = {2.0 / 6, 4.0 / 6, 8.0 / 6, 18.0 / 6, 37.0 / 6, 71.0 / 6};     ///< ρ_v's exponents
+    Real gamma_v = 0;                                 ///< the vapour's γ
+    Real Lv0     = 0;                                 ///< the latent heat at T₀
+    Real el0     = 0;                                 ///< the liquid's energy at T₀
+    Real cv_v    = 0;                                 ///< the vapour's heat capacity
+    Real K0      = 0;                                 ///< the liquid's stiffness
+    Real gamma_l = 0;                                 ///< the liquid's exponent
+    Real cv_l    = 0;                                 ///< the liquid's heat capacity
+    Real T0      = 0;                                 ///< the reference temperature
+    Real pc      = 0;                                 ///< the critical pressure
+    Real Tc      = 0;                                 ///< the critical temperature
+    Real rhoc    = 0;                                 ///< the critical density
+    Real psat_a[6]{};                                 ///< p_sat's coefficients (`psat_a1`–`6`)
+    Real rhol_b[6]{};                                 ///< ρ_l's coefficients (`rhol_b1`–`6`)
+    Real rhov_c[6]{};                                 ///< ρ_v's coefficients (`rhov_c1`–`6`)
+    Real psat_m[6] = {1.0, 1.5, 3.0, 3.5, 4.0, 7.5};  ///< p_sat's exponents
+    Real rhol_n[6] = {1.0 / 3, 2.0 / 3, 5.0 / 3, 16.0 / 3, 43.0 / 3, 110.0 / 3};  ///< ρ_l's exponents
+    Real rhov_k[6] = {2.0 / 6, 4.0 / 6, 8.0 / 6, 18.0 / 6, 37.0 / 6, 71.0 / 6};   ///< ρ_v's exponents
 
     WaterPhaseChange() = default;  ///< unset parameters (all 0)
     /// Values in the order of `params`.
     explicit WaterPhaseChange(const std::array<Real, params.size()>& values)
-        : gamma_v(values[0]), Lv0(values[1]), el0(values[2]), cv_v(values[3]), K0(values[4]),
-          gamma_l(values[5]), cv_l(values[6]), T0(values[7]), pc(values[8]), Tc(values[9]), rhoc(values[10]) {
+        : gamma_v(values[0]),
+          Lv0(values[1]),
+          el0(values[2]),
+          cv_v(values[3]),
+          K0(values[4]),
+          gamma_l(values[5]),
+          cv_l(values[6]),
+          T0(values[7]),
+          pc(values[8]),
+          Tc(values[9]),
+          rhoc(values[10]) {
         for (int i = 0; i < 6; ++i) {
             psat_a[i] = values[kPsatA + i];
             rhol_b[i] = values[kRholB + i];
@@ -143,7 +152,7 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
 
     /// T and α at (ρ, eint).
     KOKKOS_FUNCTION ThermoState thermoStateImpl(Real rho, Real eint) const {
-        const Real T = temperature(rho, eint);
+        const Real T       = temperature(rho, eint);
         const Saturation s = saturation(detail::constant(T));
         return {T, voidFraction(detail::constant(rho), s).v};
     }
@@ -200,17 +209,17 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
     KOKKOS_FUNCTION Real temperature(Real rho, Real eint) const {
         const Real T_v = T0 + (eint - el0 - Lv0) / cv_v, T_l = T0 + (eint - el0) / cv_l;
         const Real vapour = Real(rho <= saturation(detail::constant(clampT(T_v, 200))).rhov.v);
-        const Real liquid = Real(rho >= saturation(detail::constant(clampT(T_l, 200))).rhol.v) *
-                            Real(T_l <= upperT()) * (1 - vapour);
+        const Real liquid =
+            Real(rho >= saturation(detail::constant(clampT(T_l, 200))).rhol.v) * Real(T_l <= upperT()) * (1 - vapour);
         // The boundary at ρ; on the liquid side above 278 K, where ρ_l falls with T (it peaks near 277 K).
         const Real below_c = Real(rho < rhoc);
         const Real k_min   = below_c * 200 + (1 - below_c) * 278;
         Real T             = below_c * 500 + (1 - below_c) * upperT();
         for (int it = 0; it < kNewtonIterations / 2; ++it) {
-            const Saturation s = saturation({T, 1});
+            const Saturation s   = saturation({T, 1});
             const detail::Dual r = {below_c * s.rhov.v + (1 - below_c) * s.rhol.v,
                                     below_c * s.rhov.d + (1 - below_c) * s.rhol.d};
-            T = clampT(T - (Kokkos::log(r.v) - Kokkos::log(rho)) * r.v / r.d, k_min);
+            T                    = clampT(T - (Kokkos::log(r.v) - Kokkos::log(rho)) * r.v / r.d, k_min);
         }
         const Real T_k = T, lo = Kokkos::max(T_v, Real(200));
         T = T_k * (1 - Real(1e-9));  // the mixture's side of the kink, and its derivative
@@ -231,7 +240,7 @@ struct WaterPhaseChange : EOSBase<WaterPhaseChange> {
         const Real psat = s.psat.v, rhol = s.rhol.v, rhov = s.rhov.v;
         const Real unclamped = (rho - rhol) / (rhov - rhol);
         const Real liquid = Real(unclamped <= 0), vapour = Real(unclamped >= 1), mixture = 1 - liquid - vapour;
-        const Real alpha  = voidFraction(detail::constant(rho), s).v;
+        const Real alpha = voidFraction(detail::constant(rho), s).v;
         // Liquid: the thermodynamic c² of K₀((ρ/ρ_l(T))^γ_l − 1) + p_sat(T), T = T(eint) alone.
         const auto liquid_c2 = [&](Real r, Real p, Real stiff) {
             return gamma_l * stiff / r + p / (r * r * cv_l) * (s.psat.d - gamma_l * stiff / rhol * s.rhol.d);

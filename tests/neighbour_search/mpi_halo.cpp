@@ -64,8 +64,8 @@ std::vector<Seed> cloud() {
         for (int j = 0; j < kNy; ++j) {
             const std::int64_t g = static_cast<std::int64_t>(s.size());
             const Real jx = 0.03 * std::sin(1.7 * g), jy = 0.03 * std::cos(2.3 * g);
-            s.push_back({g, Vec<2>{0.05 + 0.1 * i + jx, 0.05 + 0.1 * j + jy}, Vec<2>{std::sin(g * 1.0), std::cos(g * 0.5)},
-                         0.025 + 0.025 * (1 + std::sin(0.9 * g))});
+            s.push_back({g, Vec<2>{0.05 + 0.1 * i + jx, 0.05 + 0.1 * j + jy},
+                         Vec<2>{std::sin(g * 1.0), std::cos(g * 0.5)}, 0.025 + 0.025 * (1 + std::sin(0.9 * g))});
         }
     return s;
 }
@@ -100,9 +100,11 @@ Particles<2> ownedParticles(const std::vector<Seed>& seeds, const std::function<
     Particles<2> p(n, options);
     p.setCounts(n, 0);
     auto x = Kokkos::create_mirror_view(p.x), v = Kokkos::create_mirror_view(p.v);
-    auto h = Kokkos::create_mirror_view(p.h), rho = Kokkos::create_mirror_view(p.rho), eint = Kokkos::create_mirror_view(p.eint);
-    auto m = Kokkos::create_mirror_view(p.mass), pr = Kokkos::create_mirror_view(p.p), c = Kokkos::create_mirror_view(p.c);
-    auto gid = Kokkos::create_mirror_view(p.global_id);
+    auto h = Kokkos::create_mirror_view(p.h), rho = Kokkos::create_mirror_view(p.rho),
+         eint = Kokkos::create_mirror_view(p.eint);
+    auto m = Kokkos::create_mirror_view(p.mass), pr = Kokkos::create_mirror_view(p.p),
+         c    = Kokkos::create_mirror_view(p.c);
+    auto gid  = Kokkos::create_mirror_view(p.global_id);
     auto part = Kokkos::create_mirror_view(p.part_id);
     for (std::size_t k = 0; k < n; ++k) {
         const Seed& s = mine[k];
@@ -134,7 +136,7 @@ Particles<2> ownedParticles(const std::vector<Seed>& seeds, const std::function<
 
 bool symmetric(const Vec<2>& a, Real ha, const Vec<2>& b, Real hb) {
     const Real dx = a[0] - b[0], dy = a[1] - b[1];
-    const Real r  = kKappa * std::max(ha, hb);
+    const Real r = kKappa * std::max(ha, hb);
     return dx * dx + dy * dy < r * r;
 }
 
@@ -182,14 +184,14 @@ std::multiset<Pair> searchPairs(const Particles<2>& p) {
     const std::size_t cap = p.n_owned() * p.size() + 1;
     Kokkos::View<int* [2]> found("found", cap);
     search.forEachPair(KOKKOS_LAMBDA(const int i, const int j, const Vec<2>&, const Real) {
-        const int slot  = Kokkos::atomic_fetch_add(&count(), 1);
+        const int slot = Kokkos::atomic_fetch_add(&count(), 1);
         found(slot, 0) = i;
         found(slot, 1) = j;
     });
-    const auto n     = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, count);
-    const auto f     = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, found);
-    const auto x     = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
-    const auto gid   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
+    const auto n   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, count);
+    const auto f   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, found);
+    const auto x   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
+    const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
     std::multiset<Pair> pairs;
     for (int k = 0; k < n(); ++k) {
         const int i = f(k, 0), j = f(k, 1);
@@ -218,7 +220,7 @@ TEST_P(MPIHalo, TheMPIGhostsAreExactlyTheRemoteNeighboursWithTheirFields) {
     const std::vector<Seed> seeds = cloud();
     const auto owner              = ownership().owner;
     Particles<2> p                = ownedParticles(seeds, owner);
-    GhostRefresh<2> ghosts = refresh(boundaries());
+    GhostRefresh<2> ghosts        = refresh(boundaries());
     ghosts.haloPointOne(p, kKappa);
 
     // The remote Particles with an image (or themselves) a symmetric neighbour of an Owned one.
@@ -230,16 +232,16 @@ TEST_P(MPIHalo, TheMPIGhostsAreExactlyTheRemoteNeighboursWithTheirFields) {
                 if (owner(seeds[j.gid]) != rank() && symmetric(i.x, i.h, j.x, j.h)) expected.insert(j.gid);
 
     const std::size_t n_mpi = ghosts.mpiGhostCount();
-    const auto gid  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
-    const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
-    const auto v    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
-    const auto h    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.h);
-    const auto rho  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
-    const auto eint = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
-    const auto m    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
-    const auto pr   = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.p);
-    const auto c    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.c);
-    const auto pid  = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.part_id);
+    const auto gid          = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
+    const auto x            = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.x);
+    const auto v            = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.v);
+    const auto h            = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.h);
+    const auto rho          = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.rho);
+    const auto eint         = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.eint);
+    const auto m            = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.mass);
+    const auto pr           = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.p);
+    const auto c            = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.c);
+    const auto pid          = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.part_id);
     std::set<std::int64_t> got;
     for (std::size_t g = p.n_owned(); g < p.n_owned() + n_mpi; ++g) {
         EXPECT_TRUE(got.insert(gid(g)).second) << "gid " << gid(g) << " is an MPI ghost twice";
@@ -269,7 +271,7 @@ TEST_P(MPIHalo, EveryOwnedParticleHasTheBruteForcePairs) {
     const std::vector<Seed> seeds = cloud();
     const auto owner              = ownership().owner;
     Particles<2> p                = ownedParticles(seeds, owner);
-    GhostRefresh<2> ghosts = refresh(boundaries());
+    GhostRefresh<2> ghosts        = refresh(boundaries());
     ghosts.haloPointOne(p, kKappa);
     const std::multiset<Pair> got      = searchPairs(p);
     const std::multiset<Pair> expected = bruteForcePairs(seeds, cloudWithImages(seeds, boundaries()), owner);
@@ -280,7 +282,7 @@ TEST_P(MPIHalo, EveryOwnedParticleHasTheBruteForcePairs) {
 TEST_P(MPIHalo, HaloPointTwoBringsOmegaToEveryGhost) {
     const std::vector<Seed> seeds = cloud();
     Particles<2> p                = ownedParticles(seeds, ownership().owner);
-    GhostRefresh<2> ghosts = refresh(boundaries());
+    GhostRefresh<2> ghosts        = refresh(boundaries());
     ghosts.haloPointOne(p, kKappa);
     {
         auto omega     = Kokkos::create_mirror_view(p.omega);
@@ -298,9 +300,9 @@ TEST_P(MPIHalo, ARepeatedRefreshGivesTheSameGhosts) {
     // Halo point 1 rebuilds from scratch: a second call must not keep or duplicate the first's ghosts.
     const std::vector<Seed> seeds = cloud();
     Particles<2> p                = ownedParticles(seeds, ownership().owner);
-    GhostRefresh<2> ghosts = refresh(boundaries());
+    GhostRefresh<2> ghosts        = refresh(boundaries());
     ghosts.haloPointOne(p, kKappa);
-    const std::size_t first = p.n_ghost();
+    const std::size_t first         = p.n_ghost();
     const std::multiset<Pair> pairs = searchPairs(p);
     ghosts.haloPointOne(p, kKappa);
     EXPECT_EQ(p.n_ghost(), first);
@@ -312,15 +314,15 @@ TEST_P(MPIHalo, EveryFieldShapeTravels) {
     // halo point 1, ∇v (a D × D tensor) at halo point 2.
     for (const int n_hist : {3, 0}) {
         sphiros::ParticleOptions options;
-        options.gradient_group       = true;
-        options.evolved_stress_group = true;
-        options.n_hist_max           = n_hist;
+        options.gradient_group        = true;
+        options.evolved_stress_group  = true;
+        options.n_hist_max            = n_hist;
         const std::vector<Seed> seeds = cloud();
         Particles<2> p                = ownedParticles(seeds, ownership().owner, options);
-        const auto tag = [](std::int64_t g, int a) { return 10.0 * g + a; };
+        const auto tag                = [](std::int64_t g, int a) { return 10.0 * g + a; };
         {
-            auto s = Kokkos::create_mirror_view(p.s);
-            auto hist = Kokkos::create_mirror_view(p.history);
+            auto s         = Kokkos::create_mirror_view(p.s);
+            auto hist      = Kokkos::create_mirror_view(p.history);
             const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
             for (std::size_t i = 0; i < p.n_owned(); ++i) {
                 for (int a = 0; a < 3; ++a) s(i, a) = tag(gid(i), a);
@@ -332,7 +334,7 @@ TEST_P(MPIHalo, EveryFieldShapeTravels) {
         GhostRefresh<2> ghosts({}, MPI_COMM_WORLD);  // MPI ghosts only: mirror images reflect s and ∇v
         ghosts.haloPointOne(p, kKappa);
         {
-            auto grad = Kokkos::create_mirror_view(p.grad_v);
+            auto grad      = Kokkos::create_mirror_view(p.grad_v);
             const auto gid = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, p.global_id);
             for (std::size_t i = 0; i < p.n_owned(); ++i)
                 for (int a = 0; a < 2; ++a)

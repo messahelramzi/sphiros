@@ -53,8 +53,8 @@ constexpr Discretisation kND = Discretisation::number_density;
 template <int D>
 SpatialSolverConfig<D> twoGases() {
     SpatialSolverConfig<D> cfg;
-    const auto inviscid = cfg.material_models.add(Inviscid{});
-    cfg.part_eos        = {cfg.eos.add(IdealGas({1.4, 0.0})), cfg.eos.add(StiffenedGas({2.0, 0.2, 0.0}))};
+    const auto inviscid     = cfg.material_models.add(Inviscid{});
+    cfg.part_eos            = {cfg.eos.add(IdealGas({1.4, 0.0})), cfg.eos.add(StiffenedGas({2.0, 0.2, 0.0}))};
     cfg.part_material_model = {inviscid, inviscid};
     return cfg;
 }
@@ -153,10 +153,10 @@ void expectTwoParticles(const SpatialSolverConfig<D>& cfg, const std::vector<See
     EXPECT_NEAR(stats.min_h_over_vsig, min_h_over_vsig, tol);
 }
 
-const std::vector<Seed<1>> kPair1D = {{{0.0}, {1.0}, 1.0, 1.0, 2.5}, {{1.0}, {-1.0}, 0.8, 1.25, 2.4}};
-const std::array<Expected<1>, 2> kPair1DRates = {{
-    {1.2, 0.6604938271604939, 1.3187905510020077, {-5.855989516906771}, 6.106395784797504},
-    {0.768, 0.661491613819766, 0.9930624016106893, {7.3199868961334635}, 7.006979061270049}}};
+const std::vector<Seed<1>> kPair1D            = {{{0.0}, {1.0}, 1.0, 1.0, 2.5}, {{1.0}, {-1.0}, 0.8, 1.25, 2.4}};
+const std::array<Expected<1>, 2> kPair1DRates = {
+    {{1.2, 0.6604938271604939, 1.3187905510020077, {-5.855989516906771}, 6.106395784797504},
+     {0.768, 0.661491613819766, 0.9930624016106893, {7.3199868961334635}, 7.006979061270049}}};
 
 template <template <int> class Search>
 void expectTwoParticles1D() {
@@ -195,36 +195,35 @@ TEST(Rates, AToolSeesEachStageAsANestedRegion) {
         if (e.find(" sphiros::") != std::string::npos) ours.push_back(e);
         if (e.find(" ArborX::") != std::string::npos) EXPECT_GE(std::stoi(e), 2) << e;
     }
-    const std::vector<std::string> expected = {
-        "0 sphiros::SpatialSolver::computeRates",
-        "1 sphiros::GhostRefresh::haloPointOne",
-        "2 sphiros::MPIHalo::build",  // one rank: no send lists, no exchange
-        "2 sphiros::MirrorGhosts::build",
-        "3 sphiros::Particles::ensureCapacity",
-        "1 sphiros::BVHSearch::build",
-        "1 sphiros::SpatialSolver::computeRates::pass_a",
-        "2 sphiros::BVHSearch::forEachPair",
-        "1 sphiros::GhostRefresh::haloPointTwo",
-        "2 sphiros::MPIHalo::update",
-        "2 sphiros::PeriodicGhosts::update",
-        "2 sphiros::MirrorGhosts::update",
-        "1 sphiros::SpatialSolver::computeRates::pass_b",
-        "2 sphiros::BVHSearch::forEachPair",
-        "1 sphiros::SpatialSolver::computeRates::dt_bounds"};
+    const std::vector<std::string> expected = {"0 sphiros::SpatialSolver::computeRates",
+                                               "1 sphiros::GhostRefresh::haloPointOne",
+                                               "2 sphiros::MPIHalo::build",  // one rank: no send lists, no exchange
+                                               "2 sphiros::MirrorGhosts::build",
+                                               "3 sphiros::Particles::ensureCapacity",
+                                               "1 sphiros::BVHSearch::build",
+                                               "1 sphiros::SpatialSolver::computeRates::pass_a",
+                                               "2 sphiros::BVHSearch::forEachPair",
+                                               "1 sphiros::GhostRefresh::haloPointTwo",
+                                               "2 sphiros::MPIHalo::update",
+                                               "2 sphiros::PeriodicGhosts::update",
+                                               "2 sphiros::MirrorGhosts::update",
+                                               "1 sphiros::SpatialSolver::computeRates::pass_b",
+                                               "2 sphiros::BVHSearch::forEachPair",
+                                               "1 sphiros::SpatialSolver::computeRates::dt_bounds"};
     EXPECT_EQ(ours, expected);
 }
 TEST(Rates, TwoParticlesMatchTheReferenceWithBruteForce) { expectTwoParticles1D<BruteForceSearch>(); }
 
 // Particle 1 in Part 1 (also IdealGas γ = 1.4): without conductivity across Parts only deint/dt changes.
 TEST(Rates, TwoParticlesWithoutConductivityAcrossParts) {
-    SpatialSolverConfig<1> cfg = twoGases<1>();
-    cfg.part_eos[1]            = cfg.part_eos[0];
+    SpatialSolverConfig<1> cfg                = twoGases<1>();
+    cfg.part_eos[1]                           = cfg.part_eos[0];
     cfg.dissipation.conductivity_across_parts = false;
-    std::vector<Seed<1>> seeds = kPair1D;
-    seeds[1].part              = 1;
-    std::array<Expected<1>, 2> expected = kPair1DRates;
-    expected[0].deintdt                 = 6.206304240967757;
-    expected[1].deintdt                 = 6.882093491057232;
+    std::vector<Seed<1>> seeds                = kPair1D;
+    seeds[1].part                             = 1;
+    std::array<Expected<1>, 2> expected       = kPair1DRates;
+    expected[0].deintdt                       = 6.206304240967757;
+    expected[1].deintdt                       = 6.882093491057232;
     expectTwoParticles<1, BVHSearch>(cfg, seeds, expected, 0.09454940353504626);
 }
 
@@ -237,24 +236,39 @@ TEST(Rates, TwoParticlesRecedingHaveNoDissipation) {
         0.18628398529358864);
 }
 
-const std::vector<Seed<2>> kPair2D = {{{0.0, 0.0}, {0.5, 0.2}, 1.0, 1.0, 2.5}, {{0.6, 0.3}, {-0.4, 0.7}, 0.8, 1.25, 2.4}};
+const std::vector<Seed<2>> kPair2D = {{{0.0, 0.0}, {0.5, 0.2}, 1.0, 1.0, 2.5},
+                                      {{0.6, 0.3}, {-0.4, 0.7}, 0.8, 1.25, 2.4}};
 
 TEST(Rates, TwoParticlesIn2DWithAnObliqueVelocity) {
-    expectTwoParticles<2, BVHSearch>(
-        twoGases<2>(), kPair2D,
-        {{{1.2, 0.5610452922706813, 0.27413384663599194, {-1.2566271152138118, -0.6283135576069059}, 0.38100613989307874},
-          {0.96, 0.6289856923222923, 0.3684803958214022, {1.5707838940172645, 0.7853919470086322}, 0.5447518562448737}}},
-        0.27878791554570853);
+    expectTwoParticles<2, BVHSearch>(twoGases<2>(), kPair2D,
+                                     {{{1.2,
+                                        0.5610452922706813,
+                                        0.27413384663599194,
+                                        {-1.2566271152138118, -0.6283135576069059},
+                                        0.38100613989307874},
+                                       {0.96,
+                                        0.6289856923222923,
+                                        0.3684803958214022,
+                                        {1.5707838940172645, 0.7853919470086322},
+                                        0.5447518562448737}}},
+                                     0.27878791554570853);
 }
 
 TEST(Rates, TwoParticlesIn2DWithTheFullViscosity) {
-    SpatialSolverConfig<2> cfg      = twoGases<2>();
-    cfg.dissipation.viscosity       = Viscosity::full;
-    expectTwoParticles<2, BVHSearch>(
-        cfg, kPair2D,
-        {{{1.2, 0.5610452922706813, 0.27413384663599194, {-1.6144387194930925, 0.08730965095165588}, 0.38100613989307874},
-          {0.96, 0.6289856923222923, 0.3684803958214022, {2.018048399366365, -0.10913706368956977}, 0.5447518562448737}}},
-        0.27878791554570853);
+    SpatialSolverConfig<2> cfg = twoGases<2>();
+    cfg.dissipation.viscosity  = Viscosity::full;
+    expectTwoParticles<2, BVHSearch>(cfg, kPair2D,
+                                     {{{1.2,
+                                        0.5610452922706813,
+                                        0.27413384663599194,
+                                        {-1.6144387194930925, 0.08730965095165588},
+                                        0.38100613989307874},
+                                       {0.96,
+                                        0.6289856923222923,
+                                        0.3684803958214022,
+                                        {2.018048399366365, -0.10913706368956977},
+                                        0.5447518562448737}}},
+                                     0.27878791554570853);
 }
 
 // The matched forms of the other discretisations: Ω with m_j, continuity and momentum
@@ -271,14 +285,22 @@ TEST(Rates, TwoParticlesWithTheMassDiscretisation) {
     expectTwoParticles<2, BruteForceSearch, kMass>(
         twoGases<2>(), kPair2D,
         {{{1.2, 0.5856795103673803, 0.2120815067424846, {-1.2608190532068806, -0.6304095266034403}, 0.3189537999995714},
-          {0.96, 0.6151780197143215, 0.47391187301704385, {1.5760238165086007, 0.7880119082543003}, 0.6257232307311265}}},
+          {0.96,
+           0.6151780197143215,
+           0.47391187301704385,
+           {1.5760238165086007, 0.7880119082543003},
+           0.6257232307311265}}},
         0.27878791554570853);
     SpatialSolverConfig<2> full = twoGases<2>();
     full.dissipation.viscosity  = Viscosity::full;
     expectTwoParticles<2, BVHSearch, kMass>(
         full, kPair2D,
         {{{1.2, 0.5856795103673803, 0.2120815067424846, {-1.6186306574861613, 0.08521368195512141}, 0.3189537999995714},
-          {0.96, 0.6151780197143215, 0.47391187301704385, {2.0232883218577014, -0.10651710244390167}, 0.6257232307311265}}},
+          {0.96,
+           0.6151780197143215,
+           0.47391187301704385,
+           {2.0232883218577014, -0.10651710244390167},
+           0.6257232307311265}}},
         0.27878791554570853);
 }
 
@@ -290,14 +312,22 @@ TEST(Rates, TwoParticlesWithTheVolumeDiscretisation) {
         0.09454940353504626);
     expectTwoParticles<2, BVHSearch, kVolume>(
         twoGases<2>(), kPair2D,
-        {{{1.2, 0.5856795103673803, 0.17137605267955203, {-1.3127110886324609, -0.6563555443162304}, 0.27824834593663883},
+        {{{1.2,
+           0.5856795103673803,
+           0.17137605267955203,
+           {-1.3127110886324609, -0.6563555443162304},
+           0.27824834593663883},
           {0.96, 0.6151780197143215, 0.595063040154999, {1.640888860790576, 0.820444430395288}, 0.718767327093076}}},
         0.27878791554570853);
     SpatialSolverConfig<2> full = twoGases<2>();
     full.dissipation.viscosity  = Viscosity::full;
     expectTwoParticles<2, BruteForceSearch, kVolume>(
         full, kPair2D,
-        {{{1.2, 0.5856795103673803, 0.17137605267955203, {-1.6705226929117416, 0.059267664242331264}, 0.27824834593663883},
+        {{{1.2,
+           0.5856795103673803,
+           0.17137605267955203,
+           {-1.6705226929117416, 0.059267664242331264},
+           0.27824834593663883},
           {0.96, 0.6151780197143215, 0.595063040154999, {2.088153366139677, -0.07408458030291398}, 0.718767327093076}}},
         0.27878791554570853);
 }
@@ -361,9 +391,9 @@ std::vector<MirrorPlane<D>> unitBox(MirrorType type) {
 }
 
 TYPED_TEST(UniformLattice, StaysAtRestInABoxOfSlipMirrorPlanes) {
-    constexpr int D   = TypeParam::d;
-    const int n       = D == 1 ? 32 : D == 2 ? 16 : 10;
-    const Real rho    = 1.0, eint = 2.5;  // p = 1, c = √1.4
+    constexpr int D = TypeParam::d;
+    const int n     = D == 1 ? 32 : D == 2 ? 16 : 10;
+    const Real rho = 1.0, eint = 2.5;  // p = 1, c = √1.4
     SpatialSolverConfig<D> cfg = twoGases<D>();
     cfg.mirror_planes          = unitBox<D>(MirrorType::slip);
     Particles<D> p             = makeParticles<D>(lattice<D>(n, rho, eint));
@@ -415,7 +445,8 @@ int cloudSize() {
 
 template <class T>
 class Conservation : public testing::Test {};
-using Dims = testing::Types<std::integral_constant<int, 1>, std::integral_constant<int, 2>, std::integral_constant<int, 3>>;
+using Dims =
+    testing::Types<std::integral_constant<int, 1>, std::integral_constant<int, 2>, std::integral_constant<int, 3>>;
 struct DimName {
     template <class T>
     static std::string GetName(int) {
@@ -525,7 +556,8 @@ TYPED_TEST(Conservation, MassMatchesNumberDensityWithEqualMasses) {
         EXPECT_NEAR(ra.omega[i], rb.omega[i], 1e-13 * std::abs(rb.omega[i])) << i;
         EXPECT_NEAR(ra.drhodt[i], rb.drhodt[i], 1e-12 * (1 + std::abs(rb.drhodt[i]))) << i;
         EXPECT_NEAR(ra.deintdt[i], rb.deintdt[i], 1e-12 * (1 + std::abs(rb.deintdt[i]))) << i;
-        for (int k = 0; k < D; ++k) EXPECT_NEAR(ra.dvdt[i][k], rb.dvdt[i][k], 1e-12 * (1 + std::abs(rb.dvdt[i][k]))) << i;
+        for (int k = 0; k < D; ++k)
+            EXPECT_NEAR(ra.dvdt[i][k], rb.dvdt[i][k], 1e-12 * (1 + std::abs(rb.dvdt[i][k]))) << i;
     }
 }
 
@@ -536,7 +568,7 @@ TYPED_TEST(Conservation, TheFullViscosityConservesEnergyIn1DOnly) {
     constexpr int D            = TypeParam::value;
     SpatialSolverConfig<D> cfg = twoGases<D>();
     cfg.dissipation.viscosity  = Viscosity::full;
-    const Real energy_rate = expectConserved<D>(cfg, D == 1);
+    const Real energy_rate     = expectConserved<D>(cfg, D == 1);
     if constexpr (D > 1) {
         EXPECT_LT(energy_rate, -1e-6) << "the full viscosity loses energy in 2D and 3D";
     }
@@ -564,7 +596,8 @@ void expectBackendsAgree() {
         EXPECT_NEAR(ra.omega[i], rb.omega[i], 1e-12 * std::abs(rb.omega[i])) << i;
         EXPECT_NEAR(ra.drhodt[i], rb.drhodt[i], 1e-11 * (1 + std::abs(rb.drhodt[i]))) << i;
         EXPECT_NEAR(ra.deintdt[i], rb.deintdt[i], 1e-11 * (1 + std::abs(rb.deintdt[i]))) << i;
-        for (int k = 0; k < D; ++k) EXPECT_NEAR(ra.dvdt[i][k], rb.dvdt[i][k], 1e-11 * (1 + std::abs(rb.dvdt[i][k]))) << i;
+        for (int k = 0; k < D; ++k)
+            EXPECT_NEAR(ra.dvdt[i][k], rb.dvdt[i][k], 1e-11 * (1 + std::abs(rb.dvdt[i][k]))) << i;
     }
 }
 
@@ -592,7 +625,7 @@ TYPED_TEST(Conservation, VolumeDiffersFromNumberDensity) {
 
 TEST(Rates, ProjectLeavesAnInviscidStoreUnchanged) {
     SpatialSolverConfig<1> cfg = twoGases<1>();
-    Particles<1> p = makeParticles<1>(kPair1D);
+    Particles<1> p             = makeParticles<1>(kPair1D);
     SpatialSolver<1, CubicSpline, kND> solver(cfg);
     solver.project(p, ProjectionMode::predict);
     solver.project(p, ProjectionMode::update);
@@ -616,8 +649,8 @@ TEST(Rates, APartIdOutsideThePartTablesIsAnError) {
 template <int D>
 SpatialSolverConfig<D> twoViscousGases(Real mu) {
     SpatialSolverConfig<D> cfg;
-    const auto newtonian = cfg.material_models.add(sphiros::Newtonian({mu}));
-    cfg.part_eos         = {cfg.eos.add(IdealGas({1.4, 0.0})), cfg.eos.add(StiffenedGas({2.0, 0.2, 0.0}))};
+    const auto newtonian    = cfg.material_models.add(sphiros::Newtonian({mu}));
+    cfg.part_eos            = {cfg.eos.add(IdealGas({1.4, 0.0})), cfg.eos.add(StiffenedGas({2.0, 0.2, 0.0}))};
     cfg.part_material_model = {newtonian, newtonian};
     return cfg;
 }
@@ -653,8 +686,8 @@ void expectUniformShear() {
     SpatialSolverConfig<D> cfg = twoViscousGases<D>(mu);
     cfg.dissipation.alpha_rho = cfg.dissipation.alpha_v = cfg.dissipation.alpha_eint = 0;  // the stress heating alone
     SpatialSolver<D, Gaussian, Disc> solver(cfg);
-    const RateStats stats                   = solver.computeRates(p);
-    const Rates<D> r                      = ratesOf<D>(p);
+    const RateStats stats = solver.computeRates(p);
+    const Rates<D> r      = ratesOf<D>(p);
     // Uniform ρ and h: the viscous bound C_ν h²/ν with C_ν = 0.125 and ν = μ/ρ.
     EXPECT_NEAR(stats.viscous_dt, 0.125 * r.h[0] * r.h[0] * rho / mu, 1e-15 * rho / mu);
     const std::vector<sphiros::Tensor<D>> g = gradientsOf<D>(p);

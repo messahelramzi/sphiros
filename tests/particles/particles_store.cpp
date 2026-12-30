@@ -90,7 +90,7 @@ ParticleOptions everyGroup() {
 }
 
 TYPED_TEST(ParticlesStore, GrowingCapacityKeepsEveryFieldOfEveryParticle) {
-    constexpr int D = TestFixture::D;
+    constexpr int D     = TestFixture::D;
     const std::size_t n = 4;
     Particles<D> particles(n, everyGroup());
     particles.setCounts(n, 0);
@@ -108,7 +108,7 @@ TYPED_TEST(ParticlesStore, GrowingCapacityKeepsEveryFieldOfEveryParticle) {
 }
 
 TYPED_TEST(ParticlesStore, PermutationMovesEachParticlesFieldsTogether) {
-    constexpr int D = TestFixture::D;
+    constexpr int D     = TestFixture::D;
     const std::size_t n = 4;
     Particles<D> particles(n + 2, everyGroup());
     particles.setCounts(n, 2);  // two ghost slots, left untouched
@@ -122,8 +122,7 @@ TYPED_TEST(ParticlesStore, PermutationMovesEachParticlesFieldsTogether) {
 
     particles.permute(perm);
 
-    EXPECT_EQ(expectEveryFieldFrom(particles, n + 2,
-                                   [&](std::size_t i) { return i < n ? std::size_t(order[i]) : i; }),
+    EXPECT_EQ(expectEveryFieldFrom(particles, n + 2, [&](std::size_t i) { return i < n ? std::size_t(order[i]) : i; }),
               int(sphiros::kFieldCount));
 }
 
@@ -166,7 +165,7 @@ std::size_t specComponents(sphiros::FieldKind kind, int D, int n_hist_max) {
 }
 
 TYPED_TEST(ParticlesStore, VisitsEveryFieldOnceInDescriptorOrderWithAMatchingView) {
-    constexpr int D = TestFixture::D;
+    constexpr int D           = TestFixture::D;
     const ParticleOptions all = everyGroup();
     Particles<D> particles(5, all);
 
@@ -213,7 +212,7 @@ TYPED_TEST(ParticlesStore, RejectsCountsBeyondCapacityAndAPermutationOfTheWrongL
 // The fields of each optional group. Written out here, not read from the code.
 const std::vector<std::string> kGradientGroup      = {"grad_v", "sigma_dev"};
 const std::vector<std::string> kEvolvedStressGroup = {"s", "history", "s_half", "dsdt"};
-const std::vector<std::string> kThermoGroup         = {"temperature", "void_fraction"};
+const std::vector<std::string> kThermoGroup        = {"temperature", "void_fraction"};
 
 template <int D>
 std::vector<std::string> allocatedFields(const Particles<D>& particles) {
@@ -249,14 +248,14 @@ TYPED_TEST(ParticlesStore, EachOptionalGroupIsAllocatedOnlyWhenRequested) {
     constexpr int D = TestFixture::D;
     ParticleOptions gradient_only;
     gradient_only.gradient_group = true;
-    const auto with_gradient = allocatedFields(Particles<D>(4, gradient_only));
+    const auto with_gradient     = allocatedFields(Particles<D>(4, gradient_only));
     for (const auto& name : kGradientGroup) EXPECT_TRUE(contains(with_gradient, name)) << name;
     for (const auto& name : kEvolvedStressGroup) EXPECT_FALSE(contains(with_gradient, name)) << name;
 
     ParticleOptions stress_only;
     stress_only.evolved_stress_group = true;
     stress_only.n_hist_max           = 3;
-    const auto with_stress = allocatedFields(Particles<D>(4, stress_only));
+    const auto with_stress           = allocatedFields(Particles<D>(4, stress_only));
     for (const auto& name : kGradientGroup) EXPECT_FALSE(contains(with_stress, name)) << name;
     for (const auto& name : kEvolvedStressGroup) EXPECT_TRUE(contains(with_stress, name)) << name;
     for (const auto& name : kThermoGroup) EXPECT_FALSE(contains(with_stress, name)) << name;
@@ -297,8 +296,7 @@ TEST(FieldDescriptors, CarryTheSpecHaloPointsAndClasses) {
     EXPECT_FALSE(sphiros::inCheckpoint(FieldClass::Derived));
 
     // x, global id and part_id are always written; the input's example fields are selectable.
-    for (auto name : {"x", "global_id", "part_id"})
-        EXPECT_EQ(find(name).output, sphiros::OutputFlag::Always) << name;
+    for (auto name : {"x", "global_id", "part_id"}) EXPECT_EQ(find(name).output, sphiros::OutputFlag::Always) << name;
     for (auto name : {"rho", "p", "eint", "v", "h"})
         EXPECT_EQ(find(name).output, sphiros::OutputFlag::Selectable) << name;
 }

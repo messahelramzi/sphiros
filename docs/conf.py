@@ -10,6 +10,7 @@ Maths is rendered at build time by LaTeX (imgmath, SVG), so the pages need no ne
 The validation tables and convergence plots are generated from the committed baselines when the
 build starts (_ext/sphiros_validation.py).
 """
+
 import os
 import sys
 from pathlib import Path

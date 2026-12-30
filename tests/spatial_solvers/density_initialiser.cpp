@@ -32,7 +32,7 @@ using sphiros::Real;
 using sphiros::SpatialSolverConfig;
 using sphiros::Vec;
 
-constexpr Real kGamma = 1.4;
+constexpr Real kGamma        = 1.4;
 constexpr Discretisation kND = Discretisation::number_density;
 
 struct Seed {
@@ -81,8 +81,8 @@ Particles<D> makeParticles(const std::vector<Seed>& seeds) {
 /// plane given as (point, normal)), h by bisection, ρ = m (η/h)^D, then the optional Shepard filter.
 /// own_mass: the sum is Σ_j m_i W (number_density), else Σ_j m_j W.
 template <int D>
-std::vector<Real> oracle(const std::vector<Seed>& seeds, const std::vector<std::pair<Real, int>>& planes,
-                         bool shepard, bool own_mass, std::vector<Real>* h_out = nullptr) {
+std::vector<Real> oracle(const std::vector<Seed>& seeds, const std::vector<std::pair<Real, int>>& planes, bool shepard,
+                         bool own_mass, std::vector<Real>* h_out = nullptr) {
     struct Point {
         std::vector<Real> x;
         Real m;
@@ -117,7 +117,7 @@ std::vector<Real> oracle(const std::vector<Seed>& seeds, const std::vector<std::
         EXPECT_GT(g(lo), 0);
         EXPECT_LT(g(hi), 0);
         for (int it = 0; it < 200; ++it) {
-            const Real mid = 0.5 * (lo + hi);
+            const Real mid         = 0.5 * (lo + hi);
             (g(mid) > 0 ? lo : hi) = mid;
         }
         h[i]   = 0.5 * (lo + hi);
@@ -128,7 +128,8 @@ std::vector<Real> oracle(const std::vector<Seed>& seeds, const std::vector<std::
     std::vector<Real> filtered(seeds.size());
     for (std::size_t i = 0; i < seeds.size(); ++i) {
         Real sum = 0;
-        for (const Point& q : points) sum += q.m / rho[q.source] * kernel.template W<D>(distance(seeds[i].x, q.x), h[i]);
+        for (const Point& q : points)
+            sum += q.m / rho[q.source] * kernel.template W<D>(distance(seeds[i].x, q.x), h[i]);
         filtered[i] = rho[i] / sum;
     }
     return filtered;
@@ -146,9 +147,7 @@ std::vector<Seed> tube() {
     return s;
 }
 
-std::vector<MirrorPlane<1>> tubePlanes() {
-    return {{Vec<1>{0.0}, Vec<1>{-1.0}}, {Vec<1>{1.0}, Vec<1>{1.0}}};
-}
+std::vector<MirrorPlane<1>> tubePlanes() { return {{Vec<1>{0.0}, Vec<1>{-1.0}}, {Vec<1>{1.0}, Vec<1>{1.0}}}; }
 
 template <class V>
 std::vector<Real> host(const V& view, std::size_t n) {
@@ -253,7 +252,9 @@ void expectTheOracleIn2D() {
 }
 
 TEST(DensityInitialiser, MatchesTheBruteForceOracleIn2D) { expectTheOracleIn2D<kND>(); }
-TEST(DensityInitialiser, MatchesTheOracleWithTheVolumeDiscretisationIn2D) { expectTheOracleIn2D<Discretisation::volume>(); }
+TEST(DensityInitialiser, MatchesTheOracleWithTheVolumeDiscretisationIn2D) {
+    expectTheOracleIn2D<Discretisation::volume>();
+}
 
 TEST(DensityInitialiser, NotConvergingIsAStartUpError) {
     Particles<1> p = makeParticles<1>(tube());
@@ -269,8 +270,8 @@ TEST(DensityInitialiser, TheConvergenceTestUsesTheGlobalMaximum) {
     options.max_iterations = 7;
     // The first reduction is the part_id check; it is passed through.
     int calls = 0;
-    EXPECT_THROW((sphiros::initialiseDensity<1, Gaussian, kND>(p, gas<1>(tubePlanes()), options,
-                                                          [&calls](Real local) { return calls++ == 0 ? local : 1.0; })),
+    EXPECT_THROW((sphiros::initialiseDensity<1, Gaussian, kND>(
+                     p, gas<1>(tubePlanes()), options, [&calls](Real local) { return calls++ == 0 ? local : 1.0; })),
                  std::runtime_error);
 }
 
@@ -281,13 +282,14 @@ TEST(DensityInitialiser, ANonFiniteSmoothingLengthNeverCountsAsConverged) {
     std::vector<Seed> seeds = tube();
     seeds[7].rho            = std::numeric_limits<Real>::quiet_NaN();
     Particles<1> p          = makeParticles<1>(seeds);
-    EXPECT_THROW((sphiros::initialiseDensity<1, Gaussian, kND>(p, gas<1>(tubePlanes()), DensitySummation{})), std::runtime_error);
+    EXPECT_THROW((sphiros::initialiseDensity<1, Gaussian, kND>(p, gas<1>(tubePlanes()), DensitySummation{})),
+                 std::runtime_error);
 }
 
 TEST(DensityInitialiser, ABadPartIdOnAnyRankStopsEveryRank) {
     // This rank's Particles are fine; the reduction reports a bad Particle on another rank.
     Particles<1> p = makeParticles<1>(tube());
     EXPECT_THROW((sphiros::initialiseDensity<1, Gaussian, kND>(p, gas<1>(tubePlanes()), DensitySummation{},
-                                                          [](Real local) { return Kokkos::max(local, Real(1)); })),
+                                                               [](Real local) { return Kokkos::max(local, Real(1)); })),
                  std::out_of_range);
 }

@@ -1,9 +1,10 @@
 """The general-EOS exact Riemann solver against independent solutions:
-  - for stiffened and ideal gases, riemann.py's closed form (Toro's tests and case 03);
-  - JWL with A = B = 0 is the ideal gas of γ = 1 + ω;
-  - for the explosive cases, the jump conditions across each shock and the isentrope across each fan,
-    checked from the sampled profile.
+- for stiffened and ideal gases, riemann.py's closed form (Toro's tests and case 03);
+- JWL with A = B = 0 is the ideal gas of γ = 1 + ω;
+- for the explosive cases, the jump conditions across each shock and the isentrope across each fan,
+  checked from the sampled profile.
 """
+
 import numpy as np
 import pytest
 
@@ -22,9 +23,13 @@ def _general(gamma, pinf, rho, v, p):
     return Side(rho, v, model.energy(rho, p), model)
 
 
-TORO = [((1.0, 0.0, 1.0), (0.125, 0.0, 0.1)), ((1.0, -2.0, 0.4), (1.0, 2.0, 0.4)),
-        ((1.0, 0.0, 1000.0), (1.0, 0.0, 0.01)), ((1.0, 0.0, 0.01), (1.0, 0.0, 100.0)),
-        ((5.99924, 19.5975, 460.894), (5.99242, -6.19633, 46.0950))]
+TORO = [
+    ((1.0, 0.0, 1.0), (0.125, 0.0, 0.1)),
+    ((1.0, -2.0, 0.4), (1.0, 2.0, 0.4)),
+    ((1.0, 0.0, 1000.0), (1.0, 0.0, 0.01)),
+    ((1.0, 0.0, 0.01), (1.0, 0.0, 100.0)),
+    ((5.99924, 19.5975, 460.894), (5.99242, -6.19633, 46.0950)),
+]
 
 
 @pytest.mark.parametrize("left, right", TORO)
@@ -44,11 +49,22 @@ def _profiles_match(closed, general, x0, t, x, rel):
 
 def test_reproduces_the_closed_form_profiles_of_sod_and_of_water_air():
     x = np.linspace(0.0, 1.0, 801)
-    _profiles_match((_closed(1.4, 0.0, 1.0, 0.0, 1.0), _closed(1.4, 0.0, 0.125, 0.0, 0.1)),
-                    (_general(1.4, 0.0, 1.0, 0.0, 1.0), _general(1.4, 0.0, 0.125, 0.0, 0.1)), 0.5, 0.2, x, 1e-8)
-    _profiles_match((_closed(4.4, 6.0e8, 1000.0, 0.0, 1.0e9), _closed(1.4, 0.0, 50.0, 0.0, 1.0e5)),
-                    (_general(4.4, 6.0e8, 1000.0, 0.0, 1.0e9), _general(1.4, 0.0, 50.0, 0.0, 1.0e5)),
-                    0.7, 2.29e-4, x, 1e-8)
+    _profiles_match(
+        (_closed(1.4, 0.0, 1.0, 0.0, 1.0), _closed(1.4, 0.0, 0.125, 0.0, 0.1)),
+        (_general(1.4, 0.0, 1.0, 0.0, 1.0), _general(1.4, 0.0, 0.125, 0.0, 0.1)),
+        0.5,
+        0.2,
+        x,
+        1e-8,
+    )
+    _profiles_match(
+        (_closed(4.4, 6.0e8, 1000.0, 0.0, 1.0e9), _closed(1.4, 0.0, 50.0, 0.0, 1.0e5)),
+        (_general(4.4, 6.0e8, 1000.0, 0.0, 1.0e9), _general(1.4, 0.0, 50.0, 0.0, 1.0e5)),
+        0.7,
+        2.29e-4,
+        x,
+        1e-8,
+    )
 
 
 def test_jwl_without_its_exponential_terms_is_an_ideal_gas():
@@ -56,16 +72,26 @@ def test_jwl_without_its_exponential_terms_is_an_ideal_gas():
     jwl = m.JWL(1.0, 0.0, 0.0, 4.5, 1.1, omega)
     left, right = Side(1.0, 0.0, 2.5, jwl), Side(0.125, 0.0, 2.0, jwl)  # p = ωρe = 1 and 0.1
     x = np.linspace(0.0, 1.0, 401)
-    _profiles_match((_closed(1.0 + omega, 0.0, 1.0, 0.0, 1.0), _closed(1.0 + omega, 0.0, 0.125, 0.0, 0.1)),
-                    (left, right), 0.5, 0.2, x, 1e-8)
+    _profiles_match(
+        (_closed(1.0 + omega, 0.0, 1.0, 0.0, 1.0), _closed(1.0 + omega, 0.0, 0.125, 0.0, 0.1)),
+        (left, right),
+        0.5,
+        0.2,
+        x,
+        1e-8,
+    )
 
 
 EXPLOSIONS = {
     "JWL into Tait water": (Side(1.63, 0.0, 4.2181595e10, m.TNT_CGS), Side(1.0, 0.0, 0.0, m.WATER_TAIT_CGS)),
-    "JWL into Grüneisen water": (Side(1.7, 0.0, 0.08 / 1.7, m.EXPLOSIVE_MBAR),
-                                 Side(1.0, 0.0, 0.0, m.WATER_GRUNEISEN_MBAR)),
-    "JWL into air": (Side(1.63, 0.0, 4.2181595e10, m.TNT_CGS),
-                     Side(1.2e-3, 0.0, m.StiffenedGas(1.4).energy(1.2e-3, 1.0e6), m.StiffenedGas(1.4))),
+    "JWL into Grüneisen water": (
+        Side(1.7, 0.0, 0.08 / 1.7, m.EXPLOSIVE_MBAR),
+        Side(1.0, 0.0, 0.0, m.WATER_GRUNEISEN_MBAR),
+    ),
+    "JWL into air": (
+        Side(1.63, 0.0, 4.2181595e10, m.TNT_CGS),
+        Side(1.2e-3, 0.0, m.StiffenedGas(1.4).energy(1.2e-3, 1.0e6), m.StiffenedGas(1.4)),
+    ),
 }
 
 
@@ -102,5 +128,6 @@ def test_the_fan_follows_the_isentrope_and_its_characteristics(name):
     np.testing.assert_allclose(de, rule, rtol=1e-4, atol=1e-6 * abs(left.e) + 1e-12)
     # v + ∫ c/ρ dρ is constant: dv = −(c/ρ) dρ.
     c = np.array([left.model.c(r, ee) for r, ee in zip(rho, e)])
-    np.testing.assert_allclose(np.diff(v), -0.5 * (c[1:] / rho[1:] + c[:-1] / rho[:-1]) * np.diff(rho),
-                               rtol=1e-4, atol=1e-9 * abs(head))
+    np.testing.assert_allclose(
+        np.diff(v), -0.5 * (c[1:] / rho[1:] + c[:-1] / rho[:-1]) * np.diff(rho), rtol=1e-4, atol=1e-9 * abs(head)
+    )

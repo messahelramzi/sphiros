@@ -35,11 +35,14 @@ constexpr bool allKernelsKnown(TypeList<Ks...>) {
     return (listsName(SPHIROS_KERNELS_KNOWN, Ks::name) && ...);
 }
 static_assert(allKernelsKnown(KernelTypes{}), "a kernel of kernel_types.hpp is missing from SPHIROS_ALL_KERNELS");
-static_assert(KernelTypes::size + 1 == [] {
-    std::size_t semicolons = 0;
-    for (const char ch : std::string_view(SPHIROS_KERNELS_KNOWN)) semicolons += ch == ';';
-    return semicolons;
-}(), "SPHIROS_ALL_KERNELS names a kernel kernel_types.hpp does not have");
+static_assert(
+    KernelTypes::size + 1 ==
+        [] {
+            std::size_t semicolons = 0;
+            for (const char ch : std::string_view(SPHIROS_KERNELS_KNOWN)) semicolons += ch == ';';
+            return semicolons;
+        }(),
+    "SPHIROS_ALL_KERNELS names a kernel kernel_types.hpp does not have");
 
 }  // namespace detail
 

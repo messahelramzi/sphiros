@@ -19,6 +19,7 @@ Figures are vector: matplotlib 3.11's Agg rasteriser fails on every glyph with t
 So the chapter cannot drift from the gates. The profile figures need the run outputs instead: they are
 made by docs/validation/make_figures.py and committed.
 """
+
 import json
 import sys
 from pathlib import Path
@@ -109,25 +110,35 @@ def _compare(name, baseline, rung_column, fields=FIELDS):
         results = {int(n): v for n, v in baseline[key].items()}
         ns = sorted(results)
         finest = results[ns[-1]]
-        lines.append("   * - " + "\n     - ".join([f"{d.replace('_', ' ')} scheme", f"L1, {rung_column} = {ns[-1]}"] +
-                                                 [f"{finest[f]:.3e}" for f in fields]))
-        lines.append("   * - " + "\n     - ".join(["", "order"] +
-                                                 [f"{_order(ns, [results[n][f] for n in ns]):.2f}" for f in fields]))
+        lines.append(
+            "   * - "
+            + "\n     - ".join(
+                [f"{d.replace('_', ' ')} scheme", f"L1, {rung_column} = {ns[-1]}"]
+                + [f"{finest[f]:.3e}" for f in fields]
+            )
+        )
+        lines.append(
+            "   * - "
+            + "\n     - ".join(["", "order"] + [f"{_order(ns, [results[n][f] for n in ns]):.2f}" for f in fields])
+        )
     write_if_changed(OUT / f"compare_{name}.rst", "\n".join(lines) + "\n")
 
 
 def _kernels(base, baseline, kernels, rung_column, fields):
     """Every kernel on one case: its finest rung's L1 and the orders of ρ and p over the ladder."""
     lines = [".. list-table::", "   :header-rows: 1", "   :class: sphiros-numbers", ""]
-    lines.append("   * - " + "\n     - ".join(["kernel", rung_column] + [f"L1 {LABELS[f]}" for f in fields] +
-                                             ["order ρ", "order p"]))
+    lines.append(
+        "   * - "
+        + "\n     - ".join(["kernel", rung_column] + [f"L1 {LABELS[f]}" for f in fields] + ["order ρ", "order p"])
+    )
     for kernel in kernels:
         results = {int(n): v for n, v in baseline[f"{base} {kernel}"].items()}
         ns = sorted(results)
         finest = results[ns[-1]]
         orders = [f"{_order(ns, [results[n][f] for n in ns]):.2f}" if len(ns) > 1 else "" for f in ("rho", "p")]
-        lines.append("   * - " + "\n     - ".join([f"``{kernel}``", str(ns[-1])] + [f"{finest[f]:.3e}" for f in fields] +
-                                                 orders))
+        lines.append(
+            "   * - " + "\n     - ".join([f"``{kernel}``", str(ns[-1])] + [f"{finest[f]:.3e}" for f in fields] + orders)
+        )
     write_if_changed(OUT / f"kernels_{base}.rst", "\n".join(lines) + "\n")
 
 
@@ -149,8 +160,15 @@ def generate(app=None):
         _compare(name, baseline_2d, "n")
     baseline_viscous = json.loads((VALIDATION / "baseline_viscous.json").read_text())
     for name, case in cases_viscous.CASES.items():
-        _case(name, baseline_viscous[name], "n", "Particles per unit length n", particles=case.particles,
-              fields=VISCOUS_FIELDS, gated=("v",))
+        _case(
+            name,
+            baseline_viscous[name],
+            "n",
+            "Particles per unit length n",
+            particles=case.particles,
+            fields=VISCOUS_FIELDS,
+            gated=("v",),
+        )
         _compare(name, baseline_viscous, "n", VISCOUS_FIELDS)
     baseline_kernels = json.loads((VALIDATION / "baseline_kernels.json").read_text())
     for base, (_, _, fields) in cases_kernels.BASES.items():

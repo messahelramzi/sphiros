@@ -66,14 +66,15 @@ State<D> stateOf(const Particles<D>& p) {
 /// The hand-made rate function: dρ/dt = x₀ − 0.3ρ, deint/dt = ρ v₀, dv_k/dt = eint − x_k, evaluated on the
 /// host from the store's current state.
 template <int D>
-void handMadeRates(const State<D>& s, std::vector<Real>& drho, std::vector<Real>& deint, std::vector<std::vector<Real>>& dv) {
+void handMadeRates(const State<D>& s, std::vector<Real>& drho, std::vector<Real>& deint,
+                   std::vector<std::vector<Real>>& dv) {
     const std::size_t n = s.rho.size();
     drho.assign(n, 0);
     deint.assign(n, 0);
     dv.assign(n, std::vector<Real>(D));
     for (std::size_t i = 0; i < n; ++i) {
-        drho[i] = s.x[i][0] - 0.3 * s.rho[i];
-        deint[i]   = s.rho[i] * s.v[i][0];
+        drho[i]  = s.x[i][0] - 0.3 * s.rho[i];
+        deint[i] = s.rho[i] * s.v[i][0];
         for (int k = 0; k < D; ++k) dv[i][k] = s.eint[i] - s.x[i][k];
     }
 }
@@ -182,10 +183,10 @@ Clock runSteps(Particles<D>& p, Solver& solver, const std::vector<Real>& dts) {
 
 template <int D>
 void expectReferenceLoopBitForBit() {
-    constexpr Real dt = 1.0e-4;
-    constexpr int steps = 50;
-    Particles<D> p           = seeded<D>(5);
-    const State<D> expected  = referenceLoop<D>(stateOf<D>(p), dt, steps);
+    constexpr Real dt       = 1.0e-4;
+    constexpr int steps     = 50;
+    Particles<D> p          = seeded<D>(5);
+    const State<D> expected = referenceLoop<D>(stateOf<D>(p), dt, steps);
     HandMadeSolver<D> solver;
     const Clock clock = runSteps<D>(p, solver, std::vector<Real>(steps, dt));
     EXPECT_EQ(clock.step, steps);
@@ -226,7 +227,7 @@ struct ConstantRates {
 };
 
 TEST(Leapfrog, AVariableDtIsExactForConstantRates) {
-    Particles<1> p = seeded<1>(1);
+    Particles<1> p    = seeded<1>(1);
     const State<1> s0 = stateOf<1>(p);
     ConstantRates solver;
     const std::vector<Real> dts = {1.0e-2, 3.0e-2, 0.5e-2, 2.0e-2, 1.5e-2};
@@ -239,7 +240,7 @@ TEST(Leapfrog, AVariableDtIsExactForConstantRates) {
         t += dts[n];
     }
     const State<1> s = stateOf<1>(p);
-    const Real v0 = s0.v[0][0];
+    const Real v0    = s0.v[0][0];
     EXPECT_NEAR(s.x[0][0], s0.x[0][0] + v0 * t + 0.5 * ConstantRates::g * t * t, 1e-15);
     // The half-step values are at t − dt_last/2.
     const Real t_half = t - dts.back() / 2;
@@ -252,8 +253,8 @@ TEST(Leapfrog, ProjectFollowsThePredictorAndTheUpdate) {
     Particles<1> p = seeded<1>(2);
     HandMadeSolver<1> solver;
     runSteps<1>(p, solver, {1e-3, 1e-3, 1e-3});
-    EXPECT_EQ(solver.log, (std::vector<std::string>{"rates", "update", "predict", "rates", "update", "predict",
-                                                    "rates", "update"}));
+    EXPECT_EQ(solver.log, (std::vector<std::string>{"rates", "update", "predict", "rates", "update", "predict", "rates",
+                                                    "update"}));
     // project(predict) sees the predicted ρ: the same value the next rate evaluation reads.
     ASSERT_EQ(solver.rho_at_predict.size(), 2u);
 }

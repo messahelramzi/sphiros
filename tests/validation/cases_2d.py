@@ -17,6 +17,7 @@ smoothing (initial_density: {method: summation, shepard: true}): it keeps each
 Particle's pressure and recomputes eint at the smoothed density. Planar Sod runs with each discretisation:
 its masses differ across the contact, where the three differ.
 """
+
 from dataclasses import dataclass
 from functools import cached_property
 
@@ -26,32 +27,51 @@ from riemann import State, internal_energy, sample
 from sedov import Sedov
 
 # Slip planes on the four sides of [0, 1] × [0, top].
-MIRRORS_BOX = ("[ {{point: [0.0, 0.0], normal: [-1.0, 0.0], type: slip}}, "
-               "{{point: [1.0, 0.0], normal: [1.0, 0.0], type: slip}},\n"
-               "                    {{point: [0.0, 0.0], normal: [0.0, -1.0], type: slip}}, "
-               "{{point: [0.0, {top!r}], normal: [0.0, 1.0], type: slip}} ]")
+MIRRORS_BOX = (
+    "[ {{point: [0.0, 0.0], normal: [-1.0, 0.0], type: slip}}, "
+    "{{point: [1.0, 0.0], normal: [1.0, 0.0], type: slip}},\n"
+    "                    {{point: [0.0, 0.0], normal: [0.0, -1.0], type: slip}}, "
+    "{{point: [0.0, {top!r}], normal: [0.0, 1.0], type: slip}} ]"
+)
 
 
-def _yaml(name, eos, parts, lattice, cfl, end_time, top, prefix, dissipation=None, discretisation="number_density",
-          summation=True):
-    return "\n".join([
-        f"simulation:       {{name: {name}, dimension: 2, units: SI}}",
-        f"eos:              [ {eos} ]",
-        "material_models:  [ {name: inviscid, type: Inviscid} ]",
-        f"parts:            [ {parts} ]",
-        "particles:",
-        "  lattice:",
-        *lattice,
-        f"solver:           {{discretisation: {discretisation}, kernel: {{type: gaussian, eta: 1.2}}"
-        + (f", dissipation: {{{', '.join(f'{k}: {v!r}' for k, v in sorted(dissipation.items()))}}}" if dissipation else "")
-        + (", initial_density: {method: summation, shepard: true}" if summation else "")
-        + "}",
-        f"time_integration: {{scheme: leapfrog, cfl: {cfl!r}, end_time: {end_time!r}}}",
-        "boundaries:",
-        "  mirror_planes:  " + MIRRORS_BOX.format(top=top),
-        f"output:           {{prefix: {prefix}, every: {{time: {end_time!r}}}, fields: [rho, p, eint, v, mass]}}",
-        "",
-    ])
+def _yaml(
+    name,
+    eos,
+    parts,
+    lattice,
+    cfl,
+    end_time,
+    top,
+    prefix,
+    dissipation=None,
+    discretisation="number_density",
+    summation=True,
+):
+    return "\n".join(
+        [
+            f"simulation:       {{name: {name}, dimension: 2, units: SI}}",
+            f"eos:              [ {eos} ]",
+            "material_models:  [ {name: inviscid, type: Inviscid} ]",
+            f"parts:            [ {parts} ]",
+            "particles:",
+            "  lattice:",
+            *lattice,
+            f"solver:           {{discretisation: {discretisation}, kernel: {{type: gaussian, eta: 1.2}}"
+            + (
+                f", dissipation: {{{', '.join(f'{k}: {v!r}' for k, v in sorted(dissipation.items()))}}}"
+                if dissipation
+                else ""
+            )
+            + (", initial_density: {method: summation, shepard: true}" if summation else "")
+            + "}",
+            f"time_integration: {{scheme: leapfrog, cfl: {cfl!r}, end_time: {end_time!r}}}",
+            "boundaries:",
+            "  mirror_planes:  " + MIRRORS_BOX.format(top=top),
+            f"output:           {{prefix: {prefix}, every: {{time: {end_time!r}}}, fields: [rho, p, eint, v, mass]}}",
+            "",
+        ]
+    )
 
 
 @dataclass(frozen=True)
@@ -77,12 +97,22 @@ class PlanarSod2D:
         lattice = []
         for part, lo, hi, (rho, p) in (("left", 0.0, 0.5, self.left), ("right", 0.5, 1.0, self.right)):
             eint = internal_energy(self.gamma, 0.0, rho, p)
-            lattice.append(f"    - {{part: {part}, box: [[{lo!r}, 0.0], [{hi!r}, {self.height!r}]], spacing: {s!r}, "
-                           f"state: {{rho: {rho!r}, eint: {eint!r}}}}}")
-        return _yaml(self.name, f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
-                     "{name: left, eos: gas, material_model: inviscid}, {name: right, eos: gas, material_model: inviscid}",
-                     lattice, self.cfl, self.end_time, self.height, prefix, discretisation=discretisation,
-                     summation=summation)
+            lattice.append(
+                f"    - {{part: {part}, box: [[{lo!r}, 0.0], [{hi!r}, {self.height!r}]], spacing: {s!r}, "
+                f"state: {{rho: {rho!r}, eint: {eint!r}}}}}"
+            )
+        return _yaml(
+            self.name,
+            f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
+            "{name: left, eos: gas, material_model: inviscid}, {name: right, eos: gas, material_model: inviscid}",
+            lattice,
+            self.cfl,
+            self.end_time,
+            self.height,
+            prefix,
+            discretisation=discretisation,
+            summation=summation,
+        )
 
     def exact(self, state):
         """ρ, v (the x component; the Particle's v is its v_x), p, eint at the Particles."""
@@ -121,11 +151,23 @@ class Sedov2D:
         u_hot = (self.energy / 4.0) / (k * k * self.rho0 * s * s)  # lattice mass: ρ s^D
         a = k * s
         boxes = ((0.0, 0.0, a, a, u_hot), (a, 0.0, 1.0, a, u0), (0.0, a, 1.0, 1.0, u0))
-        lattice = [f"    - {{part: gas, box: [[{x0!r}, {y0!r}], [{x1!r}, {y1!r}]], spacing: {s!r}, "
-                   f"state: {{rho: {self.rho0!r}, eint: {eint!r}}}}}" for x0, y0, x1, y1, eint in boxes]
-        return _yaml(self.name, f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
-                     "{name: gas, eos: gas, material_model: inviscid}", lattice, self.cfl, self.end_time, 1.0, prefix,
-                     dict(self.dissipation), summation=summation)
+        lattice = [
+            f"    - {{part: gas, box: [[{x0!r}, {y0!r}], [{x1!r}, {y1!r}]], spacing: {s!r}, "
+            f"state: {{rho: {self.rho0!r}, eint: {eint!r}}}}}"
+            for x0, y0, x1, y1, eint in boxes
+        ]
+        return _yaml(
+            self.name,
+            f"{{name: gas, type: IdealGas, gamma: {self.gamma!r}}}",
+            "{name: gas, eos: gas, material_model: inviscid}",
+            lattice,
+            self.cfl,
+            self.end_time,
+            1.0,
+            prefix,
+            dict(self.dissipation),
+            summation=summation,
+        )
 
     @cached_property
     def solution(self):

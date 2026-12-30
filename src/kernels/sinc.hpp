@@ -28,7 +28,7 @@ struct Sinc : RadialKernel<Sinc> {
     static constexpr const char* name = "Sinc";  ///< the input's `type` is sinc
     /// The exponent n (at least 2, so the gradient vanishes at the edge), 5 when left out.
     static constexpr std::array<Param, 1> params{{optionalAtLeast("n", 5.0, 2.0)}};
-    static constexpr Real kappa = 2.0;        ///< the support radius in units of h
+    static constexpr Real kappa       = 2.0;  ///< the support radius in units of h
     static constexpr Real default_eta = 1.2;  ///< η when solver.kernel.eta is left out
 
     /// With the default exponent n = 5.
@@ -59,7 +59,7 @@ struct Sinc : RadialKernel<Sinc> {
     }
 
    private:
-    Real n_;               ///< the exponent
+    Real n_;              ///< the exponent
     Real sigma_[3] = {};  ///< σ_1, σ_2, σ_3 (a C array: std::array's operator[] is host-only in CUDA)
 
     /// π/2.
@@ -73,8 +73,8 @@ struct Sinc : RadialKernel<Sinc> {
     KOKKOS_FUNCTION static Real g(Real x) {
         const Real x2     = x * x;
         const Real series = Real(-1.0 / 3.0) +
-                            x2 * (Real(1.0 / 30.0) + x2 * (Real(-1.0 / 840.0) +
-                                                           x2 * (Real(1.0 / 45360.0) + x2 * Real(-1.0 / 3991680.0))));
+                            x2 * (Real(1.0 / 30.0) +
+                                  x2 * (Real(-1.0 / 840.0) + x2 * (Real(1.0 / 45360.0) + x2 * Real(-1.0 / 3991680.0))));
         const Real xs     = Kokkos::max(x, Real(0.25));
         const Real closed = (xs * Kokkos::cos(xs) - Kokkos::sin(xs)) / (xs * xs * xs);
         const Real small  = static_cast<Real>(x < 0.25);

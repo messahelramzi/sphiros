@@ -36,9 +36,9 @@ namespace sphiros {
 
 /// The initialiser's options (input `solver.initial_density` with method summation).
 struct DensitySummation {
-    bool shepard         = true;     ///< apply the Shepard filter after the Newton solve
-    Real tolerance       = 1.0e-10;  ///< the relative tolerance of the Newton solve for h
-    int max_iterations   = 50;       ///< the Newton solve's iteration limit
+    bool shepard       = true;     ///< apply the Shepard filter after the Newton solve
+    Real tolerance     = 1.0e-10;  ///< the relative tolerance of the Newton solve for h
+    int max_iterations = 50;       ///< the Newton solve's iteration limit
 };
 
 namespace detail {
@@ -47,15 +47,15 @@ namespace detail {
 /// m_j otherwise.
 template <int D, class K, Discretisation Disc>
 struct SummationPass {
-    K kernel;                          ///< the kernel
-    Kokkos::View<const Real*> mass;    ///< masses
-    Kokkos::View<const Real*> h;       ///< smoothing lengths
-    Kokkos::View<Real*> w_sum;         ///< Σ_j m_* W, accumulated
-    Kokkos::View<Real*> dwdh_sum;      ///< Σ_j m_* ∂W/∂h, accumulated
+    K kernel;                        ///< the kernel
+    Kokkos::View<const Real*> mass;  ///< masses
+    Kokkos::View<const Real*> h;     ///< smoothing lengths
+    Kokkos::View<Real*> w_sum;       ///< Σ_j m_* W, accumulated
+    Kokkos::View<Real*> dwdh_sum;    ///< Σ_j m_* ∂W/∂h, accumulated
     /// Adds neighbour j's terms to i.
     KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>&, const Real r2) const {
         const Real r = Kokkos::sqrt(r2);
-        Real m = mass(j);  // m_*
+        Real m       = mass(j);  // m_*
         if constexpr (Disc == Discretisation::number_density) m = mass(i);
         w_sum(i) += m * kernel.template W<D>(r, h(i));
         dwdh_sum(i) += m * kernel.template dWdh<D>(r, h(i));
@@ -89,11 +89,11 @@ struct NewtonStep {
 /// Σ_j (m_j/ρ_j) W(r_ij, h_i), gathered into i.
 template <int D, class K>
 struct ShepardPass {
-    K kernel;                         ///< the kernel
-    Kokkos::View<const Real*> mass;   ///< masses
-    Kokkos::View<const Real*> rho;    ///< densities
-    Kokkos::View<const Real*> h;      ///< smoothing lengths
-    Kokkos::View<Real*> sum;          ///< Σ_j (m_j/ρ_j) W, accumulated
+    K kernel;                        ///< the kernel
+    Kokkos::View<const Real*> mass;  ///< masses
+    Kokkos::View<const Real*> rho;   ///< densities
+    Kokkos::View<const Real*> h;     ///< smoothing lengths
+    Kokkos::View<Real*> sum;         ///< Σ_j (m_j/ρ_j) W, accumulated
     /// Adds neighbour j's term to i.
     KOKKOS_FUNCTION void operator()(const int i, const int j, const Vec<D>&, const Real r2) const {
         sum(i) += mass(j) / rho(j) * kernel.template W<D>(Kokkos::sqrt(r2), h(i));
@@ -120,17 +120,18 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
     if (global_max(detail::countBadPartIds(particles.part_id, particles.n_owned(), config.part_eos.size())) > 0)
         throw std::out_of_range("initial_density: Particles have a part_id outside [0, " +
                                 std::to_string(config.part_eos.size()) + ") on some rank");
-    const Kokkos::View<const TypeRef*> part_eos = detail::toDevice(config.part_eos, "sphiros::initialiseDensity::part_eos");
+    const Kokkos::View<const TypeRef*> part_eos =
+        detail::toDevice(config.part_eos, "sphiros::initialiseDensity::part_eos");
     const EOSTable eos  = config.eos;
     const Kernel kernel = makeKernel<Kernel>(config.kernel_params);
     const Real eta      = config.eta;
     const Real eta_d    = std::pow(eta, D);
 
     // h⁰ = η (m/ρ⁰)^{1/D} and p⁰ = EOS(ρ⁰, eint⁰) (stages 1 and 2); p⁰ is kept.
-    Kokkos::parallel_for("sphiros::initialiseDensity::start", n,
-                         detail::SmoothingLengthAndEOS<D>{particles.mass, particles.rho, particles.eint,
-                                                          particles.part_id, particles.h, particles.p, particles.c,
-                                                          part_eos, eos, eta});
+    Kokkos::parallel_for(
+        "sphiros::initialiseDensity::start", n,
+        detail::SmoothingLengthAndEOS<D>{particles.mass, particles.rho, particles.eint, particles.part_id, particles.h,
+                                         particles.p, particles.c, part_eos, eos, eta});
     Kokkos::View<Real*> p0(Kokkos::view_alloc(Kokkos::WithoutInitializing, "sphiros::initialiseDensity::p0"), n);
     Kokkos::deep_copy(p0, Kokkos::subview(particles.p, std::make_pair(0, n)));
 
@@ -147,7 +148,8 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
         search.build(particles, Kernel::kappa);
         Kokkos::deep_copy(w_sum, 0);
         Kokkos::deep_copy(dwdh_sum, 0);
-        search.forEachPair(detail::SummationPass<D, Kernel, Disc>{kernel, particles.mass, particles.h, w_sum, dwdh_sum});
+        search.forEachPair(
+            detail::SummationPass<D, Kernel, Disc>{kernel, particles.mass, particles.h, w_sum, dwdh_sum});
         Kokkos::parallel_for("sphiros::initialiseDensity::newton", n,
                              detail::NewtonStep<D>{particles.mass, w_sum, dwdh_sum, particles.h, change, eta_d});
         ++iterations;
@@ -177,8 +179,7 @@ int initialiseDensity(Particles<D>& particles, const SpatialSolverConfig<D>& con
         auto rho = particles.rho, eint = particles.eint;
         auto part = particles.part_id;
         Kokkos::parallel_for(
-            "sphiros::initialiseDensity::energy", n,
-            KOKKOS_LAMBDA(const int i) {
+            "sphiros::initialiseDensity::energy", n, KOKKOS_LAMBDA(const int i) {
                 eint(i) = energyFromPressure(eos, part_eos(part(i)), rho(i), p0(i), eint(i));
             });
     }

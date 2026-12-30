@@ -32,7 +32,7 @@ struct EvolvesWithoutARate : sphiros::MaterialModelBase<EvolvesWithoutARate> {
     static constexpr bool has_evolved_stress = true;
     static constexpr bool has_projection     = false;
     static constexpr int n_hist              = 0;
-    EvolvesWithoutARate() = default;
+    EvolvesWithoutARate()                    = default;
     explicit EvolvesWithoutARate(const std::array<Real, 0>&) {}
     template <int D>
     KOKKOS_FUNCTION SymTensor<D> deviatoricStressImpl(const MaterialState<D>&, const Tensor<D>&) const {
@@ -46,7 +46,7 @@ struct NoStress : sphiros::MaterialModelBase<NoStress> {
     static constexpr bool has_evolved_stress = false;
     static constexpr bool has_projection     = false;
     static constexpr int n_hist              = 0;
-    NoStress() = default;
+    NoStress()                               = default;
     explicit NoStress(const std::array<Real, 0>&) {}
 };
 static_assert(!sphiros::MaterialModelType<EvolvesWithoutARate>);
@@ -94,15 +94,15 @@ TEST(Inviscid, EffectiveSoundSpeedIsTheEOSSoundSpeed) {
 // Stage 7 shape: per Particle, select the Part's model through the table and write σ_dev.
 template <int D>
 void deviatoricStressStage(const MaterialModelTable& table, TypeRef ref, const Kokkos::View<Real* [D][D]>& grad_v,
-                           const Kokkos::View<Real* [sphiros::NSym(D)]>& sigma_dev) {
+                           const Kokkos::View<Real * [sphiros::NSym(D)]>& sigma_dev) {
     Kokkos::parallel_for(
         "test::deviatoricStressStage", grad_v.extent(0), KOKKOS_LAMBDA(const int i) {
             Tensor<D> g;
             for (int a = 0; a < D; ++a)
                 for (int b = 0; b < D; ++b) g[a * D + b] = grad_v(i, a, b);
             MaterialState<D> state{};
-            state.rho              = 1.0;
-            const SymTensor<D> s   = sphiros::deviatoricStress(table, ref, state, g);
+            state.rho            = 1.0;
+            const SymTensor<D> s = sphiros::deviatoricStress(table, ref, state, g);
             for (int k = 0; k < sphiros::NSym(D); ++k) sigma_dev(i, k) = s[k];
         });
 }
@@ -114,7 +114,7 @@ TYPED_TEST(InviscidModel, DispatchedFromAKernelThroughTheMaterialTable) {
 
     const int n = 8;
     Kokkos::View<Real* [D][D]> grad_v("grad_v", n);
-    Kokkos::View<Real* [sphiros::NSym(D)]> sigma_dev("sigma_dev", n);
+    Kokkos::View<Real * [sphiros::NSym(D)]> sigma_dev("sigma_dev", n);
     Kokkos::deep_copy(grad_v, 4.0);
     Kokkos::deep_copy(sigma_dev, -1.0);
 

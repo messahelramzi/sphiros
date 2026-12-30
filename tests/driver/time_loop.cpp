@@ -65,7 +65,8 @@ std::vector<Real> observedTimes(const TimeIntegration& time, Clock* final_clock 
     Particles<1> p = oneParticle();
     ConstantRates solver;
     std::vector<Real> times;
-    const std::vector<sphiros::Observer<1>> observers = {[&](const Particles<1>&, const Clock& c) { times.push_back(c.time); }};
+    const std::vector<sphiros::Observer<1>> observers = {
+        [&](const Particles<1>&, const Clock& c) { times.push_back(c.time); }};
     const Clock clock = sphiros::runTimeLoop<1>(p, solver, time, observers, MPI_COMM_WORLD);
     EXPECT_EQ(solver.evaluations, static_cast<int>(times.size())) << "one evaluation per observation";
     if (final_clock) *final_clock = clock;
@@ -90,9 +91,7 @@ TEST(TimeLoop, TheLastStepIsClampedToLandOnEndTime) {
     EXPECT_NEAR(clock.dt_previous, 0.1, 1e-14);
 }
 
-TEST(TimeLoop, MaxStepsStopsTheRunEarly) {
-    expectTimes(observedTimes(fixedDt(0.1, 1.0, 3)), {0.0, 0.1, 0.2, 0.3});
-}
+TEST(TimeLoop, MaxStepsStopsTheRunEarly) { expectTimes(observedTimes(fixedDt(0.1, 1.0, 3)), {0.0, 0.1, 0.2, 0.3}); }
 
 // An observer asking for t = 0.25 k: each such time is landed on exactly, the step after it resumes the
 // fixed dt from there.
@@ -123,7 +122,7 @@ TEST(TimeLoop, WithCflEachDtFollowsTheLatestEstimate) {
 TEST(TimeLoop, ObserversSeeEveryFieldAtTheSameTime) {
     Particles<1> p = oneParticle();
     ConstantRates solver;
-    int seen = 0;
+    int seen                                          = 0;
     const std::vector<sphiros::Observer<1>> observers = {[&](const Particles<1>& q, const Clock& c) {
         const Real t    = c.time;
         const auto x    = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, q.x);
@@ -225,7 +224,8 @@ TEST(TimeLoop, TheClockCarriesTheGlobalCflBoundOfTheLatestEvaluation) {
     StateRates solver;
     sphiros::runTimeLoop<1>(p, solver, fixedDt(0.01, 0.03), {recorder(o)}, MPI_COMM_WORLD);
     ASSERT_EQ(o.clocks.size(), 4u);
-    for (std::size_t n = 0; n < o.clocks.size(); ++n) EXPECT_EQ(o.clocks[n].min_h_over_vsig, 0.01 + 0.005 * o.rho[n]) << n;
+    for (std::size_t n = 0; n < o.clocks.size(); ++n)
+        EXPECT_EQ(o.clocks[n].min_h_over_vsig, 0.01 + 0.005 * o.rho[n]) << n;
 }
 
 TEST(TimeLoop, ADtBelowDtMinStopsTheRunAfterTheObserversWithTheStateAtThatTime) {

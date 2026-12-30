@@ -15,13 +15,23 @@ SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. With SPHIROS_VA
 (harness.py) only the coarsest rung of each gated run runs, regression-gated, and the report has only
 the gated runs.
 """
+
 import os
 from pathlib import Path
 
 import pytest
 
 from cases_1d import CASES
-from harness import FIELDS, REGRESSION_ONLY, check_baseline, errors, order_of_convergence, rungs, run, skip_without_ladder
+from harness import (
+    FIELDS,
+    REGRESSION_ONLY,
+    check_baseline,
+    errors,
+    order_of_convergence,
+    rungs,
+    run,
+    skip_without_ladder,
+)
 
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE / "baseline_1d.json"
@@ -35,6 +45,7 @@ _cache = {}
 
 # The cases that also run the report's variants beyond the discretisations.
 REPORT_VARIANTS_FOR = ("01_air_air", "02_water_water", "03_water_air", "sod")
+
 
 def with_discretisation(discretisation):
     """The run options for a discretisation; number_density is the default, so it adds none."""
@@ -79,8 +90,13 @@ def test_convergence_order(name, field, discretisation, work):
 @pytest.mark.parametrize("discretisation", DISCRETISATIONS)
 @pytest.mark.parametrize("name", CASES)
 def test_no_regression_against_the_stored_values(name, discretisation, work):
-    check_baseline(BASELINE, baseline_key(name, discretisation),
-                   ladder(CASES[name], work, **gated_options(name, discretisation)), FIELDS, REGRESSION_MARGIN)
+    check_baseline(
+        BASELINE,
+        baseline_key(name, discretisation),
+        ladder(CASES[name], work, **gated_options(name, discretisation)),
+        FIELDS,
+        REGRESSION_MARGIN,
+    )
 
 
 def test_report(work):
@@ -89,7 +105,9 @@ def test_report(work):
     variants = [("default", {})]
     variants += [(f"discretisation: {d}", with_discretisation(d)) for d in DISCRETISATIONS[1:]]
     if not REGRESSION_ONLY:  # the ungated variants
-        variants += [("discretisation: volume, initial_density: none", {"discretisation": "volume", "summation": False})]
+        variants += [
+            ("discretisation: volume, initial_density: none", {"discretisation": "volume", "summation": False})
+        ]
         variants += [("conductivity_across_parts: false", {"conductivity_across_parts": False})]
         variants += [("initial_density: none", {"summation": False})]
     for name, case in CASES.items():

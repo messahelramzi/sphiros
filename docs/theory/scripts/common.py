@@ -6,6 +6,7 @@ MP4, for HTML only, and needs an ffmpeg with libx264, on the PATH or named by FF
 rasterised, which the Spack matplotlib 3.11 cannot do ("raster overflow" on any text): use another one,
 such as conda-forge's (conda create -p <dir> -c conda-forge matplotlib ffmpeg).
 """
+
 import os
 import subprocess
 from pathlib import Path
@@ -34,10 +35,33 @@ def save_video(fig, draw, seconds, fps, name):
     partial = video.with_suffix(".partial.mp4")  # an interrupted run leaves the committed video alone
     w, h = fig.canvas.get_width_height()
     encoder = subprocess.Popen(
-        [os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba",
-         "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
-         "-movflags", "+faststart", str(partial)],
-        stdin=subprocess.PIPE)
+        [
+            os.environ.get("FFMPEG", "ffmpeg"),
+            "-y",
+            "-loglevel",
+            "error",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgba",
+            "-s",
+            f"{w}x{h}",
+            "-r",
+            str(fps),
+            "-i",
+            "-",
+            "-c:v",
+            "libx264",
+            "-crf",
+            "18",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            str(partial),
+        ],
+        stdin=subprocess.PIPE,
+    )
     for n in range(round(seconds * fps)):
         draw(n / fps)
         fig.canvas.draw()

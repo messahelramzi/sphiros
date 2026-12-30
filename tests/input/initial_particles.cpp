@@ -84,9 +84,9 @@ PointCloud twoPointCloud() {
 }
 
 TEST(InitialParticles, A2DLatticeAndAFileCombineLatticeFirst) {
-    const auto in    = parse(k2D, "t.yaml", "/data");
+    const auto in = parse(k2D, "t.yaml", "/data");
     EXPECT_EQ(in.file_source->path, "/data/cloud.vtkhdf");
-    PointCloud cloud = twoPointCloud();
+    PointCloud cloud      = twoPointCloud();
     cloud.point_data["v"] = {3, {9.0, 8.0, 0.0, 7.0, 6.0, 0.0}};
     const Particles<2> p  = sphiros::input::buildParticles<2>(in, &cloud);
     ASSERT_EQ(p.n_owned(), 4u);  // 2 × 1 lattice cells, then 2 file Particles
@@ -140,38 +140,44 @@ TEST(InitialParticles, AFileThatDoesNotMatchTheInputIsAnError) {
     c.point_data.erase("eint");
     EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: no point-data array 'eint'");
 
-    c = twoPointCloud();
+    c                                = twoPointCloud();
     c.point_data["partId"].values[1] = 3;
-    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: partId = 3 at point 1 has no entry in part_map");
+    EXPECT_EQ(errorFor(c),
+              "t.yaml: particles.file: /data/cloud.vtkhdf: partId = 3 at point 1 has no entry in part_map");
 
-    c = twoPointCloud();
+    c                                = twoPointCloud();
     c.point_data["partId"].values[0] = 7.5;
-    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: partId = 7.500000 at point 0 has no entry in part_map");
+    EXPECT_EQ(errorFor(c),
+              "t.yaml: particles.file: /data/cloud.vtkhdf: partId = 7.500000 at point 0 has no entry in part_map");
 
-    c = twoPointCloud();
+    c           = twoPointCloud();
     c.points[5] = 0.1;  // z of point 1 in a 2D Simulation
-    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: coordinate 2 at point 1 is not 0 in a 2D simulation");
+    EXPECT_EQ(errorFor(c),
+              "t.yaml: particles.file: /data/cloud.vtkhdf: coordinate 2 at point 1 is not 0 in a 2D simulation");
 
-    c = twoPointCloud();
+    c                             = twoPointCloud();
     c.point_data["rho"].values[0] = 0;
     EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: rho at point 0 is not positive");
 
-    c = twoPointCloud();
+    c                              = twoPointCloud();
     c.point_data["eint"].values[1] = std::numeric_limits<double>::quiet_NaN();
     EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: eint at point 1 is not finite");
 
-    c = twoPointCloud();
+    c                 = twoPointCloud();
     c.point_data["v"] = {3, {0.0, 0.0, 0.0, 1.0, 2.0, 0.5}};  // out-of-plane velocity in 2D
-    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: v component 2 at point 1 is not 0 in a 2D simulation");
+    EXPECT_EQ(errorFor(c),
+              "t.yaml: particles.file: /data/cloud.vtkhdf: v component 2 at point 1 is not 0 in a 2D simulation");
 
-    c = twoPointCloud();
+    c                                = twoPointCloud();
     c.point_data["partId"].values[0] = std::numeric_limits<double>::quiet_NaN();
-    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: partId = nan at point 0 has no entry in part_map");
+    EXPECT_EQ(errorFor(c),
+              "t.yaml: particles.file: /data/cloud.vtkhdf: partId = nan at point 0 has no entry in part_map");
 
-    c = twoPointCloud();
+    c                              = twoPointCloud();
     c.point_data["rho"].components = 3;
     c.point_data["rho"].values     = {1, 1, 1, 1, 1, 1};
-    EXPECT_EQ(errorFor(c), "t.yaml: particles.file: /data/cloud.vtkhdf: point-data array 'rho' has 3 components, expected 1");
+    EXPECT_EQ(errorFor(c),
+              "t.yaml: particles.file: /data/cloud.vtkhdf: point-data array 'rho' has 3 components, expected 1");
 }
 
 }  // namespace

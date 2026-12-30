@@ -20,7 +20,7 @@ template <KernelType... Ts>
 using KernelTypeList = TypeList<Ts...>;
 
 /// Every kernel of this build; a kernel's index here is solver.kernel's value.
-using KernelTypes = KernelTypeList<Gaussian, CubicSpline, QuarticSpline, QuinticSpline, WendlandC2, WendlandC4,
-                                   WendlandC6, Sinc>;
+using KernelTypes =
+    KernelTypeList<Gaussian, CubicSpline, QuarticSpline, QuinticSpline, WendlandC2, WendlandC4, WendlandC6, Sinc>;
 
 }  // namespace sphiros

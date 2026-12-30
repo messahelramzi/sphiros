@@ -27,16 +27,19 @@ namespace sphiros {
 struct CubicSpline : KernelBase<CubicSpline> {
     static constexpr const char* name = "CubicSpline";  ///< the input's `type` is cubic_spline
     static constexpr std::array<Param, 0> params{};     ///< no parameters
-    static constexpr Real kappa = 2.0;                  ///< the support radius in units of h
+    static constexpr Real kappa       = 2.0;            ///< the support radius in units of h
     static constexpr Real default_eta = 1.2;            ///< η when solver.kernel.eta is left out
 
     /// The normalisation σ_D: 2/3, 10/(7π), 1/π for D = 1, 2, 3.
     template <int D>
     KOKKOS_FUNCTION static constexpr Real sigma() {
         static_assert(D >= 1 && D <= 3);
-        if constexpr (D == 1) return 2.0 / 3.0;
-        else if constexpr (D == 2) return 10.0 / (7.0 * Kokkos::numbers::pi);
-        else return 1.0 / Kokkos::numbers::pi;
+        if constexpr (D == 1)
+            return 2.0 / 3.0;
+        else if constexpr (D == 2)
+            return 10.0 / (7.0 * Kokkos::numbers::pi);
+        else
+            return 1.0 / Kokkos::numbers::pi;
     }
 
     CubicSpline() = default;  ///< the kernel has no state
@@ -53,20 +56,19 @@ struct CubicSpline : KernelBase<CubicSpline> {
     /// −3(2 − q)²/(4q) on [1, 2); the two arms are blended by a mask.
     template <int D>
     KOKKOS_FUNCTION Real gradWFactorImpl(Real r, Real h) const {
-        const Real q          = r / h;
-        const Real two_minus  = twoMinusQ(q);
-        const Real inner      = Real(-3) + Real(2.25) * q;
-        const Real outer      = Real(-0.75) * two_minus * two_minus / Kokkos::max(q, Real(1));
-        const Real inner_arm  = static_cast<Real>(q < 1);
-        const Real fprime_q   = inner_arm * inner + (1 - inner_arm) * outer;
+        const Real q         = r / h;
+        const Real two_minus = twoMinusQ(q);
+        const Real inner     = Real(-3) + Real(2.25) * q;
+        const Real outer     = Real(-0.75) * two_minus * two_minus / Kokkos::max(q, Real(1));
+        const Real inner_arm = static_cast<Real>(q < 1);
+        const Real fprime_q  = inner_arm * inner + (1 - inner_arm) * outer;
         return sigma<D>() / detail::ipow<D + 2>(h) * fprime_q;
     }
     /// ∂W/∂h = −σ_D / h^{D+1} · (D f + q f′), for the grad-h factor Ω.
     template <int D>
     KOKKOS_FUNCTION Real dWdhImpl(Real r, Real h) const {
         const Real q = r / h;
-        return -sigma<D>() / detail::ipow<D + 1>(h) *
-               (D * f(q) + q * fPrime(q));
+        return -sigma<D>() / detail::ipow<D + 1>(h) * (D * f(q) + q * fPrime(q));
     }
 
    private:

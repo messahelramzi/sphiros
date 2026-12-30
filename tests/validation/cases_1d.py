@@ -13,6 +13,7 @@ orders of magnitude in the first steps and break the run.
 The exact solution of a case whose materials are all stiffened gases is riemann.py's closed form; the
 others use riemann_eos.py, for any EOS of eos_models.py.
 """
+
 from dataclasses import dataclass
 
 import re
@@ -30,6 +31,7 @@ EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 class Region:
     """One side of the interface: its extent, its state (ρ and p, or ρ and eint for a barotropic
     material), its eos_models model and its Particle spacing at the coarsest rung."""
+
     lo: float
     hi: float
     rho: float
@@ -37,7 +39,7 @@ class Region:
     material: eos_models.Model
     spacing_at_coarsest: float
     eint: float = None  # given instead of p
-    v: float = 0.0   # the velocity
+    v: float = 0.0  # the velocity
 
     def energy(self):
         return self.eint if self.eint is not None else self.material.energy(self.rho, self.p)
@@ -54,7 +56,7 @@ class Case1D:
     left: Region
     right: Region
     end_time: float
-    dt: float = None   # fixed dt at the coarsest rung (divided by the refinement), or
+    dt: float = None  # fixed dt at the coarsest rung (divided by the refinement), or
     cfl: float = None  # the CFL number
     ladder: tuple = (1, 2, 4, 8)  # refinement factors of the coarsest spacing
     example: str = None  # an examples/ input run as is, with only spacing and output changed
@@ -91,33 +93,36 @@ class Case1D:
             parts.append(f"{{name: {name}, eos: {materials[side.material]}, material_model: inviscid}}")
             eint = side.energy()
             velocity = f", v: [{side.v!r}]" if side.v else ""
-            lattice.append(f"    - {{part: {name}, box: [[{side.lo!r}], [{side.hi!r}]], "
-                           f"spacing: {side.spacing_at_coarsest / refinement!r}, "
-                           f"state: {{rho: {side.rho!r}, eint: {eint!r}{velocity}}}}}")
+            lattice.append(
+                f"    - {{part: {name}, box: [[{side.lo!r}], [{side.hi!r}]], "
+                f"spacing: {side.spacing_at_coarsest / refinement!r}, "
+                f"state: {{rho: {side.rho!r}, eint: {eint!r}{velocity}}}}}"
+            )
         step = f"dt: {self.dt / refinement!r}" if self.dt else f"cfl: {self.cfl!r}"
-        density = ("{method: summation, shepard: true}" if summation else "{method: none}")
+        density = "{method: summation, shepard: true}" if summation else "{method: none}"
         lo, hi = self.domain
-        return "\n".join([
-            f"simulation:       {{name: {self.name}, dimension: 1, units: {self.units}}}",
-            f"eos:              [{', '.join(eos)}]",
-            "material_models:  [ {name: inviscid, type: Inviscid} ]",
-            f"parts:            [{', '.join(parts)}]",
-            "particles:",
-            "  lattice:",
-            *lattice,
-            "solver:",
-            f"  discretisation:  {discretisation}",
-            "  kernel:          {type: gaussian, eta: 1.2}",
-            f"  dissipation:     {{conductivity_across_parts: {str(conductivity_across_parts).lower()}}}",
-            f"  initial_density: {density}",
-            f"time_integration: {{scheme: leapfrog, {step}, end_time: {self.end_time!r}}}",
-            "boundaries:",
-            f"  mirror_planes:  [ {{point: [{lo!r}], normal: [-1.0], type: slip}}, "
-            f"{{point: [{hi!r}], normal: [1.0], type: slip}} ]",
-            f"output:           {{prefix: {prefix}, every: {{time: {self.end_time!r}}}, fields: [rho, p, eint, v]}}",
-            "",
-        ])
-
+        return "\n".join(
+            [
+                f"simulation:       {{name: {self.name}, dimension: 1, units: {self.units}}}",
+                f"eos:              [{', '.join(eos)}]",
+                "material_models:  [ {name: inviscid, type: Inviscid} ]",
+                f"parts:            [{', '.join(parts)}]",
+                "particles:",
+                "  lattice:",
+                *lattice,
+                "solver:",
+                f"  discretisation:  {discretisation}",
+                "  kernel:          {type: gaussian, eta: 1.2}",
+                f"  dissipation:     {{conductivity_across_parts: {str(conductivity_across_parts).lower()}}}",
+                f"  initial_density: {density}",
+                f"time_integration: {{scheme: leapfrog, {step}, end_time: {self.end_time!r}}}",
+                "boundaries:",
+                f"  mirror_planes:  [ {{point: [{lo!r}], normal: [-1.0], type: slip}}, "
+                f"{{point: [{hi!r}], normal: [1.0], type: slip}} ]",
+                f"output:           {{prefix: {prefix}, every: {{time: {self.end_time!r}}}, fields: [rho, p, eint, v]}}",
+                "",
+            ]
+        )
 
     def _example_yaml(self, refinement, prefix, conductivity_across_parts, summation, discretisation):
         """The example's own text with the lattice spacings divided by the refinement, one output at
@@ -130,13 +135,19 @@ class Case1D:
         if len(states) != 2 or f"end_time: {self.end_time}" not in text:
             raise ValueError(f"{self.example}: expected two lattice states and end_time {self.end_time}")
         text = re.sub(r"spacing: ([0-9.eE+-]+)", lambda m: f"spacing: {float(m.group(1)) / refinement!r}", text)
-        text = re.sub(r"(?m)^output:.*$", f"output:           {{prefix: {prefix}, every: {{time: {self.end_time!r}}}, "
-                                          "fields: [rho, p, eint, v]}", text)
+        text = re.sub(
+            r"(?m)^output:.*$",
+            f"output:           {{prefix: {prefix}, every: {{time: {self.end_time!r}}}, fields: [rho, p, eint, v]}}",
+            text,
+        )
         text = re.sub(r"(?m)^checkpoint:.*\n?", "", text)
-        text = text.replace("conductivity_across_parts: true",
-                            f"conductivity_across_parts: {str(conductivity_across_parts).lower()}")
+        text = text.replace(
+            "conductivity_across_parts: true", f"conductivity_across_parts: {str(conductivity_across_parts).lower()}"
+        )
         if summation:
-            text = text.replace("initial_density: {method: none}", "initial_density: {method: summation, shepard: true}")
+            text = text.replace(
+                "initial_density: {method: none}", "initial_density: {method: summation, shepard: true}"
+            )
         if "discretisation:  number_density" not in text:
             raise ValueError(f"{self.example}: expected 'discretisation:  number_density'")
         return text.replace("discretisation:  number_density", f"discretisation:  {discretisation}")
@@ -169,8 +180,10 @@ def _hot_water_pulled_apart(v0, T=550.0, overpressure=1.0e6):
     _, rhol, _ = (float(x.real) for x in water.saturation(complex(T)))
     rho = rhol * (1.0 + overpressure / water.K0) ** (1.0 / water.gamma_l)
     e = water.cv_l * (T - water.T0) + water.el0
-    return (Region(-1.0, 0.0, rho, None, water, 2.0e-3, eint=e, v=-v0),
-            Region(0.0, 1.0, rho, None, water, 2.0e-3, eint=e, v=v0))
+    return (
+        Region(-1.0, 0.0, rho, None, water, 2.0e-3, eint=e, v=-v0),
+        Region(0.0, 1.0, rho, None, water, 2.0e-3, eint=e, v=v0),
+    )
 
 
 AIR_53 = StiffenedGas(5.0 / 3.0)
@@ -186,41 +199,83 @@ WATER_GRUNEISEN = eos_models.WATER_GRUNEISEN_MBAR
 
 CASES = {
     "01_air_air": Case1D(
-        "01_air_air", (0.0, 1.0), 0.5,
-        Region(0.0, 0.5, 1.0, 1.0, AIR_53, 2.5e-3), Region(0.5, 1.0, 0.125, 0.1, AIR_53, 2.5e-3),
-        end_time=0.2, dt=1.0e-4),
+        "01_air_air",
+        (0.0, 1.0),
+        0.5,
+        Region(0.0, 0.5, 1.0, 1.0, AIR_53, 2.5e-3),
+        Region(0.5, 1.0, 0.125, 0.1, AIR_53, 2.5e-3),
+        end_time=0.2,
+        dt=1.0e-4,
+    ),
     "02_water_water": Case1D(
-        "02_water_water", (0.0, 5.0), 2.5,
-        Region(0.0, 2.5, 1.0, 1000.0, WATER_02, 1.25e-2), Region(2.5, 5.0, 1.0, 1.0, WATER_02, 1.25e-2),
-        end_time=0.01, cfl=0.3),
+        "02_water_water",
+        (0.0, 5.0),
+        2.5,
+        Region(0.0, 2.5, 1.0, 1000.0, WATER_02, 1.25e-2),
+        Region(2.5, 5.0, 1.0, 1.0, WATER_02, 1.25e-2),
+        end_time=0.01,
+        cfl=0.3,
+    ),
     "03_water_air": Case1D(
-        "03_water_air", (0.0, 1.0), 0.7,
-        Region(0.0, 0.7, 1000.0, 1.0e9, WATER_03, 2.5e-3), Region(0.7, 1.0, 50.0, 1.0e5, AIR_14, 2.5e-3),
-        end_time=2.29e-4, cfl=0.3),
+        "03_water_air",
+        (0.0, 1.0),
+        0.7,
+        Region(0.0, 0.7, 1000.0, 1.0e9, WATER_03, 2.5e-3),
+        Region(0.7, 1.0, 50.0, 1.0e5, AIR_14, 2.5e-3),
+        end_time=2.29e-4,
+        cfl=0.3,
+    ),
     "04_explosive_air": Case1D(  # TNT at its reference state against air at 1 bar, 1358:1 in density
-        "04_explosive_air", (0.0, 400.0), 200.0,
+        "04_explosive_air",
+        (0.0, 400.0),
+        200.0,
         Region(0.0, 200.0, 1.63, None, TNT, 1.0, eint=4.2181595e10),
         Region(200.0, 400.0, 1.2e-3, 1.0e6, AIR_14, 1.0),
-        end_time=3.0e-4, dt=2.0e-8, units="g-cm-s"),
+        end_time=3.0e-4,
+        dt=2.0e-8,
+        units="g-cm-s",
+    ),
     "05_explosive_water_tait": Case1D(  # the reference Fortran code's case 05: TNT against Tait water at rest
-        "05_explosive_water_tait", (0.0, 400.0), 200.0,
+        "05_explosive_water_tait",
+        (0.0, 400.0),
+        200.0,
         Region(0.0, 200.0, 1.63, None, TNT, 1.0, eint=4.2181595e10),
         Region(200.0, 400.0, 1.0, None, WATER_TAIT, 1.0, eint=0.0),
-        end_time=4.0e-4, cfl=0.3, units="g-cm-s"),
+        end_time=4.0e-4,
+        cfl=0.3,
+        units="g-cm-s",
+    ),
     "06_explosive_water_gruneisen": Case1D(  # the reference Fortran code's case 06: E₀ = ρ₀ eint = 0.08 Mbar
-        "06_explosive_water_gruneisen", (0.0, 400.0), 200.0,
+        "06_explosive_water_gruneisen",
+        (0.0, 400.0),
+        200.0,
         Region(0.0, 200.0, 1.7, None, EXPLOSIVE, 1.0, eint=0.08 / 1.7),
         Region(200.0, 400.0, 1.0, None, WATER_GRUNEISEN, 1.0, eint=0.0),
-        end_time=350.0, cfl=0.3, units="g-cm-us"),
+        end_time=350.0,
+        cfl=0.3,
+        units="g-cm-us",
+    ),
     # Cavitation: hot water at 550 K pulled apart at ±10 m/s. A liquid rarefaction to
     # p_sat, then a fan into the liquid–vapour mixture at the equilibrium sound speed (~40× slower), and
     # a cavity of void fraction ~0.2 at rest around x = 0. Measured in |x| ≤ 0.05, which the walls' own
     # waves (the water pushes into them) reach only after t = 0.95/c_l ≈ 5.2e-4.
     "07_water_cavitation": Case1D(
-        "07_water_cavitation", (-1.0, 1.0), 0.0, *_hot_water_pulled_apart(10.0),
-        end_time=4.0e-4, cfl=0.3, window=(-0.05, 0.05)),
+        "07_water_cavitation",
+        (-1.0, 1.0),
+        0.0,
+        *_hot_water_pulled_apart(10.0),
+        end_time=4.0e-4,
+        cfl=0.3,
+        window=(-0.05, 0.05),
+    ),
     "sod": Case1D(  # examples/sod.yaml itself: equal masses, 400 + 50 Particles at the coarsest
-        "sod", (0.0, 1.0), 0.5,
-        Region(0.0, 0.5, 1.0, 1.0, AIR_14, 0.00125), Region(0.5, 1.0, 0.125, 0.1, AIR_14, 0.01),
-        end_time=0.2, cfl=0.3, example="sod.yaml"),
+        "sod",
+        (0.0, 1.0),
+        0.5,
+        Region(0.0, 0.5, 1.0, 1.0, AIR_14, 0.00125),
+        Region(0.5, 1.0, 0.125, 0.1, AIR_14, 0.01),
+        end_time=0.2,
+        cfl=0.3,
+        example="sod.yaml",
+    ),
 }

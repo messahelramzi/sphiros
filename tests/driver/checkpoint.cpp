@@ -68,7 +68,8 @@ Particles<D> filled(std::size_t n, std::int64_t first) {
         for (std::size_t i = 0; i < n; ++i) {
             const std::int64_t g = first + static_cast<std::int64_t>(i);
             if constexpr (std::is_same_v<typename V::value_type, Real>) {
-                if constexpr (V::rank == 1) h(i) = valueOf(d.id, g, 0);
+                if constexpr (V::rank == 1)
+                    h(i) = valueOf(d.id, g, 0);
                 else if constexpr (V::rank == 2) {
                     for (std::size_t k = 0; k < h.extent(1); ++k) h(i, k) = valueOf(d.id, g, static_cast<int>(k));
                 } else {
@@ -149,8 +150,8 @@ std::pair<std::int64_t, std::int64_t> block(std::int64_t total, int r, int P) {
 
 template <class T>
 class CheckpointInEveryDimension : public ::testing::Test {};
-using Dims = ::testing::Types<std::integral_constant<int, 1>, std::integral_constant<int, 2>,
-                              std::integral_constant<int, 3>>;
+using Dims =
+    ::testing::Types<std::integral_constant<int, 1>, std::integral_constant<int, 2>, std::integral_constant<int, 3>>;
 TYPED_TEST_SUITE(CheckpointInEveryDimension, Dims);
 
 /// name with the dimension appended, so each dimension's test writes its own files.
@@ -184,7 +185,7 @@ TYPED_TEST(CheckpointInEveryDimension, AnotherRankCountReadsItsOwnBlocks) {
     constexpr int D        = TypeParam::value;
     const std::string path = writeUneven<D>(withDimension<D>("other_ranks"));
     const auto restored    = sphiros::readCheckpoint<D>(path, {}, MPI_COMM_SELF);
-    std::int64_t total = 0;
+    std::int64_t total     = 0;
     for (int r = 0; r < ranks(); ++r) total += static_cast<std::int64_t>(piece(r));
     EXPECT_EQ(restored.particles.n_owned(), static_cast<std::size_t>(total));
     expectRestored<D>(restored.particles, 0);
@@ -246,9 +247,9 @@ std::vector<std::int64_t> stepsOnDisk(const std::string& prefix) {
 
 TEST(CheckpointObserver, EveryStepsWritesOnMultiplesAfterStepZeroAndKeepsTheLatest) {
     sphiros::input::CheckpointConfig config;
-    config.prefix      = freshPrefix("every_steps");
-    config.every.steps = 2;
-    config.keep        = 2;
+    config.prefix        = freshPrefix("every_steps");
+    config.every.steps   = 2;
+    config.keep          = 2;
     const Particles<1> p = filled<1>(3, 3 * rank());
     sphiros::CheckpointWriter<1> writer(config, "", MPI_COMM_WORLD);
     const auto observer = writer.observer();
@@ -261,12 +262,12 @@ TEST(CheckpointObserver, EveryStepsWritesOnMultiplesAfterStepZeroAndKeepsTheLate
 
 TEST(CheckpointObserver, EveryTimeWritesAtTheFirstObservationAtOrAfterEachMultiple) {
     sphiros::input::CheckpointConfig config;
-    config.prefix     = freshPrefix("every_time");
-    config.every.time = 0.1;
-    config.keep       = 10;
+    config.prefix        = freshPrefix("every_time");
+    config.every.time    = 0.1;
+    config.keep          = 10;
     const Particles<1> p = filled<1>(2, 2 * rank());
     sphiros::CheckpointWriter<1> writer(config, "", MPI_COMM_WORLD);
-    const auto observer = writer.observer();
+    const auto observer           = writer.observer();
     const std::vector<Real> times = {0.0, 0.05, 0.1, 0.13, 0.21, 0.25, 0.27, 0.31, 0.52, 0.55, 0.61};
     for (std::size_t s = 0; s < times.size(); ++s) observer.observe(p, at(static_cast<std::int64_t>(s), times[s]));
     // 0.1 (step 2), 0.21 (step 4), 0.31 (step 7), 0.52 (step 8, past 0.4 and 0.5, so 0.55 waits for 0.6),
@@ -277,9 +278,9 @@ TEST(CheckpointObserver, EveryTimeWritesAtTheFirstObservationAtOrAfterEachMultip
 
 TEST(CheckpointObserver, AfterARestartTheEarlierCheckpointsCountTowardsKeep) {
     sphiros::input::CheckpointConfig config;
-    config.prefix      = freshPrefix("keep_restart");
-    config.every.steps = 2;
-    config.keep        = 2;
+    config.prefix        = freshPrefix("keep_restart");
+    config.every.steps   = 2;
+    config.keep          = 2;
     const Particles<1> p = filled<1>(3, 3 * rank());
     {
         sphiros::CheckpointWriter<1> first(config, "", MPI_COMM_WORLD);

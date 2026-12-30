@@ -14,6 +14,7 @@ non-regression check: each gated run runs only the coarsest rung of its ladder, 
 stored values; the order gates, which need the ladder, are skipped, and the reports cover only the
 gated runs. Unset or `full`: the whole ladders, every gate.
 """
+
 import json
 import os
 import subprocess
@@ -38,6 +39,7 @@ def rungs(case):
 def skip_without_ladder():
     """Skips an order gate in regression mode: one rung has no order."""
     import pytest
+
     if REGRESSION_ONLY:
         pytest.skip("SPHIROS_VALIDATION=regression: the coarsest rung only, no order")
 
@@ -58,8 +60,7 @@ def run(case, refinement, work, **options):
     """Runs one rung (cached: a finished run with the same input is not repeated) and returns the
     final state, sorted by global id: x and v (first components), points and vel (N × 3), rho, p, eint,
     mass when written, and the time."""
-    tag = "_".join([case.name, str(case.particles(refinement))] +
-                   [f"{k}-{v}" for k, v in sorted(options.items())])
+    tag = "_".join([case.name, str(case.particles(refinement))] + [f"{k}-{v}" for k, v in sorted(options.items())])
     directory = Path(work) / tag
     directory.mkdir(parents=True, exist_ok=True)
     text = case.yaml(refinement, "out/run", **options)
@@ -117,6 +118,7 @@ def check_baseline(path, name, results, fields, margin):
     value in the JSON file at path; every rung run must be stored. With SPHIROS_UPDATE_BASELINE set,
     stores them instead and skips (in regression mode, only the rungs run are replaced)."""
     import pytest  # here, so the documentation can import the harness without pytest
+
     results = {str(n): v for n, v in results.items()}
     if os.environ.get("SPHIROS_UPDATE_BASELINE"):
         stored = json.loads(path.read_text()) if path.exists() else {}
@@ -129,7 +131,8 @@ def check_baseline(path, name, results, fields, margin):
     for n, values in results.items():
         for field in fields:
             assert values[field] <= margin * stored[n][field], (
-                f"{name} N={n}: {field} L1 {values[field]:.4e} regressed past {margin} × {stored[n][field]:.4e}")
+                f"{name} N={n}: {field} L1 {values[field]:.4e} regressed past {margin} × {stored[n][field]:.4e}"
+            )
 
 
 def order_of_convergence(ns, l1s):

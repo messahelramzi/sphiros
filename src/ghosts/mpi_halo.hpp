@@ -47,17 +47,17 @@ using HaloWord = std::uint64_t;  ///< buffer unit: 8 bytes, so every field in a 
 template <class V>
 struct PackRows {
     using T = typename V::non_const_value_type;  ///< the field's element type
-    V view;                           ///< the field packed
-    Kokkos::View<const int*> index;   ///< the send-list: the local index of each row's Particle
-    Kokkos::View<HaloWord*> buffer;   ///< the send buffer
-    std::size_t row_words;            ///< the buffer row size, in HaloWords
-    std::size_t offset;               ///< the field's byte offset within a row
-    std::size_t components;           ///< the field's components per Particle
+    V view;                                      ///< the field packed
+    Kokkos::View<const int*> index;              ///< the send-list: the local index of each row's Particle
+    Kokkos::View<HaloWord*> buffer;              ///< the send buffer
+    std::size_t row_words;                       ///< the buffer row size, in HaloWords
+    std::size_t offset;                          ///< the field's byte offset within a row
+    std::size_t components;                      ///< the field's components per Particle
     /// Packs element e = k · components + a.
     KOKKOS_FUNCTION void operator()(const std::size_t e) const {
         const std::size_t k = e / components, a = e % components;
-        T* row              = reinterpret_cast<T*>(reinterpret_cast<char*>(buffer.data() + k * row_words) + offset);
-        row[a]              = rowElement(view, static_cast<std::size_t>(index(k)), a);
+        T* row = reinterpret_cast<T*>(reinterpret_cast<char*>(buffer.data() + k * row_words) + offset);
+        row[a] = rowElement(view, static_cast<std::size_t>(index(k)), a);
     }
 };
 
@@ -65,16 +65,17 @@ struct PackRows {
 template <class V>
 struct UnpackRows {
     using T = typename V::non_const_value_type;  ///< the field's element type
-    V view;                                ///< the field unpacked
-    Kokkos::View<const HaloWord*> buffer;  ///< the receive buffer
-    std::size_t row_words;                 ///< the buffer row size, in HaloWords
-    std::size_t offset;                    ///< the field's byte offset within a row
-    std::size_t components;                ///< the field's components per Particle
-    std::size_t first;                     ///< the store slot of the first MPI ghost
+    V view;                                      ///< the field unpacked
+    Kokkos::View<const HaloWord*> buffer;        ///< the receive buffer
+    std::size_t row_words;                       ///< the buffer row size, in HaloWords
+    std::size_t offset;                          ///< the field's byte offset within a row
+    std::size_t components;                      ///< the field's components per Particle
+    std::size_t first;                           ///< the store slot of the first MPI ghost
     /// Unpacks element e = k · components + a.
     KOKKOS_FUNCTION void operator()(const std::size_t e) const {
         const std::size_t k = e / components, a = e % components;
-        const T* row = reinterpret_cast<const T*>(reinterpret_cast<const char*>(buffer.data() + k * row_words) + offset);
+        const T* row =
+            reinterpret_cast<const T*>(reinterpret_cast<const char*>(buffer.data() + k * row_words) + offset);
         rowElement(view, first + k, a) = row[a];
     }
 };
@@ -126,7 +127,7 @@ class MPIHalo {
     void buildSendLists(const Particles<D>& particles, Real kappa, const detail::PeriodicBox& box, Real reach) {
         const ProfilingRegion region("sphiros::MPIHalo::buildSendLists");
         const Kokkos::View<RemoteKey*> keys = remoteNeighbours<D>(particles, kappa, comm_, box, reach);
-        const auto host_keys = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, keys);
+        const auto host_keys                = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace{}, keys);
         recv_counts_.assign(size_, 0);
         std::vector<int> requests(host_keys.extent(0));
         for (std::size_t k = 0; k < host_keys.extent(0); ++k) {  // sorted by (rank, index)
@@ -134,11 +135,11 @@ class MPIHalo {
             requests[k] = remoteIndex(host_keys(k));
         }
         send_counts_.assign(size_, 0);
-        detail::checkMPI(MPI_Alltoall(recv_counts_.data(), 1, MPI_INT, send_counts_.data(), 1, MPI_INT, comm_), "MPIHalo",
-                         "MPI_Alltoall of the request counts");
-        recv_offsets_ = offsets(recv_counts_);
-        send_offsets_ = offsets(send_counts_);
-        n_recv_total_ = static_cast<std::size_t>(recv_offsets_.back());
+        detail::checkMPI(MPI_Alltoall(recv_counts_.data(), 1, MPI_INT, send_counts_.data(), 1, MPI_INT, comm_),
+                         "MPIHalo", "MPI_Alltoall of the request counts");
+        recv_offsets_            = offsets(recv_counts_);
+        send_offsets_            = offsets(send_counts_);
+        n_recv_total_            = static_cast<std::size_t>(recv_offsets_.back());
         const std::size_t n_send = static_cast<std::size_t>(send_offsets_.back());
         std::vector<int> send_index(n_send);
         detail::checkMPI(MPI_Alltoallv(requests.data(), recv_counts_.data(), recv_offsets_.data(), MPI_INT,
@@ -203,7 +204,8 @@ class MPIHalo {
         if constexpr (!SPHIROS_GPU_AWARE_MPI) Kokkos::deep_copy(send_buf, send_);
 
         MPI_Datatype row;
-        detail::checkMPI(MPI_Type_contiguous(static_cast<int>(row_bytes), MPI_BYTE, &row), "MPIHalo", "MPI_Type_contiguous");
+        detail::checkMPI(MPI_Type_contiguous(static_cast<int>(row_bytes), MPI_BYTE, &row), "MPIHalo",
+                         "MPI_Type_contiguous");
         detail::checkMPI(MPI_Type_commit(&row), "MPIHalo", "MPI_Type_commit");
         const int tag = static_cast<int>(point);
         std::vector<MPI_Request> requests;
@@ -221,8 +223,8 @@ class MPIHalo {
                                            comm_, &requests.back()),
                                  "MPIHalo", "MPI_Isend");
             }
-        detail::checkMPI(MPI_Waitall(static_cast<int>(requests.size()), requests.data(), MPI_STATUSES_IGNORE), "MPIHalo",
-                         "MPI_Waitall");
+        detail::checkMPI(MPI_Waitall(static_cast<int>(requests.size()), requests.data(), MPI_STATUSES_IGNORE),
+                         "MPIHalo", "MPI_Waitall");
         MPI_Type_free(&row);
         if constexpr (!SPHIROS_GPU_AWARE_MPI) Kokkos::deep_copy(recv_, recv_buf);
 
@@ -240,7 +242,8 @@ class MPIHalo {
     /// Grows a buffer (never shrinks it), so steady steps allocate nothing.
     static void growTo(Kokkos::View<detail::HaloWord*>& buffer, std::size_t words, const char* label) {
         if (buffer.extent(0) < words)
-            buffer = Kokkos::View<detail::HaloWord*>(Kokkos::view_alloc(Kokkos::WithoutInitializing, std::string(label)), words);
+            buffer = Kokkos::View<detail::HaloWord*>(
+                Kokkos::view_alloc(Kokkos::WithoutInitializing, std::string(label)), words);
     }
 
     /// The host mirror type of a halo buffer.
@@ -264,7 +267,8 @@ class MPIHalo {
     std::vector<int> recv_counts_;      ///< per rank, the Particles received from it
     std::vector<int> send_offsets_;     ///< per rank, its first entry in send_index_
     std::vector<int> recv_offsets_;     ///< per rank, its first ghost among the received
-    Kokkos::View<int*> send_index_{"sphiros::MPIHalo::send_index", 0};  ///< the send-lists: local indices, rank after rank
+    Kokkos::View<int*> send_index_{"sphiros::MPIHalo::send_index",
+                                   0};  ///< the send-lists: local indices, rank after rank
     Kokkos::View<detail::HaloWord*> send_{"sphiros::MPIHalo::send", 0};  ///< the packed send buffer
     Kokkos::View<detail::HaloWord*> recv_{"sphiros::MPIHalo::recv", 0};  ///< the packed receive buffer
     HostBuffer send_host_;  ///< send_'s host mirror (without GPU-aware MPI)

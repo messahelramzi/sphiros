@@ -21,6 +21,7 @@ or boolean (``1.2``, ``true``) must equal the code's: the struct member of the k
 input/simulation_input.hpp or common/dissipation.hpp, or the type's `optional("name", value)`.
 Exits 1 and lists what is missing or stale.
 """
+
 import re
 import sys
 from pathlib import Path
@@ -35,8 +36,13 @@ PLACES = {
     "parseParticles": ["particles"],
     "parseLattice": ["particles.lattice[]", "particles.lattice[].state"],
     "parseFile": ["particles.file", "particles.file.part_map.<id>"],
-    "parseSolver": ["solver", "solver.kernel", "solver.dissipation", "solver.initial_density",
-                    "solver.initial_density"],
+    "parseSolver": [
+        "solver",
+        "solver.kernel",
+        "solver.dissipation",
+        "solver.initial_density",
+        "solver.initial_density",
+    ],
     "parseTime": ["time_integration"],
     "parseBoundaries": ["boundaries", "boundaries.periodic[]", "boundaries.mirror_planes[]"],
     "parseEvery": [("output.every", "checkpoint.every")],  # shared by both sections
@@ -55,7 +61,7 @@ def _balanced(text, start, open_char="{", close_char="}"):
     for i in range(start, len(text)):
         depth += {open_char: 1, close_char: -1}.get(text[i], 0)
         if depth == 0:
-            return text[start:i + 1]
+            return text[start : i + 1]
     raise ValueError("unbalanced " + open_char)
 
 
@@ -76,8 +82,10 @@ def parser_keys(root):
             continue
         body = _balanced(src, m.end() - 1)
         if "checkKeys(" in body and m.group(1) != "checkKeys":
-            lists[m.group(1)] = [_strings(_balanced(body, body.index("{", c.end())))
-                                 for c in re.finditer(r"checkKeys\((?=[^;]*\{)", body)]
+            lists[m.group(1)] = [
+                _strings(_balanced(body, body.index("{", c.end())))
+                for c in re.finditer(r"checkKeys\((?=[^;]*\{)", body)
+            ]
     for name in sorted(set(lists) - set(PLACES)):
         problems.append(f"parse.cpp: {name}() checks keys but is not placed in PLACES of {Path(__file__).name}")
     for name, places in PLACES.items():
@@ -160,10 +168,13 @@ def main(root):
     documented = set(re.findall(r"^\.\. confval:: (\S+)\s*$", text, re.M))
     keys, problems = parser_keys(root)
     problems += [f"{page.relative_to(root)}: no `.. confval:: {k}`" for k in sorted(keys - documented)]
-    problems += [f"{page.relative_to(root)}: `.. confval:: {k}` is not a key the parser accepts"
-                 for k in sorted(documented - keys)]
-    problems += [f"{page.relative_to(root)}: ``{n}`` is not mentioned" for n in sorted(literals(root))
-                 if f"``{n}``" not in text]
+    problems += [
+        f"{page.relative_to(root)}: `.. confval:: {k}` is not a key the parser accepts"
+        for k in sorted(documented - keys)
+    ]
+    problems += [
+        f"{page.relative_to(root)}: ``{n}`` is not mentioned" for n in sorted(literals(root)) if f"``{n}``" not in text
+    ]
     problems += [f"{page.relative_to(root)}: {p}" for p in default_problems(text, page)]
     for p in problems:
         print(p)

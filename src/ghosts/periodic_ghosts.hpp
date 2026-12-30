@@ -44,7 +44,7 @@ class PeriodicGhosts {
     void wrap(Particles<D>& particles) const {
         const ProfilingRegion region("sphiros::PeriodicGhosts::wrap");
         if (!active()) return;
-        const auto box                 = box_;
+        const auto box                  = box_;
         const Kokkos::View<Real* [D]> x = particles.x;
         Kokkos::parallel_for(
             "sphiros::PeriodicGhosts::wrap", particles.n_owned(), KOKKOS_LAMBDA(const std::size_t i) {
@@ -65,8 +65,8 @@ class PeriodicGhosts {
         for (int k = 0; k < box_.count; ++k)
             if (box_.length[k] < 2 * reach)
                 throw std::runtime_error("periodic: the range of axis " + std::to_string(box_.axis[k]) + " is " +
-                                         std::to_string(box_.length[k]) + ", shorter than 2κh_max = " +
-                                         std::to_string(2 * reach));
+                                         std::to_string(box_.length[k]) +
+                                         ", shorter than 2κh_max = " + std::to_string(2 * reach));
         const std::size_t n_src = first_;
         Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), offset_, n_src);
         const auto box                            = box_;
@@ -87,8 +87,8 @@ class PeriodicGhosts {
         particles.ensureCapacity(n_src + total);
         particles.setCounts(particles.n_owned(), particles.n_ghost() + total);
         Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), source_, total);
-        const auto source             = source_;
-        const std::size_t first       = first_;
+        const auto source               = source_;
+        const std::size_t first         = first_;
         const Kokkos::View<Real* [D]> x = particles.x;  // after any regrowth
         Kokkos::parallel_for(
             "sphiros::PeriodicGhosts::images", n_src, KOKKOS_LAMBDA(const std::size_t i) {

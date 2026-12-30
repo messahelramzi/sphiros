@@ -47,9 +47,7 @@ struct CaseName {
 TYPED_TEST_SUITE(KernelProperties, typename CasesOf<sphiros::KernelTypes>::type, CaseName);
 
 // Surface of the unit sphere in D dimensions (the D = 1 "sphere" is the two points ±1).
-constexpr Real unitSphereArea(int d) {
-    return d == 1 ? 2.0 : d == 2 ? 2.0 * std::numbers::pi : 4.0 * std::numbers::pi;
-}
+constexpr Real unitSphereArea(int d) { return d == 1 ? 2.0 : d == 2 ? 2.0 * std::numbers::pi : 4.0 * std::numbers::pi; }
 
 // ∫ q^k W dV · h^{−k} = S_D ∫_0^κ q^{k+D−1} σ_D f(q) dq at h = 1, by the midpoint rule.
 template <class K, int D>
@@ -73,8 +71,8 @@ std::vector<Real> interiorQs() {
 }
 
 TYPED_TEST(KernelProperties, IsExactlyZeroAtAndBeyondTheSupportRadius) {
-    using K           = typename TypeParam::Kernel;
-    constexpr int D   = TypeParam::d;
+    using K         = typename TypeParam::Kernel;
+    constexpr int D = TypeParam::d;
     std::vector<Real> r, h;
     for (const Real hh : {0.5, 1.0, 2.3, 1.0e-3}) {
         for (const Real factor : {1.0, 1.0 + 1.0e-15, 1.0 + 1.0e-9, 1.5, 10.0}) {
@@ -96,8 +94,8 @@ TYPED_TEST(KernelProperties, IntegratesToOne) {
     constexpr int D = TypeParam::d;
     // ∫W dV = S_D ∫_0^{κh} W(r) r^{D-1} dr, by the midpoint rule (no sample on the cut at κh).
     for (const Real h : {1.0, 0.37}) {
-        const int n        = 40000;
-        const Real dr      = K::kappa * h / n;
+        const int n   = 40000;
+        const Real dr = K::kappa * h / n;
         std::vector<Real> r(n), hv(n, h);
         for (int i = 0; i < n; ++i) r[i] = (i + 0.5) * dr;
         const auto values = evalOnDevice<K, D>(r, hv);
@@ -113,10 +111,10 @@ TYPED_TEST(KernelProperties, DWdhMatchesACentralDifferenceInH) {
     const Real h    = 0.8;
     const Real dh   = 1.0e-6 * h;
     for (const Real q : interiorQs<K>()) {
-        const Real r            = q * h;
-        const KernelValues at   = evalOnDevice<K, D>(r, h);
-        const Real fd           = (evalOnDevice<K, D>(r, h + dh).w - evalOnDevice<K, D>(r, h - dh).w) / (2 * dh);
-        const Real scale        = evalOnDevice<K, D>(0.0, h).w / h;  // σ_D / h^{D+1}
+        const Real r          = q * h;
+        const KernelValues at = evalOnDevice<K, D>(r, h);
+        const Real fd         = (evalOnDevice<K, D>(r, h + dh).w - evalOnDevice<K, D>(r, h - dh).w) / (2 * dh);
+        const Real scale      = evalOnDevice<K, D>(0.0, h).w / h;  // σ_D / h^{D+1}
         EXPECT_NEAR(at.dwdh, fd, 1.0e-7 * scale) << "q = " << q;
     }
 }
@@ -128,9 +126,9 @@ TYPED_TEST(KernelProperties, GradientFactorTimesRMatchesACentralDifferenceInR) {
     const Real dr   = 1.0e-6 * h;
     for (const Real q : interiorQs<K>()) {
         if (q == 0) continue;
-        const Real r      = q * h;
-        const Real fd     = (evalOnDevice<K, D>(r + dr, h).w - evalOnDevice<K, D>(r - dr, h).w) / (2 * dr);
-        const Real scale  = evalOnDevice<K, D>(0.0, h).w / h;  // σ_D / h^{D+1}
+        const Real r     = q * h;
+        const Real fd    = (evalOnDevice<K, D>(r + dr, h).w - evalOnDevice<K, D>(r - dr, h).w) / (2 * dr);
+        const Real scale = evalOnDevice<K, D>(0.0, h).w / h;  // σ_D / h^{D+1}
         EXPECT_NEAR((evalOnDevice<K, D>(r, h).f * r), fd, 1.0e-7 * scale) << "q = " << q;
     }
 }
@@ -163,10 +161,12 @@ void checkSinc(Real n) {
     for (int k = 1; k < 12; ++k) {
         const Real r  = k * (sphiros::Sinc::kappa - 0.2) / 12 * h;
         const Real fd = (evalOnDevice<sphiros::Sinc, D>(kernel, r + step, h).w -
-                         evalOnDevice<sphiros::Sinc, D>(kernel, r - step, h).w) / (2 * step);
+                         evalOnDevice<sphiros::Sinc, D>(kernel, r - step, h).w) /
+                        (2 * step);
         EXPECT_NEAR((evalOnDevice<sphiros::Sinc, D>(kernel, r, h).f * r), fd, 1.0e-7 * scale) << "n = " << n;
         const Real fdh = (evalOnDevice<sphiros::Sinc, D>(kernel, r, h + step).w -
-                          evalOnDevice<sphiros::Sinc, D>(kernel, r, h - step).w) / (2 * step);
+                          evalOnDevice<sphiros::Sinc, D>(kernel, r, h - step).w) /
+                         (2 * step);
         EXPECT_NEAR((evalOnDevice<sphiros::Sinc, D>(kernel, r, h).dwdh), fdh, 1.0e-7 * scale) << "n = " << n;
     }
 }

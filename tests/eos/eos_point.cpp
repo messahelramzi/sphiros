@@ -101,7 +101,7 @@ TEST(StiffenedGas, EnergyFromPressureInvertsEval) {
 
 TEST(Tait, PressureAndSoundSpeedMatchTheReferenceModel) {
     const auto eos = taitWater();
-    expectReference(eos, 1.0, 0.0, 1000000.0, 153839.2017659998);    // p = A at ρ₀
+    expectReference(eos, 1.0, 0.0, 1000000.0, 153839.2017659998);  // p = A at ρ₀
     expectReference(eos, 1.05, 0.0, 1382713479.6125245, 178740.97081219315);
 }
 

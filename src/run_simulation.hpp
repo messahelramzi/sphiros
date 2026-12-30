@@ -21,10 +21,10 @@ namespace sphiros::app {
 /// What the run needs from the start-up: the command line, the rank, the parsed input and, at a cold
 /// start on rank 0, the initial-Particle file's points.
 struct RunContext {
-    const driver::CommandLine& cl;                ///< the command line
-    int rank;                                     ///< this rank
-    const input::SimulationInput& in;             ///< the parsed input
-    const std::optional<PointCloud>& cloud;       ///< the particle file's points (rank 0, cold start)
+    const driver::CommandLine& cl;           ///< the command line
+    int rank;                                ///< this rank
+    const input::SimulationInput& in;        ///< the parsed input
+    const std::optional<PointCloud>& cloud;  ///< the particle file's points (rank 0, cold start)
 };
 
 /// Thrown on the ranks that did not fail when another rank's start-up step did; run() reports the

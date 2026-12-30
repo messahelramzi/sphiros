@@ -10,6 +10,7 @@ The cases are in cases_viscous.py. Set SPHIROS_UPDATE_BASELINE=1 to rewrite the 
 With SPHIROS_VALIDATION=regression (harness.py) only the coarsest rung of each run runs, regression-gated.
 The report is written to validation_viscous_report.md in the work directory.
 """
+
 import os
 from pathlib import Path
 
@@ -63,19 +64,33 @@ def test_convergence_order(name, discretisation, work):
 @pytest.mark.parametrize("name, discretisation", RUNS)
 def test_no_regression_against_the_stored_values(name, discretisation, work):
     case = CASES[name]
-    check_baseline(BASELINE, label(name, discretisation),
-                   {n: errs for n, (_, errs) in ladder(case, work, discretisation).items()}, case.gated, REGRESSION_MARGIN)
+    check_baseline(
+        BASELINE,
+        label(name, discretisation),
+        {n: errs for n, (_, errs) in ladder(case, work, discretisation).items()},
+        case.gated,
+        REGRESSION_MARGIN,
+    )
 
 
 def test_report(work):
     """Writes the velocity L1 table of every case, for the record (not a gate)."""
-    lines = ["# Viscous validation report", "",
-             "Velocity L1 |v − v_exact| at t_end (SPH-volume weighted), its maximum, and the density L1 against "
-             "ρ₀, per linear resolution n.", ""]
+    lines = [
+        "# Viscous validation report",
+        "",
+        "Velocity L1 |v − v_exact| at t_end (SPH-volume weighted), its maximum, and the density L1 against "
+        "ρ₀, per linear resolution n.",
+        "",
+    ]
     for name, discretisation in RUNS:
         case = CASES[name]
         results = ladder(case, work, discretisation)
-        lines += [f"## {label(name, discretisation)}", "", "| n | Particles | v L1 | v max | ρ − ρ₀ L1 |", "|---|---|---|---|---|"]
+        lines += [
+            f"## {label(name, discretisation)}",
+            "",
+            "| n | Particles | v L1 | v max | ρ − ρ₀ L1 |",
+            "|---|---|---|---|---|",
+        ]
         for n in sorted(results):
             _, r = results[n]
             lines.append(f"| {n} | {case.particles(n)} | {r['v']:.4e} | {r['v_max']:.4e} | {r['rho']:.4e} |")

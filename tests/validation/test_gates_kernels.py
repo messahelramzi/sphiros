@@ -9,6 +9,7 @@ Set SPHIROS_UPDATE_BASELINE=1 to rewrite the baseline from this run. With SPHIRO
 (harness.py) only the coarsest rung of each run runs, regression-gated. The report is written to
 validation_kernels_report.md in the work directory.
 """
+
 import os
 from pathlib import Path
 
@@ -79,13 +80,19 @@ def test_report(work):
     """validation_kernels_report.md: per case, each kernel's L1 at every rung and its orders."""
     lines = ["# Kernel validation", ""]
     for base, (_, _, gated) in BASES.items():
-        lines += [f"## {base}", "", "| kernel | N | " + " | ".join(harness.FIELDS) + " |",
-                  "|---|---|" + "---|" * len(harness.FIELDS)]
+        lines += [
+            f"## {base}",
+            "",
+            "| kernel | N | " + " | ".join(harness.FIELDS) + " |",
+            "|---|---|" + "---|" * len(harness.FIELDS),
+        ]
         for kernel in KERNELS:
             results = ladder((base, kernel), work)
             ns = sorted(results)
             for n in ns:
-                lines.append(f"| {kernel} | {n} | " + " | ".join(f"{results[n][1][f]:.4e}" for f in harness.FIELDS) + " |")
+                lines.append(
+                    f"| {kernel} | {n} | " + " | ".join(f"{results[n][1][f]:.4e}" for f in harness.FIELDS) + " |"
+                )
             if len(ns) > 1:
                 orders = [order_of_convergence(ns, [results[n][1][f] for n in ns]) for f in harness.FIELDS]
                 lines.append(f"| {kernel} | order | " + " | ".join(f"{o:.2f}" for o in orders) + " |")

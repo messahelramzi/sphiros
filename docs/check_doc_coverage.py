@@ -5,14 +5,17 @@ namespaces included.
 
 Run by the doc_doxygen target on Doxygen's XML: check_doc_coverage.py <xml directory>.
 """
+
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
 def documented(element):
-    return any(element.find(tag) is not None and "".join(element.find(tag).itertext()).strip()
-               for tag in ("briefdescription", "detaileddescription"))
+    return any(
+        element.find(tag) is not None and "".join(element.find(tag).itertext()).strip()
+        for tag in ("briefdescription", "detaileddescription")
+    )
 
 
 def location(element):

@@ -30,8 +30,8 @@ SpatialSolverConfig<D> spatialSolverConfig(const input::SimulationInput& in, MPI
         cfg.part_material_model.push_back(part.material_model);
     }
     cfg.kernel_params = in.solver.kernel_params;
-    cfg.eta         = in.solver.eta;
-    cfg.dissipation = in.solver.dissipation;
+    cfg.eta           = in.solver.eta;
+    cfg.dissipation   = in.solver.dissipation;
     for (const auto& plane : in.mirror_planes) {
         MirrorPlane<D> p;
         for (int k = 0; k < D; ++k) {

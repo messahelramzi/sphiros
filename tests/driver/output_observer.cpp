@@ -115,7 +115,7 @@ TEST(OutputObserver, EveryTimeLandsEachFileOnItsTime) {
     config.prefix     = dir + "/run";
     config.every.time = 0.25;
     config.fields     = {FieldId::rho};
-    Particles<1> p = threeParticles();
+    Particles<1> p    = threeParticles();
     sphiros::OutputWriter<1> writer(config, "SI", p, MPI_COMM_WORLD);
     LinearDensity solver;
     sphiros::runTimeLoop<1>(p, solver, fixedDt(0.1, 0.6), {writer.observer()}, MPI_COMM_WORLD);
@@ -140,7 +140,7 @@ TEST(OutputObserver, EveryStepsWritesOnMultiplesOfTheStepCount) {
     config.prefix      = dir + "/nested/run";  // the directory is created
     config.every.steps = 2;
     config.fields      = {FieldId::rho, FieldId::v};
-    Particles<1> p = threeParticles();
+    Particles<1> p     = threeParticles();
     sphiros::OutputWriter<1> writer(config, "", p, MPI_COMM_WORLD);
     LinearDensity solver;
     sphiros::runTimeLoop<1>(p, solver, fixedDt(0.1, 0.5), {writer.observer()}, MPI_COMM_WORLD);
@@ -158,9 +158,9 @@ TEST(OutputObserver, EveryStepsWritesOnMultiplesOfTheStepCount) {
 
 TEST(OutputObserver, AFieldOfAGroupTheStoreLacksIsAStartUpError) {
     sphiros::input::OutputConfig config;
-    config.prefix      = freshDirectory("refused") + "/run";
-    config.every.steps = 1;
-    config.fields      = {FieldId::grad_v};
+    config.prefix        = freshDirectory("refused") + "/run";
+    config.every.steps   = 1;
+    config.fields        = {FieldId::grad_v};
     const Particles<1> p = threeParticles();
     EXPECT_THROW(sphiros::OutputWriter<1>(config, "", p, MPI_COMM_WORLD), std::invalid_argument);
 }
@@ -196,7 +196,7 @@ TEST(OutputObserver, AfterARestartFilesAreNumberedOnAndTheSeriesKeepsTheEarlierO
     config.prefix     = dir + "/run";
     config.every.time = 0.1;
     config.fields     = {FieldId::rho};
-    Particles<1> p = threeParticles();
+    Particles<1> p    = threeParticles();
     LinearDensity solver;
     Clock stop;
     {

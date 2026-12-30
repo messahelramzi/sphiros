@@ -69,9 +69,9 @@ class Parser {
     SimulationInput run(const YAML::Node& root);
 
    private:
-    std::string file_;      ///< the label of every error message
-    std::string base_dir_;  ///< the directory relative paths are resolved against
-    int dim_ = 0;           ///< D, once `simulation` is parsed
+    std::string file_;                                 ///< the label of every error message
+    std::string base_dir_;                             ///< the directory relative paths are resolved against
+    int dim_ = 0;                                      ///< D, once `simulation` is parsed
     std::map<std::string, TypeRef> eos_by_name_;       ///< the `eos` instances by name
     std::map<std::string, TypeRef> material_by_name_;  ///< the `material_models` instances by name
     std::map<std::string, int> part_by_name_;          ///< the Parts' ids by name
@@ -138,7 +138,8 @@ class Parser {
         try {
             return n.as<std::int64_t>();
         } catch (const YAML::Exception&) {
-            fail(entry, key, "expected an integer, got '" + (n.IsScalar() ? n.Scalar() : std::string("<not a scalar>")) + "'");
+            fail(entry, key,
+                 "expected an integer, got '" + (n.IsScalar() ? n.Scalar() : std::string("<not a scalar>")) + "'");
         }
     }
     /// The required integer parent[key], which must be >= 1.
@@ -218,8 +219,10 @@ class Parser {
                 values[i] = realOf(n[p.name], entry, p.name);
                 if (values[i] < p.minimum)
                     fail(entry, p.name, "must be at least " + fmt(p.minimum) + ", got " + fmt(values[i]));
-            } else if (p.has_default) values[i] = p.default_value;
-            else fail(entry, p.name, "missing required parameter");
+            } else if (p.has_default)
+                values[i] = p.default_value;
+            else
+                fail(entry, p.name, "missing required parameter");
             ++i;
         }
         return values;
@@ -231,7 +234,8 @@ class Parser {
         const std::string type = string(n, entry, "type");
         std::optional<TypeRef> ref;
         (void)((type == Ts::name && (ref = addInstance<Ts>(table, n, entry), true)) || ...);
-        if (!ref) fail(entry, "type", "unknown " + family + " type '" + type + "' (known: " + join({Ts::name...}) + ")");
+        if (!ref)
+            fail(entry, "type", "unknown " + family + " type '" + type + "' (known: " + join({Ts::name...}) + ")");
         return *ref;
     }
     /// Parses the list `section` (`eos` or `material_models`) into the table and by_name.
@@ -240,8 +244,8 @@ class Parser {
                         const std::string& family, std::map<std::string, TypeRef>& by_name) {
         const YAML::Node seq = requireSeq(root, "", section);
         for (std::size_t i = 0; i < seq.size(); ++i) {
-            const YAML::Node n  = seq[i];
-            std::string entry   = section + "[" + std::to_string(i) + "]";
+            const YAML::Node n = seq[i];
+            std::string entry  = section + "[" + std::to_string(i) + "]";
             requireMap(n, entry);
             const std::string name = string(n, entry, "name");
             entry += " '" + name + "'";
@@ -314,8 +318,9 @@ class Parser {
 };
 
 /// The top-level sections an input file may hold.
-const std::vector<std::string> kSections{"simulation", "eos",    "material_models", "parts",  "particles",
-                                         "solver",     "time_integration", "boundaries", "output", "checkpoint"};
+const std::vector<std::string> kSections{"simulation", "eos",       "material_models",  "parts",
+                                         "particles",  "solver",    "time_integration", "boundaries",
+                                         "output",     "checkpoint"};
 
 SimulationInput Parser::run(const YAML::Node& root) {
     if (!root.IsMap()) fail("", "", "expected a map of sections");
@@ -339,7 +344,7 @@ SimulationInput Parser::run(const YAML::Node& root) {
 void Parser::parseSimulation(const YAML::Node& root, SimulationInput& s) {
     const YAML::Node n = require(root, "", "simulation");
     checkKeys(n, "simulation", {"name", "dimension", "units"});
-    s.simulation.name = string(n, "simulation", "name");
+    s.simulation.name    = string(n, "simulation", "name");
     const std::int64_t d = integerOf(require(n, "simulation", "dimension"), "simulation", "dimension");
     if (d < 1 || d > 3) fail("simulation", "dimension", "must be 1, 2 or 3, got " + std::to_string(d));
     s.simulation.dimension = dim_ = static_cast<int>(d);
@@ -365,8 +370,8 @@ void Parser::parseParts(const YAML::Node& root, SimulationInput& s) {
         const auto mm = material_by_name_.find(part.material_model_name);
         if (mm == material_by_name_.end())
             fail(entry, "material_model", "no material model named '" + part.material_model_name + "'");
-        part.eos            = eos->second;
-        part.material_model = mm->second;
+        part.eos                 = eos->second;
+        part.material_model      = mm->second;
         part_by_name_[part.name] = static_cast<int>(s.parts.size());
         s.parts.push_back(part);
     }
@@ -423,8 +428,8 @@ FileSource Parser::parseFile(const YAML::Node& n, const std::string& entry) cons
     checkKeys(n, entry, {"path", "part_field", "part_map"});
     FileSource f;
     const std::filesystem::path path = string(n, entry, "path");
-    f.path       = path.is_absolute() ? path.string() : (std::filesystem::path(base_dir_) / path).lexically_normal().string();
-    f.part_field = string(n, entry, "part_field");
+    f.path = path.is_absolute() ? path.string() : (std::filesystem::path(base_dir_) / path).lexically_normal().string();
+    f.part_field         = string(n, entry, "part_field");
     const YAML::Node map = require(n, entry, "part_map");
     requireMap(map, entry + ".part_map");
     for (const auto& kv : map) {
@@ -435,7 +440,8 @@ FileSource Parser::parseFile(const YAML::Node& n, const std::string& entry) cons
         const FilePart fp{partId(kv.second, sub, "part"), positive(kv.second, sub, "mass")};
         for (const auto& [other_id, other] : f.part_map)  // the mass is constant per Part
             if (other.part_id == fp.part_id && other.mass != fp.mass)
-                fail(sub, "mass", "differs from the mass of file id " + std::to_string(other_id) + " for the same Part");
+                fail(sub, "mass",
+                     "differs from the mass of file id " + std::to_string(other_id) + " for the same Part");
         f.part_map[id] = fp;
     }
     if (f.part_map.empty()) fail(entry, "part_map", "at least one entry is required");
@@ -446,12 +452,11 @@ void Parser::parseSolver(const YAML::Node& root, SimulationInput& s) const {
     const YAML::Node n = require(root, "", "solver");
     checkKeys(n, "solver", {"formulation", "discretisation", "kernel", "dissipation", "initial_density"});
     (void)choice<int>(n, "solver", "formulation", {{"compressible", 0}}, 0);
-    s.solver.discretisation =
-        choice<Discretisation>(n, "solver", "discretisation",
-                               {{"number_density", Discretisation::number_density},
-                                {"mass", Discretisation::mass},
-                                {"volume", Discretisation::volume}},
-                               Discretisation::number_density);
+    s.solver.discretisation = choice<Discretisation>(n, "solver", "discretisation",
+                                                     {{"number_density", Discretisation::number_density},
+                                                      {"mass", Discretisation::mass},
+                                                      {"volume", Discretisation::volume}},
+                                                     Discretisation::number_density);
 
     const YAML::Node kernel = require(n, "solver", "kernel");
     requireMap(kernel, "solver.kernel");
@@ -459,34 +464,36 @@ void Parser::parseSolver(const YAML::Node& root, SimulationInput& s) const {
     // type, eta and the chosen kernel's own parameters.
     checkKeys(kernel, "solver.kernel", withKernelParams({"type", "eta"}, KernelTypes{}, s.solver.kernel));
     s.solver.kernel_params = kernelParams(KernelTypes{}, s.solver.kernel, kernel, "solver.kernel");
-    s.solver.eta = kernel["eta"] ? positive(kernel, "solver.kernel", "eta")
-                                 : kernelDefaultEta(KernelTypes{}, s.solver.kernel);
+    s.solver.eta =
+        kernel["eta"] ? positive(kernel, "solver.kernel", "eta") : kernelDefaultEta(KernelTypes{}, s.solver.kernel);
 
     if (const YAML::Node d = n["dissipation"]) {
         const std::string e = "solver.dissipation";
-        checkKeys(d, e, {"alpha_rho", "beta_rho", "alpha_v", "beta_v", "alpha_eint", "beta_eint",
-                       "conductivity_across_parts", "viscosity"});
+        checkKeys(d, e,
+                  {"alpha_rho", "beta_rho", "alpha_v", "beta_v", "alpha_eint", "beta_eint", "conductivity_across_parts",
+                   "viscosity"});
         auto& c = s.solver.dissipation;
-        for (auto [key, field] : std::initializer_list<std::pair<const char*, Real*>>{
-                 {"alpha_rho", &c.alpha_rho}, {"beta_rho", &c.beta_rho},     {"alpha_v", &c.alpha_v},
-                 {"beta_v", &c.beta_v},       {"alpha_eint", &c.alpha_eint}, {"beta_eint", &c.beta_eint}}) {
+        for (auto [key, field] : std::initializer_list<std::pair<const char*, Real*>>{{"alpha_rho", &c.alpha_rho},
+                                                                                      {"beta_rho", &c.beta_rho},
+                                                                                      {"alpha_v", &c.alpha_v},
+                                                                                      {"beta_v", &c.beta_v},
+                                                                                      {"alpha_eint", &c.alpha_eint},
+                                                                                      {"beta_eint", &c.beta_eint}}) {
             if (d[key]) *field = realOf(d[key], e, key);
         }
         if (d["conductivity_across_parts"])
             c.conductivity_across_parts = boolean(d["conductivity_across_parts"], e, "conductivity_across_parts");
-        c.viscosity = choice<Viscosity>(d, e, "viscosity",
-                                        {{"radial", Viscosity::radial}, {"full", Viscosity::full}},
+        c.viscosity = choice<Viscosity>(d, e, "viscosity", {{"radial", Viscosity::radial}, {"full", Viscosity::full}},
                                         c.viscosity);  // the default lives in Dissipation
     }
 
     if (const YAML::Node d = n["initial_density"]) {
         const std::string e = "solver.initial_density";
         requireMap(d, e);
-        auto& init = s.solver.initial_density;
-        init.method = choice<InitialDensityMethod>(d, e, "method",
-                                                   {{"none", InitialDensityMethod::none},
-                                                    {"summation", InitialDensityMethod::summation}},
-                                                   std::nullopt);
+        auto& init  = s.solver.initial_density;
+        init.method = choice<InitialDensityMethod>(
+            d, e, "method", {{"none", InitialDensityMethod::none}, {"summation", InitialDensityMethod::summation}},
+            std::nullopt);
         if (init.method == InitialDensityMethod::none) {
             checkKeys(d, e, {"method"});
         } else {
@@ -524,8 +531,9 @@ void Parser::parseBoundaries(const YAML::Node& root, SimulationInput& s) const {
             PeriodicAxis a;
             a.axis = choice<int>(seq[i], e, "axis", {{"x", 0}, {"y", 1}, {"z", 2}}, std::nullopt);
             if (a.axis >= dim_)
-                fail(e, "axis", std::string("axis ") + kAxis[a.axis] + " is not one of the " + std::to_string(dim_) +
-                                    " dimensions");
+                fail(e, "axis",
+                     std::string("axis ") + kAxis[a.axis] + " is not one of the " + std::to_string(dim_) +
+                         " dimensions");
             for (const PeriodicAxis& b : s.periodic)
                 if (b.axis == a.axis) fail(e, "axis", std::string("axis ") + kAxis[a.axis] + " is periodic twice");
             const YAML::Node range = require(seq[i], e, "range");
@@ -553,7 +561,7 @@ void Parser::parseBoundaries(const YAML::Node& root, SimulationInput& s) const {
         plane.velocity.assign(static_cast<std::size_t>(dim_), 0);
         if (seq[i]["velocity"]) {
             if (plane.type != MirrorType::stick) fail(e, "velocity", "only a stick plane takes a velocity");
-            plane.velocity = vector(seq[i], e, "velocity");
+            plane.velocity   = vector(seq[i], e, "velocity");
             Real normal_part = 0, size = 0;
             for (std::size_t k = 0; k < plane.normal.size(); ++k) {
                 normal_part += plane.velocity[k] * plane.normal[k];
@@ -598,8 +606,8 @@ void Parser::parseOutput(const YAML::Node& root, SimulationInput& s) const {
         for (const auto& f : seq) {
             if (!f.IsScalar()) fail("output", "fields", "expected a list of field names");
             const std::string name = f.Scalar();
-            const auto d = std::find_if(kFieldDescriptors.begin(), kFieldDescriptors.end(),
-                                        [&](const FieldDescriptor& fd) { return name == fd.name; });
+            const auto d           = std::find_if(kFieldDescriptors.begin(), kFieldDescriptors.end(),
+                                                  [&](const FieldDescriptor& fd) { return name == fd.name; });
             if (d == kFieldDescriptors.end() || d->output == OutputFlag::Never)
                 fail("output", "fields", "unknown output field '" + name + "'");
             out.fields.push_back(d->id);
@@ -632,8 +640,8 @@ SimulationInput parse(const std::string& yaml_text, const std::string& file, con
     try {
         root = YAML::Load(yaml_text);
     } catch (const YAML::ParserException& e) {
-        throw InputError(file + ": invalid YAML: " + e.msg + " (line " + std::to_string(e.mark.line + 1) +
-                         ", column " + std::to_string(e.mark.column + 1) + ")");
+        throw InputError(file + ": invalid YAML: " + e.msg + " (line " + std::to_string(e.mark.line + 1) + ", column " +
+                         std::to_string(e.mark.column + 1) + ")");
     }
     return Parser(file, base_dir).run(root);
 }

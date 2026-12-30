@@ -60,7 +60,8 @@ Particles<D> filled(std::size_t n, std::int64_t first, sphiros::ParticleOptions 
         for (std::size_t i = 0; i < n; ++i) {
             const std::int64_t g = first + static_cast<std::int64_t>(i);
             if constexpr (std::is_same_v<typename V::value_type, Real>) {
-                if constexpr (V::rank == 1) h(i) = valueOf(d.id, g, 0);
+                if constexpr (V::rank == 1)
+                    h(i) = valueOf(d.id, g, 0);
                 else if constexpr (V::rank == 2) {
                     for (std::size_t k = 0; k < h.extent(1); ++k) h(i, k) = valueOf(d.id, g, static_cast<int>(k));
                 } else {
@@ -78,7 +79,7 @@ Particles<D> filled(std::size_t n, std::int64_t first, sphiros::ParticleOptions 
 
 template <class T>
 std::vector<T> readDataset(hid_t file, const std::string& name, hid_t type, std::vector<hsize_t>* dims = nullptr) {
-    const hid_t set   = H5Dopen2(file, name.c_str(), H5P_DEFAULT);
+    const hid_t set = H5Dopen2(file, name.c_str(), H5P_DEFAULT);
     EXPECT_GE(set, 0) << name;
     const hid_t space = H5Dget_space(set);
     std::vector<hsize_t> d(H5Sget_simple_extent_ndims(space));
@@ -115,7 +116,7 @@ void writeAndCheck(const std::string& name, std::size_t (*count)(int), const std
     for (int r = 0; r < rank(); ++r) first += static_cast<std::int64_t>(count(r));
     std::int64_t total = 0;
     for (int r = 0; r < ranks(); ++r) total += static_cast<std::int64_t>(count(r));
-    Particles<D> p = filled<D>(count(rank()), first, options);
+    Particles<D> p         = filled<D>(count(rank()), first, options);
     const std::string path = tempPath(name);
     sphiros::io::VTKHDFStaging<D> staging;
     staging.write(p, fields, {0.125, 42, "SI"}, path, MPI_COMM_WORLD);
@@ -131,7 +132,8 @@ void writeAndCheck(const std::string& name, std::size_t (*count)(int), const std
     EXPECT_EQ(readDataset<std::int64_t>(file, "VTKHDF/NumberOfPoints", H5T_NATIVE_INT64), expected_counts);
     EXPECT_EQ(readDataset<std::int64_t>(file, "VTKHDF/NumberOfCells", H5T_NATIVE_INT64), expected_counts);
     EXPECT_EQ(readDataset<double>(file, "VTKHDF/FieldData/TimeValue", H5T_NATIVE_DOUBLE), std::vector<double>{0.125});
-    EXPECT_EQ(readDataset<std::int64_t>(file, "VTKHDF/FieldData/Step", H5T_NATIVE_INT64), std::vector<std::int64_t>{42});
+    EXPECT_EQ(readDataset<std::int64_t>(file, "VTKHDF/FieldData/Step", H5T_NATIVE_INT64),
+              std::vector<std::int64_t>{42});
 
     // Per-piece connectivity: piece r's offsets 0..n_r, connectivity 0..n_r-1, all VTK_VERTEX.
     std::vector<std::int64_t> offsets, connectivity;
@@ -166,9 +168,7 @@ void writeAndCheck(const std::string& name, std::size_t (*count)(int), const std
 std::size_t fourEach(int) { return 4; }
 std::size_t threeThenEmpty(int r) { return r == 0 ? 3 : 0; }
 
-TEST(VTKHDFWriter, TheSkeletonConnectivityAndAlwaysWrittenFieldsIn1D) {
-    writeAndCheck<1>("always_1d", fourEach, {});
-}
+TEST(VTKHDFWriter, TheSkeletonConnectivityAndAlwaysWrittenFieldsIn1D) { writeAndCheck<1>("always_1d", fourEach, {}); }
 TEST(VTKHDFWriter, EmptyPiecesAreAllowed) { writeAndCheck<2>("empty_piece", threeThenEmpty, {FieldId::rho}); }
 std::size_t none(int) { return 0; }
 TEST(VTKHDFWriter, AStoreWithNoParticlesAnywhereStillGivesAValidFile) {
@@ -180,13 +180,13 @@ TEST(VTKHDFWriter, AStoreWithNoParticlesAnywhereStillGivesAValidFile) {
 template <int D>
 void expectSelectedFields() {
     sphiros::ParticleOptions options;
-    options.gradient_group       = true;
-    options.evolved_stress_group = true;
+    options.gradient_group            = true;
+    options.evolved_stress_group      = true;
     const std::vector<FieldId> fields = {FieldId::rho, FieldId::p, FieldId::v, FieldId::s, FieldId::grad_v};
     writeAndCheck<D>("fields_" + std::to_string(D) + "d", fourEach, fields, options);
     if (rank() != 0) return;
-    const std::string path = tempPath("fields_" + std::to_string(D) + "d");
-    const hid_t file       = H5Fopen(path.c_str(), H5F_ACC_RDONLY, H5P_DEFAULT);
+    const std::string path   = tempPath("fields_" + std::to_string(D) + "d");
+    const hid_t file         = H5Fopen(path.c_str(), H5F_ACC_RDONLY, H5P_DEFAULT);
     const std::int64_t total = 4 * ranks();
     std::vector<hsize_t> dims;
     for (FieldId id : {FieldId::rho, FieldId::p}) {
@@ -201,7 +201,8 @@ void expectSelectedFields() {
         for (int k = 0; k < 3; ++k) EXPECT_EQ(v[3 * g + k], k < D ? valueOf(FieldId::v, g, k) : 0.0);
 
     // Ours: D=1 (xx); D=2 (xx, yy, xy); D=3 (xx, yy, zz, xy, xz, yz). VTK: (xx, yy, zz, xy, yz, xz).
-    const std::vector<std::vector<int>> ours_in_vtk = {{0, -1, -1, -1, -1, -1}, {0, 1, -1, 2, -1, -1}, {0, 1, 2, 3, 5, 4}};
+    const std::vector<std::vector<int>> ours_in_vtk = {
+        {0, -1, -1, -1, -1, -1}, {0, 1, -1, 2, -1, -1}, {0, 1, 2, 3, 5, 4}};
     const auto s = readDataset<double>(file, "VTKHDF/PointData/s", H5T_NATIVE_DOUBLE, &dims);
     EXPECT_EQ(dims, (std::vector<hsize_t>{static_cast<hsize_t>(total), 6}));
     for (std::int64_t g = 0; g < total; ++g)

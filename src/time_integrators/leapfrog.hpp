@@ -28,13 +28,13 @@
 namespace sphiros {
 
 /// The run's clock: time tⁿ, the step count n, dt_{n−1} and the time-step bounds from the rate
-/// evaluation at tⁿ (the global minima of h/v_sig and of C_ν h²/ν, from which dt_n is chosen). Owned and moved on by the Driver
-/// (checkpoints save it, so a restart chooses the same dt_n with no extra evaluation); the integrator
-/// reads and records only dt_previous. Defined here because time_integrators cannot depend on driver.
+/// evaluation at tⁿ (the global minima of h/v_sig and of C_ν h²/ν, from which dt_n is chosen). Owned and moved on by
+/// the Driver (checkpoints save it, so a restart chooses the same dt_n with no extra evaluation); the integrator reads
+/// and records only dt_previous. Defined here because time_integrators cannot depend on driver.
 struct Clock {
-    Real time            = 0;  ///< tⁿ
-    std::int64_t step    = 0;  ///< n
-    Real dt_previous     = 0;  ///< dt_{n−1} (0 before the first step)
+    Real time            = 0;                                      ///< tⁿ
+    std::int64_t step    = 0;                                      ///< n
+    Real dt_previous     = 0;                                      ///< dt_{n−1} (0 before the first step)
     Real min_h_over_vsig = std::numeric_limits<Real>::infinity();  ///< the CFL bound min h/v_sig at tⁿ
     Real viscous_dt      = std::numeric_limits<Real>::infinity();  ///< the viscous bound min C_ν h²/ν at tⁿ
 };
@@ -51,16 +51,16 @@ namespace detail {
 /// target = base + factor·rate for ρ, eint and v of the Owned Particles.
 template <int D>
 struct Kick {
-    Kokkos::View<Real*> rho;                ///< ρ, written
-    Kokkos::View<Real*> eint;               ///< eint, written
-    Kokkos::View<Real* [D]> v;              ///< v, written
-    Kokkos::View<const Real*> rho_base;     ///< the ρ stepped from
-    Kokkos::View<const Real*> eint_base;    ///< the eint stepped from
-    Kokkos::View<const Real*> drhodt;       ///< dρ/dt
-    Kokkos::View<const Real*> deintdt;      ///< deint/dt
-    Kokkos::View<const Real* [D]> v_base;   ///< the v stepped from
-    Kokkos::View<const Real* [D]> dvdt;     ///< dv/dt
-    Real factor;                            ///< the step: dt_{n−1}/2 (predict) or (dt_{n−1} + dt_n)/2 (update)
+    Kokkos::View<Real*> rho;               ///< ρ, written
+    Kokkos::View<Real*> eint;              ///< eint, written
+    Kokkos::View<Real* [D]> v;             ///< v, written
+    Kokkos::View<const Real*> rho_base;    ///< the ρ stepped from
+    Kokkos::View<const Real*> eint_base;   ///< the eint stepped from
+    Kokkos::View<const Real*> drhodt;      ///< dρ/dt
+    Kokkos::View<const Real*> deintdt;     ///< deint/dt
+    Kokkos::View<const Real* [D]> v_base;  ///< the v stepped from
+    Kokkos::View<const Real* [D]> dvdt;    ///< dv/dt
+    Real factor;                           ///< the step: dt_{n−1}/2 (predict) or (dt_{n−1} + dt_n)/2 (update)
     /// Steps Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
         rho(i)  = rho_base(i) + factor * drhodt(i);
@@ -69,17 +69,18 @@ struct Kick {
     }
 };
 
-/// Copies the state (f^{n+½}, after project(update)) back into the half fields (after project(update)), then drifts x by dt·v^{n+½}.
+/// Copies the state (f^{n+½}, after project(update)) back into the half fields (after project(update)), then drifts x
+/// by dt·v^{n+½}.
 template <int D>
 struct KeepProjectedAndDrift {
-    Kokkos::View<const Real*> rho;     ///< ρ^{n+½}
-    Kokkos::View<const Real*> eint;    ///< eint^{n+½}
-    Kokkos::View<const Real* [D]> v;   ///< v^{n+½}
-    Kokkos::View<Real*> rho_half;      ///< the half-step ρ, written
-    Kokkos::View<Real*> eint_half;     ///< the half-step eint, written
-    Kokkos::View<Real* [D]> v_half;    ///< the half-step v, written
-    Kokkos::View<Real* [D]> x;         ///< positions, drifted
-    Real dt;                           ///< dt_n
+    Kokkos::View<const Real*> rho;    ///< ρ^{n+½}
+    Kokkos::View<const Real*> eint;   ///< eint^{n+½}
+    Kokkos::View<const Real* [D]> v;  ///< v^{n+½}
+    Kokkos::View<Real*> rho_half;     ///< the half-step ρ, written
+    Kokkos::View<Real*> eint_half;    ///< the half-step eint, written
+    Kokkos::View<Real* [D]> v_half;   ///< the half-step v, written
+    Kokkos::View<Real* [D]> x;        ///< positions, drifted
+    Real dt;                          ///< dt_n
     /// Keeps and drifts Particle i.
     KOKKOS_FUNCTION void operator()(const int i) const {
         rho_half(i)  = rho(i);
@@ -108,7 +109,8 @@ class Leapfrog {
         const auto n = std::make_pair(std::size_t(0), particles.n_owned());
         Kokkos::deep_copy(Kokkos::subview(particles.rho_half, n), Kokkos::subview(particles.rho, n));
         Kokkos::deep_copy(Kokkos::subview(particles.eint_half, n), Kokkos::subview(particles.eint, n));
-        Kokkos::deep_copy(Kokkos::subview(particles.v_half, n, Kokkos::ALL), Kokkos::subview(particles.v, n, Kokkos::ALL));
+        Kokkos::deep_copy(Kokkos::subview(particles.v_half, n, Kokkos::ALL),
+                          Kokkos::subview(particles.v, n, Kokkos::ALL));
         clock.dt_previous = 0;
         return solver.computeRates(particles);
     }
@@ -136,10 +138,10 @@ class Leapfrog {
                                              particles.eint_half, particles.drhodt, particles.deintdt, particles.v_half,
                                              particles.dvdt, Real(0.5) * (clock.dt_previous + dt)});
         solver.project(particles, ProjectionMode::update);
-        Kokkos::parallel_for("sphiros::Leapfrog::drift", n,
-                             detail::KeepProjectedAndDrift<D>{particles.rho, particles.eint, particles.v,
-                                                              particles.rho_half, particles.eint_half, particles.v_half,
-                                                              particles.x, dt});
+        Kokkos::parallel_for(
+            "sphiros::Leapfrog::drift", n,
+            detail::KeepProjectedAndDrift<D>{particles.rho, particles.eint, particles.v, particles.rho_half,
+                                             particles.eint_half, particles.v_half, particles.x, dt});
         clock.dt_previous = dt;
     }
 };

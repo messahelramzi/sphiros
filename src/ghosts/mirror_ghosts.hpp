@@ -58,11 +58,11 @@ namespace detail {
 /// trivially copyable; DEV-08 allows Views in captured structs.
 template <int D>
 struct PlaneSet {
-    Kokkos::View<const Real* [D]> point;   ///< per plane, a point on it
-    Kokkos::View<const Real* [D]> normal;  ///< per plane, its outward unit normal
-    Kokkos::View<const Real*> slip;        ///< per plane, 1 for slip, 0 for stick
+    Kokkos::View<const Real* [D]> point;     ///< per plane, a point on it
+    Kokkos::View<const Real* [D]> normal;    ///< per plane, its outward unit normal
+    Kokkos::View<const Real*> slip;          ///< per plane, 1 for slip, 0 for stick
     Kokkos::View<const Real* [D]> velocity;  ///< per plane, the wall velocity v_w (0 for slip)
-    int count = 0;                         ///< the number of planes
+    int count = 0;                           ///< the number of planes
 };
 
 /// row(dst + g) = row(source(g)) for every mirror ghost g, any field shape.
@@ -88,8 +88,8 @@ struct CopyFromSource {
 
 /// Whether source i lies within reach of each plane, as a bit mask (bit k for plane k).
 template <int D>
-KOKKOS_INLINE_FUNCTION std::uint32_t nearMask(const PlaneSet<D>& planes, const Kokkos::View<const Real* [D]>& x,
-                                              int i, Real reach) {
+KOKKOS_INLINE_FUNCTION std::uint32_t nearMask(const PlaneSet<D>& planes, const Kokkos::View<const Real* [D]>& x, int i,
+                                              Real reach) {
     std::uint32_t mask = 0;
     for (int k = 0; k < planes.count; ++k) {
         Real d = 0;
@@ -141,9 +141,9 @@ KOKKOS_INLINE_FUNCTION int symIndex(int a, int b) {
 /// x, v (and s) of every mirror ghost from its source and image set (halo point 1).
 template <int D>
 struct ReflectState {
-    PlaneSet<D> planes;          ///< the planes
-    Kokkos::View<Real* [D]> x;   ///< positions, sources read and ghosts written
-    Kokkos::View<Real* [D]> v;   ///< velocities, likewise
+    PlaneSet<D> planes;                            ///< the planes
+    Kokkos::View<Real* [D]> x;                     ///< positions, sources read and ghosts written
+    Kokkos::View<Real* [D]> v;                     ///< velocities, likewise
     Kokkos::View<const int*> source;               ///< per mirror ghost, its source Particle
     Kokkos::View<const std::uint32_t*> image_set;  ///< per mirror ghost, the planes it reflects in (bit mask)
     std::size_t first;                             ///< the store slot of the first mirror ghost
@@ -158,7 +158,7 @@ struct ReflectState {
         }
         for (int k = 0; k < planes.count; ++k) {
             const Real in_set = static_cast<Real>((image_set(g) >> k) & 1u);
-            const Real slip = planes.slip(k);
+            const Real slip   = planes.slip(k);
             Real dx = 0, vn = 0;
             for (int a = 0; a < D; ++a) {
                 dx += (xg[a] - planes.point(k, a)) * planes.normal(k, a);
@@ -179,8 +179,8 @@ struct ReflectState {
 /// s' = R s R per plane of the image set, for both rules (halo point 1, evolved-stress group).
 template <int D>
 struct ReflectStress {
-    PlaneSet<D> planes;               ///< the planes
-    Kokkos::View<Real* [NSym(D)]> s;  ///< deviatoric stress, sources read and ghosts written
+    PlaneSet<D> planes;                            ///< the planes
+    Kokkos::View<Real * [NSym(D)]> s;              ///< deviatoric stress, sources read and ghosts written
     Kokkos::View<const int*> source;               ///< per mirror ghost, its source Particle
     Kokkos::View<const std::uint32_t*> image_set;  ///< per mirror ghost, the planes it reflects in (bit mask)
     std::size_t first;                             ///< the store slot of the first mirror ghost
@@ -204,8 +204,8 @@ struct ReflectStress {
 /// ∇v' = R∇vR (slip) or −∇vR (stick) per plane of the image set (halo point 2, gradient group).
 template <int D>
 struct ReflectVelocityGradient {
-    PlaneSet<D> planes;                 ///< the planes
-    Kokkos::View<Real* [D][D]> grad_v;  ///< velocity gradient, sources read and ghosts written
+    PlaneSet<D> planes;                            ///< the planes
+    Kokkos::View<Real* [D][D]> grad_v;             ///< velocity gradient, sources read and ghosts written
     Kokkos::View<const int*> source;               ///< per mirror ghost, its source Particle
     Kokkos::View<const std::uint32_t*> image_set;  ///< per mirror ghost, the planes it reflects in (bit mask)
     std::size_t first;                             ///< the store slot of the first mirror ghost
@@ -216,7 +216,7 @@ struct ReflectVelocityGradient {
             for (int b = 0; b < D; ++b) m[a * D + b] = grad_v(source(g), a, b);
         for (int k = 0; k < planes.count; ++k) {
             const Real in_set = static_cast<Real>((image_set(g) >> k) & 1u);
-            const Real slip = planes.slip(k);
+            const Real slip   = planes.slip(k);
             Vec<D> n;
             for (int a = 0; a < D; ++a) n[a] = planes.normal(k, a);
             // Left factor: R_b for slip, (1 − 2b) I for stick; right factor R_b for both.
@@ -290,15 +290,15 @@ class MirrorGhosts {
         Kokkos::View<Real*> slip("mirror_slip", n);
         Kokkos::View<Real* [D]> velocity("mirror_velocity", n);
         Kokkos::View<std::uint32_t*> image_sets("mirror_image_sets", sets.size());
-        auto host_point = Kokkos::create_mirror_view(point);
-        auto host_normal = Kokkos::create_mirror_view(normal);
-        auto host_slip = Kokkos::create_mirror_view(slip);
+        auto host_point    = Kokkos::create_mirror_view(point);
+        auto host_normal   = Kokkos::create_mirror_view(normal);
+        auto host_slip     = Kokkos::create_mirror_view(slip);
         auto host_velocity = Kokkos::create_mirror_view(velocity);
-        auto host_sets = Kokkos::create_mirror_view(image_sets);
+        auto host_sets     = Kokkos::create_mirror_view(image_sets);
         for (int k = 0; k < n; ++k) {
             for (int a = 0; a < D; ++a) {
-                host_point(k, a) = planes[k].point[a];
-                host_normal(k, a) = planes[k].normal[a];
+                host_point(k, a)    = planes[k].point[a];
+                host_normal(k, a)   = planes[k].normal[a];
                 host_velocity(k, a) = planes[k].velocity[a];
             }
             host_slip(k) = planes[k].type == MirrorType::slip ? 1 : 0;
@@ -317,21 +317,21 @@ class MirrorGhosts {
     /// carrying the halo-point-1 fields. Grows the store as needed.
     void build(Particles<D>& particles, Real kappa) {
         const ProfilingRegion region("sphiros::MirrorGhosts::build");
-        const std::size_t n_src = particles.size();
-        first_                  = n_src;
-        Real h_max              = 0;
+        const std::size_t n_src           = particles.size();
+        first_                            = n_src;
+        Real h_max                        = 0;
         const Kokkos::View<const Real*> h = particles.h;
         Kokkos::parallel_reduce(
-            "sphiros::MirrorGhosts::h_max", n_src, KOKKOS_LAMBDA(const std::size_t i, Real& m) { m = Kokkos::max(m, h(i)); },
-            Kokkos::Max<Real>(h_max));
+            "sphiros::MirrorGhosts::h_max", n_src,
+            KOKKOS_LAMBDA(const std::size_t i, Real& m) { m = Kokkos::max(m, h(i)); }, Kokkos::Max<Real>(h_max));
         const Real reach = kappa * h_max;
 
         Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), offset_, n_src);
-        const auto planes                          = planes_;
-        const auto sets                            = image_sets_;
-        const auto offset                          = offset_;
-        const Kokkos::View<const Real* [D]> x_src  = particles.x;
-        std::size_t total                          = 0;
+        const auto planes                         = planes_;
+        const auto sets                           = image_sets_;
+        const auto offset                         = offset_;
+        const Kokkos::View<const Real* [D]> x_src = particles.x;
+        std::size_t total                         = 0;
         Kokkos::parallel_scan(
             "sphiros::MirrorGhosts::count", n_src,
             KOKKOS_LAMBDA(const std::size_t i, std::size_t& running, const bool final) {
@@ -345,16 +345,16 @@ class MirrorGhosts {
         particles.setCounts(particles.n_owned(), particles.n_ghost() + total);
         Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), source_, total);
         Kokkos::realloc(Kokkos::view_alloc(Kokkos::WithoutInitializing), image_set_, total);
-        const auto source                        = source_;
-        const auto image_set                     = image_set_;
-        const Kokkos::View<const Real* [D]> x    = particles.x;  // after any regrowth
+        const auto source                     = source_;
+        const auto image_set                  = image_set_;
+        const Kokkos::View<const Real* [D]> x = particles.x;  // after any regrowth
         Kokkos::parallel_for(
             "sphiros::MirrorGhosts::sources", n_src, KOKKOS_LAMBDA(const std::size_t i) {
                 const std::uint32_t mask = detail::nearMask<D>(planes, x, static_cast<int>(i), reach);
                 int slot                 = offset(i);
                 for (std::size_t c = 0; c < sets.extent(0); ++c) {
                     if ((mask & sets(c)) != sets(c)) continue;  // the one data-dependent write
-                    source(slot) = static_cast<int>(i);
+                    source(slot)    = static_cast<int>(i);
                     image_set(slot) = sets(c);
                     ++slot;
                 }
@@ -377,8 +377,9 @@ class MirrorGhosts {
             throw std::logic_error("MirrorGhosts::update: the store changed since halo point 1");
         copyHaloFields(particles, HaloPoint::Two);
         if (source_.extent(0) == 0 || !particles.allocated(FieldGroup::Gradient)) return;
-        Kokkos::parallel_for("sphiros::MirrorGhosts::reflect_grad_v", source_.extent(0),
-                             detail::ReflectVelocityGradient<D>{planes_, particles.grad_v, source_, image_set_, first_});
+        Kokkos::parallel_for(
+            "sphiros::MirrorGhosts::reflect_grad_v", source_.extent(0),
+            detail::ReflectVelocityGradient<D>{planes_, particles.grad_v, source_, image_set_, first_});
     }
 
     /// The source index of each mirror ghost, in ghost order (the ghost in slot first + g has source(g)).
@@ -403,12 +404,12 @@ class MirrorGhosts {
         });
     }
 
-    detail::PlaneSet<D> planes_;               ///< the planes, on the device
-    Kokkos::View<std::uint32_t*> image_sets_;  ///< every image set, as a bit mask of planes
+    detail::PlaneSet<D> planes_;                     ///< the planes, on the device
+    Kokkos::View<std::uint32_t*> image_sets_;        ///< every image set, as a bit mask of planes
     Kokkos::View<int*> offset_{"mirror_offset", 0};  ///< per source Particle, its first ghost (an exclusive scan)
     Kokkos::View<int*> source_{"mirror_source", 0};  ///< per mirror ghost, its source Particle
     Kokkos::View<std::uint32_t*> image_set_{"mirror_set", 0};  ///< per mirror ghost, the image set it reflects in
-    std::size_t first_ = 0;                    ///< the store slot of the first mirror ghost
+    std::size_t first_ = 0;                                    ///< the store slot of the first mirror ghost
 };
 
 }  // namespace sphiros

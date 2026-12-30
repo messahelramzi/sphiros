@@ -171,10 +171,10 @@ TEST(WaterPhaseChange, PressureIsContinuousIntoTheMixtureAndNearlySoIntoTheVapou
     // (ρ, eint, p) at 350 K just above and below ρ_l, then just above and below ρ_v: the reference model's
     // p, p_sat = 41689.675 Pa in the mixture. Into the vapour (γ_v − 1)ρC_v T is 0.8 % above p_sat.
     constexpr Real kEdges[][3] = {
-    {973.6945668725898, 322311.1000000001, 41692.150079462044},
-    {973.6945649252006, 322311.1000006118, 41689.675079257264},
-    {0.26024912605003364, 2610336.9777113623, 41689.675079257264},
-    {0.2602491255295354, 2610336.98, 42021.4009176995},
+        {973.6945668725898, 322311.1000000001, 41692.150079462044},
+        {973.6945649252006, 322311.1000006118, 41689.675079257264},
+        {0.26024912605003364, 2610336.9777113623, 41689.675079257264},
+        {0.2602491255295354, 2610336.98, 42021.4009176995},
     };
     const auto eos = water();
     for (const auto& e : kEdges) EXPECT_NEAR(eos.eval(e[0], e[1]).p, e[2], 1e-9 * e[2]) << "rho " << e[0];

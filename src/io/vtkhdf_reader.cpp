@@ -26,8 +26,8 @@ class Handle {
     ~Handle() {
         if (id_ >= 0) close_(id_);
     }
-    hid_t get() const { return id_; }         ///< the identifier
-    bool valid() const { return id_ >= 0; }   ///< whether HDF5 returned a valid identifier
+    hid_t get() const { return id_; }        ///< the identifier
+    bool valid() const { return id_ >= 0; }  ///< whether HDF5 returned a valid identifier
 
    private:
     hid_t id_;                ///< the identifier (negative: invalid)
@@ -73,7 +73,7 @@ class Reader {
                  ") lie outside the " + std::to_string(count_) + " points");
         PointCloud cloud;
         std::size_t cols = 0;
-        cloud.points = readDataset(root_->get(), "Points", "Points", range, cols, count_);
+        cloud.points     = readDataset(root_->get(), "Points", "Points", range, cols, count_);
         if (cols != 3) fail("Points has " + std::to_string(cols) + " columns, expected 3");
 
         const Handle data(H5Gopen2(root_->get(), "PointData", H5P_DEFAULT), H5Gclose);
@@ -108,10 +108,11 @@ class Reader {
         if (!file_->valid()) fail("cannot open as HDF5");
         Handle& group = root_.emplace(H5Gopen2(file_->get(), "VTKHDF", H5P_DEFAULT), H5Gclose);
         if (!group.valid()) fail("no VTKHDF group");
-        const hid_t root = group.get();
+        const hid_t root       = group.get();
         const std::string type = stringAttribute(root, "Type");
         if (type != "UnstructuredGrid") fail("VTKHDF Type is '" + type + "', expected 'UnstructuredGrid'");
-        if (H5Lexists(root, "Steps", H5P_DEFAULT) > 0) fail("a time series (VTKHDF Steps group); give a single-step file");
+        if (H5Lexists(root, "Steps", H5P_DEFAULT) > 0)
+            fail("a time series (VTKHDF Steps group); give a single-step file");
         std::size_t pieces = 0, count_cols = 0;
         const std::vector<double> per_piece = readWhole(root, "NumberOfPoints", "NumberOfPoints", pieces, count_cols);
         if (count_cols != 1) fail("NumberOfPoints is not one-dimensional");
@@ -160,7 +161,7 @@ class Reader {
             fail(label + " has " + std::to_string(rows) + " rows, expected " + std::to_string(expected_rows));
         std::vector<double> values(range.count * cols);
         if (values.empty()) return values;
-        const int rank        = H5Sget_simple_extent_ndims(space.get());
+        const int rank         = H5Sget_simple_extent_ndims(space.get());
         const hsize_t start[2] = {range.first, 0}, count[2] = {range.count, cols};
         if (H5Sselect_hyperslab(space.get(), H5S_SELECT_SET, start, nullptr, count, nullptr) < 0)
             fail("cannot select rows of " + label);
@@ -203,7 +204,8 @@ class Reader {
             const ssize_t size = H5Lget_name_by_idx(group, ".", H5_INDEX_NAME, H5_ITER_INC, k, nullptr, 0, H5P_DEFAULT);
             if (size < 0) fail("cannot list " + label);
             std::string name(static_cast<std::size_t>(size) + 1, '\0');
-            if (H5Lget_name_by_idx(group, ".", H5_INDEX_NAME, H5_ITER_INC, k, name.data(), name.size(), H5P_DEFAULT) < 0)
+            if (H5Lget_name_by_idx(group, ".", H5_INDEX_NAME, H5_ITER_INC, k, name.data(), name.size(), H5P_DEFAULT) <
+                0)
                 fail("cannot list " + label);
             name.resize(static_cast<std::size_t>(size));
             names.push_back(std::move(name));

@@ -48,11 +48,31 @@ enum class FieldKind {
 
 /// One entry per field, in a fixed order; FieldId indexes kFieldDescriptors.
 enum class FieldId {
-    mass, part_id, global_id,
-    x, v, rho, eint, s, history,
-    rho_half, eint_half, v_half, s_half,
-    h, p, c, omega, grad_v, sigma_dev, temperature, void_fraction,
-    dvdt, drhodt, deintdt, dsdt,
+    mass,
+    part_id,
+    global_id,
+    x,
+    v,
+    rho,
+    eint,
+    s,
+    history,
+    rho_half,
+    eint_half,
+    v_half,
+    s_half,
+    h,
+    p,
+    c,
+    omega,
+    grad_v,
+    sigma_dev,
+    temperature,
+    void_fraction,
+    dvdt,
+    drhodt,
+    deintdt,
+    dsdt,
     Count
 };
 

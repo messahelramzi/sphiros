@@ -29,8 +29,8 @@ namespace sphiros::io {
 /// after MPI_Init and before any write; destroy it before MPI_Finalize. Only one may exist at a time.
 class PdiSession {
    public:
-    PdiSession();   ///< initialises PDI with io's configuration
-    ~PdiSession();  ///< finalises PDI
+    PdiSession();                                       ///< initialises PDI with io's configuration
+    ~PdiSession();                                      ///< finalises PDI
     PdiSession(const PdiSession&)            = delete;  ///< not copyable: one session per process
     PdiSession& operator=(const PdiSession&) = delete;  ///< not copyable: one session per process
 };
@@ -39,18 +39,18 @@ class PdiSession {
 /// is 1, 3, 6 or 9, matching the field's kind (scalar, vector, symmetric tensor, full tensor).
 struct PointArray {
     std::string name;                ///< the array's name in the file
-    int components = 1;              ///< doubles per row: 1, 3, 6 or 9
+    int components       = 1;        ///< doubles per row: 1, 3, 6 or 9
     const double* values = nullptr;  ///< n × components, row-major
 };
 
 /// This rank's piece: n Particles, their positions padded to 3 components, global ids, part ids and the
 /// selected point-data arrays (the same names, in the same order, on every rank).
 struct Piece {
-    std::size_t n = 0;                          ///< the number of Particles
-    const double* points            = nullptr;  ///< n × 3
-    const std::int64_t* global_id   = nullptr;  ///< n global ids
-    const std::int32_t* part_id     = nullptr;  ///< n Part ids
-    std::vector<PointArray> arrays;             ///< the selected point-data arrays
+    std::size_t n                 = 0;        ///< the number of Particles
+    const double* points          = nullptr;  ///< n × 3
+    const std::int64_t* global_id = nullptr;  ///< n global ids
+    const std::int32_t* part_id   = nullptr;  ///< n Part ids
+    std::vector<PointArray> arrays;           ///< the selected point-data arrays
 };
 
 /// The point-data components VTKHDF stores for a real field of the given kind, after padding:
@@ -62,9 +62,9 @@ constexpr int paddedComponents(FieldKind kind) {
 /// What the file records about the step: TimeValue, Step and the Units attribute, plus any further
 /// FieldData scalars (a checkpoint's clock).
 struct StepInfo {
-    double time       = 0;  ///< TimeValue
-    std::int64_t step = 0;  ///< Step
-    std::string units;      ///< the Units attribute
+    double time       = 0;                                   ///< TimeValue
+    std::int64_t step = 0;                                   ///< Step
+    std::string units;                                       ///< the Units attribute
     std::vector<std::pair<std::string, double>> field_data;  ///< further FieldData scalars, name and value
 };
 
@@ -74,7 +74,8 @@ struct StepInfo {
 constexpr bool writablePointData(const FieldDescriptor& f) {
     const bool real = f.kind == FieldKind::Scalar || f.kind == FieldKind::Vector || f.kind == FieldKind::SymTensor ||
                       f.kind == FieldKind::Tensor;
-    return real && (f.output == OutputFlag::Selectable || (f.output == OutputFlag::Never && inCheckpoint(f.field_class)));
+    return real &&
+           (f.output == OutputFlag::Selectable || (f.output == OutputFlag::Never && inCheckpoint(f.field_class)));
 }
 
 /// Writes one VTKHDF file at `path`, replacing it. Collective over `comm`.

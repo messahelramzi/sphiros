@@ -79,7 +79,7 @@ TEST(EOSDispatch, MixedPerParticleDispatchMatchesEachPartsInstanceOnTheHost) {
     }
 }
 
-constexpr int kTypes = 6;                          // one instance of each EOS type
+constexpr int kTypes = 6;                               // one instance of each EOS type
 using TypeRefs       = Kokkos::Array<TypeRef, kTypes>;  // the instances' table references, by type
 
 // eval, then energyFromPressure at the pressure found, through the table (a free function: CUDA lambdas
@@ -119,10 +119,11 @@ TEST(EOSDispatch, EveryEOSTypeDispatchesToItsOwnInstance) {
     const int n = 120;
     Kokkos::View<int*> type("type", n);
     Kokkos::View<Real*> rho("rho", n), eint("eint", n), p("p", n), c("c", n), eint_back("eint_back", n);
-    auto type_h = Kokkos::create_mirror(type);
-    auto rho_h  = Kokkos::create_mirror(rho);
-    auto eint_h = Kokkos::create_mirror(eint);
-    const Real rho_of[kTypes] = {1.0, 1000.0, 1.0, 1.63, 1.84, 1.0}, eint_of[kTypes] = {2.0, 1.0e6, 0.0, 4.0e10, 0.0, 0.01};
+    auto type_h                = Kokkos::create_mirror(type);
+    auto rho_h                 = Kokkos::create_mirror(rho);
+    auto eint_h                = Kokkos::create_mirror(eint);
+    const Real rho_of[kTypes]  = {1.0, 1000.0, 1.0, 1.63, 1.84, 1.0},
+               eint_of[kTypes] = {2.0, 1.0e6, 0.0, 4.0e10, 0.0, 0.01};
     for (int i = 0; i < n; ++i) {
         type_h(i) = (i * 5 + i / 7) % kTypes;
         rho_h(i)  = rho_of[type_h(i)] * (0.9 + 0.002 * i);

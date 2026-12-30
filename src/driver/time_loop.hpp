@@ -56,9 +56,10 @@ struct Observer {
 struct DtBelowMinimum : std::runtime_error {
     /// The error for dt_n at clock c, below dt_min (or not finite).
     DtBelowMinimum(const Clock& c, Real dt_n, Real dt_min)
-        : std::runtime_error("time loop: dt = " + std::to_string(dt_n) +
-                             (std::isfinite(dt_n) ? " is below dt_min = " + std::to_string(dt_min) : std::string(" is not finite")) +
-                             " at step " + std::to_string(c.step) + ", t = " + std::to_string(c.time)),
+        : std::runtime_error(
+              "time loop: dt = " + std::to_string(dt_n) +
+              (std::isfinite(dt_n) ? " is below dt_min = " + std::to_string(dt_min) : std::string(" is not finite")) +
+              " at step " + std::to_string(c.step) + ", t = " + std::to_string(c.time)),
           clock(c),
           dt(dt_n) {}
     Clock clock;  ///< the clock at tⁿ, the state the store still holds
@@ -101,7 +102,8 @@ void recordBounds(Clock& clock, const Stats& stats, MPI_Comm comm) {
 /// field (only the half steps, the rates, v and x), so a store restored without them is complete.
 template <int D, class Solver>
 Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeIntegration& time,
-                  const std::vector<Observer<D>>& observers, MPI_Comm comm, std::optional<Clock> resume = std::nullopt) {
+                  const std::vector<Observer<D>>& observers, MPI_Comm comm,
+                  std::optional<Clock> resume = std::nullopt) {
     const ProfilingRegion region("sphiros::runTimeLoop");
     Leapfrog<D> leapfrog;
     Clock clock;
@@ -120,14 +122,15 @@ Clock runTimeLoop(Particles<D>& particles, Solver& solver, const input::TimeInte
         Real target = time.end_time;
         for (const auto& o : observers)
             if (o.next_time)
-                if (const std::optional<Real> t = o.next_time(clock); t && *t > clock.time) target = std::min(target, *t);
+                if (const std::optional<Real> t = o.next_time(clock); t && *t > clock.time)
+                    target = std::min(target, *t);
         const Real remaining = target - clock.time;
         Real dt              = detail::chooseDt(time, clock);
         const bool lands     = remaining <= dt * (1 + 1e-6);  // land on the target; never leave a sliver step
         if (lands) dt = remaining;
         if (!(clock.time + dt > clock.time))
-            throw std::runtime_error("time loop: dt = " + std::to_string(dt) + " no longer advances t = " +
-                                     std::to_string(clock.time));
+            throw std::runtime_error("time loop: dt = " + std::to_string(dt) +
+                                     " no longer advances t = " + std::to_string(clock.time));
         const ProfilingRegion step("sphiros::runTimeLoop::step");
         leapfrog.advance(particles, solver, clock, dt);
         clock.time = lands ? target : clock.time + dt;

@@ -46,13 +46,13 @@ struct PartInfo {
 
 /// One lattice region: Particles at the cell centres lo + (i + ½)·spacing of a box.
 struct LatticeRegion {
-    int part_id = -1;          ///< the Part of its Particles
-    std::vector<Real> lo;      ///< the box's lower corner, D components
-    std::vector<Real> hi;      ///< the box's upper corner, D components
-    Real spacing = 0;          ///< the lattice spacing
-    Real rho  = 0;             ///< density
-    Real eint = 0;  ///< specific internal energy; the EOS gives the pressure
-    std::vector<Real> v;  ///< D components
+    int part_id = -1;      ///< the Part of its Particles
+    std::vector<Real> lo;  ///< the box's lower corner, D components
+    std::vector<Real> hi;  ///< the box's upper corner, D components
+    Real spacing = 0;      ///< the lattice spacing
+    Real rho     = 0;      ///< density
+    Real eint    = 0;      ///< specific internal energy; the EOS gives the pressure
+    std::vector<Real> v;   ///< D components
 };
 
 /// A Part of a VTKHDF initial-Particle file: its constant mass.
@@ -77,40 +77,40 @@ enum class InitialDensityMethod { none, summation };
 /// `solver.initial_density`.
 struct InitialDensity {
     InitialDensityMethod method = InitialDensityMethod::none;  ///< none or summation
-    bool shepard                = true;     ///< apply the Shepard filter after the Newton solve
-    Real tolerance              = 1.0e-10;  ///< the relative tolerance of the Newton solve for h
-    int max_iterations          = 50;       ///< the Newton solve's iteration limit
+    bool shepard                = true;                        ///< apply the Shepard filter after the Newton solve
+    Real tolerance              = 1.0e-10;                     ///< the relative tolerance of the Newton solve for h
+    int max_iterations          = 50;                          ///< the Newton solve's iteration limit
 };
 
 /// The `solver` section.
 struct SolverConfig {
     Discretisation discretisation = Discretisation::number_density;  ///< the SPH discretisation
-    int kernel                    = -1;  ///< index in KernelTypes
-    std::vector<Real> kernel_params;      ///< the kernel's parameter values, in its `params` order
+    int kernel                    = -1;                              ///< index in KernelTypes
+    std::vector<Real> kernel_params;  ///< the kernel's parameter values, in its `params` order
     /// The smoothing-length factor η: h = η (m/ρ)^{1/D}. The parser sets the kernel's default_eta when the
     /// input leaves it out.
     Real eta = 1.2;
-    Dissipation dissipation;              ///< the artificial dissipation's coefficients
-    InitialDensity initial_density;       ///< how the initial densities are set
+    Dissipation dissipation;         ///< the artificial dissipation's coefficients
+    InitialDensity initial_density;  ///< how the initial densities are set
 };
 
 /// The `time_integration` section.
 struct TimeIntegration {
     Integrator scheme = Integrator::leapfrog;  ///< the time integrator
     Real end_time     = 0;                     ///< the time the run stops at
-    std::optional<Real> dt;   ///< exactly one of dt and cfl
-    std::optional<Real> cfl;  ///< the CFL number of the variable time step
-    std::optional<std::int64_t> max_steps;  ///< a step limit, if any
+    std::optional<Real> dt;                    ///< exactly one of dt and cfl
+    std::optional<Real> cfl;                   ///< the CFL number of the variable time step
+    std::optional<std::int64_t> max_steps;     ///< a step limit, if any
     /// A dt below this (or NaN) stops the run with a checkpoint to debug from.
     Real dt_min = 1.0e-30;
 };
 
 /// One entry of `boundaries.mirror_planes`.
 struct MirrorPlane {
-    std::vector<Real> point;   ///< a point on the plane, D components
-    std::vector<Real> normal;  ///< the outward unit normal, D components
+    std::vector<Real> point;             ///< a point on the plane, D components
+    std::vector<Real> normal;            ///< the outward unit normal, D components
     MirrorType type = MirrorType::slip;  ///< slip or stick
-    std::vector<Real> velocity;  ///< a stick wall's tangential velocity, D components (0 if not given)
+    std::vector<Real> velocity;          ///< a stick wall's tangential velocity, D components (0 if not given)
 };
 
 /// Exactly one of steps and time.
@@ -121,8 +121,8 @@ struct Every {
 
 /// The `output` section.
 struct OutputConfig {
-    std::string prefix;  ///< the files' path prefix
-    Every every;         ///< when to write
+    std::string prefix;           ///< the files' path prefix
+    Every every;                  ///< when to write
     std::vector<FieldId> fields;  ///< selected fields; x, global id and part_id are always written
 };
 
@@ -135,17 +135,17 @@ struct CheckpointConfig {
 
 /// A whole parsed and validated input file.
 struct SimulationInput {
-    std::string file;  ///< label used in error messages
-    SimulationInfo simulation;           ///< `simulation`
-    EOSTable eos;                        ///< the `eos` instances, by type
-    MaterialModelTable material_models;  ///< the `material_models` instances, by type
-    std::vector<PartInfo> parts;  ///< indexed by part_id
-    std::vector<LatticeRegion> lattice;     ///< `particles.lattice`
-    std::optional<FileSource> file_source;  ///< `particles.file`
-    SolverConfig solver;                    ///< `solver`
-    TimeIntegration time;                   ///< `time_integration`
-    std::vector<MirrorPlane> mirror_planes;  ///< `boundaries.mirror_planes`
-    std::vector<PeriodicAxis> periodic;      ///< `boundaries.periodic`
+    std::string file;                            ///< label used in error messages
+    SimulationInfo simulation;                   ///< `simulation`
+    EOSTable eos;                                ///< the `eos` instances, by type
+    MaterialModelTable material_models;          ///< the `material_models` instances, by type
+    std::vector<PartInfo> parts;                 ///< indexed by part_id
+    std::vector<LatticeRegion> lattice;          ///< `particles.lattice`
+    std::optional<FileSource> file_source;       ///< `particles.file`
+    SolverConfig solver;                         ///< `solver`
+    TimeIntegration time;                        ///< `time_integration`
+    std::vector<MirrorPlane> mirror_planes;      ///< `boundaries.mirror_planes`
+    std::vector<PeriodicAxis> periodic;          ///< `boundaries.periodic`
     std::optional<OutputConfig> output;          ///< `output`, if given
     std::optional<CheckpointConfig> checkpoint;  ///< `checkpoint`, if given
 };

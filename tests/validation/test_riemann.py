@@ -1,6 +1,7 @@
 """The exact Riemann solver against published values: Toro's five ideal-gas tests (Table 4.2, γ = 1.4)
 and the water–air shock tube of case 03, against the star pressure and wave positions of an independent
 exact solution."""
+
 import numpy as np
 import pytest
 
@@ -40,7 +41,7 @@ def test_the_fan_is_isentropic_and_continuous():
     left, right = State(1.0, 0.0, 1.0, 1.4), State(0.125, 0.0, 0.1, 1.4)
     x = np.linspace(0.5 - 1.18 * 0.2, 0.5 - 0.07 * 0.2, 200)  # inside the left fan at t = 0.2
     rho, v, p, _ = sample(left, right, 0.5, 0.2, x)
-    assert np.allclose(p / rho ** 1.4, 1.0, rtol=1e-12)
+    assert np.allclose(p / rho**1.4, 1.0, rtol=1e-12)
     assert np.all(np.diff(rho) < 0) and np.all(np.diff(v) > 0)
 
 

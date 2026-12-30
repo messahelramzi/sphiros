@@ -17,12 +17,12 @@ enum class Viscosity { radial, full };
 /// The coefficients of the Price/Zisis artificial dissipation: α sets each term's strength
 /// and β the weight of the compression in its signal velocity. Trivially copyable: captured by value.
 struct Dissipation {
-    Real alpha_rho  = 0.5;  ///< strength of the density diffusion (0 switches it off)
-    Real beta_rho   = 1.0;  ///< compression weight in the density diffusion's signal velocity
-    Real alpha_v    = 1.0;  ///< strength of the artificial viscosity
-    Real beta_v     = 2.0;  ///< compression weight in the viscosity's signal velocity
-    Real alpha_eint = 0.5;  ///< strength of the artificial conductivity
-    Real beta_eint  = 1.0;  ///< compression weight in the conductivity's signal velocity
+    Real alpha_rho                 = 0.5;   ///< strength of the density diffusion (0 switches it off)
+    Real beta_rho                  = 1.0;   ///< compression weight in the density diffusion's signal velocity
+    Real alpha_v                   = 1.0;   ///< strength of the artificial viscosity
+    Real beta_v                    = 2.0;   ///< compression weight in the viscosity's signal velocity
+    Real alpha_eint                = 0.5;   ///< strength of the artificial conductivity
+    Real beta_eint                 = 1.0;   ///< compression weight in the conductivity's signal velocity
     bool conductivity_across_parts = true;  ///< false drops the α_eint term for pairs whose part_id differs
     Viscosity viscosity            = Viscosity::radial;  ///< direction of the viscous force
 };

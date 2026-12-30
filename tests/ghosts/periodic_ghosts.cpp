@@ -48,8 +48,8 @@ Particles<D> makeParticles(const std::vector<Seed<D>>& seeds, ParticleOptions op
     const std::size_t n = seeds.size();
     Particles<D> p(n, options);
     p.setCounts(n, 0);
-    auto x    = Kokkos::create_mirror_view(p.x), v = Kokkos::create_mirror_view(p.v);
-    auto h    = Kokkos::create_mirror_view(p.h), rho = Kokkos::create_mirror_view(p.rho);
+    auto x = Kokkos::create_mirror_view(p.x), v = Kokkos::create_mirror_view(p.v);
+    auto h = Kokkos::create_mirror_view(p.h), rho = Kokkos::create_mirror_view(p.rho);
     auto eint = Kokkos::create_mirror_view(p.eint), m = Kokkos::create_mirror_view(p.mass);
     auto gid = Kokkos::create_mirror_view(p.global_id);
     for (std::size_t i = 0; i < n; ++i) {
@@ -144,9 +144,10 @@ TEST(PeriodicGhosts, ThreeAxesGiveSevenImagesAtAVertex) {
     refresh.haloPointOne(p, kKappa);
     std::vector<Image<3>> expected;
     for (int set = 1; set < 8; ++set)
-        expected.push_back({0,
-                            {0.02 + ((set & 1) ? 1.0 : 0.0), 0.03 + ((set & 2) ? 1.0 : 0.0), 0.96 - ((set & 4) ? 1.0 : 0.0)},
-                            {1, 2, 3}});
+        expected.push_back(
+            {0,
+             {0.02 + ((set & 1) ? 1.0 : 0.0), 0.03 + ((set & 2) ? 1.0 : 0.0), 0.96 - ((set & 4) ? 1.0 : 0.0)},
+             {1, 2, 3}});
     expectGhosts<3>(p, expected);
 }
 
@@ -200,8 +201,8 @@ TEST(PeriodicGhosts, HaloPointOneWrapsOwnedPositionsIntoTheRange) {
 }
 
 TEST(PeriodicGhosts, BadAxesAndPlanesAcrossAPeriodicAxisAreRefused) {
-    EXPECT_THROW(GhostRefresh<2>(kNoPlanes, {{2, 0.0, 1.0}}), std::invalid_argument);                  // no axis z in 2D
-    EXPECT_THROW(GhostRefresh<2>(kNoPlanes, {{0, 1.0, 1.0}}), std::invalid_argument);                  // empty range
+    EXPECT_THROW(GhostRefresh<2>(kNoPlanes, {{2, 0.0, 1.0}}), std::invalid_argument);                 // no axis z in 2D
+    EXPECT_THROW(GhostRefresh<2>(kNoPlanes, {{0, 1.0, 1.0}}), std::invalid_argument);                 // empty range
     EXPECT_THROW(GhostRefresh<2>(kNoPlanes, {{0, 0.0, 1.0}, {0, 0.0, 2.0}}), std::invalid_argument);  // twice
     EXPECT_THROW(GhostRefresh<2>({{{0, 0}, {-1, 0}, MirrorType::slip}}, {{0, 0.0, 1.0}}), std::invalid_argument);
     EXPECT_NO_THROW(GhostRefresh<2>({{{0, 0}, {0, -1}, MirrorType::slip}}, {{0, 0.0, 1.0}}));

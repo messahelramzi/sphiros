@@ -22,7 +22,7 @@ struct Good : EOSBase<Good> {
     static constexpr const char* name = "Good";
     static constexpr std::array<Param, 1> params{{sphiros::required("k")}};
     Real k = 0;
-    Good()  = default;
+    Good() = default;
     explicit Good(const std::array<Real, 1>& v) : k(v[0]) {}
     KOKKOS_FUNCTION PressureSound evalImpl(Real rho, Real) const { return {k * rho, k}; }
     KOKKOS_FUNCTION Real energyFromPressureImpl(Real, Real, Real) const { return 0; }

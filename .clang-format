@@ -6,3 +6,4 @@ AllowShortIfStatementsOnASingleLine: true
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
+ColumnLimit: 120

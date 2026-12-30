@@ -31,9 +31,12 @@ namespace detail {
 /// D=3 (xx, yy, zz, xy, xz, yz); VTK's six are (xx, yy, zz, xy, yz, xz).
 template <int D>
 constexpr std::array<int, NSym(D)> kVtkSymComponent = [] {
-    if constexpr (D == 1) return std::array<int, 1>{0};
-    else if constexpr (D == 2) return std::array<int, 3>{0, 1, 3};
-    else return std::array<int, 6>{0, 1, 2, 3, 5, 4};
+    if constexpr (D == 1)
+        return std::array<int, 1>{0};
+    else if constexpr (D == 2)
+        return std::array<int, 3>{0, 1, 3};
+    else
+        return std::array<int, 6>{0, 1, 2, 3, 5, 4};
 }();
 
 }  // namespace detail
@@ -61,7 +64,7 @@ class VTKHDFStaging {
         Piece piece;
         piece.n = n;
         stage(particles.x, FieldId::x, FieldKind::Vector, n, points_);
-        piece.points = points_.data();
+        piece.points                         = points_.data();
         std::vector<std::int64_t>& global_id = global_id_;
         std::vector<std::int32_t>& part_id   = part_id_;
         global_id.resize(n);
@@ -105,7 +108,7 @@ class VTKHDFStaging {
     /// refreshed by a synchronous deep_copy.
     template <class V>
     const typename V::host_mirror_type& mirror(const V& view, FieldId id) {
-        using M = typename V::host_mirror_type;
+        using M        = typename V::host_mirror_type;
         std::any& slot = mirrors_[static_cast<std::size_t>(id)];
         M* m           = std::any_cast<M>(&slot);
         if (!m || m->extent(0) != view.extent(0)) {

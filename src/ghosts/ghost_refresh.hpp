@@ -77,7 +77,8 @@ class GhostRefresh {
             return;
         }
         periodic_.wrap(particles);
-        const Real reach = kappa * detail::globalMaxH(particles, comm_);  // the same on every rank: the range check agrees
+        const Real reach =
+            kappa * detail::globalMaxH(particles, comm_);  // the same on every rank: the range check agrees
         mpi_.build(particles, kappa, periodic_.box(), reach);
         periodic_.build(particles, reach);
         mirror_.build(particles, kappa);
@@ -98,10 +99,10 @@ class GhostRefresh {
     Kokkos::View<const int*> mirrorSources() const { return mirror_.sources(); }
 
    private:
-    MPI_Comm comm_;                ///< the ranks sharing the Particles
-    MPIHalo<D> mpi_;               ///< the MPI halo provider (idle on one rank)
-    PeriodicGhosts<D> periodic_;   ///< the periodic provider (idle without periodic axes)
-    MirrorGhosts<D> mirror_;       ///< the mirror-plane provider
+    MPI_Comm comm_;               ///< the ranks sharing the Particles
+    MPIHalo<D> mpi_;              ///< the MPI halo provider (idle on one rank)
+    PeriodicGhosts<D> periodic_;  ///< the periodic provider (idle without periodic axes)
+    MirrorGhosts<D> mirror_;      ///< the mirror-plane provider
 };
 
 }  // namespace sphiros

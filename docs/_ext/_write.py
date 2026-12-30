@@ -1,4 +1,5 @@
 """Shared by the documentation's extensions."""
+
 from pathlib import Path
 
 
