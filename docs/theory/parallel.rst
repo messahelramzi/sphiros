@@ -53,27 +53,102 @@ neighbour sums happen to keep their order and the results are identical bit for 
 Boundaries
 ----------
 
-Near a boundary the kernel's support is cut: the sums miss the Particles that would be beyond it, and
-the density and the forces there are wrong. Ghost Particles fill the missing part of the support
-[MZ2020-methodology]_.
+Near a boundary the kernel's support is cut: the sums miss the Particles that would be beyond it, the
+weights no longer add up to one, :math:`\sum_j V_j W_{ij} < 1` (:doc:`sph`), and the density and the
+forces there are wrong. Ghost Particles fill the missing part of the support [MZ2020-methodology]_. They
+are ordinary neighbours in every sum, but they are not advanced in time: they are made again from
+their sources at every rate evaluation.
 
-.. figure:: figures/ghosts_before.*
-   :width: 40%
+Mirror planes
+~~~~~~~~~~~~~
 
-.. figure:: figures/ghosts_after.*
-   :width: 40%
+A mirror plane closes the domain (:confval:`boundaries.mirror_planes`). Each Particle j within
+:math:`\kappa h_\text{max}` of it gets a mirror image, the ghost g, on the other side. With **n** the
+plane's unit normal and :math:`d_j` the Particle's signed distance to the plane along **n**,
 
-   A mirror plane. Top: a Particle (red) near the wall, whose support (circle) crosses it. Bottom:
-   each Particle within reach of the plane gets a mirror image (green) on the other side, which
-   completes the support. After [MZ2020-methodology]_.
+.. math::
 
+   \mathbf{x}_g = \mathbf{x}_j - 2\,d_j\,\mathbf{n}.
 
-The ghosts of halo point 1 come from three providers, in order: the MPI halo, the periodic images,
-then the mirror images. Each sees the ghosts of the providers before it, so a periodic image of a
-remote Particle exists, and a mirror image of a periodic one; halo point 2 refreshes them in the same
-order.
+The ghost copies its source's mass, density, internal energy, pressure and smoothing length, so the
+support is completed with the same state on both sides of the plane: the pressure has no normal
+gradient there. Only the velocity depends on the kind of wall; its
+normal part is reversed in both:
 
-**Periodic axes.** Before the ghosts are made, Owned Particles that left a periodic range
+.. list-table::
+   :header-rows: 1
+   :widths: 12 36 24 28
+
+   * - Type
+     - Ghost velocity
+     - Tangential part
+     - At the wall
+   * - ``slip``
+     - :math:`\mathbf{v}_g = \mathbf{v}_j - 2(\mathbf{v}_j\cdot\mathbf{n})\,\mathbf{n}`
+     - unchanged
+     - :math:`v_n = 0`, :math:`\partial v_t/\partial n = 0`
+   * - ``stick``
+     - :math:`\mathbf{v}_g = 2\mathbf{v}_w - \mathbf{v}_j`
+     - reversed about :math:`\mathbf{v}_w`
+     - :math:`\mathbf{v} = \mathbf{v}_w`
+
+:math:`\mathbf{v}_w` is the wall's own velocity, tangential to it, and zero for a fixed wall. The last
+column follows from the symmetry: at a point of the plane a Particle and its image are equally far, so
+they have equal weights and the sum takes the mean of their velocities,
+:math:`\tfrac12(\mathbf{v}_j + \mathbf{v}_g)`. That mean has no normal part in either case, so no fluid
+flows through the wall; for ``stick`` it is :math:`\mathbf{v}_w`, for ``slip`` the tangential part of
+:math:`\mathbf{v}_j`.
+
+.. only:: html
+
+   The animation follows a Particle i near a wall: the part of its support with no Particles, the
+   mirror images that fill it, then the ghosts' velocities for a ``slip`` and for a fixed ``stick`` plane.
+
+   .. raw:: html
+
+      <figure class="align-center" style="margin: 0 0 24px">
+        <video autoplay loop muted playsinline controls preload="auto" style="width: 100%"
+               aria-label="Animation of mirror ghosts at a flat wall: the Particles near the wall are mirrored to complete the support, then the ghosts take the slip and the stick velocities">
+          <source src="../_static/sph_ghosts.mp4" type="video/mp4">
+          Your browser cannot play this video; the two figures below show its slip and stick stages.
+        </video>
+      </figure>
+
+.. figure:: figures/sph_ghosts_slip.png
+   :alt: Mirror ghosts at a slip wall, the kernel sum, the velocity of a Particle and its ghost, and the tangential velocity profile
+   :width: 100%
+   :align: center
+
+   A ``slip`` plane. The ghosts (orange) keep the tangential velocity and reverse the normal one, so
+   the tangential velocity reaches the wall without a gradient (bottom right).
+
+.. figure:: figures/sph_ghosts_stick.png
+   :alt: The same wall with stick ghosts, whose velocities are the opposite of their sources'
+   :width: 100%
+   :align: center
+
+   A ``stick`` plane at rest. The ghosts take the opposite velocity, so the interpolated tangential
+   velocity falls to zero at the wall (bottom right).
+
+In this example (2D, Wendland C2, h = 1.3Δx) Particle i is half a spacing from the wall. The 13 fluid
+Particles in its support, itself included, bring the kernel sum to 0.78 only; the 8 ghosts add 0.22,
+for a total of 1.00 (top right).
+
+**The viscous stress.** A mirror ghost's ∇v is reflected like its velocity: with
+:math:`\mathbf{R} = \mathbf{I} - 2\mathbf{n}\mathbf{n}^\mathsf{T}`, it is
+:math:`\mathbf{R}\,\nabla\mathbf{v}\,\mathbf{R}` for ``slip`` and :math:`-\nabla\mathbf{v}\,\mathbf{R}` for
+``stick``. The no-slip walls are validated on Couette flow (:doc:`../validation/viscous`).
+
+**Corners.** Where planes meet, a Particle within reach of several also gets the corner images: the
+successive reflections in the planes, each with its own velocity rule. Planes must therefore be pairwise
+orthogonal or parallel, and may not cross a periodic axis. A moving wall may meet only ``slip`` planes
+whose normal is orthogonal to its velocity: elsewhere the corner image would depend on the order of the
+two reflections.
+
+Periodic axes
+~~~~~~~~~~~~~
+
+Before the ghosts are made, Owned Particles that left a periodic range
 :math:`[lo, hi)` wrap back into it. Each Particle within the reach :math:`\kappa h_\text{max}` of an
 end of the range then gets an image shifted by the period L across it, and where two or three
 periodic axes meet, the corner images too (one per subset of the near faces). The reach takes
@@ -82,11 +157,10 @@ Particle sees both a neighbour and its image, or the run stops with an error. On
 MPI halo also queries the shifted positions of the Owned Particles near the faces, so the remote
 Particles that an image needs arrive with the halo.
 
-**Mirror planes** close the domain: each Particle within :math:`\kappa h_\text{max}` of a plane gets
-a mirror image across it. Where planes meet, the corner images are made as well. A ``slip`` plane
-reflects the normal velocity; a ``stick`` plane gives the image :math:`2\mathbf{v}_w - \mathbf{v}`,
-the opposite velocity for a fixed wall (:math:`\mathbf{v}_w = 0`) or a no-slip wall moving at its
-tangential velocity :math:`\mathbf{v}_w`. A mirror ghost's ∇v is reflected like its velocity. Planes
-must be pairwise orthogonal or parallel and may not cross a periodic axis. A moving wall may meet only
-``slip`` planes whose normal is orthogonal to its velocity: elsewhere the corner image would depend
-on the order of the two reflections.
+Order of the ghosts
+~~~~~~~~~~~~~~~~~~~
+
+The ghosts of halo point 1 come from three providers, in order: the MPI halo, the periodic images,
+then the mirror images. Each sees the ghosts of the providers before it, so a periodic image of a
+remote Particle exists, and a mirror image of a periodic one; halo point 2 refreshes them in the same
+order.

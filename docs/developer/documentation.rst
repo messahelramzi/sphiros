@@ -34,4 +34,5 @@ Maths
 
 Figures
    Generated figures are vector (SVG for HTML, PDF for LaTeX), included as ``name.*`` so each
-   builder takes its format.
+   builder takes its format. An animation is an MP4 in ``_static/``, in a ``<video>`` under
+   ``.. only:: html``, with a still figure on the same page for the PDF.
