@@ -36,3 +36,6 @@ Figures
    Generated figures are vector (SVG for HTML, PDF for LaTeX), included as ``name.*`` so each
    builder takes its format. An animation is an MP4 in ``_static/``, in a ``<video>`` under
    ``.. only:: html``, with a still figure on the same page for the PDF.
+   The scripts are ``docs/theory/scripts/`` for the theory manual (one per figure; ``common.py`` holds
+   the style, the output paths and what they need) and ``docs/validation/make_figures.py`` for the
+   validation chapter. Their outputs are committed: rerun the script after changing it.

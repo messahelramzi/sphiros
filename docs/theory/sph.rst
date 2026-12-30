@@ -162,7 +162,7 @@ larger η (:ref:`kernel-choice`).
 
 .. _fig-sph-summation:
 
-.. figure:: figures/sph_summation.png
+.. figure:: figures/sph_summation.*
    :alt: The neighbours of Particle i coloured by contribution, their kernel weights, and the running sum
    :width: 100%
    :align: center

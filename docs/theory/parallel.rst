@@ -114,7 +114,7 @@ flows through the wall; for ``stick`` it is :math:`\mathbf{v}_w`, for ``slip`` t
         </video>
       </figure>
 
-.. figure:: figures/sph_ghosts_slip.png
+.. figure:: figures/sph_ghosts_slip.*
    :alt: Mirror ghosts at a slip wall, the kernel sum, the velocity of a Particle and its ghost, and the tangential velocity profile
    :width: 100%
    :align: center
@@ -122,7 +122,7 @@ flows through the wall; for ``stick`` it is :math:`\mathbf{v}_w`, for ``slip`` t
    A ``slip`` plane. The ghosts (orange) keep the tangential velocity and reverse the normal one, so
    the tangential velocity reaches the wall without a gradient (bottom right).
 
-.. figure:: figures/sph_ghosts_stick.png
+.. figure:: figures/sph_ghosts_stick.*
    :alt: The same wall with stick ghosts, whose velocities are the opposite of their sources'
    :width: 100%
    :align: center
